@@ -2078,6 +2078,8 @@ export type SimAction =
   // ORDER 315a — Åsas erbjudande om nästa steg: Ta över eller Inte än.
   // ORDER 333 D — lokalen när vinbaren tas över (sim/districts.ts PREMISES); utan den Torget.
   | { type: 'LADDER_TAKE'; premises?: import('../sim/districts').PremisesId }
+  // ORDER 341 C — flytta krogen till en annan lokal på morgonen, mot inredningen (sim/ladder.ts movePremises).
+  | { type: 'MOVE_PREMISES'; premises: import('../sim/districts').PremisesId }
   | { type: 'LADDER_DECLINE' }
   // ORDER 283 — spelaren har läst introduktionen i Måltidens hus.
   | { type: 'SEE_HOUSE_INTRO' }

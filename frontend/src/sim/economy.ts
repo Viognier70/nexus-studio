@@ -40,6 +40,7 @@ import {
   DISTRICTS,
   DOUBLE_OR_NOTHING,
   CONCEPT,
+  LADDER,
   PREMISES_MOVE,
   SEASON
 } from './balance';
@@ -81,6 +82,11 @@ export interface LoanState {
   weeksLeft: number;
   // ORDER 296 — omförhandlat lån: räntan gånger den här faktorn.
   rateFactor?: number;
+  // ORDER 341 B — bistrons ombyggnad: den del av lånet som betalas av över LADDER.refitPaybackWeeks (längre än
+  // säsongen), med räntan över samma tid. Ingår i originalSek och principalSek. Saknas: 0.
+  longOriginalSek?: number;
+  longPrincipalSek?: number;
+  longWeeksLeft?: number;
 }
 
 // ORDER 296 — risken (balance.ts RISK): veckomålet, omförhandlingen och
@@ -250,6 +256,9 @@ export interface EconomyState {
   followingRegulars?: number;
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
+  // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.
+  moves?: number;
+  movedOnDay?: number;
 }
 
 export function classSpec(id: BusinessClassId): BusinessClassSpec {
@@ -389,7 +398,9 @@ export function initialEconomy(id: BusinessClassId | null, weeksLeft: number, re
 // Räntan per dag: 5 % av lånebeloppet över säsongens veckor (F3).
 export function dailyInterestSek(loan: LoanState | null): number {
   if (!loan || loan.principalSek <= 0) return 0;
-  return ((loan.rateFactor ?? 1) * LOAN.interestRate * loan.originalSek) / (LOAN.amortisationWeeks * WEEK.daysPerWeek);
+  // ORDER 341 B — ombyggnadens del räntan över LADDER.refitPaybackWeeks i stället för säsongens veckor.
+  const long = loan.longOriginalSek ?? 0;
+  return ((loan.rateFactor ?? 1) * LOAN.interestRate * ((loan.originalSek - long) / LOAN.amortisationWeeks + long / LADDER.refitPaybackWeeks)) / WEEK.daysPerWeek;
 }
 
 // ORDER 296 — bankens veckomål: veckans intäkt, som andel av klassens
@@ -716,7 +727,10 @@ export function settleWeek(state: SimulationState): SimulationState {
   // ORDER 296 — golvets påfyllnad och amorteringen under säsongen styrs av
   // RISK (båda av i kärnan: bara ränta, och ingen påfyllnad).
   const topUpSek = RISK.floorTopUp ? Math.max(0, floor - revenueSek) : 0;
-  const amortisationSek = RISK.amortiseDuringSeason && e.loan && e.loan.weeksLeft > 0 ? Math.round(e.loan.principalSek / e.loan.weeksLeft) : 0;
+  // ORDER 341 B — ombyggnadens del (longPrincipalSek) amorteras över sina egna veckor (longWeeksLeft).
+  const longPrincipal = e.loan?.longPrincipalSek ?? 0;
+  const longAmortSek = RISK.amortiseDuringSeason && e.loan && (e.loan.longWeeksLeft ?? 0) > 0 ? Math.round(longPrincipal / e.loan.longWeeksLeft!) : 0;
+  const amortisationSek = (RISK.amortiseDuringSeason && e.loan && e.loan.weeksLeft > 0 ? Math.round((e.loan.principalSek - longPrincipal) / e.loan.weeksLeft) : 0) + longAmortSek;
   const draft: SimulationState = { ...state, ledger: [...state.ledger] };
   if (topUpSek > 0) {
     applyCashDelta(draft, topUpSek);
@@ -771,6 +785,7 @@ export function settleWeek(state: SimulationState): SimulationState {
         ...e.loan,
         principalSek: Math.max(0, e.loan.principalSek - amortisationSek),
         weeksLeft: RISK.amortiseDuringSeason ? Math.max(0, e.loan.weeksLeft - 1) : e.loan.weeksLeft,
+        ...(e.loan.longPrincipalSek ? { longPrincipalSek: Math.max(0, longPrincipal - longAmortSek), longWeeksLeft: RISK.amortiseDuringSeason ? Math.max(0, (e.loan.longWeeksLeft ?? 0) - 1) : e.loan.longWeeksLeft } : {}),
         rateFactor: renegotiated ? RISK.renegotiatedInterestFactor : e.loan.rateFactor
       }
     : null;

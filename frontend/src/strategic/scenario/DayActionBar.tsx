@@ -49,6 +49,7 @@ import { NxButton, NxLabel } from '../ui/system/components';
 import { NxIcon, ACTIVITY_ICON, PAVILION_ICON } from '../ui/screens/icons';
 import { useMentor } from '../ui/screens/mentor';
 import { TruckSpotPicker } from '../business/TruckSpotPicker';
+import { PremisesMove } from '../business/PremisesMove';
 import '../ui/screens/screens.css';
 import { useOpenGuard } from '../ui/OpenGuard';
 import { SenderTag, SpeakerLine } from '../ui/SenderTag';
@@ -345,6 +346,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
                   )}
                 </div>
               ) : <MorningMenuPanel />}
+              {/* ORDER 341 C — flytta krogen till en annan lokal (samma lokalval som vid övertagandet). */}
+              {period === 'morning' && <PremisesMove />}
               {/* ORDER 275 — i klasser med paket står prognosen i lagerpanelen. */}
               {cal.isServiceDay && !packagesFor(sim.economy.businessClass) && sim.economy.businessClass !== 'foodtruck' && (
                 <div className="nxs-dark-box nxs-mt-24" data-testid="stock-forecast">

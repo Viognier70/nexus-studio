@@ -216,7 +216,7 @@ import { decayMoodLift } from '../../sim/guestMood';
 import { answerFika, applyFikaHand, goHomeFika, planFika } from '../../sim/fika';
 // ORDER 315a — karriärstegen.
 import { conceptTonight } from './guestTypes';
-import { declineOffer, ladderBillFactor, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
+import { declineOffer, ladderBillFactor, movePremises, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
 export {
   CAPITAL_MIN,
   CAPITAL_MAX,
@@ -369,6 +369,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     }
     case 'LADDER_TAKE':
       return takeOffer(state, action.premises);
+    case 'MOVE_PREMISES':
+      return movePremises(state, action.premises);
     case 'LADDER_DECLINE':
       return declineOffer(state);
     case 'FIKA_GO_HOME': {

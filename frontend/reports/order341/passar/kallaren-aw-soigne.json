@@ -1,0 +1,4381 @@
+{
+  "truckSpot": null,
+  "premises": "kallaren",
+  "takeoverWeek": 2,
+  "tasting": false,
+  "definition": "Säsongen med spelets regler (balance.ts RISK): startkassan, veckomålet på intäkten, omförhandlingen och stängningen räknas av simuleringen (sim/economy.ts settleWeek). resultSek = kassans förändring vecka till vecka. Mise en place ur sim/miseEnPlace.ts misePlan (behov, hinns, eftersläp i spelminuter, och den extra handen).",
+  "start": null,
+  "variant": "{}",
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "weeks": 8,
+  "players": {
+    "soigne": {
+      "closed": 1,
+      "closedWeeks": [
+        6
+      ],
+      "renegotiated": 0,
+      "lowestCash": -231813,
+      "meanCashEnd": 84587,
+      "meanEquity": 2085772,
+      "meanMisfits": 14.5,
+      "firstMisfitWeeks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "moved": 0,
+      "moveWeeks": [],
+      "meanEquityParts": {
+        "cash": 77871,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 188099,
+        "value": 2007901
+      },
+      "targetHitShare": 1,
+      "meanTastings": 0,
+      "meanAfterWorks": 31.5,
+      "meanFollowing": 0,
+      "meanOwned": 6,
+      "ladder": {
+        "reachedVinbar": 4,
+        "reachedBistro": 3,
+        "vinbarWeeks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "bistroWeeks": [
+          5,
+          3,
+          6
+        ],
+        "finalSteps": [
+          "bistro",
+          "bistro",
+          "bistro",
+          "vinbar"
+        ]
+      },
+      "village": {
+        "evenings": 103,
+        "topThreeShare": 0.65,
+        "meanRank": 3.34
+      },
+      "stars": 3,
+      "starEarned": 3,
+      "starWeeks": [
+        7,
+        5,
+        8
+      ],
+      "goldWeeks": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "meanRepAtSettlement": [
+        0.443,
+        0.606,
+        0.759,
+        0.738,
+        0.787,
+        0.588,
+        0.735,
+        0.942
+      ],
+      "meanJudgement": [
+        0.81,
+        0.75,
+        0.68,
+        0.69,
+        0.48,
+        0.55,
+        0.77,
+        0.67
+      ],
+      "concepts": {
+        "enkel": 0,
+        "bistro": 0,
+        "soigne": 0.87
+      },
+      "truckBySpot": {
+        "torget": {
+          "district": "torget",
+          "evenings": 28,
+          "meanRevenueSek": 10576,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 20,
+              "meanRevenueSek": 6956,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 8,
+              "meanRevenueSek": 19625,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "prastgatan": {
+          "district": "student",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "gastgivaregarden": {
+          "district": "gastgivaregarden",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "campus": {
+          "district": "campus",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "sjon": {
+          "district": "sjon",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "magasinsgatan": {
+          "district": "torget",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        }
+      },
+      "byWeek": [
+        {
+          "week": 1,
+          "n": 4,
+          "meanResultSek": 19041,
+          "meanRevenueSek": 41675,
+          "meanCashEnd": 34041,
+          "meanCredits": 29,
+          "targetHit": 4,
+          "rentSek": 1500
+        },
+        {
+          "week": 2,
+          "n": 4,
+          "meanResultSek": 355,
+          "meanRevenueSek": 130102,
+          "meanCashEnd": 34396,
+          "meanCredits": 78,
+          "targetHit": 4,
+          "rentSek": 0
+        },
+        {
+          "week": 3,
+          "n": 4,
+          "meanResultSek": -10585,
+          "meanRevenueSek": 121091,
+          "meanCashEnd": 23811,
+          "meanCredits": 77,
+          "targetHit": 4,
+          "rentSek": 0
+        },
+        {
+          "week": 4,
+          "n": 4,
+          "meanResultSek": 123,
+          "meanRevenueSek": 135755,
+          "meanCashEnd": 23933,
+          "meanCredits": 104,
+          "targetHit": 4,
+          "rentSek": 0
+        },
+        {
+          "week": 5,
+          "n": 4,
+          "meanResultSek": -15065,
+          "meanRevenueSek": 125528,
+          "meanCashEnd": 8869,
+          "meanCredits": 103,
+          "targetHit": 4,
+          "rentSek": 9409
+        },
+        {
+          "week": 6,
+          "n": 4,
+          "meanResultSek": -6575,
+          "meanRevenueSek": 130262,
+          "meanCashEnd": 2293,
+          "meanCredits": 168,
+          "targetHit": 4,
+          "rentSek": 9409
+        },
+        {
+          "week": 7,
+          "n": 3,
+          "meanResultSek": 50278,
+          "meanRevenueSek": 187323,
+          "meanCashEnd": 130606,
+          "meanCredits": 312,
+          "targetHit": 3,
+          "rentSek": 9409
+        },
+        {
+          "week": 8,
+          "n": 3,
+          "meanResultSek": 59447,
+          "meanRevenueSek": 197856,
+          "meanCashEnd": 190053,
+          "meanCredits": 409,
+          "targetHit": 3,
+          "rentSek": 9409
+        }
+      ],
+      "repByWeek": [
+        {
+          "week": 1,
+          "mon": 0.6,
+          "sat": 0.482
+        },
+        {
+          "week": 2,
+          "mon": 0.453,
+          "sat": 0.556
+        },
+        {
+          "week": 3,
+          "mon": 0.611,
+          "sat": 0.787
+        },
+        {
+          "week": 4,
+          "mon": 0.759,
+          "sat": 0.771
+        },
+        {
+          "week": 5,
+          "mon": 0.738,
+          "sat": 0.751
+        },
+        {
+          "week": 6,
+          "mon": 0.787,
+          "sat": 0.645
+        },
+        {
+          "week": 7,
+          "mon": 0.626,
+          "sat": 0.695
+        },
+        {
+          "week": 8,
+          "mon": 0.735,
+          "sat": 0.858
+        }
+      ],
+      "mise": {
+        "mon": {
+          "meanNeedMin": 121,
+          "meanCapacityMin": 148,
+          "handShare": 0.23,
+          "meanBacklogMin": 5
+        },
+        "tue": {
+          "meanNeedMin": 36,
+          "meanCapacityMin": 143,
+          "handShare": 0.13,
+          "meanBacklogMin": 0
+        },
+        "wed": {
+          "meanNeedMin": 34,
+          "meanCapacityMin": 141,
+          "handShare": 0.13,
+          "meanBacklogMin": 0
+        },
+        "thu": {
+          "meanNeedMin": 35,
+          "meanCapacityMin": 141,
+          "handShare": 0.13,
+          "meanBacklogMin": 0
+        },
+        "fri": {
+          "meanNeedMin": 43,
+          "meanCapacityMin": 139,
+          "handShare": 0.13,
+          "meanBacklogMin": 6
+        },
+        "sat": {
+          "meanNeedMin": 29,
+          "meanCapacityMin": 142,
+          "handShare": 0.2,
+          "meanBacklogMin": 8
+        }
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "misfits": 10,
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": 241896,
+            "tangible": 2196000,
+            "goodwill": 0,
+            "debt": 214405,
+            "value": 1981595,
+            "equity": 2223491
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": 5,
+            "step": "bistro"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 28,
+              "resultSek": 17693,
+              "revenueSek": 39496,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 32693,
+              "targetSek": 38000,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 81,
+              "resultSek": 12787,
+              "revenueSek": 143195,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 45480,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 92,
+              "resultSek": -7942,
+              "revenueSek": 127473,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 37538,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 51,
+              "resultSek": 2758,
+              "revenueSek": 140121,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 40296,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 5,
+              "credits": 110,
+              "resultSek": -16747,
+              "revenueSek": 118905,
+              "rentSek": 9409,
+              "wagesSek": 57014,
+              "cashEnd": 23548,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 6,
+              "credits": 206,
+              "resultSek": 85708,
+              "revenueSek": 223334,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 109256,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 7,
+              "credits": 312,
+              "resultSek": 71559,
+              "revenueSek": 207928,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 180815,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 8,
+              "credits": 429,
+              "resultSek": 70041,
+              "revenueSek": 207977,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 250856,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 47,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 64,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 128,
+              "rep": 0.6625209361505358,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 73,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 146,
+              "rep": 0.7052360732194525,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 78,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 156,
+              "rep": 0.5913407971041655,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 154,
+              "capacityMin": 90,
+              "backlogMin": 64,
+              "hand": true,
+              "booked": 308,
+              "rep": 0.5489994435100213,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 147,
+              "capacityMin": 90,
+              "backlogMin": 57,
+              "hand": true,
+              "booked": 294,
+              "rep": 0.5550644511868388,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 67.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 63,
+              "rep": 0.5000235505,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 36,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.5050576801995275,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.5,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.46744095893685916,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 28.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 19,
+              "rep": 0.5671889579968031,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.6190254811815916,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 145.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 97,
+              "rep": 0.6925046621444669,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 36,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.7515265984033702,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 28.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 19,
+              "rep": 0.9205061186916662,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 27,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.8933519062629581,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 25,
+              "rep": 0.9437007166461755,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 10.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 7,
+              "rep": 0.99995275,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 159,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 106,
+              "rep": 0.9999055059062499,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 25.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.9409401274999949,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 27,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.99995275,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.9999532499393068,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.974283810286513,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 12,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 8,
+              "rep": 0.9999557498785915,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "mon",
+              "needMin": 130.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 87,
+              "rep": 0.9454434474993444,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "tue",
+              "needMin": 28.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 19,
+              "rep": 0.9757787724999998,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.99995575,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.99995575,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.99995575,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "sat",
+              "needMin": 0,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 0,
+              "rep": 0.9999115055312501,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "mon",
+              "needMin": 99,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 66,
+              "rep": 0.9998230331847345,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9450272569199953,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.99995575,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "thu",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9741506455413125,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999562499393068,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "sat",
+              "needMin": 12,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 8,
+              "rep": 0.7207316574392879,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "mon",
+              "needMin": 121.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 1.9667278407842304,
+              "hand": false,
+              "booked": 81,
+              "rep": 0.5959943376774518,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.708220009217948,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "wed",
+              "needMin": 25.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.8299573592519927,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "thu",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999607498785988,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999617498785989,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "sat",
+              "needMin": 7.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 5,
+              "rep": 0.8939432390509824,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "mon",
+              "needMin": 186.5,
+              "capacityMin": 159.53327215921576,
+              "backlogMin": 26.966727840784245,
+              "hand": true,
+              "booked": 141,
+              "rep": 0.789033781771311,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "tue",
+              "needMin": 34.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.9254853445592757,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999662498178984,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "thu",
+              "needMin": 25.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.9999667499392847,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999677498786063,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "sat",
+              "needMin": 16.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 11,
+              "rep": 0.8042170642982878,
+              "concept": "soigne"
+            }
+          ],
+          "closedWeek": null,
+          "renegotiated": false,
+          "owned": [
+            "sommBottle",
+            "fastPass",
+            "regulars",
+            "leftovers",
+            "chefsTable",
+            "signature"
+          ],
+          "star": true,
+          "starWeek": 7,
+          "goldWeek": 2,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.5,
+              "judgement": 0.85,
+              "stepShare": 0.95,
+              "rockets": 26
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.693,
+              "judgement": 0.67,
+              "stepShare": 0.87,
+              "rockets": 24
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 1,
+              "judgement": 0.65,
+              "stepShare": 0.87,
+              "rockets": 23
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.945,
+              "judgement": 0.7,
+              "stepShare": 0.89,
+              "rockets": 23
+            },
+            {
+              "week": 5,
+              "held": false,
+              "reputation": 1,
+              "judgement": 0.59,
+              "stepShare": 0.82,
+              "rockets": 17
+            },
+            {
+              "week": 6,
+              "held": false,
+              "reputation": 0.596,
+              "judgement": 0.78,
+              "stepShare": 0.92,
+              "rockets": 23
+            },
+            {
+              "week": 7,
+              "held": true,
+              "reputation": 0.789,
+              "judgement": 0.8,
+              "stepShare": 0.93,
+              "rockets": 25
+            },
+            {
+              "week": 8,
+              "held": true,
+              "reputation": 0.918,
+              "judgement": 0.73,
+              "stepShare": 0.89,
+              "rockets": 26
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 34,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5852,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7051,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5809,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6022,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6944,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7818,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 32545,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 2,
+          "misfits": 11,
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": 225468,
+            "tangible": 2196000,
+            "goodwill": 0,
+            "debt": 214405,
+            "value": 1981595,
+            "equity": 2207063
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 5,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 6,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 7,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 7,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 8,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 5,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": 3,
+            "step": "bistro"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 40,
+              "resultSek": 19403,
+              "revenueSek": 42121,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 34403,
+              "targetSek": 38000,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 80,
+              "resultSek": 21563,
+              "revenueSek": 151187,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 55966,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 24,
+              "resultSek": -37838,
+              "revenueSek": 80983,
+              "rentSek": 0,
+              "wagesSek": 48610,
+              "cashEnd": 18128,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 145,
+              "resultSek": 46988,
+              "revenueSek": 177061,
+              "rentSek": 0,
+              "wagesSek": 61782,
+              "cashEnd": 65115,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 5,
+              "credits": 97,
+              "resultSek": 26195,
+              "revenueSek": 162923,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 91311,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 6,
+              "credits": 194,
+              "resultSek": 30703,
+              "revenueSek": 168162,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 122013,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 7,
+              "credits": 278,
+              "resultSek": 18781,
+              "revenueSek": 155399,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 140794,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 8,
+              "credits": 385,
+              "resultSek": 93617,
+              "revenueSek": 232387,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 234412,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 42.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 85,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 63,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 126,
+              "rep": 0.5474206510510848,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 72.5,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 145,
+              "rep": 0.500014350371747,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 79.5,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 159,
+              "rep": 0.5000154844999832,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 115.5,
+              "capacityMin": 90,
+              "backlogMin": 25.5,
+              "hand": true,
+              "booked": 231,
+              "rep": 0.2441719957929107,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 126,
+              "capacityMin": 90,
+              "backlogMin": 36,
+              "hand": true,
+              "booked": 252,
+              "rep": 0.3643122894118343,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 72,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 72,
+              "rep": 0.43962233704837317,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 42,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 28,
+              "rep": 0.38451280551529043,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.35313916715124327,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.36399133527995964,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.47969072286993447,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.5938458063590262,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 130.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 87,
+              "rep": 0.6044409333739642,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 25,
+              "rep": 0.6991952357402255,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 21,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 14,
+              "rep": 0.6542229841230741,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 18,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 12,
+              "rep": 0.6542149561897218,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 18,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 12,
+              "rep": 0.6542069292600422,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 4.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 3,
+              "rep": 0.6541989033339093,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 123,
+              "capacityMin": 159.53327215921576,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 82,
+              "rep": 0.5000303749999804,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.5484859783533521,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 27,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.6312384535041109,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.6731345388445009,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 31.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.7980260920078134,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 12,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 8,
+              "rep": 0.582075250897136,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "mon",
+              "needMin": 139.5,
+              "capacityMin": 159.53327215921576,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 93,
+              "rep": 0.506622320728306,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.6548170422390844,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "wed",
+              "needMin": 27,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.5090852576864594,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.5617662515513558,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.6290387760739515,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "sat",
+              "needMin": 15,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 10,
+              "rep": 0.7790264278416386,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "mon",
+              "needMin": 133.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 13.96672784078423,
+              "hand": false,
+              "booked": 89,
+              "rep": 0.8810654876990576,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "tue",
+              "needMin": 34.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.9572171357636581,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "wed",
+              "needMin": 31.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.9176027149299363,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "thu",
+              "needMin": 34.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.880748810811952,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "fri",
+              "needMin": 28.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 19,
+              "rep": 0.9327891514488457,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.7090911695377956,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "mon",
+              "needMin": 142.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 22.96672784078423,
+              "hand": false,
+              "booked": 101,
+              "rep": 0.4731301427379494,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "tue",
+              "needMin": 34.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.43688463455724486,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "wed",
+              "needMin": 33,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.6353479439908744,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "thu",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.5096010649278014,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "fri",
+              "needMin": 33,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.5419442086601564,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.38631302531286904,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "mon",
+              "needMin": 198.5,
+              "capacityMin": 159.53327215921576,
+              "backlogMin": 38.966727840784245,
+              "hand": true,
+              "booked": 167,
+              "rep": 0.5001282361305366,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "tue",
+              "needMin": 36,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.6267123276630773,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "wed",
+              "needMin": 33,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.793951697056259,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "thu",
+              "needMin": 33,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.8893425328424756,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "fri",
+              "needMin": 27,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.9999662498785915,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.9194373173785982,
+              "concept": "soigne"
+            }
+          ],
+          "closedWeek": null,
+          "renegotiated": false,
+          "owned": [
+            "sommBottle",
+            "fastPass",
+            "regulars",
+            "leftovers",
+            "chefsTable",
+            "signature"
+          ],
+          "star": true,
+          "starWeek": 5,
+          "goldWeek": 2,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.42,
+              "judgement": 0.74,
+              "stepShare": 0.91,
+              "rockets": 23
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.604,
+              "judgement": 0.83,
+              "stepShare": 0.94,
+              "rockets": 23
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.5,
+              "judgement": 0.58,
+              "stepShare": 0.85,
+              "rockets": 12
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.507,
+              "judgement": 0.81,
+              "stepShare": 0.93,
+              "rockets": 26
+            },
+            {
+              "week": 5,
+              "held": true,
+              "reputation": 0.881,
+              "judgement": 0.69,
+              "stepShare": 0.88,
+              "rockets": 26
+            },
+            {
+              "week": 6,
+              "held": true,
+              "reputation": 0.453,
+              "judgement": 0.76,
+              "stepShare": 0.91,
+              "rockets": 25
+            },
+            {
+              "week": 7,
+              "held": true,
+              "reputation": 0.5,
+              "judgement": 0.71,
+              "stepShare": 0.89,
+              "rockets": 24
+            },
+            {
+              "week": 8,
+              "held": true,
+              "reputation": 0.98,
+              "judgement": 0.74,
+              "stepShare": 0.9,
+              "rockets": 23
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 34,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5860,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7778,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 9462,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5005,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6472,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7544,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 34816,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 3,
+          "misfits": 16,
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": 75932,
+            "tangible": 2196000,
+            "goodwill": 0,
+            "debt": 214405,
+            "value": 1981595,
+            "equity": 2057527
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 5,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 5,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 6,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 7,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 7,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 7,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 8,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 8,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 8,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": 6,
+            "step": "bistro"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 28,
+              "resultSek": 17614,
+              "revenueSek": 40278,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 32614,
+              "targetSek": 38000,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 77,
+              "resultSek": -6262,
+              "revenueSek": 122725,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 26352,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 96,
+              "resultSek": 5408,
+              "revenueSek": 141645,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 31761,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 55,
+              "resultSek": -772,
+              "revenueSek": 136294,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 30989,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 5,
+              "credits": 166,
+              "resultSek": 18416,
+              "revenueSek": 162870,
+              "rentSek": 9409,
+              "wagesSek": 70812,
+              "cashEnd": 49405,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 6,
+              "credits": 223,
+              "resultSek": -39690,
+              "revenueSek": 86250,
+              "rentSek": 9409,
+              "wagesSek": 47105,
+              "cashEnd": 9715,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 7,
+              "credits": 347,
+              "resultSek": 60494,
+              "revenueSek": 198643,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 70209,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 8,
+              "credits": 413,
+              "resultSek": 14682,
+              "revenueSek": 153203,
+              "rentSek": 9409,
+              "wagesSek": 61782,
+              "cashEnd": 84891,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 42.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 85,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 60,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 120,
+              "rep": 0.5991863539630161,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 64,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 128,
+              "rep": 0.5731159033196294,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 81,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 162,
+              "rep": 0.5454176431396712,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 136,
+              "capacityMin": 90,
+              "backlogMin": 46,
+              "hand": true,
+              "booked": 272,
+              "rep": 0.5167502348236942,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 165,
+              "capacityMin": 90,
+              "backlogMin": 75,
+              "hand": true,
+              "booked": 330,
+              "rep": 0.5,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 71,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 70,
+              "rep": 0.37250601016939244,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.3540983899473309,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.4672624548646212,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 25.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.5234954276902972,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.6173061312067785,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 7.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 5,
+              "rep": 0.6962701929563965,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 133.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 89,
+              "rep": 0.7177475308356775,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 46.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 31,
+              "rep": 0.6234780312780733,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.696454039826136,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.8216234558448688,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.905450794215429,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 15,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 10,
+              "rep": 0.99995025,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 156,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 104,
+              "rep": 0.9999025103513566,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.9539185048184479,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.9999537498785915,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.999954249939292,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.9743018753549199,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 9,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 6,
+              "rep": 0.9999562499999706,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "mon",
+              "needMin": 172.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 115,
+              "rep": 0.99991250546875,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "tue",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.99995625,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.99995625,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "thu",
+              "needMin": 27,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.99995625,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "fri",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.99995625,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "sat",
+              "needMin": 12,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 8,
+              "rep": 0.5491140604999887,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "mon",
+              "needMin": 151.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 103,
+              "rep": 0.6315878446521951,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "tue",
+              "needMin": 31.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.63341934503483,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "wed",
+              "needMin": 18,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 12,
+              "rep": 0.6334262948929908,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "thu",
+              "needMin": 18,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 12,
+              "rep": 0.6334332464439132,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "fri",
+              "needMin": 21,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 14,
+              "rep": 0.6334401996749108,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "sat",
+              "needMin": 13.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.6889914847684062,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "mon",
+              "needMin": 139.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 19.96672784078423,
+              "hand": false,
+              "booked": 93,
+              "rep": 0.8101558314093948,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "tue",
+              "needMin": 21,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 14,
+              "rep": 0.9058789848868125,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "wed",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9883250803273227,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "thu",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999617498786135,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "fri",
+              "needMin": 25.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.9999627498785989,
+              "concept": "soigne"
+            },
+            {
+              "week": 7,
+              "weekday": "sat",
+              "needMin": 10.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 7,
+              "rep": 0.8040348112594758,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "mon",
+              "needMin": 184,
+              "capacityMin": 159.53327215921576,
+              "backlogMin": 24.466727840784245,
+              "hand": true,
+              "booked": 136,
+              "rep": 0.9172780139920305,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "tue",
+              "needMin": 27,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.9999677498184373,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "wed",
+              "needMin": 25.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.9999682499392848,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "thu",
+              "needMin": 25.5,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 17,
+              "rep": 0.9999687499392994,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "fri",
+              "needMin": 30,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.9999687499999926,
+              "concept": "soigne"
+            },
+            {
+              "week": 8,
+              "weekday": "sat",
+              "needMin": 9,
+              "capacityMin": 119.53327215921577,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 6,
+              "rep": 0.8495500854836378,
+              "concept": "soigne"
+            }
+          ],
+          "closedWeek": null,
+          "renegotiated": false,
+          "owned": [
+            "sommBottle",
+            "fastPass",
+            "regulars",
+            "leftovers",
+            "chefsTable",
+            "signature"
+          ],
+          "star": true,
+          "starWeek": 8,
+          "goldWeek": 3,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.352,
+              "judgement": 0.83,
+              "stepShare": 0.94,
+              "rockets": 23
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.718,
+              "judgement": 0.78,
+              "stepShare": 0.92,
+              "rockets": 23
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 1,
+              "judgement": 0.76,
+              "stepShare": 0.9,
+              "rockets": 25
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 1,
+              "judgement": 0.91,
+              "stepShare": 0.97,
+              "rockets": 23
+            },
+            {
+              "week": 5,
+              "held": false,
+              "reputation": 0.632,
+              "judgement": 0.64,
+              "stepShare": 0.85,
+              "rockets": 22
+            },
+            {
+              "week": 6,
+              "held": false,
+              "reputation": 0.81,
+              "judgement": 0.64,
+              "stepShare": 0.85,
+              "rockets": 14
+            },
+            {
+              "week": 7,
+              "held": false,
+              "reputation": 0.917,
+              "judgement": 0.8,
+              "stepShare": 0.93,
+              "rockets": 25
+            },
+            {
+              "week": 8,
+              "held": true,
+              "reputation": 0.927,
+              "judgement": 0.55,
+              "stepShare": 0.82,
+              "rockets": 22
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 34,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6784,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7190,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6177,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7337,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7705,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5085,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 28133,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 4,
+          "misfits": 21,
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -231813,
+            "tangible": 2196000,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": 2086820,
+            "equity": 1855007
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 5,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 5,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 5,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 6,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 6,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 19,
+              "resultSek": 21453,
+              "revenueSek": 44803,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 36453,
+              "targetSek": 38000,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 74,
+              "resultSek": -26669,
+              "revenueSek": 103299,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 9784,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 96,
+              "resultSek": -1970,
+              "revenueSek": 134262,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": 7815,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 164,
+              "resultSek": -48482,
+              "revenueSek": 89543,
+              "rentSek": 0,
+              "wagesSek": 70812,
+              "cashEnd": -40667,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 5,
+              "credits": 40,
+              "resultSek": -88123,
+              "revenueSek": 57414,
+              "rentSek": 9409,
+              "wagesSek": 70812,
+              "cashEnd": -128790,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 6,
+              "credits": 49,
+              "resultSek": -103022,
+              "revenueSek": 43300,
+              "rentSek": 9409,
+              "wagesSek": 70812,
+              "cashEnd": -231813,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 47,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 66,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 132,
+              "rep": 0.6032558452130226,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 64,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 128,
+              "rep": 0.5573515818386013,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 72,
+              "capacityMin": 90,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 144,
+              "rep": 0.5289605375193641,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 134,
+              "capacityMin": 90,
+              "backlogMin": 44,
+              "hand": true,
+              "booked": 268,
+              "rep": 0.5,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 147,
+              "capacityMin": 90,
+              "backlogMin": 57,
+              "hand": true,
+              "booked": 294,
+              "rep": 0.5070996645347067,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 74,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 76,
+              "rep": 0.5000248048539847,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.27116499739309047,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 36,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.30797613350870906,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.370322207801785,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 33,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 22,
+              "rep": 0.3493026930318813,
+              "concept": "soigne"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 4.5,
+              "capacityMin": 213.65843248428808,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 3,
+              "rep": 0.31633824304220204,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 153,
+              "capacityMin": 213.65843248428808,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 106,
+              "rep": 0.4311591072333654,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.5,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.514832515675204,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.5428452545295975,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.6531550626348318,
+              "concept": "soigne"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 12,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 8,
+              "rep": 0.49493332845104954,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 145.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 97,
+              "rep": 0.5347753086619457,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.5605037354429339,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 36,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.49318121143914717,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 30,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 20,
+              "rep": 0.4567876742928803,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 18,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 12,
+              "rep": 0.455036303289645,
+              "concept": "soigne"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": -1.5,
+              "capacityMin": 213.65843248428808,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": -1,
+              "rep": 0.50003172499998,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "mon",
+              "needMin": 109.5,
+              "capacityMin": 213.65843248428808,
+              "backlogMin": 0,
+              "hand": true,
+              "booked": 73,
+              "rep": 0.500031725,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "tue",
+              "needMin": 16.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 11,
+              "rep": 0.4420956589533193,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "wed",
+              "needMin": 13.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 9,
+              "rep": 0.500031725,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "thu",
+              "needMin": 9,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 6,
+              "rep": 0.6046384838503063,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "fri",
+              "needMin": 7.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 5,
+              "rep": 0.6675095306026926,
+              "concept": "soigne"
+            },
+            {
+              "week": 5,
+              "weekday": "sat",
+              "needMin": 4.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 3,
+              "rep": 0.6739748741858022,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "mon",
+              "needMin": 97.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 65,
+              "rep": 0.6342148185957694,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "tue",
+              "needMin": 36,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 24,
+              "rep": 0.5567648865391573,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "wed",
+              "needMin": 27,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 18,
+              "rep": 0.5070442440149503,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "thu",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.510413011824552,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "fri",
+              "needMin": 39,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 26,
+              "rep": 0.474323344465769,
+              "concept": "soigne"
+            },
+            {
+              "week": 6,
+              "weekday": "sat",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.4610710045962629,
+              "concept": "soigne"
+            }
+          ],
+          "closedWeek": 6,
+          "renegotiated": false,
+          "owned": [
+            "sommBottle",
+            "fastPass",
+            "regulars",
+            "leftovers",
+            "chefsTable",
+            "signature"
+          ],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": 5,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.5,
+              "judgement": 0.83,
+              "stepShare": 0.94,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.411,
+              "judgement": 0.72,
+              "stepShare": 0.9,
+              "rockets": 25
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.535,
+              "judgement": 0.74,
+              "stepShare": 0.9,
+              "rockets": 23
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.5,
+              "judgement": 0.33,
+              "stepShare": 0.62,
+              "rockets": 24
+            },
+            {
+              "week": 5,
+              "held": false,
+              "reputation": 0.634,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 25
+            },
+            {
+              "week": 6,
+              "held": false,
+              "reputation": 0.493,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 24
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 24,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7095,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7307,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6635,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7604,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 9030,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7131,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 33928,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        }
+      ]
+    }
+  }
+}

@@ -80,6 +80,8 @@ export interface MorningPlan {
   ladder?: 'take' | 'careful' | 'never' | 'vinbar';
   // ORDER 340 A — lokalen när vinbaren tas över (LADDER_TAKE med lokalen, så att inredningen betalas). Utelämnat: Torget.
   premises?: PremisesId;
+  // ORDER 341 C — kvällens läge efter stängningen (det kvällens resultat läser), före END_EVENING.
+  onEvening?: (s: SimulationState) => void;
   // ORDER 319b del 2 — det spelaren gör under servicen, varje tick (t.ex. pratar med de nyfikna).
   onTick?: (s: SimulationState) => SimulationState;
 }
@@ -314,6 +316,7 @@ export function playDay(s: SimulationState, plan: MorningPlan): { state: Simulat
     s = reducer(s, { type: 'CLOSE_DAY' });
   }
   if (s.day.period === 'evening') {
+    plan.onEvening?.(s);
     s = answerFika(s, plan.scenarioAnswer ?? 'best');
     s = reducer(s, { type: 'END_EVENING' });
   }
