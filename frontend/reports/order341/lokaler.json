@@ -1,0 +1,3535 @@
+{
+  "definition": "ORDER 341 D. 20 frön per rad. meanCashEnd = medelkassan vid säsongens slut (kr). meanEquity = medlet av eget kapital vid säsongens slut = kassan + verksamhetens värde enligt valuation.ts computeValuation (förvalt T2), där värdet redan är tangible + goodwill − debt; parts = delarnas medel (kr): cash, tangible, goodwill, debt (lånet), value. closed = stängda säsonger, renegotiated = omförhandlade lån, reachedVinbar/reachedBistro = säsonger som nådde stegen, meanMisfits = kvällar där kvällens resultat sa att lokalen inte passar (sim/village.ts premisesMisfit; i rows och vagnen före ändringen till det tomma rummet, i passar och flytt efter), firstMisfitWeekMedian = medianveckan för den första, moved/moveWeekMedian = säsonger med flytt och medianveckan. rows = lokaler (alla tar över vinbaren vecka 2); vagnen = spelets egen ordning vid Torget (de som aldrig når vinbaren stannar i vagnen); flytt = källaren med flytt till Torget efter tre sådana kvällar i rad, mot samma spelartyp som stannar; notan = B, mentorn med bistron mot mentornVinbar (notan125-katalogen) vid notan 1,25 och 1,35.",
+  "rows": {
+    "bistro": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 101920,
+        "meanEquity": 2155032,
+        "parts": {
+          "cash": 101085,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 142054,
+          "value": 2053946
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 11,
+        "meanMisfits": 3.2,
+        "firstMisfitWeekMedian": 5,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116411,
+        "meanEquity": 2139249,
+        "parts": {
+          "cash": 115564,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 172315,
+          "value": 2023685
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 91325,
+        "meanEquity": 2145739,
+        "parts": {
+          "cash": 90487,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 140748,
+          "value": 2055253
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 6,
+        "meanMisfits": 41.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120771,
+        "meanEquity": 2102539,
+        "parts": {
+          "cash": 119899,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 213360,
+          "value": 1982640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 20.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 115240,
+        "meanEquity": 2102013,
+        "parts": {
+          "cash": 114373,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 208360,
+          "value": 1987640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 37.8,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "enkel": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 92130,
+        "meanEquity": 2096840,
+        "parts": {
+          "cash": 90245,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 189405,
+          "value": 2006595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 2.7,
+        "firstMisfitWeekMedian": 4,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 144842,
+        "meanEquity": 2124534,
+        "parts": {
+          "cash": 142939,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 41.6,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 135085,
+        "meanEquity": 2114778,
+        "parts": {
+          "cash": 133183,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 41.6,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 121751,
+        "meanEquity": 2081429,
+        "parts": {
+          "cash": 119834,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 234405,
+          "value": 1961595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 7,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 169107,
+        "meanEquity": 2133811,
+        "parts": {
+          "cash": 167216,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 229405,
+          "value": 1966595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 10.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "forsiktig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 99962,
+        "meanEquity": 2158339,
+        "parts": {
+          "cash": 99131,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 136793,
+          "value": 2059208
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 10,
+        "meanMisfits": 3,
+        "firstMisfitWeekMedian": 6,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 108799,
+        "meanEquity": 2131636,
+        "parts": {
+          "cash": 107951,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 172315,
+          "value": 2023685
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 36,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 95176,
+        "meanEquity": 2154852,
+        "parts": {
+          "cash": 94339,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 135486,
+          "value": 2060514
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 5,
+        "meanMisfits": 35.9,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 108752,
+        "meanEquity": 2095782,
+        "parts": {
+          "cash": 107880,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 208099,
+          "value": 1987901
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 15,
+        "meanMisfits": 17.5,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 107446,
+        "meanEquity": 2083693,
+        "parts": {
+          "cash": 106575,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 218883,
+          "value": 1977118
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 18,
+        "meanMisfits": 31.1,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "halva": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -49726,
+        "meanEquity": 2062094,
+        "parts": {
+          "cash": -49726,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.1,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -44238,
+        "meanEquity": 2042582,
+        "parts": {
+          "cash": -44238,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 19,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -44207,
+        "meanEquity": 2042613,
+        "parts": {
+          "cash": -44207,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 17,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.7,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -49273,
+        "meanEquity": 2017547,
+        "parts": {
+          "cash": -49273,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 27.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -53526,
+        "meanEquity": 2018294,
+        "parts": {
+          "cash": -53526,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 24.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "halvbra": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -25407,
+        "meanEquity": 2086413,
+        "parts": {
+          "cash": -25407,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0.7,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -31629,
+        "meanEquity": 2055191,
+        "parts": {
+          "cash": -31629,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16.7,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -33735,
+        "meanEquity": 2053085,
+        "parts": {
+          "cash": -33735,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16.6,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -29139,
+        "meanEquity": 2037681,
+        "parts": {
+          "cash": -29139,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -39541,
+        "meanEquity": 2032279,
+        "parts": {
+          "cash": -39541,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "ignorerar": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -58978,
+        "meanEquity": 2052842,
+        "parts": {
+          "cash": -58978,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0.1,
+        "firstMisfitWeekMedian": 4,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -47207,
+        "meanEquity": 2039613,
+        "parts": {
+          "cash": -47207,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 13,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 30.2,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -47903,
+        "meanEquity": 2038917,
+        "parts": {
+          "cash": -47903,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 11,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 29,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -62801,
+        "meanEquity": 2004019,
+        "parts": {
+          "cash": -62801,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 10,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 35.5,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -60641,
+        "meanEquity": 2011179,
+        "parts": {
+          "cash": -60641,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 27.6,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "ignorerarUtbildad": {
+      "torget": {
+        "seeds": 20,
+        "closed": 12,
+        "meanCashEnd": -9633,
+        "meanEquity": 2101853,
+        "parts": {
+          "cash": -9967,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 5,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0.5,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 14,
+        "meanCashEnd": -8242,
+        "meanEquity": 2078329,
+        "parts": {
+          "cash": -8491,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 2,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 40.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 18,
+        "meanCashEnd": -15263,
+        "meanEquity": 2071474,
+        "parts": {
+          "cash": -15346,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 3,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.1,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 18,
+        "meanCashEnd": -21551,
+        "meanEquity": 2045184,
+        "parts": {
+          "cash": -21636,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 38.2,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -45013,
+        "meanEquity": 2026807,
+        "parts": {
+          "cash": -45013,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 10,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 36,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "klok": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 93211,
+        "meanEquity": 2104219,
+        "parts": {
+          "cash": 92362,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 184144,
+          "value": 2011856
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 4.9,
+        "firstMisfitWeekMedian": 4,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 105177,
+        "meanEquity": 2091173,
+        "parts": {
+          "cash": 104316,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 209144,
+          "value": 1986856
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 84543,
+        "meanEquity": 2102114,
+        "parts": {
+          "cash": 83690,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 177576,
+          "value": 2018424
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 13,
+        "meanMisfits": 41.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116839,
+        "meanEquity": 2077555,
+        "parts": {
+          "cash": 115960,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 234405,
+          "value": 1961595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 6.1,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 113342,
+        "meanEquity": 2079063,
+        "parts": {
+          "cash": 112468,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 229405,
+          "value": 1966595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "lasare": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60524,
+        "meanEquity": 2087316,
+        "parts": {
+          "cash": 59676,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 168360,
+          "value": 2027640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 5,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 2093459,
+        "parts": {
+          "cash": 111864,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 2093459,
+        "parts": {
+          "cash": 111864,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 151442,
+        "meanEquity": 2112053,
+        "parts": {
+          "cash": 150458,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 234405,
+          "value": 1961595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 9.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 196655,
+        "meanEquity": 2162377,
+        "parts": {
+          "cash": 195782,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 229405,
+          "value": 1966595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 10.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "mentorn": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60524,
+        "meanEquity": 2087316,
+        "parts": {
+          "cash": 59676,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 168360,
+          "value": 2027640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 5,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120116,
+        "meanEquity": 2100843,
+        "parts": {
+          "cash": 119248,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 2093459,
+        "parts": {
+          "cash": 111864,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 99772,
+        "meanEquity": 2060481,
+        "parts": {
+          "cash": 98886,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 234405,
+          "value": 1961595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 3.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 125348,
+        "meanEquity": 2091069,
+        "parts": {
+          "cash": 124474,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 229405,
+          "value": 1966595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 41.8,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "mentornVinbar": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 37288,
+        "meanEquity": 2148284,
+        "parts": {
+          "cash": 36464,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 100465,
+        "meanEquity": 2186445,
+        "parts": {
+          "cash": 99625,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 84829,
+        "meanEquity": 2170814,
+        "parts": {
+          "cash": 83994,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60694,
+        "meanEquity": 2126658,
+        "parts": {
+          "cash": 59838,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 58828,
+        "meanEquity": 2129804,
+        "parts": {
+          "cash": 57984,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.6,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "per": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 34302,
+        "meanEquity": 2145297,
+        "parts": {
+          "cash": 33477,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 74087,
+        "meanEquity": 2160078,
+        "parts": {
+          "cash": 73258,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.8,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 56427,
+        "meanEquity": 2142417,
+        "parts": {
+          "cash": 55597,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.8,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 45975,
+        "meanEquity": 2111948,
+        "parts": {
+          "cash": 45128,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 52286,
+        "meanEquity": 2123263,
+        "parts": {
+          "cash": 51443,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "rimlig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 21797,
+        "meanEquity": 2133512,
+        "parts": {
+          "cash": 21692,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 68436,
+        "meanEquity": 2155095,
+        "parts": {
+          "cash": 68275,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 51227,
+        "meanEquity": 2137865,
+        "parts": {
+          "cash": 51045,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.7,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 49596,
+        "meanEquity": 2116174,
+        "parts": {
+          "cash": 49354,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 46511,
+        "meanEquity": 2118156,
+        "parts": {
+          "cash": 46336,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "slarvig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -64970,
+        "meanEquity": 2046850,
+        "parts": {
+          "cash": -64970,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": 2111820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 12,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -97391,
+        "meanEquity": 1989429,
+        "parts": {
+          "cash": -97391,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -98811,
+        "meanEquity": 1988009,
+        "parts": {
+          "cash": -98811,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -88556,
+        "meanEquity": 1978264,
+        "parts": {
+          "cash": -88556,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": 2066820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -88434,
+        "meanEquity": 1983386,
+        "parts": {
+          "cash": -88434,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": 2071820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "soigne": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 450373,
+        "meanEquity": 2453294,
+        "parts": {
+          "cash": 441438,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 184144,
+          "value": 2011856
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 41.5,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -218914,
+        "meanEquity": 1867906,
+        "parts": {
+          "cash": -218914,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 8,
+        "meanCashEnd": 12196,
+        "meanEquity": 2041032,
+        "parts": {
+          "cash": 6824,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 161793,
+          "value": 2034208
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 10,
+        "meanMisfits": 39.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 489900,
+        "meanEquity": 2505686,
+        "parts": {
+          "cash": 480956,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 171270,
+          "value": 2024730
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 8,
+        "meanMisfits": 32.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 476830,
+        "meanEquity": 2455517,
+        "parts": {
+          "cash": 467877,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 208360,
+          "value": 1987640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 39.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "stjarna": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 101920,
+        "meanEquity": 2155032,
+        "parts": {
+          "cash": 101085,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 142054,
+          "value": 2053946
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 11,
+        "meanMisfits": 3.2,
+        "firstMisfitWeekMedian": 5,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116411,
+        "meanEquity": 2139249,
+        "parts": {
+          "cash": 115564,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 172315,
+          "value": 2023685
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 91325,
+        "meanEquity": 2145739,
+        "parts": {
+          "cash": 90487,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 140748,
+          "value": 2055253
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 6,
+        "meanMisfits": 41.9,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120771,
+        "meanEquity": 2102539,
+        "parts": {
+          "cash": 119899,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 213360,
+          "value": 1982640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 20.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 115240,
+        "meanEquity": 2102013,
+        "parts": {
+          "cash": 114373,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 208360,
+          "value": 1987640
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 37.8,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    }
+  },
+  "vagnen": {
+    "bistro": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 110164,
+      "meanEquity": 2136963,
+      "parts": {
+        "cash": 109323,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 168360,
+        "value": 2027640
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 20,
+      "reachedBistro": 16,
+      "meanMisfits": 4.1,
+      "firstMisfitWeekMedian": 6,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "enkel": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 105336,
+      "meanEquity": 2120570,
+      "parts": {
+        "cash": 103453,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 178883,
+        "value": 2017118
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 20,
+      "reachedBistro": 18,
+      "meanMisfits": 2.5,
+      "firstMisfitWeekMedian": 4,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "forsiktig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 111875,
+      "meanEquity": 2180338,
+      "parts": {
+        "cash": 111048,
+        "tangible": 2195560,
+        "goodwill": 0,
+        "debt": 126270,
+        "value": 2069290
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 20,
+      "reachedBistro": 8,
+      "meanMisfits": 2,
+      "firstMisfitWeekMedian": 6,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "halva": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 112334,
+      "meanEquity": 2308334,
+      "parts": {
+        "cash": 112334,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 0,
+        "value": 2196000
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "halvbra": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 92777,
+      "meanEquity": 2288777,
+      "parts": {
+        "cash": 92777,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 0,
+        "value": 2196000
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "ignorerar": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 117103,
+      "meanEquity": 2313103,
+      "parts": {
+        "cash": 117103,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 0,
+        "value": 2196000
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "ignorerarUtbildad": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 118132,
+      "meanEquity": 2314132,
+      "parts": {
+        "cash": 118132,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 0,
+        "value": 2196000
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "klok": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 92930,
+      "meanEquity": 2098627,
+      "parts": {
+        "cash": 92032,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 189405,
+        "value": 2006595
+      },
+      "renegotiated": 9,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 4.8,
+      "firstMisfitWeekMedian": 5,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "lasare": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 78638,
+      "meanEquity": 2084363,
+      "parts": {
+        "cash": 77768,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 189405,
+        "value": 2006595
+      },
+      "renegotiated": 3,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 3.7,
+      "firstMisfitWeekMedian": 5,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "mentorn": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 78638,
+      "meanEquity": 2084363,
+      "parts": {
+        "cash": 77768,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 189405,
+        "value": 2006595
+      },
+      "renegotiated": 3,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 3.7,
+      "firstMisfitWeekMedian": 5,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "mentornVinbar": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 45580,
+      "meanEquity": 2156562,
+      "parts": {
+        "cash": 44742,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 84180,
+        "value": 2111820
+      },
+      "renegotiated": 3,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "per": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 37887,
+      "meanEquity": 2148851,
+      "parts": {
+        "cash": 37031,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 84180,
+        "value": 2111820
+      },
+      "renegotiated": 8,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "rimlig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 29869,
+      "meanEquity": 2141407,
+      "parts": {
+        "cash": 29587,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 84180,
+        "value": 2111820
+      },
+      "renegotiated": 8,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "slarvig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 118278,
+      "meanEquity": 2314193,
+      "parts": {
+        "cash": 118193,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 0,
+        "value": 2196000
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "firstMisfitWeekMedian": null,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "soigne": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 352801,
+      "meanEquity": 2360985,
+      "parts": {
+        "cash": 343867,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 178883,
+        "value": 2017118
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 20,
+      "reachedBistro": 18,
+      "meanMisfits": 29,
+      "firstMisfitWeekMedian": 3,
+      "moved": 0,
+      "moveWeekMedian": null
+    },
+    "stjarna": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 110164,
+      "meanEquity": 2136963,
+      "parts": {
+        "cash": 109323,
+        "tangible": 2196000,
+        "goodwill": 0,
+        "debt": 168360,
+        "value": 2027640
+      },
+      "renegotiated": 0,
+      "reachedVinbar": 20,
+      "reachedBistro": 16,
+      "meanMisfits": 4.1,
+      "firstMisfitWeekMedian": 6,
+      "moved": 0,
+      "moveWeekMedian": null
+    }
+  },
+  "flytt": {
+    "mentorn": {
+      "flyttar": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120116,
+        "meanEquity": 2100843,
+        "parts": {
+          "cash": 119248,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 1.2,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "stannar": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120116,
+        "meanEquity": 2100843,
+        "parts": {
+          "cash": 119248,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 214405,
+          "value": 1981595
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 42,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "rimlig": {
+      "flyttar": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 68436,
+        "meanEquity": 2155095,
+        "parts": {
+          "cash": 68275,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.4,
+        "firstMisfitWeekMedian": 3,
+        "moved": 0,
+        "moveWeekMedian": null
+      },
+      "stannar": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 68436,
+        "meanEquity": 2155095,
+        "parts": {
+          "cash": 68275,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 41.4,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "slarvig": {
+      "flyttar": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -72379,
+        "meanEquity": 2014441,
+        "parts": {
+          "cash": -72379,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 13,
+        "firstMisfitWeekMedian": 2,
+        "moved": 20,
+        "moveWeekMedian": 2
+      },
+      "stannar": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -97391,
+        "meanEquity": 1989429,
+        "parts": {
+          "cash": -97391,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 20,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    },
+    "soigne": {
+      "flyttar": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 421915,
+        "meanEquity": 2399814,
+        "parts": {
+          "cash": 412958,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 209144,
+          "value": 1986856
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 5.1,
+        "firstMisfitWeekMedian": 2,
+        "moved": 20,
+        "moveWeekMedian": 2
+      },
+      "stannar": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -218914,
+        "meanEquity": 1867906,
+        "parts": {
+          "cash": -218914,
+          "tangible": 2196000,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": 2086820
+        },
+        "renegotiated": 0,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.3,
+        "firstMisfitWeekMedian": 2,
+        "moved": 0,
+        "moveWeekMedian": null
+      }
+    }
+  },
+  "passar": {
+    "bistro": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 0.8,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2.8,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "enkel": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 1.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 0.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "forsiktig": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 2.3,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2.8,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      }
+    },
+    "halva": {
+      "torget": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 21.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 19.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 19.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "halvbra": {
+      "torget": {
+        "meanMisfits": 0.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 13,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 13.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 15.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "ignorerar": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 21.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 20.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 20.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 21.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "ignorerarUtbildad": {
+      "torget": {
+        "meanMisfits": 0.3,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 13,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 16.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 13.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 19,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "klok": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 1.3,
+        "firstMisfitWeekMedian": 6,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 1.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 0.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      }
+    },
+    "lasare": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 2,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 0.5,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      }
+    },
+    "mentorn": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 1.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 1.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "mentornVinbar": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2.8,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      }
+    },
+    "per": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 2.8,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 4.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 1.8,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      }
+    },
+    "rimlig": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 4.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      }
+    },
+    "slarvig": {
+      "torget": {
+        "meanMisfits": 12,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 15,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 18,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    },
+    "soigne": {
+      "torget": {
+        "meanMisfits": 2.3,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 18.3,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 14.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 2,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 3.5,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      }
+    },
+    "stjarna": {
+      "torget": {
+        "meanMisfits": 0,
+        "firstMisfitWeekMedian": null,
+        "seeds": 4
+      },
+      "kallaren": {
+        "meanMisfits": 0.8,
+        "firstMisfitWeekMedian": 3,
+        "seeds": 4
+      },
+      "kallaren-aw": {
+        "meanMisfits": 2.8,
+        "firstMisfitWeekMedian": 4,
+        "seeds": 4
+      },
+      "salongen": {
+        "meanMisfits": 1,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      },
+      "glashornet": {
+        "meanMisfits": 2.5,
+        "firstMisfitWeekMedian": 2,
+        "seeds": 4
+      }
+    }
+  },
+  "notan": {
+    "1.25": {
+      "torget": {
+        "mentorn": {
+          "cash": 48892,
+          "equity": 2075684,
+          "debt": 168360
+        },
+        "mentornVinbar": {
+          "cash": 37288,
+          "equity": 2148284,
+          "debt": 84180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "kallaren": {
+        "mentorn": {
+          "cash": 102052,
+          "equity": 2082779,
+          "debt": 214405
+        },
+        "mentornVinbar": {
+          "cash": 100465,
+          "equity": 2186445,
+          "debt": 109180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "kallaren-aw": {
+        "mentorn": {
+          "cash": 93025,
+          "equity": 2073751,
+          "debt": 214405
+        },
+        "mentornVinbar": {
+          "cash": 84829,
+          "equity": 2170814,
+          "debt": 109180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "salongen": {
+        "mentorn": {
+          "cash": 76678,
+          "equity": 2037386,
+          "debt": 234405
+        },
+        "mentornVinbar": {
+          "cash": 60694,
+          "equity": 2126658,
+          "debt": 129180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "glashornet": {
+        "mentorn": {
+          "cash": 97203,
+          "equity": 2062924,
+          "debt": 229405
+        },
+        "mentornVinbar": {
+          "cash": 58828,
+          "equity": 2129804,
+          "debt": 124180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      }
+    },
+    "1.35": {
+      "torget": {
+        "mentorn": {
+          "cash": 60524,
+          "equity": 2087316,
+          "debt": 168360
+        },
+        "mentornVinbar": {
+          "cash": 37288,
+          "equity": 2148284,
+          "debt": 84180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "kallaren": {
+        "mentorn": {
+          "cash": 120116,
+          "equity": 2100843,
+          "debt": 214405
+        },
+        "mentornVinbar": {
+          "cash": 100465,
+          "equity": 2186445,
+          "debt": 109180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "kallaren-aw": {
+        "mentorn": {
+          "cash": 112733,
+          "equity": 2093459,
+          "debt": 214405
+        },
+        "mentornVinbar": {
+          "cash": 84829,
+          "equity": 2170814,
+          "debt": 109180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "salongen": {
+        "mentorn": {
+          "cash": 99772,
+          "equity": 2060481,
+          "debt": 234405
+        },
+        "mentornVinbar": {
+          "cash": 60694,
+          "equity": 2126658,
+          "debt": 129180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      },
+      "glashornet": {
+        "mentorn": {
+          "cash": 125348,
+          "equity": 2091069,
+          "debt": 229405
+        },
+        "mentornVinbar": {
+          "cash": 58828,
+          "equity": 2129804,
+          "debt": 124180
+        },
+        "cashNotLower": true,
+        "equityNotLower": false
+      }
+    }
+  },
+  "ranking": {
+    "bistro": {
+      "meanCashEnd": [
+        {
+          "lokal": "salongen",
+          "v": 120771
+        },
+        {
+          "lokal": "kallaren",
+          "v": 116411
+        },
+        {
+          "lokal": "glashornet",
+          "v": 115240
+        },
+        {
+          "lokal": "torget",
+          "v": 101920
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 91325
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2155032
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2145739
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2139249
+        },
+        {
+          "lokal": "salongen",
+          "v": 2102539
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2102013
+        }
+      ]
+    },
+    "enkel": {
+      "meanCashEnd": [
+        {
+          "lokal": "glashornet",
+          "v": 169107
+        },
+        {
+          "lokal": "kallaren",
+          "v": 144842
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 135085
+        },
+        {
+          "lokal": "salongen",
+          "v": 121751
+        },
+        {
+          "lokal": "torget",
+          "v": 92130
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "glashornet",
+          "v": 2133811
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2124534
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2114778
+        },
+        {
+          "lokal": "torget",
+          "v": 2096840
+        },
+        {
+          "lokal": "salongen",
+          "v": 2081429
+        }
+      ]
+    },
+    "forsiktig": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": 108799
+        },
+        {
+          "lokal": "salongen",
+          "v": 108752
+        },
+        {
+          "lokal": "glashornet",
+          "v": 107446
+        },
+        {
+          "lokal": "torget",
+          "v": 99962
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 95176
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2158339
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2154852
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2131636
+        },
+        {
+          "lokal": "salongen",
+          "v": 2095782
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2083693
+        }
+      ]
+    },
+    "halva": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren-aw",
+          "v": -44207
+        },
+        {
+          "lokal": "kallaren",
+          "v": -44238
+        },
+        {
+          "lokal": "salongen",
+          "v": -49273
+        },
+        {
+          "lokal": "torget",
+          "v": -49726
+        },
+        {
+          "lokal": "glashornet",
+          "v": -53526
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2062094
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2042613
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2042582
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2018294
+        },
+        {
+          "lokal": "salongen",
+          "v": 2017547
+        }
+      ]
+    },
+    "halvbra": {
+      "meanCashEnd": [
+        {
+          "lokal": "torget",
+          "v": -25407
+        },
+        {
+          "lokal": "salongen",
+          "v": -29139
+        },
+        {
+          "lokal": "kallaren",
+          "v": -31629
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": -33735
+        },
+        {
+          "lokal": "glashornet",
+          "v": -39541
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2086413
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2055191
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2053085
+        },
+        {
+          "lokal": "salongen",
+          "v": 2037681
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2032279
+        }
+      ]
+    },
+    "ignorerar": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": -47207
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": -47903
+        },
+        {
+          "lokal": "torget",
+          "v": -58978
+        },
+        {
+          "lokal": "glashornet",
+          "v": -60641
+        },
+        {
+          "lokal": "salongen",
+          "v": -62801
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2052842
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2039613
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2038917
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2011179
+        },
+        {
+          "lokal": "salongen",
+          "v": 2004019
+        }
+      ]
+    },
+    "ignorerarUtbildad": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": -8242
+        },
+        {
+          "lokal": "torget",
+          "v": -9633
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": -15263
+        },
+        {
+          "lokal": "salongen",
+          "v": -21551
+        },
+        {
+          "lokal": "glashornet",
+          "v": -45013
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2101853
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2078329
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2071474
+        },
+        {
+          "lokal": "salongen",
+          "v": 2045184
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2026807
+        }
+      ]
+    },
+    "klok": {
+      "meanCashEnd": [
+        {
+          "lokal": "salongen",
+          "v": 116839
+        },
+        {
+          "lokal": "glashornet",
+          "v": 113342
+        },
+        {
+          "lokal": "kallaren",
+          "v": 105177
+        },
+        {
+          "lokal": "torget",
+          "v": 93211
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 84543
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2104219
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2102114
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2091173
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2079063
+        },
+        {
+          "lokal": "salongen",
+          "v": 2077555
+        }
+      ]
+    },
+    "lasare": {
+      "meanCashEnd": [
+        {
+          "lokal": "glashornet",
+          "v": 196655
+        },
+        {
+          "lokal": "salongen",
+          "v": 151442
+        },
+        {
+          "lokal": "kallaren",
+          "v": 112733
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 112733
+        },
+        {
+          "lokal": "torget",
+          "v": 60524
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "glashornet",
+          "v": 2162377
+        },
+        {
+          "lokal": "salongen",
+          "v": 2112053
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2093459
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2093459
+        },
+        {
+          "lokal": "torget",
+          "v": 2087316
+        }
+      ]
+    },
+    "mentorn": {
+      "meanCashEnd": [
+        {
+          "lokal": "glashornet",
+          "v": 125348
+        },
+        {
+          "lokal": "kallaren",
+          "v": 120116
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 112733
+        },
+        {
+          "lokal": "salongen",
+          "v": 99772
+        },
+        {
+          "lokal": "torget",
+          "v": 60524
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "kallaren",
+          "v": 2100843
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2093459
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2091069
+        },
+        {
+          "lokal": "torget",
+          "v": 2087316
+        },
+        {
+          "lokal": "salongen",
+          "v": 2060481
+        }
+      ]
+    },
+    "mentornVinbar": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": 100465
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 84829
+        },
+        {
+          "lokal": "salongen",
+          "v": 60694
+        },
+        {
+          "lokal": "glashornet",
+          "v": 58828
+        },
+        {
+          "lokal": "torget",
+          "v": 37288
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "kallaren",
+          "v": 2186445
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2170814
+        },
+        {
+          "lokal": "torget",
+          "v": 2148284
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2129804
+        },
+        {
+          "lokal": "salongen",
+          "v": 2126658
+        }
+      ]
+    },
+    "per": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": 74087
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 56427
+        },
+        {
+          "lokal": "glashornet",
+          "v": 52286
+        },
+        {
+          "lokal": "salongen",
+          "v": 45975
+        },
+        {
+          "lokal": "torget",
+          "v": 34302
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "kallaren",
+          "v": 2160078
+        },
+        {
+          "lokal": "torget",
+          "v": 2145297
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2142417
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2123263
+        },
+        {
+          "lokal": "salongen",
+          "v": 2111948
+        }
+      ]
+    },
+    "rimlig": {
+      "meanCashEnd": [
+        {
+          "lokal": "kallaren",
+          "v": 68436
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 51227
+        },
+        {
+          "lokal": "salongen",
+          "v": 49596
+        },
+        {
+          "lokal": "glashornet",
+          "v": 46511
+        },
+        {
+          "lokal": "torget",
+          "v": 21797
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "kallaren",
+          "v": 2155095
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2137865
+        },
+        {
+          "lokal": "torget",
+          "v": 2133512
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2118156
+        },
+        {
+          "lokal": "salongen",
+          "v": 2116174
+        }
+      ]
+    },
+    "slarvig": {
+      "meanCashEnd": [
+        {
+          "lokal": "torget",
+          "v": -64970
+        },
+        {
+          "lokal": "glashornet",
+          "v": -88434
+        },
+        {
+          "lokal": "salongen",
+          "v": -88556
+        },
+        {
+          "lokal": "kallaren",
+          "v": -97391
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": -98811
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2046850
+        },
+        {
+          "lokal": "kallaren",
+          "v": 1989429
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 1988009
+        },
+        {
+          "lokal": "glashornet",
+          "v": 1983386
+        },
+        {
+          "lokal": "salongen",
+          "v": 1978264
+        }
+      ]
+    },
+    "soigne": {
+      "meanCashEnd": [
+        {
+          "lokal": "salongen",
+          "v": 489900
+        },
+        {
+          "lokal": "glashornet",
+          "v": 476830
+        },
+        {
+          "lokal": "torget",
+          "v": 450373
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 12196
+        },
+        {
+          "lokal": "kallaren",
+          "v": -218914
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "salongen",
+          "v": 2505686
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2455517
+        },
+        {
+          "lokal": "torget",
+          "v": 2453294
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2041032
+        },
+        {
+          "lokal": "kallaren",
+          "v": 1867906
+        }
+      ]
+    },
+    "stjarna": {
+      "meanCashEnd": [
+        {
+          "lokal": "salongen",
+          "v": 120771
+        },
+        {
+          "lokal": "kallaren",
+          "v": 116411
+        },
+        {
+          "lokal": "glashornet",
+          "v": 115240
+        },
+        {
+          "lokal": "torget",
+          "v": 101920
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 91325
+        }
+      ],
+      "meanEquity": [
+        {
+          "lokal": "torget",
+          "v": 2155032
+        },
+        {
+          "lokal": "kallaren-aw",
+          "v": 2145739
+        },
+        {
+          "lokal": "kallaren",
+          "v": 2139249
+        },
+        {
+          "lokal": "salongen",
+          "v": 2102539
+        },
+        {
+          "lokal": "glashornet",
+          "v": 2102013
+        }
+      ]
+    }
+  },
+  "goal": {
+    "bestPerPlayer": {
+      "bistro": {
+        "meanCashEnd": "salongen",
+        "meanEquity": "torget"
+      },
+      "enkel": {
+        "meanCashEnd": "glashornet",
+        "meanEquity": "glashornet"
+      },
+      "forsiktig": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "torget"
+      },
+      "halva": {
+        "meanCashEnd": "kallaren-aw",
+        "meanEquity": "torget"
+      },
+      "halvbra": {
+        "meanCashEnd": "torget",
+        "meanEquity": "torget"
+      },
+      "ignorerar": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "torget"
+      },
+      "ignorerarUtbildad": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "torget"
+      },
+      "klok": {
+        "meanCashEnd": "salongen",
+        "meanEquity": "torget"
+      },
+      "lasare": {
+        "meanCashEnd": "glashornet",
+        "meanEquity": "glashornet"
+      },
+      "mentorn": {
+        "meanCashEnd": "glashornet",
+        "meanEquity": "kallaren"
+      },
+      "mentornVinbar": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "kallaren"
+      },
+      "per": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "kallaren"
+      },
+      "rimlig": {
+        "meanCashEnd": "kallaren",
+        "meanEquity": "kallaren"
+      },
+      "slarvig": {
+        "meanCashEnd": "torget",
+        "meanEquity": "torget"
+      },
+      "soigne": {
+        "meanCashEnd": "salongen",
+        "meanEquity": "salongen"
+      },
+      "stjarna": {
+        "meanCashEnd": "salongen",
+        "meanEquity": "torget"
+      }
+    },
+    "slarvigBestTorget": {
+      "cash": true,
+      "equity": true
+    },
+    "lasareBestNotTorget": {
+      "cash": true,
+      "equity": true
+    },
+    "noPremisesBestForAll": {
+      "cash": true,
+      "equity": true
+    },
+    "bistroNeverLowerEquity": {
+      "1.25": false,
+      "1.35": false
+    },
+    "bistroNeverLowerCash": {
+      "1.25": true,
+      "1.35": true
+    }
+  }
+}

@@ -550,6 +550,23 @@ export const STRINGS = {
   // ORDER 334 B — stamgästerna på Magasinsgatan i kvällens resultat.
   // ORDER 339 C — ett halvtomt rum i kvällens resultat.
   'result.emptyRoom': { sv: 'Rummet kändes tomt: i snitt var {pct} % av platserna upptagna, och stämningen sjönk.', en: 'The room felt empty: on average {pct} % of the seats were taken, and the mood fell.' },
+  // ORDER 341 C — flytta krogen under säsongen (samma lokalval som vid övertagandet) och varför lokalen inte passar.
+  'move.label': { sv: 'Lokalen', en: 'The premises' },
+  'move.here': { sv: 'Krogen står i {name}.', en: 'The place is in {name}.' },
+  'move.open': { sv: 'Flytta krogen', en: 'Move the place' },
+  'move.confirm': { sv: 'Flytta hit', en: 'Move here' },
+  'move.cancel': { sv: 'Avbryt', en: 'Cancel' },
+  'move.note': { sv: 'Flytten görs i dag, före kvällen. Inredningen betalas som vid övertagandet.', en: 'The move happens today, before the evening. The fitting out is paid as at the takeover.' },
+  'move.moved': { sv: 'Krogen flyttade hit i dag.', en: 'The place moved here today.' },
+  'misfit.group.student': { sv: 'Studenterna', en: 'The students' },
+  'misfit.group.middle': { sv: 'Gästerna med vanlig plånbok', en: 'The guests with an ordinary wallet' },
+  'misfit.group.high': { sv: 'Gästerna med stor plånbok', en: 'The guests with a big wallet' },
+  'misfit.price': { sv: '{group} tyckte notan var för hög: {pct} % valde dig.', en: '{group} thought the bill was too high: {pct} % chose you.' },
+  'misfit.stars': { sv: '{group} gick dit ryktet var bättre: {pct} % valde dig.', en: '{group} went where the reputation was better: {pct} % chose you.' },
+  'misfit.taste': { sv: '{group} ville ha annan mat än din: {pct} % valde dig.', en: '{group} wanted other food than yours: {pct} % chose you.' },
+  'misfit.medals': { sv: '{group} frågade efter fler medaljer: {pct} % valde dig.', en: '{group} asked for more medals: {pct} % chose you.' },
+  'misfit.whole': { sv: '{group} tyckte inte att rätten, vinet och servicen höll: {pct} % valde dig.', en: '{group} did not think the food, the wine and the service held up: {pct} % chose you.' },
+  'misfit.hint': { sv: 'Lokalen passar inte kvarterets gäster. Du kan flytta krogen på morgonen.', en: "The premises do not suit the quarter's guests. You can move the place in the morning." },
   // ORDER 340 B — bistrons högre nota syns på menyn om morgonen och i kvällens resultat.
   'buy.bistroPrices': { sv: 'Bistrons priser: allt säljs för {pct} % mer än i vinbaren.', en: "The bistro's prices: everything sells for {pct} % more than in the wine bar." },
   'result.bistroBill': { sv: 'Notan i bistron var {pct} % högre än i vinbaren.', en: 'The bill in the bistro was {pct} % higher than in the wine bar.' },

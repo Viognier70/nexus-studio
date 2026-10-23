@@ -198,9 +198,12 @@ export function takeOffer(state: SimulationState, premises?: PremisesId): Simula
     const loan = state.economy.loan;
     next.economy = {
       ...state.economy,
+      // ORDER 341 B (Anders 2026-10-23: "Bistrons ombyggnad betalas av över längre tid än säsongen") — ombyggnaden är
+      // lånets långa del: räntan och amorteringen över LADDER.refitPaybackWeeks (economy.ts dailyInterestSek, settleWeek).
       loan: loan
-        ? { ...loan, originalSek: loan.originalSek + offer.loanSek, principalSek: loan.principalSek + offer.loanSek }
-        : { originalSek: offer.loanSek, principalSek: offer.loanSek, weeksLeft: LOAN.amortisationWeeks }
+        ? { ...loan, originalSek: loan.originalSek + offer.loanSek, principalSek: loan.principalSek + offer.loanSek,
+            longOriginalSek: (loan.longOriginalSek ?? 0) + offer.loanSek, longPrincipalSek: (loan.longPrincipalSek ?? 0) + offer.loanSek, longWeeksLeft: LADDER.refitPaybackWeeks }
+        : { originalSek: offer.loanSek, principalSek: offer.loanSek, weeksLeft: LOAN.amortisationWeeks, longOriginalSek: offer.loanSek, longPrincipalSek: offer.loanSek, longWeeksLeft: LADDER.refitPaybackWeeks }
     };
     // Dagens resultat räknar inte insatsen (på kvällen är resultatet redan räknat).
     if (state.day.period === 'morning') next.day = { ...next.day, cashAtDayStart: (state.day.cashAtDayStart ?? state.cash) - offer.depositSek };
@@ -216,6 +219,24 @@ export function takeOffer(state: SimulationState, premises?: PremisesId): Simula
       refit: rebuild ? { fromDay, untilDay: fromDay + LADDER.refitDays - 1 } : null
     }
   };
+}
+
+/** ORDER 341 C (Anders 2026-10-23: "Flytta igen") — kan krogen flyttas till lokalen i dag? På morgonen, för krogen i en
+ *  lokal (vinbaren och bistron, inte vagnen), till en annan lokal än den den står i, och inte under ombyggnaden. */
+export function canMovePremises(state: SimulationState, premises: PremisesId): 'ok' | 'notMorning' | 'noPremises' | 'same' | 'refit' {
+  if (state.day.period !== 'morning') return 'notMorning';
+  if (state.economy.businessClass !== 'vinbar') return 'noPremises';
+  if ((state.economy.premises ?? 'torget') === premises) return 'same';
+  if (refitClosedToday(state)) return 'refit';
+  return 'ok';
+}
+
+/** ORDER 341 C — flytten under säsongen: lokalen byts i dag och inredningen betalas som vid övertagandet (payFitOut).
+ *  Stamgästerna följer med krogen. economy.moves räknar flyttarna. */
+export function movePremises(state: SimulationState, premises: PremisesId): SimulationState {
+  if (canMovePremises(state, premises) !== 'ok') return state;
+  const moved = { ...state, economy: { ...state.economy, premises, moves: (state.economy.moves ?? 0) + 1, movedOnDay: state.day.dayNumber } };
+  return payFitOut(moved, premises);
 }
 
 /** ORDER 340 A — inredningen för lokalen (0 vid Torget). */
@@ -242,7 +263,8 @@ function payFitOut(state: SimulationState, premises: PremisesId): SimulationStat
       loan: loan
         ? { ...loan, originalSek: loan.originalSek + sek, principalSek: loan.principalSek + sek }
         : { originalSek: sek, principalSek: sek, weeksLeft: LOAN.amortisationWeeks },
-      fitOutSek: sek
+      // ORDER 341 C — med flyttarna: all inredning som lagts på lånet.
+      fitOutSek: (state.economy.fitOutSek ?? 0) + sek
     }
   };
 }

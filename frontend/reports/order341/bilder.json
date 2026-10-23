@@ -1,0 +1,30 @@
+{
+  "definition": "ORDER 341 C i produktionsbygget. morning: lokalen före och efter flytten (premises-move data-premises), inredningen för lokalen (data-fitout) och kortets text; bilderna flytt-val.png och flytt-morgon.png. room: rummet i den nya lokalen vid Z (flytt-krogen.png). evening: kvällens skärmar, raden överst om varför lokalen inte passar (result-misfit: group, reason, share = andelen av gruppen som valde spelaren i %), raderna om vart gästerna gick (result-where), bild flytt-resultat.png. errors = sidans fel.",
+  "at": "2026-10-23T16:21:46.285Z",
+  "build": "produktion (vite build + preview)",
+  "till": "glashornet",
+  "morning": {
+    "before": "torget",
+    "after": "glashornet",
+    "fitOut": "40000",
+    "afterText": "LokalenKrogen står i Flygeln. Krogen flyttade hit i dag.Flytta krogen→"
+  },
+  "room": {
+    "clock": "20.10",
+    "level": "room"
+  },
+  "evening": {
+    "sequence": [
+      "S1",
+      "transfer",
+      "R1"
+    ],
+    "misfit": null,
+    "where": [
+      "Studenter: 77 % valde Pizzeria Grytan, där var notan lägre. 7 % valde dig.",
+      "Medelinkomst: 56 % valde Torgkrogen, de frågade efter medaljer. 23 % valde dig.",
+      "Höginkomst: 74 % valde Hotellets matsal, de frågade efter medaljer. 12 % valde dig."
+    ]
+  },
+  "errors": []
+}

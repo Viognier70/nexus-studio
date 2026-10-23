@@ -35,6 +35,8 @@ import { AFTER_WORK, TASTING } from '../../../sim/balance';
 import { conceptTonight } from '../../simulation/guestTypes';
 import { staffKnows } from '../../../sim/staffCondition';
 import { depositSek, purchaseLoanSek } from '../../../sim/ladder';
+import { computeValuation } from '../../simulation/valuation';
+import { premisesMisfit } from '../../../sim/village';
 
 type PlayerId = 'mentorn' | 'klok' | 'per' | 'stjarna' | 'rimlig' | 'halva' | 'halvbra' | 'slarvig' | 'enkel' | 'bistro' | 'soigne' | 'ignorerar' | 'ignorerarUtbildad' | 'forsiktig' | 'lasare' | 'mentornVinbar';
 // ORDER 314 — "ignorerar" svarar aldrig (personalen tar över); den
@@ -178,6 +180,10 @@ const TRUCK_SPOT = (process.env.KARNAN_TRUCK_SPOT ?? null) as TruckSpotId | null
 // spelaren väljer i erbjudandet. Utan den Torget som förut.
 const PREMISES_ROW = (process.env.KARNAN_PREMISES ?? null) as PremisesId | null;
 const TAKEOVER_WEEK = process.env.KARNAN_TAKEOVER_WEEK ? Number(process.env.KARNAN_TAKEOVER_WEEK) : null;
+// ORDER 341 C — KARNAN_MOVE_AFTER=3 KARNAN_MOVE_TO=torget: spelaren flyttar krogen (MOVE_PREMISES) morgonen efter så
+// många kvällar i rad där kvällens resultat sa att lokalen inte passar (sim/village.ts premisesMisfit).
+const MOVE_AFTER = process.env.KARNAN_MOVE_AFTER ? Number(process.env.KARNAN_MOVE_AFTER) : null;
+const MOVE_TO = (process.env.KARNAN_MOVE_TO ?? 'torget') as PremisesId;
 // Från den här veckan räknas platsen i byn (efter stegen i foodtrucken och vinbaren).
 const TOP_FROM_WEEK = 4;
 
@@ -202,6 +208,9 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
   const truckEvenings: { week: number; weekday: string; spot: TruckSpotId; district: string; revenueSek: number; feeSek: number; night: number; regulars: number }[] = [];
   // ORDER 334 A — morgnarna med AW i källaren.
   let afterWorks = 0;
+  // ORDER 341 C — kvällarna där kvällens resultat sa att lokalen inte passar, den första veckan, i rad, och flyttarna.
+  let misfits = 0, misfitRow = 0, firstMisfitWeek: number | null = null;
+  const moves: { week: number; to: PremisesId }[] = [];
   for (let d = 0; d < weeks * 7; d++) {
     const cal = calendarFor(s.day.dayNumber);
     if (TRUCK_SPOT && s.economy.businessClass === 'foodtruck' && cal.isServiceDay) {
@@ -215,7 +224,17 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
     }
     const truckTonight = s.economy.businessClass === 'foodtruck' && cal.isServiceDay ? playerTruckSpotOf(s) : null;
     const revenueBefore = s.revenue;
-    const plan = withAfterWork(s, withTasting(s, { ...PLANS[player](s), ...(PREMISES_ROW ? { premises: PREMISES_ROW } : {}) }));
+    const base = { ...PLANS[player](s), ...(PREMISES_ROW ? { premises: PREMISES_ROW } : {}) };
+    const moveNow = MOVE_AFTER !== null && misfitRow >= MOVE_AFTER && s.economy.businessClass === 'vinbar' && s.economy.premises !== MOVE_TO;
+    const plan0: MorningPlan = {
+      ...base,
+      ...(moveNow ? { actions: (x: SimulationState) => [{ type: 'MOVE_PREMISES' as const, premises: MOVE_TO }, ...(typeof base.actions === 'function' ? base.actions(x) : base.actions ?? [])] } : {}),
+      onEvening: (x) => {
+        if (premisesMisfit(x)) { misfits++; misfitRow++; if (firstMisfitWeek === null) firstMisfitWeek = calendarFor(x.day.dayNumber).week; } else misfitRow = 0;
+      }
+    };
+    if (moveNow) { moves.push({ week: cal.week, to: MOVE_TO }); misfitRow = 0; }
+    const plan = withAfterWork(s, withTasting(s, plan0));
     if (plan.activities?.includes(TASTING.activityId)) tastings++;
     if (plan.activities?.includes(AFTER_WORK.activityId)) afterWorks++;
     // ORDER 334 B — kvällen i ordningen på platsen och stamgästerna (sim/districts.ts), före dagen.
@@ -261,7 +280,12 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
   const reached = s.ladder?.reachedOnDay ?? {};
   const weekOf = (d: number | undefined) => (d === undefined ? null : calendarFor(d).absoluteWeek);
   const ladderWeeks = { vinbar: weekOf(reached.vinbar), bistro: weekOf(reached.bistro), step: s.ladder?.step ?? s.economy.businessClass };
-  return { villageRanks, ladderWeeks, startCash, weeks: out, mornings, closedWeek: s.economy.risk?.closedWeek ?? null, renegotiated: !!s.economy.risk?.renegotiated, owned: s.shop?.owned ?? [], star: !!s.star?.held, starWeek, goldWeek, starWeeks, tastings, afterWorks, truckEvenings, following: s.economy.followingRegulars ?? 0 };
+  // ORDER 341 A — eget kapital vid säsongens slut: kassan och verksamhetens värde enligt valuation.ts (computeValuation,
+  // förvalt T2; i kSEK, här kronor). Värdet är redan materiellt + goodwill − skulden, så eget kapital = kassan + värdet.
+  // Delarna sparas var för sig: tangible, goodwill, debt (lånet), value.
+  const v = computeValuation(s);
+  const equity = { cash: Math.round(s.cash), tangible: Math.round(v.tangible * 1000), goodwill: Math.round(v.goodwill * 1000), debt: Math.round(v.debt * 1000), value: Math.round(v.value * 1000), equity: Math.round(s.cash + v.value * 1000) };
+  return { misfits, firstMisfitWeek, moves, equity, villageRanks, ladderWeeks, startCash, weeks: out, mornings, closedWeek: s.economy.risk?.closedWeek ?? null, renegotiated: !!s.economy.risk?.renegotiated, owned: s.shop?.owned ?? [], star: !!s.star?.held, starWeek, goldWeek, starWeeks, tastings, afterWorks, truckEvenings, following: s.economy.followingRegulars ?? 0 };
 }
 
 describe.skipIf(!process.env.KARNAN_SEEDS)('ORDER 296 — kärnans tal', () => {
@@ -300,6 +324,14 @@ describe.skipIf(!process.env.KARNAN_SEEDS)('ORDER 296 — kärnans tal', () => {
         renegotiated: runs.filter((r) => r.renegotiated).length,
         lowestCash: Math.min(...runs.flatMap((r) => r.weeks.map((w) => w.cashEnd))),
         meanCashEnd: mean(runs.map((r) => r.weeks[r.weeks.length - 1]?.cashEnd ?? r.startCash)),
+        // ORDER 341 A — eget kapital vid säsongens slut och delarna (kronor, medel över fröna).
+        meanEquity: mean(runs.map((r) => r.equity.equity)),
+        // ORDER 341 C — kvällarna där lokalen inte passade, den första veckan (median), och flyttarna.
+        meanMisfits: Math.round((runs.reduce((a, r) => a + r.misfits, 0) / runs.length) * 10) / 10,
+        firstMisfitWeeks: runs.map((r) => r.firstMisfitWeek as number | null).filter((w): w is number => w !== null),
+        moved: runs.filter((r) => r.moves.length > 0).length,
+        moveWeeks: runs.map((r) => r.moves[0]?.week ?? null).filter((w): w is number => w !== null),
+        meanEquityParts: { cash: mean(runs.map((r) => r.equity.cash)), tangible: mean(runs.map((r) => r.equity.tangible)), goodwill: mean(runs.map((r) => r.equity.goodwill)), debt: mean(runs.map((r) => r.equity.debt)), value: mean(runs.map((r) => r.equity.value)) },
         targetHitShare: Math.round((runs.flatMap((r) => r.weeks).filter((w) => w.targetHit).length / Math.max(1, runs.flatMap((r) => r.weeks).length)) * 100) / 100,
         meanTastings: Math.round((runs.reduce((a, r) => a + r.tastings, 0) / runs.length) * 10) / 10,
         meanAfterWorks: Math.round((runs.reduce((a, r) => a + r.afterWorks, 0) / runs.length) * 10) / 10,

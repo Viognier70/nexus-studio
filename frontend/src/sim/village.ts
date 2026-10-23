@@ -31,7 +31,7 @@
 
 import { districtSpec, playerDistrictOf, playerQuality, qualityWeight, PLAYER_DISTRICT, type DistrictId } from './districts';
 import { refitClosedToday } from './ladderStep';
-import { BUSINESS_CLASSES, CONSEQUENCES, DISTRICTS, MARKET, RUSH, VILLAGE, type Weekday } from './balance';
+import { BUSINESS_CLASSES, CONSEQUENCES, DISTRICTS, MARKET, PREMISES_MOVE, RUSH, VILLAGE, type Weekday } from './balance';
 import { calendarFor } from './calendar';
 import { hashKey, signedKey } from '../strategic/util/hash';
 import type { SimulationState } from '../strategic/types';
@@ -308,6 +308,22 @@ export function whereGuestsWent(state: SimulationState): { district: DistrictId;
     });
   }
   return { district: d, rows };
+}
+
+/** ORDER 341 C — lokalen passar inte i kväll: kvällen gick med förlust (day.transfer.resultSek, kvällens pengar i
+ *  resultatet), och kvarterets största gästgrupp valde en annan krog och spelaren mindre än
+ *  PREMISES_MOVE.misfitShareBelow av gången. Gruppen och skälet (whereGuestsWent), annars null. Inte vagnen.
+ *  Utan förlusten kom raden nästan varje kväll i källaren, också för dem som tjänade mest där (reports/order341/lokaler
+ *  meanMisfits), och med det tomma rummet som villkor 15–32 kvällar (reports/order341/passar-tomt). */
+export function premisesMisfit(state: SimulationState): GuestChoiceRow | null {
+  const cls = state.economy?.businessClass;
+  if (!cls || cls === 'foodtruck') return null;
+  const tr = state.day.transfer;
+  if (!tr || tr.dayNumber !== state.day.dayNumber || tr.resultSek >= 0) return null;
+  const { rows } = whereGuestsWent(state);
+  if (rows.length === 0) return null;
+  const main = rows.reduce((a, b) => (b.mix > a.mix ? b : a));
+  return main.topId !== PLAYER_VENUE && main.playerShare < PREMISES_MOVE.misfitShareBelow ? main : null;
 }
 
 // Kvällens ankomster ur byns pool: alla utom bussens turister.

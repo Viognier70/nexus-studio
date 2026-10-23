@@ -588,7 +588,10 @@ export const PREMISES_MOVE = {
   fitOutSek: { torget: 0, kallaren: 25000, salongen: 45000, glashornet: 40000 } as Record<PremisesId, number>,
   fitOutPayment: 'loan' as 'loan' | 'cash',
   walkIns: 6,
-  marketDayK: 2
+  marketDayK: 2,
+  // ORDER 341 C (Anders 2026-10-23: "Kvällens resultat ska tidigt visa varför en lokal inte passar") — kvällens resultat
+  // säger varför när kvarterets största gästgrupp valde spelaren mindre än så här ofta (sim/village.ts premisesMisfit).
+  misfitShareBelow: 0.25
 };
 
 // ORDER 265 (F8) — klassernas normala veckointäkt och startlån.
@@ -1156,8 +1159,9 @@ export const LADDER = {
     // Bistron: maten i centrum. Notan och lönerna högre än i vinbaren, och
     // priset (insatsen och lånet) räknas på en större veckointäkt.
     // ORDER 340 B (Anders 2026-10-23: "Bistrosteget får aldrig sänka resultatet för den starka spelaren") — notan 1,35
-    // (förut 1,15): med 1,15 gav bistron mentorn mindre än vinbaren i fyra lokaler av fem, eftersom insatsen, ombyggnaden
-    // på lånet och de tre stängda dagarna inte vägdes upp (reports/order340/kal1.json, kal2-bill/).
+    // (förut 1,15): med 1,15 gav bistron mentorn mindre än vinbaren i fyra lokaler av fem (reports/order340/kal1.json,
+    // kal2-bill/). ORDER 341 B — prövades med 1,25 och ombyggnaden över LADDER.refitPaybackWeeks: bistrosteget sänkte
+    // då mentorns egna kapital i alla fem lokalerna (reports/order341/notan.json), så notan står kvar på 1,35.
     bistro: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, rebuildsFrom: 'vinbar', starsPossible: true, billFactor: 1.35, wageFactor: 1.08, revenueFactor: 1.25 }
   },
   // Kraven för steget: kassan vid dagens slut, byns rykte (0–1, 50 av 100 =
@@ -1175,7 +1179,11 @@ export const LADDER = {
   // ORDER 315b del 2 — Designs D7 (ownerOffer.ts, bistroRefit.ts): bistron är
   // stängd så här många dagar medan vinbaren byggs om, från dagen efter "Ta
   // över". Anders 2026-10-07: tre dagar, och erbjudandekortet säger det i förväg.
-  refitDays: 3
+  refitDays: 3,
+  // ORDER 341 B (Anders 2026-10-23) — bistrons ombyggnad betalas av över så många veckor, längre än säsongens åtta
+  // (sim/economy.ts dailyInterestSek, settleWeek). Med RISK.amortiseDuringSeason av betalas under säsongen bara
+  // räntan, och den sprids nu över de här veckorna.
+  refitPaybackWeeks: 24
 } as const;
 
 // ORDER 315b — foodtrucken, svensk grill (Anders 2026-10-07, BESLUT del 2;

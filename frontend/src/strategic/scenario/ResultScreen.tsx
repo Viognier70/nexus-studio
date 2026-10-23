@@ -25,7 +25,7 @@ import { calendarFor } from '../../sim/calendar';
 import { GAME_MINUTES_PER_SIM_SECOND, INCIDENTS, SITTING, CLOCK, SUSTAINABILITY_LEVELS } from '../../sim/balance';
 import { WARM } from '../../ui/theme/nexusTheme.warm';
 import { eveningGuests } from '../simulation/guestTypes';
-import { whereGuestsWent, PLAYER_VENUE } from '../../sim/village';
+import { premisesMisfit, whereGuestsWent, PLAYER_VENUE } from '../../sim/village';
 import { playerTruckSpotOf, TRUCK_SPOTS } from '../../sim/districts';
 import { t as tt, type StringKey } from '../../content/nexusStrings';
 import type { SimulationState } from '../types';
@@ -104,6 +104,24 @@ export function EmptyRoomLine({ sim }: { sim: SimulationState }) {
       <p className="nx-small" data-testid="result-empty-room" data-occupancy={pct} style={{ margin: 0 }}>
         {tt(lang, 'result.emptyRoom', { pct })}
       </p>
+    </div>
+  );
+}
+
+// ORDER 341 C (Anders 2026-10-23: "Kvällens resultat ska tidigt visa varför en lokal inte passar") — överst i
+// resultatet när kvarterets största gästgrupp valde någon annan (sim/village.ts premisesMisfit), med skälet och att
+// krogen kan flyttas på morgonen (business/PremisesMove.tsx).
+export function PremisesMisfitLine({ sim }: { sim: SimulationState }) {
+  const lang = useLanguage();
+  const m = premisesMisfit(sim);
+  if (!m) return null;
+  const reason = m.reason === 'quality' ? m.quality : m.reason;
+  return (
+    <div className="nx-result-misfit" data-testid="result-misfit" data-group={m.type} data-reason={reason} data-share={Math.round(m.playerShare * 100)} style={{ marginTop: 'calc(8 * var(--nx-u))' }}>
+      <p className="nx-body" style={{ margin: 0, fontWeight: 700 }}>
+        {tt(lang, `misfit.${reason}` as StringKey, { group: tt(lang, `misfit.group.${m.type}` as StringKey), pct: Math.round(m.playerShare * 100) })}
+      </p>
+      <p className="nx-small" style={{ margin: 0 }}>{tt(lang, 'misfit.hint')}</p>
     </div>
   );
 }
@@ -240,6 +258,8 @@ export function ResultScreen({ sim, onContinue }: { sim: SimulationState; onCont
             <div className="nx-label">{t.kicker(day)}</div>
             <h1 className="nx-heading" style={{ margin: 0 }}>{t.title}</h1>
             <div className="nx-small nx-muted">{t.stream}</div>
+            {/* ORDER 341 C — överst: varför lokalen inte passar (kvarterets största gästgrupp valde någon annan). */}
+            <PremisesMisfitLine sim={sim} />
             {/* ORDER 290 — kvällens pyramider: en per raket, fyllda med klarade steg. */}
             {events.some((e) => e.kind === 'rocket') && (
               <div className="nx-result-pyramids" data-testid="result-pyramids">
