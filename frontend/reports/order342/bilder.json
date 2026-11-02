@@ -1,0 +1,68 @@
+{
+  "definition": "ORDER 342 C i produktionsbygget. saves.<namn>: sparfilen reports/order342/save-lokalen-<namn>.json laddad från startskärmen; day = dagen, premises = lokalen (premises-move data-premises), saveStreak/saveRent = sparfilens economy.misfitStreak och economy.rentUncovered. evening: kvällens skärmar till resultatet (R1), raden överst om varför lokalen inte passar (result-misfit: cause = rent eller streak, evenings = kvällarna i rad, group, reason, share = andelen av gruppen som valde spelaren i %, text). Bilden <namn>-resultat.png. errors = sidans fel.",
+  "at": "2026-11-02T16:40:15.832Z",
+  "build": "produktion (vite build + preview)",
+  "saves": {
+    "rad": {
+      "day": 18,
+      "premises": "kallaren",
+      "saveStreak": {
+        "type": "student",
+        "evenings": 2,
+        "dayNumber": 17,
+        "premises": "kallaren"
+      },
+      "saveRent": null,
+      "evening": {
+        "clock": "23.40",
+        "sequence": [
+          "S1",
+          "transfer",
+          "R1"
+        ],
+        "misfit": {
+          "text": "Studenterna valde en annan krog 3 kvällar i rad.Studenterna ville ha annan mat än din: 8 % valde dig.Lokalen passar inte kvarterets gäster. Du kan flytta krogen på morgonen.",
+          "cause": "streak",
+          "evenings": "3",
+          "group": "student",
+          "reason": "taste",
+          "share": "8"
+        }
+      },
+      "errors": []
+    },
+    "hyran": {
+      "day": 36,
+      "premises": "kallaren",
+      "saveStreak": {
+        "type": "student",
+        "evenings": 17,
+        "dayNumber": 34,
+        "premises": "kallaren"
+      },
+      "saveRent": {
+        "week": 5,
+        "eveningsSek": 286,
+        "rentSek": 9409,
+        "premises": "kallaren"
+      },
+      "evening": {
+        "clock": "23.40",
+        "sequence": [
+          "S1",
+          "transfer",
+          "R1"
+        ],
+        "misfit": {
+          "text": "Förra veckan gav kvällarna 286 kr, och hyran var 9 409 kr.Lokalen passar inte kvarterets gäster. Du kan flytta krogen på morgonen.",
+          "cause": "rent",
+          "evenings": "0",
+          "group": "",
+          "reason": "",
+          "share": ""
+        }
+      },
+      "errors": []
+    }
+  }
+}

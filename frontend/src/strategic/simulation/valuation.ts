@@ -24,16 +24,27 @@
 // data lives here so the panel can compute value even in the
 // grandfathered case.
 
+// ORDER 342 A (Anders 2026-11-02: "värderingen räknar det spelaren bygger") — det materiella värdet, nivån och
+// goodwill räknas ur det spelaren byggt och tjänat, utan ORDER 049:s konstanta lokalvärde (T2: 1 680 + 504 kSEK),
+// som var lika för alla och gömde skillnaderna. Talen står i balance.ts VALUATION. Skalan är kSEK som förut.
+//   value = tangible + level + goodwill − debt
+// ORDER 049:s gate 2 och 3 (kvaliteten och ryktet som faktorer) ersätts av andelen som följer med verksamheten
+// (ryktet, stamgästerna, bokningarna); gate 1 (multipeln 3), gate 6 (goodwill inte under 0) och gate 7 (skulden)
+// står kvar.
+
 import type { SimulationState } from '../types';
 import { TOTAL_SEATS } from '../business/interiorLayout';
+import { DOWNGRADE, EQUIPMENT, EVENING_ECONOMY, PREMISES_MOVE, VALUATION, WEEK } from '../../sim/balance';
+import { startLoanSek, weeklyRentSek } from '../../sim/economy';
+import { playerPremisesOf, truckRegularsTonight } from '../../sim/districts';
 
 // -------- tier constants ------------------------------------------------
 
 export type LoanTier = 'T0' | 'T1' | 'T2' | 'T3';
 
 interface TierData {
-  ceiling: number;         // kSEK — bank ceiling (also used as premises baseline anchor)
-  fitoutPct: number;       // fitout as fraction of premises baseline
+  ceiling: number;         // kSEK — bank ceiling (ORDER 049)
+  fitoutPct: number;       // fitout as fraction of premises baseline (ORDER 049, används inte längre i värderingen)
   label: string;           // player-facing (foodtruck / bistro / restaurang / historisk sittning)
 }
 
@@ -44,20 +55,21 @@ export const TIER_DATA: Record<LoanTier, TierData> = {
   T3: { ceiling: 5500, fitoutPct: 0.25, label: 'Historic dining room'    }
 };
 
-const PREMISES_BASELINE_FRACTION = 0.70;
-const INVENTORY_KSEK = { grund: 5, utvald: 12, premium: 25 } as const;
-
-const BASE_MULTIPLIER = 3.0;
 const ROLLING_WINDOW_DAYS = 14;
+
+/** ORDER 342 A — nivån: T0 vagnen, T1 vinbaren och bistron; null utan verksamhet. */
+export function valuationTier(state: SimulationState): LoanTier | null {
+  const cls = state.economy?.businessClass;
+  if (!cls) return null;
+  return cls === 'foodtruck' ? 'T0' : 'T1';
+}
 
 // -------- pieces -------------------------------------------------------
 
-function premisesBaseline(tier: LoanTier): number {
-  return TIER_DATA[tier].ceiling * PREMISES_BASELINE_FRACTION;
-}
-
-function fitoutValue(tier: LoanTier): number {
-  return premisesBaseline(tier) * TIER_DATA[tier].fitoutPct;
+// Rak avskrivning över VALUATION.depreciationWeeks från dagen tillgången kom till (kr).
+function bookValueSek(costSek: number, fromDay: number, today: number): number {
+  const weeks = Math.max(0, today - fromDay) / WEEK.daysPerWeek;
+  return costSek * Math.max(0, 1 - weeks / VALUATION.depreciationWeeks);
 }
 
 // Sum of remaining-contract buyout across non-agency team members.
@@ -71,100 +83,115 @@ function teamBuyoutLiability(state: SimulationState): number {
     const remaining = Math.max(0, m.contractEndsDay - today);
     sum += remaining * m.dailyCost;
   }
-  // Convert from raw kr to kSEK-scale to match the tier ceilings.
+  // Convert from raw kr to kSEK-scale.
   return sum / 1000;
 }
 
-// Monthly net run rate = mean daily net over the rolling window × 30.
-// Uses the lunch + dinner rolling arrays as the revenue signal; cost
-// comes from state.cost delta. When fewer than N days accumulated,
-// uses whatever is there — early ventures are tangible-heavy, as they
-// should be.
-function monthlyNetRunRate(state: SimulationState): number {
-  const lunches = state.serviceRevenueRolling.lunch;
-  const dinners = state.serviceRevenueRolling.dinner;
-  const days = Math.max(lunches.length, dinners.length);
-  if (days === 0) return 0;
-  // Sum of (lunch + dinner) revenues per day.
-  let revSum = 0;
-  for (let i = 0; i < days; i++) {
-    revSum += (lunches[i] ?? 0) + (dinners[i] ?? 0);
+export interface TangibleParts {
+  inventory: number;  // inventarierna efter avskrivning (kSEK)
+  equipment: number;  // utrustningen efter avskrivning
+  fitOut: number;     // lokalens inredning efter avskrivning
+  refit: number;      // bistrons ombyggnad efter avskrivning
+  buyout: number;     // lagets kontrakt (skuld till en köpare)
+}
+
+function tangibleParts(state: SimulationState): TangibleParts {
+  const cls = state.economy?.businessClass ?? null;
+  const today = state.day.dayNumber;
+  const reached = state.ladder?.reachedOnDay ?? {};
+  const buyout = teamBuyoutLiability(state);
+  if (!cls) return { inventory: 0, equipment: 0, fitOut: 0, refit: 0, buyout };
+  // Inventarierna: klassens del av startlånet, från dagen klassen togs över (vagnen eller vinbaren).
+  const since = (cls === 'foodtruck' ? reached.foodtruck : reached.vinbar) ?? 1;
+  const inventory = bookValueSek(startLoanSek(cls) * DOWNGRADE.inventoryShareOfStartLoan, since, today);
+  // Utrustningen: köppriset, från köpdagen. Vagnens (truck) räknas i vagnen, krogens i krogen.
+  const spec = EQUIPMENT as unknown as Record<string, { priceSek: number; truck?: boolean }>;
+  const bought = state.equipmentBoughtOnDay ?? {};
+  let equipment = 0;
+  for (const id of state.equipment ?? []) {
+    const e = spec[id];
+    if (!e || !!e.truck !== (cls === 'foodtruck')) continue;
+    equipment += bookValueSek(e.priceSek, bought[id] ?? 1, today);
   }
-  // Cost per day approximation: state.cost / state.day.dayNumber.
-  // Not perfect but robust to the current sim's lack of per-day cost
-  // arrays. Interest is included in state.cost via the reducer tick.
-  const costPerDay = state.day.dayNumber > 0 ? state.cost / state.day.dayNumber : 0;
-  const meanRev = revSum / days;
-  const dailyNet = meanRev - costPerDay;
-  return Math.max(0, dailyNet * 30);   // gate 6: floored at 0
+  // Inredningen i lokalen krogen står i (Torget 0), från flytten eller övertagandet.
+  const premises = playerPremisesOf(state);
+  const fitOut = cls === 'foodtruck' ? 0 : bookValueSek(PREMISES_MOVE.fitOutSek[premises] ?? 0, state.economy.movedOnDay ?? since, today);
+  // Bistrons ombyggnad: lånets långa del (sim/ladder.ts takeOffer), från dagen bistron togs över.
+  const refit = reached.bistro !== undefined && state.ladder?.step === 'bistro' ? bookValueSek(state.economy.loan?.longOriginalSek ?? 0, reached.bistro, today) : 0;
+  return { inventory: inventory / 1000, equipment: equipment / 1000, fitOut: fitOut / 1000, refit: refit / 1000, buyout };
 }
 
-function qualityFactor(state: SimulationState): number {
-  // Gate 2: WEAKEST LINK, not mean. A single weak area caps goodwill.
-  const weakest = Math.min(state.qualityFood, state.qualityDrink, state.qualityService);
-  return 0.5 + 0.5 * weakest;   // range [0.5, 1.0]
+// Nivån: startlånets andra del (lokalen), utan avskrivning.
+function levelValue(state: SimulationState): number {
+  const cls = state.economy?.businessClass;
+  if (!cls) return 0;
+  return (startLoanSek(cls) * (1 - DOWNGRADE.inventoryShareOfStartLoan)) / 1000;
 }
 
-function reputationFactor(state: SimulationState): number {
-  return 0.5 + state.reputation;   // range [0.5, 1.5]
+export interface GoodwillParts {
+  weeklyEarningsSek: number;  // veckans resultat efter hyran (kr), före golvet
+  reputation: number;         // ryktets andel (0–1)
+  regulars: number;           // stamgästernas andel av kvällens gäster
+  bookings: number;           // bokningarnas andel av kvällens gäster
+  share: number;              // summan, högst VALUATION.transferShareMax
+}
+
+function guestsPerEvening(state: SimulationState): number {
+  const evenings = state.economy?.weekEvenings?.length ? state.economy.weekEvenings : state.economy?.lastSettlement?.evenings ?? [];
+  const served = evenings.filter((e) => e.guests > 0);
+  return served.length ? served.reduce((a, e) => a + e.guests, 0) / served.length : 0;
+}
+
+function goodwillParts(state: SimulationState): GoodwillParts {
+  const cls = state.economy?.businessClass ?? null;
+  const recent = (state.economy?.eveningResults ?? []).slice(-EVENING_ECONOMY.forecastEvenings);
+  const perEvening = recent.length ? recent.reduce((a, r) => a + r.resultSek, 0) / recent.length : 0;
+  const weeklyEarningsSek = cls && recent.length ? perEvening * WEEK.serviceDays - weeklyRentSek(cls, undefined, playerPremisesOf(state)) : 0;
+  const guests = guestsPerEvening(state);
+  const regulars = guests > 0 ? Math.min(1, truckRegularsTonight(state) / guests) : 0;
+  const a = state.answerBookings;
+  const booked = a && a.forDay >= state.day.dayNumber ? Math.max(0, a.items.reduce((s, i) => s + i.n, 0)) : 0;
+  const bookings = guests > 0 ? Math.min(1, booked / guests) : 0;
+  const reputation = Math.max(0, state.reputation);
+  return { weeklyEarningsSek, reputation, regulars, bookings, share: Math.min(VALUATION.transferShareMax, reputation + regulars + bookings) };
 }
 
 // -------- composite ---------------------------------------------------
 
 export interface Valuation {
   value: number;         // final kSEK — the sell price
-  tangible: number;      // premises + fitout + inventory − team buyout
-  goodwill: number;      // monthly net × multiplier
+  tangible: number;      // inventarier + utrustning + inredning + ombyggnad − lagets kontrakt
+  level: number;         // nivån (T0 vagnen, T1 vinbaren och bistron)
+  goodwill: number;      // månadens resultat × multipeln × andelen som följer med
   debt: number;          // outstanding loan principal
-  multiplier: number;    // reported so the panel can show what drove the goodwill
-  weakestQuality: number;// reported so the panel can attribute a cap
-  weakestArea: 'mat' | 'dryck' | 'service';
+  multiplier: number;    // goodwillMonths × andelen, så panelen kan visa vad som drev goodwill
+  tier: LoanTier | null;
+  parts: TangibleParts;
+  goodwillParts: GoodwillParts;
   cash: number;          // kSEK on hand — state.cash / 1000 (ORDER 050 §3, 2026-08-10)
 }
 
-// Day-1 value is negative by design (ORDER 052 §8 → M1 accepted, 2026-08-12).
-// Under the T2 grandfather loan (2400 kSEK) the tangible side
-// evaluates to premises 1680 + fitout 504 + inventory 5 - team
-// buyout ≈25 = ≈2164 kSEK. With zero goodwill (no service history
-// on day 1), value = tangible - debt ≈ -236 kSEK. That is not a
-// bug; it is what the venture would sell for if the player quit
-// on day 1 without ever opening service — the loan exceeds the
-// hardware. The teaching point: build goodwill through the
-// service loop to bring value positive. §5.1 bank meeting will
-// eventually let the player choose a tier that matches their
-// premises intent; until then the T2 grandfather is the given.
-export function computeValuation(state: SimulationState, tier: LoanTier = 'T2'): Valuation {
-  const base = premisesBaseline(tier);
-  const fitout = fitoutValue(tier);
-  const inventory = INVENTORY_KSEK[state.policies.ingredientTier];
-  const buyout = teamBuyoutLiability(state);
-  const tangible = base + fitout + inventory - buyout;
-
-  const runRate = monthlyNetRunRate(state);
-  const qFactor = qualityFactor(state);
-  const rFactor = reputationFactor(state);
-  const multiplier = BASE_MULTIPLIER * qFactor * rFactor;
-  const goodwill = runRate * multiplier;
-
-  // ORDER 265 — skulden är v1-lånets återstående belopp (SEK → kSEK,
-  // värderingens skala); det gamla ORDER 049-lånet är noll.
+export function computeValuation(state: SimulationState): Valuation {
+  const parts = tangibleParts(state);
+  const tangible = parts.inventory + parts.equipment + parts.fitOut + parts.refit - parts.buyout;
+  const level = levelValue(state);
+  const gp = goodwillParts(state);
+  const multiplier = VALUATION.goodwillMonths * gp.share;
+  // Gate 6: ingen goodwill på en verksamhet som går med förlust.
+  const monthly = (Math.max(0, gp.weeklyEarningsSek) * VALUATION.daysPerMonth) / WEEK.daysPerWeek / 1000;
+  const goodwill = monthly * multiplier;
+  // ORDER 265 — skulden är v1-lånets återstående belopp (SEK → kSEK); det gamla ORDER 049-lånet är noll.
   const debt = state.loan.principal + (state.economy?.loan?.principalSek ?? 0) / 1000;
-  const value = tangible + goodwill - debt;
-
-  const q = { mat: state.qualityFood, dryck: state.qualityDrink, service: state.qualityService };
-  let weakestArea: 'mat' | 'dryck' | 'service' = 'mat';
-  let weakestQuality = q.mat;
-  if (q.dryck < weakestQuality) { weakestQuality = q.dryck; weakestArea = 'dryck'; }
-  if (q.service < weakestQuality) { weakestQuality = q.service; weakestArea = 'service'; }
-
   return {
-    value,
+    value: tangible + level + goodwill - debt,
     tangible,
+    level,
     goodwill,
     debt,
     multiplier,
-    weakestQuality,
-    weakestArea,
+    tier: valuationTier(state),
+    parts,
+    goodwillParts: gp,
     cash: state.cash / 1000
   };
 }

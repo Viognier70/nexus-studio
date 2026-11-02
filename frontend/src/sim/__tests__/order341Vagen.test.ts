@@ -7,7 +7,6 @@ import { firstDayOfWeek } from '../calendar';
 import { LADDER, LOAN, PREMISES_MOVE, WEEK } from '../balance';
 import { dailyInterestSek } from '../economy';
 import { canMovePremises, fitOutSek, movePremises } from '../ladder';
-import { premisesMisfit, PLAYER_VENUE, whereGuestsWent } from '../village';
 import { startInFoodtruck } from '../../strategic/testHarness/weekHarness';
 import type { PremisesId } from '../districts';
 import type { SimulationState } from '../../strategic/types';
@@ -56,26 +55,5 @@ describe('ORDER 341 C — flytta igen', () => {
     expect(back.economy.loan!.principalSek).toBe(m.economy.loan!.principalSek);
   });
 
-  it('kvällens resultat: lokalen passar inte när kvällen gick med förlust och kvarterets största grupp valde någon annan', () => {
-    const lossOf = (x: SimulationState, sek: number) => ({ dayNumber: x.day.dayNumber, revenueSek: 0, bills: 0, variableSek: 0, contributionSek: 0, contributionRatio: 0, resultSek: sek }) as unknown as NonNullable<SimulationState['day']['transfer']>;
-    const emptyEvening = (x: SimulationState): SimulationState => ({ ...x, day: { ...x.day, transfer: lossOf(x, -500) } });
-    for (const p of ['torget', 'kallaren', 'salongen', 'glashornet'] as const) {
-      const s = emptyEvening(vinbarIn(p));
-      const { rows } = whereGuestsWent(s);
-      const main = rows.length ? rows.reduce((a, b) => (b.mix > a.mix ? b : a)) : null;
-      const want = !!main && main.topId !== PLAYER_VENUE && main.playerShare < PREMISES_MOVE.misfitShareBelow;
-      expect([p, premisesMisfit(s) !== null]).toEqual([p, want]);
-      if (want) expect(premisesMisfit(s)!.type).toBe(main!.type);
-    }
-    // En nota långt över studenternas plånbok i källaren: studenterna väljer någon annan för priset.
-    const s = vinbarIn('kallaren');
-    const evening = { dayNumber: s.day.dayNumber - 1, village: [{ id: PLAYER_VENUE, open: true, guests: 10, revenueSek: 10 * 2000, seats: 44, stars: 1, typeGuests: { student: 5, middle: 5, high: 0 } }] };
-    const dear = emptyEvening({ ...s, economy: { ...s.economy, weekEvenings: [evening as never] } } as SimulationState);
-    const m = premisesMisfit(dear);
-    expect(m?.type).toBe('student');
-    expect(m?.reason).toBe('price');
-    // En kväll med vinst: ingen rad, fast studenterna valde någon annan.
-    expect(premisesMisfit({ ...dear, day: { ...dear.day, transfer: lossOf(dear, 500) } })).toBeNull();
-    expect(premisesMisfit(startInFoodtruck(3, firstDayOfWeek(3) + 1))).toBeNull();
-  });
+  // Raden om lokalen: villkoren byttes i ORDER 342 C (order342Varderingen.test.ts).
 });

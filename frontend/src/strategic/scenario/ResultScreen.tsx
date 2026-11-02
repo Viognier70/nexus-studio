@@ -109,18 +109,28 @@ export function EmptyRoomLine({ sim }: { sim: SimulationState }) {
 }
 
 // ORDER 341 C (Anders 2026-10-23: "Kvällens resultat ska tidigt visa varför en lokal inte passar") — överst i
-// resultatet när kvarterets största gästgrupp valde någon annan (sim/village.ts premisesMisfit), med skälet och att
-// krogen kan flyttas på morgonen (business/PremisesMove.tsx).
+// resultatet, med skälet och att krogen kan flyttas på morgonen (business/PremisesMove.tsx). ORDER 342 C — raden
+// kommer efter en vecka då kvällarna inte täckte hyran, eller när kvarterets största gästgrupp valt en annan krog tre
+// kvällar i rad (sim/village.ts premisesMisfit); första raden säger vilket.
 export function PremisesMisfitLine({ sim }: { sim: SimulationState }) {
   const lang = useLanguage();
   const m = premisesMisfit(sim);
   if (!m) return null;
-  const reason = m.reason === 'quality' ? m.quality : m.reason;
+  const r = m.row;
+  const reason = r ? (r.reason === 'quality' ? r.quality : r.reason) : null;
+  const group = (t: string) => tt(lang, `misfit.group.${t}` as StringKey);
   return (
-    <div className="nx-result-misfit" data-testid="result-misfit" data-group={m.type} data-reason={reason} data-share={Math.round(m.playerShare * 100)} style={{ marginTop: 'calc(8 * var(--nx-u))' }}>
+    <div className="nx-result-misfit" data-testid="result-misfit" data-cause={m.cause} data-evenings={m.evenings} data-group={r?.type ?? ''} data-reason={reason ?? ''} data-share={r ? Math.round(r.playerShare * 100) : ''} style={{ marginTop: 'calc(8 * var(--nx-u))' }}>
       <p className="nx-body" style={{ margin: 0, fontWeight: 700 }}>
-        {tt(lang, `misfit.${reason}` as StringKey, { group: tt(lang, `misfit.group.${m.type}` as StringKey), pct: Math.round(m.playerShare * 100) })}
+        {m.cause === 'rent'
+          ? tt(lang, 'misfit.rent', { evenings: formatSek(m.eveningsSek), rent: formatSek(m.rentSek) })
+          : tt(lang, 'misfit.streak', { group: group(r?.type ?? 'middle'), n: m.evenings })}
       </p>
+      {r && reason && (
+        <p className="nx-body" style={{ margin: 0 }}>
+          {tt(lang, `misfit.${reason}` as StringKey, { group: group(r.type), pct: Math.round(r.playerShare * 100) })}
+        </p>
+      )}
       <p className="nx-small" style={{ margin: 0 }}>{tt(lang, 'misfit.hint')}</p>
     </div>
   );

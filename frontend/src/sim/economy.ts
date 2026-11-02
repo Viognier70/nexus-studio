@@ -259,6 +259,10 @@ export interface EconomyState {
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.
   moves?: number;
   movedOnDay?: number;
+  // ORDER 342 C — den senaste avräknade veckan då kvällarnas resultat inte täckte hyran (settleWeek), och kvällarna i
+  // rad som kvarterets största gästgrupp valt en annan krog (sim/village.ts misfitStreakAfterEvening).
+  rentUncovered?: { week: number; eveningsSek: number; rentSek: number; premises: PremisesId } | null;
+  misfitStreak?: { type: GuestType; evenings: number; dayNumber: number; premises: PremisesId } | null;
 }
 
 export function classSpec(id: BusinessClassId): BusinessClassSpec {
@@ -789,10 +793,15 @@ export function settleWeek(state: SimulationState): SimulationState {
         rateFactor: renegotiated ? RISK.renegotiatedInterestFactor : e.loan.rateFactor
       }
     : null;
+  // ORDER 342 C (Anders 2026-11-02: "efter en vecka då intäkterna inte täckt hyran") — veckans kvällar (kvällarnas
+  // resultat, före hyran) mot veckohyran, för krogen i en lokal (inte vagnen).
+  const eveningsSek = Math.round((e.eveningResults ?? []).filter((r) => calendarFor(r.dayNumber).week === week).reduce((a, r) => a + r.resultSek, 0));
+  const rentUncovered = e.businessClass && e.businessClass !== 'foodtruck' && rentSek > 0 && eveningsSek < rentSek
+    ? { week, eveningsSek, rentSek, premises: playerPremisesOf(state) } : (e.rentUncovered ?? null);
   let next: SimulationState = {
     ...draft,
     star,
-    economy: { ...e, loan, risk, weekRevenueStartSek: state.revenue, weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
+    economy: { ...e, loan, risk, rentUncovered, weekRevenueStartSek: state.revenue, weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
   };
   let downgradedTo: BusinessClassId | null = null;
   const downgradedFrom = e.downgradePending ? e.businessClass : null;

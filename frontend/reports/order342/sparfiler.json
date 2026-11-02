@@ -1,0 +1,29 @@
+{
+  "definition": "ORDER 342 C. Sparfilerna (de första fröna i SEEDS där raden kom, säsong 1, vinbaren i källaren från vecka 3, weekHarness playDay med ladder never och scenarioAnswer ignore): streak = morgonen då economy.misfitStreak har misfitStreakEvenings − 1 kvällar, rent = måndagsmorgonen efter en vecka då kvällarna inte täckte hyran (economy.rentUncovered).",
+  "found": {
+    "streak": {
+      "seed": 11,
+      "day": 18,
+      "week": 3,
+      "weekday": "thu",
+      "detail": {
+        "type": "student",
+        "evenings": 2,
+        "dayNumber": 17,
+        "premises": "kallaren"
+      }
+    },
+    "rent": {
+      "seed": 11,
+      "day": 36,
+      "week": 6,
+      "weekday": "mon",
+      "detail": {
+        "week": 5,
+        "eveningsSek": 286,
+        "rentSek": 9409,
+        "premises": "kallaren"
+      }
+    }
+  }
+}

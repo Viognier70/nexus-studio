@@ -187,10 +187,25 @@ const MOVE_TO = (process.env.KARNAN_MOVE_TO ?? 'torget') as PremisesId;
 // Från den här veckan räknas platsen i byn (efter stegen i foodtrucken och vinbaren).
 const TOP_FROM_WEEK = 4;
 
+// ORDER 341 A, 342 A/B — eget kapital = kassan + verksamhetens värde enligt valuation.ts computeValuation (kSEK, här
+// kronor). Värdet är redan materiellt + nivån + goodwill − skulden. Delarna sparas var för sig.
+function equityOf(s: SimulationState) {
+  const v = computeValuation(s);
+  const k = (x: number) => Math.round(x * 1000);
+  return {
+    cash: Math.round(s.cash), tangible: k(v.tangible), level: k(v.level), goodwill: k(v.goodwill), debt: k(v.debt), value: k(v.value),
+    inventory: k(v.parts.inventory), equipment: k(v.parts.equipment), fitOut: k(v.parts.fitOut), refit: k(v.parts.refit),
+    goodwillShare: Math.round(v.goodwillParts.share * 100) / 100, weeklyEarningsSek: Math.round(v.goodwillParts.weeklyEarningsSek),
+    tier: v.tier, equity: Math.round(s.cash + v.value * 1000)
+  };
+}
+
 function season(seed: number, player: PlayerId, weeks: number, start: number | null) {
   let s: SimulationState = START_IN === 'foodtruck' ? startInFoodtruck(seed, firstDayOfWeek(1)) : makeNewGameState(seed);
   s = { ...s, ...(start !== null ? { cash: start } : {}), medals: { ...PLAYERS.baseline }, day: { ...s.day, dayNumber: firstDayOfWeek(1) } };
   const startCash = s.cash;
+  // ORDER 342 B — eget kapital när säsongen börjar (kassan + värdet), för förändringen under säsongen.
+  const startEquity = equityOf(s);
   const out: Week[] = [];
   const mornings: Morning[] = [];
   let weekStartCash = s.cash;
@@ -210,6 +225,8 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
   let afterWorks = 0;
   // ORDER 341 C — kvällarna där kvällens resultat sa att lokalen inte passar, den första veckan, i rad, och flyttarna.
   let misfits = 0, misfitRow = 0, firstMisfitWeek: number | null = null;
+  // ORDER 342 C — skälet: veckan täckte inte hyran (rent) eller samma grupp tre kvällar i rad (streak).
+  const misfitCauses = { rent: 0, streak: 0 };
   const moves: { week: number; to: PremisesId }[] = [];
   for (let d = 0; d < weeks * 7; d++) {
     const cal = calendarFor(s.day.dayNumber);
@@ -230,7 +247,9 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
       ...base,
       ...(moveNow ? { actions: (x: SimulationState) => [{ type: 'MOVE_PREMISES' as const, premises: MOVE_TO }, ...(typeof base.actions === 'function' ? base.actions(x) : base.actions ?? [])] } : {}),
       onEvening: (x) => {
-        if (premisesMisfit(x)) { misfits++; misfitRow++; if (firstMisfitWeek === null) firstMisfitWeek = calendarFor(x.day.dayNumber).week; } else misfitRow = 0;
+        const mf = premisesMisfit(x);
+        if (mf) misfitCauses[mf.cause]++;
+        if (mf) { misfits++; misfitRow++; if (firstMisfitWeek === null) firstMisfitWeek = calendarFor(x.day.dayNumber).week; } else misfitRow = 0;
       }
     };
     if (moveNow) { moves.push({ week: cal.week, to: MOVE_TO }); misfitRow = 0; }
@@ -280,12 +299,9 @@ function season(seed: number, player: PlayerId, weeks: number, start: number | n
   const reached = s.ladder?.reachedOnDay ?? {};
   const weekOf = (d: number | undefined) => (d === undefined ? null : calendarFor(d).absoluteWeek);
   const ladderWeeks = { vinbar: weekOf(reached.vinbar), bistro: weekOf(reached.bistro), step: s.ladder?.step ?? s.economy.businessClass };
-  // ORDER 341 A — eget kapital vid säsongens slut: kassan och verksamhetens värde enligt valuation.ts (computeValuation,
-  // förvalt T2; i kSEK, här kronor). Värdet är redan materiellt + goodwill − skulden, så eget kapital = kassan + värdet.
-  // Delarna sparas var för sig: tangible, goodwill, debt (lånet), value.
-  const v = computeValuation(s);
-  const equity = { cash: Math.round(s.cash), tangible: Math.round(v.tangible * 1000), goodwill: Math.round(v.goodwill * 1000), debt: Math.round(v.debt * 1000), value: Math.round(v.value * 1000), equity: Math.round(s.cash + v.value * 1000) };
-  return { misfits, firstMisfitWeek, moves, equity, villageRanks, ladderWeeks, startCash, weeks: out, mornings, closedWeek: s.economy.risk?.closedWeek ?? null, renegotiated: !!s.economy.risk?.renegotiated, owned: s.shop?.owned ?? [], star: !!s.star?.held, starWeek, goldWeek, starWeeks, tastings, afterWorks, truckEvenings, following: s.economy.followingRegulars ?? 0 };
+  // ORDER 341 A, 342 B — eget kapital vid säsongens slut (equityOf) och förändringen under säsongen.
+  const equity = { ...equityOf(s), start: startEquity.equity, change: equityOf(s).equity - startEquity.equity };
+  return { misfits, misfitCauses, firstMisfitWeek, moves, equity, villageRanks, ladderWeeks, startCash, weeks: out, mornings, closedWeek: s.economy.risk?.closedWeek ?? null, renegotiated: !!s.economy.risk?.renegotiated, owned: s.shop?.owned ?? [], star: !!s.star?.held, starWeek, goldWeek, starWeeks, tastings, afterWorks, truckEvenings, following: s.economy.followingRegulars ?? 0 };
 }
 
 describe.skipIf(!process.env.KARNAN_SEEDS)('ORDER 296 — kärnans tal', () => {
@@ -331,7 +347,13 @@ describe.skipIf(!process.env.KARNAN_SEEDS)('ORDER 296 — kärnans tal', () => {
         firstMisfitWeeks: runs.map((r) => r.firstMisfitWeek as number | null).filter((w): w is number => w !== null),
         moved: runs.filter((r) => r.moves.length > 0).length,
         moveWeeks: runs.map((r) => r.moves[0]?.week ?? null).filter((w): w is number => w !== null),
-        meanEquityParts: { cash: mean(runs.map((r) => r.equity.cash)), tangible: mean(runs.map((r) => r.equity.tangible)), goodwill: mean(runs.map((r) => r.equity.goodwill)), debt: mean(runs.map((r) => r.equity.debt)), value: mean(runs.map((r) => r.equity.value)) },
+        meanEquityParts: Object.fromEntries((['cash', 'tangible', 'level', 'goodwill', 'debt', 'value', 'inventory', 'equipment', 'fitOut', 'refit', 'weeklyEarningsSek'] as const).map((key) => [key, mean(runs.map((r) => r.equity[key]))])),
+        // ORDER 342 B — eget kapital när säsongen började och förändringen under säsongen (medel över fröna).
+        meanEquityStart: mean(runs.map((r) => r.equity.start)),
+        meanEquityChange: mean(runs.map((r) => r.equity.change)),
+        meanGoodwillShare: Math.round((runs.reduce((a, r) => a + r.equity.goodwillShare, 0) / runs.length) * 100) / 100,
+        // ORDER 342 C — raden om lokalen per skäl (medel kvällar per säsong).
+        meanMisfitCauses: { rent: Math.round((runs.reduce((a, r) => a + r.misfitCauses.rent, 0) / runs.length) * 10) / 10, streak: Math.round((runs.reduce((a, r) => a + r.misfitCauses.streak, 0) / runs.length) * 10) / 10 },
         targetHitShare: Math.round((runs.flatMap((r) => r.weeks).filter((w) => w.targetHit).length / Math.max(1, runs.flatMap((r) => r.weeks).length)) * 100) / 100,
         meanTastings: Math.round((runs.reduce((a, r) => a + r.tastings, 0) / runs.length) * 10) / 10,
         meanAfterWorks: Math.round((runs.reduce((a, r) => a + r.afterWorks, 0) / runs.length) * 10) / 10,

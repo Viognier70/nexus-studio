@@ -215,11 +215,9 @@ export function PlayerPanel() {
     return () => window.removeEventListener('mousedown', onClick);
   }, [open]);
 
-  // Cycle-1 grandfather: assume T2 until §5.1 bank meeting stamps a
-  // real tier on the venture. Once §5.1 lands, pass the venture's
-  // tier through from state (add state.ventureTier: LoanTier | null).
-  const tier = 'T2';
-  const val = computeValuation(sim, tier);
+  // ORDER 342 A — nivån ur verksamheten (T0 vagnen, T1 vinbaren och bistron), inte längre T2 för alla.
+  const val = computeValuation(sim);
+  const tier = val.tier;
   const rev = revenueReading(sim);
   // ORDER 117 §5.2 uppföljning — rykte-trend på pillen SJÄLV så
   // spelaren ser riktningen utan att klicka. Läses från effektiv V
@@ -265,7 +263,7 @@ export function PlayerPanel() {
           <div style={VALUE_STYLE}>{formatKSEK(sim.cash / 1000)}</div>
 
           <div style={{ fontSize: 11, opacity: 0.75, marginBottom: 10 }}>
-            {TIER_DATA[tier].label} · {T.valuation} {formatKSEK(val.value)}
+            {tier ? `${TIER_DATA[tier].label} · ` : ''}{T.valuation} {formatKSEK(val.value)}
           </div>
 
           <div style={ROW_STYLE}>

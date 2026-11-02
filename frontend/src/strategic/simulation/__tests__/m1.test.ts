@@ -168,16 +168,14 @@ describe('M1 DoD — first playable loop', () => {
     // economy.ts), inte längre T2-lånet på 2400 kSEK. Testet larmade
     // som avsett när lånet byttes.
     expect(v.debt).toBeCloseTo(startLoanSek('vinbar') / 1000, 6);
-    // Tangible ≈ 2164 kSEK (premises 1680 + fitout 504 + inventory 5
-    // − buyout ≈ 25). Allow small drift for team-defaults tuning.
-    expect(v.tangible).toBeGreaterThan(2100);
-    expect(v.tangible).toBeLessThan(2200);
-    // Goodwill = 0 (no service history).
+    // ORDER 342 A — värderingen räknar det spelaren byggt: inget konstant lokalvärde (förut 1 680 + 504 kSEK).
+    // Dag 1: inventarierna och nivån är var sin halva av startlånet (DOWNGRADE.inventoryShareOfStartLoan), minus
+    // lagets kontrakt.
+    expect(v.level + v.parts.inventory).toBeCloseTo(startLoanSek('vinbar') / 1000, 6);
+    expect(v.tangible).toBeCloseTo(v.parts.inventory + v.parts.equipment + v.parts.fitOut + v.parts.refit - v.parts.buyout, 6);
+    // Goodwill = 0 (inga kvällar än).
     expect(v.goodwill).toBe(0);
-    // Värdet är nu positivt: lokalen är värd mer än v1-lånet. Skalan i
-    // värderingens lokalvärde (ORDER 049) och v1-lånet (etapp 3) skiljer
-    // sig; se ORDER_265_RAPPORT.md §4.
-    expect(v.value).toBeCloseTo(v.tangible + v.goodwill - v.debt, 6);
+    expect(v.value).toBeCloseTo(v.tangible + v.level + v.goodwill - v.debt, 6);
   });
 
   it('DoD 3 — defect C (initial quality reads same mid-band) is honest', () => {
