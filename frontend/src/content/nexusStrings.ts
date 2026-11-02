@@ -566,6 +566,9 @@ export const STRINGS = {
   'misfit.taste': { sv: '{group} ville ha annan mat än din: {pct} % valde dig.', en: '{group} wanted other food than yours: {pct} % chose you.' },
   'misfit.medals': { sv: '{group} frågade efter fler medaljer: {pct} % valde dig.', en: '{group} asked for more medals: {pct} % chose you.' },
   'misfit.whole': { sv: '{group} tyckte inte att rätten, vinet och servicen höll: {pct} % valde dig.', en: '{group} did not think the food, the wine and the service held up: {pct} % chose you.' },
+  // ORDER 342 C — varför raden kommer: veckan före täckte kvällarna inte hyran, eller samma grupp tre kvällar i rad.
+  'misfit.rent': { sv: 'Förra veckan gav kvällarna {evenings}, och hyran var {rent}.', en: 'Last week the evenings brought in {evenings}, and the rent was {rent}.' },
+  'misfit.streak': { sv: '{group} valde en annan krog {n} kvällar i rad.', en: '{group} chose another place {n} evenings in a row.' },
   'misfit.hint': { sv: 'Lokalen passar inte kvarterets gäster. Du kan flytta krogen på morgonen.', en: "The premises do not suit the quarter's guests. You can move the place in the morning." },
   // ORDER 340 B — bistrons högre nota syns på menyn om morgonen och i kvällens resultat.
   'buy.bistroPrices': { sv: 'Bistrons priser: allt säljs för {pct} % mer än i vinbaren.', en: "The bistro's prices: everything sells for {pct} % more than in the wine bar." },

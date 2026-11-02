@@ -591,7 +591,10 @@ export const PREMISES_MOVE = {
   marketDayK: 2,
   // ORDER 341 C (Anders 2026-10-23: "Kvällens resultat ska tidigt visa varför en lokal inte passar") — kvällens resultat
   // säger varför när kvarterets största gästgrupp valde spelaren mindre än så här ofta (sim/village.ts premisesMisfit).
-  misfitShareBelow: 0.25
+  misfitShareBelow: 0.25,
+  // ORDER 342 C (Anders 2026-11-02: "när samma gästgrupp går till en annan krog tre kvällar i rad") — så många kvällar i
+  // rad (sim/village.ts misfitStreakAfterEvening).
+  misfitStreakEvenings: 3
 };
 
 // ORDER 265 (F8) — klassernas normala veckointäkt och startlån.
@@ -1184,6 +1187,26 @@ export const LADDER = {
   // (sim/economy.ts dailyInterestSek, settleWeek). Med RISK.amortiseDuringSeason av betalas under säsongen bara
   // räntan, och den sprids nu över de här veckorna.
   refitPaybackWeeks: 24
+} as const;
+
+// ORDER 342 A (Anders 2026-11-02: "värderingen räknar det spelaren bygger") — verksamhetens värde
+// (strategic/simulation/valuation.ts computeValuation) = materiellt värde + nivån + goodwill − skulden, utan golv.
+//   Materiellt: inventarierna (startlånet × DOWNGRADE.inventoryShareOfStartLoan, "startlånet täcker lokal och
+//   inventarier"), utrustningen (EQUIPMENT priceSek), lokalens inredning (PREMISES_MOVE.fitOutSek) och bistrons
+//   ombyggnad (lånets långa del), alla avskrivna rakt över depreciationWeeks från dagen de kom till.
+//   depreciationWeeks: samma som ombyggnadens återbetalning (LADDER.refitPaybackWeeks).
+//   Nivån: startlånets andra del, lokalen (T0 vagnen, T1 vinbaren och bistron), utan avskrivning.
+//   Goodwill: veckans resultat efter hyran (kvällarnas resultat × WEEK.serviceDays − den hela veckohyran, som en
+//   köpare betalar också under säsongens hyresfria veckor, RENT.introWeeks), per månad
+//   (daysPerMonth / WEEK.daysPerWeek veckor) × goodwillMonths, gånger andelen som följer med verksamheten till en
+//   köpare: ryktet + stamgästernas andel av kvällens gäster + bokningarnas andel, högst 1. goodwillMonths = ORDER 049
+//   gate 1 (base_multiplier 3,0, godkänd 2026-08-09); daysPerMonth = ORDER 049:s månad (30 dagar).
+export const VALUATION = {
+  section: 'Ekonomin',
+  depreciationWeeks: LADDER.refitPaybackWeeks,
+  goodwillMonths: 3,
+  daysPerMonth: 30,
+  transferShareMax: 1
 } as const;
 
 // ORDER 315b — foodtrucken, svensk grill (Anders 2026-10-07, BESLUT del 2;

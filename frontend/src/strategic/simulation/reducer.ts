@@ -91,7 +91,7 @@ import { clearTruckTable, tickTruck, truckVillageWeather, truckWeatherOf } from 
 import { arrivalAttraction, maybeSpawnGuest, pacedArrivals, scenarioSpawnStep, walkAwayProbability } from './arrivals';
 import { planScenariosForService, scheduleScenarioTriggerTimes } from './day';
 import { revenuePerGuest } from './economics';
-import { poolArrivals, settleVillage, villageOf } from '../../sim/village';
+import { misfitStreakAfterEvening, poolArrivals, settleVillage, villageOf } from '../../sim/village';
 import {
   PREP_CARRYOVER_OFFSET_SEC,
   PREP_CARRYOVER_THRESHOLD,
@@ -1484,7 +1484,7 @@ function buyEquipment(state: SimulationState, id: string): SimulationState {
   if (!EQUIPMENT_IDS.includes(eid) || equipmentOwned(state, eid) || !equipmentOpened(state, eid)) return state;
   const price = equipmentSpec(eid).priceSek;
   if (state.cash < price) return state;
-  const next: SimulationState = { ...state, ledger: [...state.ledger], equipment: [...(state.equipment ?? []), eid] };
+  const next: SimulationState = { ...state, ledger: [...state.ledger], equipment: [...(state.equipment ?? []), eid], equipmentBoughtOnDay: { ...state.equipmentBoughtOnDay, [eid]: state.day.dayNumber } };
   applyCashDelta(next, -price);
   postLedger(next, { category: 'other', amount: -price, cause: strings.shopTabs.equipmentLedger(strings.shopTabs.equipment[eid].name), causeId: `equipment:${eid}` });
   return next;
@@ -2241,6 +2241,9 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       next.economy = recordEvening(state, next);
       // ORDER 288 — rivalernas rykte efter kvällen i byn.
       next.competition = settleVillage(state, next.economy.weekEvenings?.at(-1)?.village ?? []);
+      // ORDER 342 C — kvällarna i rad som kvarterets största gästgrupp valt en annan krog (sim/village.ts), på samma
+      // läge som kvällens resultat läser.
+      next.economy = { ...next.economy, misfitStreak: misfitStreakAfterEvening(next) };
       postServiceSummaryLines(next, 'dinner', state);
       // ORDER 117 §5.1 — värdekvot-mening i strömmen efter middag-close.
       postValueQuotaLine(next, 'dinner');

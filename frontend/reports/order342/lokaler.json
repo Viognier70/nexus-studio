@@ -1,0 +1,3321 @@
+{
+  "definition": "ORDER 342 D. 20 frön per rad. meanCashEnd = medelkassan vid säsongens slut (kr). meanEquity = eget kapital vid säsongens slut = kassan + verksamhetens värde (valuation.ts computeValuation efter ORDER 342 A: materiellt + nivån + goodwill − skulden). meanEquityStart = eget kapital när säsongen började (vagnen dag 1), meanEquityChange = förändringen under säsongen (medel av slut − start per frö). parts = delarnas medel (kr): cash, tangible, level, goodwill, debt, value, inventory, equipment, fitOut, refit, weeklyEarningsSek. goodwillShare = andelen som följer med (ryktet + stamgästerna + bokningarna, högst 1). meanMisfits = kvällar med raden om lokalen (ORDER 342 C), misfitCauses = per skäl (rent, streak). rows = lokaler (alla tar över vinbaren vecka 2); vagnen = spelets egen ordning vid Torget; climbers = spelartyperna som når vinbaren i minst hälften av fröna i spelets egen ordning, stayers = övriga (stannar i vagnen); vsOwn = den bästa lokalen (eget kapital) mot samma spelartyp i spelets egen ordning.",
+  "rows": {
+    "bistro": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 101920,
+        "meanEquity": 218237,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 136537,
+        "parts": {
+          "cash": 101085,
+          "tangible": 80172,
+          "level": 42090,
+          "goodwill": 136944,
+          "debt": 142054,
+          "value": 117152,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 50358,
+          "weeklyEarningsSek": 11075
+        },
+        "goodwillShare": 0.79,
+        "reachedVinbar": 20,
+        "reachedBistro": 11,
+        "meanMisfits": 0.7,
+        "misfitCauses": {
+          "rent": 0.2,
+          "streak": 0.5
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116411,
+        "meanEquity": 308773,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 227073,
+        "parts": {
+          "cash": 115564,
+          "tangible": 100667,
+          "level": 42090,
+          "goodwill": 222767,
+          "debt": 172315,
+          "value": 193209,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 53145,
+          "weeklyEarningsSek": 19446
+        },
+        "goodwillShare": 0.72,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 38.3,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 38.2
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 91325,
+        "meanEquity": 167347,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 85647,
+        "parts": {
+          "cash": 90487,
+          "tangible": 74830,
+          "level": 42090,
+          "goodwill": 100688,
+          "debt": 140748,
+          "value": 76861,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 27308,
+          "weeklyEarningsSek": 11569
+        },
+        "goodwillShare": 0.49,
+        "reachedVinbar": 20,
+        "reachedBistro": 6,
+        "meanMisfits": 38.9,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 38.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120771,
+        "meanEquity": 286564,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 204864,
+        "parts": {
+          "cash": 119899,
+          "tangible": 133342,
+          "level": 42090,
+          "goodwill": 204594,
+          "debt": 213360,
+          "value": 166665,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 71653,
+          "weeklyEarningsSek": 17136
+        },
+        "goodwillShare": 0.83,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 14,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 13.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 115240,
+        "meanEquity": 159161,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 77461,
+        "parts": {
+          "cash": 114373,
+          "tangible": 126794,
+          "level": 42090,
+          "goodwill": 84265,
+          "debt": 208360,
+          "value": 44789,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 68647,
+          "weeklyEarningsSek": 17112
+        },
+        "goodwillShare": 0.42,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 29.3,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 28.9
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "enkel": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 92130,
+        "meanEquity": 228104,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 146404,
+        "parts": {
+          "cash": 90245,
+          "tangible": 116155,
+          "level": 42090,
+          "goodwill": 169020,
+          "debt": 189405,
+          "value": 137859,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 86341,
+          "weeklyEarningsSek": 13178
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 0.2,
+        "misfitCauses": {
+          "rent": 0.2,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 144842,
+        "meanEquity": 363322,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 281622,
+        "parts": {
+          "cash": 142939,
+          "tangible": 128696,
+          "level": 42090,
+          "goodwill": 264002,
+          "debt": 214405,
+          "value": 220383,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 81173,
+          "weeklyEarningsSek": 20609
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.1,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.1
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 135085,
+        "meanEquity": 336241,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 254541,
+        "parts": {
+          "cash": 133183,
+          "tangible": 129228,
+          "level": 42090,
+          "goodwill": 246145,
+          "debt": 214405,
+          "value": 203058,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 81706,
+          "weeklyEarningsSek": 19145
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.1,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.1
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 121751,
+        "meanEquity": 277441,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 195741,
+        "parts": {
+          "cash": 119834,
+          "tangible": 143614,
+          "level": 42090,
+          "goodwill": 206307,
+          "debt": 234405,
+          "value": 157606,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 81925,
+          "weeklyEarningsSek": 16148
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 2.3,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 2.3
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 169107,
+        "meanEquity": 439274,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 357574,
+        "parts": {
+          "cash": 167216,
+          "tangible": 139728,
+          "level": 42090,
+          "goodwill": 319646,
+          "debt": 229405,
+          "value": 272059,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 81581,
+          "weeklyEarningsSek": 24861
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 5.7,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 5.7
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "forsiktig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 99962,
+        "meanEquity": 207282,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 125582,
+        "parts": {
+          "cash": 99131,
+          "tangible": 78888,
+          "level": 42090,
+          "goodwill": 123966,
+          "debt": 136793,
+          "value": 108151,
+          "inventory": 31568,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 47320,
+          "weeklyEarningsSek": 10905
+        },
+        "goodwillShare": 0.76,
+        "reachedVinbar": 20,
+        "reachedBistro": 10,
+        "meanMisfits": 0.8,
+        "misfitCauses": {
+          "rent": 0.3,
+          "streak": 0.5
+        },
+        "firstMisfitWeekMedian": 7
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 108799,
+        "meanEquity": 284003,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 202303,
+        "parts": {
+          "cash": 107951,
+          "tangible": 106343,
+          "level": 42090,
+          "goodwill": 199933,
+          "debt": 172315,
+          "value": 176052,
+          "inventory": 31568,
+          "equipment": 0,
+          "fitOut": 18750,
+          "refit": 56026,
+          "weeklyEarningsSek": 18767
+        },
+        "goodwillShare": 0.67,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 32.4,
+        "misfitCauses": {
+          "rent": 0.2,
+          "streak": 32.3
+        },
+        "firstMisfitWeekMedian": 3
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 95176,
+        "meanEquity": 174325,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 92625,
+        "parts": {
+          "cash": 94339,
+          "tangible": 73366,
+          "level": 42090,
+          "goodwill": 100016,
+          "debt": 135486,
+          "value": 79986,
+          "inventory": 31568,
+          "equipment": 0,
+          "fitOut": 18750,
+          "refit": 23049,
+          "weeklyEarningsSek": 10946
+        },
+        "goodwillShare": 0.46,
+        "reachedVinbar": 20,
+        "reachedBistro": 5,
+        "meanMisfits": 33,
+        "misfitCauses": {
+          "rent": 0.3,
+          "streak": 32.7
+        },
+        "firstMisfitWeekMedian": 3
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 108752,
+        "meanEquity": 238257,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 156557,
+        "parts": {
+          "cash": 107880,
+          "tangible": 135154,
+          "level": 42090,
+          "goodwill": 161232,
+          "debt": 208099,
+          "value": 130377,
+          "inventory": 31568,
+          "equipment": 0,
+          "fitOut": 33750,
+          "refit": 69837,
+          "weeklyEarningsSek": 14554
+        },
+        "goodwillShare": 0.77,
+        "reachedVinbar": 20,
+        "reachedBistro": 15,
+        "meanMisfits": 11.1,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 10.7
+        },
+        "firstMisfitWeekMedian": 3
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 107446,
+        "meanEquity": 169031,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 87331,
+        "parts": {
+          "cash": 106575,
+          "tangible": 143868,
+          "level": 42090,
+          "goodwill": 95380,
+          "debt": 218883,
+          "value": 62456,
+          "inventory": 31568,
+          "equipment": 0,
+          "fitOut": 30000,
+          "refit": 82301,
+          "weeklyEarningsSek": 19153
+        },
+        "goodwillShare": 0.42,
+        "reachedVinbar": 20,
+        "reachedBistro": 18,
+        "meanMisfits": 22.2,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 21.8
+        },
+        "firstMisfitWeekMedian": 3
+      }
+    },
+    "halva": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -49726,
+        "meanEquity": -58420,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -140120,
+        "parts": {
+          "cash": -49726,
+          "tangible": 33397,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -8693,
+          "inventory": 33397,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -19276
+        },
+        "goodwillShare": 0.31,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 1.2,
+        "misfitCauses": {
+          "rent": 1.1,
+          "streak": 0.1
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -44238,
+        "meanEquity": -56138,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -137838,
+        "parts": {
+          "cash": -44238,
+          "tangible": 55190,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -11900,
+          "inventory": 34624,
+          "equipment": 0,
+          "fitOut": 20565,
+          "refit": 0,
+          "weeklyEarningsSek": -20173
+        },
+        "goodwillShare": 0.32,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 21.9,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 21.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -44207,
+        "meanEquity": -56248,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -137948,
+        "parts": {
+          "cash": -44207,
+          "tangible": 55050,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -12040,
+          "inventory": 34537,
+          "equipment": 0,
+          "fitOut": 20513,
+          "refit": 0,
+          "weeklyEarningsSek": -17459
+        },
+        "goodwillShare": 0.38,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 22.1,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 21.7
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -49273,
+        "meanEquity": -65810,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -147510,
+        "parts": {
+          "cash": -49273,
+          "tangible": 70553,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": -16537,
+          "inventory": 34098,
+          "equipment": 0,
+          "fitOut": 36456,
+          "refit": 0,
+          "weeklyEarningsSek": -23751
+        },
+        "goodwillShare": 0.24,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 24.1,
+        "misfitCauses": {
+          "rent": 0.7,
+          "streak": 23.4
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -53526,
+        "meanEquity": -66890,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -148590,
+        "parts": {
+          "cash": -53526,
+          "tangible": 68726,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": -13364,
+          "inventory": 35238,
+          "equipment": 0,
+          "fitOut": 33488,
+          "refit": 0,
+          "weeklyEarningsSek": -28734
+        },
+        "goodwillShare": 0.44,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 22.3,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 22.2
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "halvbra": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -25407,
+        "meanEquity": -30418,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -112118,
+        "parts": {
+          "cash": -25407,
+          "tangible": 37079,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -5011,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -23926
+        },
+        "goodwillShare": 0.55,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 0,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": null
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -31629,
+        "meanEquity": -39616,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -121316,
+        "parts": {
+          "cash": -31629,
+          "tangible": 59103,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -7987,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 22024,
+          "refit": 0,
+          "weeklyEarningsSek": -20145
+        },
+        "goodwillShare": 0.4,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 14.1,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 14.1
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -33735,
+        "meanEquity": -41722,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -123422,
+        "parts": {
+          "cash": -33735,
+          "tangible": 59103,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -7987,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 22024,
+          "refit": 0,
+          "weeklyEarningsSek": -21846
+        },
+        "goodwillShare": 0.33,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 13.8,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 13.8
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -29139,
+        "meanEquity": -39507,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -121207,
+        "parts": {
+          "cash": -29139,
+          "tangible": 76722,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": -10368,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 39643,
+          "refit": 0,
+          "weeklyEarningsSek": -27722
+        },
+        "goodwillShare": 0.3,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 16
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -39541,
+        "meanEquity": -49314,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -131014,
+        "parts": {
+          "cash": -39541,
+          "tangible": 72317,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": -9773,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 35238,
+          "refit": 0,
+          "weeklyEarningsSek": -27931
+        },
+        "goodwillShare": 0.39,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 16
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "ignorerar": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -58978,
+        "meanEquity": -68548,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -150248,
+        "parts": {
+          "cash": -58978,
+          "tangible": 32520,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -9570,
+          "inventory": 32520,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -25839
+        },
+        "goodwillShare": 0.45,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 1.6,
+        "misfitCauses": {
+          "rent": 1.6,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -47207,
+        "meanEquity": -61623,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -143323,
+        "parts": {
+          "cash": -47207,
+          "tangible": 52674,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -14416,
+          "inventory": 33046,
+          "equipment": 0,
+          "fitOut": 19628,
+          "refit": 0,
+          "weeklyEarningsSek": -20289
+        },
+        "goodwillShare": 0.37,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.8,
+        "misfitCauses": {
+          "rent": 1.3,
+          "streak": 24.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -47903,
+        "meanEquity": -61481,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -143181,
+        "parts": {
+          "cash": -47903,
+          "tangible": 53512,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -13578,
+          "inventory": 33572,
+          "equipment": 0,
+          "fitOut": 19940,
+          "refit": 0,
+          "weeklyEarningsSek": -18815
+        },
+        "goodwillShare": 0.37,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 26,
+        "misfitCauses": {
+          "rent": 1,
+          "streak": 25
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -62801,
+        "meanEquity": -84418,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -166118,
+        "parts": {
+          "cash": -62801,
+          "tangible": 65473,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": -21617,
+          "inventory": 31643,
+          "equipment": 0,
+          "fitOut": 33831,
+          "refit": 0,
+          "weeklyEarningsSek": -23889
+        },
+        "goodwillShare": 0.38,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 32.7,
+        "misfitCauses": {
+          "rent": 2.1,
+          "streak": 30.6
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -60641,
+        "meanEquity": -75886,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -157586,
+        "parts": {
+          "cash": -60641,
+          "tangible": 66845,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": -15245,
+          "inventory": 34274,
+          "equipment": 0,
+          "fitOut": 32571,
+          "refit": 0,
+          "weeklyEarningsSek": -28772
+        },
+        "goodwillShare": 0.42,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 25.6,
+        "misfitCauses": {
+          "rent": 0.6,
+          "streak": 25
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "ignorerarUtbildad": {
+      "torget": {
+        "seeds": 20,
+        "closed": 12,
+        "meanCashEnd": -9633,
+        "meanEquity": -22006,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -103706,
+        "parts": {
+          "cash": -9967,
+          "tangible": 30052,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -12038,
+          "inventory": 30052,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -10964
+        },
+        "goodwillShare": 0.3,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 3,
+        "misfitCauses": {
+          "rent": 3,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 14,
+        "meanCashEnd": -8242,
+        "meanEquity": -23473,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -105173,
+        "parts": {
+          "cash": -8491,
+          "tangible": 48081,
+          "level": 42090,
+          "goodwill": 4027,
+          "debt": 109180,
+          "value": -14982,
+          "inventory": 30164,
+          "equipment": 0,
+          "fitOut": 17916,
+          "refit": 0,
+          "weeklyEarningsSek": -7049
+        },
+        "goodwillShare": 0.26,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 36.9,
+        "misfitCauses": {
+          "rent": 2.7,
+          "streak": 34.2
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 18,
+        "meanCashEnd": -15263,
+        "meanEquity": -32973,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -114673,
+        "parts": {
+          "cash": -15346,
+          "tangible": 48580,
+          "level": 42090,
+          "goodwill": 882,
+          "debt": 109180,
+          "value": -17628,
+          "inventory": 30478,
+          "equipment": 0,
+          "fitOut": 18103,
+          "refit": 0,
+          "weeklyEarningsSek": -7491
+        },
+        "goodwillShare": 0.28,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 35.1,
+        "misfitCauses": {
+          "rent": 2.7,
+          "streak": 32.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 18,
+        "meanCashEnd": -21551,
+        "meanEquity": -46571,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -128271,
+        "parts": {
+          "cash": -21636,
+          "tangible": 62155,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": -24935,
+          "inventory": 30039,
+          "equipment": 0,
+          "fitOut": 32116,
+          "refit": 0,
+          "weeklyEarningsSek": -14429
+        },
+        "goodwillShare": 0.37,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 33.9,
+        "misfitCauses": {
+          "rent": 3,
+          "streak": 30.9
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -45013,
+        "meanEquity": -65047,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -146747,
+        "parts": {
+          "cash": -45013,
+          "tangible": 62056,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": -20034,
+          "inventory": 31818,
+          "equipment": 0,
+          "fitOut": 30238,
+          "refit": 0,
+          "weeklyEarningsSek": -17436
+        },
+        "goodwillShare": 0.49,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 34,
+        "misfitCauses": {
+          "rent": 2,
+          "streak": 32
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "klok": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 93211,
+        "meanEquity": 238589,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 156889,
+        "parts": {
+          "cash": 92362,
+          "tangible": 112271,
+          "level": 42090,
+          "goodwill": 176009,
+          "debt": 184144,
+          "value": 146227,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 82458,
+          "weeklyEarningsSek": 13690
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 1,
+        "misfitCauses": {
+          "rent": 0.3,
+          "streak": 0.7
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 105177,
+        "meanEquity": 328283,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 246583,
+        "parts": {
+          "cash": 104316,
+          "tangible": 133550,
+          "level": 42090,
+          "goodwill": 257470,
+          "debt": 209144,
+          "value": 223967,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 86028,
+          "weeklyEarningsSek": 20215
+        },
+        "goodwillShare": 0.95,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 37.4,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 37.3
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 84543,
+        "meanEquity": 221874,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 140174,
+        "parts": {
+          "cash": 83690,
+          "tangible": 106899,
+          "level": 42090,
+          "goodwill": 166771,
+          "debt": 177576,
+          "value": 138184,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 59377,
+          "weeklyEarningsSek": 13772
+        },
+        "goodwillShare": 0.79,
+        "reachedVinbar": 20,
+        "reachedBistro": 13,
+        "meanMisfits": 37.8,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 37.7
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116839,
+        "meanEquity": 296002,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 214302,
+        "parts": {
+          "cash": 115960,
+          "tangible": 146245,
+          "level": 42090,
+          "goodwill": 226113,
+          "debt": 234405,
+          "value": 180042,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 84556,
+          "weeklyEarningsSek": 17650
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 1.4,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 1.4
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 113342,
+        "meanEquity": 194722,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 113022,
+        "parts": {
+          "cash": 112468,
+          "tangible": 142515,
+          "level": 42090,
+          "goodwill": 127054,
+          "debt": 229405,
+          "value": 82254,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 84368,
+          "weeklyEarningsSek": 16390
+        },
+        "goodwillShare": 0.59,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.3,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.3
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "lasare": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60524,
+        "meanEquity": 144444,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 62744,
+        "parts": {
+          "cash": 59676,
+          "tangible": 101248,
+          "level": 42090,
+          "goodwill": 109790,
+          "debt": 168360,
+          "value": 84768,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 71434,
+          "weeklyEarningsSek": 7801
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 1.2,
+        "misfitCauses": {
+          "rent": 1.2,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 272224,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 190524,
+        "parts": {
+          "cash": 111864,
+          "tangible": 132015,
+          "level": 42090,
+          "goodwill": 200660,
+          "debt": 214405,
+          "value": 160360,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 84493,
+          "weeklyEarningsSek": 15680
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.5,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 272224,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 190524,
+        "parts": {
+          "cash": 111864,
+          "tangible": 132015,
+          "level": 42090,
+          "goodwill": 200660,
+          "debt": 214405,
+          "value": 160360,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 84493,
+          "weeklyEarningsSek": 15680
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.5,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 151442,
+        "meanEquity": 372409,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 290709,
+        "parts": {
+          "cash": 150458,
+          "tangible": 144209,
+          "level": 42090,
+          "goodwill": 270057,
+          "debt": 234405,
+          "value": 221951,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 82520,
+          "weeklyEarningsSek": 21374
+        },
+        "goodwillShare": 0.97,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 4.1,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 4.1
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 196655,
+        "meanEquity": 427200,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 345500,
+        "parts": {
+          "cash": 195782,
+          "tangible": 138381,
+          "level": 42090,
+          "goodwill": 280352,
+          "debt": 229405,
+          "value": 231418,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 80234,
+          "weeklyEarningsSek": 22039
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 4.5,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 4.5
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "mentorn": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60524,
+        "meanEquity": 144444,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 62744,
+        "parts": {
+          "cash": 59676,
+          "tangible": 101248,
+          "level": 42090,
+          "goodwill": 109790,
+          "debt": 168360,
+          "value": 84768,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 71434,
+          "weeklyEarningsSek": 7801
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 1.2,
+        "misfitCauses": {
+          "rent": 1.2,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120116,
+        "meanEquity": 295527,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 213827,
+        "parts": {
+          "cash": 119248,
+          "tangible": 130888,
+          "level": 42090,
+          "goodwill": 217707,
+          "debt": 214405,
+          "value": 176280,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 83366,
+          "weeklyEarningsSek": 16933
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.4,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.4
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 112733,
+        "meanEquity": 272224,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 190524,
+        "parts": {
+          "cash": 111864,
+          "tangible": 132015,
+          "level": 42090,
+          "goodwill": 200660,
+          "debt": 214405,
+          "value": 160360,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 84493,
+          "weeklyEarningsSek": 15680
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.5,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 99772,
+        "meanEquity": 202993,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 121293,
+        "parts": {
+          "cash": 98886,
+          "tangible": 146715,
+          "level": 42090,
+          "goodwill": 149708,
+          "debt": 234405,
+          "value": 104108,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 85026,
+          "weeklyEarningsSek": 11648
+        },
+        "goodwillShare": 1,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 0.1,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 125348,
+        "meanEquity": 302705,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 221005,
+        "parts": {
+          "cash": 124474,
+          "tangible": 142233,
+          "level": 42090,
+          "goodwill": 223314,
+          "debt": 229405,
+          "value": 178232,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 84086,
+          "weeklyEarningsSek": 17517
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 20,
+        "meanMisfits": 37.1,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 37.1
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "mentornVinbar": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 37288,
+        "meanEquity": 24489,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -57211,
+        "parts": {
+          "cash": 36464,
+          "tangible": 29814,
+          "level": 42090,
+          "goodwill": 301,
+          "debt": 84180,
+          "value": -11975,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -3501
+        },
+        "goodwillShare": 0.96,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 3,
+        "misfitCauses": {
+          "rent": 3,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 100465,
+        "meanEquity": 183168,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 101468,
+        "parts": {
+          "cash": 99625,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 103110,
+          "debt": 109180,
+          "value": 83543,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": 7856
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.9,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 39.8
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 84829,
+        "meanEquity": 140356,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 58656,
+        "parts": {
+          "cash": 83994,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 75930,
+          "debt": 109180,
+          "value": 56362,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": 5557
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.7,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 39.4
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 60694,
+        "meanEquity": 40895,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -40805,
+        "parts": {
+          "cash": 59838,
+          "tangible": 61689,
+          "level": 42090,
+          "goodwill": 6458,
+          "debt": 129180,
+          "value": -18943,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 0,
+          "weeklyEarningsSek": -3189
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 1.7,
+        "misfitCauses": {
+          "rent": 1.7,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 7
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 58828,
+        "meanEquity": 39355,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -42345,
+        "parts": {
+          "cash": 57984,
+          "tangible": 58147,
+          "level": 42090,
+          "goodwill": 5314,
+          "debt": 124180,
+          "value": -18629,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 0,
+          "weeklyEarningsSek": -2308
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.2,
+        "misfitCauses": {
+          "rent": 2.2,
+          "streak": 37
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "per": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 34302,
+        "meanEquity": 21201,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -60499,
+        "parts": {
+          "cash": 33477,
+          "tangible": 29814,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -12276,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -3763
+        },
+        "goodwillShare": 0.96,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.9,
+        "misfitCauses": {
+          "rent": 2.9,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 74087,
+        "meanEquity": 105645,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 23945,
+        "parts": {
+          "cash": 73258,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 51955,
+          "debt": 109180,
+          "value": 32387,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": 4439
+        },
+        "goodwillShare": 0.88,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.6,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 39.3
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 56427,
+        "meanEquity": 68224,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -13476,
+        "parts": {
+          "cash": 55597,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 32195,
+          "debt": 109180,
+          "value": 12627,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": 2425
+        },
+        "goodwillShare": 0.93,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.6,
+        "misfitCauses": {
+          "rent": 0.7,
+          "streak": 39
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 45975,
+        "meanEquity": 21980,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -59720,
+        "parts": {
+          "cash": 45128,
+          "tangible": 61689,
+          "level": 42090,
+          "goodwill": 2253,
+          "debt": 129180,
+          "value": -23148,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 0,
+          "weeklyEarningsSek": -2417
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 3.3,
+        "misfitCauses": {
+          "rent": 2.6,
+          "streak": 0.7
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 52286,
+        "meanEquity": 28798,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -52902,
+        "parts": {
+          "cash": 51443,
+          "tangible": 58147,
+          "level": 42090,
+          "goodwill": 1298,
+          "debt": 124180,
+          "value": -22645,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 0,
+          "weeklyEarningsSek": -1969
+        },
+        "goodwillShare": 0.99,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 40,
+        "misfitCauses": {
+          "rent": 1.8,
+          "streak": 38.3
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "rimlig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 21797,
+        "meanEquity": 9830,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -71870,
+        "parts": {
+          "cash": 21692,
+          "tangible": 30227,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -11863,
+          "inventory": 30227,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -6843
+        },
+        "goodwillShare": 0.8,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 2.9,
+        "misfitCauses": {
+          "rent": 2.9,
+          "streak": 0
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 68436,
+        "meanEquity": 81567,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -133,
+        "parts": {
+          "cash": 68275,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 32861,
+          "debt": 109180,
+          "value": 13293,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": 2984
+        },
+        "goodwillShare": 0.79,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 38.4,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 38
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 51227,
+        "meanEquity": 43697,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -38003,
+        "parts": {
+          "cash": 51045,
+          "tangible": 47522,
+          "level": 42090,
+          "goodwill": 12220,
+          "debt": 109180,
+          "value": -7348,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 0,
+          "weeklyEarningsSek": -165
+        },
+        "goodwillShare": 0.76,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 39.2,
+        "misfitCauses": {
+          "rent": 1.6,
+          "streak": 37.7
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 49596,
+        "meanEquity": 24529,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -57171,
+        "parts": {
+          "cash": 49354,
+          "tangible": 61689,
+          "level": 42090,
+          "goodwill": 577,
+          "debt": 129180,
+          "value": -24824,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 0,
+          "weeklyEarningsSek": -3614
+        },
+        "goodwillShare": 0.97,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 3.2,
+        "misfitCauses": {
+          "rent": 2.5,
+          "streak": 0.7
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 46511,
+        "meanEquity": 22779,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -58921,
+        "parts": {
+          "cash": 46336,
+          "tangible": 58147,
+          "level": 42090,
+          "goodwill": 385,
+          "debt": 124180,
+          "value": -23558,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 0,
+          "weeklyEarningsSek": -3174
+        },
+        "goodwillShare": 0.98,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 40,
+        "misfitCauses": {
+          "rent": 2.6,
+          "streak": 37.4
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "slarvig": {
+      "torget": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -64970,
+        "meanEquity": -69981,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -151681,
+        "parts": {
+          "cash": -64970,
+          "tangible": 37079,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 84180,
+          "value": -5011,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 0,
+          "weeklyEarningsSek": -42370
+        },
+        "goodwillShare": 0.12,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 6,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 6
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -97391,
+        "meanEquity": -105378,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -187078,
+        "parts": {
+          "cash": -97391,
+          "tangible": 59103,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -7987,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 22024,
+          "refit": 0,
+          "weeklyEarningsSek": -49709
+        },
+        "goodwillShare": 0.12,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 9,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 9
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -98811,
+        "meanEquity": -106798,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -188498,
+        "parts": {
+          "cash": -98811,
+          "tangible": 59103,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -7987,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 22024,
+          "refit": 0,
+          "weeklyEarningsSek": -49678
+        },
+        "goodwillShare": 0.12,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 9,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 9
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -88556,
+        "meanEquity": -98924,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -180624,
+        "parts": {
+          "cash": -88556,
+          "tangible": 76722,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 129180,
+          "value": -10368,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 39643,
+          "refit": 0,
+          "weeklyEarningsSek": -53771
+        },
+        "goodwillShare": 0.12,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 16
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -88434,
+        "meanEquity": -98207,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -179907,
+        "parts": {
+          "cash": -88434,
+          "tangible": 72317,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 124180,
+          "value": -9773,
+          "inventory": 37079,
+          "equipment": 0,
+          "fitOut": 35238,
+          "refit": 0,
+          "weeklyEarningsSek": -53158
+        },
+        "goodwillShare": 0.12,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 16,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 16
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "soigne": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 450373,
+        "meanEquity": 1502722,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 1421022,
+        "parts": {
+          "cash": 441438,
+          "tangible": 108169,
+          "level": 42090,
+          "goodwill": 1095169,
+          "debt": 184144,
+          "value": 1061284,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 78355,
+          "weeklyEarningsSek": 86695
+        },
+        "goodwillShare": 0.95,
+        "reachedVinbar": 20,
+        "reachedBistro": 19,
+        "meanMisfits": 36.5,
+        "misfitCauses": {
+          "rent": 0,
+          "streak": 36.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 20,
+        "meanCashEnd": -218914,
+        "meanEquity": -230396,
+        "meanEquityStart": 81700,
+        "meanEquityChange": -312096,
+        "parts": {
+          "cash": -218914,
+          "tangible": 55609,
+          "level": 42090,
+          "goodwill": 0,
+          "debt": 109180,
+          "value": -11481,
+          "inventory": 34887,
+          "equipment": 0,
+          "fitOut": 20722,
+          "refit": 0,
+          "weeklyEarningsSek": -74069
+        },
+        "goodwillShare": 0.54,
+        "reachedVinbar": 20,
+        "reachedBistro": 0,
+        "meanMisfits": 23,
+        "misfitCauses": {
+          "rent": 0.4,
+          "streak": 22.6
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 8,
+        "meanCashEnd": 12196,
+        "meanEquity": 277865,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 196165,
+        "parts": {
+          "cash": 6824,
+          "tangible": 92345,
+          "level": 42090,
+          "goodwill": 298398,
+          "debt": 161793,
+          "value": 271040,
+          "inventory": 30703,
+          "equipment": 0,
+          "fitOut": 18236,
+          "refit": 43405,
+          "weeklyEarningsSek": -5646
+        },
+        "goodwillShare": 0.75,
+        "reachedVinbar": 20,
+        "reachedBistro": 10,
+        "meanMisfits": 35.9,
+        "misfitCauses": {
+          "rent": 0.7,
+          "streak": 35.2
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 489900,
+        "meanEquity": 1185657,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 1103957,
+        "parts": {
+          "cash": 480956,
+          "tangible": 97516,
+          "level": 42090,
+          "goodwill": 736366,
+          "debt": 171270,
+          "value": 704701,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 35827,
+          "weeklyEarningsSek": 88674
+        },
+        "goodwillShare": 0.6,
+        "reachedVinbar": 20,
+        "reachedBistro": 8,
+        "meanMisfits": 25.5,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 25.4
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 476830,
+        "meanEquity": 1084711,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 1003011,
+        "parts": {
+          "cash": 467877,
+          "tangible": 126481,
+          "level": 42090,
+          "goodwill": 656623,
+          "debt": 208360,
+          "value": 616834,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 68334,
+          "weeklyEarningsSek": 98037
+        },
+        "goodwillShare": 0.53,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 33.5,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 33.4
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    },
+    "stjarna": {
+      "torget": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 101920,
+        "meanEquity": 218237,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 136537,
+        "parts": {
+          "cash": 101085,
+          "tangible": 80172,
+          "level": 42090,
+          "goodwill": 136944,
+          "debt": 142054,
+          "value": 117152,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 0,
+          "refit": 50358,
+          "weeklyEarningsSek": 11075
+        },
+        "goodwillShare": 0.79,
+        "reachedVinbar": 20,
+        "reachedBistro": 11,
+        "meanMisfits": 0.7,
+        "misfitCauses": {
+          "rent": 0.2,
+          "streak": 0.5
+        },
+        "firstMisfitWeekMedian": 6
+      },
+      "kallaren": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 116411,
+        "meanEquity": 308773,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 227073,
+        "parts": {
+          "cash": 115564,
+          "tangible": 100667,
+          "level": 42090,
+          "goodwill": 222767,
+          "debt": 172315,
+          "value": 193209,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 53145,
+          "weeklyEarningsSek": 19446
+        },
+        "goodwillShare": 0.72,
+        "reachedVinbar": 20,
+        "reachedBistro": 12,
+        "meanMisfits": 38.3,
+        "misfitCauses": {
+          "rent": 0.1,
+          "streak": 38.2
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "kallaren-aw": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 91325,
+        "meanEquity": 167347,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 85647,
+        "parts": {
+          "cash": 90487,
+          "tangible": 74830,
+          "level": 42090,
+          "goodwill": 100688,
+          "debt": 140748,
+          "value": 76861,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 17708,
+          "refit": 27308,
+          "weeklyEarningsSek": 11569
+        },
+        "goodwillShare": 0.49,
+        "reachedVinbar": 20,
+        "reachedBistro": 6,
+        "meanMisfits": 38.9,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 38.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "salongen": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 120771,
+        "meanEquity": 286564,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 204864,
+        "parts": {
+          "cash": 119899,
+          "tangible": 133342,
+          "level": 42090,
+          "goodwill": 204594,
+          "debt": 213360,
+          "value": 166665,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 31875,
+          "refit": 71653,
+          "weeklyEarningsSek": 17136
+        },
+        "goodwillShare": 0.83,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 14,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 13.5
+        },
+        "firstMisfitWeekMedian": 2
+      },
+      "glashornet": {
+        "seeds": 20,
+        "closed": 0,
+        "meanCashEnd": 115240,
+        "meanEquity": 159161,
+        "meanEquityStart": 81700,
+        "meanEquityChange": 77461,
+        "parts": {
+          "cash": 114373,
+          "tangible": 126794,
+          "level": 42090,
+          "goodwill": 84265,
+          "debt": 208360,
+          "value": 44789,
+          "inventory": 29814,
+          "equipment": 0,
+          "fitOut": 28333,
+          "refit": 68647,
+          "weeklyEarningsSek": 17112
+        },
+        "goodwillShare": 0.42,
+        "reachedVinbar": 20,
+        "reachedBistro": 16,
+        "meanMisfits": 29.3,
+        "misfitCauses": {
+          "rent": 0.5,
+          "streak": 28.9
+        },
+        "firstMisfitWeekMedian": 2
+      }
+    }
+  },
+  "vagnen": {
+    "bistro": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 110164,
+      "meanEquity": 272339,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 190639,
+      "parts": {
+        "cash": 109323,
+        "tangible": 108169,
+        "level": 42090,
+        "goodwill": 181118,
+        "debt": 168360,
+        "value": 163016,
+        "inventory": 33008,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 75161,
+        "weeklyEarningsSek": 14867
+      },
+      "goodwillShare": 0.85,
+      "reachedVinbar": 20,
+      "reachedBistro": 16,
+      "meanMisfits": 1,
+      "misfitCauses": {
+        "rent": 0.5,
+        "streak": 0.5
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "enkel": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 105336,
+      "meanEquity": 221095,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 139395,
+      "parts": {
+        "cash": 103453,
+        "tangible": 110674,
+        "level": 42090,
+        "goodwill": 143761,
+        "debt": 178883,
+        "value": 117643,
+        "inventory": 33008,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 77666,
+        "weeklyEarningsSek": 11470
+      },
+      "goodwillShare": 0.94,
+      "reachedVinbar": 20,
+      "reachedBistro": 18,
+      "meanMisfits": 0.2,
+      "misfitCauses": {
+        "rent": 0.2,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "forsiktig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 111875,
+      "meanEquity": 203498,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 121798,
+      "parts": {
+        "cash": 111048,
+        "tangible": 72716,
+        "level": 42090,
+        "goodwill": 103913,
+        "debt": 126270,
+        "value": 92450,
+        "inventory": 34637,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 38520,
+        "weeklyEarningsSek": 9623
+      },
+      "goodwillShare": 0.69,
+      "reachedVinbar": 20,
+      "reachedBistro": 8,
+      "meanMisfits": 0.3,
+      "misfitCauses": {
+        "rent": 0.1,
+        "streak": 0.2
+      },
+      "firstMisfitWeekMedian": 8
+    },
+    "halva": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 112334,
+      "meanEquity": 212926,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 131226,
+      "parts": {
+        "cash": 112334,
+        "tangible": 26667,
+        "level": 40000,
+        "goodwill": 33925,
+        "debt": 0,
+        "value": 100592,
+        "inventory": 26667,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": 12093
+      },
+      "goodwillShare": 0.22,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": null
+    },
+    "halvbra": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 92777,
+      "meanEquity": 178590,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 96890,
+      "parts": {
+        "cash": 92777,
+        "tangible": 26667,
+        "level": 40000,
+        "goodwill": 19147,
+        "debt": 0,
+        "value": 85813,
+        "inventory": 26667,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": 9166
+      },
+      "goodwillShare": 0.16,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": null
+    },
+    "ignorerar": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 117103,
+      "meanEquity": 211803,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 130103,
+      "parts": {
+        "cash": 117103,
+        "tangible": 26667,
+        "level": 40000,
+        "goodwill": 28033,
+        "debt": 0,
+        "value": 94700,
+        "inventory": 26667,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": 12556
+      },
+      "goodwillShare": 0.17,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": null
+    },
+    "ignorerarUtbildad": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 118132,
+      "meanEquity": 213481,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 131781,
+      "parts": {
+        "cash": 118132,
+        "tangible": 26667,
+        "level": 40000,
+        "goodwill": 28683,
+        "debt": 0,
+        "value": 95349,
+        "inventory": 26667,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": 12607
+      },
+      "goodwillShare": 0.17,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": null
+    },
+    "klok": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 92930,
+      "meanEquity": 253680,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 171980,
+      "parts": {
+        "cash": 92032,
+        "tangible": 118265,
+        "level": 42090,
+        "goodwill": 190698,
+        "debt": 189405,
+        "value": 161648,
+        "inventory": 30829,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 87437,
+        "weeklyEarningsSek": 14832
+      },
+      "goodwillShare": 1,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 0.9,
+      "misfitCauses": {
+        "rent": 0.3,
+        "streak": 0.6
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "lasare": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 78638,
+      "meanEquity": 170879,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 89179,
+      "parts": {
+        "cash": 77768,
+        "tangible": 118478,
+        "level": 42090,
+        "goodwill": 121947,
+        "debt": 189405,
+        "value": 93111,
+        "inventory": 31104,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 87374,
+        "weeklyEarningsSek": 9485
+      },
+      "goodwillShare": 1,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 0.5,
+      "misfitCauses": {
+        "rent": 0.4,
+        "streak": 0.2
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "mentorn": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 78638,
+      "meanEquity": 170879,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 89179,
+      "parts": {
+        "cash": 77768,
+        "tangible": 118478,
+        "level": 42090,
+        "goodwill": 121947,
+        "debt": 189405,
+        "value": 93111,
+        "inventory": 31104,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 87374,
+        "weeklyEarningsSek": 9485
+      },
+      "goodwillShare": 1,
+      "reachedVinbar": 20,
+      "reachedBistro": 20,
+      "meanMisfits": 0.5,
+      "misfitCauses": {
+        "rent": 0.4,
+        "streak": 0.2
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "mentornVinbar": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 45580,
+      "meanEquity": 33756,
+      "meanEquityStart": 81700,
+      "meanEquityChange": -47944,
+      "parts": {
+        "cash": 44742,
+        "tangible": 31104,
+        "level": 42090,
+        "goodwill": 0,
+        "debt": 84180,
+        "value": -10986,
+        "inventory": 31104,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": -3943
+      },
+      "goodwillShare": 0.93,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 2.9,
+      "misfitCauses": {
+        "rent": 2.9,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "per": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 37887,
+      "meanEquity": 28153,
+      "meanEquityStart": 81700,
+      "meanEquityChange": -53547,
+      "parts": {
+        "cash": 37031,
+        "tangible": 31367,
+        "level": 42090,
+        "goodwill": 1845,
+        "debt": 84180,
+        "value": -8878,
+        "inventory": 31367,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": -3609
+      },
+      "goodwillShare": 0.91,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 3,
+      "misfitCauses": {
+        "rent": 3,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "rimlig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 29869,
+      "meanEquity": 19089,
+      "meanEquityStart": 81700,
+      "meanEquityChange": -62611,
+      "parts": {
+        "cash": 29587,
+        "tangible": 31593,
+        "level": 42090,
+        "goodwill": 0,
+        "debt": 84180,
+        "value": -10497,
+        "inventory": 31593,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": -5726
+      },
+      "goodwillShare": 0.76,
+      "reachedVinbar": 20,
+      "reachedBistro": 0,
+      "meanMisfits": 2.9,
+      "misfitCauses": {
+        "rent": 2.9,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": 6
+    },
+    "slarvig": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 118278,
+      "meanEquity": 211648,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 129948,
+      "parts": {
+        "cash": 118193,
+        "tangible": 26667,
+        "level": 40000,
+        "goodwill": 26788,
+        "debt": 0,
+        "value": 93455,
+        "inventory": 26667,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 0,
+        "weeklyEarningsSek": 12682
+      },
+      "goodwillShare": 0.16,
+      "reachedVinbar": 0,
+      "reachedBistro": 0,
+      "meanMisfits": 0,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 0
+      },
+      "firstMisfitWeekMedian": null
+    },
+    "soigne": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 352801,
+      "meanEquity": 1357155,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 1275455,
+      "parts": {
+        "cash": 343867,
+        "tangible": 112397,
+        "level": 42090,
+        "goodwill": 1037684,
+        "debt": 178883,
+        "value": 1013288,
+        "inventory": 33008,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 79388,
+        "weeklyEarningsSek": 84425
+      },
+      "goodwillShare": 0.91,
+      "reachedVinbar": 20,
+      "reachedBistro": 18,
+      "meanMisfits": 24.6,
+      "misfitCauses": {
+        "rent": 0,
+        "streak": 24.6
+      },
+      "firstMisfitWeekMedian": 3
+    },
+    "stjarna": {
+      "seeds": 20,
+      "closed": 0,
+      "meanCashEnd": 110164,
+      "meanEquity": 272339,
+      "meanEquityStart": 81700,
+      "meanEquityChange": 190639,
+      "parts": {
+        "cash": 109323,
+        "tangible": 108169,
+        "level": 42090,
+        "goodwill": 181118,
+        "debt": 168360,
+        "value": 163016,
+        "inventory": 33008,
+        "equipment": 0,
+        "fitOut": 0,
+        "refit": 75161,
+        "weeklyEarningsSek": 14867
+      },
+      "goodwillShare": 0.85,
+      "reachedVinbar": 20,
+      "reachedBistro": 16,
+      "meanMisfits": 1,
+      "misfitCauses": {
+        "rent": 0.5,
+        "streak": 0.5
+      },
+      "firstMisfitWeekMedian": 6
+    }
+  },
+  "best": {
+    "bistro": {
+      "meanCashEnd": {
+        "lokal": "salongen",
+        "v": 120771
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 308773
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 227073
+      }
+    },
+    "enkel": {
+      "meanCashEnd": {
+        "lokal": "glashornet",
+        "v": 169107
+      },
+      "meanEquity": {
+        "lokal": "glashornet",
+        "v": 439274
+      },
+      "meanEquityChange": {
+        "lokal": "glashornet",
+        "v": 357574
+      }
+    },
+    "forsiktig": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": 108799
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 284003
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 202303
+      }
+    },
+    "halva": {
+      "meanCashEnd": {
+        "lokal": "kallaren-aw",
+        "v": -44207
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": -56138
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": -137838
+      }
+    },
+    "halvbra": {
+      "meanCashEnd": {
+        "lokal": "torget",
+        "v": -25407
+      },
+      "meanEquity": {
+        "lokal": "torget",
+        "v": -30418
+      },
+      "meanEquityChange": {
+        "lokal": "torget",
+        "v": -112118
+      }
+    },
+    "ignorerar": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": -47207
+      },
+      "meanEquity": {
+        "lokal": "kallaren-aw",
+        "v": -61481
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren-aw",
+        "v": -143181
+      }
+    },
+    "ignorerarUtbildad": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": -8242
+      },
+      "meanEquity": {
+        "lokal": "torget",
+        "v": -22006
+      },
+      "meanEquityChange": {
+        "lokal": "torget",
+        "v": -103706
+      }
+    },
+    "klok": {
+      "meanCashEnd": {
+        "lokal": "salongen",
+        "v": 116839
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 328283
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 246583
+      }
+    },
+    "lasare": {
+      "meanCashEnd": {
+        "lokal": "glashornet",
+        "v": 196655
+      },
+      "meanEquity": {
+        "lokal": "glashornet",
+        "v": 427200
+      },
+      "meanEquityChange": {
+        "lokal": "glashornet",
+        "v": 345500
+      }
+    },
+    "mentorn": {
+      "meanCashEnd": {
+        "lokal": "glashornet",
+        "v": 125348
+      },
+      "meanEquity": {
+        "lokal": "glashornet",
+        "v": 302705
+      },
+      "meanEquityChange": {
+        "lokal": "glashornet",
+        "v": 221005
+      }
+    },
+    "mentornVinbar": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": 100465
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 183168
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 101468
+      }
+    },
+    "per": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": 74087
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 105645
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 23945
+      }
+    },
+    "rimlig": {
+      "meanCashEnd": {
+        "lokal": "kallaren",
+        "v": 68436
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 81567
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": -133
+      }
+    },
+    "slarvig": {
+      "meanCashEnd": {
+        "lokal": "torget",
+        "v": -64970
+      },
+      "meanEquity": {
+        "lokal": "torget",
+        "v": -69981
+      },
+      "meanEquityChange": {
+        "lokal": "torget",
+        "v": -151681
+      }
+    },
+    "soigne": {
+      "meanCashEnd": {
+        "lokal": "salongen",
+        "v": 489900
+      },
+      "meanEquity": {
+        "lokal": "torget",
+        "v": 1502722
+      },
+      "meanEquityChange": {
+        "lokal": "torget",
+        "v": 1421022
+      }
+    },
+    "stjarna": {
+      "meanCashEnd": {
+        "lokal": "salongen",
+        "v": 120771
+      },
+      "meanEquity": {
+        "lokal": "kallaren",
+        "v": 308773
+      },
+      "meanEquityChange": {
+        "lokal": "kallaren",
+        "v": 227073
+      }
+    }
+  },
+  "vsOwn": {
+    "bistro": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 308773,
+      "natural": 272339,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "enkel": {
+      "bestPremises": "glashornet",
+      "premisesEquity": 439274,
+      "natural": 221095,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "forsiktig": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 284003,
+      "natural": 203498,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "halva": {
+      "bestPremises": "kallaren",
+      "premisesEquity": -56138,
+      "natural": 212926,
+      "naturalInTruck": true,
+      "premisesWins": false
+    },
+    "halvbra": {
+      "bestPremises": "torget",
+      "premisesEquity": -30418,
+      "natural": 178590,
+      "naturalInTruck": true,
+      "premisesWins": false
+    },
+    "ignorerar": {
+      "bestPremises": "kallaren-aw",
+      "premisesEquity": -61481,
+      "natural": 211803,
+      "naturalInTruck": true,
+      "premisesWins": false
+    },
+    "ignorerarUtbildad": {
+      "bestPremises": "torget",
+      "premisesEquity": -22006,
+      "natural": 213481,
+      "naturalInTruck": true,
+      "premisesWins": false
+    },
+    "klok": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 328283,
+      "natural": 253680,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "lasare": {
+      "bestPremises": "glashornet",
+      "premisesEquity": 427200,
+      "natural": 170879,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "mentorn": {
+      "bestPremises": "glashornet",
+      "premisesEquity": 302705,
+      "natural": 170879,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "mentornVinbar": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 183168,
+      "natural": 33756,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "per": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 105645,
+      "natural": 28153,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "rimlig": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 81567,
+      "natural": 19089,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "slarvig": {
+      "bestPremises": "torget",
+      "premisesEquity": -69981,
+      "natural": 211648,
+      "naturalInTruck": true,
+      "premisesWins": false
+    },
+    "soigne": {
+      "bestPremises": "torget",
+      "premisesEquity": 1502722,
+      "natural": 1357155,
+      "naturalInTruck": false,
+      "premisesWins": true
+    },
+    "stjarna": {
+      "bestPremises": "kallaren",
+      "premisesEquity": 308773,
+      "natural": 272339,
+      "naturalInTruck": false,
+      "premisesWins": true
+    }
+  },
+  "goal": {
+    "climbers": [
+      "bistro",
+      "enkel",
+      "forsiktig",
+      "klok",
+      "lasare",
+      "mentorn",
+      "mentornVinbar",
+      "per",
+      "rimlig",
+      "soigne",
+      "stjarna"
+    ],
+    "stayers": [
+      "halva",
+      "halvbra",
+      "ignorerar",
+      "ignorerarUtbildad",
+      "slarvig"
+    ],
+    "equity": {
+      "climbersMin": 19089,
+      "climbersMax": 1357155,
+      "stayersMin": 178590,
+      "stayersMax": 213481
+    },
+    "change": {
+      "climbersMin": -62611,
+      "climbersMax": 1275455,
+      "stayersMin": 96890,
+      "stayersMax": 131781
+    },
+    "climbersBelowBestStayer": [
+      "forsiktig",
+      "lasare",
+      "mentorn",
+      "mentornVinbar",
+      "per",
+      "rimlig"
+    ],
+    "truckBeatsSkilled": true,
+    "slarvigBestTorget": {
+      "cash": true,
+      "equity": true
+    },
+    "lasareBestNotTorget": {
+      "cash": true,
+      "equity": true
+    },
+    "noPremisesBestForAll": {
+      "cash": true,
+      "equity": true
+    },
+    "bistroNotLowerEquity": {
+      "torget": true,
+      "kallaren": true,
+      "kallaren-aw": true,
+      "salongen": true,
+      "glashornet": true
+    }
+  }
+}

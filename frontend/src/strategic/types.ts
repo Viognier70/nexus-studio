@@ -1733,6 +1733,8 @@ export interface SimulationState {
   // rummet (sim/goods.ts), och ryktet per koncept.
   goodsSuppliers?: string[];
   equipment?: string[];
+  // ORDER 342 A — dagen utrustningen köptes, för värderingens avskrivning (strategic/simulation/valuation.ts).
+  equipmentBoughtOnDay?: Record<string, number>;
   // Utrustning som krediterna har öppnat men kassan ännu inte köpt.
   equipmentOpened?: string[];
   reputationByTier?: Record<import('../sim/goods').Tier, number>;

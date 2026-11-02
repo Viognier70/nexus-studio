@@ -29,7 +29,7 @@
 // Allt läses ur fröet och dagen (hashKey), så att byn kan spelas om och
 // simuleringens slumpflöde inte flyttas.
 
-import { districtSpec, playerDistrictOf, playerQuality, qualityWeight, PLAYER_DISTRICT, type DistrictId } from './districts';
+import { districtSpec, playerDistrictOf, playerPremisesOf, playerQuality, qualityWeight, PLAYER_DISTRICT, type DistrictId } from './districts';
 import { refitClosedToday } from './ladderStep';
 import { BUSINESS_CLASSES, CONSEQUENCES, DISTRICTS, MARKET, PREMISES_MOVE, RUSH, VILLAGE, type Weekday } from './balance';
 import { calendarFor } from './calendar';
@@ -310,20 +310,60 @@ export function whereGuestsWent(state: SimulationState): { district: DistrictId;
   return { district: d, rows };
 }
 
-/** ORDER 341 C — lokalen passar inte i kväll: kvällen gick med förlust (day.transfer.resultSek, kvällens pengar i
- *  resultatet), och kvarterets största gästgrupp valde en annan krog och spelaren mindre än
- *  PREMISES_MOVE.misfitShareBelow av gången. Gruppen och skälet (whereGuestsWent), annars null. Inte vagnen.
- *  Utan förlusten kom raden nästan varje kväll i källaren, också för dem som tjänade mest där (reports/order341/lokaler
- *  meanMisfits), och med det tomma rummet som villkor 15–32 kvällar (reports/order341/passar-tomt). */
-export function premisesMisfit(state: SimulationState): GuestChoiceRow | null {
-  const cls = state.economy?.businessClass;
-  if (!cls || cls === 'foodtruck') return null;
-  const tr = state.day.transfer;
-  if (!tr || tr.dayNumber !== state.day.dayNumber || tr.resultSek >= 0) return null;
+/** ORDER 342 C (Anders 2026-11-02) — lokalen passar inte. Raden kommer i kvällens resultat (business ResultScreen)
+ *  för krogen i en lokal (inte vagnen) när
+ *   - rent: veckan före täckte kvällarna inte hyran (economy.rentUncovered, sim/economy.ts settleWeek), på veckans
+ *     första kväll i samma lokal;
+ *   - streak: kvarterets största gästgrupp valde en annan krog PREMISES_MOVE.misfitStreakEvenings kvällar i rad
+ *     (economy.misfitStreak, misfitStreakAfterEvening).
+ *  row = kvällens rad för den största gruppen när den gick till en annan krog (gruppen och skälet), annars null.
+ *  Förut (ORDER 341) kom raden vid en förlustkväll. */
+export interface PremisesMisfit {
+  cause: 'rent' | 'streak';
+  row: GuestChoiceRow | null;
+  evenings: number;
+  eveningsSek: number;
+  rentSek: number;
+}
+
+// Kvällens största gästgrupp när den gick till en annan krog och valde spelaren mindre än misfitShareBelow.
+function mainGroupElsewhere(state: SimulationState): GuestChoiceRow | null {
   const { rows } = whereGuestsWent(state);
   if (rows.length === 0) return null;
   const main = rows.reduce((a, b) => (b.mix > a.mix ? b : a));
   return main.topId !== PLAYER_VENUE && main.playerShare < PREMISES_MOVE.misfitShareBelow ? main : null;
+}
+
+/** ORDER 342 C — kvällarna i rad: anropas vid stängningen (reducer, collapse). Samma grupp i samma lokal räknas upp. */
+export function misfitStreakAfterEvening(state: SimulationState): NonNullable<SimulationState['economy']['misfitStreak']> | null {
+  const cls = state.economy?.businessClass;
+  if (!cls || cls === 'foodtruck') return null;
+  const main = mainGroupElsewhere(state);
+  if (!main) return null;
+  const premises = playerPremisesOf(state);
+  const prev = state.economy.misfitStreak;
+  const go = !!prev && prev.type === main.type && prev.premises === premises && prev.dayNumber < state.day.dayNumber;
+  return { type: main.type, evenings: go ? prev!.evenings + 1 : 1, dayNumber: state.day.dayNumber, premises };
+}
+
+export function premisesMisfit(state: SimulationState): PremisesMisfit | null {
+  const cls = state.economy?.businessClass;
+  if (!cls || cls === 'foodtruck') return null;
+  const today = state.day.dayNumber;
+  const tr = state.day.transfer;
+  if (!tr || tr.dayNumber !== today) return null;
+  const premises = playerPremisesOf(state);
+  const week = calendarFor(today).week;
+  const rent = state.economy.rentUncovered;
+  const firstThisWeek = !(state.economy.eveningResults ?? []).some((r) => r.dayNumber < today && calendarFor(r.dayNumber).week === week);
+  if (rent && rent.week === week - 1 && rent.premises === premises && firstThisWeek) {
+    return { cause: 'rent', row: mainGroupElsewhere(state), evenings: 0, eveningsSek: rent.eveningsSek, rentSek: rent.rentSek };
+  }
+  const streak = state.economy.misfitStreak;
+  if (streak && streak.dayNumber === today && streak.premises === premises && streak.evenings >= PREMISES_MOVE.misfitStreakEvenings) {
+    return { cause: 'streak', row: mainGroupElsewhere(state), evenings: streak.evenings, eveningsSek: 0, rentSek: 0 };
+  }
+  return null;
 }
 
 // Kvällens ankomster ur byns pool: alla utom bussens turister.
