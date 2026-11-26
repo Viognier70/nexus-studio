@@ -70,7 +70,6 @@
   "thanks.back": "Back to the start page",
   "privacy.overline": "Privacy",
   "privacy.title": "How we handle your data.",
-  "privacy.draft": "Draft – this text is being checked against the university's guidelines before the page is published.",
   "privacy.intro": "This page describes what data grythyttan.online collects when you sign up, why, where it is kept and what you can do.",
   "privacy.whatH": "What data",
   "privacy.whatP": "Your email address, the role you chose (if any), the interests you ticked and the language the page was shown in.",
@@ -87,6 +86,6 @@
   "privacy.rightsH": "Your rights",
   "privacy.rightsP": "At any time you can find out what data we hold about you, have it corrected or erased and withdraw your consent. You can also contact the Swedish Authority for Privacy Protection (IMY).",
   "privacy.contactH": "Contact",
-  "privacy.controller": "Data controller: [to be filled in after the check against the university's guidelines]",
+  "privacy.controller": "Data controller: Anders Crichton-Fock, nexus@grythyttanscience.com.",
   "privacy.contactP": "Questions about your data:"
 }

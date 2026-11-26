@@ -172,7 +172,3 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
-.draft {
-  font-family: var(--sans); font-size: .875rem; color: var(--bg); background: var(--gold);
-  display: inline-block; padding: .35rem .75rem; border-radius: 4px;
-}

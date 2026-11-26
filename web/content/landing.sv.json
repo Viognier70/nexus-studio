@@ -70,7 +70,6 @@
   "thanks.back": "Till startsidan",
   "privacy.overline": "Integritet",
   "privacy.title": "Så hanterar vi dina uppgifter.",
-  "privacy.draft": "Utkast – texten kontrolleras mot universitetets riktlinjer innan sidan publiceras.",
   "privacy.intro": "Här står vilka uppgifter grythyttan.online samlar in när du anmäler dig, varför, var de finns och vad du kan göra.",
   "privacy.whatH": "Vilka uppgifter",
   "privacy.whatP": "Din e-postadress, den roll du valt (om du valt någon), det du kryssat i som intresse och vilket språk sidan visades på.",
@@ -87,6 +86,6 @@
   "privacy.rightsH": "Dina rättigheter",
   "privacy.rightsP": "Du kan när som helst få veta vilka uppgifter vi har om dig, få dem rättade eller raderade och återkalla ditt samtycke. Du kan också vända dig till Integritetsskyddsmyndigheten (IMY).",
   "privacy.contactH": "Kontakt",
-  "privacy.controller": "Personuppgiftsansvarig: [fylls i efter kontrollen mot universitetets riktlinjer]",
+  "privacy.controller": "Personuppgiftsansvarig: Anders Crichton-Fock, nexus@grythyttanscience.com.",
   "privacy.contactP": "Frågor om dina uppgifter:"
 }
