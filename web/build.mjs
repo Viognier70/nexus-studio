@@ -45,12 +45,14 @@ const sv = (key, file) => {
 };
 
 // --- språkskriptet i <head> -------------------------------------------------
-// Svenska om webbläsaren har svenska bland sina språk, annars engelska; ett
-// eget val (växlaren) sparas i localStorage och går före. Sidan är bakad på
+// Ordning: ?lang=sv|en i adressen (Brevos tacklänk, svar utan JavaScript),
+// sedan eget val (växlaren, sparat i localStorage), sedan svenska om
+// webbläsaren har svenska bland sina språk, annars engelska. Sidan är bakad på
 // svenska; ska den visas på engelska döljs body tills site.js bytt texten
 // (CSS-fallback i site.css visar den ändå efter 1,5 s om skriptet inte körs).
 const LANG_SCRIPT =
-  "(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem('nexus-lang')}catch(e){}" +
+  "(function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}" +
+  "if(l!=='sv'&&l!=='en'){try{l=localStorage.getItem('nexus-lang')}catch(e){}}" +
   "if(l!=='sv'&&l!=='en'){var a=navigator.languages||[navigator.language||''];l='en';" +
   "for(var i=0;i<a.length;i++){if(/^sv\\b/i.test(a[i]||'')){l='sv';break}}}" +
   "d.setAttribute('data-lang',l);if(l!=='sv'){d.lang=l;d.classList.add('i18n-pending')}})();";

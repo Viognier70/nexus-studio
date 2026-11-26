@@ -63,16 +63,28 @@
     status.className = 'status ' + (kind || '');
   }
 
+  var interests = form.querySelector('fieldset.interests');
+  var interestBoxes = form.querySelectorAll('input[name="intresse"]');
+
+  // Svar på en anmälan utan JavaScript: Workern skickar tillbaka hit med
+  // ?anmalan=ok|ogiltig|intresse|grans|fel.
+  var RESULT_KEYS = { ok: ['notify.ok', 'ok'], ogiltig: ['notify.errorInvalid', 'err'], intresse: ['notify.errorInterest', 'err'], grans: ['notify.errorRate', 'err'], fel: ['notify.error', 'err'] };
+  try {
+    var result = new URLSearchParams(location.search).get('anmalan');
+    if (result && RESULT_KEYS[result]) say(RESULT_KEYS[result][0], RESULT_KEYS[result][1]);
+  } catch (e) { /* gamla webbläsare: ingen statusrad */ }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    var anyInterest = false;
+    for (var i = 0; i < interestBoxes.length; i++) if (interestBoxes[i].checked) anyInterest = true;
     email.setAttribute('aria-invalid', emailOk ? 'false' : 'true');
+    interests.setAttribute('aria-invalid', anyInterest ? 'false' : 'true');
     consent.setAttribute('aria-invalid', consent.checked ? 'false' : 'true');
-    if (!emailOk || !consent.checked) {
-      say('notify.errorInvalid', 'err');
-      (emailOk ? consent : email).focus();
-      return;
-    }
+    if (!emailOk) { say('notify.errorInvalid', 'err'); email.focus(); return; }
+    if (!anyInterest) { say('notify.errorInterest', 'err'); interestBoxes[0].focus(); return; }
+    if (!consent.checked) { say('notify.errorInvalid', 'err'); consent.focus(); return; }
     button.disabled = true;
     say('notify.sending', '');
     fetch(form.action, {
@@ -89,7 +101,7 @@
         } else if (res.status === 429) {
           say('notify.errorRate', 'err');
         } else if (res.status === 400) {
-          say('notify.errorInvalid', 'err');
+          say(body.error === 'intresse' ? 'notify.errorInterest' : 'notify.errorInvalid', 'err');
         } else {
           say('notify.error', 'err');
         }

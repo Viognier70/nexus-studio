@@ -63,6 +63,22 @@
           <option value="Annan" data-t="notify.role.annan"></option>
         </select>
       </div>
+      <fieldset class="interests">
+        <legend data-t="notify.interest"></legend>
+        <div class="check">
+          <input id="n-i-notis" name="intresse" type="checkbox" value="notis">
+          <label for="n-i-notis" data-t="notify.interest.notis"></label>
+        </div>
+        <div class="check">
+          <input id="n-i-bidra" name="intresse" type="checkbox" value="bidra">
+          <label for="n-i-bidra" data-t="notify.interest.bidra"></label>
+        </div>
+        <div class="check">
+          <input id="n-i-forskning" name="intresse" type="checkbox" value="forskning" aria-describedby="n-forskning-note">
+          <label for="n-i-forskning"><span data-t="notify.interest.forskning"></span>
+            <span class="note" id="n-forskning-note" data-t="notify.interest.forskningNote"></span></label>
+        </div>
+      </fieldset>
       <div class="hp" aria-hidden="true">
         <label for="n-website" data-t="notify.honeypot"></label>
         <input id="n-website" name="website" type="text" tabindex="-1" autocomplete="off">

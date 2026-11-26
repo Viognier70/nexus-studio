@@ -13,12 +13,123 @@ export default {
     if (url.pathname.startsWith('/film/') && url.pathname.endsWith('.mp4')) {
       return serveVideo(request, env);
     }
+    if (url.pathname === '/api/notify') {
+      return notify(request, env, url);
+    }
     if (url.pathname.startsWith('/api/')) {
       return json({ ok: false }, 404);
     }
     return env.ASSETS.fetch(request);
   },
 };
+
+// --- W1-C: anmälan via Brevo, dubbel bekräftelse -----------------------------
+//
+// Konfiguration (wrangler.jsonc "vars", ändras utan kodändring):
+//   BREVO_LIST_ID          list-id för "Nexus – lanseringsnotis"
+//   BREVO_TEMPLATE_ID_SV   mall för dubbel bekräftelse, svenska
+//   BREVO_TEMPLATE_ID_EN   mall, engelska (tom = samma som svenska)
+// Hemlighet (wrangler secret put BREVO_API_KEY): API-nyckeln. Den loggas
+// aldrig och skickas aldrig tillbaka.
+// Bindning RATE_LIMIT (KV): räknare per IP och timme. IP-adressen lagras
+// bara som hash, och nyckeln försvinner efter en timme.
+
+const ROLES = ['Student', 'Lärare', 'Alumn', 'Branschen', 'Forskare', 'Annan'];
+// Formulärets värde → alternativet i Brevos flervalsattribut INTRESSE.
+const INTERESTS = { notis: 'Notis', bidra: 'Bidra', forskning: 'Forskning' };
+const LIMIT_PER_HOUR = 5;
+
+async function notify(request, env, url) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  // Svar: JSON till skriptet, annars tillbaka till sidan (utan JavaScript).
+  const reply = (status, code, lang) => {
+    if (wantsJson) return json(code === 'ok' ? { ok: true } : { ok: false, error: code }, status);
+    const back = new URL('/', url);
+    back.searchParams.set('anmalan', code);
+    if (lang === 'en') back.searchParams.set('lang', 'en');
+    back.hash = 'notis';
+    return new Response(null, { status: 303, headers: { Location: back.toString(), 'Cache-Control': 'no-store' } });
+  };
+
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+
+  // Bara formulär från den egna sajten.
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) return json({ ok: false, error: 'origin' }, 403);
+
+  let form;
+  try { form = await request.formData(); } catch { return reply(400, 'ogiltig'); }
+  const lang = form.get('sprak') === 'en' ? 'en' : 'sv';
+
+  // Honungsfältet: en robot får samma besked som en människa, men inget skickas.
+  if ((form.get('website') || '').toString().trim() !== '') return reply(200, 'ok', lang);
+
+  const email = (form.get('email') || '').toString().trim().toLowerCase();
+  const roleRaw = (form.get('roll') || '').toString();
+  const role = ROLES.includes(roleRaw) ? roleRaw : '';
+  const interests = [...new Set(form.getAll('intresse').map(String))].filter((v) => v in INTERESTS).map((v) => INTERESTS[v]);
+  const consent = form.get('samtycke') === 'ja';
+
+  if (!isEmail(email) || !consent) return reply(400, 'ogiltig', lang);
+  if (interests.length === 0) return reply(400, 'intresse', lang);
+
+  if (!(await withinLimit(request, env))) return reply(429, 'grans', lang);
+
+  const listId = Number(env.BREVO_LIST_ID);
+  const templateId = Number((lang === 'en' && env.BREVO_TEMPLATE_ID_EN) || env.BREVO_TEMPLATE_ID_SV);
+  if (!env.BREVO_API_KEY || !listId || !templateId) {
+    console.error('notify: Brevo är inte konfigurerat (nyckel, list-id eller mall-id saknas)');
+    return reply(503, 'fel', lang);
+  }
+
+  const attributes = { SPRAK: lang, INTRESSE: interests };
+  if (role) attributes.ROLL = role;
+
+  let res;
+  try {
+    res = await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
+      method: 'POST',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        email,
+        attributes,
+        includeListIds: [listId],
+        templateId,
+        redirectionUrl: new URL(lang === 'en' ? '/tack/?lang=en' : '/tack/', url).toString(),
+      }),
+    });
+  } catch {
+    console.error('notify: Brevo gick inte att nå');
+    return reply(502, 'fel', lang);
+  }
+
+  if (res.ok) return reply(200, 'ok', lang);
+
+  // Samma neutrala besked om adressen redan finns.
+  const detail = await res.json().catch(() => ({}));
+  const message = String(detail.message || '');
+  if (res.status === 400 && /already exist|duplicate/i.test(message)) return reply(200, 'ok', lang);
+
+  // Bara status och Brevos felkod loggas — aldrig adressen eller nyckeln.
+  console.error(`notify: Brevo svarade ${res.status} ${String(detail.code || '')}`);
+  return reply(502, 'fel', lang);
+}
+
+function isEmail(s) {
+  return s.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(s);
+}
+
+async function withinLimit(request, env) {
+  if (!env.RATE_LIMIT) return true;
+  const ip = request.headers.get('CF-Connecting-IP') || 'okand';
+  const hour = Math.floor(Date.now() / 3_600_000);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${hour}:${ip}`));
+  const key = `notify:${hour}:${[...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+  const count = Number((await env.RATE_LIMIT.get(key)) || 0);
+  if (count >= LIMIT_PER_HOUR) return false;
+  await env.RATE_LIMIT.put(key, String(count + 1), { expirationTtl: 3700 });
+  return true;
+}
 
 async function serveVideo(request, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {

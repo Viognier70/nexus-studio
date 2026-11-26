@@ -132,6 +132,15 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); }
 .check input { width: 1.375rem; height: 1.375rem; margin: .25rem 0 0; accent-color: var(--gold); }
 .check label { font-size: 1rem; line-height: 1.5; }
 
+.interests { border: 0; margin: 0; padding: 0; display: grid; gap: .85rem; min-width: 0; }
+.interests legend {
+  font-family: var(--sans); font-size: .875rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--muted); margin-bottom: .85rem; padding: 0;
+}
+.interests[aria-invalid="true"] legend { color: var(--error); }
+.check .note { display: block; font-size: .9375rem; color: var(--muted); margin-top: .25rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .notify button, .button-link {
@@ -162,4 +171,8 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+.draft {
+  font-family: var(--sans); font-size: .875rem; color: var(--bg); background: var(--gold);
+  display: inline-block; padding: .35rem .75rem; border-radius: 4px;
 }
