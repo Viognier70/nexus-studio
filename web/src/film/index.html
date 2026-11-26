@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<!-- include:head -->
+<title data-t="meta.filmTitle"></title>
+<meta name="description" data-t-attr="content:meta.description">
+<meta property="og:title" data-t-attr="content:meta.filmTitle">
+<meta property="og:description" data-t-attr="content:meta.description">
+<meta property="og:url" content="{{SITE_URL}}/film/">
+<link rel="canonical" href="{{SITE_URL}}/film/">
+</head>
+<body>
+<!-- include:header -->
+<main id="main">
+  <section class="hero" aria-labelledby="film-title">
+    <p class="overline" data-t="film.overline"></p>
+    <h1 id="film-title" data-t="film.title"></h1>
+    <figure class="video">
+      <video controls playsinline preload="metadata" width="1920" height="1080"
+             poster="/film/nexus-grythyttan-en-poster.webp"
+             data-t-attr="aria-label:hero.videoLabel" aria-describedby="film-summary">
+        <source src="/film/nexus-grythyttan-en.mp4" type="video/mp4">
+      </video>
+      <figcaption data-t="hero.filmLanguage"></figcaption>
+    </figure>
+  </section>
+  <section class="block" id="film-summary" aria-labelledby="summary-title">
+    <h2 id="summary-title" data-t="film.summaryTitle"></h2>
+    <!-- include:summary -->
+    <p><a href="/" data-t="film.back"></a></p>
+  </section>
+</main>
+<!-- include:footer -->
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<!-- include:head -->
+<title data-t="meta.title"></title>
+<meta name="description" data-t-attr="content:meta.description">
+<meta property="og:title" data-t-attr="content:meta.title">
+<meta property="og:description" data-t-attr="content:meta.description">
+<meta property="og:url" content="{{SITE_URL}}/">
+<link rel="canonical" href="{{SITE_URL}}/">
+</head>
+<body>
+<!-- include:header -->
+<main id="main">
+
+  <section class="hero" id="film" aria-labelledby="hero-title">
+    <p class="overline" data-t="hero.overline"></p>
+    <h1 id="hero-title" data-t="hero.title"></h1>
+    <figure class="video">
+      <video controls playsinline preload="metadata" width="1920" height="1080"
+             poster="/film/nexus-grythyttan-en-poster.webp"
+             data-t-attr="aria-label:hero.videoLabel" aria-describedby="film-note">
+        <source src="/film/nexus-grythyttan-en.mp4" type="video/mp4">
+      </video>
+      <figcaption id="film-note">
+        <span data-t="hero.filmLanguage"></span>
+        <a href="/film/" data-t="hero.filmLink"></a>
+      </figcaption>
+    </figure>
+    <details class="summary">
+      <summary data-t="summary.toggle"></summary>
+      <!-- include:summary -->
+    </details>
+  </section>
+
+  <section class="block" id="iden" aria-labelledby="idea-title">
+    <p class="overline" data-t="idea.overline"></p>
+    <h2 id="idea-title" data-t="idea.title"></h2>
+    <p data-t="idea.p1"></p>
+    <p data-t="idea.p2"></p>
+    <p data-t="idea.p3"></p>
+  </section>
+
+  <section class="block" id="notis" aria-labelledby="notify-title">
+    <p class="overline" data-t="notify.overline"></p>
+    <h2 id="notify-title" data-t="notify.title"></h2>
+    <p data-t="notify.lead"></p>
+    <form class="notify" action="/api/notify" method="post" novalidate>
+      <input type="hidden" name="sprak" value="sv">
+      <div class="field">
+        <label for="n-email" data-t="notify.email"></label>
+        <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="field">
+        <label for="n-roll" data-t="notify.role"></label>
+        <select id="n-roll" name="roll">
+          <option value="" data-t="notify.roleNone"></option>
+          <option value="Student" data-t="notify.role.student"></option>
+          <option value="Lärare" data-t="notify.role.larare"></option>
+          <option value="Alumn" data-t="notify.role.alumn"></option>
+          <option value="Branschen" data-t="notify.role.branschen"></option>
+          <option value="Forskare" data-t="notify.role.forskare"></option>
+          <option value="Annan" data-t="notify.role.annan"></option>
+        </select>
+      </div>
+      <fieldset class="interests">
+        <legend data-t="notify.interest"></legend>
+        <div class="check">
+          <input id="n-i-notis" name="intresse" type="checkbox" value="notis">
+          <label for="n-i-notis" data-t="notify.interest.notis"></label>
+        </div>
+        <div class="check">
+          <input id="n-i-bidra" name="intresse" type="checkbox" value="bidra">
+          <label for="n-i-bidra" data-t="notify.interest.bidra"></label>
+        </div>
+        <div class="check">
+          <input id="n-i-forskning" name="intresse" type="checkbox" value="forskning" aria-describedby="n-forskning-note">
+          <label for="n-i-forskning"><span data-t="notify.interest.forskning"></span>
+            <span class="note" id="n-forskning-note" data-t="notify.interest.forskningNote"></span></label>
+        </div>
+      </fieldset>
+      <div class="hp" aria-hidden="true">
+        <label for="n-website" data-t="notify.honeypot"></label>
+        <input id="n-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="check">
+        <input id="n-consent" name="samtycke" type="checkbox" value="ja" required>
+        <label for="n-consent"><span data-t="notify.consent"></span> <a href="/integritet/" data-t="notify.privacyLink"></a></label>
+      </div>
+      <button type="submit" data-t="notify.submit"></button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="block" id="bidra" aria-labelledby="contribute-title">
+    <p class="overline" data-t="contribute.overline"></p>
+    <h2 id="contribute-title" data-t="contribute.title"></h2>
+    <p data-t="contribute.p1"></p>
+    <p data-t="contribute.p2"></p>
+    <!-- if:email --><p><a class="button-link" href="mailto:{{CONTACT_EMAIL}}" data-t="contribute.mail"></a></p><!-- /if:email -->
+  </section>
+
+</main>
+<!-- include:footer -->
+</body>
+</html>

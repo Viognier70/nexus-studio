@@ -1,0 +1,10 @@
+{
+  "name": "grythyttan-online",
+  "private": true,
+  "type": "module",
+  "description": "grythyttan.online — landningssidan för Nexus Grythyttan (ORDER W1). Inga beroenden.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && python3 -m http.server 8788 --directory dist"
+  }
+}
