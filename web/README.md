@@ -1,6 +1,6 @@
 # grythyttan.online
 
-Landningssidan för Nexus Grythyttan (ORDER W1). Eget Cloudflare Pages-projekt, `grythyttan-online`, skilt från spelet i `frontend/`. Ren HTML, CSS och JS, inga beroenden utöver Node 18+.
+Landningssidan för Nexus Grythyttan (ORDER W1). En egen Cloudflare Worker med statiska filer, `grythyttan-online`, skild från spelet i `frontend/`. (Godkänt som Pages-projekt; wrangler 4.168 skapar inte längre nya Pages-projekt utan lämnar över till Workers, så det blev Workers — samma sökvägar, se `wrangler.jsonc`.) Ren HTML, CSS och JS, inga beroenden utöver Node 18+.
 
 ## Var saker ligger
 
@@ -10,6 +10,8 @@ Landningssidan för Nexus Grythyttan (ORDER W1). Eget Cloudflare Pages-projekt, 
 | `site.config.json` | `siteUrl` och `contactEmail` (tom = kontaktlänkarna döljs). |
 | `src/` | Sidmallarna. `data-t="nyckel"` fylls med text, `data-t-attr="attribut:nyckel"` fyller attribut. |
 | `static/` | Kopieras oförändrat: CSS, JS, teckensnitt (OFL), filmen, affischbilden, favicon. |
+| `worker/index.js` | Workerns kod: filmen med Range/206 (statiska filer svarar inte på Range, så Safari/iOS kan inte spela eller spola), och `/api/*` (W1-C, W1-D). Allt annat går direkt till de statiska filerna. |
+| `wrangler.jsonc` | Workerns inställningar. |
 | `build.mjs` | Bygger till `dist/` och skriver `dist/_headers` (CSP, cache). |
 | `dist/` | Bygget. Committas inte. |
 
@@ -24,17 +26,15 @@ Språket: svenska om webbläsaren har svenska bland sina språk, annars engelska
 
 ## Driftsätta
 
-Direktuppladdning med wrangler från den här mappen (ingen Git-koppling, ingen automatisk deploy):
-
 ```bash
 cd web
 node build.mjs
-npx wrangler@4 pages deploy dist --project-name grythyttan-online --branch main
+npx wrangler@4 deploy
 ```
 
-Första gången: `npx wrangler@4 login` och `npx wrangler@4 pages project create grythyttan-online --production-branch main`. Adressen blir `https://grythyttan-online.pages.dev`; en förhandsversion utan att röra produktion fås med `--branch forhand` → `https://forhand.grythyttan-online.pages.dev`.
+Kräver `npx wrangler@4 login` en gång. Förhandsadressen är `https://grythyttan-online.4sqf4sj2rr.workers.dev`. Ingen automatisk deploy vid push.
 
-Egen domän: `Workers & Pages → grythyttan-online → Custom domains → Set up a domain → grythyttan.online` (och `www.grythyttan.online`), när zonen ligger i Cloudflare.
+Egen domän, när zonen ligger i Cloudflare: `Workers & Pages → grythyttan-online → Settings → Domains & Routes → Add → Custom domain` → `grythyttan.online`, och igen för `www.grythyttan.online`. Cloudflare lägger själv in DNS-posterna och certifikatet.
 
 ## Flytta zonen till Cloudflare (Namecheap → Cloudflare)
 
@@ -46,5 +46,5 @@ Gör i den här ordningen, så att e-posten inte tappas.
 4. **Vänta på "Active"** i Cloudflare (mejl kommer). Kontroll: `dig +short NS grythyttan.online`.
 5. **Email Routing.** Cloudflare → grythyttan.online → *Email* → *Email Routing* → *Get started*. Lägg till varje måladress från steg 1 under *Destination addresses* (Cloudflare skickar ett verifieringsmejl till var och en — klicka på länken). Skapa sedan en *Routing rule* per alias från steg 1. Låt Cloudflare lägga in sina MX- och SPF-poster (*Add records and enable*).
 6. **Provskicka** till varje alias från en annan adress.
-7. **Koppla sajten** (se Egen domän ovan). Cloudflare lägger själv in CNAME för `grythyttan.online` och `www`.
+7. **Koppla sajten** (se Egen domän ovan).
 8. **Brevo-avsändare** (W1-C): om utskicken ska gå från en adress på domänen — Brevo → *Senders, domains* → lägg till `grythyttan.online` och lägg in Brevos DKIM-/DMARC-poster i Cloudflare-DNS. Email Routing tar bara emot; Brevo skickar.
