@@ -1,0 +1,67 @@
+{
+  "_om": "Texterna på grythyttan.online, svenska. Varje nyckel har en motsvarighet i landing.en.json. Ren text, ingen HTML. Ändra, kör sedan bygget (se web/README.md).",
+
+  "meta.title": "Nexus Grythyttan – hela byn, iscensatt som ett spel",
+  "meta.description": "Ett spel om de kunskapsformer som krävs för att bli professionell inom gastronomi. Under utveckling.",
+  "meta.filmTitle": "Filmen – Nexus Grythyttan",
+
+  "nav.skip": "Hoppa till innehållet",
+  "nav.language": "Språk",
+  "nav.home": "Nexus Grythyttan",
+
+  "hero.overline": "Nexus Grythyttan",
+  "hero.title": "Hela byn – iscensatt som ett spel.",
+  "hero.videoLabel": "Filmen om Nexus Grythyttan, 2 minuter, engelskt tal och text",
+  "hero.filmLanguage": "Filmen är på engelska.",
+  "hero.filmLink": "Filmen på egen sida",
+
+  "summary.toggle": "Vad filmen visar (text)",
+  "summary.p1": "Grythyttan, en hel by, iscensatt som ett spel. I Måltidens hus finns fem rum och tre sätt att veta: Måltidsbiblioteket och Gastronomiska teatern (episteme), Metodköket och Stensöta (techne) och Kalastorget, där verkliga situationer prövar etik och omdöme (phronesis).",
+  "summary.p2": "Spelet går i en slinga, varje kväll och varje säsong: utforska byn, samla kunskap, driv servicen, se kvällens räkning, investera din kunskap – och se byn förändras. En säsong är åtta veckor, från midsommar till kräftskivan. Varje leverantör är ett val; att växa betyder fler bord, mer personal och mer risk.",
+  "summary.p3": "Vägen mot stjärnan går från food truck via vinbar, bistro, bryggeri, restaurang, nattklubb och gästgiveri till stjärnkrogen. Varje steg kräver mer kunskap och bättre omdöme. När bussen stannar 20.15 kliver trettio turister av, och varje bord är en fråga: hur lyssnar, förklarar och kommunicerar du?",
+  "summary.p4": "Efter varje service visar räkningen vad kvällen kostade och vad den lärde: tre kapital – ekonomiskt, socialt och ekologiskt – och var du tränade episteme, techne och phronesis. Inga nivåer, inga erfarenhetspoäng: kompetens som visas, från novis till expert, samlad i en portfolio.",
+  "summary.p5": "Kunskapen kommer från forskning, praktik och erfarenhet. Byn ska fyllas med mästare – kockar, sommelierer, bryggare, bagare, krögare, producenter, värdar och forskare. Idén: gör komplexiteten synlig. Kunskap är det enda som följer dig genom allt.",
+
+  "idea.overline": "Idén",
+  "idea.title": "Gör komplexiteten synlig.",
+  "idea.p1": "Nexus Grythyttan är ett spel om de kunskapsformer som krävs för att bli professionell inom gastronomi: episteme – att veta, techne – att kunna göra, och phronesis – att kunna bedöma i stunden.",
+  "idea.p2": "Spelet synliggör komplexiteten i en multisensorisk verksamhet. Varje kväll väger du ekonomisk, social och ekologisk hållbarhet mot varandra – i inköpen, i bemötandet av gästerna och i hur du kommunicerar med ditt lag.",
+  "idea.p3": "Det du visar i handling blir underlag i din portfolio. Inga nivåer och inga poäng att samla – bara det du faktiskt gör, och vad du lär dig av det.",
+
+  "notify.overline": "Lanseringen",
+  "notify.title": "Få en notis när spelet är klart.",
+  "notify.lead": "Lämna din e-postadress så hör vi av oss när spelet lanseras.",
+  "notify.email": "E-post",
+  "notify.role": "Roll (valfritt)",
+  "notify.roleNone": "Välj roll",
+  "notify.role.student": "Student",
+  "notify.role.larare": "Lärare",
+  "notify.role.alumn": "Alumn",
+  "notify.role.branschen": "Branschen",
+  "notify.role.forskare": "Forskare",
+  "notify.role.annan": "Annan",
+  "notify.consent": "Jag vill få e-post från Nexus Grythyttan när spelet lanseras och om viktiga nyheter i projektet. Jag kan avregistrera mig när som helst via länken i varje utskick.",
+  "notify.privacyLink": "Läs mer i integritetstexten.",
+  "notify.honeypot": "Lämna det här fältet tomt",
+  "notify.submit": "Anmäl mig",
+  "notify.sending": "Skickar …",
+  "notify.ok": "Kolla din inkorg och bekräfta.",
+  "notify.error": "Något gick fel. Försök igen om en stund.",
+  "notify.errorInvalid": "Kontrollera e-postadressen och kryssa i samtycket.",
+  "notify.errorRate": "För många försök. Försök igen om en timme.",
+
+  "contribute.overline": "För alumner och mästare",
+  "contribute.title": "Bidra med din kunskap.",
+  "contribute.p1": "Spelet ska växa med situationer från dem som kan yrket – kockar, sommelierer, bryggare, krögare, producenter, värdar, forskare och alumner. En situation, ett dilemma, valen och vad de leder till.",
+  "contribute.p2": "Ett formulär för bidrag kommer snart. Tills dess är du välkommen att skriva till oss.",
+  "contribute.mail": "Skriv till oss",
+
+  "footer.status": "Nexus Grythyttan är under utveckling.",
+  "footer.contact": "Kontakt",
+  "footer.privacy": "Integritet",
+
+  "film.overline": "Filmen",
+  "film.title": "Nexus Grythyttan på två minuter.",
+  "film.back": "Till startsidan",
+  "film.summaryTitle": "Vad filmen visar"
+}

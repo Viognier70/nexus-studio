@@ -1,0 +1,5 @@
+# grythyttan.online — eget Pages-projekt, skilt från spelets (frontend/wrangler.toml).
+# ORDER W1. Bygg: `node build.mjs` → dist/. Deploy: se README.md.
+name = "grythyttan-online"
+compatibility_date = "2026-11-20"
+pages_build_output_dir = "dist"

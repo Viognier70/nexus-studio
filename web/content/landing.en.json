@@ -1,0 +1,67 @@
+{
+  "_om": "Texts on grythyttan.online, English. Every key has a counterpart in landing.sv.json. Plain text, no HTML.",
+
+  "meta.title": "Nexus Grythyttan – the whole village, staged as a game",
+  "meta.description": "A game about the forms of knowledge it takes to become a professional in gastronomy. In development.",
+  "meta.filmTitle": "The film – Nexus Grythyttan",
+
+  "nav.skip": "Skip to content",
+  "nav.language": "Language",
+  "nav.home": "Nexus Grythyttan",
+
+  "hero.overline": "Nexus Grythyttan",
+  "hero.title": "The whole village – staged as a game.",
+  "hero.videoLabel": "The film about Nexus Grythyttan, 2 minutes, English",
+  "hero.filmLanguage": "The film is in English.",
+  "hero.filmLink": "The film on its own page",
+
+  "summary.toggle": "What the film shows (text)",
+  "summary.p1": "Grythyttan, a whole village, staged as a game. The House of the Meal holds five rooms and three ways of knowing: the Meal Library and the Gastronomic Theatre (episteme), the Method Kitchen and Stensöta (techne), and Kalastorget, where real situations test ethics and judgement (phronesis).",
+  "summary.p2": "The game runs in one loop, every night and every season: explore the village, gather knowledge, run the service, see the tally, invest your knowledge – and watch the village change. A season is eight weeks, from Midsummer to the crayfish party. Every supplier is a choice; growing means more tables, more staff and more risk.",
+  "summary.p3": "The journey to the star runs from food truck through wine bar, bistro, brewpub, restaurant, night club and inn to the star restaurant. Every step demands more knowledge and better judgement. When the bus stops at 20.15, thirty tourists step off, and every table is a question: how do you listen, explain and communicate?",
+  "summary.p4": "After every service the tally shows what the night cost and what it taught: three capitals – economic, social and ecological – and where you trained episteme, techne and phronesis. No levels, no XP: demonstrated competence, from novice to expert, gathered in a portfolio.",
+  "summary.p5": "The knowledge comes from research, practice and experience. The village will be filled with masters – chefs, sommeliers, brewers, bakers, restaurateurs, producers, hosts and researchers. The idea: make the complexity visible. Knowledge is the only thing that follows you through everything.",
+
+  "idea.overline": "The idea",
+  "idea.title": "Make the complexity visible.",
+  "idea.p1": "Nexus Grythyttan is a game about the forms of knowledge it takes to become a professional in gastronomy: episteme – to know, techne – to make, and phronesis – to judge in the moment.",
+  "idea.p2": "The game makes visible the complexity of a multisensory business. Every night you weigh economic, social and ecological sustainability against each other – in sourcing, in how you meet your guests and in how you communicate with your team.",
+  "idea.p3": "What you show in action becomes evidence in your portfolio. No levels and no points to collect – only what you actually do, and what you learn from it.",
+
+  "notify.overline": "The launch",
+  "notify.title": "Get a notice when the game is ready.",
+  "notify.lead": "Leave your email address and we will let you know when the game launches.",
+  "notify.email": "Email",
+  "notify.role": "Role (optional)",
+  "notify.roleNone": "Choose a role",
+  "notify.role.student": "Student",
+  "notify.role.larare": "Teacher",
+  "notify.role.alumn": "Alumnus",
+  "notify.role.branschen": "Industry",
+  "notify.role.forskare": "Researcher",
+  "notify.role.annan": "Other",
+  "notify.consent": "I want to receive email from Nexus Grythyttan when the game launches and about important news in the project. I can unsubscribe at any time via the link in every email.",
+  "notify.privacyLink": "Read more in the privacy notice.",
+  "notify.honeypot": "Leave this field empty",
+  "notify.submit": "Sign me up",
+  "notify.sending": "Sending …",
+  "notify.ok": "Check your inbox and confirm.",
+  "notify.error": "Something went wrong. Please try again in a while.",
+  "notify.errorInvalid": "Check the email address and tick the consent box.",
+  "notify.errorRate": "Too many attempts. Please try again in an hour.",
+
+  "contribute.overline": "For alumni and masters",
+  "contribute.title": "Contribute your knowledge.",
+  "contribute.p1": "The game will grow with situations from those who know the trade – chefs, sommeliers, brewers, restaurateurs, producers, hosts, researchers and alumni. A situation, a dilemma, the choices and where they lead.",
+  "contribute.p2": "A contribution form is coming soon. Until then, you are welcome to write to us.",
+  "contribute.mail": "Write to us",
+
+  "footer.status": "Nexus Grythyttan is in development.",
+  "footer.contact": "Contact",
+  "footer.privacy": "Privacy",
+
+  "film.overline": "The film",
+  "film.title": "Nexus Grythyttan in two minutes.",
+  "film.back": "Back to the start page",
+  "film.summaryTitle": "What the film shows"
+}
