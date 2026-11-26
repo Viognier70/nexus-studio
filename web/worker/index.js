@@ -26,17 +26,18 @@ export default {
 // --- W1-C: anmälan via Brevo, dubbel bekräftelse -----------------------------
 //
 // Konfiguration (wrangler.jsonc "vars", ändras utan kodändring):
-//   BREVO_LIST_ID          list-id för "Nexus – lanseringsnotis"
-//   BREVO_TEMPLATE_ID_SV   mall för dubbel bekräftelse, svenska
-//   BREVO_TEMPLATE_ID_EN   mall, engelska (tom = samma som svenska)
+//   BREVO_LIST_ID          list-id för "Nexus – lanseringsnotis" (47)
+//   BREVO_TEMPLATE_ID_SV   mall för dubbel bekräftelse, svenska (44)
+//   BREVO_TEMPLATE_ID_EN   mall, engelska (45); väljs efter språket
 // Hemlighet (wrangler secret put BREVO_API_KEY): API-nyckeln. Den loggas
 // aldrig och skickas aldrig tillbaka.
 // Bindning RATE_LIMIT (KV): räknare per IP och timme. IP-adressen lagras
 // bara som hash, och nyckeln försvinner efter en timme.
 
 const ROLES = ['Student', 'Lärare', 'Alumn', 'Branschen', 'Forskare', 'Annan'];
-// Formulärets värde → alternativet i Brevos flervalsattribut INTRESSE.
-const INTERESTS = { notis: 'Notis', bidra: 'Bidra', forskning: 'Forskning' };
+// Formulärets värden, i fast ordning; skickas kommaseparerade till Brevos
+// textattribut NEXUS_INTRESSE (Anders 2026-11-26).
+const INTERESTS = ['notis', 'bidra', 'forskning'];
 const LIMIT_PER_HOUR = 5;
 
 async function notify(request, env, url) {
@@ -67,7 +68,8 @@ async function notify(request, env, url) {
   const email = (form.get('email') || '').toString().trim().toLowerCase();
   const roleRaw = (form.get('roll') || '').toString();
   const role = ROLES.includes(roleRaw) ? roleRaw : '';
-  const interests = [...new Set(form.getAll('intresse').map(String))].filter((v) => v in INTERESTS).map((v) => INTERESTS[v]);
+  const chosen = new Set(form.getAll('intresse').map(String));
+  const interests = INTERESTS.filter((v) => chosen.has(v));
   const consent = form.get('samtycke') === 'ja';
 
   if (!isEmail(email) || !consent) return reply(400, 'ogiltig', lang);
@@ -82,8 +84,10 @@ async function notify(request, env, url) {
     return reply(503, 'fel', lang);
   }
 
-  const attributes = { SPRAK: lang, INTRESSE: interests };
-  if (role) attributes.ROLL = role;
+  // Textattribut i Brevo (Anders 2026-11-26): NEXUS_ROLL, NEXUS_SPRAK,
+  // NEXUS_INTRESSE ("notis, bidra, forskning").
+  const attributes = { NEXUS_SPRAK: lang, NEXUS_INTRESSE: interests.join(', ') };
+  if (role) attributes.NEXUS_ROLL = role;
 
   let res;
   try {
@@ -95,7 +99,7 @@ async function notify(request, env, url) {
         attributes,
         includeListIds: [listId],
         templateId,
-        redirectionUrl: new URL(lang === 'en' ? '/tack/?lang=en' : '/tack/', url).toString(),
+        redirectionUrl: new URL(lang === 'en' ? '/tack?lang=en' : '/tack', url).toString(),
       }),
     });
   } catch {

@@ -40,10 +40,10 @@ Egen domän, när zonen ligger i Cloudflare: `Workers & Pages → grythyttan-onl
 
 Formuläret postar till `POST /api/notify` i `worker/index.js`, som anropar Brevos `/v3/contacts/doubleOptinConfirmation`.
 
-- **Konfiguration** i `wrangler.jsonc` under `vars`: `BREVO_LIST_ID`, `BREVO_TEMPLATE_ID_SV`, `BREVO_TEMPLATE_ID_EN` (tom = samma mall som svenska). Så länge de är tomma svarar formuläret med ett vänligt fel. Ändra, kör `npx wrangler@4 deploy`.
+- **Konfiguration** i `wrangler.jsonc` under `vars`: `BREVO_LIST_ID` (47), `BREVO_TEMPLATE_ID_SV` (44), `BREVO_TEMPLATE_ID_EN` (45). Mallen väljs efter språket. Är de tomma svarar formuläret med ett vänligt fel. Ändra, kör `npx wrangler@4 deploy`.
 - **API-nyckeln** är en hemlighet: `npx wrangler@4 secret put BREVO_API_KEY`. Den står aldrig i repot, i klienten eller i loggen.
-- **Attribut i Brevo:** `ROLL` (text: Student, Lärare, Alumn, Branschen, Forskare, Annan), `SPRAK` (text: sv, en), `INTRESSE` (flerval med alternativen `Notis`, `Bidra`, `Forskning`).
-- **Bekräftelselänken** går till `/tack/` (eller `/tack/?lang=en`).
+- **Attribut i Brevo**, alla text: `NEXUS_ROLL` (Student, Lärare, Alumn, Branschen, Forskare, Annan; utelämnas om ingen roll valts), `NEXUS_SPRAK` (sv, en), `NEXUS_INTRESSE` (kommaseparerat i fast ordning, t.ex. `notis, forskning`).
+- **Bekräftelselänken** (`redirectionUrl`) går till `/tack` (engelska: `/tack?lang=en`) på samma sajt som formuläret.
 - **Robotar:** honungsfältet `website` (en robot får samma besked men inget skickas), samma ursprung, högst 5 anmälningar per IP och timme (KV `RATE_LIMIT`, IP som hash, raderas efter en timme).
 - **Besked:** samma neutrala "Kolla din inkorg och bekräfta" oavsett om adressen redan finns.
 

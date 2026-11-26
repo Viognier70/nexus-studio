@@ -14,13 +14,13 @@
     // Allt annat serveras direkt som statiska filer, utan Workern.
     "run_worker_first": ["/film/*.mp4", "/api/*"]
   },
-  // W1-C: Brevo. Ids fylls i när avsändaren är verifierad; tomma = formuläret
-  // svarar med ett vänligt fel. API-nyckeln är en hemlighet:
+  // W1-C: Brevo (Anders 2026-11-26). Tomma = formuläret svarar med ett
+  // vänligt fel. API-nyckeln är en hemlighet:
   //   npx wrangler@4 secret put BREVO_API_KEY
   "vars": {
-    "BREVO_LIST_ID": "",
-    "BREVO_TEMPLATE_ID_SV": "",
-    "BREVO_TEMPLATE_ID_EN": ""
+    "BREVO_LIST_ID": "47",
+    "BREVO_TEMPLATE_ID_SV": "44",
+    "BREVO_TEMPLATE_ID_EN": "45"
   },
   // Räknaren för högst 5 anmälningar per IP och timme (IP lagras som hash, 1 h).
   "kv_namespaces": [
