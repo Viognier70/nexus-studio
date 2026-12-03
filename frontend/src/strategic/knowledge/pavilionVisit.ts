@@ -113,25 +113,84 @@ export function canVisit(state: SimulationState, pavilion: PavilionKey, mode: 'p
   return visitPool(pavilion, level).length >= need;
 }
 
+// ORDER 343 D (via 350A) — provet drar osedda frågor först. Pool:en
+// delas i två: frågor som inte visats i övning för paviljongen, och
+// de som visats. Båda halvorna blandas med spelets delade rng och
+// läggs ihop osedda-först. `reserveUsedCount` är hur många av de
+// uttagna frågorna som kom ur sedda-halvan — noll när osedda räcker.
+// Separerat ur startVisit så reducern (COMPLETE_EXAM) kan räkna upp
+// `pavilionExamReserveUsed` på samma räkning.
+function orderPoolUnseenFirst(
+  pool: readonly BankQuestion[],
+  seenSet: ReadonlySet<string>,
+  state: SimulationState
+): { ordered: BankQuestion[]; rngState: number; unseenCount: number } {
+  const unseen = pool.filter((q) => !seenSet.has(q.id));
+  const seen = pool.filter((q) => seenSet.has(q.id));
+  const shuffledUnseen = shuffle(unseen, state);
+  // En rng-ström för unseen, så förbrukas och sedan för seen. Så två
+  // identiska pool-delningar drar samma frågor med samma frö.
+  const shuffledSeen = shuffle(seen, { ...state, rngState: shuffledUnseen.rngState });
+  return {
+    ordered: [...shuffledUnseen.out, ...shuffledSeen.out],
+    rngState: shuffledSeen.rngState,
+    unseenCount: unseen.length
+  };
+}
+
 export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 'practice' | 'exam'): SimulationState {
   if (!canVisit(state, pavilion, mode)) return state;
   const held = state.medals[pavilion];
   const level = mode === 'exam' ? nextExamLevel(held)! : practiceLevel(held);
   const count = mode === 'exam' ? EXAM.questionsDrawn : PRACTICE.questions;
-  const { out, rngState } = shuffle(visitPool(pavilion, level), state);
+  const pool = visitPool(pavilion, level);
+
+  let ordered: BankQuestion[];
+  let rngState: number;
+  let reserveUsedThisExam = 0;
+  if (mode === 'exam') {
+    const seenSet = new Set(state.pavilionPracticeSeenIds?.[pavilion] ?? []);
+    const res = orderPoolUnseenFirst(pool, seenSet, state);
+    ordered = res.ordered;
+    rngState = res.rngState;
+    reserveUsedThisExam = Math.max(0, Math.min(count, pool.length) - Math.min(count, res.unseenCount));
+  } else {
+    const r = shuffle(pool, state);
+    ordered = r.out;
+    rngState = r.rngState;
+  }
+
+  const questionIds = ordered.slice(0, count).map((q) => q.id);
   const visit: PavilionVisitState = {
     pavilion,
     mode,
     level,
-    questionIds: out.slice(0, count).map((q) => q.id),
+    questionIds,
     answers: [],
     showingExplanation: false,
     result: null
   };
+
+  // Öva: lägg frågorna i sedda-listan direkt. Att de gick fram i UI:t
+  // räcker för att betrakta dem som exponerade; svar behövs inte för
+  // att reglen "osedda först" ska bita (ORDER 343 D). Dedupas.
+  let nextSeen: SimulationState['pavilionPracticeSeenIds'] = state.pavilionPracticeSeenIds;
+  if (mode === 'practice') {
+    const prev = new Set(state.pavilionPracticeSeenIds?.[pavilion] ?? []);
+    for (const id of questionIds) prev.add(id);
+    nextSeen = { ...(state.pavilionPracticeSeenIds ?? {}), [pavilion]: [...prev] };
+  }
+
+  const nextReserveUsed = reserveUsedThisExam > 0
+    ? { ...(state.pavilionExamReserveUsed ?? {}), [pavilion]: (state.pavilionExamReserveUsed?.[pavilion] ?? 0) + reserveUsedThisExam }
+    : state.pavilionExamReserveUsed;
+
   return {
     ...state,
     rngState,
     pavilionVisit: visit,
+    pavilionPracticeSeenIds: nextSeen,
+    pavilionExamReserveUsed: nextReserveUsed,
     examsTaken: (state.examsTaken ?? 0) + (mode === 'exam' ? 1 : 0),
     day: state.introduction
       ? state.day

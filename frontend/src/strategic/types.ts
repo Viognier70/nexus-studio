@@ -1591,6 +1591,17 @@ export interface SimulationState {
   medals: Partial<Record<PavilionKey, MedalLevelId>>;
   // ORDER 264 — pågående paviljongsbesök (Öva eller Prov), annars null.
   pavilionVisit: PavilionVisitState | null;
+  // ORDER 343 D (via 350A) — frågor som spelaren har sett i övning per
+  // paviljong. Provet drar osedda först och fyller på med sedda som
+  // reserv. Delat per paviljong-id; silver–platina slås inte samman med
+  // brons eftersom id:na har `@level`-suffix (`questionBank.ts:214`).
+  // Saknas i sparfiler från före 350A, och tolkas då som att ingen
+  // övning är gjord (alla frågor räknas som osedda).
+  pavilionPracticeSeenIds?: Partial<Record<PavilionKey, string[]>>;
+  // ORDER 343 D (via 350A) — hur många frågor som drogs ur sedda-
+  // reserven i prov per paviljong, ackumulerat. Mäts så rapporten kan
+  // räkna hur ofta reserven används. Saknas i äldre sparfiler.
+  pavilionExamReserveUsed?: Partial<Record<PavilionKey, number>>;
   // ORDER 267 (Nexus v1 etapp 5) — introduktionen (speldesign > Ramar
   // för version 1 > Introduktionen). Satt från att spelaren kliver av
   // bussen tills banken öppnat hennes första verksamhet; saknas annars.
