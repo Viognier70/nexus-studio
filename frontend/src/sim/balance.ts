@@ -1219,6 +1219,86 @@ export const VALUATION = {
 // Notan per gäst är fast; varorna är en andel av notan; platsen och
 // tillståndet vid Torget kostar en avgift i veckan i stället för hyra.
 // Foodtrucken når förbipasserande: dagens tak på gäster gånger guestCapFactor.
+// ORDER 350C (Anders 2026-12-03) — kunskap blir meny: vagnen tre valbara rader, vinbaren fyra.
+// Varje rad öppnas av en kunskapsform-nivå (requires: paviljong + nivå). Spelaren väljer vilka
+// rader som är på menyn; raderna påverkar nota, kostnad och vilka gäster som lockas.
+//
+// PROVISORISKT (ORDER 350C via 350B PROVISORISKT-mönstret): sim-integrationen (välj rader i UI,
+// kalibrera priser och lockande, visa i menyvalet och kvällens resultat) ligger som en följd-
+// order. Här är bara data-strukturen och innehållet.
+export const MENU_ROWS = {
+  section: 'Ekonomin > Menyn',
+  vagnenSlots: 3,
+  vinbarenSlots: 4,
+  vagnen: [
+    {
+      id: 'vagnen-surdeg', name: 'Surdegsbröd till korven',
+      requires: { pavilion: 'metodkoket', level: 'brons' },
+      effect: 'Högre nota för medelgästerna, något högre kostnad'
+    },
+    {
+      id: 'vagnen-senap', name: 'Egen senap och picklad lök',
+      requires: { pavilion: 'metodkoket', level: 'brons' },
+      effect: 'Liten höjning av notan för alla, låg kostnad'
+    },
+    {
+      id: 'vagnen-rotfrukt', name: 'Rotfruktskorv (vegetarisk)',
+      requires: { pavilion: 'metodkoket', level: 'silver' },
+      effect: 'Egen rad med lägre pris, lockar studenter'
+    },
+    {
+      id: 'vagnen-bardricka', name: 'Bärdricka med strävhet (alkoholfri)',
+      requires: { pavilion: 'stensota', level: 'brons' },
+      effect: 'Dryck till fler gäster, hög marginal'
+    },
+    {
+      id: 'vagnen-bergslagen', name: 'Korv med ursprung från Bergslagen',
+      requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
+      effect: 'Högre nota och kostnad, lockar medel- och högbetalande, ger rykte genom ursprunget'
+    },
+    {
+      id: 'vagnen-allergener', name: 'Tydligt märkta allergener',
+      requires: { pavilion: 'kalastorget', level: 'brons' },
+      effect: 'Ingen prisändring; gäster med allergi väljer vagnen oftare och allergihändelserna går bättre'
+    }
+  ] as const,
+  vinbaren: [
+    {
+      id: 'vinbaren-mousserande', name: 'Husets mousserande av traditionell metod (crémant)',
+      requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
+      effect: 'Högre intäkt per gäst i början av kvällen'
+    },
+    {
+      id: 'vinbaren-glasviner', name: 'Tre glasviner med provningsanteckningar',
+      requires: { pavilion: 'stensota', level: 'brons' },
+      effect: 'Fler dryckesbeställningar per gäst'
+    },
+    {
+      id: 'vinbaren-ostbricka', name: 'Ostbricka från mild till kraftig',
+      requires: [
+        { pavilion: 'metodkoket', level: 'brons' },
+        { pavilion: 'stensota', level: 'brons' }
+      ],
+      effect: 'Högre nota, något högre kostnad, sällskap stannar längre'
+    },
+    {
+      id: 'vinbaren-charkvin', name: 'Vin till charkbrickan',
+      requires: { pavilion: 'stensota', level: 'silver' },
+      effect: 'Högre intäkt per sällskap'
+    },
+    {
+      id: 'vinbaren-alkoholfri', name: 'Alkoholfri parning',
+      requires: { pavilion: 'stensota', level: 'silver' },
+      effect: 'Lockar gäster som inte dricker alkohol, utan att sänka notan'
+    },
+    {
+      id: 'vinbaren-smaplock', name: 'Säsongens småplock med lokala råvaror',
+      requires: { pavilion: 'maltidbiblioteket', level: 'silver' },
+      effect: 'Högre nota, högre kostnad, ger rykte'
+    }
+  ] as const
+} as const;
+
 export const FOODTRUCK = {
   section: 'Verksamhetsklasserna',
   billSek: 95,

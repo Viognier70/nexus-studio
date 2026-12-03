@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B B1 klar, B2–B5 flaggade · gren `order-350b` (från `order-350a` @ `0d609fb0`) · B2–B5 kräver kalibreringsserie; se Väntar på Anders
+**Läge:** 2026-12-03 · 350C data lagda, sim-integration följdorder · gren `order-350c` (från `order-350b` @ `5d525bcd`) · 350D (krediter-logiken) nästa
 
 ---
 
@@ -62,6 +62,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** orderns regel 5 ("Det minsta som löser problemet") och Anders tillägg ("hoppa över just den delen och fortsätt med nästa punkt eller delorder som inte bygger på den").
 - **Källa:** ORDER 350 § 0 Utan avbrott + Anders tillägg 2026-12-03.
 - **Ändras tillbaka:** gör B2–B5 i egna ordrar enligt förslaget under Väntar på Anders.
+
+### 2026-12-03 · 350C · MENU_ROWS som data; sim-integration PROVISORISKT skjuten
+- **Beslut:** `MENU_ROWS`-konstanten i `balance.ts` innehåller de tolv raderna (6+6) med namn, `requires` och `effect`-text. Varken UI eller sim-räkning är implementerad i 350C.
+- **Skäl:** M1–M5-mätningen (orderns sista rad i 350C) är acceptanstestet och hänger med 350B6. Att röra effekter utan kalibrering är vilseledande.
+- **Källa:** ORDER 350 § 0 Utan avbrott ("Fastnar du … gå vidare") + Anders tillägg 2026-12-03.
+- **Ändras tillbaka:** ta bort `MENU_ROWS` eller sätt den oanvänd.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
