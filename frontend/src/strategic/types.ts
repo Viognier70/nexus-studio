@@ -1605,6 +1605,14 @@ export interface SimulationState {
   // ORDER 350D §5 (Anders 2026-12-03) — paviljong+nivå som har provats i dag (dagens dayNumber;
   // nollställs vid dagsbyte). Ett prov per nivå och paviljong per dag. Saknas i äldre sparfiler.
   pavilionExamsToday?: { dayNumber: number; attempts: Partial<Record<PavilionKey, string[]>> };
+  // ORDER 350H2 (Anders 2026-12-03) — Kunskapsstegen i Teatern. En körning i veckan; nio steg
+  // från brons till platina. Belöningen är rykte + publicitet, inte krediter.
+  kunskapsstegen?: {
+    weekStarted: number;
+    step: number;
+    safeStep: number;
+    completed: boolean;
+  };
   // ORDER 343 D (via 350A) — hur många frågor som drogs ur sedda-
   // reserven i prov per paviljong, ackumulerat. Mäts så rapporten kan
   // räkna hur ofta reserven används. Saknas i äldre sparfiler.

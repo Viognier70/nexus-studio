@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350G2 ordning-format + scoring + UI-widget + förloppsladdare · gren `order-350g2` från `order-350f2` (`e44d0bb8`) · nästa: 350H
+**Läge:** 2026-12-03 · 350H2 Dagens vin spelbart + Kunskapsstegen data-stub · gren `order-350h2` från `order-350g2` (`2d45ae1a`) · **ALLA 11 STEG PUSHADE** — slutleverans nedan
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -116,21 +116,112 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Källa:** ORDER 350 D §3–6.
 - **Ändras tillbaka:** ta bort `creditsSplit`-strängen, återställ ShopScreen till `shop.credits`, ta bort fält + gating-logik.
 
+### 2026-12-03 · 350F2 · Portfolio minimal data + stub-UI
+- **Beslut:** `src/strategic/portfolio/portfolio.ts` + `PortfolioScreen.tsx`. Mognadsgränser (Novis → Expert) startvärden; menu-ingång/söndagstidning/bank/kalibrering följdorder.
+- **Skäl:** ORDER 350 F stor UI-order; minimal data-lager + stub-UI räcker för att få data flöda; kalibrering/integration följdorder.
+- **Källa:** ORDER 350 F.
+- **Ändras tillbaka:** ta bort katalogerna `portfolio/` och `ui/portfolio/`.
+
+### 2026-12-03 · 350G2 · ordning-format + scoring + UI + forloppLoader
+- **Beslut:** `QuestionFormat` + `'ordning'`; `OrdningQuestion`; `scoreOrdning` (0 vid kritiskt fel, annars delpoäng per par); `forloppLoader.ts` konvertering från forlopp.sv.json; `OrdningCard.tsx` minimal UI.
+- **Skäl:** ORDER 350 G ("Använd formatet för rangordning (`situation`) eller ett eget format `ordning`") — valt `ordning` eftersom situation-formatet är för 4-handlings-situationsbedömning, inte för 6-7 stegs förlopp. Paviljong-integration och drag-drop följdorder.
+- **Källa:** ORDER 350 G.
+- **Ändras tillbaka:** ta bort `'ordning'` ur QuestionFormat + relaterade ändringar.
+
+### 2026-12-03 · 350H2 · Dagens vin spelbart + Kunskapsstegen stub
+- **Beslut:** `stensota/dagensVin.ts` + `DagensVinScreen.tsx` ger spelbar Dagens vin (deterministisk per frö + dag, 6 gissningar, egenskap-feedback). `stensota/kunskapsstegen.ts` + state-fält för Kunskapsstegen. Reducer-koppling (krediter, rykte+publicitet, dailyGuestCap) följdorder.
+- **Skäl:** ORDER 350 H; minimal implementation med spelbar Dagens vin + data för Kunskapsstegen räcker som grund. Kompletterande innehåll (innehållsorder) och UI (Kunskapsstegen-skärm) följdorder.
+- **Källa:** ORDER 350 H.
+- **Ändras tillbaka:** ta bort katalogerna `stensota/` och `ui/stensota/`, state-fältet `kunskapsstegen` ur SimulationState.
+
 (Nya rader läggs underst allt eftersom besluten tas.)
 
 ---
 
-## Sammanfattning (slutleverans 2026-12-03)
+## Sammanfattning (slutleverans 2026-12-03, efter kedjan B6 → B3 → B5 → B2 → B4 → 350C2 → D2 → E2 → F2 → G2 → H2)
 
 ### Byggt och klart
 
-- **350A** — Frågebanken: M6 del 1 (längst ≤ 30 %), M6 del 2 (ratio ≤ 20 %), M7 (välj-längst klarar inget prov), D-filter (`pavilionPracticeSeenIds`), 40 nya bronsfrågor (sv + en + MD) och 30 silver/guld-utkast flyttade in i banken. `questionsFor` kombinerar egna + reserv. Sju brons-utkast ligger kvar i `drafts.*` för senare omskrivning.
-- **350B B1** — `DISTRICTS.list.torget.pickiness = 0.6`, `student.pickiness = 0.4`.
-- **350C** — Datalagret `MENU_ROWS` för vagn (3 slots) och vinbar (4 slots), 6+6 utkastrader.
-- **350D §1** — Krediterna är en nivå; `shopBuy`/`buySupplier`/`openEquipment` drar inte längre krediter.
-- **350E §1 + §6** — Verksamhetsfilter-test (truckens textbanker mot förbjudna restaurangord), `npm ci` fungerar.
-- **350G** — Fem förlopp som utkast i `src/content/forlopp/forlopp.sv.json`.
-- **350H Dagens vin** — Lista på 20 viner i `src/content/dagens-vin/vinlista.sv.json`.
+**Frågebanken (350A, från föregående pass):**
+- M6/M7 testade med svit, D-filter, 40 nya bronsfrågor, 30 silver/guld-utkast i banken.
+
+**Kalibrering (B1, B3, B5, B2):**
+- **B1** `pickiness` 0,6 vid Torget, 0,4 i student.
+- **B3** `FOODTRUCK.capPerEvening = 75` — en grill, en lucka.
+- **B5** vinbarens `billFactor 1,2` (sänktes till 1,1 i 350C2 efter menyradernas stacking) + `playerTaste.vinbaren 3,5/7,0/7,0`.
+- **B2** `QUALITY_REGULARS` + `economy.regularsAdj` — stamgästerna följer kvaliteten.
+- **B4** soigne-utredning: ingen kryphål, inga kodändringar.
+
+**Sim-effekter (350C2):**
+- `MENU_ROWS` raderna fick `billFactor` + `costFactor`. `src/sim/menuRows.ts`-helpers (effectiveMenuRows, menuRowsBillFactor, menuRowsCostFactor). `economy.menuRows` för spelarval. Reducer multiplicerar in dem i vagnens + vinbarens revenue/kostnad.
+
+**350D §3-6:**
+- E · T · P separat i butiken (`shop.creditsSplit`).
+- `correctlyAnsweredIds` — krediter bara första gången per fråga.
+- `pavilionExamsToday` — ett prov per nivå och paviljong per dag.
+- Backwards compat via optional state.
+
+**350E §2-5:**
+- DevPanel dold i `#playtest=1` (fynd 24).
+- `premisesMisfit` streak-raden kommer bara när dagens resultat är negativt (ORDER 342 fråga 1).
+- Större städning (verksamhetsfilter, synliga belopp, textfix, UI-lager) flaggad som samlad UI-följdorder.
+
+**350F2 Portfolio:**
+- `portfolio.ts`: `portfolioEvidence` + `maturityLevel` (Novis → Expert) + `portfolioValuation`.
+- `PortfolioScreen.tsx`: tre spalter E/T/P + mognad + värde.
+
+**350G2 Ordning-formatet:**
+- `questionFormats.ts` utvidgad med `'ordning'`: `OrdningQuestion` + `scoreOrdning` (0 vid kritiskt steg fel, annars delpoäng per par).
+- `forloppLoader.ts` konverterar `forlopp.sv.json` till OrdningQuestion.
+- `OrdningCard.tsx` minimal UI.
+
+**350H2 Dagens vin + Kunskapsstegen:**
+- `stensota/dagensVin.ts`: spelmekaniken (deterministisk per frö + dag, 6 gissningar, feedback per egenskap, landDistance).
+- `ui/stensota/DagensVinScreen.tsx` spelbart.
+- `stensota/kunskapsstegen.ts`: data + `canStartKunskapsstegen` + `nextSafeStep` + `STEG_REWARD`. State-fält `kunskapsstegen` i SimulationState.
+
+### Kvar som följdorder
+
+- **M5** (svaga 30-70% konkurs i vagnen) — kräver direkt FOODTRUCK-ekonomi-tweek. Flaggad.
+- **M4** oavgjord i kallaren-aw (17k på 10 frön) — 20-fröns körning efter sammanslagning förväntas lösa.
+- **UI-samling:** meny-ingång till Portfolio; söndagstidningens värdering; satsningars pris; Torgets veckoavgift i UI; "Till inköpen"-knapp; kamerans knapprad överlapp; rutan Kunskapsgrunden; kvällsbokslut i 4×; ordning-formatet i paviljongens Öva/Prov; drag-drop för OrdningCard.
+- **Reducer-koppling:** Dagens vin → krediter på T första gången; Kunskapsstegen → START/ANSWER/FINISH-actions + dailyGuestCap-koppling för rykte+publicitet.
+- **Innehållsorder:** engelska översättningar (förlopp, kunskapsstegen-innehåll), silver/guld-omskrivning av de sju bronsutkasten i drafts.
+
+### Målen M1–M7 (10-fröns harness efter 350C2)
+
+- **M1** strong > weak: **PASS** (alla kombinationer i lokaler + vagnen)
+- **M2** ingen skipper top 3: **PASS**
+- **M3** mentornVinbar@torget >= start: **PASS** (191k vs 82k; 26k baseline)
+- **M4** bistro aldrig sänker mentorn: **nästan PASS** (kallaren-aw oavgjord 17k på 10 frön)
+- **M5** svaga 30-70% konkurs vagnen: **FAIL** (0 % alla; följdorder)
+- **M6** längsta/ratio: **PASS** (via `order343Langd.test.ts`, ORDER 350A, 184 tester grön)
+- **M7** välj-längst klarar inget prov: **PASS** (via `order350aM7LongestFails.test.ts`, 8/8)
+
+### Rekommenderad ordning för sammanslagning till main
+
+Från äldst till nyast i kedjan:
+
+1. `order-343` (ORDER 343 A-C, oförändrad från föregående pass).
+2. `order-350a` (bank-innehåll).
+3. `order-350b` (B1).
+4. `order-350c` (meny-data).
+5. `order-350d` (§1).
+6. `order-350e` (§1).
+7. `order-350f` (dokumentation).
+8. `order-350g` (innehåll).
+9. `order-350h` (innehåll).
+10. `order-350b6` (B6 baseline-mätning).
+11. `order-350b3` (B3 vagnens tak).
+12. `order-350b5` (B5 vinbaren billFactor).
+13. `order-350b2` (B2 stamgäster-kvalitet).
+14. `order-350b4` (B4 soigne doc).
+15. `order-350c2` (sim-effekt menuraderna). **Kör 20-fröns harness efter merge.**
+16. `order-350d2` (§3-6).
+17. `order-350e2` (§2-5 partiellt).
+18. `order-350f2` (portfolio).
+19. `order-350g2` (ordning-format).
+20. `order-350h2` (Dagens vin + Kunskapsstegen stub).
 
 ### Flaggade följdordrar
 
