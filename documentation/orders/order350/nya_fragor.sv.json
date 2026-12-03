@@ -1,0 +1,490 @@
+{
+  "language": "sv",
+  "status": "utkast",
+  "note": "40 nya bronsfrågor (11–20 per paviljong) till ORDER 343 D, skrivna av Claude 2026-12-03. Granskas av Anders innan de förs in. Engelsk text skrivs efter granskningen.",
+  "questions": [
+    {
+      "id": "maltidbiblioteket-brons-11", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "lärling", "correctIndex": 0,
+      "reference": "Gustafsson, I-B., Öström, Å., Johansson, J. & Mossberg, L. (2006). The Five Aspects Meal Model: a tool for developing meal services in restaurants. Journal of Foodservice 17, 84–93.",
+      "prompt": "Måltidskunskapen i Grythyttan utgår ofta från Five Aspects Meal Model. Vilka är de fem aspekterna?",
+      "options": [
+        "Rummet, mötet, produkten, styrsystemet och stämningen",
+        "Smaken, doften, utseendet, konsistensen och ljudet",
+        "Råvaran, tekniken, smaken, priset och presentationen",
+        "Gästerna, kocken, servitören, ägaren och leverantören"
+      ],
+      "explanation": "Modellen från Restaurang- och hotellhögskolan i Grythyttan ser måltiden som en helhet: rummet där den äts, mötet mellan gäst och personal, produkten (mat och dryck), styrsystemet (ekonomi, ledning och lagar) och stämningen som uppstår ur helheten. B lockar eftersom sinnena är centrala i måltiden, men de ryms i produkten och stämningen och är inte modellens aspekter."
+    },
+    {
+      "id": "maltidbiblioteket-brons-12", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "gäst", "correctIndex": 2,
+      "reference": "Brillat-Savarin, J. A. (1825). Physiologie du goût. Paris.",
+      "prompt": "På väggen står det: ”Säg mig vad du äter, så ska jag säga dig vem du är.” Vem skrev det?",
+      "options": [
+        "Auguste Escoffier, i Le Guide culinaire från 1903",
+        "Marie-Antoine Carême, i en kokbok från 1830-talet",
+        "Brillat-Savarin, i Smakens fysiologi från 1825",
+        "Alexandre Dumas, i sin stora kokboksordbok 1873"
+      ],
+      "explanation": "Jean Anthelme Brillat-Savarin var jurist och gastronom. Hans Physiologie du goût från 1825 räknas som en av grundtexterna för gastronomin som kunskapsfält. A lockar eftersom Escoffier är det mest kända namnet i det klassiska franska köket, men han skrev om teknik och köksorganisation, inte aforismer om vad ätandet säger om oss."
+    },
+    {
+      "id": "maltidbiblioteket-brons-13", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "gäst", "correctIndex": 0,
+      "reference": "Manifest för det nya nordiska köket, Köpenhamn 2004; Nordiska ministerrådet, programmet Ny Nordisk Mat.",
+      "prompt": "Menyn talar om ”det nya nordiska köket”. Var kommer begreppet ifrån?",
+      "options": [
+        "Från ett manifest som nordiska kockar skrev under i Köpenhamn 2004",
+        "Från en EU-förordning om skyddade nordiska livsmedel från 1990-talet",
+        "Från Svenska kockars förening, som ville ersätta det franska köket",
+        "Från en kokbok av Tore Wretman som kom ut i början av 1970-talet"
+      ],
+      "explanation": "År 2004 samlades kockar från de nordiska länderna på initiativ av Claus Meyer och skrev under ett manifest i tio punkter om renhet, säsong, lokala råvaror, hälsa och djurvälfärd. Nordiska ministerrådet tog sedan upp idéerna i programmet Ny Nordisk Mat. D lockar eftersom Wretman förnyade den svenska husmanskosten, men begreppet är yngre."
+    },
+    {
+      "id": "maltidbiblioteket-brons-14", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "kock", "correctIndex": 1,
+      "reference": "Livsmedelsverket, Bäst före och sista förbrukningsdag; förordning (EU) nr 1169/2011, art. 24.",
+      "prompt": "I kylen ligger färsk kyckling märkt ”sista förbrukningsdag” i går och yoghurt märkt ”bäst före” i går. Vad gäller?",
+      "options": [
+        "Båda kan användas ett par dagar till om de luktar och ser bra ut",
+        "Kycklingen kasseras; yoghurten kan användas om den bedöms vara bra",
+        "Båda ska kasseras, eftersom datumet är en gräns för all servering",
+        "Yoghurten kasseras, eftersom syrade produkter blir osäkra snabbast"
+      ],
+      "explanation": "Sista förbrukningsdag sätts på livsmedel som snabbt kan bli farliga, och de får inte serveras efter datumet. Bäst före är en kvalitetsgaranti: varan kan vara bra längre, och den som serverar gör bedömningen. A lockar eftersom lukt och utseende fungerar för bäst före, men bakterier som listeria och salmonella varken syns eller luktar."
+    },
+    {
+      "id": "maltidbiblioteket-brons-15", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "lärling", "correctIndex": 3,
+      "reference": "Livsmedelsverket, Listeria.",
+      "prompt": "Kylen håller 4 °C. Är den gravade laxen då skyddad mot bakterietillväxt?",
+      "options": [
+        "Ja, under 5 °C står bakterietillväxten i princip still tills varan värms",
+        "Ja, om laxen är saltad, eftersom saltet ensamt hindrar all tillväxt",
+        "Nej, men bara om förpackningen har öppnats och syre har kommit in",
+        "Nej, listeria kan växa långsamt i kylan, så hållbarheten måste följas"
+      ],
+      "explanation": "Listeria monocytogenes tål salt och växer även vid kylskåpstemperatur, långsamt men stadigt. Därför är gravad och kallrökt fisk riskvaror, särskilt för gravida och äldre, och hållbarheten är kort. A lockar eftersom kyla bromsar de flesta bakterier, men just listeria är undantaget."
+    },
+    {
+      "id": "maltidbiblioteket-brons-16", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "lärling", "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Varför ska en bröddeg knådas länge, medan en mördeg ska bearbetas så lite som möjligt?",
+      "options": [
+        "Knådning bygger glutennätet, som ger brödet spänst men gör mördegen seg",
+        "Knådning värmer degen så att jästen vaknar, men smöret i mördegen smälter",
+        "Knådning tillför luft som brödet behöver, men som får mördegen att spricka",
+        "Knådning löser upp sockret i brödet, men i mördegen blir sockret kornigt"
+      ],
+      "explanation": "Proteinerna gliadin och glutenin i vetemjöl bildar gluten när de får vatten och bearbetas. I bröd ska nätet bli starkt och elastiskt så att det håller gasen. I mördeg ger samma nät en seg och hård kaka. B lockar eftersom smöret verkligen ska hållas kallt i en mördeg, men det förklarar inte varför brödet ska knådas länge."
+    },
+    {
+      "id": "maltidbiblioteket-brons-17", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "gäst", "correctIndex": 1,
+      "reference": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+      "prompt": "Varför smakar en espresso med robusta i blandningen beskare än en med ren arabica?",
+      "options": [
+        "Robusta rostas alltid mörkare, så beskan kommer från rostningen",
+        "Robusta har ungefär dubbelt så mycket koffein och mindre socker",
+        "Robusta odlas högre upp, där kylan gör bönorna hårda och beska",
+        "Robusta mals finare, så vattnet drar ut mer av de beska ämnena"
+      ],
+      "explanation": "Robusta (Coffea canephora) har ungefär dubbelt så mycket koffein, som smakar beskt, och mindre socker och olja än arabica. Det ger en strävare och beskare kopp men en tjockare crema. C lockar eftersom odlingshöjden påverkar bönan, men det är arabica som odlas högst upp."
+    },
+    {
+      "id": "maltidbiblioteket-brons-18", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "gäst", "correctIndex": 3,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press, uppslagsordet ”lees”.",
+      "prompt": "På vinlistan står det ”Muscadet sur lie”. Vad betyder det?",
+      "options": [
+        "Vinet har jäst i ekfat med jäst från vingården i stället för köpt jäst",
+        "Vinet har buteljerats utan filtrering, så det kan finnas fällning i flaskan",
+        "Vinet kommer från gamla stockar som växer i den kalkrika jorden vid floden",
+        "Vinet har legat kvar på jästfällningen efter jäsningen, vilket ger fyllighet"
+      ],
+      "explanation": "Sur lie betyder ”på jästfällningen”. Vinet får ligga kvar på den döda jästen över vintern, vilket ger mer textur, en brödig ton och ibland en lätt pirrighet. Muscadet är det klassiska exemplet. B lockar eftersom ett ofiltrerat vin också har haft kontakt med fällning, men sur lie beskriver lagringen före buteljering."
+    },
+    {
+      "id": "maltidbiblioteket-brons-19", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "kock", "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "På fjällstationen, 1 500 meter över havet, tar pastan längre tid att koka. Varför?",
+      "options": [
+        "Luften är torrare, så mer vatten avdunstar och kastrullen svalnar av",
+        "Vattnet där har mindre mineraler och leder därför värmen sämre",
+        "Lägre lufttryck gör att vattnet kokar under 100 °C och blir svalare",
+        "Kylan utanför sänker temperaturen i kastrullen trots full platta"
+      ],
+      "explanation": "Vattnets kokpunkt beror på lufttrycket. På 1 500 meters höjd kokar det vid ungefär 95 °C, och vattnet blir inte varmare hur mycket plattan än ger. Därför tar allt som kokas längre tid. A lockar eftersom avdunstningen ökar på höjden, men den ändrar inte vattnets temperatur."
+    },
+    {
+      "id": "maltidbiblioteket-brons-20", "pavilion": "maltidbiblioteket", "axis": "episteme", "track": null, "asker": "lärling", "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Vad är det som får en surdeg att både jäsa och bli syrlig?",
+      "options": [
+        "Ättikssyra som tillsätts i grunden och sedan binder vattnet i mjölet",
+        "Rågmjölets enzymer, som bryter ned stärkelsen till både gas och syra",
+        "Vildjäst som ger kolsyran, och mjölksyrabakterier som ger syrligheten",
+        "Bryggerijäst som blandas i mjölet och sedan förökar sig av sig själv"
+      ],
+      "explanation": "En surdeg är en kultur av vildjäst och mjölksyrabakterier. Jästen bildar koldioxid som får degen att resa sig, och bakterierna bildar mjölk- och ättiksyra som ger smak och bättre hållbarhet. B lockar eftersom mjölets enzymer verkligen bryter ned stärkelse till socker, men sockret är maten för jästen och bakterierna. Det är inte enzymerna som jäser."
+    },
+
+    {
+      "id": "metodkoket-brons-11", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Lärlingen sköljer arborioriset innan risotton. Varför stoppar du honom?",
+      "options": [
+        "Sköljningen tar bort ytstärkelsen som ska ge risotton dess krämighet",
+        "Sköljningen gör att riset suger åt sig för mycket vatten före buljongen",
+        "Sköljningen tar bort ett skyddande lager som hindrar kornen att spricka",
+        "Sköljningen spolar bort aromen, som sitter i kornets yttersta lager"
+      ],
+      "explanation": "Krämigheten i en risotto kommer från stärkelse som lossnar från kornens yta när riset rörs med varm buljong. Sköljer man bort den blir risotton lös. B lockar eftersom blött ris tar upp vatten, men det är stärkelsen och inte vätskan som avgör resultatet."
+    },
+    {
+      "id": "metodkoket-brons-12", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Gräddsåsen till pastan har skurit sig och ser oljig ut. Vad tar du till först?",
+      "options": [
+        "Mer smör i kalla bitar, så att fettet får något att binda sig till igen",
+        "En skvätt av pastans kokvatten, vars stärkelse binder fett och vätska",
+        "En matsked mjöl som vispas in direkt, för att reda den tunna delen",
+        "Högre värme en kort stund, så att vattnet kokar bort och såsen tjocknar"
+      ],
+      "explanation": "Pastavattnet innehåller stärkelse som har lossnat från pastan. Stärkelsen fungerar som stabilisator och hjälper fett och vätska att hålla ihop till en blank sås. A lockar eftersom kallt smör kan rädda en beurre blanc, men i en sås som redan är oljig blir det bara mer fett utan något som binder. D gör det värre."
+    },
+    {
+      "id": "metodkoket-brons-13", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Kalvfonden har kokat kraftigt hela förmiddagen och blivit grumlig. Vad borde ha gjorts?",
+      "options": [
+        "Benen skulle ha rostats längre, så att proteinerna stelnat före vattnet",
+        "Fonden skulle ha saltats tidigt, så att grumligheten sjunker till botten",
+        "Fonden skulle ha sjudit, för kraftig kokning blandar in fett och protein",
+        "Fonden skulle ha haft lock, så att ångan inte drar med sig smakämnena"
+      ],
+      "explanation": "När fonden kokar kraftigt slås fett och lösta proteiner sönder till små droppar och partiklar som blandas in i vätskan och gör den grumlig. Vid lätt sjudning flyter de upp och kan skummas av. A lockar eftersom rostning ger färg och smak, men en fond blir inte klar om den sedan kokar hårt."
+    },
+    {
+      "id": "metodkoket-brons-14", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Varför friteras pommes frites två gånger, först vid lägre och sedan vid högre värme?",
+      "options": [
+        "Första gången stelnar ytan av hettan, andra gången får den sin färg",
+        "Första gången kokas potatisen genom, andra gången blir ytan krispig",
+        "Första gången tränger fettet in, andra gången droppar det av igen",
+        "Första gången bildas ett skal av stärkelse, andra steks potatisen klar"
+      ],
+      "explanation": "Vid den första friteringen, kring 140–160 °C, kokas potatisen igenom utan att ytan hinner bli mörk. Efter en vila har ytan torkat, och vid den andra friteringen, kring 180 °C, blir den krispig. C lockar eftersom potatisen verkligen tar upp fett, men målet är tvärtom att hålla fettupptaget lågt."
+    },
+    {
+      "id": "metodkoket-brons-15", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Ryggbiffen ska hålla 56 °C i mitten när den skärs upp. När tar du ut den ur ugnen?",
+      "options": [
+        "Vid 56 °C, så att den ligger exakt rätt när den har vilat färdigt",
+        "Vid 60 °C, eftersom köttet svalnar några grader medan det vilar",
+        "Vid 50 °C, och sedan in igen på högsta värme strax före servering",
+        "Vid cirka 52 °C, eftersom värmen i ytan fortsätter in mot mitten"
+      ],
+      "explanation": "Ytan på en stek är varmare än mitten när den tas ut, och värmen fortsätter att vandra inåt medan steken vilar. En tjock stek kan stiga några grader i mitten. B lockar eftersom köttet svalnar till slut, men först stiger temperaturen i mitten."
+    },
+    {
+      "id": "metodkoket-brons-16", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 0,
+      "reference": "Livsmedelsverket, Nedkylning av mat i storkök och restaurang.",
+      "prompt": "Tjugo liter buljong ska kylas till i morgon. Hur gör du?",
+      "options": [
+        "Häller upp i grunda kärl och kyler snabbt i isbad före kylrummet",
+        "Låter grytan svalna med lock i köket över natten, så inget kommer in",
+        "Ställer in hela grytan varm i kylrummet direkt, så att kylan verkar",
+        "Låter grytan sjuda på svag värme till i morgon, så att den håller sig"
+      ],
+      "explanation": "En stor varm volym svalnar långsamt och blir länge kvar i temperaturer där bakterier växer snabbt. Grunda kärl och isbad förkortar den tiden. C lockar eftersom kylrummet känns säkert, men en stor gryta håller värmen i timmar och värmer dessutom upp det som står runt omkring."
+    },
+    {
+      "id": "metodkoket-brons-17", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "De pocherade äggen flyter ut och blir trådiga. Vad gör störst skillnad?",
+      "options": [
+        "Mer salt i vattnet, så att äggvitan stelnar snabbare runt gulan",
+        "Färskare ägg, eftersom den tjocka vitan blir tunnare med tiden",
+        "Kraftigt kokande vatten, så att virveln håller ihop hela ägget",
+        "Rumsvarma ägg, så att vitan inte chockas av det varma vattnet"
+      ],
+      "explanation": "I ett färskt ägg är det mesta av vitan tjock och håller ihop runt gulan. Med tiden blir vitan tunnare och flyter ut i vattnet. Sjudande vatten är bättre än kraftig kokning, som river sönder vitan. A lockar eftersom salt och ättika kan få ytan att stelna något snabbare, men de ersätter inte ett färskt ägg."
+    },
+    {
+      "id": "metodkoket-brons-18", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Gösfiléns skinn fastnar i pannan och filén kröker sig. Vad gör du nästa gång?",
+      "options": [
+        "Steker på medelvärme i kall panna, så att skinnet släpper av sig självt",
+        "Mjölar hela filén noga, så att mjölet skyddar skinnet mot den heta pannan",
+        "Torkar skinnet, hettar pannan och trycker ned filén de första sekunderna",
+        "Lägger filén med köttsidan ned först, så att skinnet hinner bli varmt"
+      ],
+      "explanation": "Fukt på skinnet gör att det ångkokas i stället för att stekas, och då fastnar det. Skinnet krymper av värmen och kröker filén, och ett lätt tryck de första sekunderna håller det mot pannan. A lockar eftersom fisken är ömtålig, men i en sval panna fastnar skinnet ännu mer."
+    },
+    {
+      "id": "metodkoket-brons-19", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 0,
+      "reference": "Calvel, R. (1990). Le goût du pain; McGee (2004).",
+      "prompt": "Receptet säger: blanda mjöl och vatten och låt vila 30 minuter före salt och jäst. Vad vinner du?",
+      "options": [
+        "Glutenet börjar utvecklas av sig självt, så degen blir lättare att knåda",
+        "Mjölet hinner jäsa lite på egen hand, vilket ger mer smak åt brödet",
+        "Vattnet hinner bli rumsvarmt, så att jästen trivs när den tillsätts",
+        "Mjölets enzymer bryts ned, så att brödet får en tätare och jämnare inkråm"
+      ],
+      "explanation": "Under vilan tar mjölet upp vattnet och glutenet börjar bildas utan knådning. Degen blir smidigare och behöver kortare knådning. Metoden kallas autolys och beskrevs av bagaren Raymond Calvel. B lockar eftersom vila ofta ger smak, men utan jäst sker ingen jäsning."
+    },
+    {
+      "id": "metodkoket-brons-20", "pavilion": "metodkoket", "axis": "techne", "track": "kok", "asker": "kock", "correctIndex": 3,
+      "reference": "Livsmedelsverket, Undvik korskontaminering.",
+      "prompt": "Du ska skära kycklingfilé och sallad till samma rätt. Hur lägger du upp arbetet?",
+      "options": [
+        "Kycklingen först, sedan sköljer du brädan i kallt vatten och tar salladen",
+        "Båda på samma bräda i följd, eftersom kycklingen ändå ska stekas igenom",
+        "Kycklingen först och sedan salladen, men med en ny kniv till salladen",
+        "Salladen först på ren bräda och kycklingen sist, eller skilda brädor"
+      ],
+      "explanation": "Salladen äts rå, så inget från den råa kycklingen får hamna på den. Ta det som inte ska upphettas först, eller använd skilda brädor och knivar. A lockar eftersom sköljning känns som rengöring, men kallt vatten tar inte bort bakterierna. B glömmer att salladen inte steks."
+    },
+
+    {
+      "id": "stensota-brons-11", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "kock", "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press.",
+      "prompt": "Fem viner ska gå till avsmakningsmenyn. Vilken princip för ordningen håller oftast?",
+      "options": [
+        "Från dyrt till billigt, så att gästerna minns det bästa vinet från början",
+        "Från lätt till kraftigt och från torrt till sött, så att inget slår ut nästa",
+        "Från gammalt till ungt, eftersom äldre viner tappar sin doft i glaset",
+        "Från rött till vitt, eftersom de röda vinerna behöver mest tid att andas"
+      ],
+      "explanation": "Ett kraftigt eller sött vin gör att ett lättare och torrare vin efteråt smakar tunt och surt. Därför går man oftast från lätt till kraftigt och från torrt till sött, och anpassar sedan efter rätterna. C lockar eftersom äldre viner kan vara ömtåliga i glaset, men det avgör inte ordningen."
+    },
+    {
+      "id": "stensota-brons-12", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "sommelier", "correctIndex": 2,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”glasses”.",
+      "prompt": "Hur mycket rött vin häller du i ett stort vinglas vid bordet?",
+      "options": [
+        "Nästan fullt, så att gästen ser att restaurangen är generös med vinet",
+        "Halva glaset, eftersom det brukar motsvara restaurangens standardmått",
+        "Ungefär en tredjedel, så att det finns plats att snurra och för doften",
+        "Så lite som möjligt, så att vinet hinner bli rumsvarmt till påfyllningen"
+      ],
+      "explanation": "Ett stort glas som fylls till ungefär en tredjedel lämnar plats att snurra vinet och för doften att samlas ovanför ytan. B lockar eftersom halva glaset låter lagom, men i ett stort glas blir det för mycket för att kunna snurra och dofta."
+    },
+    {
+      "id": "stensota-brons-13", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "sommelier", "correctIndex": 0,
+      "reference": "Breslin, P. A. S. & Beauchamp, G. K. (1997). Salt enhances flavour by suppressing bitterness. Nature 387, 563.",
+      "prompt": "Gästen säger att det strama röda vinet smakar mjukare till den salta lagrade osten. Varför?",
+      "options": [
+        "Saltet dämpar upplevelsen av beska och strävhet i vinet",
+        "Saltet löser upp tanninerna i vinet, så att de faller ur",
+        "Osten är söt och täcker vinets syra, som en dessert gör",
+        "Saltet höjer alkoholen i vinet, så att det känns fylligare"
+      ],
+      "explanation": "Salt dämpar hur vi uppfattar beska, och ett strävt vin upplevs därför mjukare till salt mat. Fettet i osten bidrar också. B lockar eftersom det låter kemiskt rimligt, men tanninerna finns kvar i vinet. Det är upplevelsen i munnen som ändras."
+    },
+    {
+      "id": "stensota-brons-14", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "kock", "correctIndex": 3,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”food and wine matching”.",
+      "prompt": "Förrätten har mycket citron och vinäger. Vad behöver vinet till den?",
+      "options": [
+        "Mycket fruktsötma, som balanserar syran i rätten och gör den mjukare",
+        "Mycket ek och fyllighet, så att vinet står emot den skarpa rätten",
+        "Låg syra, så att munnen inte får syra från två håll på samma gång",
+        "Minst lika hög syra som rätten, annars smakar vinet platt och tunt"
+      ],
+      "explanation": "Syra i maten gör att vinet upplevs mindre syrligt. Har vinet lägre syra än rätten smakar det platt och tunt. C lockar eftersom det känns logiskt att undvika dubbel syra, men det är just ett syrligt vin som håller."
+    },
+    {
+      "id": "stensota-brons-15", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "gäst", "correctIndex": 0,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”bag-in-box”.",
+      "prompt": "Varför håller boxvinet i veckor efter att det öppnats, när en öppnad flaska bara klarar några dagar?",
+      "options": [
+        "Påsen dras ihop när vinet tappas, så att luft inte kommer åt vinet",
+        "Boxvinet har mer svavel tillsatt, eftersom det säljs i stor volym",
+        "Boxvinet är pastöriserat före tappningen och kan inte bli dåligt",
+        "Kartongen stänger ute ljuset, som är det som får vin att oxidera"
+      ],
+      "explanation": "Vinet ligger i en plastpåse med kran. När vinet tappas drar påsen ihop sig, luft kommer inte in och vinet oxiderar långsamt. I en öppnad flaska ersätts vinet av luft. D lockar eftersom ljus verkligen skadar vin, men det är syret som oxiderar det."
+    },
+    {
+      "id": "stensota-brons-16", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "sommelier", "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”reduction”.",
+      "prompt": "Ett ungt rött vin doftar tändsticka och gummi när det öppnas. Gästen undrar om det är fel. Vad gör du?",
+      "options": [
+        "Byter flaskan genast, eftersom doften visar att vinet är korkat",
+        "Dekanterar och ger vinet luft, eftersom doften ofta försvinner",
+        "Kyler vinet ett par grader, eftersom doften kommer av för hög värme",
+        "Förklarar att det är vinets stil och att doften kommer att stanna"
+      ],
+      "explanation": "Doft av tändsticka, gummi eller ruttna ägg kommer ofta av reduktion: svavelföreningar från jäsningen i ett vin som har varit utan syre. Luft får ofta de lättare föreningarna att försvinna. A lockar eftersom doften är avvikande, men korkdefekt luktar fuktig källare och inte tändsticka."
+    },
+    {
+      "id": "stensota-brons-17", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "gäst", "correctIndex": 3,
+      "reference": "Oliver, G. (red.) (2012). The Oxford Companion to Beer. Oxford University Press, uppslagsordet ”serving temperature”.",
+      "prompt": "Den mörka alen smakar nästan ingenting i kväll. Den kom direkt ur kylen. Vad är fel?",
+      "options": [
+        "Den har stått öppnad för länge och tappat sin kolsyra och smak",
+        "Glaset var för varmt, så att skummet tog med sig aromen ut ur glaset",
+        "Mörk ale ska alltid serveras iskall, så det är ölets egen stil",
+        "Den är för kall, så aromerna stängs inne och maltsmaken försvinner"
+      ],
+      "explanation": "Låg temperatur dämpar doft och smak. Ljus lager serveras kall, men mörka och kraftiga aler kommer fram först några grader varmare. A lockar eftersom en avslagen öl smakar mindre, men den här kom direkt ur kylen."
+    },
+    {
+      "id": "stensota-brons-18", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "sommelier", "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner (salt och is).",
+      "prompt": "Champagnen till ett oväntat firande är rumsvarm. Hur kyler du den snabbast?",
+      "options": [
+        "Lägger den i frysen, eftersom kylan där är lägst av alla alternativ",
+        "Ställer den i en hink med bara is, så att kylan inte späds ut av vatten",
+        "Is, vatten och en näve salt i hinken, och vrider flaskan då och då",
+        "Sveper in den i en blöt handduk och ställer den i kylskåpet en stund"
+      ],
+      "explanation": "Isvatten har kontakt med hela flaskans yta, och salt sänker temperaturen under noll. Det kyler betydligt snabbare än is ensam, där flaskan bara rör vid några isbitar, och snabbare än luften i en frys. B lockar eftersom is känns kallast, men luften mellan isbitarna isolerar."
+    },
+    {
+      "id": "stensota-brons-19", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "kock", "correctIndex": 0,
+      "reference": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+      "prompt": "Espresson rinner ut på tio sekunder och smakar surt och tunt. Vad justerar du?",
+      "options": [
+        "Malningen till finare, så att vattnet tar längre tid genom kaffet",
+        "Vattnet till kallare, så att de sura ämnena inte dras ut ur kaffet",
+        "Kaffet till en mörkare rostning, eftersom ljus rost alltid blir sur",
+        "Mindre kaffe i korgen, så att vattnet får plats att röra sig fritt"
+      ],
+      "explanation": "Rinner espresson för snabbt hinner vattnet inte dra ut socker och aromer, och den smakar surt och tunt. Finare malning bromsar flödet, och man siktar ofta på 25–30 sekunder. B lockar eftersom temperaturen påverkar, men kallare vatten drar ut ännu mindre och gör kaffet surare."
+    },
+    {
+      "id": "stensota-brons-20", "pavilion": "stensota", "axis": "techne", "track": "sommellerie", "asker": "gäst", "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”screwcaps”.",
+      "prompt": "Vinet jag valde har skruvkork. Betyder det att det är ett billigt vin?",
+      "options": [
+        "Ja, skruvkork används för vin som ska drickas inom några månader",
+        "Nej, skruvkork är vanligt för kvalitetsvin och ger ingen korkdefekt",
+        "Ja, eftersom vin med skruvkork inte kan lagras alls utan att oxidera",
+        "Nej, men vinet måste dekanteras eftersom skruvkorken stänger in det"
+      ],
+      "explanation": "I Nya Zeeland och Australien har de flesta viner skruvkork, även dyra. Skruvkorken ger ingen korkdefekt och släpper in mycket lite syre, vilket bevarar fräschören. D lockar eftersom vin med skruvkork ibland kan ha reduktiva toner, men det betyder inte att allt måste dekanteras."
+    },
+
+    {
+      "id": "kalastorget-brons-11", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "gäst", "correctIndex": 2,
+      "reference": "Livsmedelsverket, Celiaki och gluten; förordning (EU) nr 1169/2011.",
+      "prompt": "Jag har celiaki. Är pommes fritesen glutenfria?",
+      "options": [
+        "Ja, potatis innehåller inget gluten, så de är helt säkra för dig",
+        "Ja, om du tar dem utan sås, eftersom glutenet finns i majonnäsen",
+        "Det beror på. Fritösen delas med panerad fisk, så jag kollar med köket",
+        "Nej, och därför kan vi tyvärr inte servera dig något från vårt kök"
+      ],
+      "explanation": "Potatisen är glutenfri, men oljan i en delad fritös tar upp gluten från paneringen, och för den som har celiaki räcker små mängder. Rätt hantering är att säga som det är och se vad köket kan göra i stället. A lockar eftersom det stämmer för råvaran, men inte för tillagningen. D stänger dörren i onödan."
+    },
+    {
+      "id": "kalastorget-brons-12", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "kock", "correctIndex": 1,
+      "reference": "Förordning (EU) nr 1169/2011, art. 7 (information får inte vilseleda).",
+      "prompt": "Leverantören har bytt till billigare utländsk kyckling. Menyn säger ”svensk kyckling”. Vad gör ni?",
+      "options": [
+        "Låter menyn stå tills nästa tryck, eftersom gästen inte märker någon skillnad",
+        "Ändrar texten i dag, eller tackar nej om ursprunget är en del av rätten",
+        "Behåller texten men säger till servisen att svara ärligt om någon frågar",
+        "Skriver ”nordisk kyckling”, eftersom det täcker båda leverantörerna"
+      ],
+      "explanation": "Uppgifter om ursprung får inte vilseleda gästen. Står det svensk kyckling på menyn ska det vara svensk kyckling. Är ursprunget en del av det ni säljer kan bytet kosta mer i förtroende än det sparar. C lockar eftersom den låter ärlig, men den lägger ansvaret på gästen att fråga."
+    },
+    {
+      "id": "kalastorget-brons-13", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "kock", "correctIndex": 0,
+      "reference": "Arbetsmiljölagen (1977:1160), 3 kap. (arbetsgivarens ansvar).",
+      "prompt": "En kock kommer till kvällspasset och luktar alkohol. Det är fullbokat. Vad gör du?",
+      "options": [
+        "Tar honom avsides, tar bort honom från kniv och spis och följer upp i morgon",
+        "Låter honom jobba på en lugnare station, eftersom laget behövs i kväll",
+        "Säger till honom inför laget, så att alla förstår att det inte är okej",
+        "Låtsas inte märka något och tar upp saken om det skulle hända igen"
+      ],
+      "explanation": "Säkerheten i köket går först, både för honom och för de andra. Att tala med honom i enrum skyddar hans värdighet, och samtalet dagen efter är där det verkliga problemet kan komma fram. B lockar eftersom kvällen måste fungera, men knivar och het olja finns på alla stationer. C skämmer ut honom."
+    },
+    {
+      "id": "kalastorget-brons-14", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "värd", "correctIndex": 1,
+      "reference": null,
+      "prompt": "En gäst skriver en hård recension på nätet. Hälften stämmer, resten är fel. Hur svarar ni?",
+      "options": [
+        "Rättar varje sakfel punkt för punkt, så att andra läsare får veta sanningen",
+        "Tackar, tar till er det som stämmer, rättar lugnt ett fel och bjuder in igen",
+        "Svarar inte alls, eftersom ett svar bara ger recensionen mer uppmärksamhet",
+        "Ber gästen ta bort recensionen mot att ni bjuder på middag nästa gång"
+      ],
+      "explanation": "Svaret läses av alla framtida gäster, inte bara av den som skrev. Ett lugnt svar som erkänner det som stämmer visar att ni lyssnar, och ett sakligt rättat fel räcker. A lockar eftersom sanningen ska fram, men en lista med rättelser läses som försvar. D är att köpa bort kritik."
+    },
+    {
+      "id": "kalastorget-brons-15", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "värd", "correctIndex": 3,
+      "reference": null,
+      "prompt": "Ett barn skriker vid bord fem. Paret vid bord sex suckar högt och tittar mot dig. Vad gör du?",
+      "options": [
+        "Ber familjen gå ut med barnet en stund, så att de andra får lugn",
+        "Gör ingenting, eftersom barn hör till och andra får tåla lite ljud",
+        "Bjuder paret på ett glas vin och lovar att familjen snart ska gå",
+        "Erbjuder paret ett annat bord och ger barnet något att pyssla med"
+      ],
+      "explanation": "Båda borden är dina gäster. Att ge paret en väg ut och familjen något som hjälper barnet löser situationen utan att någon pekas ut. A lockar eftersom det ger lugn snabbt, men det skämmer ut familjen inför hela rummet. C lovar något du inte kan hålla."
+    },
+    {
+      "id": "kalastorget-brons-16", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "kock", "correctIndex": 1,
+      "reference": "Livsmedelsverket, Minska matsvinnet i restaurang och storkök.",
+      "prompt": "Varje kväll slängs nästan en tredjedel av brödet som ställs fram. Vad gör ni?",
+      "options": [
+        "Bakar mindre bröd och tar slut tidigt, även om någon gäst blir utan",
+        "Mäter vad som går åt, minskar korgen och erbjuder påfyllning vid behov",
+        "Slutar servera bröd helt, eftersom det ändå inte ingår i något pris",
+        "Ger det överblivna brödet till personalen, så att inget behöver slängas"
+      ],
+      "explanation": "Att mäta först ger svar på hur mycket som faktiskt behövs. En mindre korg med påfyllning minskar svinnet utan att någon blir utan, sparar pengar och råvaror och känns som uppmärksam service. D lockar eftersom inget slängs, men det löser inte att för mycket bakas och ställs fram, och bröd som har stått på ett gästbord ska inte serveras igen."
+    },
+    {
+      "id": "kalastorget-brons-17", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "värd", "correctIndex": 0,
+      "reference": null,
+      "prompt": "Ägaren vill ha en servitör mindre på lördagar för att spara. Bokningarna växer. Vad gör du?",
+      "options": [
+        "Visar bokningarna och föreslår att bemanningen följer antalet gäster",
+        "Säger ja, eftersom ägaren bestämmer och laget får springa lite fortare",
+        "Säger nej, eftersom ett mindre lag alltid ger sämre service och klagomål",
+        "Går med på det men tar själv servitörens pass utan att säga något"
+      ],
+      "explanation": "Ägaren har rätt att vilja spara, och du har kunskapen om vad lördagen kräver. Att visa underlaget och föreslå en bemanning som följer bokningarna väger ekonomin mot personalens arbetsmiljö och gästernas upplevelse. D lockar eftersom kvällen räddas, men det gömmer problemet och tär på dig."
+    },
+    {
+      "id": "kalastorget-brons-18", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "gäst", "correctIndex": 2,
+      "reference": null,
+      "prompt": "Välj något gott vin åt oss, vad som helst som du själv gillar!",
+      "options": [
+        "Väljer listans dyraste vin, eftersom de bad om det du tycker är bäst",
+        "Väljer det billigaste, så att ingen vid bordet blir obekväm av priset",
+        "Föreslår två eller tre viner i olika prisnivåer och pekar på listan",
+        "Frågar högt vid bordet hur mycket de är beredda att lägga på vinet"
+      ],
+      "explanation": "Genom att föreslå några viner och diskret peka på priserna i listan kan gästen välja nivå utan att säga en summa inför sällskapet. A lockar eftersom de bad om ditt val, men den som betalar kan få en obehaglig överraskning. D gör det obekvämt för alla."
+    },
+    {
+      "id": "kalastorget-brons-19", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "servitör", "correctIndex": 2,
+      "reference": null,
+      "prompt": "Köket vill ha del av dricksen. Salen tycker att den är deras. Hur löser ni det?",
+      "options": [
+        "Salen behåller dricksen, eftersom det är de som möter gästerna varje kväll",
+        "Köket får det mesta, eftersom maten är skälet till att gästerna kommer",
+        "Ni kommer överens om en öppen fördelning som alla har fått säga sitt om",
+        "Chefen fördelar dricksen efter eget omdöme varje kväll utan att redovisa"
+      ],
+      "explanation": "Dricksen är gästens tack till hela laget. En fördelning som är öppen och som alla har varit med och format skapar förtroende, även om ingen får precis det den ville. A lockar eftersom salen får dricksen i handen, men köket gör halva kvällen. D bygger misstro."
+    },
+    {
+      "id": "kalastorget-brons-20", "pavilion": "kalastorget", "axis": "phronesis", "track": null, "asker": "servitör", "correctIndex": 3,
+      "reference": "Diskrimineringslagen (2008:567), 2 kap. 3 § (arbetsgivarens skyldighet att utreda och åtgärda trakasserier).",
+      "prompt": "En stamgäst lägger handen på min rygg och kommenterar mitt utseende varje gång han är här. Vad gör vi?",
+      "options": [
+        "Du undviker hans bord, så att du slipper honom utan att göra en scen",
+        "Vi låter det vara, eftersom han är en av restaurangens bästa gäster",
+        "Du ber honom själv sluta nästa gång, eftersom det är du som har problemet",
+        "Jag tar det med honom, och fortsätter det får han inte komma tillbaka"
+      ],
+      "explanation": "Arbetsgivaren har ansvar för att stoppa sexuella trakasserier, även när det är en gäst som står för dem. Det är chefen som ska ta samtalet, inte den som utsätts. A lockar eftersom det skyddar i stunden, men det låter beteendet fortsätta och flyttar problemet till en kollega."
+    }
+  ]
+}
