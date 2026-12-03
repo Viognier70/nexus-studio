@@ -1,0 +1,28 @@
+{
+  "language": "sv",
+  "status": "utkast",
+  "note": "ORDER 350H (Anders 2026-12-03) — Dagens vin i Stensöta. Ett vin per speldag, samma för alla med samma frö, sex gissningar. Egenskaper: färg, druva, land, region, klimat (svalt · måttligt · varmt), stil (torrt · sött · mousserande · starkvin). För landet visas också om gissningen ligger närmare eller längre bort (`landDistanceKm` beräknas i spelet).",
+  "guesses": 6,
+  "vin": [
+    { "id": "chablis", "name": "Chablis", "farg": "vitt", "druva": "chardonnay", "land": "Frankrike", "region": "Bourgogne", "klimat": "svalt", "stil": "torrt" },
+    { "id": "sancerre", "name": "Sancerre", "farg": "vitt", "druva": "sauvignon blanc", "land": "Frankrike", "region": "Loire", "klimat": "svalt", "stil": "torrt" },
+    { "id": "mosel-riesling-kabinett", "name": "Mosel Riesling Kabinett", "farg": "vitt", "druva": "riesling", "land": "Tyskland", "region": "Mosel", "klimat": "svalt", "stil": "sött" },
+    { "id": "alsace-gewurztraminer", "name": "Alsace Gewurztraminer", "farg": "vitt", "druva": "gewürztraminer", "land": "Frankrike", "region": "Alsace", "klimat": "svalt", "stil": "torrt" },
+    { "id": "wachau-gruner-veltliner", "name": "Wachau Grüner Veltliner", "farg": "vitt", "druva": "grüner veltliner", "land": "Österrike", "region": "Wachau", "klimat": "svalt", "stil": "torrt" },
+    { "id": "rias-baixas-albarino", "name": "Rías Baixas Albariño", "farg": "vitt", "druva": "albariño", "land": "Spanien", "region": "Galicien", "klimat": "måttligt", "stil": "torrt" },
+    { "id": "marlborough-sauvignon-blanc", "name": "Marlborough Sauvignon Blanc", "farg": "vitt", "druva": "sauvignon blanc", "land": "Nya Zeeland", "region": "Marlborough", "klimat": "svalt", "stil": "torrt" },
+    { "id": "champagne-brut", "name": "Champagne Brut", "farg": "vitt", "druva": "chardonnay", "land": "Frankrike", "region": "Champagne", "klimat": "svalt", "stil": "mousserande" },
+    { "id": "tokaji-aszu", "name": "Tokaji Aszú", "farg": "vitt", "druva": "furmint", "land": "Ungern", "region": "Tokaj", "klimat": "måttligt", "stil": "sött" },
+    { "id": "fino-sherry", "name": "Fino sherry", "farg": "vitt", "druva": "palomino", "land": "Spanien", "region": "Jerez", "klimat": "varmt", "stil": "starkvin" },
+    { "id": "beaujolais", "name": "Beaujolais", "farg": "rött", "druva": "gamay", "land": "Frankrike", "region": "Beaujolais", "klimat": "måttligt", "stil": "torrt" },
+    { "id": "barolo", "name": "Barolo", "farg": "rött", "druva": "nebbiolo", "land": "Italien", "region": "Piemonte", "klimat": "måttligt", "stil": "torrt" },
+    { "id": "chianti-classico", "name": "Chianti Classico", "farg": "rött", "druva": "sangiovese", "land": "Italien", "region": "Toscana", "klimat": "varmt", "stil": "torrt" },
+    { "id": "amarone", "name": "Amarone della Valpolicella", "farg": "rött", "druva": "corvina", "land": "Italien", "region": "Veneto", "klimat": "måttligt", "stil": "torrt" },
+    { "id": "rioja-reserva", "name": "Rioja Reserva", "farg": "rött", "druva": "tempranillo", "land": "Spanien", "region": "Rioja", "klimat": "varmt", "stil": "torrt" },
+    { "id": "chateauneuf-du-pape", "name": "Châteauneuf-du-Pape", "farg": "rött", "druva": "grenache", "land": "Frankrike", "region": "Rhône", "klimat": "varmt", "stil": "torrt" },
+    { "id": "barossa-shiraz", "name": "Barossa Shiraz", "farg": "rött", "druva": "shiraz", "land": "Australien", "region": "Barossa", "klimat": "varmt", "stil": "torrt" },
+    { "id": "mendoza-malbec", "name": "Mendoza Malbec", "farg": "rött", "druva": "malbec", "land": "Argentina", "region": "Mendoza", "klimat": "varmt", "stil": "torrt" },
+    { "id": "napa-cabernet", "name": "Napa Cabernet Sauvignon", "farg": "rött", "druva": "cabernet sauvignon", "land": "USA", "region": "Napa", "klimat": "varmt", "stil": "torrt" },
+    { "id": "portvin-vintage", "name": "Portvin (vintage)", "farg": "rött", "druva": "touriga nacional", "land": "Portugal", "region": "Douro", "klimat": "varmt", "stil": "starkvin" }
+  ]
+}

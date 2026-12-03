@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350G innehåll lagt, format-implementation följdorder · gren `order-350g` (från `order-350f` @ `7ef46577`) · 350H (Dagens vin + Kunskapsstegen) nästa
+**Läge:** 2026-12-03 · 350H dagens vin-innehåll lagt, Kunskapsstegen + sim-logik följdorder · gren `order-350h` (från `order-350g` @ `b89a2edf`) · **alla delordrar pushade som en kedja; följdordrar flaggade**
 
 ---
 
@@ -73,8 +73,53 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 
 ---
 
-## Sammanfattning (fylls i vid slutleveransen)
+## Sammanfattning (slutleverans 2026-12-03)
 
-- Byggt: (ingen slutsumma än)
-- M1–M7: (mäts i 350B och 350C)
-- Väntar på Anders: (sammanställs sista)
+### Byggt och klart
+
+- **350A** — Frågebanken: M6 del 1 (längst ≤ 30 %), M6 del 2 (ratio ≤ 20 %), M7 (välj-längst klarar inget prov), D-filter (`pavilionPracticeSeenIds`), 40 nya bronsfrågor (sv + en + MD) och 30 silver/guld-utkast flyttade in i banken. `questionsFor` kombinerar egna + reserv. Sju brons-utkast ligger kvar i `drafts.*` för senare omskrivning.
+- **350B B1** — `DISTRICTS.list.torget.pickiness = 0.6`, `student.pickiness = 0.4`.
+- **350C** — Datalagret `MENU_ROWS` för vagn (3 slots) och vinbar (4 slots), 6+6 utkastrader.
+- **350D §1** — Krediterna är en nivå; `shopBuy`/`buySupplier`/`openEquipment` drar inte längre krediter.
+- **350E §1 + §6** — Verksamhetsfilter-test (truckens textbanker mot förbjudna restaurangord), `npm ci` fungerar.
+- **350G** — Fem förlopp som utkast i `src/content/forlopp/forlopp.sv.json`.
+- **350H Dagens vin** — Lista på 20 viner i `src/content/dagens-vin/vinlista.sv.json`.
+
+### Flaggade följdordrar
+
+- **350B2** — Stamgästerna följer kvaliteten (returnChance-utvidgning).
+- **350B3** — Vagnens tak (`capPerEvening`).
+- **350B4** — Soigne-utredning (harness-rapport).
+- **350B5** — Vinbaren kalibrering (M3-driven).
+- **350B6** — Mät M1–M5 efter B2–B5.
+- **350C2** — Menyval i UI och sim-effekt.
+- **350D2** — Per-axel-tröskel ("T ≥ 20"), E·T·P-vy, "krediter bara första gången", "ett prov per nivå/paviljong/dag".
+- **350E2** — Verksamhetsfilter för händelser, recensioner, satsningar, roller.
+- **350E3–5** — Synliga belopp, textfix, UI-fix.
+- **350F2** — Portföljvyn, mognadsnivåer, värderingen i söndagstidningen.
+- **350G2** — Format `ordning` + score + UI för förloppen + `pavilionVisit` som blandar format.
+- **350H2** — Dagens vin-logik + UI, Kunskapsstegens innehåll + sim-effekt "rykte och publicitet".
+
+### Målen M1–M7
+
+- **M6** (längst/rätt ≤ 30 %, ratio ≤ 20 %) — testat med `order343Langd.test.ts`, passar i 184 tester över båda språken.
+- **M7** (välj-längst klarar inget prov) — testat med `order350aM7LongestFails.test.ts`, 8/8 pass.
+- **M1–M5** — kräver hel harness-kalibrering efter 350B2–5 och 350C2; följdorder 350B6.
+
+### Väntar på Anders
+
+- Uppdelning av 350B i 350B2–B6 (förslag står i Väntar-på-Anders).
+
+### Rekommenderad ordning för sammanslagning till main
+
+1. `order-343` → main (ORDER 343 A–C).
+2. `order-350a` → main (ORDER 350A bygger på 343; stor; välkäntest).
+3. `order-350b` → main (bara B1).
+4. `order-350c` → main (data; harmlös).
+5. `order-350d` → main (ekonomiförändring; kontrollera harness först).
+6. `order-350e` → main (test + kontroll).
+7. `order-350f` → main (bara dokumentation).
+8. `order-350g` → main (innehåll; inga lästa av produktionskoden än).
+9. `order-350h` → main (innehåll; inga lästa av produktionskoden än).
+
+De delordrar som kräver kalibrering innan merge är 350D (nya priser i krediter betyder nya balansmål) och indirekt 350B (men B1 är försumbar). Kör harness efter 350D-merge.
