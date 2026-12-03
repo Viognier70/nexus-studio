@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350E2 §2-5 städning (DevPanel dold + misfit-raden gated; stora §2/§3 flaggade som samlad UI-följdorder) · gren `order-350e2` från `order-350d2` (`095da1ca`) · nästa: 350F
+**Läge:** 2026-12-03 · 350F2 Portfolio data + minimal stub-UI (portfolio.ts + PortfolioScreen.tsx) · gren `order-350f2` från `order-350e2` (`6ea094e5`) · nästa: 350G
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
