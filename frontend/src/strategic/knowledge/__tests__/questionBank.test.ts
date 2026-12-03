@@ -68,16 +68,22 @@ describe('ORDER 262 — frågebanken', () => {
     }
   });
 
-  it('silver–platina fylls med paviljongens bronsfrågor, märkta som platshållare', () => {
-    // ORDER 350A — fyllda med 20 brons placeholders (10 original + 10 utkast).
+  it('silver–platina kombinerar egna frågor med bronsfrågor som reserv-platshållare', () => {
+    // ORDER 350A § 5 — Stensöta fick fem silverutkast; de ligger som
+    // egna frågor och resten fylls med bronsfrågor som platshållare.
+    // För platina (och guld, där inga utkast finns) är allt placeholders.
     for (const level of ['silver', 'guld', 'platina'] as const) {
       const qs = questionsFor('stensota', level);
       expect(qs.length).toBeGreaterThanOrEqual(10);
       for (const q of qs) {
-        expect(q.placeholder).toBe(true);
         expect(q.level).toBe(level);
-        expect(q.sourceId).toMatch(/^stensota-brons-\d\d$/);
-        expect(q.id).toBe(`${q.sourceId}@${level}`);
+        if (q.placeholder) {
+          expect(q.sourceId).toMatch(/^stensota-brons-\d\d$/);
+          expect(q.id).toBe(`${q.sourceId}@${level}`);
+        } else {
+          // Egna frågor från silver/guld-utkastbanken (id börjar med somm-).
+          expect(q.sourceId).toBe(q.id);
+        }
       }
     }
     expect(questionsFor('stensota', 'brons').every((q) => !q.placeholder)).toBe(true);
