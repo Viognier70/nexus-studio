@@ -98,7 +98,14 @@ export function ShopScreen({ onDone }: { onDone: () => void }) {
               return <span key={b.pavilion} className="nx-shop-medal" data-empty={!lvl}>{lvl ? <MedalDisc level={lvl} size={22} /> : null}</span>;
             })}
           </span>
-          <span className="nx-shop-credits" data-testid="shop-credits"><GraduationCap size={18} aria-hidden /> {s(lang, 'shop.credits', { n: credits })}</span>
+          {/* ORDER 350D §3 (Anders 2026-12-03) — krediter visas som E · T · P separat, aldrig bara som summa. */}
+          <span className="nx-shop-credits" data-testid="shop-credits" data-credits={credits}>
+            <GraduationCap size={18} aria-hidden /> {s(lang, 'shop.creditsSplit', {
+              e: Math.round(sim.knowledgeCredits.episteme),
+              t: Math.round(sim.knowledgeCredits.techne),
+              p: Math.round(sim.knowledgeCredits.phronesis)
+            })}
+          </span>
         </div>
       </header>
       <ClassStrip />

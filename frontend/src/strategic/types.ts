@@ -1598,6 +1598,13 @@ export interface SimulationState {
   // Saknas i sparfiler från före 350A, och tolkas då som att ingen
   // övning är gjord (alla frågor räknas som osedda).
   pavilionPracticeSeenIds?: Partial<Record<PavilionKey, string[]>>;
+  // ORDER 350D §4 (Anders 2026-12-03) — frågor som har besvarats rätt tidigare. Nästa gång samma
+  // fråga dyker upp får spelaren förklaringen men inga krediter. Delat per paviljong-id.
+  // Saknas i sparfiler från före 350D2: då är alla frågor "första gången".
+  correctlyAnsweredIds?: Partial<Record<PavilionKey, string[]>>;
+  // ORDER 350D §5 (Anders 2026-12-03) — paviljong+nivå som har provats i dag (dagens dayNumber;
+  // nollställs vid dagsbyte). Ett prov per nivå och paviljong per dag. Saknas i äldre sparfiler.
+  pavilionExamsToday?: { dayNumber: number; attempts: Partial<Record<PavilionKey, string[]>> };
   // ORDER 343 D (via 350A) — hur många frågor som drogs ur sedda-
   // reserven i prov per paviljong, ackumulerat. Mäts så rapporten kan
   // räkna hur ofta reserven används. Saknas i äldre sparfiler.

@@ -396,6 +396,8 @@ export const STRINGS = {
   'shop.today': { sv: 'I dag', en: 'Today' },
   'shop.star': { sv: 'Stjärnan', en: 'The star' },
   'shop.credits': { sv: '{n} krediter', en: '{n} credits' },
+  // ORDER 350D §3 (Anders 2026-12-03) — krediterna visas som E · T · P separat.
+  'shop.creditsSplit': { sv: 'E {e} · T {t} · P {p}', en: 'E {e} · T {t} · P {p}' },
   'shop.price': { sv: '{n} krediter', en: '{n} credits' },
   'shop.medals': { sv: 'Medaljerna', en: 'Medals' },
   'shop.needs': { sv: 'Kräver {medal} i {pavilion}', en: 'Needs {medal} in {pavilion}' },

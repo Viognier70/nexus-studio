@@ -467,7 +467,14 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       const r = answerVisit(state.pavilionVisit, action.chosenIndex);
       if (!r) return state;
       const next = { ...state, pavilionVisit: r.visit };
-      return r.correct ? creditQuestion(next, r.question.axis, r.question.track, 1) : next;
+      if (!r.correct) return next;
+      // ORDER 350D §4 — krediter bara första gången. Om frågan redan är rättbesvarad: ge
+      // förklaringen (som alltid) men hoppa över krediteringen. Markera som sedd oavsett.
+      const pav = state.pavilionVisit.pavilion;
+      const seen = next.correctlyAnsweredIds?.[pav] ?? [];
+      if (seen.includes(r.question.id)) return next;
+      const marked = { ...next, correctlyAnsweredIds: { ...(next.correctlyAnsweredIds ?? {}), [pav]: [...seen, r.question.id] } };
+      return creditQuestion(marked, r.question.axis, r.question.track, 1);
     }
     case 'NEXT_VISIT_QUESTION': {
       const next = nextVisitQuestion(state);

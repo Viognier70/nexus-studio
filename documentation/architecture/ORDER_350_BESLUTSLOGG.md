@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350C2 sim-integration klar (MENU_ROWS bill/cost; vinbar billFactor 1,1; M1/M2/M3 PASS, M4 1 oavgjord i kallaren-aw, M5 kvar FAIL) · gren `order-350c2` från `order-350b4` (`0b81f17d`) · nästa: 350D §3-6
+**Läge:** 2026-12-03 · 350D2 §3-6 klar (E·T·P i shop, krediter-bara-första-gången, en prov/nivå/paviljong/dag, backwards compat) · gren `order-350d2` från `order-350c2` (`2cc63951`) · nästa: 350E §2-5
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -109,6 +109,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** B3 tak sänkte ceilingen; B2 regularsAdj drog på bra/dåliga kvällar. Ingen av dem rör FOODTRUCK.billSek 95 kr × ~30 gäster = 2 800 kr/kväll som är tillräckligt. En direkt FOODTRUCK-ekonomi-sänkning (högre pitchFee eller lägre billSek) utanför 350C2:s scope. Flaggad för följdorder.
 - **Källa:** ORDER 350 § 3 M5 ("De svaga kan fortfarande gå i konkurs, men inte alla 20 av 20 i vagnen. Målet är omkring 30–70 %").
 - **Ändras tillbaka:** inte applicerbart.
+
+### 2026-12-03 · 350D2 · E·T·P i shop; correctlyAnsweredIds; pavilionExamsToday
+- **Beslut:** `shop.creditsSplit`-strängnyckel läggs till; ShopScreen visar E · T · P separat (behåller `data-credits` som totalt för tester). Nya SimulationState-fält: `correctlyAnsweredIds` (frågor med redan tilldelade krediter) och `pavilionExamsToday` (nivåer provade per paviljong i dagens dayNumber). ANSWER_VISIT och canVisit/startVisit respekterar fälten.
+- **Skäl:** ORDER 350 D §3, §4, §5. §6 backwards compat uppfylld av optional state-fält med safe default.
+- **Källa:** ORDER 350 D §3–6.
+- **Ändras tillbaka:** ta bort `creditsSplit`-strängen, återställ ShopScreen till `shop.credits`, ta bort fält + gating-logik.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 

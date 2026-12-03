@@ -109,6 +109,15 @@ export function canVisit(state: SimulationState, pavilion: PavilionKey, mode: 'p
   if (!isPavilionUnlocked(state, pavilion)) return false;
   if (mode === 'exam' && nextExamLevel(state.medals[pavilion]) === null) return false;
   const level = mode === 'exam' ? nextExamLevel(state.medals[pavilion])! : practiceLevel(state.medals[pavilion]);
+  // ORDER 350D §5 (Anders 2026-12-03) — ett provförsök per nivå och paviljong per dag. Om spelaren
+  // redan har försökt den nivån i denna paviljong i dag (dagen räknas i dayNumber), blockera.
+  if (mode === 'exam') {
+    const pt = state.pavilionExamsToday;
+    if (pt && pt.dayNumber === state.day.dayNumber) {
+      const attempts = pt.attempts[pavilion] ?? [];
+      if (attempts.includes(level)) return false;
+    }
+  }
   const need = mode === 'exam' ? EXAM.questionsDrawn : PRACTICE.questions;
   return visitPool(pavilion, level).length >= need;
 }
@@ -185,12 +194,27 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
     ? { ...(state.pavilionExamReserveUsed ?? {}), [pavilion]: (state.pavilionExamReserveUsed?.[pavilion] ?? 0) + reserveUsedThisExam }
     : state.pavilionExamReserveUsed;
 
+  // ORDER 350D §5 — markera paviljong+nivå som provad i dag. Blockerar fler försök samma dag.
+  let nextExamsToday = state.pavilionExamsToday;
+  if (mode === 'exam') {
+    const dayNumber = state.day.dayNumber;
+    const existing = state.pavilionExamsToday && state.pavilionExamsToday.dayNumber === dayNumber
+      ? state.pavilionExamsToday.attempts
+      : {};
+    const existingForPav = existing[pavilion] ?? [];
+    nextExamsToday = {
+      dayNumber,
+      attempts: { ...existing, [pavilion]: [...existingForPav, level] }
+    };
+  }
+
   return {
     ...state,
     rngState,
     pavilionVisit: visit,
     pavilionPracticeSeenIds: nextSeen,
     pavilionExamReserveUsed: nextReserveUsed,
+    pavilionExamsToday: nextExamsToday,
     examsTaken: (state.examsTaken ?? 0) + (mode === 'exam' ? 1 : 0),
     day: state.introduction
       ? state.day
