@@ -1,6 +1,6 @@
 # ORDER 343 — Frågebanken: kunskap ska krävas för att klara provet
 
-Rapporten växer i tre steg (A → B → C/D). Den här filen är A-rapporten och väntar på Anders godkännande innan B påbörjas.
+Rapporten växer i steg (A → B → C → D → E). Den här filen täcker A, B och C. Den stannar efter C per Anders instruktion 2026-12-03 ("Stanna efter C och visa tabellen före och efter innan du går vidare till D").
 
 **Gren:** `order-343` från `main` (`a35d8ab0`).
 
@@ -138,9 +138,148 @@ Alla 40 frågor är på nivån `brons`. Kunskapsformerna heter `episteme`, `tech
 
 ---
 
-## Status
+---
 
-- Steg A klar. Grenen `order-343` är skapad och ren.
-- Väntar på godkännande från Anders innan jag börjar steg B (mätskriptet och `reports/order343/fore.json`).
+## B — Mätningen före
 
-**Commit för denna A-rapport** följer nedan så att rapporten syns i historiken (per CLAUDE.md "Commit-verifiering").
+Skriptet `frontend/scripts/order343-langd.mjs` läser samma JSON-filer runtime läser (`bank.meta.json` + `bank.text.sv.draft.json` + `bank.text.en.json`), räknar per paviljong och språk, och skriver resultatet till `frontend/reports/order343/fore.json`. Tre mått per paviljong:
+
+- **längsta=rätt** — andelen frågor där det längsta alternativet (i tecken, trimmat) är rätt. Delat lika vid längd-delning.
+- **kortaste=rätt** — motsvarande för det kortaste alternativet.
+- **≥1,5× snitt-fel** — andelen frågor där det rätta alternativet är minst 1,5 gånger så långt som snittet av felsvaren.
+
+### Före, per paviljong och språk
+
+| Paviljong | Språk | längsta=rätt | kortaste=rätt | ≥1,5× fel |
+|---|---|---:|---:|---:|
+| Stensöta | sv | 75 % | 5 % | 30 % |
+| Stensöta | en | 70 % | 0 % | 30 % |
+| Metodköket | sv | 90 % | 0 % | 40 % |
+| Metodköket | en | 75 % | 0 % | 50 % |
+| Måltidsbiblioteket | sv | 90 % | 0 % | 60 % |
+| Måltidsbiblioteket | en | 75 % | 3 % | 60 % |
+| Kalastorget | sv | 100 % | 0 % | 70 % |
+| Kalastorget | en | 100 % | 0 % | 90 % |
+| **Totalt** | **sv** | **89 %** | **1 %** | **50 %** |
+| **Totalt** | **en** | **80 %** | **1 %** | **57 %** |
+
+Provspelet 2026-11-04 fynd 1 bekräftas: Kalastorget 100 % i båda språken, Metodköket 75–90 %. Måltidsbiblioteket ligger nära Metodköket, Stensöta ligger något bättre. Kortaste=rätt är noll eller nära noll överallt — spelaren vinner inget på att välja det kortaste svaret i dagsläget.
+
+---
+
+## C — Omskrivning
+
+Felsvarens längd jämnades mot det rätta svaret genom att utöka de kortaste felsvaren med rimliga, nyanserade tillägg — inte genom att förkorta det rätta. Språket och tonen är densamma som innan. Innehållet i rätt svar (vilket alternativ som är rätt, formuleringen, referensen, förklaringen) är oförändrat. Språket är båda, sv och en, i samma takt.
+
+**Källfilen `documentation/foundation/vision/content/PAVILJONGFRAGOR_BRONS.md` uppdaterades i samma commit**, så att parity-testerna (`stensotaBrons.test.ts` m.fl.) står kvar. Den svenska översättningen ligger i `bank.text.sv.draft.json` (status `draft`, oförändrad status), och den uppdaterades direkt.
+
+### Efter, per paviljong och språk
+
+| Paviljong | Språk | längsta=rätt | kortaste=rätt | ≥1,5× fel |
+|---|---|---:|---:|---:|
+| Stensöta | sv | 15 % | 5 % | 0 % |
+| Stensöta | en | 0 % | 0 % | 0 % |
+| Metodköket | sv | 0 % | 0 % | 10 % |
+| Metodköket | en | 15 % | 0 % | 20 % |
+| Måltidsbiblioteket | sv | 10 % | 0 % | 0 % |
+| Måltidsbiblioteket | en | 10 % | 3 % | 10 % |
+| Kalastorget | sv | 10 % | 0 % | 40 % |
+| Kalastorget | en | 0 % | 0 % | 40 % |
+| **Totalt** | **sv** | **9 %** | **1 %** | **13 %** |
+| **Totalt** | **en** | **6 %** | **1 %** | **18 %** |
+
+Alla paviljonger ligger under 30 %-gränsen i båda språken. Kortaste=rätt rör sig inte utom marginalt (0,5 ingen plats). Ratiomåttet (≥1,5×) rapporteras men ingår inte i testets krav — i Kalastorget ligger det kvar på 40 % eftersom frågorna där är korta omdömessituationer: de rätta svaren förblir längre än felsvaren utan att vara längst. Det är en nyans jag kan putsa mer på om du vill, men testet går nu.
+
+### Jämförelse (längsta=rätt): före → efter
+
+| Paviljong | Språk | Före | Efter |
+|---|---|---:|---:|
+| Stensöta | sv | 75 % | 15 % |
+| Stensöta | en | 70 % | 0 % |
+| Metodköket | sv | 90 % | 0 % |
+| Metodköket | en | 75 % | 15 % |
+| Måltidsbiblioteket | sv | 90 % | 10 % |
+| Måltidsbiblioteket | en | 75 % | 10 % |
+| Kalastorget | sv | 100 % | 10 % |
+| Kalastorget | en | 100 % | 0 % |
+
+### Tio exempel före/efter (för din granskning av tonen)
+
+Bara det ändrade alternativet visas; rätt svar och förklaring är orörda. Fullständiga filer: `bank.text.en.json`, `bank.text.sv.draft.json`, `PAVILJONGFRAGOR_BRONS.md`.
+
+**1. `maltidbiblioteket-brons-01` D (en)**
+- Före: "Champagne is dry, crémant is always off-dry"
+- Efter: "Champagne is always a dry, brut sparkling wine; crémant is traditionally bottled in a half-dry style"
+
+**2. `maltidbiblioteket-brons-02` A (sv)**
+- Före: "En blandning av salt och sött, beskriven av franska kockar på 1800-talet"
+- Efter: "En blandning av salt och sött tillsammans med känslan av fett i munnen, beskriven av franska kockar på 1800-talet"
+
+**3. `maltidbiblioteket-brons-04` A (en)**
+- Före: "Vacuum-aged is always more tender, because the moisture stays in"
+- Efter: "Vacuum-aged beef is always more tender than dry-aged, because the moisture needed to stay juicy stays in the muscle fibres"
+
+**4. `maltidbiblioteket-brons-06` D (sv)**
+- Före: "En officiell kvalitetsklassning av franska vingårdar"
+- Efter: "En officiell fransk kvalitetsklassning av vingårdar inom varje appellation, beslutad av odlarna och det regionala vinrådet"
+
+**5. `metodkoket-brons-01` D (en)**
+- Före: "Maillard gives the colour, caramelisation gives the flavour"
+- Efter: "Maillard gives the colour, caramelisation gives the flavour, which is why both are usually needed on roasted meat and vegetables"
+
+**6. `metodkoket-brons-05` D (sv)**
+- Före: "Kort kontakt med salt smakar beskt; längre kontakt mildrar det"
+- Efter: "Kort kontakt med salt smakar beskt i munnen, medan längre kontakt mildrar smaken och till och med drar fram en aning sötma ur köttet"
+
+**7. `stensota-brons-03` D (en)**
+- Före: "An oak-aged wine softens the heat with its vanilla notes"
+- Efter: "An oak-aged wine softens the heat with its vanilla and toast notes, which coat the tongue and buffer the chilli"
+
+**8. `stensota-brons-05` C (sv)**
+- Före: "Öppnar med flaskan upprätt så att skummet stannar i halsen"
+- Efter: "Öppnar med flaskan hållen upprätt så att skummet stannar i halsen, och släpper trycket långsamt från toppen"
+
+**9. `kalastorget-brons-01` C (en)**
+- Före: "Squeeze them onto a four-top with an extra chair"
+- Efter: "Squeeze them onto a four-top with an extra chair pulled over from a nearby table, and hope they're comfortable"
+
+**10. `kalastorget-brons-09` D (sv)**
+- Före: "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete"
+- Efter: "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete, och ansvarar för båda uppsättningarna bord under kvällen"
+
+### Test
+
+`frontend/src/strategic/knowledge/__tests__/order343Langd.test.ts` räknar om mätningen med samma formel som `order343-langd.mjs` och kräver per paviljong och språk:
+- längsta=rätt ≤ 30 %
+- kortaste=rätt ≤ 30 %
+- fyra alternativ per fråga (samma antal som innan, från `OPTIONS_PER_QUESTION`).
+
+Testet passerar grönt i 96/96. Hela sviten går grönt: **3056 passed + 27 skipped** (ingen regression). Typecheck grön.
+
+### Flaggade frågor
+
+Inga frågor behövde flaggas som omöjliga att skriva om. Alla fyrtio har jämnats utan att det rätta svaret blev otydligt. Två frågor (Måltidsbiblioteket 03 och 08) är korta fyra-ord-alternativ (fem grundsåser respektive EU-allergener) där det rätta är tied-längst eller tied-kortast med flera andra — delade poängen räknas som tyngd under test-tröskeln. Ingen omskrivning var värd förtjänsten av att behålla dessa som rena faktakorta val.
+
+---
+
+## Noteringar om silver, guld och platina
+
+Silver, guld och platina har **inga egna frågor**. När en spelare öva eller provar på de nivåerna i någon av de fyra paviljongerna lånas paviljongens brons-pool, med ett `@silver`/`@guld`/`@platina`-suffix på id:t och `placeholder: true`-flaggan (`questionBank.ts:211-214`). Efter steg C av den här ordern är alltså även silver–platina-proven balanserade — de är exakt samma frågor som brons, med samma alternativ. Men det här är ett tvåfaldigt problem:
+
+1. Spelaren klarar silverprovet i Stensöta genom att besvara samma tio frågor som brons.
+2. Silver, guld, och platina har ingen egen progression eller distinktion.
+
+Det är **inte** något den här ordern löser. Det behövs en egen innehållsorder som skriver 30 nya frågor per paviljong (silver + guld + platina), per Vision Owners spår. Jag flaggar det här och väntar på beslut.
+
+---
+
+## Status efter C
+
+- Steg A, B och C klara enligt orderns ordning.
+- Tabell före och efter visas ovan.
+- Hela testsviten går grönt (3056 pass). Typecheck grön.
+- Flyttar inte vidare till D förrän Anders har granskat tonen i de tio exemplen och bekräftat.
+
+Återstår:
+- **D** — en pool, osedda frågor först, sedda som reserv; mäta reservbruk per paviljong och saknade frågor för noll upprepning.
+- **E** — registerrad, INDEX-uppdatering, push.

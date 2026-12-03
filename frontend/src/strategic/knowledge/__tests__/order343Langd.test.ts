@@ -1,0 +1,103 @@
+// ORDER 343 (C) — alternativens längd i paviljongsbanken.
+//
+// Provspelet 2026-11-04 fynd 1: det längsta svaret var rätt i 5 av 5
+// frågor på Kalastorget och i 7 av 8 i Metodköket. Konstitutionen
+// (ORDER 100) förbjuder att provet mäter memorisering ensamt, och
+// längdmönstret gör precis det — spelaren kan läsa av svaret utan att
+// förstå frågan.
+//
+// Testet läser samma text spelet läser (bank.text.<lang>.json direkt,
+// samma filer som `questionBank.ts:36-38` importerar) och kräver per
+// paviljong och språk:
+//   - Det längsta alternativet är rätt i högst 30 % av frågorna.
+//   - Det kortaste alternativet är rätt i högst 30 % av frågorna.
+//   - Varje fråga har samma antal alternativ som innan (4, från
+//     OPTIONS_PER_QUESTION i balance.ts).
+//
+// Vid delning (två eller fler alternativ lika långa) delas poängen
+// jämnt mellan dem — samma räkning som `frontend/scripts/order343-
+// langd.mjs` använder i `fore.json` och `efter.json`. Håller mätning
+// och test synliga mot samma räkneregel (CLAUDE.md "Mätningar mot det
+// de beskriver").
+
+import { describe, expect, it } from 'vitest';
+import bankMeta from '../../content/questions/bank.meta.json';
+import bankTextEn from '../../content/questions/bank.text.en.json';
+import bankTextSv from '../../content/questions/bank.text.sv.draft.json';
+import { OPTIONS_PER_QUESTION } from '../../../sim/balance';
+
+type Meta = { questions: { id: string; pavilion: string; correctIndex: number }[] };
+type TextFile = { texts: Record<string, { options: string[] }> };
+
+const MAX_LONGEST_CORRECT_RATE = 0.3;
+const MAX_SHORTEST_CORRECT_RATE = 0.3;
+
+const bank = bankMeta as Meta;
+const texts: Record<'sv' | 'en', TextFile> = {
+  sv: bankTextSv as TextFile,
+  en: bankTextEn as TextFile
+};
+
+function size(s: string): number {
+  return s.trim().length;
+}
+
+function perPavilion(): Record<string, { id: string; correctIndex: number }[]> {
+  const out: Record<string, { id: string; correctIndex: number }[]> = {};
+  for (const q of bank.questions) {
+    (out[q.pavilion] ??= []).push({ id: q.id, correctIndex: q.correctIndex });
+  }
+  return out;
+}
+
+function rateLongestCorrect(questions: { id: string; correctIndex: number }[], lang: 'sv' | 'en'): number {
+  let sum = 0;
+  for (const { id, correctIndex } of questions) {
+    const opts = texts[lang].texts[id].options.map(size);
+    const max = Math.max(...opts);
+    if (opts[correctIndex] !== max) continue;
+    const tied = opts.filter((l) => l === max).length;
+    sum += 1 / tied;
+  }
+  return sum / Math.max(1, questions.length);
+}
+
+function rateShortestCorrect(questions: { id: string; correctIndex: number }[], lang: 'sv' | 'en'): number {
+  let sum = 0;
+  for (const { id, correctIndex } of questions) {
+    const opts = texts[lang].texts[id].options.map(size);
+    const min = Math.min(...opts);
+    if (opts[correctIndex] !== min) continue;
+    const tied = opts.filter((l) => l === min).length;
+    sum += 1 / tied;
+  }
+  return sum / Math.max(1, questions.length);
+}
+
+describe('ORDER 343 — längsta alternativet är inte rätt oftare än slumpen', () => {
+  const byPavilion = perPavilion();
+
+  for (const pavilion of Object.keys(byPavilion)) {
+    for (const lang of ['sv', 'en'] as const) {
+      it(`${pavilion} (${lang}): längsta=rätt ≤ ${Math.round(MAX_LONGEST_CORRECT_RATE * 100)} %`, () => {
+        const rate = rateLongestCorrect(byPavilion[pavilion], lang);
+        expect(rate, `${pavilion} (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_LONGEST_CORRECT_RATE);
+      });
+
+      it(`${pavilion} (${lang}): kortaste=rätt ≤ ${Math.round(MAX_SHORTEST_CORRECT_RATE * 100)} %`, () => {
+        const rate = rateShortestCorrect(byPavilion[pavilion], lang);
+        expect(rate, `${pavilion} (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_SHORTEST_CORRECT_RATE);
+      });
+    }
+  }
+});
+
+describe('ORDER 343 — antal alternativ per fråga oförändrat', () => {
+  for (const q of bank.questions) {
+    for (const lang of ['sv', 'en'] as const) {
+      it(`${q.id} (${lang}): ${OPTIONS_PER_QUESTION} alternativ`, () => {
+        expect(texts[lang].texts[q.id].options).toHaveLength(OPTIONS_PER_QUESTION);
+      });
+    }
+  }
+});

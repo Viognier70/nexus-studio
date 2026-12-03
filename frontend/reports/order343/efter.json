@@ -1,0 +1,114 @@
+{
+  "order": 343,
+  "stage": "efter",
+  "measuredAt": "2026-12-03T14:49:25.172Z",
+  "ratio": 1.5,
+  "unit": "chars (trimmed)",
+  "byPavilion": {
+    "maltidbiblioteket": {
+      "sv": {
+        "n": 10,
+        "longestCorrectRate": 0.1,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0,
+        "flagged": [
+          "maltidbiblioteket-brons-03",
+          "maltidbiblioteket-brons-08"
+        ]
+      },
+      "en": {
+        "n": 10,
+        "longestCorrectRate": 0.1,
+        "shortestCorrectRate": 0.033,
+        "correctAtLeast15xWrongAvg": 0.1,
+        "flagged": [
+          "maltidbiblioteket-brons-01",
+          "maltidbiblioteket-brons-03",
+          "maltidbiblioteket-brons-06"
+        ]
+      }
+    },
+    "metodkoket": {
+      "sv": {
+        "n": 10,
+        "longestCorrectRate": 0,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0.1,
+        "flagged": [
+          "metodkoket-brons-01"
+        ]
+      },
+      "en": {
+        "n": 10,
+        "longestCorrectRate": 0.15,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0.2,
+        "flagged": [
+          "metodkoket-brons-01",
+          "metodkoket-brons-03",
+          "metodkoket-brons-04",
+          "metodkoket-brons-08"
+        ]
+      }
+    },
+    "stensota": {
+      "sv": {
+        "n": 10,
+        "longestCorrectRate": 0.15,
+        "shortestCorrectRate": 0.05,
+        "correctAtLeast15xWrongAvg": 0,
+        "flagged": [
+          "stensota-brons-06",
+          "stensota-brons-07"
+        ]
+      },
+      "en": {
+        "n": 10,
+        "longestCorrectRate": 0,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0,
+        "flagged": []
+      }
+    },
+    "kalastorget": {
+      "sv": {
+        "n": 10,
+        "longestCorrectRate": 0.1,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0.4,
+        "flagged": [
+          "kalastorget-brons-03",
+          "kalastorget-brons-05",
+          "kalastorget-brons-06",
+          "kalastorget-brons-09"
+        ]
+      },
+      "en": {
+        "n": 10,
+        "longestCorrectRate": 0,
+        "shortestCorrectRate": 0,
+        "correctAtLeast15xWrongAvg": 0.4,
+        "flagged": [
+          "kalastorget-brons-03",
+          "kalastorget-brons-05",
+          "kalastorget-brons-06",
+          "kalastorget-brons-09"
+        ]
+      }
+    }
+  },
+  "totals": {
+    "sv": {
+      "n": 40,
+      "longestCorrectRate": 0.087,
+      "shortestCorrectRate": 0.013,
+      "correctAtLeast15xWrongAvg": 0.125
+    },
+    "en": {
+      "n": 40,
+      "longestCorrectRate": 0.063,
+      "shortestCorrectRate": 0.008,
+      "correctAtLeast15xWrongAvg": 0.175
+    }
+  }
+}

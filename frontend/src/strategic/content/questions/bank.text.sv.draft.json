@@ -2,22 +2,22 @@
   "language": "sv",
   "status": "draft",
   "reviewedBy": null,
-  "note": "Utkast översatt av Claude Code i ORDER 262 (etapp 0), i en körning för enhetlig ton och terminologi. Ej granskat av Vision Owner. Spelet läser den engelska texten tills detta utkast är granskat och status satt till 'reviewed'.",
+  "note": "Utkast översatt av Claude Code i ORDER 262 (etapp 0), i en körning för enhetlig ton och terminologi. Ej granskat av Vision Owner. Alternativens längd jämnad per ORDER 343 (C), så att det längsta svaret inte är rätt oftare än slumpen. Innehållet i rätt svar är oförändrat.",
   "texts": {
     "maltidbiblioteket-brons-01": {
       "prompt": "Vad är egentligen skillnaden mellan champagne och crémant?",
       "options": [
-        "Champagne jäser en andra gång på flaska, crémant på tank",
+        "Champagne jäser andra gången på flaska, crémant i en trycksatt tank av rostfritt stål",
         "Champagne är en skyddad ursprungsbeteckning; crémant görs på samma sätt i andra franska regioner",
         "Champagne får bara göras på chardonnay, crémant på vilken druva som helst",
-        "Champagne är torr, crémant är alltid halvtorr"
+        "Champagne är alltid torr brut; crémant tappas traditionellt i en halvtorr stil med tydligt mer restsocker"
       ],
       "explanation": "Båda görs med den traditionella metoden, med andra jäsningen på flaska. Skillnaden är var: champagne får bara komma från det avgränsade Champagneområdet, medan crémant är samma metod i till exempel Loire, Alsace eller Bourgogne. A är det lockande felsvaret, eftersom tankjäsning är vad man förknippar med billigare mousserande vin — men det gäller inte crémant."
     },
     "maltidbiblioteket-brons-02": {
       "prompt": "Vad är umami egentligen, och var kommer idén ifrån?",
       "options": [
-        "En blandning av salt och sött, beskriven av franska kockar på 1800-talet",
+        "En blandning av salt och sött tillsammans med känslan av fett i munnen, beskriven av franska kockar på 1800-talet",
         "Smaken av glutamat och vissa nukleotider, beskriven av Kikunae Ikeda i Japan 1908",
         "Känslan av fett i munnen, namngiven av en japansk forskare på 1950-talet",
         "Ett samlingsnamn för fermenterade smaker, lånat från koreansk matlagning"
@@ -37,7 +37,7 @@
     "maltidbiblioteket-brons-04": {
       "prompt": "Vad är skillnaden mellan torrhängt kött och kött som mörats i vakuumpåse?",
       "options": [
-        "Vakuummörat blir alltid mörare, eftersom fukten stannar kvar",
+        "Vakuummörat blir alltid mörare än torrhängt, eftersom fukten som gör köttet saftigt stannar kvar i muskelfibrerna",
         "Torrhängningen påverkar bara ytan; insidan är densamma",
         "Torrhängt tappar fukt och får en koncentrerad, nötig smak; båda mörnar genom köttets egna enzymer",
         "Den enda skillnaden är hur länge köttet har hängt"
@@ -47,9 +47,9 @@
     "maltidbiblioteket-brons-05": {
       "prompt": "Den här tomatsåsen känns som något riktigt gammalt. Har italienarna ätit tomatsås sedan romartiden?",
       "options": [
-        "Ja, tomater odlades redan i romarriket",
+        "Ja, tomater odlades och åts redan i romarriket",
         "Nej, tomaten kom från Amerika på 1500-talet och fick sin plats i det italienska köket först från slutet av 1600-talet",
-        "Ja, tomaten kom från Asien längs Sidenvägen under medeltiden",
+        "Ja, tomaten kom från Asien längs Sidenvägen under medeltiden, och odlades först av munkarna i klosterträdgårdar runt om i Italien",
         "Nej, tomatsåsen uppfanns i USA och fördes till Italien av hemvändande emigranter"
       ],
       "explanation": "Tomaten kommer från Sydamerika och nådde Europa efter Columbus. Den sågs länge med misstro, och de första tryckta italienska recepten på tomatsås är från 1690-talet. A lockar eftersom tomaten känns så grundläggande i italiensk mat, men i det köket är den yngre än både pastan och olivoljan."
@@ -60,7 +60,7 @@
         "Den jordiga doft som vissa viner har",
         "En plats samlade inverkan — jord, klimat, läge och ofta lokal tradition — på det som växer där",
         "Den druvsort ett vin är gjort på",
-        "En officiell kvalitetsklassning av franska vingårdar"
+        "En officiell fransk kvalitetsklassning av vingårdar inom varje appellation, beslutad av odlarna och det regionala vinrådet"
       ],
       "explanation": "Terroir beskriver hur en plats formar en produkt genom jord, klimat, sluttning och ofta sedan länge etablerade arbetssätt. Begreppet används om vin men också om ost, kaffe och te. A lockar eftersom ordet liknar terre, jord, och jordiga toner ibland tillskrivs terroir — men begreppet handlar om platsen, inte om en doft."
     },
@@ -69,7 +69,7 @@
       "options": [
         "Halten lösta ämnen, i praktiken mest socker, i vätskan",
         "Syrahalten i fruktpurén",
-        "Vätskans viskositet vid serveringstemperatur",
+        "Vätskans viskositet vid serveringstemperatur, uppmätt med en liten rotationsviskosimeter i grader",
         "Andelen fast fruktkött i basen"
       ],
       "explanation": "En grad Brix motsvarar ungefär ett gram löst socker per hundra gram lösning och mäts med refraktometer. I sorbet avgör sockerhalten hur hårt den fryser, så Brix är ett arbetsmått — samma som används för mognad i druvmust. C lockar eftersom sockret påverkar konsistensen, men Brix mäter halt, inte hur tjock vätskan är."
@@ -90,14 +90,14 @@
         "Den byggdes efter förebild från Paris brandkår",
         "Escoffier organiserade köket efter militär förebild runt år 1900",
         "Den kommer från klosterkök under medeltiden",
-        "Den infördes av franska revolutionens nya restauranger"
+        "Den infördes av franska revolutionens nya restauranger och deras disciplinerade köksarbete"
       ],
       "explanation": "Auguste Escoffier, som själv hade tjänstgjort i armén, delade in köket i stationer med tydlig befälsordning för att klara stora hotellserveringar. Strukturen lever kvar i dag i titlar som sous-chef och chef de partie. Revolutionen lockar eftersom den gav upphov till de första restaurangerna, men köksbrigaden kom ett sekel senare."
     },
     "maltidbiblioteket-brons-10": {
       "prompt": "Vad betyder confit egentligen — är det bara ett finare ord för stekt anka?",
       "options": [
-        "Nej, det betyder marinerad i vin före tillagning",
+        "Nej, det betyder att köttet har marinerats i vin, brandy eller vinäger innan det tillagas skonsamt",
         "Nej, det betyder kallrökt och lagrad",
         "Nej, det betyder konserverad genom långsam tillagning och förvaring i fett eller socker",
         "Nej, det betyder inlagd i vinäger och kryddor"
@@ -110,7 +110,7 @@
         "Maillard kräver aminosyror tillsammans med reducerande socker; karamellisering är socker som bryts ner på egen hand, utan kväve",
         "Maillard sker i fett, karamellisering i vatten",
         "Maillard kräver högre temperatur än karamellisering",
-        "Maillard ger färgen, karamelliseringen ger smaken"
+        "Maillard ger färgen, karamelliseringen ger smaken, och därför behövs båda i samspel på stekt kött och rostade rotgrönsaker vid service"
       ],
       "explanation": "Maillard är en reaktion mellan en aminogrupp och ett reducerande socker, och därför ger den kvävehaltiga aromer som karamellisering saknar. C är det lockande felsvaret eftersom båda sker vid hög värme — men rent socker karamelliseras först runt 160 °C, medan Maillard kommer igång långt under det."
     },
@@ -120,14 +120,14 @@
         "Enbart kärntemperaturen — kyckling under 70 °C är aldrig säker",
         "Temperatur och hålltid tillsammans; tillräckligt länge i 60 °C ger samma reduktion som ett ögonblick i 70 °C",
         "Den syrefattiga miljön i vakuumpåsen, som stoppar salmonella",
-        "Vilotiden efter badet, medan värmen jämnar ut sig"
+        "Vilotiden efter badet, under vilken värmen jämnar ut sig genom hela köttet och lyfter ytan till en säker temperatur"
       ],
       "explanation": "Pastörisering är en logaritmisk reduktion som beror på både temperatur och tid, så tillräckligt många minuter i 60 °C är lika säkert som några sekunder i 70 °C. A är vad en halvutbildad kock svarar, eftersom 70 °C är siffran man lär sig för snabb tillagning — men den siffran förutsätter kort tid. Syrebrist hjälper inte: salmonella är fakultativt anaerob."
     },
     "metodkoket-brons-03": {
       "prompt": "En gelatingelé ska bli vegetarisk med agar. Vilken skillnad märker gästen mest i munnen?",
       "options": [
-        "Agargelén stelnar bara kall och rinner så fort den lämnar kylen",
+        "Agargelén stelnar bara när den är kall och börjar rinna så fort den lämnar kylen vid serveringen",
         "Agargelén smälter inte vid kroppstemperatur; den bryts i bitar i stället",
         "Agargelén är mjukare och lösare än gelatingelén",
         "Agargelén behöver syra för att stelna, så den smakar surt"
@@ -137,7 +137,7 @@
     "metodkoket-brons-04": {
       "prompt": "Hollandaisen skär sig när den blir för varm. Vad har hänt med emulsionen?",
       "options": [
-        "Smöret har avdunstat och lämnat vattenfasen ensam",
+        "Smöret har avdunstat och lämnat vattenfasen ensam att bryta sig ur emulsionen i kastrullen",
         "Syran från citronen har neutraliserats, så pH har stigit",
         "Äggulans proteiner har koagulerat och släppt fettdropparna de höll isär",
         "Fettdropparna har blivit för små för att hålla ihop"
@@ -150,7 +150,7 @@
         "Efter tio minuter ligger den utdragna vätskan kvar på ytan och hindrar bryningen; efter fyrtio har den sugits tillbaka",
         "Saltet hinner inte lösas upp på tio minuter och kryddar ojämnt",
         "Efter tio minuter har saltet koagulerat ytans proteiner så att de inte kan brynas",
-        "Kort kontakt med salt smakar beskt; längre kontakt mildrar det"
+        "Kort kontakt med salt smakar beskt i munnen, medan längre kontakt mildrar smaken och till och med drar fram en aning sötma ur köttet"
       ],
       "explanation": "Saltet drar först ut vätska genom osmos, och den vätskan måste koka bort innan ytan kan nå bryningstemperatur. Med mer tid löses saltet i vätskan och dras tillbaka in i köttet, så ytan torkar igen. B är det troligaste felsvaret — salt löses snabbt; problemet är var vätskan ligger, inte hur jämnt saltet fördelas."
     },
@@ -160,7 +160,7 @@
         "Syran binder vattnet, så det blir mindre kvar åt stärkelsen",
         "Syran sänker kokpunkten, så stärkelsen förklistras aldrig",
         "Syran hydrolyserar stärkelsekedjorna, som blir för korta för att reda",
-        "Syran denaturerar glutenet i mjölet, som bär konsistensen"
+        "Syran denaturerar glutenet i mjölet, som bär konsistensen i såsen och håller den samman"
       ],
       "explanation": "Under värme klipper syran de långa amylos- och amylopektinkedjorna i kortare bitar, och korta kedjor håller betydligt mindre vatten. Därför tillsätts syra helst sent, när såsen har satt sig. D lockar eftersom gluten är vad man förknippar med vetemjöl, men i en sås är det stärkelsen, inte proteinet, som gör jobbet."
     },
@@ -168,7 +168,7 @@
       "prompt": "En grönsaksfermentering står i fyraprocentig lake. Vad gör saltet framför allt?",
       "options": [
         "Håller tillbaka saltkänsliga mikrober så att mjölksyrabakterierna får ett försprång",
-        "Sänker pH direkt och sätter därmed igång fermenteringen",
+        "Sänker pH direkt och sätter därmed igång fermenteringen genom att göra laken fientlig mot förstöringsmikrober",
         "Ger näring som mjölksyrabakterierna behöver för att föröka sig",
         "Stoppar all mikrobiell aktivitet tills syra börjar bildas"
       ],
@@ -177,7 +177,7 @@
     "metodkoket-brons-08": {
       "prompt": "Ärtor förvälls innan de fryses. Vad är huvudsyftet?",
       "options": [
-        "Att döda bakterier så att ärtorna håller längre i frysen",
+        "Att döda bakterierna så att ärtorna håller mycket längre i frysen utan att få lagerbismak",
         "Att inaktivera enzymer som annars bryter ner färg och smak under fryslagring",
         "Att driva ut luft så att iskristallerna blir mindre",
         "Att fixera klorofyllet permanent"
@@ -187,7 +187,7 @@
     "metodkoket-brons-09": {
       "prompt": "En högrev har fått tre timmar i 62 °C i vattenbad och är fortfarande seg. Vad saknas?",
       "options": [
-        "Högre kärntemperatur, eftersom kollagen inte löses upp under 70 °C",
+        "Högre kärntemperatur, eftersom kollagenet inte löses upp alls innan det når över 70 °C i köttets mitt",
         "Tid, eftersom kollagen omvandlas till gelatin långsamt vid låg temperatur",
         "Vila, så att muskelfibrerna slappnar av och tar upp saften igen",
         "Salt, som måste tränga in för att bryta ner bindväven"
@@ -207,7 +207,7 @@
     "stensota-brons-01": {
       "prompt": "Det röda smakar varmt och platt i kväll. Flaskan har stått framme i matsalen, där det är 23 grader. Vad gör du?",
       "options": [
-        "Dekanterar vinet för att ge det mer luft",
+        "Dekanterar vinet för att ge det mer luft, så att aromerna lossnar i den öppna karaffen",
         "Kyler flaskan några minuter, ner mot 16–17 °C",
         "Byter till ett glas med större kupa",
         "Öppnar en ny flaska av samma vin"
@@ -217,7 +217,7 @@
     "stensota-brons-02": {
       "prompt": "Varför fungerar ett tanninrikt rött så bra till en fet, välhängd entrecôte?",
       "options": [
-        "Syran i vinet bryter ner fettet kemiskt i munnen",
+        "Syran i vinet bryter ner fettet kemiskt i munnen och sköljer bort det från gommen under tuggan",
         "Alkoholen löser upp fettet så att det sköljs bort",
         "Tanninerna binder till proteiner, så strävheten mjuknar och fettet känns lättare",
         "Tanninerna förstärker köttets umami så att vinet smakar fylligare"
@@ -230,7 +230,7 @@
         "Hög alkohol förstärker den upplevda hettan; ett vin med lägre alkohol och lite sötma fungerar bättre",
         "Tanninerna i ett kraftigt rött neutraliserar chilins hetta",
         "Hög syra i vinet släcker chili bättre än alkohol gör",
-        "Ett ekfatslagrat vin mildrar hettan med sina vaniljtoner"
+        "Ett ekfatslagrat vin mildrar hettan med sina vanilj- och rostade toner, som lägger sig som en hinna över chilin"
       ],
       "explanation": "Alkohol förstärker hur capsaicin uppfattas, så hettan blir skarpare och vinet smakar bränt. Restsötma och låg alkohol verkar åt andra hållet. B är det lockande felsvaret, men tannin och chili förstärker varandra — strävhet och hetta läggs ihop."
     },
@@ -240,7 +240,7 @@
         "Nej, det är troligen korkdefekt; flaskan ska bytas",
         "Ja, det är brettanomyces och en del av vinets stil",
         "Nej, vinet behöver en halvtimmes luft så går lukten bort",
-        "Ja, det är svavel från buteljeringen och försvinner i glaset"
+        "Ja, det är svavel från buteljeringen som försvinner i glaset när vinet öppnar sig under de första minuterna"
       ],
       "explanation": "Doft av fuktig källare och blöt kartong är kännetecknet för TCA, den vanligaste korkdefekten. Den går inte att lufta bort och den dämpar dessutom vinets frukt, så flaskan byts. B lockar eftersom brett också ger jordiga toner, men den luktar stall och läder, inte blött papper."
     },
@@ -249,7 +249,7 @@
       "options": [
         "Tar av buren helt, greppar korken och vrider den försiktigt",
         "Lossar buren men håller tummen kvar på den, och vrider flaskan medan korken hålls still",
-        "Öppnar med flaskan upprätt så att skummet stannar i halsen",
+        "Öppnar med flaskan hållen upprätt så att skummet stannar i halsen, och släpper trycket långsamt från toppen",
         "Vrider korken snabbt så att trycket släpps på en gång"
       ],
       "explanation": "Buren sitter kvar som grepp och skydd, och flaskan vrids i ungefär 45 graders vinkel medan korken hålls fast. Trycket pyser då ut med en suck i stället för en smäll. A lockar eftersom det känns naturligt, men utan bur och tumme kan korken skjutas iväg i samma stund som den lossnar."
@@ -280,7 +280,7 @@
         "En fyllig, fatlagrad chardonnay som möter smöret",
         "Ett ungt, tanninrikt rött som står emot såsen",
         "Ett friskt, ekfritt vitt med grön ton, som sauvignon blanc eller grüner veltliner",
-        "En söt riesling som balanserar sparrisens beska"
+        "En söt riesling som balanserar sparrisens beska och lyfter citronnoten i hollandaisen hos gästen"
       ],
       "explanation": "Sparrisens svavelföreningar och beska gör att ek och tannin smakar metalliskt, medan ett friskt, ekfritt vin med gröna toner möter dem. Syran står dessutom emot smöret i hollandaisen. A lockar eftersom smörsåser ofta matchas med fatlagrad chardonnay, men eken krockar med sparrisen."
     },
@@ -290,7 +290,7 @@
         "Troligen korkdefekt; flaskan ska bytas",
         "Den behöver dekanteras för att öppna sig",
         "Den är för kall; låt den värmas mot 10–12 °C i glaset",
-        "Glaset är för stort, så doften sprids ut"
+        "Glaset är för stort, så doften sprids ut innan den hinner samlas vid kupans kant och nå gästen"
       ],
       "explanation": "Kyla håller kvar aromämnena i vinet, så ett fylligt vitt som stått länge i is blir stumt. Några minuter i handen eller på bordet räcker för att doften ska komma fram. A lockar eftersom stumhet kan vara korkdefekt, men ett korkat vin har sin egen doft av fuktig källare — det är inte bara tyst."
     },
@@ -309,7 +309,7 @@
       "options": [
         "Säger att ett bord blir ledigt alldeles strax, så att de stannar",
         "Ger dem en ärlig väntetid och erbjuder plats i baren eller en bokning en annan kväll",
-        "Klämmer in dem vid ett fyrabord med en extra stol",
+        "Klämmer in dem vid ett fyrabord med en extra stol hämtad från ett närstående bord, och hoppas att de får plats",
         "Ber om ursäkt för att det är fullt och ber dem komma tillbaka"
       ],
       "explanation": "En ärlig väntetid låter sällskapet bestämma själva, och baren eller en ny bokning gör att de inte går tomhänta. C lockar eftersom de skulle få sitta direkt, men ett trångt bord ger en sämre kväll för dem och sämre service för borden runt omkring. A köper tid men kostar förtroende när fyrtio minuter blir en timme."
@@ -320,7 +320,7 @@
         "Förklarar att köttet fortsätter tillagas medan det vilar",
         "Tar tallriken direkt, ber kort om ursäkt och ser till att en ny biff går före i köket",
         "Stämmer av med kocken innan du säger något till gästen",
-        "Erbjuder rabatt på notan så att hon slipper vänta"
+        "Erbjuder rabatt på notan så att hon slipper vänta längre på en ny biff som ska komma ut ur köket"
       ],
       "explanation": "Felet är uppenbart och gästen har rätt, så det viktigaste är att agera direkt och synligt. En kort ursäkt räcker; det är den nya biffen som räddar kvällen. C lockar eftersom det känns noggrant, men att gå därifrån utan att ta tallriken lämnar gästen med felet framför sig."
     },
@@ -330,7 +330,7 @@
         "Ja, det står inga nötter i menybeskrivningen",
         "Nej, för säkerhets skull avråder vi från alla desserter",
         "Du stämmer av med köket vad den innehåller och hur den hanteras, och återkommer innan något serveras",
-        "Ja, så länge gästen har sin medicin med sig"
+        "Ja, så länge gästen har sin egen medicin med sig och själv kan reagera snabbt om det skulle behövas"
       ],
       "explanation": "Menyn beskriver rätten, inte allt i den eller allt den har varit i kontakt med — pralin, garnityr och delade redskap syns inte där. Att kontrollera och återkomma tar en minut och tar allergin på allvar. A är det lockande felsvaret eftersom det låter hjälpsamt, men ett snabbt ja på fel grunder kan bli allvarligt."
     },
@@ -340,7 +340,7 @@
         "Ja, stamgäster ska alltid få det de ber om",
         "Nej, vi lagar bara det som står på menyn",
         "Du frågar köket innan du svarar, och går det inte föreslår du det som ligger närmast",
-        "Ja, och du ber köket prioritera den eftersom gästen är stamgäst"
+        "Ja, och du ber köket prioritera den före de andra beställningarna eftersom gästen är en långvarig stamgäst"
       ],
       "explanation": "Om det går beror på vad köket har inne och hur pressat det är just då — det vet inte den som sitter vid bordet. Att fråga först gör att du inte lovar något köket inte kan leverera. A lockar eftersom stamgäster är viktiga, men ett löfte som köket sedan måste bryta skadar relationen mer än ett vänligt nej med ett alternativ."
     },
@@ -348,7 +348,7 @@
       "prompt": "Gästen vid bord sju är märkbart berusad och beställer ett glas till. Vad gör jag?",
       "options": [
         "Serverar, men ett mindre glas",
-        "Frågar resten av sällskapet om det är okej",
+        "Frågar resten av sällskapet tyst om det är okej att servera ett glas till åt deras vän i kväll",
         "Säger diskret att du inte serverar mer alkohol i kväll, och erbjuder vatten och något att äta",
         "Ber gästen lämna restaurangen"
       ],
@@ -360,7 +360,7 @@
         "Visar kassautskriften som bevis",
         "Går lugnt igenom beställningen med gästen, och tar bort posten om det inte går att reda ut",
         "Hämtar chefen direkt",
-        "Säger att den ska betalas, men erbjuder rabatt nästa gång"
+        "Säger att den ska betalas, men erbjuder generös rabatt eller ett glas på husets nästa gång som en goodwill-gest"
       ],
       "explanation": "Kvällens sista minuter formar gästens minne av hela besöket, och en omtvistad flaska är värd mindre än den relationen. Att gå igenom beställningen tillsammans utan att peka ut någon löser de flesta fall. A lockar eftersom systemet oftast har rätt, men att bevisa att gästen har fel vinner diskussionen och förlorar gästen."
     },
@@ -370,7 +370,7 @@
         "Väntar tills varmrätterna går ut och förklarar då",
         "Går till bordet nu, säger som det är och föreslår ett par alternativ",
         "Skickar ut en annan rätt och förklarar när den serveras",
-        "Ber köket improvisera något liknande utan att säga något"
+        "Ber köket improvisera något liknande utan att säga något, så att gästen inte märker bytet mellan rätterna"
       ],
       "explanation": "Ju tidigare gästen vet, desto mer tid finns att välja om utan att rubba bordets tempo. Två konkreta alternativ gör beskedet till ett val snarare än en förlust. A lockar eftersom det skjuter upp ett obekvämt samtal, men då sitter gästen utan mat medan resten av bordet äter."
     },
@@ -380,7 +380,7 @@
         "Börjar duka av runt dem så att de förstår vinken",
         "Låter dem sitta kvar och ber nästa sällskap vänta vid dörren",
         "Säger vänligt och i god tid att bordet är bokat, och erbjuder kaffe i baren",
-        "Väntar tills nästa sällskap står i dörren och ber sedan det första att gå"
+        "Väntar tills nästa sällskap står i dörren, och ber sedan det första sällskapet artigt men bestämt att resa sig"
       ],
       "explanation": "Ett vänligt besked i god tid låter sällskapet avsluta i lugn och ro, och kaffe i baren gör flytten till en fortsättning snarare än en avhysning. A lockar eftersom det undviker ett samtal, men ordlösa vinkar uppfattas som oartiga. B skyddar ett sällskap på det andras bekostnad."
     },
@@ -390,14 +390,14 @@
         "Kör som vanligt och hoppas att kvällen håller",
         "Avbokar de sista bokningarna för att få ner antalet",
         "Förenklar kvällen — till exempel färre sittningar eller en kortare meny — och går igenom den nya fördelningen med teamet",
-        "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete"
+        "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete, och ansvarar för båda uppsättningarna bord under kvällen"
       ],
       "explanation": "Ett team som är en person kort klarar samma kväll om tempot anpassas och alla vet sitt nya jobb innan dörrarna öppnar. Att förenkla är ett beslut; att hoppas är det inte. D lockar eftersom det känns ansvarsfullt, men en värd som gör två jobb tappar den överblick kvällen behöver."
     },
     "kalastorget-brons-10": {
       "prompt": "Lärlingen gjorde ett misstag vid bord tolv som ledde till ett klagomål. Hur tar du upp det?",
       "options": [
-        "Inför hela teamet vid kvällens genomgång, så att alla lär sig",
+        "Inför hela teamet vid kvällens genomgång, så att alla lär sig av det specifika misstaget som gjordes under kvällen",
         "Enskilt, efter servicen eller på morgonen, med fokus på vad som hände och vad som görs annorlunda",
         "Vid nästa medarbetarsamtal, så att det inte blir för känsloladdat",
         "Låter det bero, eftersom gästen redan fått en ursäkt"
