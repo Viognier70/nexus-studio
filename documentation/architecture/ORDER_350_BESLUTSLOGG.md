@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B2 Stamgästerna följer kvaliteten klar (QUALITY_REGULARS; M1 nästan PASS, M5 kvar) · gren `order-350b2` från `order-350b5` (`2a01f00f`) · nästa: B4 soigne-utredning
+**Läge:** 2026-12-03 · 350B4 Soigne-utredning klar (ingen kryphål, ingen kodändring) · gren `order-350b4` från `order-350b2` (`0933020c`) · nästa: 350C sim-integration
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -91,6 +91,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** ORDER B2 "Gäller alla kvarter och vagnen". Ryktesändringen är redan uträknad per kväll (`reputationEventDeparture` summerar happy/unhappy events) och är en bra proxy för kvällens kvalitet. Vid Torget har vagnen ingen magasinsgatan-base, så adj är hela stamgästtillskottet (±10). Mätning: M1 i vagnen går från FAIL (4 fall) till en oavgjord (lasare/mentorn == ignorerar). M5 (vagnen svaga 30-70% konkurs) kvar FAIL — B2 skär inte vagnen hårt nog.
 - **Källa:** ORDER 350 B2 ("Stamgästerna följer kvaliteten. En gäst som fick en bra kväll har större chans att komma tillbaka nästa vecka").
 - **Ändras tillbaka:** ta bort `QUALITY_REGULARS`, `regularsAdj`-raden i `recordEvening`, återställ `truckRegularsTonight`.
+
+### 2026-12-03 · 350B4 · Soigne är ingen kryphål — ingen kodändring
+- **Beslut:** `soigne`-spelartypen kvar i harnessen utan ändringar.
+- **Skäl:** gick igenom varje handling i PLANS.soigne (wiseShop, SOIGNE_BASKET, scenarioAnswer 'skill', pins 'wise', nextStarExam, hand). Alla är tillgängliga via det vanliga gränssnittet — ingen dold flagga, ingen testtyp-genväg. Soignes höga vinst är en effekt av dyr meny + kloka val, som spelaren kan replikera. B3:s capPerEvening 75 drog soignes eget kapital −4 %.
+- **Källa:** ORDER 350 B5 ("Är resultatet ett kryphål som en spelare kan använda stängs det. Är det en testtyp utan motsvarighet i spelet, märk den så i harnessen och ta ut den ur jämförelserna").
+- **Ändras tillbaka:** inte applicerbart.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
