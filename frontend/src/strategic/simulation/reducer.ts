@@ -7,6 +7,7 @@ import { calendarFor } from '../../sim/calendar';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
 import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
+import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
 import { onNewMorning, onServiceClose, onServiceOpen, trackHygiene } from '../../sim/serviceEvents';
@@ -1907,6 +1908,10 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       if (concept) rev *= CONCEPT.billFactor[concept];
       // ORDER 315a — stegets nota (bistron högre än vinbaren).
       rev *= ladderBillFactor(draft);
+      // ORDER 350C2 — vinbarens menyrader höjer notan per gäst för vinbar-klassens steg (vinbar och
+      // bistro, som delar businessClass). Bistrons nota × 1,35 (LADDER.steps.bistro.billFactor)
+      // multipliceras ovanpå; kunskapen som öppnade raderna följer med spelaren uppåt i stegen.
+      if (draft.economy.businessClass === 'vinbar') rev *= menuRowsBillFactor(draft, 'vinbaren');
       // ORDER 303 B — en nöjd gäst vid bord räknas i byns placering.
       if (guestMoodValue(guest, draft.day.roomMoodLift ?? 0) >= MOOD_BALANCE.threshold.content) draft.day.contentTonight = (draft.day.contentTonight ?? 0) + 1;
     } else if (draft.menu.length > 0 && draft.economy.businessClass !== 'foodtruck') {
@@ -1933,10 +1938,13 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       // en andel av den.
       const truck = draft.economy.businessClass === 'foodtruck';
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
+      // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
+      if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');
       // ORDER 319b del 2 — efter ett rätt svar till en nyfiken blir köpet större (sim/curious.ts).
       if (truck && guest.fromCurious) rev *= 1 + (guest.billBonus ?? 0);
       if (truck) {
-        ingredientCostSek = rev * FOODTRUCK.goodsShare;
+        // ORDER 350C2 — menyraderna påverkar också råvarukostnaden.
+        ingredientCostSek = rev * FOODTRUCK.goodsShare * menuRowsCostFactor(draft, 'vagnen');
         // ORDER 315b — kvällens gäster i foodtrucken är de som handlat vid
         // luckan (som gästerna vid borden i vinbaren: byn, bandet och
         // kvällens tal), och en nöjd gäst räknas i byns placering.

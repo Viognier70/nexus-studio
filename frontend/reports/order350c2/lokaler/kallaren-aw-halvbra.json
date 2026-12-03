@@ -1,0 +1,6401 @@
+{
+  "truckSpot": null,
+  "premises": "kallaren",
+  "takeoverWeek": 2,
+  "tasting": false,
+  "definition": "Säsongen med spelets regler (balance.ts RISK): startkassan, veckomålet på intäkten, omförhandlingen och stängningen räknas av simuleringen (sim/economy.ts settleWeek). resultSek = kassans förändring vecka till vecka. Mise en place ur sim/miseEnPlace.ts misePlan (behov, hinns, eftersläp i spelminuter, och den extra handen).",
+  "start": null,
+  "variant": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "weeks": 8,
+  "players": {
+    "halvbra": {
+      "closed": 10,
+      "closedWeeks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "renegotiated": 10,
+      "lowestCash": -23320,
+      "meanCashEnd": -15228,
+      "meanEquity": -23210,
+      "meanMisfits": 13.2,
+      "firstMisfitWeeks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "moved": 0,
+      "moveWeeks": [],
+      "meanEquityParts": {
+        "cash": -15228,
+        "tangible": 59103,
+        "level": 42090,
+        "goodwill": 5,
+        "debt": 109180,
+        "value": -7982,
+        "inventory": 37079,
+        "equipment": 0,
+        "fitOut": 22024,
+        "refit": 0,
+        "weeklyEarningsSek": -11642
+      },
+      "meanEquityStart": 81700,
+      "meanEquityChange": -104910,
+      "meanGoodwillShare": 0.3,
+      "meanMisfitCauses": {
+        "rent": 0,
+        "streak": 13.2
+      },
+      "targetHitShare": 0.45,
+      "meanTastings": 0,
+      "meanAfterWorks": 14,
+      "meanFollowing": 0,
+      "meanOwned": 0,
+      "ladder": {
+        "reachedVinbar": 10,
+        "reachedBistro": 0,
+        "vinbarWeeks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "bistroWeeks": [],
+        "finalSteps": [
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar",
+          "vinbar"
+        ]
+      },
+      "village": {
+        "evenings": 60,
+        "topThreeShare": 0.33,
+        "meanRank": 4.5
+      },
+      "stars": 0,
+      "starEarned": 0,
+      "starWeeks": [],
+      "goldWeeks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "meanRepAtSettlement": [
+        0.147,
+        0.156,
+        0.263,
+        0.303,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanJudgement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "concepts": {
+        "enkel": 0,
+        "bistro": 0.75,
+        "soigne": 0
+      },
+      "truckBySpot": {
+        "torget": {
+          "district": "torget",
+          "evenings": 70,
+          "meanRevenueSek": 3680,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 50,
+              "meanRevenueSek": 3913,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 20,
+              "meanRevenueSek": 3100,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "prastgatan": {
+          "district": "student",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "gastgivaregarden": {
+          "district": "gastgivaregarden",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "campus": {
+          "district": "campus",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "sjon": {
+          "district": "sjon",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        },
+        "magasinsgatan": {
+          "district": "torget",
+          "evenings": 0,
+          "meanRevenueSek": 0,
+          "meanFeeSek": 0,
+          "byNight": {
+            "0-4": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "5-9": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "10-19": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            },
+            "20-": {
+              "evenings": 0,
+              "meanRevenueSek": 0,
+              "meanRegulars": 0
+            }
+          }
+        }
+      },
+      "byWeek": [
+        {
+          "week": 1,
+          "n": 10,
+          "meanResultSek": 8455,
+          "meanRevenueSek": 22719,
+          "meanCashEnd": 23455,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 1500
+        },
+        {
+          "week": 2,
+          "n": 10,
+          "meanResultSek": -29212,
+          "meanRevenueSek": 26139,
+          "meanCashEnd": -5758,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 0
+        },
+        {
+          "week": 3,
+          "n": 10,
+          "meanResultSek": -6294,
+          "meanRevenueSek": 45904,
+          "meanCashEnd": -12052,
+          "meanCredits": 0,
+          "targetHit": 8,
+          "rentSek": 0
+        },
+        {
+          "week": 4,
+          "n": 10,
+          "meanResultSek": -3176,
+          "meanRevenueSek": 49354,
+          "meanCashEnd": -15228,
+          "meanCredits": 0,
+          "targetHit": 10,
+          "rentSek": 0
+        },
+        {
+          "week": 5,
+          "n": 0,
+          "meanResultSek": 0,
+          "meanRevenueSek": 0,
+          "meanCashEnd": 0,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 0
+        },
+        {
+          "week": 6,
+          "n": 0,
+          "meanResultSek": 0,
+          "meanRevenueSek": 0,
+          "meanCashEnd": 0,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 0
+        },
+        {
+          "week": 7,
+          "n": 0,
+          "meanResultSek": 0,
+          "meanRevenueSek": 0,
+          "meanCashEnd": 0,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 0
+        },
+        {
+          "week": 8,
+          "n": 0,
+          "meanResultSek": 0,
+          "meanRevenueSek": 0,
+          "meanCashEnd": 0,
+          "meanCredits": 0,
+          "targetHit": 0,
+          "rentSek": 0
+        }
+      ],
+      "repByWeek": [
+        {
+          "week": 1,
+          "mon": 0.6,
+          "sat": 0.15
+        },
+        {
+          "week": 2,
+          "mon": 0.167,
+          "sat": 0.14
+        },
+        {
+          "week": 3,
+          "mon": 0.176,
+          "sat": 0.303
+        },
+        {
+          "week": 4,
+          "mon": 0.282,
+          "sat": 0.318
+        },
+        {
+          "week": 5,
+          "mon": 0,
+          "sat": 0
+        },
+        {
+          "week": 6,
+          "mon": 0,
+          "sat": 0
+        },
+        {
+          "week": 7,
+          "mon": 0,
+          "sat": 0
+        },
+        {
+          "week": 8,
+          "mon": 0,
+          "sat": 0
+        }
+      ],
+      "mise": {
+        "mon": {
+          "meanNeedMin": 73,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        },
+        "tue": {
+          "meanNeedMin": 72,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        },
+        "wed": {
+          "meanNeedMin": 67,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        },
+        "thu": {
+          "meanNeedMin": 79,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        },
+        "fri": {
+          "meanNeedMin": 84,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        },
+        "sat": {
+          "meanNeedMin": 75,
+          "meanCapacityMin": 143,
+          "handShare": 0,
+          "meanBacklogMin": 0
+        }
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "misfits": 11,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 11
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -6703,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.27,
+            "weeklyEarningsSek": -12147,
+            "tier": "T1",
+            "equity": -14690,
+            "start": 81700,
+            "change": -96390
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 9119,
+              "revenueSek": 23784,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 24119,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -27685,
+              "revenueSek": 27037,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -3567,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": 541,
+              "revenueSek": 52015,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -3026,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -3678,
+              "revenueSek": 49857,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -6703,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.45462885605111025,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.3116934488378324,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.20878377547562324,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 68,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 68,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 87,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 92,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 102,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 106.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 133,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 104,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 122,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 95,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.19008328208025224,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 92,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 92,
+              "rep": 0.17158719336120382,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 81.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 57,
+              "rep": 0.171848909694446,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 34.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 23,
+              "rep": 0.29517805147124526,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 67.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 45,
+              "rep": 0.3817381395710611,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 88.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 59,
+              "rep": 0.5,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 55,
+              "rep": 0.39687860673204617,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 105,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 108,
+              "rep": 0.45770112843240635,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 98,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 96,
+              "rep": 0.4889257960137186,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 88.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 73,
+              "rep": 0.15712027292265138,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 69,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 61,
+              "rep": 0.1348458558963535,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.150105,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.151,
+              "judgement": 0,
+              "stepShare": 0.56,
+              "rockets": 24
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.438,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 25
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.269,
+              "judgement": 0,
+              "stepShare": 0.23,
+              "rockets": 27
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6429,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4372,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2310,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4443,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4795,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 1435,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2454,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 2,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -17159,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.49,
+            "weeklyEarningsSek": -8994,
+            "tier": "T1",
+            "equity": -25146,
+            "start": 81700,
+            "change": -106846
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 6896,
+              "revenueSek": 20477,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 21896,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -27467,
+              "revenueSek": 28251,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -5571,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -11067,
+              "revenueSek": 40771,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -16638,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -522,
+              "revenueSek": 51700,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -17159,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.2687553360510844,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.16585639721780623,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000007,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 73.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 79,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 98.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 121,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 103,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 105,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 126,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 103,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 118,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 85,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.15098440766434834,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 76.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 73,
+              "rep": 0.14021997187500002,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 59,
+              "rep": 0.2245522586156458,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.2975583229552356,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 91,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 66,
+              "rep": 0.39021910481796074,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 107,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 108,
+              "rep": 0.47065316739666657,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 116,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 88,
+              "rep": 0.33891095410481564,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 100,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 92,
+              "rep": 0.2364671385474924,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 84.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 65,
+              "rep": 0.2895520806295567,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 61.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 41,
+              "rep": 0.3815758793520201,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 76.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 51,
+              "rep": 0.4824850092031201,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 60,
+              "rep": 0.5,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.3855411085462948,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.12,
+              "judgement": 0,
+              "stepShare": 0.57,
+              "rockets": 24
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.216,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 20
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.488,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 28
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6379,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2169,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2598,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2509,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3644,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3179,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2237,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 3,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -3658,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 50,
+            "debt": 109180,
+            "value": -7937,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.18,
+            "weeklyEarningsSek": 22,
+            "tier": "T1",
+            "equity": -11595,
+            "start": 81700,
+            "change": -93295
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 7586,
+              "revenueSek": 21503,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 22586,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -30028,
+              "revenueSek": 25581,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -7442,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -4703,
+              "revenueSek": 47536,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -12145,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": 8487,
+              "revenueSek": 60563,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -3658,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.1501050060511129,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.1501050000007345,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000007,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 77,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 86,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 91,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 114,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 97.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 123,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 111.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 143,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 110,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 130,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 92,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 88,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 89,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 80,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 60,
+              "rep": 0.21114840328302162,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 67.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 45,
+              "rep": 0.2931968055661559,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 72,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 48,
+              "rep": 0.25731499636476435,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 94,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 66,
+              "rep": 0.2770162294234731,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 79.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 53,
+              "rep": 0.40784965546653734,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 89,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.5,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 74,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 52,
+              "rep": 0.4166303381449487,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.4147127747864634,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 85.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 59,
+              "rep": 0.32802881753925595,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 92.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 77,
+              "rep": 0.48929214756863504,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 80.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 59,
+              "rep": 0.4131616112163673,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.57,
+              "rockets": 24
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.487,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 23
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.175,
+              "judgement": 0,
+              "stepShare": 0.2,
+              "rockets": 24
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 8204,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2592,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2204,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2703,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3162,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2639,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5055,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 4,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -11684,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.3,
+            "weeklyEarningsSek": -13239,
+            "tier": "T1",
+            "equity": -19671,
+            "start": 81700,
+            "change": -101371
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 7769,
+              "revenueSek": 21776,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 22769,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -29391,
+              "revenueSek": 25945,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -6621,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -302,
+              "revenueSek": 51589,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -6924,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -4760,
+              "revenueSek": 47633,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -11684,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.3970432560511128,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.314107245237835,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.23119196842652578,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 69.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 71,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 105.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 107,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 115.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 131,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 118.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 143,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 92,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 90,
+              "rep": 0.12949015499999922,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 94.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 93,
+              "rep": 0.15824796774138813,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 48,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 32,
+              "rep": 0.2600604048547661,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 31.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 21,
+              "rep": 0.29124916529284045,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 64.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 43,
+              "rep": 0.3996934461509265,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 55,
+              "rep": 0.4992503086122571,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 61,
+              "rep": 0.4363272905002125,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 94,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.3215539461951387,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 84.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 59,
+              "rep": 0.4165535086737981,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 58.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 39,
+              "rep": 0.313000337792585,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 81,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 54,
+              "rep": 0.4615294100442468,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 99.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 69,
+              "rep": 0.5,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 55,
+              "rep": 0.5000125,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.138,
+              "judgement": 0,
+              "stepShare": 0.6,
+              "rockets": 27
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.301,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 23
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.305,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 26
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5580,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3661,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2568,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2169,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3332,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4466,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2818,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 5,
+          "misfits": 11,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 11
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -23320,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.34,
+            "weeklyEarningsSek": -19858,
+            "tier": "T1",
+            "equity": -31307,
+            "start": 81700,
+            "change": -113007
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 8642,
+              "revenueSek": 23075,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 23642,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -29192,
+              "revenueSek": 25487,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -5550,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -6364,
+              "revenueSek": 46245,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -11915,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -11405,
+              "revenueSek": 41289,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -23320,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.31588355105109156,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.2529628301640636,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000007,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 73.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 79,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 112.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 109,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 98,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 90,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 103.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 107,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 97,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 96,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 98,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 95.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 95,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 88,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 70,
+              "rep": 0.18808138747902184,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 72,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 48,
+              "rep": 0.13063432316546109,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 84,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 56,
+              "rep": 0.23138323852466974,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 105.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 95,
+              "rep": 0.228643982469137,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 64,
+              "rep": 0.28264410784639676,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 97.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 85,
+              "rep": 0.1593545088639803,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 102,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.17677527090133288,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 92.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 63,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 111,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 78,
+              "rep": 0.21052425196049013,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 111.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 77,
+              "rep": 0.18786075100901362,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 84,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 56,
+              "rep": 0.2588743914732896,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.58,
+              "rockets": 26
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.139,
+              "judgement": 0,
+              "stepShare": 0.15,
+              "rockets": 23
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.344,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 26
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 7440,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 1704,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4163,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3126,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2410,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4231,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 839,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 6,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -21596,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.44,
+            "weeklyEarningsSek": -14296,
+            "tier": "T1",
+            "equity": -29583,
+            "start": 81700,
+            "change": -111283
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 8455,
+              "revenueSek": 22284,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 23455,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -30090,
+              "revenueSek": 25307,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -6635,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -9130,
+              "revenueSek": 42799,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -15765,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -5831,
+              "revenueSek": 46600,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -21596,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.49701825605111255,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.3670690026120257,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.30413548536150975,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000002,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 75,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 109,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 89,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 106,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 97.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 127,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 96.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 125,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 85,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 102,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 77,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 70,
+              "rep": 0.14021997187500002,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 75,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 50,
+              "rep": 0.23588705862956946,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 57,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 38,
+              "rep": 0.32776451591284494,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 95,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 66,
+              "rep": 0.3563179497838667,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 103.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 85,
+              "rep": 0.3445756569018607,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 91,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 62,
+              "rep": 0.36412989854299904,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 82,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 64,
+              "rep": 0.14021997187500002,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 46.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 31,
+              "rep": 0.23010479336055606,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 51,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 34,
+              "rep": 0.1259658296622159,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 75,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 50,
+              "rep": 0.14994832223429752,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.3386356923237694,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 72,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 48,
+              "rep": 0.33724588513244697,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 20
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.12,
+              "judgement": 0,
+              "stepShare": 0.54,
+              "rockets": 22
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.12,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 28
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.44,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 26
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4031,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 776,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2967,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5313,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4766,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4431,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3141,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 7,
+          "misfits": 15,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 15
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -12884,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.2,
+            "weeklyEarningsSek": -13352,
+            "tier": "T1",
+            "equity": -20871,
+            "start": 81700,
+            "change": -102571
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 3,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 9846,
+              "revenueSek": 24866,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 24846,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -30044,
+              "revenueSek": 25640,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -5198,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -2802,
+              "revenueSek": 49917,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -8000,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -4884,
+              "revenueSek": 47317,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -12884,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.4294151610511051,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.2664910572615773,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.18358768449726198,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 80.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 93,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 79,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 90,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 99,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 105.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 129,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 110.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 139,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 84,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 80,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 83.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 81,
+              "rep": 0.2116529373940935,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 72,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 48,
+              "rep": 0.33159142376241235,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 84,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 56,
+              "rep": 0.4051293749076655,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 71,
+              "rep": 0.4225348672825108,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.18299966335298065,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 93.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 67,
+              "rep": 0.2499620646711577,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 93,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.3158434621049297,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 86.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 71,
+              "rep": 0.36522096840255297,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 78,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 52,
+              "rep": 0.44232368672668987,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 95,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 70,
+              "rep": 0.38848253790872306,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 96.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 77,
+              "rep": 0.3783300450237003,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 65,
+              "rep": 0.150105,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 24
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.192,
+              "judgement": 0,
+              "stepShare": 0.58,
+              "rockets": 26
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.296,
+              "judgement": 0,
+              "stepShare": 0.2,
+              "rockets": 24
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.197,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 25
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6241,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3786,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3244,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4220,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4137,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3237,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4976,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 8,
+          "misfits": 11,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 11
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -22135,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.36,
+            "weeklyEarningsSek": -11292,
+            "tier": "T1",
+            "equity": -30122,
+            "start": 81700,
+            "change": -111822
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 9360,
+              "revenueSek": 24189,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 24360,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -29890,
+              "revenueSek": 25481,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -5531,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -13767,
+              "revenueSek": 38746,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -19297,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -2838,
+              "revenueSek": 49680,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -22135,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.41177957105110746,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.26885487615907966,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000007,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 67.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 67,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 86,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 94,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 95,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 102.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 113,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 127,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 138,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 111.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 111,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 98.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 93,
+              "rep": 0.23672857647130577,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 95,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 84,
+              "rep": 0.3317914186383821,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 78,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 52,
+              "rep": 0.3518338916562593,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 96,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 64,
+              "rep": 0.37946618595451187,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 60,
+              "rep": 0.13606631904243627,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 85.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 57,
+              "rep": 0.2385466770802332,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 89.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 71,
+              "rep": 0.2434650070727354,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 78,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 52,
+              "rep": 0.2342510732716335,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 75,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 50,
+              "rep": 0.2954628224188431,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 69,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 46,
+              "rep": 0.26407580189341334,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 70.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 47,
+              "rep": 0.34757023863909,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 48,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 32,
+              "rep": 0.3443168335394302,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 25
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.217,
+              "judgement": 0,
+              "stepShare": 0.6,
+              "rockets": 25
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.223,
+              "judgement": 0,
+              "stepShare": 0.07,
+              "rockets": 25
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.359,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 25
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 6078,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4496,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3270,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2857,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4372,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3115,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2803,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 9,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -17234,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.3,
+            "weeklyEarningsSek": -18186,
+            "tier": "T1",
+            "equity": -25221,
+            "start": 81700,
+            "change": -106921
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 6,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 1,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 8913,
+              "revenueSek": 23525,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 23913,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -29036,
+              "revenueSek": 26273,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -5123,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -2397,
+              "revenueSek": 50119,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -7520,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": -9714,
+              "revenueSek": 42829,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -17234,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.4115196360511073,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.24650053114282738,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.15010500000000007,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 74.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 81,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 98,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 122,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 102,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 124,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 113,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 142,
+              "rep": 0.126111,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 102,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 120,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 92,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 98,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 81.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 81,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 77,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 62,
+              "rep": 0.14405041692087653,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 51,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 34,
+              "rep": 0.34501621579581077,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 84,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 56,
+              "rep": 0.46404271174186185,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 97,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 80,
+              "rep": 0.40416069507557123,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 94,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 74,
+              "rep": 0.19680962485143394,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 94.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 93,
+              "rep": 0.2783086319461737,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 75.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 53,
+              "rep": 0.25189287373741087,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 55,
+              "rep": 0.3454429696440298,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 90.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 63,
+              "rep": 0.1860655626300891,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 91.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 63,
+              "rep": 0.150105,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 70.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 47,
+              "rep": 0.2326334060797044,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.67,
+              "rockets": 25
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0.57,
+              "rockets": 23
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.258,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 26
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.302,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 26
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5783,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5548,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 4131,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2592,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2927,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2545,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2729,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        },
+        {
+          "seed": 10,
+          "misfits": 14,
+          "misfitCauses": {
+            "rent": 0,
+            "streak": 14
+          },
+          "firstMisfitWeek": 2,
+          "moves": [],
+          "equity": {
+            "cash": -15909,
+            "tangible": 59103,
+            "level": 42090,
+            "goodwill": 0,
+            "debt": 109180,
+            "value": -7987,
+            "inventory": 37079,
+            "equipment": 0,
+            "fitOut": 22024,
+            "refit": 0,
+            "goodwillShare": 0.15,
+            "weeklyEarningsSek": -5080,
+            "tier": "T1",
+            "equity": -23896,
+            "start": 81700,
+            "change": -105596
+          },
+          "villageRanks": [
+            {
+              "week": 1,
+              "rank": 2,
+              "of": 4
+            },
+            {
+              "week": 1,
+              "rank": 4,
+              "of": 5
+            },
+            {
+              "week": 1,
+              "rank": 2,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 3,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 1,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 2,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 2,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 3,
+              "rank": 5,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 3,
+              "rank": 7,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 4
+            },
+            {
+              "week": 4,
+              "rank": 5,
+              "of": 5
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 1,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 4,
+              "of": 7
+            },
+            {
+              "week": 4,
+              "rank": 7,
+              "of": 7
+            }
+          ],
+          "ladderWeeks": {
+            "vinbar": 2,
+            "bistro": null,
+            "step": "vinbar"
+          },
+          "startCash": 15000,
+          "weeks": [
+            {
+              "week": 1,
+              "credits": 0,
+              "resultSek": 7962,
+              "revenueSek": 21713,
+              "rentSek": 1500,
+              "wagesSek": 3000,
+              "cashEnd": 22962,
+              "targetSek": 38000,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 2,
+              "credits": 0,
+              "resultSek": -29301,
+              "revenueSek": 26392,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -6339,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": true,
+              "closedNow": false
+            },
+            {
+              "week": 3,
+              "credits": 0,
+              "resultSek": -12950,
+              "revenueSek": 39300,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -19290,
+              "targetSek": 39986,
+              "targetHit": false,
+              "renegotiatedNow": false,
+              "closedNow": false
+            },
+            {
+              "week": 4,
+              "credits": 0,
+              "resultSek": 3381,
+              "revenueSek": 56075,
+              "rentSek": 0,
+              "wagesSek": 35076,
+              "cashEnd": -15909,
+              "targetSek": 39986,
+              "targetHit": true,
+              "renegotiatedNow": false,
+              "closedNow": true
+            }
+          ],
+          "mornings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.6,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.45702825605111264,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.35408224898783486,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.19117697842558828,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "needMin": 37.5,
+              "capacityMin": 50,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 75,
+              "rep": 0.150105,
+              "concept": null
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "needMin": 77.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 87,
+              "rep": 0.14021997187500002,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "tue",
+              "needMin": 99,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 118,
+              "rep": 0.126111,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "wed",
+              "needMin": 104,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 122,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "thu",
+              "needMin": 123.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 159,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "fri",
+              "needMin": 116,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 140,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 2,
+              "weekday": "sat",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 90,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "mon",
+              "needMin": 83.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 71,
+              "rep": 0.18819597487500003,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "tue",
+              "needMin": 58.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 39,
+              "rep": 0.3016182448509381,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "wed",
+              "needMin": 64.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 43,
+              "rep": 0.19257092934154738,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "thu",
+              "needMin": 93.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 65,
+              "rep": 0.22282243920072684,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "fri",
+              "needMin": 115.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 97,
+              "rep": 0.2571745606939534,
+              "concept": "bistro"
+            },
+            {
+              "week": 3,
+              "weekday": "sat",
+              "needMin": 108,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 74,
+              "rep": 0.12011250000000001,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "mon",
+              "needMin": 91,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 82,
+              "rep": 0.17020497375,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "tue",
+              "needMin": 80.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 57,
+              "rep": 0.22102246521025762,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "wed",
+              "needMin": 82.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 57,
+              "rep": 0.21398294840778562,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "thu",
+              "needMin": 97,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 74,
+              "rep": 0.2310870386354784,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "fri",
+              "needMin": 96.5,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 73,
+              "rep": 0.32003522175672955,
+              "concept": "bistro"
+            },
+            {
+              "week": 4,
+              "weekday": "sat",
+              "needMin": 90,
+              "capacityMin": 173.65843248428808,
+              "backlogMin": 0,
+              "hand": false,
+              "booked": 60,
+              "rep": 0.4075256309061562,
+              "concept": "bistro"
+            }
+          ],
+          "closedWeek": 4,
+          "renegotiated": true,
+          "owned": [],
+          "star": false,
+          "starWeek": null,
+          "goldWeek": null,
+          "starWeeks": [
+            {
+              "week": 1,
+              "held": false,
+              "reputation": 0.12,
+              "judgement": 0,
+              "stepShare": 0.66,
+              "rockets": 22
+            },
+            {
+              "week": 2,
+              "held": false,
+              "reputation": 0.168,
+              "judgement": 0,
+              "stepShare": 0.58,
+              "rockets": 22
+            },
+            {
+              "week": 3,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 24
+            },
+            {
+              "week": 4,
+              "held": false,
+              "reputation": 0.15,
+              "judgement": 0,
+              "stepShare": 0,
+              "rockets": 25
+            }
+          ],
+          "tastings": 0,
+          "afterWorks": 14,
+          "truckEvenings": [
+            {
+              "week": 1,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3773,
+              "feeSek": 0,
+              "night": 0,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "tue",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3505,
+              "feeSek": 0,
+              "night": 1,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "wed",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 5270,
+              "feeSek": 0,
+              "night": 2,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "thu",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3420,
+              "feeSek": 0,
+              "night": 3,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "fri",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3456,
+              "feeSek": 0,
+              "night": 4,
+              "regulars": 0
+            },
+            {
+              "week": 1,
+              "weekday": "sat",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 2289,
+              "feeSek": 0,
+              "night": 5,
+              "regulars": 0
+            },
+            {
+              "week": 2,
+              "weekday": "mon",
+              "spot": "torget",
+              "district": "torget",
+              "revenueSek": 3381,
+              "feeSek": 0,
+              "night": 6,
+              "regulars": 0
+            }
+          ],
+          "following": 0
+        }
+      ]
+    }
+  }
+}

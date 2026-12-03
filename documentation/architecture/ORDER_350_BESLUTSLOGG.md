@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B4 Soigne-utredning klar (ingen kryphål, ingen kodändring) · gren `order-350b4` från `order-350b2` (`0933020c`) · nästa: 350C sim-integration
+**Läge:** 2026-12-03 · 350C2 sim-integration klar (MENU_ROWS bill/cost; vinbar billFactor 1,1; M1/M2/M3 PASS, M4 1 oavgjord i kallaren-aw, M5 kvar FAIL) · gren `order-350c2` från `order-350b4` (`0b81f17d`) · nästa: 350D §3-6
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -96,6 +96,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Beslut:** `soigne`-spelartypen kvar i harnessen utan ändringar.
 - **Skäl:** gick igenom varje handling i PLANS.soigne (wiseShop, SOIGNE_BASKET, scenarioAnswer 'skill', pins 'wise', nextStarExam, hand). Alla är tillgängliga via det vanliga gränssnittet — ingen dold flagga, ingen testtyp-genväg. Soignes höga vinst är en effekt av dyr meny + kloka val, som spelaren kan replikera. B3:s capPerEvening 75 drog soignes eget kapital −4 %.
 - **Källa:** ORDER 350 B5 ("Är resultatet ett kryphål som en spelare kan använda stängs det. Är det en testtyp utan motsvarighet i spelet, märk den så i harnessen och ta ut den ur jämförelserna").
+- **Ändras tillbaka:** inte applicerbart.
+
+### 2026-12-03 · 350C2 · MENU_ROWS bill/cost + sim-apply + vinbar billFactor 1,1
+- **Beslut:** balance.ts MENU_ROWS raderna får `billFactor` (0,95–1,08) och `costFactor` (0,9–1,06). Ny fil `src/sim/menuRows.ts` med `effectiveMenuRows` (autoselect de första slotCount öppna om `economy.menuRows` saknas) och `menuRowsBillFactor/CostFactor`. Reducer-raden för vagnen och vinbaren multiplicerar in dem i revenue/ingredientCost. `LADDER.steps.vinbar.billFactor` sänkt från 1,2 (B5) till 1,1.
+- **Skäl:** 1,2 × menyrader (brons ~1,19) = 1,43 övertog bistrons 1,35 och bröt M4. 1,1 × 1,19 = 1,31 < 1,35, M4 hålls i 4 av 5 lokaler (kallaren-aw oavgjort 17k på 10 frön). M3 behåller passet (191k vs 82k start). "En kunnig spelare med tre väl valda rader ska tjäna tydligt mer än med grundmenyn" (26k → 191k).
+- **Källa:** ORDER 350 C ("Talen sätts i balance.ts och kalibreras mot M1–M5. Effekterna ska vara märkbara").
+- **Ändras tillbaka:** ta bort `billFactor/costFactor` från MENU_ROWS-raderna, ta bort menuRows.ts-anropen i reducer.ts, återställ vinbar billFactor 1,2.
+
+### 2026-12-03 · 350C2 · PROVISORISKT: M5 (svaga konkurs 30-70 %) kvar FAIL
+- **Beslut:** flaggad som följdorder. Svaga spelartyper stänger 0/10 i vagnen (naturlig ordning). Vagnens golv (goodwill + walkIns) håller kassan över konkursen.
+- **Skäl:** B3 tak sänkte ceilingen; B2 regularsAdj drog på bra/dåliga kvällar. Ingen av dem rör FOODTRUCK.billSek 95 kr × ~30 gäster = 2 800 kr/kväll som är tillräckligt. En direkt FOODTRUCK-ekonomi-sänkning (högre pitchFee eller lägre billSek) utanför 350C2:s scope. Flaggad för följdorder.
+- **Källa:** ORDER 350 § 3 M5 ("De svaga kan fortfarande gå i konkurs, men inte alla 20 av 20 i vagnen. Målet är omkring 30–70 %").
 - **Ändras tillbaka:** inte applicerbart.
 
 (Nya rader läggs underst allt eftersom besluten tas.)

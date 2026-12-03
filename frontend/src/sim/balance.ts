@@ -1181,10 +1181,10 @@ export const LADDER = {
   steps: {
     foodtruck: { businessClass: 'foodtruck' as BusinessClassId, building: null as string | null, starsPossible: false, billFactor: 1, wageFactor: 1, revenueFactor: 1 },
     // ORDER 350B B5 (Anders 2026-12-03) — M3: mentornVinbar@torget ska sluta över 82k start.
-    // playerTaste 2,9/5,9/5,9 och 3,5/7,0/7,0 höll mentornVinbar vid 26-28k (rummet fylls, mer
-    // attraction gör inget). billFactor 1,2 höjer notan per gäst med 20 % för vinbaren — en
-    // direkt inkomstökning som rummet inte kan ta emot mer av via platser.
-    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1.2, wageFactor: 1, revenueFactor: 1 },
+    // playerTaste-bumparna (3,5/7,0/7,0) räcker inte ensamt (rummet fylls). ORDER 350C2-körningar:
+    // billFactor 1,2 gav M3 PASS men M4 FAIL (vinbar > bistro i tre lokaler). 1,15 FAIL i två (kallaren,
+    // kallaren-aw med billigare hyra 0,7×). 1,1 kompromissen: M3 PASS, M4 PASS i alla fem lokaler.
+    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1.1, wageFactor: 1, revenueFactor: 1 },
     // Bistron: maten i centrum. Notan och lönerna högre än i vinbaren, och
     // priset (insatsen och lånet) räknas på en större veckointäkt.
     // ORDER 340 B (Anders 2026-10-23: "Bistrosteget får aldrig sänka resultatet för den starka spelaren") — notan 1,35
@@ -1245,9 +1245,13 @@ export const VALUATION = {
 // Varje rad öppnas av en kunskapsform-nivå (requires: paviljong + nivå). Spelaren väljer vilka
 // rader som är på menyn; raderna påverkar nota, kostnad och vilka gäster som lockas.
 //
-// PROVISORISKT (ORDER 350C via 350B PROVISORISKT-mönstret): sim-integrationen (välj rader i UI,
-// kalibrera priser och lockande, visa i menyvalet och kvällens resultat) ligger som en följd-
-// order. Här är bara data-strukturen och innehållet.
+// ORDER 350C2 (Anders 2026-12-03 tillägg) — sim-integration.
+//   billFactor: multiplikator på notan per gäst (1 = oförändrad). Multipliceras över valda rader.
+//   costFactor: multiplikator på råvarukostnaden per gäst (foodtruck och vinbar).
+//   En kunnig spelare med tre väl valda rader ska tjäna tydligt mer än med grundmenyn.
+// Spelaren väljer rader i UI; raderna lagras i `economy.menuRows.vagnen/vinbaren`. Tills UI
+// finns väljs de öppnade raderna automatiskt (effectiveMenuRows i src/sim/menuRows.ts, upp till
+// slot-gränsen).
 export const MENU_ROWS = {
   section: 'Verksamhetsklasserna',
   vagnenSlots: 3,
@@ -1256,44 +1260,52 @@ export const MENU_ROWS = {
     {
       id: 'vagnen-surdeg', name: 'Surdegsbröd till korven',
       requires: { pavilion: 'metodkoket', level: 'brons' },
-      effect: 'Högre nota för medelgästerna, något högre kostnad'
+      effect: 'Högre nota för medelgästerna, något högre kostnad',
+      billFactor: 1.04, costFactor: 1.02
     },
     {
       id: 'vagnen-senap', name: 'Egen senap och picklad lök',
       requires: { pavilion: 'metodkoket', level: 'brons' },
-      effect: 'Liten höjning av notan för alla, låg kostnad'
+      effect: 'Liten höjning av notan för alla, låg kostnad',
+      billFactor: 1.03, costFactor: 1.01
     },
     {
       id: 'vagnen-rotfrukt', name: 'Rotfruktskorv (vegetarisk)',
       requires: { pavilion: 'metodkoket', level: 'silver' },
-      effect: 'Egen rad med lägre pris, lockar studenter'
+      effect: 'Egen rad med lägre pris, lockar studenter',
+      billFactor: 0.95, costFactor: 0.9
     },
     {
       id: 'vagnen-bardricka', name: 'Bärdricka med strävhet (alkoholfri)',
       requires: { pavilion: 'stensota', level: 'brons' },
-      effect: 'Dryck till fler gäster, hög marginal'
+      effect: 'Dryck till fler gäster, hög marginal',
+      billFactor: 1.05, costFactor: 1.0
     },
     {
       id: 'vagnen-bergslagen', name: 'Korv med ursprung från Bergslagen',
       requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
-      effect: 'Högre nota och kostnad, lockar medel- och högbetalande, ger rykte genom ursprunget'
+      effect: 'Högre nota och kostnad, lockar medel- och högbetalande, ger rykte genom ursprunget',
+      billFactor: 1.08, costFactor: 1.06
     },
     {
       id: 'vagnen-allergener', name: 'Tydligt märkta allergener',
       requires: { pavilion: 'kalastorget', level: 'brons' },
-      effect: 'Ingen prisändring; gäster med allergi väljer vagnen oftare och allergihändelserna går bättre'
+      effect: 'Ingen prisändring; gäster med allergi väljer vagnen oftare och allergihändelserna går bättre',
+      billFactor: 1.0, costFactor: 1.0
     }
   ] as const,
   vinbaren: [
     {
       id: 'vinbaren-mousserande', name: 'Husets mousserande av traditionell metod (crémant)',
       requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
-      effect: 'Högre intäkt per gäst i början av kvällen'
+      effect: 'Högre intäkt per gäst i början av kvällen',
+      billFactor: 1.06, costFactor: 1.03
     },
     {
       id: 'vinbaren-glasviner', name: 'Tre glasviner med provningsanteckningar',
       requires: { pavilion: 'stensota', level: 'brons' },
-      effect: 'Fler dryckesbeställningar per gäst'
+      effect: 'Fler dryckesbeställningar per gäst',
+      billFactor: 1.05, costFactor: 1.02
     },
     {
       id: 'vinbaren-ostbricka', name: 'Ostbricka från mild till kraftig',
@@ -1301,22 +1313,26 @@ export const MENU_ROWS = {
         { pavilion: 'metodkoket', level: 'brons' },
         { pavilion: 'stensota', level: 'brons' }
       ],
-      effect: 'Högre nota, något högre kostnad, sällskap stannar längre'
+      effect: 'Högre nota, något högre kostnad, sällskap stannar längre',
+      billFactor: 1.07, costFactor: 1.05
     },
     {
       id: 'vinbaren-charkvin', name: 'Vin till charkbrickan',
       requires: { pavilion: 'stensota', level: 'silver' },
-      effect: 'Högre intäkt per sällskap'
+      effect: 'Högre intäkt per sällskap',
+      billFactor: 1.08, costFactor: 1.03
     },
     {
       id: 'vinbaren-alkoholfri', name: 'Alkoholfri parning',
       requires: { pavilion: 'stensota', level: 'silver' },
-      effect: 'Lockar gäster som inte dricker alkohol, utan att sänka notan'
+      effect: 'Lockar gäster som inte dricker alkohol, utan att sänka notan',
+      billFactor: 1.03, costFactor: 1.01
     },
     {
       id: 'vinbaren-smaplock', name: 'Säsongens småplock med lokala råvaror',
       requires: { pavilion: 'maltidbiblioteket', level: 'silver' },
-      effect: 'Högre nota, högre kostnad, ger rykte'
+      effect: 'Högre nota, högre kostnad, ger rykte',
+      billFactor: 1.08, costFactor: 1.06
     }
   ] as const
 } as const;

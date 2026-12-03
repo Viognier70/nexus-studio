@@ -265,6 +265,10 @@ export interface EconomyState {
   // Adj adderas i truckRegularsTonight (vid Magasinsgatan) och i restaurangens followingRegulars-
   // räkning. Saknas i äldre sparfiler: då är den 0. Ryktet är en bra proxy för kvällens kvalitet.
   regularsAdj?: number;
+  // ORDER 350C2 (Anders 2026-12-03) — spelarens valda menyrader per verksamhet (balance.ts
+  // MENU_ROWS). Tomt/undefined = auto (de öppnade raderna upp till slot-gränsen). Spelaren
+  // väljer i morgonen; UI följdorder.
+  menuRows?: { vagnen?: string[]; vinbaren?: string[] };
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.
