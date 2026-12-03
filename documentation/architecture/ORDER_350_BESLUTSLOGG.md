@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350F helt flaggat (UI + kalibrering), ingen kod · gren `order-350f` (från `order-350e` @ `1501e0eb`) · 350G (Ordna förloppet, innehåll) nästa
+**Läge:** 2026-12-03 · 350G innehåll lagt, format-implementation följdorder · gren `order-350g` (från `order-350f` @ `7ef46577`) · 350H (Dagens vin + Kunskapsstegen) nästa
 
 ---
 
