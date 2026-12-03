@@ -106,8 +106,12 @@ function perPavilion(questions, textByLang) {
   return perLang;
 }
 
+// ORDER 350A — M6 mäts på brons (silver/guld är utkast under
+// omskrivning). Kör med `--all` för att se alla nivåer.
+const includeAllLevels = process.argv.includes('--all');
 const pavilions = {};
 for (const q of meta.questions) {
+  if (!includeAllLevels && q.level !== 'brons') continue;
   (pavilions[q.pavilion] ??= []).push(q);
 }
 

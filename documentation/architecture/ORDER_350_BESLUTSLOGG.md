@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350A pågår · gren `order-350a` (från `order-343` @ `44f75e87`) · senaste commit `44f75e87` · arbetet börjat på M6 del 2 (ratio ≤ 20 %) och D-filtret
+**Läge:** 2026-12-03 · 350A klar · gren `order-350a` (från `order-343` @ `44f75e87`) · senaste commit `c63ee402` · rapport skriven, går nu till 350B
 
 ---
 
@@ -35,6 +35,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** underlaget saknar ankarinfo. Morgonen är en säker default — frågan väljs då av paviljongsbesöket (Öva/Prov) men triggas aldrig av anchorQuestionPicker under service. Så ingen oönskad fyrning.
 - **Källa:** ORDER 350 § Innehåll ("nya frågor förs in som utkast"). Vision Owner kan sätta riktiga ankare senare.
 - **Ändras tillbaka:** uppdatera `anchor`-fältet per fråga i `bank.meta.json` + motsvarande `ANKARE:`-rad i `PAVILJONGFRAGOR_BRONS.md`. Markerad PROVISORISKT.
+
+### 2026-12-03 · 350A · Brons-utkast (4 Stensöta + 3 Måltid) kvar i drafts
+- **Beslut:** flytta inte de sju brons-utkasten (`somm-v1`, `somm-v4`, `somm-sc3`, `somm-h1`, `somm-h3`, `somm-h7`, `somm-hs3`) till `bank.meta.json` i 350A.
+- **Skäl:** flera skulle bryta M6 utan omskrivning. Att skriva om dem på samma sätt som ORDER 343 C är ett innehållsjobb som inte ingår i 350A:s huvudsyfte (D-filter + nya 40 frågor + silver/guld).
+- **Källa:** ORDER 350A § 4 ("om de håller M6 efter samma omskrivning som i C") — villkoret uppfyllt endast efter omskrivning som ligger utanför scope.
+- **Ändras tillbaka:** `node frontend/scripts/order350a-move-drafts.mjs --ids somm-v1,somm-v4,...`.
+
+### 2026-12-03 · 350A · questionsFor kombinerar egna silver/guld med brons-reserv
+- **Beslut:** `questionsFor(pavilion, level)` för silver–platina returnerar egna först, sen bronsplaceholders. Tidigare returnerade den bara egna när sådana fanns, annars enbart placeholders.
+- **Skäl:** silverdrafts är fem per paviljong, men ett prov drar åtta. ORDER 350 B6 säger att reserven används när egna silverfrågor saknas — mer precist: när de inte räcker. Reserven kompletterar snarare än ersätter.
+- **Källa:** ORDER 350 B6 + ORDER 343 D.
+- **Ändras tillbaka:** återställ `questionsFor` till ORDER 262-formen.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
