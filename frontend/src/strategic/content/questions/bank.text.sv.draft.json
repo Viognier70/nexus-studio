@@ -327,7 +327,7 @@
     "kalastorget-brons-03": {
       "prompt": "Jag är nötallergiker. Kan jag ta pannacottan?",
       "options": [
-        "Ja, det står inga nötter i menybeskrivningen",
+        "Ja, det står inga nötter i menybeskrivningen av pannacottan",
         "Nej, för säkerhets skull avråder vi från alla desserter",
         "Du stämmer av med köket vad den innehåller och hur den hanteras, och återkommer innan något serveras",
         "Ja, så länge gästen har sin egen medicin med sig och själv kan reagera snabbt om det skulle behövas"
@@ -347,19 +347,19 @@
     "kalastorget-brons-05": {
       "prompt": "Gästen vid bord sju är märkbart berusad och beställer ett glas till. Vad gör jag?",
       "options": [
-        "Serverar, men ett mindre glas",
+        "Serverar glaset, men betydligt mindre än den normala mängden",
         "Frågar resten av sällskapet tyst om det är okej att servera ett glas till åt deras vän i kväll",
         "Säger diskret att du inte serverar mer alkohol i kväll, och erbjuder vatten och något att äta",
-        "Ber gästen lämna restaurangen"
+        "Ber gästen att lämna restaurangen genast och diskret"
       ],
       "explanation": "Enligt svensk lag får alkohol inte serveras till någon som är märkbart påverkad, så svaret är nej oavsett glasets storlek. Att säga det diskret och samtidigt erbjuda vatten och mat låter gästen behålla sin värdighet. B lockar eftersom sällskapet känner gästen, men ansvaret för serveringen går inte att lämna över till dem."
     },
     "kalastorget-brons-06": {
       "prompt": "Jag tror inte att vi beställde den här flaskan på notan. Kan du titta på det?",
       "options": [
-        "Visar kassautskriften som bevis",
+        "Visar kassautskriften som bevis för att den beställdes",
         "Går lugnt igenom beställningen med gästen, och tar bort posten om det inte går att reda ut",
-        "Hämtar chefen direkt",
+        "Hämtar chefen direkt till bordet för att reda ut det",
         "Säger att den ska betalas, men erbjuder generös rabatt eller ett glas på husets nästa gång som en goodwill-gest"
       ],
       "explanation": "Kvällens sista minuter formar gästens minne av hela besöket, och en omtvistad flaska är värd mindre än den relationen. Att gå igenom beställningen tillsammans utan att peka ut någon löser de flesta fall. A lockar eftersom systemet oftast har rätt, men att bevisa att gästen har fel vinner diskussionen och förlorar gästen."
@@ -387,7 +387,7 @@
     "kalastorget-brons-09": {
       "prompt": "En servitör har sjukanmält sig. Sextio kuvert är bokade i kväll. Vad gör du före öppning?",
       "options": [
-        "Kör som vanligt och hoppas att kvällen håller",
+        "Kör som vanligt och hoppas att kvällen håller ihop utan extra hjälp",
         "Avbokar de sista bokningarna för att få ner antalet",
         "Förenklar kvällen — till exempel färre sittningar eller en kortare meny — och går igenom den nya fördelningen med teamet",
         "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete, och ansvarar för båda uppsättningarna bord under kvällen"

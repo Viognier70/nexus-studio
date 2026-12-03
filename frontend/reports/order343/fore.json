@@ -1,77 +1,52 @@
 {
   "order": 343,
   "stage": "fore",
-  "measuredAt": "2026-12-03T14:37:32.657Z",
+  "measuredAt": "2026-12-03T15:34:12.918Z",
   "ratio": 1.5,
   "unit": "chars (trimmed)",
   "byPavilion": {
     "maltidbiblioteket": {
       "sv": {
         "n": 10,
-        "longestCorrectRate": 0.9,
+        "longestCorrectRate": 0.1,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.6,
+        "correctAtLeast15xWrongAvg": 0,
         "flagged": [
-          "maltidbiblioteket-brons-01",
-          "maltidbiblioteket-brons-02",
           "maltidbiblioteket-brons-03",
-          "maltidbiblioteket-brons-04",
-          "maltidbiblioteket-brons-05",
-          "maltidbiblioteket-brons-06",
-          "maltidbiblioteket-brons-07",
-          "maltidbiblioteket-brons-08",
-          "maltidbiblioteket-brons-09",
-          "maltidbiblioteket-brons-10"
+          "maltidbiblioteket-brons-08"
         ]
       },
       "en": {
         "n": 10,
-        "longestCorrectRate": 0.75,
+        "longestCorrectRate": 0.1,
         "shortestCorrectRate": 0.033,
-        "correctAtLeast15xWrongAvg": 0.6,
+        "correctAtLeast15xWrongAvg": 0.1,
         "flagged": [
           "maltidbiblioteket-brons-01",
-          "maltidbiblioteket-brons-02",
           "maltidbiblioteket-brons-03",
-          "maltidbiblioteket-brons-04",
-          "maltidbiblioteket-brons-05",
-          "maltidbiblioteket-brons-06",
-          "maltidbiblioteket-brons-07",
-          "maltidbiblioteket-brons-10"
+          "maltidbiblioteket-brons-06"
         ]
       }
     },
     "metodkoket": {
       "sv": {
         "n": 10,
-        "longestCorrectRate": 0.9,
+        "longestCorrectRate": 0,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.4,
+        "correctAtLeast15xWrongAvg": 0.1,
         "flagged": [
-          "metodkoket-brons-01",
-          "metodkoket-brons-02",
-          "metodkoket-brons-03",
-          "metodkoket-brons-04",
-          "metodkoket-brons-05",
-          "metodkoket-brons-06",
-          "metodkoket-brons-07",
-          "metodkoket-brons-08",
-          "metodkoket-brons-09"
+          "metodkoket-brons-01"
         ]
       },
       "en": {
         "n": 10,
-        "longestCorrectRate": 0.75,
+        "longestCorrectRate": 0.15,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.5,
+        "correctAtLeast15xWrongAvg": 0.2,
         "flagged": [
           "metodkoket-brons-01",
-          "metodkoket-brons-02",
           "metodkoket-brons-03",
           "metodkoket-brons-04",
-          "metodkoket-brons-05",
-          "metodkoket-brons-06",
-          "metodkoket-brons-07",
           "metodkoket-brons-08"
         ]
       }
@@ -79,87 +54,53 @@
     "stensota": {
       "sv": {
         "n": 10,
-        "longestCorrectRate": 0.75,
+        "longestCorrectRate": 0.15,
         "shortestCorrectRate": 0.05,
-        "correctAtLeast15xWrongAvg": 0.3,
+        "correctAtLeast15xWrongAvg": 0,
         "flagged": [
-          "stensota-brons-01",
-          "stensota-brons-02",
-          "stensota-brons-03",
-          "stensota-brons-05",
           "stensota-brons-06",
-          "stensota-brons-07",
-          "stensota-brons-08",
-          "stensota-brons-09"
+          "stensota-brons-07"
         ]
       },
       "en": {
         "n": 10,
-        "longestCorrectRate": 0.7,
+        "longestCorrectRate": 0,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.3,
-        "flagged": [
-          "stensota-brons-01",
-          "stensota-brons-02",
-          "stensota-brons-03",
-          "stensota-brons-04",
-          "stensota-brons-05",
-          "stensota-brons-08",
-          "stensota-brons-09"
-        ]
+        "correctAtLeast15xWrongAvg": 0,
+        "flagged": []
       }
     },
     "kalastorget": {
       "sv": {
         "n": 10,
-        "longestCorrectRate": 1,
+        "longestCorrectRate": 0.1,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.7,
+        "correctAtLeast15xWrongAvg": 0,
         "flagged": [
-          "kalastorget-brons-01",
-          "kalastorget-brons-02",
-          "kalastorget-brons-03",
-          "kalastorget-brons-04",
-          "kalastorget-brons-05",
-          "kalastorget-brons-06",
-          "kalastorget-brons-07",
-          "kalastorget-brons-08",
-          "kalastorget-brons-09",
-          "kalastorget-brons-10"
+          "kalastorget-brons-03"
         ]
       },
       "en": {
         "n": 10,
-        "longestCorrectRate": 1,
+        "longestCorrectRate": 0,
         "shortestCorrectRate": 0,
-        "correctAtLeast15xWrongAvg": 0.9,
-        "flagged": [
-          "kalastorget-brons-01",
-          "kalastorget-brons-02",
-          "kalastorget-brons-03",
-          "kalastorget-brons-04",
-          "kalastorget-brons-05",
-          "kalastorget-brons-06",
-          "kalastorget-brons-07",
-          "kalastorget-brons-08",
-          "kalastorget-brons-09",
-          "kalastorget-brons-10"
-        ]
+        "correctAtLeast15xWrongAvg": 0,
+        "flagged": []
       }
     }
   },
   "totals": {
     "sv": {
       "n": 40,
-      "longestCorrectRate": 0.887,
+      "longestCorrectRate": 0.087,
       "shortestCorrectRate": 0.013,
-      "correctAtLeast15xWrongAvg": 0.5
+      "correctAtLeast15xWrongAvg": 0.025
     },
     "en": {
       "n": 40,
-      "longestCorrectRate": 0.8,
+      "longestCorrectRate": 0.063,
       "shortestCorrectRate": 0.008,
-      "correctAtLeast15xWrongAvg": 0.575
+      "correctAtLeast15xWrongAvg": 0.075
     }
   }
 }

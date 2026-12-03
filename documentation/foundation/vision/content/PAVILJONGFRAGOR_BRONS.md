@@ -441,7 +441,7 @@ ANKARE: när en gäst klagar
 PAVILJONG: Kalastorget
 FRÅGESTÄLLARE: Gästen
 FRÅGA: I'm allergic to nuts. Can I have the panna cotta?
-A: Yes, there are no nuts in the menu description
+A: Yes, there are no nuts listed in the menu description of the dish
 B: No, to be safe we advise against all desserts
 C: You check with the kitchen what's in it and how it's handled, and come back before anything is served
 D: Yes, as long as the guest has their own medication with them and can respond quickly should a reaction come
@@ -467,10 +467,10 @@ ANKARE: när beställningen tas upp
 PAVILJONG: Kalastorget
 FRÅGESTÄLLARE: Lärlingen
 FRÅGA: The guest at table seven is visibly drunk and orders another glass. What do I do?
-A: Serve it, but a smaller glass
+A: Serve it, but pour noticeably smaller than the usual measure
 B: Ask the rest of the party quietly whether it's all right to serve one more glass to their friend tonight
 C: Say discreetly that you won't serve more alcohol tonight, and offer water and something to eat
-D: Ask the guest to leave the restaurant
+D: Ask the guest to leave the restaurant quietly at once
 RÄTT: C
 FÖRKLARING: Under Swedish law, alcohol may not be served to anyone who is visibly intoxicated, so the answer is no whatever the size of the glass. Saying so discreetly while offering water and food lets the guest keep their dignity. B tempts because the party knows the guest, but responsibility for serving can't be handed over to them.
 ANKARE: när beställningen tas upp
@@ -480,9 +480,9 @@ ANKARE: när beställningen tas upp
 PAVILJONG: Kalastorget
 FRÅGESTÄLLARE: Gästen
 FRÅGA: I don't think we ordered this bottle that's on the bill. Could you look into it?
-A: Show the till printout as proof
+A: Show the till printout to the guest as proof it was ordered
 B: Go through the order calmly with the guest, and take the item off if it can't be sorted out
-C: Fetch the manager straight away
+C: Fetch the manager straight away so they can look at the receipt
 D: Say it has to be paid, but offer a generous discount or a free glass on their next visit as a goodwill gesture
 RÄTT: B
 FÖRKLARING: The last minutes of the evening shape the guest's memory of the whole visit, and a disputed bottle is worth less than that relationship. Going through the order together without assigning blame settles most cases. A tempts because the system is usually right, but proving the guest wrong wins the argument and loses the guest.
@@ -519,7 +519,7 @@ ANKARE: när notan begärs
 PAVILJONG: Kalastorget
 FRÅGESTÄLLARE: Värden
 FRÅGA: A waiter has called in sick. Sixty covers are booked tonight. What do you do before opening?
-A: Run as usual and hope the evening holds
+A: Run as usual and hope the evening holds together without extra help
 B: Cancel the last bookings to bring the numbers down
 C: Simplify the evening — for example fewer sittings or a shorter menu — and go through the new split with the team
 D: Take over the absent waiter's whole station on top of your own work, and manage both sets of tables through the evening

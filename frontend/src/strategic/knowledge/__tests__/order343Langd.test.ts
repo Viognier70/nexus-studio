@@ -1,4 +1,4 @@
-// ORDER 343 (C) — alternativens längd i paviljongsbanken.
+// ORDER 343 (C) + ORDER 350 (M6) — alternativens längd i paviljongsbanken.
 //
 // Provspelet 2026-11-04 fynd 1: det längsta svaret var rätt i 5 av 5
 // frågor på Kalastorget och i 7 av 8 i Metodköket. Konstitutionen
@@ -9,8 +9,10 @@
 // Testet läser samma text spelet läser (bank.text.<lang>.json direkt,
 // samma filer som `questionBank.ts:36-38` importerar) och kräver per
 // paviljong och språk:
-//   - Det längsta alternativet är rätt i högst 30 % av frågorna.
-//   - Det kortaste alternativet är rätt i högst 30 % av frågorna.
+//   - Det längsta alternativet är rätt i högst 30 % av frågorna (M6 del 1).
+//   - Det kortaste alternativet är rätt i högst 30 % av frågorna (M6 del 1).
+//   - Det rätta alternativet är minst 1,5 gånger så långt som snittet
+//     av felsvaren i högst 20 % av frågorna (M6 del 2, ORDER 350).
 //   - Varje fråga har samma antal alternativ som innan (4, från
 //     OPTIONS_PER_QUESTION i balance.ts).
 //
@@ -31,6 +33,8 @@ type TextFile = { texts: Record<string, { options: string[] }> };
 
 const MAX_LONGEST_CORRECT_RATE = 0.3;
 const MAX_SHORTEST_CORRECT_RATE = 0.3;
+const MAX_HIGH_RATIO_RATE = 0.2;
+const RATIO_THRESHOLD = 1.5;
 
 const bank = bankMeta as Meta;
 const texts: Record<'sv' | 'en', TextFile> = {
@@ -62,6 +66,18 @@ function rateLongestCorrect(questions: { id: string; correctIndex: number }[], l
   return sum / Math.max(1, questions.length);
 }
 
+function rateHighRatio(questions: { id: string; correctIndex: number }[], lang: 'sv' | 'en'): number {
+  let sum = 0;
+  for (const { id, correctIndex } of questions) {
+    const opts = texts[lang].texts[id].options.map(size);
+    const correctLen = opts[correctIndex];
+    const wrongLens = opts.filter((_, i) => i !== correctIndex);
+    const wrongAvg = wrongLens.reduce((a, b) => a + b, 0) / Math.max(1, wrongLens.length);
+    if (correctLen >= RATIO_THRESHOLD * wrongAvg) sum += 1;
+  }
+  return sum / Math.max(1, questions.length);
+}
+
 function rateShortestCorrect(questions: { id: string; correctIndex: number }[], lang: 'sv' | 'en'): number {
   let sum = 0;
   for (const { id, correctIndex } of questions) {
@@ -87,6 +103,11 @@ describe('ORDER 343 — längsta alternativet är inte rätt oftare än slumpen'
       it(`${pavilion} (${lang}): kortaste=rätt ≤ ${Math.round(MAX_SHORTEST_CORRECT_RATE * 100)} %`, () => {
         const rate = rateShortestCorrect(byPavilion[pavilion], lang);
         expect(rate, `${pavilion} (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_SHORTEST_CORRECT_RATE);
+      });
+
+      it(`${pavilion} (${lang}): rätt ≥ ${RATIO_THRESHOLD}× felsvarens snitt i ≤ ${Math.round(MAX_HIGH_RATIO_RATE * 100)} %`, () => {
+        const rate = rateHighRatio(byPavilion[pavilion], lang);
+        expect(rate, `${pavilion} (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_HIGH_RATIO_RATE);
       });
     }
   }
