@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B6 baseline-mätning M1–M5 efter B1 klar · gren `order-350b6` från `order-350h` (`ac8c1900`) · B3→B5→B2→B4→350C→D§3–6→E§2–5→F→G→H enligt Anders tillägg 2026-12-03
+**Läge:** 2026-12-03 · 350B3 Vagnens tak klar (cap 75; taket biter svaga vagnespelare -25 till -42 %, soigne -4 %) · gren `order-350b3` från `order-350b6` (`d55ab760`) · nästa: B5 vinbaren kalibrering
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -73,6 +73,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** tsc var röd på main efter äldre refaktor; rätta bihang innan harness-körningen så inga falska fel.
 - **Källa:** CLAUDE.md "Typecheck före varje commit".
 - **Ändras tillbaka:** `git revert` enskild rad om importen ska behållas.
+
+### 2026-12-03 · 350B3 · `FOODTRUCK.capPerEvening = 75`
+- **Beslut:** `FOODTRUCK.capPerEvening` = 75. `dailyGuestCap` returnerar `min(total, cap)` för truck.
+- **Skäl:** skickliga spelartyper vid Torget serverar soigne 90, stjarna/enkel/bistro 77-79, mentorn/klok 64-67 per kväll (`reports/order350b6/vagnen`). 75 kapar först soigne och stjarna; mentorn och klok sällan. Effekt (10 frön): soigne −4 %, stjarna −15 %, enkel −15 %, halva −36 %, slarvig −39 %. Taket biter oftare hos svaga eftersom deras kö hinner formas, så flödet avtar med tak.
+- **Källa:** ORDER 350 B3 ("en grill och en lucka: högst ett antal serverade gäster per kväll. Sätt startvärdet nära det som de skickliga spelartyperna serverar i dag").
+- **Ändras tillbaka:** ta bort `capPerEvening` ur `FOODTRUCK` och återställ `dailyGuestCap` returrad.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 

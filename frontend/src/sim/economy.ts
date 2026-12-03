@@ -367,7 +367,9 @@ export function dailyGuestCap(state: SimulationState): number {
   const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars)));
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
-  return (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
+  const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
+  // ORDER 350B B3 — vagnens tak per kväll (balance.ts FOODTRUCK.capPerEvening). En grill och en lucka.
+  return atTruck ? Math.min(total, FOODTRUCK.capPerEvening) : total;
 }
 
 // Nedgraderingskedjan (speldesign > Nedgradering).

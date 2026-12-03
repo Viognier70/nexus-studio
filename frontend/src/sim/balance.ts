@@ -1324,7 +1324,13 @@ export const FOODTRUCK = {
   // håller sig när kön inte är längre än två hinner med (harness, reports/order315c/).
   guestCapFactor: 4.5,
   // Kön vid luckan per person i laget (strategic/business/businessClass.ts), som förut.
-  queuePerStaff: 3
+  queuePerStaff: 3,
+  // ORDER 350B B3 (Anders 2026-12-03) — en grill och en lucka: taket på serverade gäster per kväll
+  // (sim/economy.ts dailyGuestCap). Startvärde 75: de skickliga spelartyperna serverar vid Torget
+  // soigne 85 g/kväll, stjarna/enkel 78, mentorn/klok 67 (reports/order342/vagnen; billSek 95 kr).
+  // 75 kapar främst soigne och stjarna; mentorn och klok når taket sällan. Kön vid luckan växer
+  // som förut när ankomsterna överstiger servicefarten (FOODTRUCK.queuePerStaff × laget, service.ts).
+  capPerEvening: 75
 } as const;
 
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,
