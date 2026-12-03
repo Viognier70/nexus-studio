@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350E §1 grundtest, §6 uppfylld, §2–§5 följdorder · gren `order-350e` (från `order-350d` @ `e4438f46`) · 350G (Ordna förloppet) nästa
+**Läge:** 2026-12-03 · 350F helt flaggat (UI + kalibrering), ingen kod · gren `order-350f` (från `order-350e` @ `1501e0eb`) · 350G (Ordna förloppet, innehåll) nästa
 
 ---
 
