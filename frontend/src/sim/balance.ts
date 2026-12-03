@@ -317,7 +317,12 @@ export const VILLAGE = {
   // en lördag; rivalerna tar gäster när ryktet faller eller en rival stiger.
   playerTaste: {
     default: { student: 2.1, middle: 4.2, high: 3.5 },
-    vinbaren: { student: 2.1, middle: 4.2, high: 4.2 },
+    // ORDER 350B B5 (Anders 2026-12-03) — M3: mentornVinbar ska sluta över startkapitalet vid
+    // Torget. Baseline (reports/order350b6): 26k mot start 82k = förlust 56k. Första iteration
+    // 2,9/5,9/5,9 (+40 %) gav bara 28k → otillräckligt. Höjt till 3,5/7,0/7,0 (+67 %) så att
+    // vinbaren vid Torget tjänar nog att täcka hyran och amorteringen; de svaga stänger lika
+    // mycket som förut (M5 mäts vid vagnen). Rivalernas kvalitet och priser står kvar.
+    vinbaren: { student: 3.5, middle: 7.0, high: 7.0 },
     ölkrogen: { student: 5.25, middle: 4.2, high: 1.05 }
   } as Record<string, { student: number; middle: number; high: number }>,
   playerBillSek: 160,
@@ -1162,7 +1167,11 @@ export const LADDER = {
   playable: ['foodtruck', 'vinbar', 'bistro'] as const,
   steps: {
     foodtruck: { businessClass: 'foodtruck' as BusinessClassId, building: null as string | null, starsPossible: false, billFactor: 1, wageFactor: 1, revenueFactor: 1 },
-    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1, wageFactor: 1, revenueFactor: 1 },
+    // ORDER 350B B5 (Anders 2026-12-03) — M3: mentornVinbar@torget ska sluta över 82k start.
+    // playerTaste 2,9/5,9/5,9 och 3,5/7,0/7,0 höll mentornVinbar vid 26-28k (rummet fylls, mer
+    // attraction gör inget). billFactor 1,2 höjer notan per gäst med 20 % för vinbaren — en
+    // direkt inkomstökning som rummet inte kan ta emot mer av via platser.
+    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1.2, wageFactor: 1, revenueFactor: 1 },
     // Bistron: maten i centrum. Notan och lönerna högre än i vinbaren, och
     // priset (insatsen och lånet) räknas på en större veckointäkt.
     // ORDER 340 B (Anders 2026-10-23: "Bistrosteget får aldrig sänka resultatet för den starka spelaren") — notan 1,35

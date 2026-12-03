@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B3 Vagnens tak klar (cap 75; taket biter svaga vagnespelare -25 till -42 %, soigne -4 %) · gren `order-350b3` från `order-350b6` (`d55ab760`) · nästa: B5 vinbaren kalibrering
+**Läge:** 2026-12-03 · 350B5 Vinbaren kalibrering klar (billFactor 1,2 + playerTaste 3,5/7,0/7,0; M3 PASS: mentornVinbar@torget 26k → 150k) · gren `order-350b5` från `order-350b3` (`56c621b4`) · nästa: B2 stamgästerna
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -79,6 +79,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** skickliga spelartyper vid Torget serverar soigne 90, stjarna/enkel/bistro 77-79, mentorn/klok 64-67 per kväll (`reports/order350b6/vagnen`). 75 kapar först soigne och stjarna; mentorn och klok sällan. Effekt (10 frön): soigne −4 %, stjarna −15 %, enkel −15 %, halva −36 %, slarvig −39 %. Taket biter oftare hos svaga eftersom deras kö hinner formas, så flödet avtar med tak.
 - **Källa:** ORDER 350 B3 ("en grill och en lucka: högst ett antal serverade gäster per kväll. Sätt startvärdet nära det som de skickliga spelartyperna serverar i dag").
 - **Ändras tillbaka:** ta bort `capPerEvening` ur `FOODTRUCK` och återställ `dailyGuestCap` returrad.
+
+### 2026-12-03 · 350B5 · Vinbaren kalibrering: billFactor 1,2 + playerTaste 3,5/7,0/7,0
+- **Beslut:** `LADDER.steps.vinbar.billFactor = 1.2` (från 1.0); `VILLAGE.playerTaste.vinbaren = 3.5/7.0/7.0` (från 2.1/4.2/4.2).
+- **Skäl:** M3 kräver mentornVinbar@torget ≥ start 82k. Iteration 1 (playerTaste 2,9/5,9/5,9) och 2 (3,5/7,0/7,0) utan billFactor gav bara 26-28k — vinbarens 20 platser är fulla, mer attraction gör inget. billFactor 1,2 adderar direkt inkomst per gäst som rummet kan ta emot. Slutmätning: mentornVinbar 150k (PASS); mentorn 218k > mentornVinbar 150k (M4 PASS).
+- **Källa:** ORDER 350 B5 ("Vinbaren ska bära sig för den kunnige (M3). Justera bara vinbarens tal, och redovisa varje ändring").
+- **Ändras tillbaka:** sätt `billFactor: 1` och `playerTaste.vinbaren: { student: 2.1, middle: 4.2, high: 4.2 }`.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
