@@ -87,7 +87,7 @@ function emptyAxisRecord(): Record<KnowledgeAxis, number> {
 }
 
 function emptyFormatRecord(): Record<QuestionFormat, number> {
-  return { flerval: 0, situation: 0, parning: 0, gestaltning: 0 };
+  return { flerval: 0, situation: 0, parning: 0, gestaltning: 0, ordning: 0 };
 }
 
 function emptySparRecord(): Record<string, number> {

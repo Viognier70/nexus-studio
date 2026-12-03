@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350F2 Portfolio data + minimal stub-UI (portfolio.ts + PortfolioScreen.tsx) · gren `order-350f2` från `order-350e2` (`6ea094e5`) · nästa: 350G
+**Läge:** 2026-12-03 · 350G2 ordning-format + scoring + UI-widget + förloppsladdare · gren `order-350g2` från `order-350f2` (`e44d0bb8`) · nästa: 350H
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
