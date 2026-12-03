@@ -42,6 +42,7 @@ import {
   CONCEPT,
   LADDER,
   PREMISES_MOVE,
+  QUALITY_REGULARS,
   SEASON
 } from './balance';
 import { calendarFor } from './calendar';
@@ -176,7 +177,12 @@ export function recordEvening(before: SimulationState, after: SimulationState): 
   // ORDER 288/298 — i byn räknas spelarens gäster som de som satt vid ett
   // bord, också gästerna som ett rätt svar släppte in.
   record.village = villageEvening(before, { guests: record.guests, revenueSek: record.revenueSek, typeGuests: record.typeGuests ?? {}, tourists: d.touristsToday ?? 0, content: after.day.contentTonight ?? d.contentTonight ?? 0 });
-  return { ...after.economy, weekEvenings: [...(after.economy.weekEvenings ?? []), record] };
+  // ORDER 350B B2 — stamgästerna följer kvaliteten. Ryktets ändring i kväll avgör: en god kväll
+  // höjer regularsAdj med 1 (max adjMax), en dålig kväll sänker den med 1 (lägst -adjMax).
+  const prevAdj = after.economy.regularsAdj ?? 0;
+  const deltaAdj = record.reputationDelta > QUALITY_REGULARS.goodReputationDelta ? 1 : record.reputationDelta < QUALITY_REGULARS.badReputationDelta ? -1 : 0;
+  const nextAdj = Math.max(-QUALITY_REGULARS.adjMax, Math.min(QUALITY_REGULARS.adjMax, prevAdj + deltaAdj));
+  return { ...after.economy, weekEvenings: [...(after.economy.weekEvenings ?? []), record], regularsAdj: nextAdj };
 }
 
 // ORDER 303 E — veckans sociala hållbarhet ur kvällarnas personalrad.
@@ -254,6 +260,11 @@ export interface EconomyState {
   truckNightDay?: number;
   // ORDER 336 C — stamgästerna från Magasinsgatan som följde med till vinbaren och kommer varje kväll.
   followingRegulars?: number;
+  // ORDER 350B B2 (Anders 2026-12-03) — stamgästerna följer kvaliteten. Efter varje kväll avgör
+  // reputationDelta (ryktet upp eller ner den kvällen) om adj höjs eller sänks med 1 (clamp ±max).
+  // Adj adderas i truckRegularsTonight (vid Magasinsgatan) och i restaurangens followingRegulars-
+  // räkning. Saknas i äldre sparfiler: då är den 0. Ryktet är en bra proxy för kvällens kvalitet.
+  regularsAdj?: number;
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.

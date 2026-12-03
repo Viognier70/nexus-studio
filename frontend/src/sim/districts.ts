@@ -165,12 +165,20 @@ export function truckNightsBefore(state: Pick<SimulationState, 'economy' | 'day'
 }
 
 /** Stamgästerna vid vagnen i kväll: på Magasinsgatan fler för varje kväll den stått där förut (DISTRICTS.magasinsgatan).
- *  ORDER 336 C — i krogen: de som följde med från Magasinsgatan när vinbaren togs över (economy.followingRegulars). */
+ *  ORDER 336 C — i krogen: de som följde med från Magasinsgatan när vinbaren togs över (economy.followingRegulars).
+ *  ORDER 350B B2 — stamgästerna följer kvaliteten: regularsAdj läggs till alla kvarter och vagnen (god kväll ökar,
+ *  dålig minskar). Vid vagnen vid Torget och andra platser utan Magasinsgatans linjära basspelare är adj det enda
+ *  stamgäststillskottet, så en vagnespelare som alltid har dåliga kvällar har noll stamgäster, en bra spelare upp
+ *  till adjMax. */
 export function truckRegularsTonight(state: Pick<SimulationState, 'economy' | 'day'>): number {
-  if (state.economy?.businessClass && state.economy.businessClass !== 'foodtruck') return state.economy.followingRegulars ?? 0;
-  if (state.economy?.businessClass !== 'foodtruck' || playerTruckSpotOf(state) !== 'magasinsgatan') return 0;
+  const adj = state.economy?.regularsAdj ?? 0;
+  if (state.economy?.businessClass && state.economy.businessClass !== 'foodtruck') {
+    return Math.max(0, (state.economy.followingRegulars ?? 0) + adj);
+  }
+  if (state.economy?.businessClass !== 'foodtruck') return 0;
   const m = DISTRICTS.magasinsgatan;
-  return Math.min(m.regularsMax, Math.floor(m.regularsPerEvening * truckNightsBefore(state, 'magasinsgatan')));
+  const base = playerTruckSpotOf(state) === 'magasinsgatan' ? Math.floor(m.regularsPerEvening * truckNightsBefore(state, 'magasinsgatan')) : 0;
+  return Math.max(0, Math.min(m.regularsMax, base + adj));
 }
 
 /** Gatans gäster mot kvarterets samma kväll: Magasinsgatan har färre (DISTRICTS.magasinsgatan.poolK), annars 1. */

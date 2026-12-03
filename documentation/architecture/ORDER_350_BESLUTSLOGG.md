@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350B5 Vinbaren kalibrering klar (billFactor 1,2 + playerTaste 3,5/7,0/7,0; M3 PASS: mentornVinbar@torget 26k → 150k) · gren `order-350b5` från `order-350b3` (`56c621b4`) · nästa: B2 stamgästerna
+**Läge:** 2026-12-03 · 350B2 Stamgästerna följer kvaliteten klar (QUALITY_REGULARS; M1 nästan PASS, M5 kvar) · gren `order-350b2` från `order-350b5` (`2a01f00f`) · nästa: B4 soigne-utredning
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -85,6 +85,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** M3 kräver mentornVinbar@torget ≥ start 82k. Iteration 1 (playerTaste 2,9/5,9/5,9) och 2 (3,5/7,0/7,0) utan billFactor gav bara 26-28k — vinbarens 20 platser är fulla, mer attraction gör inget. billFactor 1,2 adderar direkt inkomst per gäst som rummet kan ta emot. Slutmätning: mentornVinbar 150k (PASS); mentorn 218k > mentornVinbar 150k (M4 PASS).
 - **Källa:** ORDER 350 B5 ("Vinbaren ska bära sig för den kunnige (M3). Justera bara vinbarens tal, och redovisa varje ändring").
 - **Ändras tillbaka:** sätt `billFactor: 1` och `playerTaste.vinbaren: { student: 2.1, middle: 4.2, high: 4.2 }`.
+
+### 2026-12-03 · 350B2 · `QUALITY_REGULARS` + `economy.regularsAdj`
+- **Beslut:** ny `QUALITY_REGULARS = { goodReputationDelta: 0.02, badReputationDelta: -0.02, adjMax: 10 }`. `recordEvening` justerar `economy.regularsAdj` ±1 per kväll baserat på ryktets ändring. `truckRegularsTonight` adderar adj också vid Torget (inte bara Magasinsgatan).
+- **Skäl:** ORDER B2 "Gäller alla kvarter och vagnen". Ryktesändringen är redan uträknad per kväll (`reputationEventDeparture` summerar happy/unhappy events) och är en bra proxy för kvällens kvalitet. Vid Torget har vagnen ingen magasinsgatan-base, så adj är hela stamgästtillskottet (±10). Mätning: M1 i vagnen går från FAIL (4 fall) till en oavgjord (lasare/mentorn == ignorerar). M5 (vagnen svaga 30-70% konkurs) kvar FAIL — B2 skär inte vagnen hårt nog.
+- **Källa:** ORDER 350 B2 ("Stamgästerna följer kvaliteten. En gäst som fick en bra kväll har större chans att komma tillbaka nästa vecka").
+- **Ändras tillbaka:** ta bort `QUALITY_REGULARS`, `regularsAdj`-raden i `recordEvening`, återställ `truckRegularsTonight`.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 

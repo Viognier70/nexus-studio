@@ -450,6 +450,19 @@ export const DISTRICTS = {
   magasinsgatan: { poolK: 0.35, doorMix: { student: 0.1, middle: 0.85, high: 0.05 }, regularsPerEvening: 4, regularsMax: 20, followShare: 0.5 }
 } as const;
 
+// ORDER 350B B2 (Anders 2026-12-03) — stamgästerna följer kvaliteten. Efter varje kväll:
+// ryktets ändring (reputationDelta i sim/economy.ts recordEvening) är proxy för kvällens kvalitet.
+// Är den över good höjs economy.regularsAdj med 1 (högst +adjMax), under bad sänks den med 1
+// (lägst -adjMax). Adj adderas i truckRegularsTonight (vid Magasinsgatan) och i followingRegulars-
+// räkningen för restauranger (sim/districts.ts). En god kväll ger fler stamgäster nästa vecka;
+// en dålig kväll tar några.
+export const QUALITY_REGULARS = {
+  section: 'Ekonomin > Byn',
+  goodReputationDelta: 0.02,
+  badReputationDelta: -0.02,
+  adjMax: 10
+} as const;
+
 // ORDER 334 A — AW i källaren (Anders 2026-10-22: "byborna på AW"). En satsning på morgonen, bara när krogen står i
 // en av lokalerna i premises och bara på vardagarna i days: byborna kommer efter jobbet, guests fler i kvällens tak,
 // alla bybor (bokningens mellangrupp).
