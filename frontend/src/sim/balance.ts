@@ -398,13 +398,17 @@ export const DISTRICTS = {
   marketDemand: ['tourists'] as readonly string[],
   list: {
     torget: {
-      pool: 1, doorMix: null, walletPriceK: 1, walletComfortK: 1, pickiness: 0, starK: 1, quality: 'whole',
+      // ORDER 350B B1 (Anders 2026-12-03): Torget läser kvaliteten lågt. Förut 0 — spelaren märkte inget av sin
+      // kunskap här, vilket bröt grundregeln om synliga val. 0,6 är ett startvärde som kalibreras mot målen i § 3.
+      pool: 1, doorMix: null, walletPriceK: 1, walletComfortK: 1, pickiness: 0.6, starK: 1, quality: 'whole',
       weekday: null, outOfTermK: 1, termK: 1, seasonByWeek: null, marketK: 1, conferenceK: 1, weatherK: null, openWeeks: null
     },
     student: {
       // Studenter och unga: liten plånbok, låg till medel kräsenhet, terminstid, vardagar och AW.
       // ORDER 334 A — sommarkurserna på campus (Anders 2026-10-22): studenter också utanför terminen. Förut 0,45.
-      pool: 0.8, doorMix: { student: 0.75, middle: 0.25, high: 0 }, walletPriceK: 1.6, walletComfortK: 0.85, pickiness: 0, starK: 1, quality: 'whole',
+      // ORDER 350B B1 (Anders 2026-12-03): studentkvarteret läser kvaliteten lågt — 0,4, lägre än Torgets 0,6
+      // eftersom studenterna är prisvänligare. Förut 0.
+      pool: 0.8, doorMix: { student: 0.75, middle: 0.25, high: 0 }, walletPriceK: 1.6, walletComfortK: 0.85, pickiness: 0.4, starK: 1, quality: 'whole',
       weekday: { mon: 1.1, tue: 1.1, wed: 1.15, thu: 1.25, fri: 0.95, sat: 0.7, sun: 0 }, outOfTermK: 0.65, termK: 1.15, seasonByWeek: null, marketK: 0.85, conferenceK: 1, weatherK: null, openWeeks: null
     },
     gastgivaregarden: {

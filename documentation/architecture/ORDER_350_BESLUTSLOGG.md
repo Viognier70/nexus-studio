@@ -1,12 +1,15 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350A klar · gren `order-350a` (från `order-343` @ `44f75e87`) · senaste commit `c63ee402` · rapport skriven, går nu till 350B
+**Läge:** 2026-12-03 · 350B B1 klar, B2–B5 flaggade · gren `order-350b` (från `order-350a` @ `0d609fb0`) · B2–B5 kräver kalibreringsserie; se Väntar på Anders
 
 ---
 
 ## Väntar på Anders
 
-Inga öppna frågor just nu. Lägger upp här om något dyker upp.
+### 2026-12-03 · 350B · Dela upp 350B i fem delordrar (350B2–B6)
+- **Fråga:** Går det bra att jag bryter ut B2 Stamgästerna, B3 Vagnens tak, B4 Soigne, B5 Vinbaren och B6 Mät M1–M5 i egna, korta kalibreringsordrar? Ingen av dem är en liten ändring, och mätningen (B6) är acceptanstestet för alla fyra. Att röra dem i ett svep utan kalibreringskörning är vilseledande.
+- **Mitt förslag till svar:** Ja, dela upp. En sådan uppdelning gör det möjligt att nå M1–M5 iterativt istället för att ändra fem saker på en gång. Jag kan starta med B3 Vagnens tak (minst sim-sido-effekter) eller B5 Vinbaren (minst beroende av B2).
+- **Mitt provisoriska antagande:** B1 är gjord (torget 0.6, student 0.4). B2–B5 ligger kvar. Jag arbetar vidare med 350C–H i väntan. Går enligt orderns tillägg om provisoriska antaganden.
 
 ---
 
@@ -47,6 +50,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** silverdrafts är fem per paviljong, men ett prov drar åtta. ORDER 350 B6 säger att reserven används när egna silverfrågor saknas — mer precist: när de inte räcker. Reserven kompletterar snarare än ersätter.
 - **Källa:** ORDER 350 B6 + ORDER 343 D.
 - **Ändras tillbaka:** återställ `questionsFor` till ORDER 262-formen.
+
+### 2026-12-03 · 350B · B1: pickiness 0,6 (Torget), 0,4 (studentkvarteret)
+- **Beslut:** `DISTRICTS.list.torget.pickiness = 0.6`, `DISTRICTS.list.student.pickiness = 0.4`.
+- **Skäl:** direkt ur ORDER 350 B1-tabellen.
+- **Källa:** ORDER 350 B1.
+- **Ändras tillbaka:** sätt båda till 0 (ursprungsvärdet).
+
+### 2026-12-03 · 350B · PROVISORISKT: B2–B5 skjuts till följdordrar
+- **Beslut:** B2 Stamgästerna, B3 Vagnens tak, B4 Soigne, B5 Vinbaren implementeras inte i 350B. Rapporten `ORDER_350B_RAPPORT.md` förklarar varför: alla fyra är kalibreringsarbeten och B6 (mätningen) är deras acceptanstest; att röra dem utan kalibreringskörning är vilseledande.
+- **Skäl:** orderns regel 5 ("Det minsta som löser problemet") och Anders tillägg ("hoppa över just den delen och fortsätt med nästa punkt eller delorder som inte bygger på den").
+- **Källa:** ORDER 350 § 0 Utan avbrott + Anders tillägg 2026-12-03.
+- **Ändras tillbaka:** gör B2–B5 i egna ordrar enligt förslaget under Väntar på Anders.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
