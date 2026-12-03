@@ -26,12 +26,14 @@ function player(credits: number, medals: SimulationState['medals']): SimulationS
 }
 
 describe('ORDER 296 — butiken', () => {
-  it('medaljen öppnar stenen, krediterna betalar, och köpet läggs i facket', () => {
+  it('medaljen öppnar stenen, krediterna är nivån, och köpet läggs i facket', () => {
+    // ORDER 350D (Anders 2026-12-03): krediterna är tröskeln, dras inte.
     const s = player(SHOP.abilities.sommBottle.price, { stensota: 'brons' });
     expect(stoneState(s, 'sommBottle')).toBe('open');
     expect(stoneState(s, 'wineTasting')).toBe('locked');
     const after = reducer(s, { type: 'SHOP_BUY', id: 'sommBottle' });
-    expect(creditsOf(after)).toBe(0);
+    // Krediterna står kvar (ORDER 350D §1).
+    expect(creditsOf(after)).toBe(SHOP.abilities.sommBottle.price);
     expect(after.shop?.owned).toEqual(['sommBottle']);
     expect(abilityActive(after, 'sommBottle')).toBe(true);
     // Medaljen förbrukas inte.

@@ -1433,49 +1433,44 @@ function hostAction(state: SimulationState, action: Extract<SimAction, { type: '
   return draft;
 }
 
-// ORDER 296 — butiken: medaljen öppnar, krediterna betalar (en i taget från
-// axeln med flest). Köpet läggs i facket
-// om det finns plats.
+// ORDER 296 → ORDER 350D (Anders 2026-12-03) — butiken: medaljen öppnar,
+// krediterna är en NIVÅ (inte dras av), kronor betalar. Före 350D drogs
+// price-krediter en i taget från den tyngsta axeln; nu är price en gräns.
+// Krediterna minskar aldrig.
+//
+// PROVISORISKT (350D): orden säger "en kunskapsform" (per-axel). Här
+// används tills vidare sum-gränsen som tidigare räknade; en följdorder
+// tilldelar axel per förmåga och ändrar till per-axel-tröskel.
 function shopBuy(state: SimulationState, id: string): SimulationState {
   const spec = SHOP.abilities[id];
   const shop = shopOf(state);
-  if (!spec || shop.owned.includes(id) || !abilityUnlocked(state, id) || creditsOf(state) < spec.price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < spec.price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  s = { ...s, shop: { owned: [...shop.owned, id], slot: shop.slot } };
+  if (!spec || shop.owned.includes(id) || !abilityUnlocked(state, id)) return state;
+  if (creditsOf(state) < spec.price) return state;
+  // Ingen debit — krediterna står kvar (ORDER 350D §1).
+  const s: SimulationState = { ...state, shop: { owned: [...shop.owned, id], slot: shop.slot } };
   return setSlot(s, id, true);
 }
 
-// ORDER 307 — en leverantör öppnas med medaljen och betalas med krediter (en
-// i taget från axeln med flest, som butikens förmågor).
+// ORDER 307 → ORDER 350D — leverantören öppnas med medaljen och krediterna
+// (som nivå, inte avdrag). Krediterna minskar aldrig.
 function buySupplier(state: SimulationState, id: string): SimulationState {
   const sid = id as GoodsSupplierId;
   if (!GOODS_SUPPLIER_IDS.includes(sid) || sid === 'grossisten' || supplierOwned(state, sid) || !supplierUnlocked(state, sid)) return state;
   const price = supplierPrice(sid);
   if (creditsOf(state) < price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  return { ...s, goodsSuppliers: [...(s.goodsSuppliers ?? []), sid] };
+  // Ingen debit — ORDER 350D §1.
+  return { ...state, goodsSuppliers: [...(state.goodsSuppliers ?? []), sid] };
 }
 
-// ORDER 307 — krediterna öppnar utrustningen (en gång, medaljen krävs) …
+// ORDER 307 → ORDER 350D — krediterna öppnar utrustningen (en nivå, inte
+// avdrag). Priset i kronor står kvar (`priceSek`, dras i BUY_EQUIPMENT).
 function openEquipment(state: SimulationState, id: string): SimulationState {
   const eid = id as EquipmentId;
   if (!EQUIPMENT_IDS.includes(eid) || equipmentOpened(state, eid) || !equipmentUnlocked(state, eid)) return state;
   const price = equipmentSpec(eid).credits;
   if (creditsOf(state) < price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  return { ...s, equipmentOpened: [...(s.equipmentOpened ?? []), eid] };
+  // Ingen debit — ORDER 350D §1.
+  return { ...state, equipmentOpened: [...(state.equipmentOpened ?? []), eid] };
 }
 
 // … och kassan köper den.

@@ -1227,7 +1227,7 @@ export const VALUATION = {
 // kalibrera priser och lockande, visa i menyvalet och kvällens resultat) ligger som en följd-
 // order. Här är bara data-strukturen och innehållet.
 export const MENU_ROWS = {
-  section: 'Ekonomin > Menyn',
+  section: 'Verksamhetsklasserna',
   vagnenSlots: 3,
   vinbarenSlots: 4,
   vagnen: [
