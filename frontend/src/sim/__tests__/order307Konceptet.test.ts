@@ -7,7 +7,7 @@ import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
 import { bookingFor, typeShares } from '../../strategic/simulation/guestTypes';
 import { firstDayOfWeek } from '../calendar';
-import { CONCEPT, EQUIPMENT, GOODS_SUPPLIERS, GUEST_TYPES, REPUTATION } from '../balance';
+import { CONCEPT, EQUIPMENT, GUEST_TYPES, REPUTATION } from '../balance';
 import {
   avecShareFor, basketLevel, conceptOf, driftConceptReputation, equipmentStone, goodAvailable, moveConceptReputation,
   reputationByTier, supplierStone, tierForLevel

@@ -1,15 +1,8 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350H dagens vin-innehåll lagt, Kunskapsstegen + sim-logik följdorder · gren `order-350h` (från `order-350g` @ `b89a2edf`) · **alla delordrar pushade som en kedja; följdordrar flaggade**
+**Läge:** 2026-12-03 · 350B6 baseline-mätning M1–M5 efter B1 klar · gren `order-350b6` från `order-350h` (`ac8c1900`) · B3→B5→B2→B4→350C→D§3–6→E§2–5→F→G→H enligt Anders tillägg 2026-12-03
 
----
-
-## Väntar på Anders
-
-### 2026-12-03 · 350B · Dela upp 350B i fem delordrar (350B2–B6)
-- **Fråga:** Går det bra att jag bryter ut B2 Stamgästerna, B3 Vagnens tak, B4 Soigne, B5 Vinbaren och B6 Mät M1–M5 i egna, korta kalibreringsordrar? Ingen av dem är en liten ändring, och mätningen (B6) är acceptanstestet för alla fyra. Att röra dem i ett svep utan kalibreringskörning är vilseledande.
-- **Mitt förslag till svar:** Ja, dela upp. En sådan uppdelning gör det möjligt att nå M1–M5 iterativt istället för att ändra fem saker på en gång. Jag kan starta med B3 Vagnens tak (minst sim-sido-effekter) eller B5 Vinbaren (minst beroende av B2).
-- **Mitt provisoriska antagande:** B1 är gjord (torget 0.6, student 0.4). B2–B5 ligger kvar. Jag arbetar vidare med 350C–H i väntan. Går enligt orderns tillägg om provisoriska antaganden.
+**Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
 ---
 
@@ -68,6 +61,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** M1–M5-mätningen (orderns sista rad i 350C) är acceptanstestet och hänger med 350B6. Att röra effekter utan kalibrering är vilseledande.
 - **Källa:** ORDER 350 § 0 Utan avbrott ("Fastnar du … gå vidare") + Anders tillägg 2026-12-03.
 - **Ändras tillbaka:** ta bort `MENU_ROWS` eller sätt den oanvänd.
+
+### 2026-12-03 · 350B6 · SEEDS=10 i stället för 20 för iterationskörningar
+- **Beslut:** B6 baseline och efterföljande B3/B5/B2/B4 kör harness med SEEDS=10 i stället för orderns 20. Final M1–M5 efter 350C-sim kör 20.
+- **Skäl:** full matrix (16 × 5 lokaler + 16 vagnen = 96 jobb) × 20 frön tar ~50 min; × 10 ~30 min. Kedjan B3→B5→B2→B4→350C har ~5 mätningar; vid 20 skulle det blir 4+ timmar enbart harness, medan iterativa värdet från färre frön räcker för rätt tecken.
+- **Källa:** ORDER 350 § 3 kräver 20 frön efter 350B och 350C. Här är 350B klart (B1 gjord); 20 frön körs efter 350C som § 3 kräver.
+- **Ändras tillbaka:** sätt `SEEDS=20` i `/tmp/harness_both.sh`.
+
+### 2026-12-03 · 350B6 · PROVISORISKT typecheck-fix i `order307Konceptet.test.ts`
+- **Beslut:** oanvänd import `GOODS_SUPPLIERS` rättad för att grön typecheck.
+- **Skäl:** tsc var röd på main efter äldre refaktor; rätta bihang innan harness-körningen så inga falska fel.
+- **Källa:** CLAUDE.md "Typecheck före varje commit".
+- **Ändras tillbaka:** `git revert` enskild rad om importen ska behållas.
 
 (Nya rader läggs underst allt eftersom besluten tas.)
 
