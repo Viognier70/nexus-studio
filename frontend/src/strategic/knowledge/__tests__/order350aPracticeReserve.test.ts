@@ -9,7 +9,6 @@
 
 import { describe, expect, it } from 'vitest';
 import { makeNewGameState } from '../../simulation/model';
-import { reducer } from '../../simulation/reducer';
 import { startVisit } from '../pavilionVisit';
 import { EXAM, PRACTICE } from '../../../sim/balance';
 import type { PavilionKey, SimulationState } from '../../types';
@@ -36,26 +35,25 @@ describe('ORDER 343 D — övningsfrågor hamnar i pavilionPracticeSeenIds', () 
   }
 });
 
+// Pool-storlek efter ORDER 350A: 20 brons per paviljong. Övning 5, prov 8.
+// Osedda efter en övning = 15 ≥ 8 → inga provfrågor behöver reserven.
+const POOL = 20;
+
 describe('ORDER 343 D — provet drar osedda frågor först', () => {
   for (const pavilion of PAVILIONS) {
-    it(`${pavilion}: inga av övningens fem frågor hamnar bland provets första N=10−5`, () => {
+    it(`${pavilion}: provets alla frågor ligger utanför övningens`, () => {
       const s0 = fresh(2);
       const s1 = startVisit(s0, pavilion, 'practice');
       const practiceIds = new Set(s1.pavilionVisit!.questionIds);
 
-      // Stäng övningen innan provet — pavilionVisit är still non-null,
-      // startVisit blockerar då. Rensa pavilionVisit direkt för testet;
-      // det motsvarar closeVisit utan att behöva fullfölja alla frågor.
       const s2 = { ...s1, pavilionVisit: null };
       const s3 = startVisit(s2, pavilion, 'exam');
       const examIds = s3.pavilionVisit!.questionIds;
 
-      // Provets första `osedda-tillgängliga` frågor ska inte överlappa
-      // övningen. Pool 10, övning 5 → osedda 5, prov 8 → 5 första osedda,
-      // 3 sista ur reserven.
-      const unseenAvailable = 10 - PRACTICE.questions;
-      for (let i = 0; i < Math.min(unseenAvailable, examIds.length); i++) {
-        expect(practiceIds.has(examIds[i])).toBe(false);
+      // Med pool 20 och övning 5 finns 15 osedda ≥ 8 prov → ingen
+      // provfråga ska överlappa övningen.
+      for (const id of examIds) {
+        expect(practiceIds.has(id)).toBe(false);
       }
     });
   }
@@ -63,15 +61,30 @@ describe('ORDER 343 D — provet drar osedda frågor först', () => {
 
 describe('ORDER 343 D — reservbruk mäts per paviljong', () => {
   for (const pavilion of PAVILIONS) {
-    it(`${pavilion}: pavilionExamReserveUsed räknar frågor ur sedda-reserven`, () => {
+    it(`${pavilion}: pavilionExamReserveUsed = 0 när osedda räcker (pool 20, övning 5, prov 8)`, () => {
       const s0 = fresh(3);
       const s1 = startVisit(s0, pavilion, 'practice');
       const s2 = { ...s1, pavilionVisit: null };
       const s3 = startVisit(s2, pavilion, 'exam');
       const used = s3.pavilionExamReserveUsed?.[pavilion] ?? 0;
-      // Pool 10, övning 5, prov 8. Osedda räcker till 5 av 8, så 3
-      // kommer ur reserven.
-      const expected = Math.max(0, EXAM.questionsDrawn - (10 - PRACTICE.questions));
+      const expected = Math.max(0, EXAM.questionsDrawn - (POOL - PRACTICE.questions));
+      expect(used).toBe(expected);
+    });
+
+    it(`${pavilion}: reserveUsed=1 om flera övningar förbrukar osedda-halvan`, () => {
+      // Tre övningar à 5 → 15 sedda frågor, kvar: 5 osedda. Prov drar 8 → 3 ur reserven.
+      let s: SimulationState = fresh(5);
+      for (let i = 0; i < 3; i++) {
+        s = startVisit(s, pavilion, 'practice');
+        s = { ...s, pavilionVisit: null };
+      }
+      const seen = s.pavilionPracticeSeenIds?.[pavilion]?.length ?? 0;
+      // Endast unika räknas, men vi vet att övningen tar fem och poolen är 20, så dedupen
+      // kan ge 5, 10 eller 15 beroende på rng. Mät sedan från det.
+      const sExam = startVisit(s, pavilion, 'exam');
+      const used = sExam.pavilionExamReserveUsed?.[pavilion] ?? 0;
+      const unseen = POOL - seen;
+      const expected = Math.max(0, EXAM.questionsDrawn - unseen);
       expect(used).toBe(expected);
     });
   }

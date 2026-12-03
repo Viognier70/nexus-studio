@@ -24,6 +24,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Källa:** ORDER 350 B6 pekar på ORDER 343 D; direkt bekräftat av Anders för denna order.
 - **Ändras tillbaka:** sätt tillbaka `visitPool` + ren shuffle i `pavilionVisit.startVisit`.
 
+### 2026-12-03 · 350A · M6-test filtrerar på nivå = brons
+- **Beslut:** `order343Langd.test.ts` räknar bara brons-frågor i M6.
+- **Skäl:** silver- och guldutkasten införs i samma `bank.meta.json` (ORDER 350A §5) men är utkast och ska balanseras i en separat innehållsorder. Provspelet 2026-11-04 fynd 1 gäller bronsprovet; det är nivån M6 adresserar.
+- **Källa:** ORDER 350 § 3 M6 i kontext av provspelets fynd.
+- **Ändras tillbaka:** ta bort `if (q.level !== 'brons') continue;` i `perPavilion()` och i test-loopen för alternativantal.
+
+### 2026-12-03 · 350A · PROVISORISKT: nya frågornas ankare = morgon
+- **Beslut:** de 40 nya frågorna (`nya_fragor.sv.json`) får `anchor: { phase: 'morning', rawText: 'morgon' }`.
+- **Skäl:** underlaget saknar ankarinfo. Morgonen är en säker default — frågan väljs då av paviljongsbesöket (Öva/Prov) men triggas aldrig av anchorQuestionPicker under service. Så ingen oönskad fyrning.
+- **Källa:** ORDER 350 § Innehåll ("nya frågor förs in som utkast"). Vision Owner kan sätta riktiga ankare senare.
+- **Ändras tillbaka:** uppdatera `anchor`-fältet per fråga i `bank.meta.json` + motsvarande `ANKARE:`-rad i `PAVILJONGFRAGOR_BRONS.md`. Markerad PROVISORISKT.
+
 (Nya rader läggs underst allt eftersom besluten tas.)
 
 ---

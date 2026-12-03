@@ -28,7 +28,7 @@ import bankTextEn from '../../content/questions/bank.text.en.json';
 import bankTextSv from '../../content/questions/bank.text.sv.draft.json';
 import { OPTIONS_PER_QUESTION } from '../../../sim/balance';
 
-type Meta = { questions: { id: string; pavilion: string; correctIndex: number }[] };
+type Meta = { questions: { id: string; pavilion: string; level: string; correctIndex: number }[] };
 type TextFile = { texts: Record<string, { options: string[] }> };
 
 const MAX_LONGEST_CORRECT_RATE = 0.3;
@@ -47,8 +47,13 @@ function size(s: string): number {
 }
 
 function perPavilion(): Record<string, { id: string; correctIndex: number }[]> {
+  // ORDER 350A: filtrera på nivå = 'brons'. Silver/guld-utkast ligger i
+  // samma fil (via ORDER 350A §5) men balanseras separat i en senare
+  // delorder. M6 i ORDER 350 pekar explicit på bronsprovet (provspelet
+  // 2026-11-04), så det är nivån testet mäter.
   const out: Record<string, { id: string; correctIndex: number }[]> = {};
   for (const q of bank.questions) {
+    if (q.level !== 'brons') continue;
     (out[q.pavilion] ??= []).push({ id: q.id, correctIndex: q.correctIndex });
   }
   return out;
@@ -115,6 +120,7 @@ describe('ORDER 343 — längsta alternativet är inte rätt oftare än slumpen'
 
 describe('ORDER 343 — antal alternativ per fråga oförändrat', () => {
   for (const q of bank.questions) {
+    if (q.level !== 'brons') continue;
     for (const lang of ['sv', 'en'] as const) {
       it(`${q.id} (${lang}): ${OPTIONS_PER_QUESTION} alternativ`, () => {
         expect(texts[lang].texts[q.id].options).toHaveLength(OPTIONS_PER_QUESTION);

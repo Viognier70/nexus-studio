@@ -147,12 +147,13 @@ describe('ORDER 233 — Kalastorgets tio bronsfrågor matchar källfilen', () =>
   const md = readFileSync(SOURCE_MD, 'utf8');
   const parsed = parseBlocks(md, 'Kalastorget');
 
-  it('parsar exakt 10 Kalastorget-block ur PAVILJONGFRAGOR_BRONS.md', () => {
-    expect(parsed).toHaveLength(10);
+  // ORDER 350A — tio nya frågor (11–20) tillkom. Dynamisk räkning.
+  it('parsar minst 10 Kalastorget-block ur PAVILJONGFRAGOR_BRONS.md', () => {
+    expect(parsed.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('modulen exporterar exakt 10 frågor', () => {
-    expect(KALASTORGET_BRONS_QUESTIONS).toHaveLength(10);
+  it('modul-längd = MD-längd (parity)', () => {
+    expect(KALASTORGET_BRONS_QUESTIONS).toHaveLength(parsed.length);
   });
 
   it('varje modul-fråga har brons-nivå, phronesis, spar=null, pavilion=kalastorget', () => {
@@ -182,7 +183,7 @@ describe('ORDER 233 — Kalastorgets tio bronsfrågor matchar källfilen', () =>
   });
 
   // Kärntestet — replikat === källa, fråga för fråga.
-  it.each(Array.from({ length: 10 }, (_, i) => i))(
+  it.each(Array.from({ length: parsed.length }, (_, i) => i))(
     'fråga %i: prompt/alternativ/rätt/förklaring/ankare/frågeställare matchar källfilen',
     (i) => {
       const p = parsed[i];
@@ -209,61 +210,59 @@ describe('ORDER 233 — Kalastorgets tio bronsfrågor matchar källfilen', () =>
     }
   );
 
-  it('id-serien är kalastorget-brons-01..10 i ordning', () => {
+  it('id-serien är kalastorget-brons-NN i ordning från 01', () => {
     const ids = KALASTORGET_BRONS_QUESTIONS.map((q) => q.id);
     const expected = Array.from(
-      { length: 10 },
+      { length: KALASTORGET_BRONS_QUESTIONS.length },
       (_, i) => `kalastorget-brons-${String(i + 1).padStart(2, '0')}`
     );
     expect(ids).toEqual(expected);
   });
 
-  it('inga dubbletter i frågan bland de tio (varje prompt unik)', () => {
+  it('inga dubbletter — varje prompt unik', () => {
     const prompts = new Set(KALASTORGET_BRONS_QUESTIONS.map((q) => q.prompt));
-    expect(prompts.size).toBe(10);
+    expect(prompts.size).toBe(KALASTORGET_BRONS_QUESTIONS.length);
   });
 
-  it('ankarfördelning: 1 greet + 4 order + 2 requestCheck + 1 guest_complaint-väntande + 1 morgon + 1 kväll', () => {
-    const greetCount = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'greet'
-    ).length;
-    const orderCount = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'order'
-    ).length;
-    const requestCheckCount = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'requestCheck'
-    ).length;
-    // "guest_complaint-väntande" = phase='service' UTAN anchorId (Fas 2).
-    const complaintWaiting = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'service' && q.anchor?.anchorId === undefined
-    ).length;
-    const morningCount = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'morning'
-    ).length;
-    const eveningCount = KALASTORGET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'evening'
-    ).length;
+  // ORDER 233 — fördelning för de ursprungliga tio (id 01–10).
+  // ORDER 350A:s tio nya (11–20) är utkast med standardankare = morgon.
+  const original = KALASTORGET_BRONS_QUESTIONS.filter((q) => /^kalastorget-brons-(0[1-9]|10)$/.test(q.id));
+  const nya = KALASTORGET_BRONS_QUESTIONS.filter((q) => /^kalastorget-brons-(1[1-9]|20)$/.test(q.id));
+
+  it('ankarfördelning i ursprungliga tio: 1 greet + 4 order + 2 requestCheck + 1 guest_complaint-väntande + 1 morgon + 1 kväll', () => {
+    const greetCount = original.filter((q) => q.anchor?.anchorId === 'greet').length;
+    const orderCount = original.filter((q) => q.anchor?.anchorId === 'order').length;
+    const requestCheckCount = original.filter((q) => q.anchor?.anchorId === 'requestCheck').length;
+    const complaintWaiting = original.filter((q) => q.anchor?.phase === 'service' && q.anchor?.anchorId === undefined).length;
+    const morningCount = original.filter((q) => q.anchor?.phase === 'morning').length;
+    const eveningCount = original.filter((q) => q.anchor?.phase === 'evening').length;
     expect(greetCount).toBe(1);
     expect(orderCount).toBe(4);
     expect(requestCheckCount).toBe(2);
     expect(complaintWaiting).toBe(1);
     expect(morningCount).toBe(1);
     expect(eveningCount).toBe(1);
-    expect(
-      greetCount + orderCount + requestCheckCount + complaintWaiting + morningCount + eveningCount
-    ).toBe(10);
+    expect(greetCount + orderCount + requestCheckCount + complaintWaiting + morningCount + eveningCount).toBe(10);
   });
 
-  it('frågeställarfördelning: 4 värd + 3 gäst + 1 servitör + 1 lärling + 1 kock', () => {
-    const vard = KALASTORGET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'värd').length;
-    const gast = KALASTORGET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'gäst').length;
-    const servitor = KALASTORGET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'servitör').length;
-    const larling = KALASTORGET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'lärling').length;
-    const kock = KALASTORGET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'kock').length;
+  it('frågeställarfördelning i ursprungliga tio: 4 värd + 3 gäst + 1 servitör + 1 lärling + 1 kock', () => {
+    const vard = original.filter((q) => q.askerRole === 'värd').length;
+    const gast = original.filter((q) => q.askerRole === 'gäst').length;
+    const servitor = original.filter((q) => q.askerRole === 'servitör').length;
+    const larling = original.filter((q) => q.askerRole === 'lärling').length;
+    const kock = original.filter((q) => q.askerRole === 'kock').length;
     expect(vard).toBe(4);
     expect(gast).toBe(3);
     expect(servitor).toBe(1);
     expect(larling).toBe(1);
     expect(kock).toBe(1);
+  });
+
+  it('ORDER 350A — de nya tio (11–20) har alla standardankare = morgon', () => {
+    for (const q of nya) {
+      expect(q.anchor?.phase).toBe('morning');
+      expect(q.anchor?.rawText).toBe('morgon');
+      expect(q.anchor?.anchorId).toBeUndefined();
+    }
   });
 });

@@ -1,0 +1,687 @@
+{
+  "language": "en",
+  "status": "utkast",
+  "note": "40 new bronze questions (11–20 per pavilion) for ORDER 343 D, English translation by Claude 2026-12-03. Reviewed by Anders before being brought in.",
+  "questions": [
+    {
+      "id": "maltidbiblioteket-brons-11",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "lärling",
+      "correctIndex": 0,
+      "reference": "Gustafsson, I-B., Öström, Å., Johansson, J. & Mossberg, L. (2006). The Five Aspects Meal Model: a tool for developing meal services in restaurants. Journal of Foodservice 17, 84–93.",
+      "prompt": "Meal studies in Grythyttan often start from the Five Aspects Meal Model. What are the five aspects?",
+      "options": [
+        "The room, the meeting, the product, the control system and the atmosphere",
+        "Taste, smell, appearance, texture and the sound of the food in the mouth",
+        "The raw ingredient, the technique, the taste, the price and the presentation",
+        "The guests, the chef, the waiter, the owner and the regular supplier"
+      ],
+      "explanation": "The model from the Grythyttan School sees the meal as a whole: the room it's eaten in, the meeting between guest and staff, the product (food and drink), the control system (finances, management and law) and the atmosphere that emerges from the whole. B tempts because the senses are central to a meal, but they sit inside the product and the atmosphere, not as aspects of the model."
+    },
+    {
+      "id": "maltidbiblioteket-brons-12",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 2,
+      "reference": "Brillat-Savarin, J. A. (1825). Physiologie du goût. Paris.",
+      "prompt": "There's a line on the wall: \"Tell me what you eat, and I'll tell you who you are.\" Who wrote it?",
+      "options": [
+        "Auguste Escoffier, in Le Guide culinaire from 1903",
+        "Marie-Antoine Carême, in a cookbook from the 1830s",
+        "Brillat-Savarin, in The Physiology of Taste from 1825",
+        "Alexandre Dumas, in his great culinary dictionary of 1873"
+      ],
+      "explanation": "Jean Anthelme Brillat-Savarin was a lawyer and gastronome. His Physiologie du goût from 1825 counts as one of the founding texts for gastronomy as a field of knowledge. A tempts because Escoffier is the best-known name in classical French cooking, but he wrote about technique and kitchen organisation, not aphorisms about what eating says about us."
+    },
+    {
+      "id": "maltidbiblioteket-brons-13",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 0,
+      "reference": "Manifest för det nya nordiska köket, Köpenhamn 2004; Nordiska ministerrådet, programmet Ny Nordisk Mat.",
+      "prompt": "The menu talks about \"the new Nordic cuisine\". Where does the term come from?",
+      "options": [
+        "From a manifesto signed by Nordic chefs in Copenhagen in 2004",
+        "From an EU regulation on protected Nordic foodstuffs from the 1990s",
+        "From the Swedish chefs' association, who wanted to replace French cooking",
+        "From a cookbook by Tore Wretman that came out in the early 1970s"
+      ],
+      "explanation": "In 2004 chefs from the Nordic countries gathered at the initiative of Claus Meyer and signed a ten-point manifesto about purity, season, local ingredients, health and animal welfare. The Nordic Council of Ministers then picked up the ideas in the programme New Nordic Food. D tempts because Wretman renewed Swedish home cooking, but the term itself is younger."
+    },
+    {
+      "id": "maltidbiblioteket-brons-14",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "Livsmedelsverket, Bäst före och sista förbrukningsdag; förordning (EU) nr 1169/2011, art. 24.",
+      "prompt": "In the fridge there's fresh chicken marked \"use by\" yesterday and yoghurt marked \"best before\" yesterday. What applies?",
+      "options": [
+        "Both can be used a couple more days if they smell and look fine on inspection",
+        "The chicken is discarded; the yoghurt can be used if judged to be fine",
+        "Both are discarded, since the date is a cut-off for any service to guests",
+        "The yoghurt is discarded, since cultured products turn unsafe fastest of all"
+      ],
+      "explanation": "Use-by dates go on foods that can quickly become dangerous, and those foods must not be served after the date. Best-before is a quality guarantee: the product can be fine for longer, and the person serving makes the call. A tempts because smell and appearance do work for best-before, but bacteria like listeria and salmonella are neither visible nor smellable."
+    },
+    {
+      "id": "maltidbiblioteket-brons-15",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "lärling",
+      "correctIndex": 3,
+      "reference": "Livsmedelsverket, Listeria.",
+      "prompt": "The fridge holds 4 °C. Is the cured salmon safe from bacterial growth at that temperature?",
+      "options": [
+        "Yes, below 5 °C bacterial growth is essentially stopped until the product is warmed",
+        "Yes, provided the salmon is salted, since salt alone prevents any growth at all",
+        "No, but only if the packaging has been opened and oxygen has reached the fish",
+        "No, listeria can grow slowly in the cold, so the shelf life has to be respected"
+      ],
+      "explanation": "Listeria monocytogenes tolerates salt and grows even at fridge temperatures, slowly but steadily. That's why cured and cold-smoked fish are risk products, especially for pregnant women and the elderly, and their shelf life is short. A tempts because cold does slow most bacteria, but listeria is the exception."
+    },
+    {
+      "id": "maltidbiblioteket-brons-16",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "lärling",
+      "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Why should a bread dough be kneaded a long time, while a short pastry should be worked as little as possible?",
+      "options": [
+        "Kneading builds the gluten network, which gives bread its spring but makes pastry tough",
+        "Kneading warms the dough so the yeast wakes up, but the butter in pastry melts",
+        "Kneading adds air the bread needs, but makes the pastry crack in the oven later",
+        "Kneading dissolves the sugar in bread, but in pastry the sugar turns grainy instead"
+      ],
+      "explanation": "The proteins gliadin and glutenin in wheat flour form gluten when they meet water and are worked. In bread the network needs to be strong and elastic to hold the gas. In short pastry that same network gives a tough, hard biscuit. B tempts because the butter really does need to stay cold in a short pastry, but that doesn't explain why bread needs long kneading."
+    },
+    {
+      "id": "maltidbiblioteket-brons-17",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 1,
+      "reference": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+      "prompt": "Why does an espresso with robusta in the blend taste more bitter than one made from pure arabica?",
+      "options": [
+        "Robusta is always roasted darker, so the bitterness comes from the roast",
+        "Robusta has roughly twice the caffeine and less sugar than arabica does",
+        "Robusta is grown higher up, where the cold makes the beans hard and bitter",
+        "Robusta is ground finer, so the water pulls out more of the bitter compounds"
+      ],
+      "explanation": "Robusta (Coffea canephora) has roughly twice the caffeine, which tastes bitter, and less sugar and oil than arabica. That gives a rougher, more bitter cup but a thicker crema. C tempts because altitude does affect the bean, but it's arabica that's grown highest."
+    },
+    {
+      "id": "maltidbiblioteket-brons-18",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 3,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press, uppslagsordet ”lees”.",
+      "prompt": "The wine list has \"Muscadet sur lie\". What does it mean?",
+      "options": [
+        "The wine has fermented in oak with yeast from the estate, rather than bought yeast",
+        "The wine has been bottled unfiltered, so there may be sediment in the bottle",
+        "The wine comes from old vines growing in the chalky soil along the river",
+        "The wine has been left on the lees after fermentation, which gives body"
+      ],
+      "explanation": "Sur lie means \"on the lees\". The wine is left on the dead yeast over the winter, which gives more texture, a bready note and sometimes a light prickle. Muscadet is the classic example. B tempts because an unfiltered wine has also been in contact with lees, but sur lie describes the ageing before bottling."
+    },
+    {
+      "id": "maltidbiblioteket-brons-19",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "At the mountain lodge, 1 500 metres above sea level, the pasta takes longer to cook. Why?",
+      "options": [
+        "The air is drier, so more water evaporates and the pot keeps cooling down",
+        "The water there has fewer minerals and therefore conducts heat worse",
+        "Lower air pressure means the water boils below 100 °C and stays cooler",
+        "The cold outside brings the temperature in the pot down despite the hob"
+      ],
+      "explanation": "Water's boiling point depends on air pressure. At 1 500 metres it boils at around 95 °C, and the water won't get any hotter however high you turn the hob. That's why anything boiled takes longer. A tempts because evaporation does increase at altitude, but it doesn't change the water's temperature."
+    },
+    {
+      "id": "maltidbiblioteket-brons-20",
+      "pavilion": "maltidbiblioteket",
+      "axis": "episteme",
+      "track": null,
+      "asker": "lärling",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "What makes a sourdough both rise and turn tangy at the same time?",
+      "options": [
+        "Acetic acid added to the starter, which then binds the water in the flour",
+        "The enzymes in rye flour, which break down the starch into gas and acid",
+        "Wild yeast provides the carbon dioxide, and lactic acid bacteria the tang",
+        "Brewer's yeast mixed into the flour, which then multiplies all on its own"
+      ],
+      "explanation": "A sourdough is a culture of wild yeast and lactic acid bacteria. The yeast produces carbon dioxide that lifts the dough, and the bacteria produce lactic and acetic acid that give flavour and better keeping. B tempts because the flour's enzymes really do break starch into sugar, but that sugar is the food for the yeast and bacteria. The enzymes themselves don't ferment."
+    },
+    {
+      "id": "metodkoket-brons-11",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The apprentice rinses the arborio rice before the risotto. Why do you stop him?",
+      "options": [
+        "Rinsing washes away the surface starch that gives the risotto its creaminess",
+        "Rinsing makes the rice take on too much water before it meets the stock",
+        "Rinsing removes a protective layer that stops the grains from splitting open",
+        "Rinsing flushes off the aroma, which sits in the outermost layer of the grain"
+      ],
+      "explanation": "The creaminess in a risotto comes from starch that comes loose from the surface of the grains as the rice is stirred with hot stock. Rinse it off and the risotto turns loose. B tempts because wet rice does take up water, but it's the starch, not the moisture, that decides the result."
+    },
+    {
+      "id": "metodkoket-brons-12",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The cream sauce for the pasta has split and looks oily. What do you reach for first?",
+      "options": [
+        "More butter in cold cubes, so the fat has something to bind to again",
+        "A splash of the pasta water, whose starch binds the fat and the liquid",
+        "A tablespoon of flour whisked straight in, to pull the thin part together",
+        "Higher heat for a short moment, so the water boils off and the sauce thickens"
+      ],
+      "explanation": "The pasta water contains starch that has come off the pasta. That starch acts as a stabiliser and helps fat and liquid hold together as a glossy sauce. A tempts because cold butter can save a beurre blanc, but in a sauce that's already oily it just adds more fat with nothing to bind it. D makes things worse."
+    },
+    {
+      "id": "metodkoket-brons-13",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The veal stock has boiled hard all morning and come out cloudy. What should have been done?",
+      "options": [
+        "The bones should have been roasted longer, so the proteins set before the water",
+        "The stock should have been salted early, so the cloudiness settles to the bottom",
+        "The stock should have been simmered; a hard boil mixes fat and protein in",
+        "The stock should have had a lid, so the steam doesn't carry off flavour compounds"
+      ],
+      "explanation": "When the stock boils hard, fat and dissolved proteins are smashed into small droplets and particles that get mixed into the liquid and make it cloudy. At a gentle simmer they rise to the top and can be skimmed off. A tempts because roasting gives colour and flavour, but a stock won't come out clear if it then gets boiled hard."
+    },
+    {
+      "id": "metodkoket-brons-14",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Why are chips fried twice, first at a lower and then at a higher temperature?",
+      "options": [
+        "The first time the surface sets from the heat, the second time it takes its colour",
+        "The first time cooks the potato through, the second time crisps up the outside",
+        "The first time the fat penetrates, the second time most of it drips off again",
+        "The first time builds a shell of starch, the second cooks the potato to done"
+      ],
+      "explanation": "On the first fry, around 140–160 °C, the potato cooks through without the surface going dark. After a rest the surface has dried out, and on the second fry, around 180 °C, it crisps up. C tempts because potato really does take up fat, but the aim is the opposite — keeping fat uptake low."
+    },
+    {
+      "id": "metodkoket-brons-15",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The sirloin should be 56 °C in the middle when it's carved. When do you take it out of the oven?",
+      "options": [
+        "At 56 °C, so it sits exactly right once the resting is done",
+        "At 60 °C, since the meat cools a few degrees while it rests on the board",
+        "At 50 °C, and then back in on top heat just before serving to finish it",
+        "At about 52 °C, since the heat in the surface keeps moving inwards"
+      ],
+      "explanation": "The surface of a roast is hotter than the middle when it comes out, and the heat keeps travelling inwards while the meat rests. A thick roast can climb a few degrees in the middle. B tempts because meat does cool in the end, but first the temperature in the middle rises."
+    },
+    {
+      "id": "metodkoket-brons-16",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "Livsmedelsverket, Nedkylning av mat i storkök och restaurang.",
+      "prompt": "Twenty litres of stock need to be chilled for tomorrow. How do you do it?",
+      "options": [
+        "Pour into shallow containers and chill fast in an ice bath before the cold room",
+        "Let the pot cool with its lid on in the kitchen overnight, so nothing gets in",
+        "Put the whole hot pot straight into the cold room, so the cold works on it",
+        "Let the pot simmer gently until tomorrow, so it stays safely above danger"
+      ],
+      "explanation": "A large hot volume cools slowly and sits for a long time in temperatures where bacteria grow fast. Shallow containers and ice baths shorten that time. C tempts because the cold room feels safe, but a big pot holds its heat for hours and warms whatever is standing around it as well."
+    },
+    {
+      "id": "metodkoket-brons-17",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The poached eggs are spreading out in the water and coming out stringy. What makes the biggest difference?",
+      "options": [
+        "More salt in the water, so that the white sets faster around the yolk",
+        "Fresher eggs, since the thick white thins out as the egg ages in the shell",
+        "A hard rolling boil, so that the swirl keeps the whole egg held together",
+        "Room-temperature eggs, so the white isn't shocked by the hot water"
+      ],
+      "explanation": "In a fresh egg most of the white is thick and holds together around the yolk. Over time the white thins and spreads out in the water. A gentle simmer is better than a hard boil, which tears the white apart. A tempts because salt and vinegar can make the surface set a little faster, but they don't replace a fresh egg."
+    },
+    {
+      "id": "metodkoket-brons-18",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "The skin on the pikeperch fillet sticks to the pan and the fillet curls up. What do you do next time?",
+      "options": [
+        "Fry on medium heat in a cold pan, so the skin releases itself when it's ready",
+        "Flour the whole fillet thoroughly, so the flour shields the skin from the hot pan",
+        "Dry the skin, heat the pan and press the fillet down for the first few seconds",
+        "Place the fillet flesh-side down first, so the skin has time to come up to heat"
+      ],
+      "explanation": "Moisture on the skin means it steams rather than fries, and then it sticks. The skin also shrinks with the heat and curls the fillet; a light press for the first seconds holds it against the pan. A tempts because fish is delicate, but in a cool pan the skin sticks even more."
+    },
+    {
+      "id": "metodkoket-brons-19",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "Calvel, R. (1990). Le goût du pain; McGee (2004).",
+      "prompt": "The recipe says: mix flour and water and rest for 30 minutes before the salt and yeast. What do you gain?",
+      "options": [
+        "The gluten starts to develop on its own, so the dough is easier to knead",
+        "The flour gets to ferment a little by itself, which gives the bread more flavour",
+        "The water comes up to room temperature, so the yeast is happy when added",
+        "The flour's enzymes break down, so the bread gets a tighter, more even crumb"
+      ],
+      "explanation": "During the rest, the flour takes up the water and the gluten starts to form without any kneading. The dough turns smoother and needs a shorter knead afterwards. The method is called autolyse and was described by the baker Raymond Calvel. B tempts because resting often builds flavour, but without yeast no fermentation is happening."
+    },
+    {
+      "id": "metodkoket-brons-20",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "Livsmedelsverket, Undvik korskontaminering.",
+      "prompt": "You need to cut chicken fillet and salad for the same dish. How do you arrange the work?",
+      "options": [
+        "Chicken first, then rinse the board in cold water and move on to the salad",
+        "Both on the same board in order, since the chicken is going to be cooked anyway",
+        "Chicken first, then the salad, but use a new knife for the salad to be sure",
+        "Salad first on a clean board and chicken last, or use separate boards for each"
+      ],
+      "explanation": "The salad is eaten raw, so nothing from the raw chicken may reach it. Do what won't be heated first, or use separate boards and knives. A tempts because rinsing feels like cleaning, but cold water doesn't take the bacteria off. B forgets that the salad doesn't go through heat."
+    },
+    {
+      "id": "stensota-brons-11",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press.",
+      "prompt": "Five wines are going into the tasting menu. Which principle for the order holds most of the time?",
+      "options": [
+        "From expensive to cheap, so the guests remember the finest wine from the start",
+        "From light to full and from dry to sweet, so nothing overpowers what comes next",
+        "From old to young, since older wines tend to lose their aromas in the glass",
+        "From red to white, since the reds need the most time in the glass to breathe"
+      ],
+      "explanation": "A big or sweet wine makes a lighter, drier wine afterwards taste thin and sour. So the order usually goes from light to full and from dry to sweet, then adjusted to the dishes. C tempts because older wines can be fragile in the glass, but that doesn't decide the order."
+    },
+    {
+      "id": "stensota-brons-12",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "sommelier",
+      "correctIndex": 2,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”glasses”.",
+      "prompt": "How much red wine do you pour into a large wine glass at the table?",
+      "options": [
+        "Almost full, so the guest can see the restaurant is being generous with the wine",
+        "Half the glass, since that usually matches the restaurant's standard measure",
+        "About a third, so there's room to swirl and gather the aromas above the surface",
+        "As little as possible, so the wine has time to warm towards room temperature"
+      ],
+      "explanation": "A large glass filled to about a third leaves room to swirl the wine and lets the aromas gather above the surface. B tempts because half a glass sounds reasonable, but in a big glass it's too much for swirling and smelling to work."
+    },
+    {
+      "id": "stensota-brons-13",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "sommelier",
+      "correctIndex": 0,
+      "reference": "Breslin, P. A. S. & Beauchamp, G. K. (1997). Salt enhances flavour by suppressing bitterness. Nature 387, 563.",
+      "prompt": "The guest says the firm red tastes softer alongside the salty aged cheese. Why?",
+      "options": [
+        "Salt dampens how we perceive bitterness and astringency in the wine itself",
+        "Salt dissolves the tannins in the wine, so they drop out of solution",
+        "The cheese is sweet and covers the wine's acidity, the way a dessert does",
+        "Salt raises the alcohol in the wine, so the wine feels fuller in the mouth"
+      ],
+      "explanation": "Salt dampens how we perceive bitterness, so a firm wine feels softer next to salty food. The fat in the cheese contributes too. B tempts because it sounds chemically plausible, but the tannins are still in the wine. It's the experience in the mouth that changes."
+    },
+    {
+      "id": "stensota-brons-14",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”food and wine matching”.",
+      "prompt": "The starter has a lot of lemon and vinegar. What does the wine need to go with it?",
+      "options": [
+        "Plenty of fruit sweetness, to balance the acid in the dish and soften its edge",
+        "Lots of oak and body, so the wine can stand up to the sharpness of the dish",
+        "Low acidity, so the mouth isn't hit with acid from two sides at the same time",
+        "At least as much acidity as the dish, or the wine will taste flat and thin"
+      ],
+      "explanation": "Acidity in the food makes the wine taste less sharp. If the wine has less acidity than the dish, it tastes flat and thin. C tempts because avoiding double acid feels logical, but it's precisely a crisp wine that holds up."
+    },
+    {
+      "id": "stensota-brons-15",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "gäst",
+      "correctIndex": 0,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”bag-in-box”.",
+      "prompt": "Why does boxed wine keep for weeks after opening, when an opened bottle only lasts a few days?",
+      "options": [
+        "The bag collapses as the wine is poured, so air doesn't reach the wine at all",
+        "Boxed wine has more sulphur added, since it's sold in large volumes at a time",
+        "Boxed wine is pasteurised before packaging and can't really spoil after that",
+        "The cardboard keeps out the light, which is what causes wine to oxidise"
+      ],
+      "explanation": "The wine sits in a plastic bag with a tap. As the wine is poured, the bag collapses, air doesn't get in and the wine oxidises slowly. In an opened bottle the wine is replaced by air. D tempts because light really does harm wine, but it's oxygen that oxidises it."
+    },
+    {
+      "id": "stensota-brons-16",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "sommelier",
+      "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”reduction”.",
+      "prompt": "A young red smells of struck match and rubber when it's opened. The guest asks if it's a fault. What do you do?",
+      "options": [
+        "Swap the bottle at once, since the smell shows that the wine is corked",
+        "Decant and give the wine air, since the smell often lifts off with time",
+        "Chill the wine a few degrees, since the smell comes from being too warm",
+        "Explain that it's the wine's style and that the aroma is going to stay as it is"
+      ],
+      "explanation": "Aromas of struck match, rubber or rotten egg often come from reduction: sulphur compounds from fermentation in a wine that's been shut off from oxygen. Air usually makes the lighter compounds disappear. A tempts because the smell is off, but cork taint smells of damp cellar, not struck match."
+    },
+    {
+      "id": "stensota-brons-17",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "gäst",
+      "correctIndex": 3,
+      "reference": "Oliver, G. (red.) (2012). The Oxford Companion to Beer. Oxford University Press, uppslagsordet ”serving temperature”.",
+      "prompt": "The dark ale is tasting of almost nothing tonight. It came straight out of the fridge. What's wrong?",
+      "options": [
+        "It's been open too long and has lost its carbonation and most of its flavour",
+        "The glass was too warm, so the head carried the aroma out of the glass with it",
+        "A dark ale should always be served ice cold, so this is the beer's own style",
+        "It's too cold, so the aromas are shut in and the malt flavour disappears"
+      ],
+      "explanation": "Low temperature mutes aroma and flavour. A light lager is served cold, but dark and strong ales come forward only a few degrees warmer. A tempts because a flat beer does taste less, but this one came straight out of the fridge."
+    },
+    {
+      "id": "stensota-brons-18",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "sommelier",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner (salt och is).",
+      "prompt": "The champagne for an unexpected celebration is at room temperature. How do you chill it fastest?",
+      "options": [
+        "Put it in the freezer, since the cold there is lower than any of the alternatives",
+        "Stand it in a bucket of ice alone, so the cold isn't diluted by meltwater",
+        "Ice, water and a handful of salt in the bucket, and turn the bottle now and then",
+        "Wrap it in a wet towel and stand it in the fridge for a while before serving"
+      ],
+      "explanation": "Ice water is in contact with the whole surface of the bottle, and salt drops the temperature below zero. That chills much faster than ice alone, where the bottle only touches a few cubes, and faster than the air in a freezer. B tempts because ice feels coldest, but the air between the cubes insulates."
+    },
+    {
+      "id": "stensota-brons-19",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+      "prompt": "The espresso runs through in ten seconds and tastes sour and thin. What do you adjust?",
+      "options": [
+        "The grind finer, so the water takes longer to pass through the coffee bed",
+        "The water cooler, so the sour compounds aren't pulled out of the coffee",
+        "The coffee to a darker roast, since a light roast will always turn out sour",
+        "Less coffee in the basket, so the water has room to move more freely through"
+      ],
+      "explanation": "If the espresso runs too fast the water doesn't have time to pull out sugars and aromas, and it tastes sour and thin. A finer grind slows the flow, and the target is often 25–30 seconds. B tempts because temperature does matter, but cooler water extracts even less and makes the coffee more sour."
+    },
+    {
+      "id": "stensota-brons-20",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "asker": "gäst",
+      "correctIndex": 1,
+      "reference": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”screwcaps”.",
+      "prompt": "The wine I chose has a screwcap. Does that mean it's a cheap wine?",
+      "options": [
+        "Yes, screwcaps are used for wine that's meant to be drunk within a few months",
+        "No, screwcaps are common for quality wine and give no cork taint at all",
+        "Yes, since wine with a screwcap can't be aged at all without oxidising quickly",
+        "No, but the wine does need to be decanted, since the screwcap shuts it in"
+      ],
+      "explanation": "In New Zealand and Australia, most wines have a screwcap, including the expensive ones. The screwcap gives no cork taint and lets in very little oxygen, which preserves freshness. D tempts because wines under screwcap can sometimes show reductive notes, but that doesn't mean they all need decanting."
+    },
+    {
+      "id": "kalastorget-brons-11",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 2,
+      "reference": "Livsmedelsverket, Celiaki och gluten; förordning (EU) nr 1169/2011.",
+      "prompt": "I have coeliac disease. Are the chips gluten-free?",
+      "options": [
+        "Yes, potato contains no gluten, so they're entirely safe for you to eat",
+        "Yes, if you take them without any sauce, since the gluten is in the mayonnaise",
+        "It depends. The fryer is shared with breaded fish, so I'll check with the kitchen",
+        "No, and because of that we unfortunately can't serve you anything at all"
+      ],
+      "explanation": "The potato is gluten-free, but the oil in a shared fryer picks up gluten from breading, and for someone with coeliac disease small amounts are enough. The right move is to say so and see what the kitchen can offer instead. A tempts because it holds for the raw ingredient, but not for how it's cooked. D shuts the door for no reason."
+    },
+    {
+      "id": "kalastorget-brons-12",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "Förordning (EU) nr 1169/2011, art. 7 (information får inte vilseleda).",
+      "prompt": "The supplier has switched to cheaper foreign chicken. The menu still says \"Swedish chicken\". What do you do?",
+      "options": [
+        "Leave the menu as it is until the next print run, since no guest will notice",
+        "Change the text today, or decline the switch if origin is part of the dish",
+        "Keep the text but tell the servers to answer honestly if any guest asks",
+        "Write \"Nordic chicken\", since that term covers both suppliers equally well"
+      ],
+      "explanation": "Information about origin must not mislead the guest. If the menu says Swedish chicken, it has to be Swedish chicken. If origin is part of what you're selling, the switch may cost more in trust than it saves. C tempts because it sounds honest, but it puts the burden on the guest to ask."
+    },
+    {
+      "id": "kalastorget-brons-13",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "Arbetsmiljölagen (1977:1160), 3 kap. (arbetsgivarens ansvar).",
+      "prompt": "A cook comes in for the evening shift smelling of alcohol. You're fully booked. What do you do?",
+      "options": [
+        "Take him aside, move him off knife and stove, and follow up with him tomorrow",
+        "Let him work a quieter station, since the team is going to be needed tonight",
+        "Say something to him in front of the team, so everyone sees it isn't acceptable",
+        "Pretend not to notice and bring the matter up only if it happens a second time"
+      ],
+      "explanation": "Safety in the kitchen comes first, both for him and for everyone else. Speaking to him in private protects his dignity, and the conversation the next day is where the real issue can come out. B tempts because the evening has to run, but knives and hot oil sit at every station. C humiliates him."
+    },
+    {
+      "id": "kalastorget-brons-14",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "värd",
+      "correctIndex": 1,
+      "reference": null,
+      "prompt": "A guest posts a harsh review online. Half of it is accurate, the rest isn't. How do you reply?",
+      "options": [
+        "Correct every factual error point by point, so other readers get the whole truth",
+        "Thank them, take on board what's accurate, correct one thing calmly and invite back",
+        "Don't reply at all, since any answer only gives the review more attention online",
+        "Ask the guest to take the review down in exchange for a free dinner next time"
+      ],
+      "explanation": "The reply is read by every future guest, not just by the person who wrote it. A calm answer that acknowledges what's accurate shows you're listening, and one factual correction is enough. A tempts because the truth should come out, but a list of corrections reads as defensive. D is buying off criticism."
+    },
+    {
+      "id": "kalastorget-brons-15",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "värd",
+      "correctIndex": 3,
+      "reference": null,
+      "prompt": "A child is screaming at table five. The couple at table six sighs loudly and looks at you. What do you do?",
+      "options": [
+        "Ask the family to step outside with the child for a bit, so the rest get some quiet",
+        "Do nothing, since children are part of life and others should put up with the noise",
+        "Offer the couple a glass of wine and promise them that the family will leave soon",
+        "Offer the couple another table and give the child something to keep them busy"
+      ],
+      "explanation": "Both tables are your guests. Giving the couple a way out and the family something that helps the child solves the situation without singling anyone out. A tempts because it brings quiet fast, but it shames the family in front of the room. C promises something you can't deliver."
+    },
+    {
+      "id": "kalastorget-brons-16",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "Livsmedelsverket, Minska matsvinnet i restaurang och storkök.",
+      "prompt": "Nearly a third of the bread you put out every evening gets thrown away. What do you do?",
+      "options": [
+        "Bake less bread and run out early, even if the odd guest has to go without",
+        "Measure what gets eaten, cut the basket and offer refills when they're needed",
+        "Stop serving bread altogether, since it isn't included in the price of any dish",
+        "Give the leftover bread to the staff, so nothing from the kitchen has to be thrown"
+      ],
+      "explanation": "Measuring first gives you an answer about how much is actually needed. A smaller basket with refills cuts waste without anyone going without, saves money and ingredients, and reads as attentive service. D tempts because nothing is thrown out, but it doesn't address baking and setting out too much, and bread that's been on a guest table shouldn't be served again."
+    },
+    {
+      "id": "kalastorget-brons-17",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "värd",
+      "correctIndex": 0,
+      "reference": null,
+      "prompt": "The owner wants one fewer waiter on Saturdays to save money. Bookings are growing. What do you do?",
+      "options": [
+        "Show the bookings and propose that staffing follows the number of guests in",
+        "Say yes, since the owner decides and the team will have to run a bit faster",
+        "Say no, since a smaller team always means worse service and more complaints",
+        "Agree to it but quietly take the waiter's shifts yourself without saying anything"
+      ],
+      "explanation": "The owner has a right to want to save, and you have the knowledge of what Saturday takes. Showing the numbers and proposing staffing that follows bookings weighs the finances against working conditions and the guest experience. D tempts because it saves the evening, but it hides the problem and wears you out."
+    },
+    {
+      "id": "kalastorget-brons-18",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "gäst",
+      "correctIndex": 2,
+      "reference": null,
+      "prompt": "Pick something nice for us, whatever you like yourself!",
+      "options": [
+        "Pick the most expensive wine on the list, since they asked for what you prefer",
+        "Pick the cheapest, so that no one at the table is made uncomfortable by the price",
+        "Suggest two or three wines at different price levels and point at the list quietly",
+        "Ask out loud at the table how much they're prepared to spend on the wine tonight"
+      ],
+      "explanation": "By suggesting a few wines and discreetly pointing at prices on the list, the guest can pick a level without naming a figure in front of the party. A tempts because they asked for your choice, but the one paying can get an uncomfortable surprise. D makes it awkward for everyone."
+    },
+    {
+      "id": "kalastorget-brons-19",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "servitör",
+      "correctIndex": 2,
+      "reference": null,
+      "prompt": "The kitchen wants a share of the tips. The front of house think they're theirs. How do you resolve it?",
+      "options": [
+        "The floor keeps the tips, since they're the ones meeting guests every evening",
+        "The kitchen gets most of it, since the food is the reason the guests come at all",
+        "You agree on an open split that everyone has had a chance to speak into",
+        "The manager divides the tips every evening on judgement, without accounting"
+      ],
+      "explanation": "The tip is the guest's thanks to the whole team. A split that's open and that everyone helped shape builds trust, even if no one gets exactly what they wanted. A tempts because the floor gets the tip in hand, but the kitchen does half the evening's work. D breeds mistrust."
+    },
+    {
+      "id": "kalastorget-brons-20",
+      "pavilion": "kalastorget",
+      "axis": "phronesis",
+      "track": null,
+      "asker": "servitör",
+      "correctIndex": 3,
+      "reference": "Diskrimineringslagen (2008:567), 2 kap. 3 § (arbetsgivarens skyldighet att utreda och åtgärda trakasserier).",
+      "prompt": "A regular puts his hand on my back and comments on my looks every time he's here. What do we do?",
+      "options": [
+        "You avoid his table so you can get away from him without making a scene",
+        "We let it go, since he's one of the restaurant's best and most loyal guests",
+        "You tell him to stop yourself next time, since you're the one with the problem",
+        "I'll take it up with him, and if it continues he's not welcome back here again"
+      ],
+      "explanation": "The employer has a duty to stop sexual harassment, including when it comes from a guest. It's the manager who has to have that conversation, not the person it's happening to. A tempts because it protects in the moment, but it lets the behaviour continue and shifts the problem to a colleague."
+    }
+  ]
+}

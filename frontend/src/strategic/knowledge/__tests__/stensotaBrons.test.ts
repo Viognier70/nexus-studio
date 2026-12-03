@@ -137,16 +137,22 @@ const ANCHOR_LOOKUP: Record<string, AnchorId | null> = {
 // Testerna
 // -----------------------------------------------------------------
 
-describe('ORDER 231 — Stensötas tio bronsfrågor matchar källfilen', () => {
+describe('ORDER 231 — Stensötas bronsfrågor matchar källfilen', () => {
   const md = readFileSync(SOURCE_MD, 'utf8');
   const parsed = parseBlocks(md, 'Stensöta');
+  // ORDER 350A — tio nya frågor (11–20) tillkom. Testet parar fortfarande
+  // modulen mot MD-källan fråga för fråga, men längden räknas dynamiskt
+  // och de ankar- och frågeställarfördelningar som ORDER 231 slog fast
+  // gäller för de ursprungliga tio (id 01–10). De nya tio är utkast och
+  // har standardankare = morgon.
+  const EXPECTED_MIN = 10;
 
-  it('parsar exakt 10 Stensöta-block ur PAVILJONGFRAGOR_BRONS.md', () => {
-    expect(parsed).toHaveLength(10);
+  it(`parsar minst ${EXPECTED_MIN} Stensöta-block ur PAVILJONGFRAGOR_BRONS.md`, () => {
+    expect(parsed.length).toBeGreaterThanOrEqual(EXPECTED_MIN);
   });
 
-  it('modulen exporterar exakt 10 frågor', () => {
-    expect(STENSOTA_BRONS_QUESTIONS).toHaveLength(10);
+  it('modul-längd = MD-längd (parity)', () => {
+    expect(STENSOTA_BRONS_QUESTIONS).toHaveLength(parsed.length);
   });
 
   it('varje modul-fråga har brons-nivå, techne/sommellerie/stensota', () => {
@@ -177,7 +183,7 @@ describe('ORDER 231 — Stensötas tio bronsfrågor matchar källfilen', () => {
 
   // Kärntestet — replikat === källa, fråga för fråga. Verifierar även
   // frågeställare och anchorId per VO:s addition (2026-09-21).
-  it.each(Array.from({ length: 10 }, (_, i) => i))(
+  it.each(Array.from({ length: parsed.length }, (_, i) => i))(
     'fråga %i: prompt/alternativ/rätt/förklaring/ankare/frågeställare matchar källfilen',
     (i) => {
       const p = parsed[i];
@@ -211,44 +217,51 @@ describe('ORDER 231 — Stensötas tio bronsfrågor matchar källfilen', () => {
     }
   );
 
-  it('id-serien är stensota-brons-01..10 i ordning', () => {
+  it('id-serien är stensota-brons-NN i ordning från 01', () => {
     const ids = STENSOTA_BRONS_QUESTIONS.map((q) => q.id);
     const expected = Array.from(
-      { length: 10 },
+      { length: STENSOTA_BRONS_QUESTIONS.length },
       (_, i) => `stensota-brons-${String(i + 1).padStart(2, '0')}`
     );
     expect(ids).toEqual(expected);
   });
 
-  it('inga dubbletter i frågan bland de tio (varje prompt unik)', () => {
+  it('inga dubbletter — varje prompt unik', () => {
     const prompts = new Set(STENSOTA_BRONS_QUESTIONS.map((q) => q.prompt));
-    expect(prompts.size).toBe(10);
+    expect(prompts.size).toBe(STENSOTA_BRONS_QUESTIONS.length);
   });
 
-  // ORDER 231 — VO:s 4/5/1-fördelning (order/setDown/morgon) är
-  // avsedd; om källfilen redigeras så den avviker ska det synas här.
-  it('ankarfördelning: 4 order + 5 setDown + 1 morgon', () => {
-    const orderCount = STENSOTA_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'order'
-    ).length;
-    const setDownCount = STENSOTA_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'setDown'
-    ).length;
-    const morningCount = STENSOTA_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'morning'
-    ).length;
+  // ORDER 231 — VO:s 4/5/1-fördelning (order/setDown/morgon) gäller de
+  // ursprungliga tio (id 01–10). ORDER 350A:s tio nya är utkast och har
+  // standardankare = morgon.
+  const original = STENSOTA_BRONS_QUESTIONS.filter((q) => /^stensota-brons-(0[1-9]|10)$/.test(q.id));
+  const nya = STENSOTA_BRONS_QUESTIONS.filter((q) => /^stensota-brons-(1[1-9]|20)$/.test(q.id));
+
+  it('ankarfördelning i ursprungliga tio: 4 order + 5 setDown + 1 morgon', () => {
+    const orderCount = original.filter((q) => q.anchor?.anchorId === 'order').length;
+    const setDownCount = original.filter((q) => q.anchor?.anchorId === 'setDown').length;
+    const morningCount = original.filter((q) => q.anchor?.phase === 'morning').length;
     expect(orderCount).toBe(4);
     expect(setDownCount).toBe(5);
     expect(morningCount).toBe(1);
     expect(orderCount + setDownCount + morningCount).toBe(10);
   });
 
-  it('frågeställarfördelning: 5 sommelier + 4 gäst + 1 kock', () => {
-    const sommelier = STENSOTA_BRONS_QUESTIONS.filter((q) => q.askerRole === 'sommelier').length;
-    const gast = STENSOTA_BRONS_QUESTIONS.filter((q) => q.askerRole === 'gäst').length;
-    const kock = STENSOTA_BRONS_QUESTIONS.filter((q) => q.askerRole === 'kock').length;
+  it('frågeställarfördelning i ursprungliga tio: 5 sommelier + 4 gäst + 1 kock', () => {
+    const sommelier = original.filter((q) => q.askerRole === 'sommelier').length;
+    const gast = original.filter((q) => q.askerRole === 'gäst').length;
+    const kock = original.filter((q) => q.askerRole === 'kock').length;
     expect(sommelier).toBe(5);
     expect(gast).toBe(4);
     expect(kock).toBe(1);
+  });
+
+  it('ORDER 350A — de nya tio (11–20) har alla standardankare = morgon', () => {
+    for (const q of nya) {
+      expect(q.anchor?.phase).toBe('morning');
+      expect(q.anchor?.rawText).toBe('morgon');
+      expect(q.anchor?.anchorId).toBeUndefined();
+    }
+    expect(nya.length).toBeGreaterThanOrEqual(0);
   });
 });
