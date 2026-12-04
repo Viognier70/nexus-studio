@@ -197,7 +197,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
           <div className="nxs-q-left">
             <div className="nxs-q-name">
               <div className="nx-label">{pavilionName} · {modeLabel}</div>
-              <div className="nx-mid nxs-mt-8">{k.forloppKicker ?? 'Förlopp'}</div>
+              <div className="nx-mid nxs-mt-8">{k.forloppKicker}</div>
             </div>
           </div>
           <div className="nxs-q-right" data-testid="screen-O1-ordning">

@@ -9,6 +9,7 @@ import { formatSek } from '../ui/CashCounter';
 import {
   districtTonight, playerTruckSpotOf, truckSpotFeeSek, truckSpotOpen, TRUCK_SPOT_IDS, TRUCK_SPOTS, type TruckSpotId
 } from '../../sim/districts';
+import { FOODTRUCK } from '../../sim/balance';
 
 /** Det som står under valet: vem som finns i kvarteret och vad som gäller i kväll. Läses av testet. */
 export function spotTonightKeys(spot: TruckSpotId, dayNumber: number): StringKey[] {
@@ -49,7 +50,7 @@ export function TruckSpotPicker() {
             >
               <span className="nxs-spot-name">{tt(lang, `spot.name.${id}` as StringKey)}</span>
               <span className="nx-small">
-                {!open ? tt(lang, 'spot.closed') : fee > 0 ? tt(lang, 'spot.fee', { price: formatSek(fee) }) : tt(lang, 'spot.feeTorget')}
+                {!open ? tt(lang, 'spot.closed') : fee > 0 ? tt(lang, 'spot.fee', { price: formatSek(fee) }) : tt(lang, 'spot.feeTorget', { price: formatSek(FOODTRUCK.pitchFeeWeeklySek) })}
               </span>
             </button>
           );

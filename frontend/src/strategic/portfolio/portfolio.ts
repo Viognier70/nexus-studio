@@ -10,6 +10,7 @@
 
 import type { KnowledgeAxis, SimulationState } from '../types';
 import { MEDAL_LEVELS } from '../../sim/balance';
+import { strings } from '../../content/strings';
 
 export type MaturityLevel = 'novis' | 'praktiker' | 'reflekterande' | 'professionell' | 'expert';
 
@@ -22,45 +23,46 @@ export interface EvidenceRow {
 /** Evidens ur spelarens state. Varje rad har en axel, en förklarande sträng och ett tal. */
 export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
   const out: EvidenceRow[] = [];
+  const e = strings.portfolio.evidence;
   const rank = (lvl: string | undefined) => (lvl ? (MEDAL_LEVELS as readonly string[]).indexOf(lvl) + 1 : 0);
   const pav = state.medals;
 
   // Medaljer → episteme/techne/phronesis beroende på paviljong.
-  if (pav.maltidbiblioteket) out.push({ axis: 'episteme', text: `${pav.maltidbiblioteket} i Måltidsbiblioteket`, value: rank(pav.maltidbiblioteket) });
-  if (pav.kalastorget) out.push({ axis: 'phronesis', text: `${pav.kalastorget} i Kalastorget`, value: rank(pav.kalastorget) });
-  if (pav.stensota) out.push({ axis: 'techne', text: `${pav.stensota} i Stensöta (sommellerie)`, value: rank(pav.stensota) });
-  if (pav.metodkoket) out.push({ axis: 'techne', text: `${pav.metodkoket} i Metodköket (kok)`, value: rank(pav.metodkoket) });
+  if (pav.maltidbiblioteket) out.push({ axis: 'episteme', text: e.medalMaltid(pav.maltidbiblioteket), value: rank(pav.maltidbiblioteket) });
+  if (pav.kalastorget) out.push({ axis: 'phronesis', text: e.medalKalas(pav.kalastorget), value: rank(pav.kalastorget) });
+  if (pav.stensota) out.push({ axis: 'techne', text: e.medalStensota(pav.stensota), value: rank(pav.stensota) });
+  if (pav.metodkoket) out.push({ axis: 'techne', text: e.medalMetod(pav.metodkoket), value: rank(pav.metodkoket) });
   if (pav.gastronomiskateatern) {
     const r = rank(pav.gastronomiskateatern);
-    out.push({ axis: 'episteme', text: `${pav.gastronomiskateatern} i Gastronomiska Teatern`, value: r });
-    out.push({ axis: 'techne', text: `${pav.gastronomiskateatern} i Gastronomiska Teatern`, value: r });
-    out.push({ axis: 'phronesis', text: `${pav.gastronomiskateatern} i Gastronomiska Teatern`, value: r });
+    out.push({ axis: 'episteme', text: e.medalTeater(pav.gastronomiskateatern), value: r });
+    out.push({ axis: 'techne', text: e.medalTeater(pav.gastronomiskateatern), value: r });
+    out.push({ axis: 'phronesis', text: e.medalTeater(pav.gastronomiskateatern), value: r });
   }
 
   // Kvittlog → phronesis (varje rätt beslut i kvitt-eller-dubbelt).
-  const kvittRight = (state.kvittLog ?? []).filter((e) => e.choice === 'goRight' || e.choice === 'stopRight').length;
-  if (kvittRight > 0) out.push({ axis: 'phronesis', text: `Rätt beslut i kvitt eller dubbelt: ${kvittRight}`, value: kvittRight });
+  const kvittRight = (state.kvittLog ?? []).filter((x) => x.choice === 'goRight' || x.choice === 'stopRight').length;
+  if (kvittRight > 0) out.push({ axis: 'phronesis', text: e.kvittRight(kvittRight), value: kvittRight });
 
   // Curious-log → phronesis (rätta svar vid luckan).
-  const curiousRight = (state.curiousLog ?? []).filter((e) => e.grade === 'right').length;
-  if (curiousRight > 0) out.push({ axis: 'phronesis', text: `Rätt svar vid luckan: ${curiousRight}`, value: curiousRight });
+  const curiousRight = (state.curiousLog ?? []).filter((x) => x.grade === 'right').length;
+  if (curiousRight > 0) out.push({ axis: 'phronesis', text: e.curiousRight(curiousRight), value: curiousRight });
 
   // Correctly answered questions (ORDER 350D §4) → episteme.
   const correctAnswers = Object.values(state.correctlyAnsweredIds ?? {}).reduce((s, arr) => s + (arr?.length ?? 0), 0);
-  if (correctAnswers > 0) out.push({ axis: 'episteme', text: `Rätt svar på frågor: ${correctAnswers}`, value: correctAnswers });
+  if (correctAnswers > 0) out.push({ axis: 'episteme', text: e.correctAnswers(correctAnswers), value: correctAnswers });
 
   // ORDER 350K — Dagens vin lösta → techne (sommellerie-spår).
   const dv = state.dagensVinLog ?? [];
-  const solved = dv.filter((e) => e.solved);
+  const solved = dv.filter((x) => x.solved);
   if (solved.length > 0) {
-    const avg = solved.reduce((s, e) => s + e.guesses, 0) / solved.length;
-    out.push({ axis: 'techne', text: `Löste Dagens vin ${solved.length} ${solved.length === 1 ? 'gång' : 'gånger'} (snitt ${avg.toFixed(1)} gissningar).`, value: solved.length });
+    const avg = solved.reduce((s, x) => s + x.guesses, 0) / solved.length;
+    out.push({ axis: 'techne', text: e.dagensVin(solved.length, avg.toFixed(1)), value: solved.length });
   }
 
   // ORDER 350L — Kunskapsstegen: evidensrad när en körning avslutats (stannat eller nått platina).
   const ks = state.kunskapsstegen;
   if (ks && ks.completed && (ks.stepReached ?? 0) > 0) {
-    out.push({ axis: 'phronesis', text: `Nådde steg ${ks.stepReached} i Kunskapsstegen och valde att stanna.`, value: ks.stepReached ?? 0 });
+    out.push({ axis: 'phronesis', text: e.kunskapsstegen(ks.stepReached ?? 0), value: ks.stepReached ?? 0 });
   }
 
   return out;
