@@ -39,6 +39,8 @@ interface Props {
   onOpenCredits: () => void;
   // ORDER 263 — öppnar sparmenyn.
   onOpenSave: () => void;
+  // ORDER 350I — öppnar portföljen.
+  onOpenPortfolio: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -112,7 +114,7 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio }: Props) {
   const sound = useSoundSettings();
   const player = useSimState().player;
   const dispatch = useSimDispatch();
@@ -189,6 +191,21 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             }}
           >
             {strings.rules.menuItem}
+          </button>
+          {/* ORDER 350I — portföljen från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-portfolio"
+            style={itemStyle(3)}
+            onMouseEnter={() => setHoverIdx(3)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenPortfolio();
+              setOpen(false);
+            }}
+          >
+            {strings.portfolio.menuItem}
           </button>
           <button
             role="menuitem"

@@ -2706,6 +2706,38 @@ export const TABLE = {
       en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
     }
   },
+  // ORDER 350I (Anders 2026-12-04) — portföljen i menyn och söndagstidningen.
+  portfolio: {
+    menuItem: { sv: 'Portföljen', en: 'Portfolio' },
+    heading: { sv: 'Portföljen', en: 'Portfolio' },
+    axisEpisteme: { sv: 'Episteme', en: 'Episteme' },
+    axisTechne: { sv: 'Techne', en: 'Techne' },
+    axisPhronesis: { sv: 'Phronesis', en: 'Phronesis' },
+    empty: { sv: '(inga evidens än)', en: '(no evidence yet)' },
+    value: { sv: 'Verksamhetens värde', en: 'Business value' },
+    equity: { sv: 'eget kapital', en: 'equity' },
+    changeSince: { sv: 'förändring sedan i måndags', en: 'change since Monday' },
+    close: { sv: 'Stäng', en: 'Close' },
+    maturity: {
+      novis: { sv: 'Novis', en: 'Novice' },
+      praktiker: { sv: 'Praktiker', en: 'Practitioner' },
+      reflekterande: { sv: 'Reflekterande praktiker', en: 'Reflective practitioner' },
+      professionell: { sv: 'Professionell', en: 'Professional' },
+      expert: { sv: 'Expert', en: 'Expert' }
+    } as Record<string, { sv: string; en: string }>,
+    maturityWhy: {
+      novis: { sv: 'Du har precis börjat.', en: 'You have just begun.' },
+      praktiker: { sv: 'Evidens i minst två kunskapsformer.', en: 'Evidence in at least two forms of knowledge.' },
+      reflekterande: { sv: 'Samma förmåga visad i minst två verksamheter eller lokaler.', en: 'The same ability shown in at least two businesses or venues.' },
+      professionell: { sv: 'Goda beslut under press.', en: 'Good decisions under pressure.' },
+      expert: { sv: 'Omdöme där målen står emot varandra, upprepat.', en: 'Judgement where goals stand opposed, repeatedly.' }
+    } as Record<string, { sv: string; en: string }>,
+    paperHeading: { sv: 'Portföljen', en: 'Portfolio' },
+    paperLine: {
+      sv: (value: string, equity: string, change: string) => `Din verksamhet är värd ${value} kr, eget kapital ${equity} kr, förändring sedan i måndags ${change} kr.`,
+      en: (value: string, equity: string, change: string) => `Your business is worth SEK ${value}, equity SEK ${equity}, change since Monday SEK ${change}.`
+    }
+  },
   // ORDER 280 — Designs leverans kassan och kvällen (nexusStrings.kassan.ts),
   // i spelets form: M1 morgonens inköp, L1 lagret, H1 händelserna, B1 Back
   // your knowledge, S1 sopbilen och K1 klockan. Designs ordval gäller, utom

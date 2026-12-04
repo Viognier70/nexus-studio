@@ -74,13 +74,15 @@ export function maturityLevel(state: SimulationState): MaturityLevel {
   return 'expert';
 }
 
-/** Verksamhetens värde + förändring, för söndagstidningen. Läser valuation.ts vid behov. */
+/** Verksamhetens värde + förändring, för söndagstidningen. ORDER 350I: changeSek = kassan nu −
+ *  kassan vid veckans start (economy.weekStartCashSek). */
 export function portfolioValuation(state: SimulationState): { valueSek: number; equitySek: number; changeSek: number } {
-  const v = state.economy?.lastSettlement;
   const cash = Math.round(state.cash);
+  const v = state.economy?.lastSettlement;
+  const weekStart = state.economy?.weekStartCashSek;
   return {
     valueSek: v?.cashAfterSek ?? cash,
     equitySek: cash,
-    changeSek: 0
+    changeSek: typeof weekStart === 'number' ? cash - weekStart : 0
   };
 }

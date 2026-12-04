@@ -229,6 +229,8 @@ export interface EconomyState {
   loan: LoanState | null;
   // state.revenue när veckan började (efter förra avräkningen).
   weekRevenueStartSek: number;
+  // ORDER 350I — kassan vid veckans start, för söndagstidningens portföljvärdering (förändring sedan i måndags).
+  weekStartCashSek?: number;
   // ORDER 267 — kvällarna sedan förra avräkningen (söndagstidningen).
   weekEvenings?: EveningRecord[];
   // ORDER 290 — kvällarnas resultat över veckorna, till prognosen
@@ -818,7 +820,7 @@ export function settleWeek(state: SimulationState): SimulationState {
   let next: SimulationState = {
     ...draft,
     star,
-    economy: { ...e, loan, risk, rentUncovered, weekRevenueStartSek: state.revenue, weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
+    economy: { ...e, loan, risk, rentUncovered, weekRevenueStartSek: state.revenue, weekStartCashSek: Math.round(state.cash), weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
   };
   let downgradedTo: BusinessClassId | null = null;
   const downgradedFrom = e.downgradePending ? e.businessClass : null;
