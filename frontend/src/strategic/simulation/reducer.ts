@@ -501,6 +501,18 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       if (isStrandedWithoutBusiness(closed) && !closed.pavilionVisit && scheduleSlotsLeft(closed) <= 0) return closeDay(closed);
       return closed;
     }
+    case 'DAGENS_VIN_RESULT': {
+      // ORDER 350K — ett försök per dag; en lograd läggs oavsett utfall. Första gången någonsin
+      // som spelet löses ger krediter på T (techne/sommellerie). Fortsättningslösningar ger inga
+      // krediter, bara en ny lograd och en bättre snittrad i portföljen.
+      const log = state.dagensVinLog ?? [];
+      if (log.some((e) => e.dayNumber === state.day.dayNumber)) return state;
+      const firstSolveEver = action.solved && !log.some((e) => e.solved);
+      const nextLog = [...log, { dayNumber: state.day.dayNumber, guesses: action.guesses, solved: action.solved }];
+      const next = { ...state, dagensVinLog: nextLog };
+      if (!firstSolveEver) return next;
+      return creditQuestion(next, 'techne', 'sommellerie', 1);
+    }
     case 'BEGIN_INTRODUCTION':
       return beginIntroduction(state);
     case 'SAY_UNLOCKED':

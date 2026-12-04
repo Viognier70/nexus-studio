@@ -49,6 +49,14 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
   const correctAnswers = Object.values(state.correctlyAnsweredIds ?? {}).reduce((s, arr) => s + (arr?.length ?? 0), 0);
   if (correctAnswers > 0) out.push({ axis: 'episteme', text: `Rätt svar på frågor: ${correctAnswers}`, value: correctAnswers });
 
+  // ORDER 350K — Dagens vin lösta → techne (sommellerie-spår).
+  const dv = state.dagensVinLog ?? [];
+  const solved = dv.filter((e) => e.solved);
+  if (solved.length > 0) {
+    const avg = solved.reduce((s, e) => s + e.guesses, 0) / solved.length;
+    out.push({ axis: 'techne', text: `Löste Dagens vin ${solved.length} ${solved.length === 1 ? 'gång' : 'gånger'} (snitt ${avg.toFixed(1)} gissningar).`, value: solved.length });
+  }
+
   return out;
 }
 

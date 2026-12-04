@@ -2708,6 +2708,59 @@ export const TABLE = {
       en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
     }
   },
+  // ORDER 350K (Anders 2026-12-04) — Dagens vin (Stensöta): meny + spelbar + evidens i portföljen.
+  dagensVin: {
+    menuItem: { sv: 'Dagens vin', en: "Today's wine" },
+    heading: { sv: 'Dagens vin', en: "Today's wine" },
+    lead: {
+      sv: 'Sex gissningar. Efter varje visas vilka egenskaper som stämmer.',
+      en: 'Six guesses. After each guess the properties that match are shown.'
+    },
+    labels: {
+      farg: { sv: 'Färg', en: 'Colour' },
+      druva: { sv: 'Druva', en: 'Grape' },
+      land: { sv: 'Land', en: 'Country' },
+      region: { sv: 'Region', en: 'Region' },
+      klimat: { sv: 'Klimat', en: 'Climate' },
+      stil: { sv: 'Stil', en: 'Style' }
+    },
+    distance: {
+      closer: { sv: 'närmare', en: 'closer' },
+      farther: { sv: 'längre bort', en: 'farther' },
+      same: { sv: 'samma', en: 'same' }
+    },
+    guess: {
+      sv: (n: number, max: number) => `Gissa (${n}/${max})`,
+      en: (n: number, max: number) => `Guess (${n}/${max})`
+    },
+    wonHeading: {
+      sv: (n: number) => `Du löste Dagens vin på ${n} gissningar!`,
+      en: (n: number) => `You solved Today's wine in ${n} ${n === 1 ? 'guess' : 'guesses'}!`
+    },
+    lostHeading: {
+      sv: (name: string) => `Dagens vin var ${name}.`,
+      en: (name: string) => `Today's wine was ${name}.`
+    },
+    answer: {
+      sv: (name: string, farg: string, druva: string, region: string, land: string) => `${name} — ${farg} ${druva} från ${region}, ${land}.`,
+      en: (name: string, farg: string, druva: string, region: string, land: string) => `${name} — ${farg} ${druva} from ${region}, ${land}.`
+    },
+    alreadyPlayed: { sv: 'Dagens försök är redan gjort', en: "Today's attempt is already made" },
+    todaySolved: {
+      sv: (n: number) => `Du löste det på ${n} gissningar i dag.`,
+      en: (n: number) => `You solved it in ${n} ${n === 1 ? 'guess' : 'guesses'} today.`
+    },
+    todayFailed: { sv: 'Du nådde inte fram i dag.', en: "You didn't get it today." },
+    firstCreditsNote: {
+      sv: '+ en kredit på techne (sommellerie) för första lösningen.',
+      en: '+ one credit on techne (sommellerie) for the first solve.'
+    },
+    close: { sv: 'Stäng', en: 'Close' },
+    evidenceRow: {
+      sv: (count: number, avg: string) => `Löste Dagens vin ${count === 1 ? '1 gång' : `${count} gånger`} (snitt ${avg} gissningar).`,
+      en: (count: number, avg: string) => `Solved Today's wine ${count === 1 ? 'once' : `${count} times`} (avg ${avg} guesses).`
+    }
+  },
   // ORDER 350I (Anders 2026-12-04) — portföljen i menyn och söndagstidningen.
   portfolio: {
     menuItem: { sv: 'Portföljen', en: 'Portfolio' },

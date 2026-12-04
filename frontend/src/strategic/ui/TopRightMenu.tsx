@@ -41,6 +41,8 @@ interface Props {
   onOpenSave: () => void;
   // ORDER 350I — öppnar portföljen.
   onOpenPortfolio: () => void;
+  // ORDER 350K — öppnar Dagens vin.
+  onOpenDagensVin: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -114,7 +116,7 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin }: Props) {
   const sound = useSoundSettings();
   const player = useSimState().player;
   const dispatch = useSimDispatch();
@@ -206,6 +208,21 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             }}
           >
             {strings.portfolio.menuItem}
+          </button>
+          {/* ORDER 350K — Dagens vin från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-dagens-vin"
+            style={itemStyle(4)}
+            onMouseEnter={() => setHoverIdx(4)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenDagensVin();
+              setOpen(false);
+            }}
+          >
+            {strings.dagensVin.menuItem}
           </button>
           <button
             role="menuitem"

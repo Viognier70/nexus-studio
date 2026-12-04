@@ -1616,6 +1616,9 @@ export interface SimulationState {
     safeStep: number;
     completed: boolean;
   };
+  // ORDER 350K (Anders 2026-12-04) — Dagens vin: ett försök per dag, sex gissningar.
+  // Första lösningen någonsin ger krediter på T. Loggen räknar snittet för portföljen.
+  dagensVinLog?: { dayNumber: number; guesses: number; solved: boolean }[];
   // ORDER 343 D (via 350A) — hur många frågor som drogs ur sedda-
   // reserven i prov per paviljong, ackumulerat. Mäts så rapporten kan
   // räkna hur ofta reserven används. Saknas i äldre sparfiler.
@@ -1997,6 +2000,8 @@ export type SimAction =
   | { type: 'ANSWER_VISIT'; chosenIndex: number }
   // ORDER 350J — svar för förlopp (ordning-formatet) i Metodköket och Stensöta.
   | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
+  // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
+  | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
   | { type: 'NEXT_VISIT_QUESTION' }
   | { type: 'CLOSE_VISIT' }
   | { type: 'ANSWER_INCIDENT'; optionId: string }
