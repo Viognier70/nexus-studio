@@ -40,3 +40,10 @@ export function menuRowsBillFactor(state: SimulationState, kind: 'vagnen' | 'vin
 export function menuRowsCostFactor(state: SimulationState, kind: 'vagnen' | 'vinbaren'): number {
   return effectiveMenuRows(state, kind).reduce((f, r) => f * r.costFactor, 1);
 }
+
+/** ORDER 350Q (Anders 2026-12-04) — är en specifik menyrad aktiv just nu?
+ *  Används av allergihanteringen (vagnen-allergener) för att ge gäster med allergi vagnen-liknande
+ *  effekt: ryktet rörs inte vid "inget passar"-fall, sällskapet stannar kvar.  */
+export function menuRowActive(state: SimulationState, kind: 'vagnen' | 'vinbaren', rowId: string): boolean {
+  return effectiveMenuRows(state, kind).some((r) => r.id === rowId);
+}

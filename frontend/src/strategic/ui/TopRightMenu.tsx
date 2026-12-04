@@ -45,6 +45,8 @@ interface Props {
   onOpenDagensVin: () => void;
   // ORDER 350L — öppnar Kunskapsstegen.
   onOpenKunskapsstegen: () => void;
+  // ORDER 350Q — öppnar menyvalet.
+  onOpenMenuPicker: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -118,7 +120,7 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker }: Props) {
   const sound = useSoundSettings();
   const player = useSimState().player;
   const dispatch = useSimDispatch();
@@ -240,6 +242,21 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             }}
           >
             {strings.kunskapsstegen.menuItem}
+          </button>
+          {/* ORDER 350Q — menyvalet. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-menu-picker"
+            style={itemStyle(6)}
+            onMouseEnter={() => setHoverIdx(6)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenMenuPicker();
+              setOpen(false);
+            }}
+          >
+            {strings.menuPicker.menuItem}
           </button>
           <button
             role="menuitem"

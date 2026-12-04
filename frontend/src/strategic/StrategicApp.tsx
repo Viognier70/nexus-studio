@@ -43,6 +43,7 @@ import { RulesPanel } from './ui/RulesPanel';
 import { PortfolioScreen } from './ui/portfolio/PortfolioScreen';
 import { DagensVinScreen } from './ui/stensota/DagensVinScreen';
 import { KunskapsstegenScreen } from './ui/stensota/KunskapsstegenScreen';
+import { MenuPickerScreen } from './ui/menu/MenuPickerScreen';
 import { ModeKeys } from './ui/StatusButton';
 import { StatusCard } from './ui/StatusCard';
 import { StatusLegend } from './ui/StatusLegend';
@@ -133,6 +134,8 @@ function StrategicShell() {
   const [dagensVinOpen, setDagensVinOpen] = useState(false);
   // ORDER 350L — Kunskapsstegen från menyn.
   const [kunskapsstegenOpen, setKunskapsstegenOpen] = useState(false);
+  // ORDER 350Q — menyvalet från menyn.
+  const [menuPickerOpen, setMenuPickerOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
   // ORDER 280 — morgonens inköp (Designs M1).
@@ -384,7 +387,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} />
+        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -477,6 +480,8 @@ function StrategicShell() {
       {dagensVinOpen && <DagensVinScreen onDone={() => setDagensVinOpen(false)} />}
       {/* ORDER 350L — Kunskapsstegen, öppnas från menyn. En körning i veckan. */}
       {kunskapsstegenOpen && <KunskapsstegenScreen onDone={() => setKunskapsstegenOpen(false)} />}
+      {/* ORDER 350Q — menyvalet, öppnas från menyn. */}
+      {menuPickerOpen && <MenuPickerScreen onDone={() => setMenuPickerOpen(false)} />}
       {/* ORDER 301 — Kunskapsgrunden i Måltidsbiblioteket och eftertexterna. */}
       <KnowledgeFoundationLayer />
     </div>

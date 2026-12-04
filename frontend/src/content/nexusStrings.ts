@@ -2267,6 +2267,11 @@ export const TABLE = {
     sv: (list: string) => `I dag valde du: ${list}.`,
     en: (list: string) => `Today you chose: ${list}.`
   },
+  // ORDER 350Q — kvällens resultat listar de rader som stod på menyn och deras samlade effekt.
+  menuRowsChosen: {
+    sv: (list: string, pct: number) => `På menyn: ${list}. Notan var ${pct >= 0 ? '+' : ''}${pct}% mot grundmenyn.`,
+    en: (list: string, pct: number) => `On the menu: ${list}. The bill was ${pct >= 0 ? '+' : ''}${pct}% versus the base menu.`
+  },
   listAnd: { sv: 'och', en: 'and' },
   // ORDER 290 — svarens följd som händelser i rummet, över bordet.
   // ORDER 292 — följder nästa dag i bokningsboken (sim/nextDay.ts).
@@ -2723,6 +2728,30 @@ export const TABLE = {
     model: {
       sv: 'Kunskapsgrunden: TRIAD-modellen och det dubbla greppet, Anders Crichton-Fock (tidigare Herdenstam), Campus Grythyttan, Örebro universitet.',
       en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
+    }
+  },
+  // ORDER 350Q (Anders 2026-12-04) — menyvalet: spelaren väljer menyraderna själv.
+  menuPicker: {
+    menuItem: { sv: 'Menyn', en: 'Menu' },
+    headingVagnen: { sv: 'Menyn vid luckan', en: 'The menu at the hatch' },
+    headingVinbaren: { sv: 'Menyn på vinbaren', en: 'The menu at the wine bar' },
+    leadVagnen: { sv: (n: number) => `Välj upp till ${n} rader. Varje rad kräver en medalj; låsta rader står kvar med kravet.`, en: (n: number) => `Choose up to ${n} rows. Each row requires a medal; locked rows show the requirement.` },
+    leadVinbaren: { sv: (n: number) => `Välj upp till ${n} rader. Varje rad kräver en medalj; låsta rader står kvar med kravet.`, en: (n: number) => `Choose up to ${n} rows. Each row requires a medal; locked rows show the requirement.` },
+    slotCount: { sv: (chosen: number, slots: number) => `${chosen} av ${slots} rader på menyn`, en: (chosen: number, slots: number) => `${chosen} of ${slots} rows on the menu` },
+    requires: { sv: (level: string, pavilion: string) => `Kräver ${level} i ${pavilion}`, en: (level: string, pavilion: string) => `Requires ${level} at ${pavilion}` },
+    locked: { sv: 'Låst', en: 'Locked' },
+    price: { sv: (sek: string) => `${sek} kr nota`, en: (sek: string) => `SEK ${sek} price` },
+    cost: { sv: (sek: string) => `${sek} kr råvaror`, en: (sek: string) => `SEK ${sek} ingredients` },
+    guestGroup: { sv: 'Gäster', en: 'Guests' },
+    openedBy: { sv: 'Öppnad av', en: 'Opened by' },
+    chosen: { sv: 'På menyn', en: 'On the menu' },
+    pick: { sv: 'Välj', en: 'Pick' },
+    unpick: { sv: 'Ta bort', en: 'Remove' },
+    close: { sv: 'Stäng', en: 'Close' },
+    tooMany: { sv: 'Du har valt så många rader som platserna räcker till. Ta bort en för att lägga till en annan.', en: 'You have picked as many rows as slots allow. Remove one to add another.' },
+    guestGroups: {
+      sv: { student: 'studenter', middle: 'medelgäster', high: 'högbetalande', vegetarian: 'vegetarianer', allergy: 'allergier', 'non-alcohol': 'alkoholfria', all: 'alla' } as Record<string, string>,
+      en: { student: 'students', middle: 'middle-wallet', high: 'high-wallet', vegetarian: 'vegetarian', allergy: 'allergy', 'non-alcohol': 'non-alcoholic', all: 'everyone' } as Record<string, string>
     }
   },
   // ORDER 350L (Anders 2026-12-04) — Kunskapsstegen i Gastronomiska Teatern: hela flödet.

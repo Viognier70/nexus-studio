@@ -2009,6 +2009,8 @@ export type SimAction =
   | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
   // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
+  // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).
+  | { type: 'SET_MENU_ROWS'; kind: 'vagnen' | 'vinbaren'; rowIds: readonly string[] }
   // ORDER 350L — Kunskapsstegen.
   | { type: 'KUNSKAPSSTEGEN_START' }
   | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }

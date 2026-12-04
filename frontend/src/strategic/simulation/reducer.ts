@@ -6,7 +6,7 @@ import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
+import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -573,6 +573,17 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     case 'KUNSKAPSSTEGEN_CLOSE': {
       // Stäng screen. Om inte avslutad: lämna state oförändrad (spelaren kan komma tillbaka).
       return state;
+    }
+    case 'SET_MENU_ROWS': {
+      // ORDER 350Q — spelarens val av menyraderna (vagn 3, vinbar 4). Validerar slot-gränsen och
+      // att varje rad finns i MENU_ROWS[kind]; annars ignoreras raden.
+      const slots = action.kind === 'vagnen' ? MENU_ROWS.vagnenSlots : MENU_ROWS.vinbarenSlots;
+      const valid = (MENU_ROWS[action.kind] as readonly { id: string }[]).map((r) => r.id);
+      const picked = Array.from(new Set(action.rowIds)).filter((id) => valid.includes(id)).slice(0, slots);
+      return {
+        ...state,
+        economy: { ...state.economy, menuRows: { ...(state.economy.menuRows ?? {}), [action.kind]: picked } }
+      };
     }
     case 'DAGENS_VIN_RESULT': {
       // ORDER 350K — ett försök per dag; en lograd läggs oavsett utfall. Första gången någonsin

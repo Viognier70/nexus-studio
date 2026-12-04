@@ -36,6 +36,7 @@ import { getLanguage } from '../../content/language';
 // ORDER 291 — kvällens berättelse på spelarens språk.
 const pickParagraph: typeof pickParagraphEn = (i) => (getLanguage() === 'sv' ? pickParagraphSv : pickParagraphEn)(i);
 import { ACTIVITY_CATALOGUE, activityName } from './activities';
+import { effectiveMenuRows, menuRowsBillFactor } from '../../sim/menuRows';
 import { strings } from '../../content/strings';
 
 // "Good night" thresholds. Net revenue = (current revenue − snapshot).
@@ -162,6 +163,19 @@ export function computeEveningAccount(state: SimulationState): EveningAccount {
         ? names[0]
         : `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
       paragraph = strings.activityChosen(list) + ' ' + paragraph;
+    }
+  }
+  // ORDER 350Q — raderna som stod på menyn + den samlade notaeffekten (vagnen/vinbaren).
+  const menuKind: 'vagnen' | 'vinbaren' | null = state.economy.businessClass === 'foodtruck' ? 'vagnen'
+    : state.economy.businessClass === 'vinbar' ? 'vinbaren' : null;
+  if (menuKind) {
+    const activeRows = effectiveMenuRows(state, menuKind);
+    if (activeRows.length > 0) {
+      const names = activeRows.map((r) => r.name);
+      const and = strings.listAnd;
+      const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
+      const pct = Math.round((menuRowsBillFactor(state, menuKind) - 1) * 100);
+      paragraph = strings.menuRowsChosen(list, pct) + ' ' + paragraph;
     }
   }
   // ORDER 266 — speldesign > Medgång: "Kvällsberättelsen börjar med det

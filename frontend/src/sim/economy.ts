@@ -9,6 +9,7 @@
 import { premisesAreaK, premisesCapK, premisesWageK } from './premisesScale';
 import { afterWorkGuestsTonight, districtTonight, isMarketDay, playerDistrictOf, playerPremisesOf, truckRegularsTonight, truckSpotPoolK, type PremisesId, type TruckSpotId } from './districts';
 import { truckWeatherOf } from './truckLife';
+import { effectiveMenuRows } from './menuRows';
 import { ladderWageFactor, starsPossible } from './ladderStep';
 import { staffSnapshot } from './staffCondition';
 import {
@@ -368,6 +369,11 @@ export function dailyGuestCap(state: SimulationState): number {
   const dj = state.day.pickedActivityIds?.includes('book-dj') ? EVENING_ECONOMY.djGuestShare : 0;
   // ORDER 296 — stamgästboken: stamgästerna kommer tillbaka oftare.
   const regulars = abilityActive(state, 'regulars') ? SHOP.effects.regularsArrivals : 0;
+  // ORDER 350Q — menyraden "vagnen-allergener": gäster med allergi söker vagnen oftare, en liten
+  // andel extra bokningar per kväll (MENU_ROWS[].arrivalBonus). Summeras över aktiva rader.
+  const allergenMenu = state.economy.businessClass === 'foodtruck'
+    ? effectiveMenuRows(state, 'vagnen').reduce((s, r) => s + ((r as { arrivalBonus?: number }).arrivalBonus ?? 0), 0)
+    : 0;
   // ORDER 292 — gårdagens svar: bokningar tack vare (eller avbokade), sim/nextDay.ts.
   // ORDER 315b — foodtrucken når förbipasserande vid Torget (FOODTRUCK.guestCapFactor).
   const truck = state.economy.businessClass === 'foodtruck' ? FOODTRUCK.guestCapFactor : 1;
@@ -381,7 +387,7 @@ export function dailyGuestCap(state: SimulationState): number {
   const atTruck = state.economy.businessClass === 'foodtruck';
   const loyal = truckRegularsTonight(state);
   // ORDER 339 A — taket växer med lokalens platser (sim/premisesScale.ts premisesCapK; 1 vid Torget).
-  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars)));
+  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars + allergenMenu)));
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
   const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;

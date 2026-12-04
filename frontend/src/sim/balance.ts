@@ -1261,37 +1261,45 @@ export const MENU_ROWS = {
       id: 'vagnen-surdeg', name: 'Surdegsbröd till korven',
       requires: { pavilion: 'metodkoket', level: 'brons' },
       effect: 'Högre nota för medelgästerna, något högre kostnad',
+      guestGroup: 'middle',
       billFactor: 1.04, costFactor: 1.02
     },
     {
       id: 'vagnen-senap', name: 'Egen senap och picklad lök',
       requires: { pavilion: 'metodkoket', level: 'brons' },
       effect: 'Liten höjning av notan för alla, låg kostnad',
+      guestGroup: 'all',
       billFactor: 1.03, costFactor: 1.01
     },
     {
       id: 'vagnen-rotfrukt', name: 'Rotfruktskorv (vegetarisk)',
       requires: { pavilion: 'metodkoket', level: 'silver' },
       effect: 'Egen rad med lägre pris, lockar studenter',
+      guestGroup: 'student',
       billFactor: 0.95, costFactor: 0.9
     },
     {
       id: 'vagnen-bardricka', name: 'Bärdricka med strävhet (alkoholfri)',
       requires: { pavilion: 'stensota', level: 'brons' },
       effect: 'Dryck till fler gäster, hög marginal',
+      guestGroup: 'non-alcohol',
       billFactor: 1.05, costFactor: 1.0
     },
     {
       id: 'vagnen-bergslagen', name: 'Korv med ursprung från Bergslagen',
       requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
       effect: 'Högre nota och kostnad, lockar medel- och högbetalande, ger rykte genom ursprunget',
+      guestGroup: 'high',
       billFactor: 1.08, costFactor: 1.06
     },
     {
       id: 'vagnen-allergener', name: 'Tydligt märkta allergener',
       requires: { pavilion: 'kalastorget', level: 'brons' },
       effect: 'Ingen prisändring; gäster med allergi väljer vagnen oftare och allergihändelserna går bättre',
-      billFactor: 1.0, costFactor: 1.0
+      guestGroup: 'allergy',
+      billFactor: 1.0, costFactor: 1.0,
+      // ORDER 350Q — vagnen drar fler gäster med allergi (andel ovanpå marknadstaket).
+      arrivalBonus: 0.05
     }
   ] as const,
   vinbaren: [
@@ -1299,12 +1307,14 @@ export const MENU_ROWS = {
       id: 'vinbaren-mousserande', name: 'Husets mousserande av traditionell metod (crémant)',
       requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
       effect: 'Högre intäkt per gäst i början av kvällen',
+      guestGroup: 'high',
       billFactor: 1.06, costFactor: 1.03
     },
     {
       id: 'vinbaren-glasviner', name: 'Tre glasviner med provningsanteckningar',
       requires: { pavilion: 'stensota', level: 'brons' },
       effect: 'Fler dryckesbeställningar per gäst',
+      guestGroup: 'all',
       billFactor: 1.05, costFactor: 1.02
     },
     {
@@ -1314,24 +1324,28 @@ export const MENU_ROWS = {
         { pavilion: 'stensota', level: 'brons' }
       ],
       effect: 'Högre nota, något högre kostnad, sällskap stannar längre',
+      guestGroup: 'middle',
       billFactor: 1.07, costFactor: 1.05
     },
     {
       id: 'vinbaren-charkvin', name: 'Vin till charkbrickan',
       requires: { pavilion: 'stensota', level: 'silver' },
       effect: 'Högre intäkt per sällskap',
+      guestGroup: 'high',
       billFactor: 1.08, costFactor: 1.03
     },
     {
       id: 'vinbaren-alkoholfri', name: 'Alkoholfri parning',
       requires: { pavilion: 'stensota', level: 'silver' },
       effect: 'Lockar gäster som inte dricker alkohol, utan att sänka notan',
+      guestGroup: 'non-alcohol',
       billFactor: 1.03, costFactor: 1.01
     },
     {
       id: 'vinbaren-smaplock', name: 'Säsongens småplock med lokala råvaror',
       requires: { pavilion: 'maltidbiblioteket', level: 'silver' },
       effect: 'Högre nota, högre kostnad, ger rykte',
+      guestGroup: 'high',
       billFactor: 1.08, costFactor: 1.06
     }
   ] as const
