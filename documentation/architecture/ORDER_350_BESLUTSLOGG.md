@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-03 · 350H2 Dagens vin spelbart + Kunskapsstegen data-stub · gren `order-350h2` från `order-350g2` (`2d45ae1a`) · **ALLA 11 STEG PUSHADE** — slutleverans nedan
+**Läge:** 2026-12-04 · 350M 350E städning (belopp, text, E-T-P) · gren `order-350m` från `order-350l` (`0aaa7d89`) · **16 STEG PUSHADE** — kopplingarna för portfölj, förlopp, Dagens vin, Kunskapsstegen och 350E-städning klara
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -127,6 +127,36 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** ORDER 350 G ("Använd formatet för rangordning (`situation`) eller ett eget format `ordning`") — valt `ordning` eftersom situation-formatet är för 4-handlings-situationsbedömning, inte för 6-7 stegs förlopp. Paviljong-integration och drag-drop följdorder.
 - **Källa:** ORDER 350 G.
 - **Ändras tillbaka:** ta bort `'ordning'` ur QuestionFormat + relaterade ändringar.
+
+### 2026-12-04 · 350I · Portföljen i menyn och söndagstidningen
+- **Beslut:** TopRightMenu-rad `Portföljen` öppnar `PortfolioScreen`. Söndagstidningen får en sektion `portfolio` med värde, eget kapital och förändring sedan i måndags. `economy.weekStartCashSek` sätts vid veckoavräkningen; `portfolioValuation.changeSek = cash − weekStart`.
+- **Skäl:** ORDER 350 F §3 ("Värderingen syns i … söndagstidningen"). Portföljen som vy var redan byggd i 350F2 men inte monterad.
+- **Källa:** ORDER 350 F §3.
+- **Ändras tillbaka:** ta bort portfolioOpen-state + menyraden; ta bort portfolioSection i newspaper.ts + `weekStartCashSek`.
+
+### 2026-12-04 · 350J · Förlopp spelbara i Öva och Prov
+- **Beslut:** `visitPool` för Metodköket och Stensöta mixar in förlopp (OrdningQuestion) för brons; `VisitPoolItem = BankQuestion | OrdningQuestion`. `answerVisit` accepterar både `chosenIndex` och `ordering`. Ny reducer-action `ANSWER_VISIT_ORDNING`. Krediten per rätt svar ges i proportion till poängen (0 om kritiskt steg fel).
+- **Skäl:** ORDER 350 G §3 ("Förloppen visas i Metodköket och Stensöta både i Öva och i Prov").
+- **Källa:** ORDER 350 G §3.
+- **Ändras tillbaka:** ta bort forloppRegistry-importen i pavilionVisit; återställ `answerVisit`-signaturen; ta bort `ANSWER_VISIT_ORDNING`-grenen i reducern.
+
+### 2026-12-04 · 350K · Dagens vin kopplad till reducern
+- **Beslut:** ny reducer-action `DAGENS_VIN_RESULT` loggar dagen i `state.dagensVinLog` och krediterar techne (sommellerie) vid första lösningen någonsin. Ett försök per dag: återbesök samma dag visar bara resultatet. Portfolio får en evidensrad med snittet.
+- **Skäl:** ORDER 350 H ("Lösningen ger krediter på T första gången och en evidensrad i portföljen").
+- **Källa:** ORDER 350 H.
+- **Ändras tillbaka:** ta bort `DAGENS_VIN_RESULT`-grenen + state-fältet `dagensVinLog`.
+
+### 2026-12-04 · 350L · Kunskapsstegen spelbar hela vägen
+- **Beslut:** `drawKunskapsstegenQuestions` plockar nio frågor (3 brons, 3 silver, 3 guld; förlopp tillåts på brons). Reducer-actions `KUNSKAPSSTEGEN_START/ANSWER/CONTINUE/STAY/CLOSE` hanterar hela tillståndsmaskinen inkl. tillbaka-till-säkra-steg och Stanna-belöning. `rewardKunskapsstegen` höjer rykte (clamp 1,0) och lägger buzz-rad (nameIndex −1) för de närmaste tre servicedagarna (STEG_REWARD). Portfolio-evidensrad på phronesis vid avslut. KunskapsstegenScreen öppnas från menyn.
+- **Skäl:** ORDER 350 H ("Kunskapsstegen spelbar från början till slut: start, svar, stanna eller gå vidare, och belöningen i rykte och gäster").
+- **Källa:** ORDER 350 H.
+- **Ändras tillbaka:** ta bort `KUNSKAPSSTEGEN_*`-actions + state-fältets extrafält; ta bort `rewardKunskapsstegen`.
+
+### 2026-12-04 · 350M · 350E städning (belopp, text, E-T-P)
+- **Beslut:** (fynd 10) `spot.feeTorget` visar `FOODTRUCK.pitchFeeWeeklySek` som "{price}/vecka". (fynd 13) Morgonens recension byter "Till inköpen" mot "Vidare" när verksamheten saknar inköpspaket (`packagesFor`). (fynd 19) `nameBody` nämner inte längre lån för foodtrucken. (fynd 23) Kunskapsgrunden ordnar formerna E-T-P i stället för E-P-T. (273-regeln) Portfolio-evidens och OrdningCard flyttade till strings; `forloppKicker` ur strängtabellen.
+- **Skäl:** ORDER 350 E §1-4; ORDER 273 (ingen svensk spelartext).
+- **Källa:** ORDER 350 E, ORDER 273.
+- **Ändras tillbaka:** återställ varje sträng till sitt tidigare värde; sätt tillbaka hårdkodad text i portfolio.ts/OrdningCard.tsx.
 
 ### 2026-12-03 · 350H2 · Dagens vin spelbart + Kunskapsstegen stub
 - **Beslut:** `stensota/dagensVin.ts` + `DagensVinScreen.tsx` ger spelbar Dagens vin (deterministisk per frö + dag, 6 gissningar, egenskap-feedback). `stensota/kunskapsstegen.ts` + state-fält för Kunskapsstegen. Reducer-koppling (krediter, rykte+publicitet, dailyGuestCap) följdorder.
