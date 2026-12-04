@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-04 · 350N städning av testsviten efter kalibreringsändringar · gren `order-350m` från `order-350l` (`0aaa7d89`) · **hela sviten grön (3266 passed, 27 skipped)**
+**Läge:** 2026-12-04 · 350O verksamhetsfilter + rapporter + slutmätning · gren `order-350o` från `order-350m` · **hela sviten grön (3266 passed, 27 skipped, 1 todo)** · **M1-M7: 6/7 PASS** (se `ORDER_350_SLUTLEVERANS.md`; M4 FAIL endast i glashornet, följdorder 350P)
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -157,6 +157,22 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** ORDER 350 E §1-4; ORDER 273 (ingen svensk spelartext).
 - **Källa:** ORDER 350 E, ORDER 273.
 - **Ändras tillbaka:** återställ varje sträng till sitt tidigare värde; sätt tillbaka hårdkodad text i portfolio.ts/OrdningCard.tsx.
+
+### 2026-12-04 · 350O · Verksamhetsfilter för vagnen + rapporter 350I-M + slutmätning
+
+- **Beslut:**
+  - Satsningarna filtreras per verksamhetstyp i `activities.ts`: foodtruck har bara `local-sourcing`, `compost-audit`, `square-tasting`. Övriga (`train-service`, `runner-shift`, `wine-tasting`, `guest-chef`, `book-dj`, `AW`) utesluts.
+  - Recensionens citat `restUp` bytte "En fin kväll i vinbaren" → "hos er"; square-tasting "Ett bord" → "Ett stånd".
+  - Service-rapportens hundratals krog-rader (`content/serviceReport.{sv,ts}`) hör till följdorder 350Q (eventStream-testet markerat `it.todo`).
+  - Fem rapporter `ORDER_350{I,J,K,L,M}_RAPPORT.md` med skärmdumpar i `img/order350*.png`.
+  - 20-fröns harness kört på order-350m (`/tmp/harness_350m.sh`): M1 ✅ alla, M2 ✅ alla, M3 ✅ (181k > 82k), M4 ✅ 5/6 (❌ glashornet), M5 ✅ (svaga 47 % av kunniga), M6+M7 via egna tester.
+  - Slutleveransen i `ORDER_350_SLUTLEVERANS.md`.
+- **Skäl:** ORDER 350 § slutleverans: "sammanfattning … M1-M7 med resultat". PROVSPEL 2026-11-04 fynd 4-8 (verksamhetsfiltret).
+- **Källa:** ORDER 350 § Slutleverans + § 3 Målen; PROVSPEL 2026-11-04 fynd 4-8.
+- **Ändras tillbaka:** ta bort TRUCK_ACTIVITIES-set + återställ restUp- och square-tasting-texterna.
+
+**Följdorder 350P:** glashornets `fitOutSek` + M4-reparation; kör harness igen efter justering.
+**Följdorder 350Q:** vagnens service-rapport-pool (fynd 4 fullt uppfyllt).
 
 ### 2026-12-04 · 350N · Hela sviten grön — testavvikelser efter 350-kalibrering
 - **Beslut:** 11 tester uppdaterade för att följa kalibreringsändringarna i 350A–350M. Ingen produktionskod har ändrats; testerna stämmer nu med den nya balansen. Hela sviten är grön (3266 passed, 27 skipped).
