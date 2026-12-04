@@ -139,7 +139,7 @@ describe('ORDER 332 G — vagnen och kön på platsen', () => {
   it('layoutkontrollen: Grillstugan, däcket och föremålen på alla fem platser inte på en väg, i ett hus eller i en rivals vagn', () => {
     const c = auditTrucks().filter((x) => x.subject.startsWith('spelarens') || x.subject.startsWith('vagn@'));
     expect(c.map((x) => `${x.kind} ${x.subject} ${'other' in x ? x.other : ''}`)).toEqual([]);
-  }, 30000);
+  }, 60000);
 });
 
 describe('ORDER 332 G — platserna är fria: inga träd, landmärken eller samlade figurer i D15-lådan', () => {

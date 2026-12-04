@@ -2124,9 +2124,11 @@ export const TABLE = {
       name: { sv: 'AW i källaren', en: 'After work in the cellar' },
       description: { sv: 'En skylt på Prästgatan och ett billigare glas från fem. Byborna kommer efter jobbet.', en: 'A sign on Prästgatan and a cheaper glass from five. The villagers come after work.' }
     },
+    // ORDER 350O (fynd 4-8, verksamhetsfilter) — "Ett bord på torget" bytt till "Ett stånd på torget"
+    // så raden passar också vagnens spelgång (ordet "bord" väcker restaurang-föreställning).
     'square-tasting': {
       name: { sv: 'Provsmakning på torget', en: 'A tasting on the square' },
-      description: { sv: 'Ett bord på torget med vinet och något att äta till. Den som smakar kommer in i kväll.', en: 'A table on the square with the wine and a bite to go with it. Those who taste come in tonight.' }
+      description: { sv: 'Ett stånd på torget med vinet och något att äta till. Den som smakar kommer in i kväll.', en: 'A stand on the square with the wine and a bite to go with it. Those who taste come in tonight.' }
     },
     'book-dj': {
       name: { sv: 'DJ i kväll', en: 'A DJ tonight' },
@@ -4171,12 +4173,14 @@ export const TABLE = {
         sv: { student: 'En student', villager: 'En bybo', tourist: 'En turist', gourmet: 'En gourmet', business: 'En affärsresenär', village: 'Byn', staff: 'Personalen' } as Record<string, string>,
         en: { student: 'A student', villager: 'A villager', tourist: 'A tourist', gourmet: 'A food lover', business: 'A business guest', village: 'The village', staff: 'The staff' } as Record<string, string>
       },
+      // ORDER 350O (Anders 2026-12-04, PROVSPEL fynd 5) — "En fin kväll i vinbaren" syns också hos
+      // foodtrucken; raden gjord neutral ("hos er") så den passar alla verksamhetstyper.
       quote: {
         sv: {
           wrong: ['”Det blev inte riktigt som vi hade tänkt oss.”', '”Personalen verkade osäker.”', '”Synd, för maten var fin.”'],
           grave: ['”Vi gick innan vi hade ätit klart.”', '”Där går vi inte igen i första taget.”'],
           cleared: ['”De visste precis vad de gjorde.”', '”Vi fick ett råd vi kommer att minnas.”', '”Vi stannade på ett glas till.”'],
-          restUp: ['”En fin kväll i vinbaren.”', '”Det var varmt och livligt.”'],
+          restUp: ['”En fin kväll hos er.”', '”Det var varmt och livligt.”'],
           restDown: ['”Vi fick vänta länge.”', '”Det var en ojämn kväll.”'],
           staff: ['”Personalen såg trött ut mot slutet.”'],
           quiet: ['”Det var en lugn kväll.”']
@@ -4185,7 +4189,7 @@ export const TABLE = {
           wrong: ['“It wasn’t quite what we had hoped for.”', '“The staff seemed unsure.”', '“A pity, because the food was lovely.”'],
           grave: ['“We left before we had finished.”', '“We won’t be back in a hurry.”'],
           cleared: ['“They knew exactly what they were doing.”', '“We got a piece of advice we will remember.”', '“We stayed on for another glass.”'],
-          restUp: ['“A lovely evening at the wine bar.”', '“It was warm and lively.”'],
+          restUp: ['“A lovely evening with you.”', '“It was warm and lively.”'],
           restDown: ['“We had a long wait.”', '“It was an uneven evening.”'],
           staff: ['“The staff looked tired towards the end.”'],
           quiet: ['“It was a quiet evening.”']
