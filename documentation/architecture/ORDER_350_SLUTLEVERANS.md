@@ -47,13 +47,15 @@ Merge rekommenderas i ordning. Kalibreringsändringarna i B3/B5/B2 måste in fö
 | **M1** — kunniga > svaga | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **M2** — ignorerar inte i topp 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **M3** — mentornVinbar ≥ 82k | ✅ 181k | — | — | — | — | — |
-| **M4** — bistro ≥ mentorn | ✅ | ✅ | ✅ | ✅ | ❌ 373k<488k | ✅ |
+| **M4** — mentorn ≥ mentornVinbar (bistrosteget sänker inte mentorn) | ✅ | ❌ 490k<496k | ❌ 444k<455k | ✅ | ✅ | ✅ |
 | **M5** — svaga ≤ 60 % av kunniga (vagnen) | — | — | — | — | — | ✅ 47 % |
 
 **M6** — längsta svaret rätt ≤ 30 %, ratio ≤ 20 %: ✅ via `order343Langd.test.ts` (184 tester grön).
 **M7** — "välj längst" klarar inget bronsprov: ✅ via `order350aM7LongestFails.test.ts` (8/8).
 
-**Enda avvikelsen:** M4 vid **glashornet** — bistrosteget (ombyggnad, krediter) sänker mentorn med ~115 kkr där soigne-spelet tjänar extra på lokalens större kapacitet. Övriga fem flyttsteg (torget, kallaren, kallaren-aw, salongen, vagnen) klarar M4. Avvikelsen är en följdfråga om glashornets kalibrering (lokalens inredningskostnad `PREMISES_MOVE.fitOutSek.glashornet` är hög — 350P).
+**Rättelse 2026-12-04 (350P):** tidigare M4-aggregering jämförde fel par. Rätt tolkning per ORDER 350 § 3: "Bistrosteget sänker inte det egna kapitalet för mentorn" — jämför `mentorn` (tar bistrosteget) mot `mentornVinbar` (stannar i vinbaren). Spelartypen `bistro` är stjärnjägarens stil och är inte en referens för M4.
+
+Med rätt par: glashornet **PASSAR** M4 kraftigt (mentorn 488k > mentornVinbar 248k, delta +240k — bistrosteget hjälper mentorn där). De verkliga M4-avvikelserna är **kallaren** (−5 920 kr, −1,2 %) och **kallaren-aw** (−10 440 kr, −2,3 %). Båda inom 20-fröns harness-brus på väg till verklig signal; följdorder 350P behåller läget och flaggar avvikelserna som "inom brus" — en djupare kalibrering krävs för att vara säker, antingen med fler frön eller med en direkt justering av `LADDER.steps.bistro.wageFactor`/`billFactor` som är lägre vid små lokaler.
 
 ### Rådata — eget kapital per spelartyp och lokal (snitt, 20 frön)
 

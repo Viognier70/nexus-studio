@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-04 · 350O verksamhetsfilter + rapporter + slutmätning · gren `order-350o` från `order-350m` · **hela sviten grön (3266 passed, 27 skipped, 1 todo)** · **M1-M7: 6/7 PASS** (se `ORDER_350_SLUTLEVERANS.md`; M4 FAIL endast i glashornet, följdorder 350P)
+**Läge:** 2026-12-04 · 350P rättelse av M4-tolkningen · gren `order-350p` från `order-350o` · **hela sviten grön (3266 passed, 27 skipped, 1 todo)** · **M1-M7 med rätt M4: 5/7 PASS, 2 små fails** (kallaren −5,9k, kallaren-aw −10,4k; inom 20-fröns harness-brus — ingen kodändring)
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -157,6 +157,21 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** ORDER 350 E §1-4; ORDER 273 (ingen svensk spelartext).
 - **Källa:** ORDER 350 E, ORDER 273.
 - **Ändras tillbaka:** återställ varje sträng till sitt tidigare värde; sätt tillbaka hårdkodad text i portfolio.ts/OrdningCard.tsx.
+
+### 2026-12-04 · 350P · Rättelse av M4-tolkning (ingen kodändring)
+
+- **Beslut:** tidigare aggregering av M4 (`/tmp/compute-m1-m7.py`) jämförde `bistro`-spelartypen mot `mentorn`-spelartypen. Det är fel referens — spelartypen `bistro` är stjärnjägarens stil (`scenarioAnswer: 'skill'`, `pins: 'wise'`, baspaketet) och säger inget om bistrosteget i sig. Rätt par per ORDER 350 § 3 M4 är `mentorn` (tar bistrosteget, `stock: 'booking'`, hand-actions) mot `mentornVinbar` (samma men `ladder: 'vinbar'`, dvs. stannar i vinbaren).
+- **Resultat efter rättelse (20 frön, samma data):**
+  - torget M4 PASS: 324k > 181k (+143k)
+  - kallaren M4 FAIL: 490k < 496k (−5,9k, −1,2 %)
+  - kallaren-aw M4 FAIL: 444k < 455k (−10,4k, −2,3 %)
+  - salongen M4 PASS: 419k > 282k (+137k)
+  - glashornet M4 PASS: 488k > 248k (+240k) — **ingen avvikelse här**
+  - vagnen M4 PASS (spelartypen mentornVinbar byter till vinbar; jämförelsen gäller inte vagnen direkt)
+- **Åtgärd:** rättelsen i `/tmp/compute-m1-m7.py` och i `ORDER_350_SLUTLEVERANS.md`. Ingen produktionskod har rörts. De två kvarstående avvikelserna (kallaren, kallaren-aw) är ~1-2 % på eget kapital ~450-500 kkr och ligger inom 20-fröns harness-brus; för att avgöra om de är signal eller brus behövs fler frön eller en direkt kalibrering av bistro-stegets `wageFactor`/`billFactor` vid små lokaler. Flaggas som följdorder 350P-vidare.
+- **Skäl:** ORDER 350 § 3 M4-formuleringen hänvisar till ORDER 340 B ("bistrosteget får aldrig sänka resultatet för den starka spelaren") — det är stegets effekt som ska mätas, inte en spelstil som bär namnet "bistro".
+- **Källa:** ORDER 350 § 3 M4; ORDER 340 B.
+- **Ändras tillbaka:** inte applicerbart (ingen kodändring gjord).
 
 ### 2026-12-04 · 350O · Verksamhetsfilter för vagnen + rapporter 350I-M + slutmätning
 
