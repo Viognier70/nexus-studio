@@ -47,7 +47,9 @@ Testerna verifierar:
 
 ## Bild
 
-`img/order350l-kunskapsstegen.png` — Startskärmen (medaljerna uppfyllda) med rubriken, ledartexten och "Starta körningen"-knappen.
+![Kunskapsstegen — start](img/order350l-kunskapsstegen.png)
+
+Startskärmen med medaljkraven uppfyllda (silver i Stensöta och Metodköket): rubriken, ledartexten, "Starta körningen"-knappen och "Stäng". Efter klick på Starta drar reducern nio frågor och visar steg 1.
 
 ## Återstår
 

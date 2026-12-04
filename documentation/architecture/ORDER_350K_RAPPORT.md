@@ -34,7 +34,9 @@ Dagens vin är spelbart från menyn. Ett försök per dag. Första lösningen n�
 
 ## Bild
 
-`img/order350k-dagens-vin.png` — Dagens vin-skärmen efter tre gissningar; badges för färg/druva/land/region/klimat/stil, land-feedback "närmare". Första-gången-krediterna syns som rad under lösningen.
+![Dagens vin](img/order350k-dagens-vin.png)
+
+Dagens vin-skärmen öppnad från menyn. Spelaren väljer ett vin ur listan ("Chablis" förvalt) och klickar Gissa (1/6). Efter varje gissning visas badges för färg/druva/land/region/klimat/stil, och för landet "närmare"/"längre bort".
 
 ## Återstår
 

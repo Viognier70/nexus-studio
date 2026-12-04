@@ -32,7 +32,9 @@
 
 ## Bild
 
-`img/order350i-portfolio.png` — Portföljvyn öppnad från menyn (foodtruck-läge, silver i Stensöta och Metodköket). Tre spalter (Episteme / Techne / Phronesis), mognaden "Reflekterande praktiker" överst, verksamhetens värde och förändring sedan i måndags i raden under rubriken.
+![Portföljen i menyn](img/order350i-portfolio.png)
+
+Portföljvyn öppnad från menyn (foodtruck-läge, silver i Stensöta och Metodköket, brons i Kalastorget). Tre spalter (Episteme / Techne / Phronesis), mognaden "Reflekterande praktiker" överst, verksamhetens värde och förändring sedan i måndags i raden under rubriken.
 
 ## Återstår
 

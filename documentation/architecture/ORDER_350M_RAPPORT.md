@@ -49,7 +49,9 @@ Städning efter provspelet 2026-11-04, de fynd som rimligt kan åtgärdas i en t
 
 ## Bild
 
-`img/order350m-stadning.png` — Morgonen i foodtruck-läge: TruckSpotPicker visar "Ingår i veckans tillstånd (1 500 kr/vecka)" vid Torget-raden, övriga platser visar "{pris} per kväll".
+![Städningen — Torgets veckoavgift och "Vidare"-knappen](img/order350m-stadning.png)
+
+Morgonen i foodtruck-läge. **PLATSEN I KVÄLL**-kolumnen visar "Torget · Ingår i veckans tillstånd (1 500 kr/vecka)" (fynd 10), medan Prästgatan / Gästgivaregården / Campus / Sjön / Magasinsgatan visar sitt pris per kväll. Recensionskortet nere till vänster har "Vidare"-knappen (fynd 13 — texten byter när inköpspaket saknas).
 
 ## Återstår
 

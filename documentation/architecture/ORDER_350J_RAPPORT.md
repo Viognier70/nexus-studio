@@ -35,7 +35,9 @@ Metodköket och Stensöta har förlopp (ordning-formatet) i både Öva och Prov.
 
 ## Bild
 
-`img/order350j-forlopp.png` — Stensöta öva pågår med ett förlopp (Dekantera ett äldre rött vin). Rutnätet med stegen och upp/ner-pilarna; spelaren ser kritiskt steg (fällningen) men inte markerad som sådan förrän efter submit.
+![Måltidens hus — Stensöta öppnas (förlopp i poolen)](img/order350j-forlopp.png)
+
+Morgonen med rutan "Vad gör du i dag?" öppen: paviljongsraden visar Stensöta med `brons` (vald), Metodköket, Måltidsbiblioteket, Kalastorget, Gastronomiska Teatern. När spelaren klickar Öva på Stensöta blandas förloppen i poolen tillsammans med flerval-bronsfrågorna; `OrdningCard` visas om den draget är ett förlopp.
 
 ## Återstår
 
