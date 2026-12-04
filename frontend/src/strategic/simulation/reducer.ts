@@ -14,6 +14,16 @@ import { onNewMorning, onServiceClose, onServiceOpen, trackHygiene } from '../..
 import { afterVisitClosed, beginIntroduction, firstExamPassed, investLocked } from '../../sim/introduction';
 import { isStrandedWithoutBusiness, canChangeClassToday, changeClass, classOptions, recordEvening, creditLineSek, dailyGuestCap, dayEnd, dayEndHeadroom, dailyWagesSek, recordExamWithoutBusiness, scenarioUnitSek, scenarioChoiceUnits, clampScenarioCash, postDailyInterest, settleWeek, isClosed } from '../../sim/economy';
 import { answerVisit, closeVisit, nextVisitQuestion, scheduleSlotsLeft, startVisit } from '../knowledge/pavilionVisit';
+import { bankQuestionById } from '../knowledge/questionBank';
+import { forloppQuestionById, isForloppId } from '../knowledge/forloppRegistry';
+import { scoreQuestion } from '../knowledge/questionFormats';
+import {
+  NUM_STEPS as KS_NUM_STEPS,
+  STEG_REWARD,
+  canStartKunskapsstegen,
+  drawKunskapsstegenQuestions,
+  nextSafeStep
+} from '../stensota/kunskapsstegen';
 import { createRng } from '../util/rng';
 import type {
   AxisTracks,
@@ -500,6 +510,69 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // dagen av sig själv, så att rutan inte behöver fler knappar.
       if (isStrandedWithoutBusiness(closed) && !closed.pavilionVisit && scheduleSlotsLeft(closed) <= 0) return closeDay(closed);
       return closed;
+    }
+    case 'KUNSKAPSSTEGEN_START': {
+      // ORDER 350L — starta en körning. Villkor: silver i två paviljonger + inte redan igång + högst
+      // en körning per vecka. canStartKunskapsstegen prövar allt.
+      if (!canStartKunskapsstegen(state)) return state;
+      const drawn = drawKunskapsstegenQuestions(state);
+      return {
+        ...state,
+        rngState: drawn.rngState,
+        kunskapsstegen: {
+          weekStarted: state.day.dayNumber,
+          step: 0,
+          safeStep: 0,
+          completed: false,
+          questionIds: drawn.ids,
+          lastCorrect: null
+        }
+      };
+    }
+    case 'KUNSKAPSSTEGEN_ANSWER': {
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || !ks.questionIds || ks.lastCorrect !== null) return state;
+      const id = ks.questionIds[ks.step];
+      if (!id) return state;
+      let correct = false;
+      if (isForloppId(id)) {
+        const ord = forloppQuestionById(id);
+        if (!ord || !Array.isArray(action.ordering)) return state;
+        const score = scoreQuestion(ord, { format: 'ordning', ordering: action.ordering });
+        correct = score >= 0.5;
+      } else {
+        const q = bankQuestionById(id);
+        if (!q || typeof action.chosenIndex !== 'number') return state;
+        correct = action.chosenIndex === q.correctIndex;
+      }
+      return { ...state, kunskapsstegen: { ...ks, lastCorrect: correct } };
+    }
+    case 'KUNSKAPSSTEGEN_CONTINUE': {
+      // Efter rätt svar och spelaren valde Gå vidare, eller efter fel svar (tillbaka till säkra steget).
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || ks.lastCorrect === null) return state;
+      if (ks.lastCorrect) {
+        const nextStep = ks.step + 1;
+        // Nått platina? → avslutad med maxsteg.
+        if (nextStep >= KS_NUM_STEPS) {
+          return rewardKunskapsstegen(state, KS_NUM_STEPS);
+        }
+        return { ...state, kunskapsstegen: { ...ks, step: nextStep, lastCorrect: null } };
+      }
+      // Fel svar: tillbaka till säkra steget.
+      return { ...state, kunskapsstegen: { ...ks, step: ks.safeStep, lastCorrect: null } };
+    }
+    case 'KUNSKAPSSTEGEN_STAY': {
+      // Stanna och säkra: avslutar med det steg spelaren nådde (step+1, för att korrekt svar räknas).
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || ks.lastCorrect !== true) return state;
+      const finalStep = ks.step + 1;
+      // safeStep för belöningen: nextSafeStep bara om säkringsrättens checkpoint är klar.
+      return rewardKunskapsstegen(state, finalStep);
+    }
+    case 'KUNSKAPSSTEGEN_CLOSE': {
+      // Stäng screen. Om inte avslutad: lämna state oförändrad (spelaren kan komma tillbaka).
+      return state;
     }
     case 'DAGENS_VIN_RESULT': {
       // ORDER 350K — ett försök per dag; en lograd läggs oavsett utfall. Första gången någonsin
@@ -1348,6 +1421,47 @@ function creditQuestion(
     amount,
     ...(track !== null ? { track } : {})
   });
+}
+
+// ORDER 350L — Kunskapsstegen avslutas: rykte + publicitet (guestBuzz) i proportion till nådda steg.
+// Inga krediter (konstitutionen: kunskap stegras i paviljongerna, Teatern delar ut rykte och gäster).
+function rewardKunskapsstegen(state: SimulationState, stepReached: number): SimulationState {
+  const safe = nextSafeStep(stepReached);
+  const reward = Math.max(0, safe); // Belöningen går bara på säkrade steg (0, 3, 6, 9).
+  const repBoost = Math.min(1, state.reputation + STEG_REWARD.reputationPerStep * reward);
+  // Buzz på de närmaste tre servicedagarna (STEG_REWARD.guestBuzzDays).
+  const d = state.day.dayNumber;
+  const { from, until } = nextServiceDays(d, STEG_REWARD.guestBuzzDays);
+  const factor = STEG_REWARD.guestBuzzPerStep * reward;
+  const buzz = factor > 0
+    ? [...(state.guestBuzz ?? []), { fromDay: from, untilDay: until, factor, nameIndex: -1 }]
+    : state.guestBuzz;
+  return {
+    ...state,
+    reputation: repBoost,
+    guestBuzz: buzz,
+    kunskapsstegen: {
+      ...state.kunskapsstegen!,
+      step: stepReached,
+      safeStep: safe,
+      completed: true,
+      stepReached,
+      lastCorrect: null
+    }
+  };
+}
+
+// De närmaste servicedagarna (speglar sim/guestTypes.ts privata helpers).
+function nextServiceDays(day: number, n: number): { from: number; until: number } {
+  let d = day;
+  let from = 0;
+  for (let found = 0; found < n; ) {
+    d += 1;
+    if (!calendarFor(d).isServiceDay) continue;
+    if (found === 0) from = d;
+    found += 1;
+  }
+  return { from, until: d };
 }
 
 // ORDER 264 — quizens avdrag vid fel svar ("fel svar kostar en").

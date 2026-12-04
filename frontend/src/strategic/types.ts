@@ -1610,11 +1610,18 @@ export interface SimulationState {
   pavilionExamsToday?: { dayNumber: number; attempts: Partial<Record<PavilionKey, string[]>> };
   // ORDER 350H2 (Anders 2026-12-03) — Kunskapsstegen i Teatern. En körning i veckan; nio steg
   // från brons till platina. Belöningen är rykte + publicitet, inte krediter.
+  // ORDER 350L (Anders 2026-12-04) — full körning: nio frågor, Stanna/Gå vidare efter varje rätt,
+  // tillbaka till säkra steget vid fel, rykte + buzz vid avslut.
   kunskapsstegen?: {
     weekStarted: number;
     step: number;
     safeStep: number;
     completed: boolean;
+    questionIds?: string[];
+    // Senaste svarets utfall: null = väntar på svar; true/false = svarat, förklaring visas.
+    lastCorrect?: boolean | null;
+    // Stegen spelaren nådde innan avslut (för belöning). Sätts samtidigt som completed.
+    stepReached?: number;
   };
   // ORDER 350K (Anders 2026-12-04) — Dagens vin: ett försök per dag, sex gissningar.
   // Första lösningen någonsin ger krediter på T. Loggen räknar snittet för portföljen.
@@ -2002,6 +2009,12 @@ export type SimAction =
   | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
   // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
+  // ORDER 350L — Kunskapsstegen.
+  | { type: 'KUNSKAPSSTEGEN_START' }
+  | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }
+  | { type: 'KUNSKAPSSTEGEN_CONTINUE' }
+  | { type: 'KUNSKAPSSTEGEN_STAY' }
+  | { type: 'KUNSKAPSSTEGEN_CLOSE' }
   | { type: 'NEXT_VISIT_QUESTION' }
   | { type: 'CLOSE_VISIT' }
   | { type: 'ANSWER_INCIDENT'; optionId: string }

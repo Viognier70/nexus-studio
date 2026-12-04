@@ -42,6 +42,7 @@ import { AboutPanel } from './ui/AboutPanel';
 import { RulesPanel } from './ui/RulesPanel';
 import { PortfolioScreen } from './ui/portfolio/PortfolioScreen';
 import { DagensVinScreen } from './ui/stensota/DagensVinScreen';
+import { KunskapsstegenScreen } from './ui/stensota/KunskapsstegenScreen';
 import { ModeKeys } from './ui/StatusButton';
 import { StatusCard } from './ui/StatusCard';
 import { StatusLegend } from './ui/StatusLegend';
@@ -130,6 +131,8 @@ function StrategicShell() {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   // ORDER 350K — Dagens vin från menyn.
   const [dagensVinOpen, setDagensVinOpen] = useState(false);
+  // ORDER 350L — Kunskapsstegen från menyn.
+  const [kunskapsstegenOpen, setKunskapsstegenOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
   // ORDER 280 — morgonens inköp (Designs M1).
@@ -381,7 +384,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} />
+        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -472,6 +475,8 @@ function StrategicShell() {
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
       {/* ORDER 350K — Dagens vin, öppnas från menyn. Ett försök per dag. */}
       {dagensVinOpen && <DagensVinScreen onDone={() => setDagensVinOpen(false)} />}
+      {/* ORDER 350L — Kunskapsstegen, öppnas från menyn. En körning i veckan. */}
+      {kunskapsstegenOpen && <KunskapsstegenScreen onDone={() => setKunskapsstegenOpen(false)} />}
       {/* ORDER 301 — Kunskapsgrunden i Måltidsbiblioteket och eftertexterna. */}
       <KnowledgeFoundationLayer />
     </div>

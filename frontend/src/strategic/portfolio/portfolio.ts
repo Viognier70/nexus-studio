@@ -57,6 +57,12 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
     out.push({ axis: 'techne', text: `Löste Dagens vin ${solved.length} ${solved.length === 1 ? 'gång' : 'gånger'} (snitt ${avg.toFixed(1)} gissningar).`, value: solved.length });
   }
 
+  // ORDER 350L — Kunskapsstegen: evidensrad när en körning avslutats (stannat eller nått platina).
+  const ks = state.kunskapsstegen;
+  if (ks && ks.completed && (ks.stepReached ?? 0) > 0) {
+    out.push({ axis: 'phronesis', text: `Nådde steg ${ks.stepReached} i Kunskapsstegen och valde att stanna.`, value: ks.stepReached ?? 0 });
+  }
+
   return out;
 }
 

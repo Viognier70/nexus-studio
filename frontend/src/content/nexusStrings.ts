@@ -2708,6 +2708,53 @@ export const TABLE = {
       en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
     }
   },
+  // ORDER 350L (Anders 2026-12-04) — Kunskapsstegen i Gastronomiska Teatern: hela flödet.
+  kunskapsstegen: {
+    menuItem: { sv: 'Kunskapsstegen', en: 'The Ladder' },
+    heading: { sv: 'Kunskapsstegen', en: 'The Ladder' },
+    lead: {
+      sv: 'Nio frågor som stiger från brons till guld. Efter varje rätt svar: stanna och säkra, eller gå vidare. Fel svar tar dig tillbaka till det senaste säkra steget. Belöningen är rykte och fler gäster.',
+      en: 'Nine questions rising from bronze to gold. After each correct answer: stay and secure, or go on. A wrong answer sends you back to the last safe step. The reward is reputation and more guests.'
+    },
+    start: { sv: 'Starta körningen', en: 'Start the run' },
+    close: { sv: 'Stäng', en: 'Close' },
+    needSilver: { sv: 'Kräver silver i minst två paviljonger.', en: 'Requires silver in at least two pavilions.' },
+    stepOf: { sv: (n: number, total: number) => `Steg ${n} av ${total}`, en: (n: number, total: number) => `Step ${n} of ${total}` },
+    right: { sv: 'Rätt', en: 'Correct' },
+    wrong: { sv: 'Fel', en: 'Wrong' },
+    stayOrContinuePrompt: {
+      sv: (n: number) => `Stanna och säkra på steg ${n}, eller gå vidare?`,
+      en: (n: number) => `Stay and secure at step ${n}, or go on?`
+    },
+    stay: { sv: 'Stanna och säkra', en: 'Stay and secure' },
+    goOn: { sv: 'Gå vidare', en: 'Go on' },
+    backToSafe: {
+      sv: (n: number) => `Tillbaka till det säkra steget ${n}.`,
+      en: (n: number) => `Back to the safe step ${n}.`
+    },
+    backButton: { sv: 'Tillbaka', en: 'Back' },
+    rewardHint: {
+      sv: (days: number) => `Belöningen: rykte + fler gäster de närmaste ${days} servicekvällarna, i förhållande till steget.`,
+      en: (days: number) => `Reward: reputation + more guests over the next ${days} service nights, in proportion to the step.`
+    },
+    noQuestions: { sv: 'Inga frågor kunde dras.', en: 'No questions could be drawn.' },
+    lastRun: {
+      sv: (step: number, total: number) => `Senaste körningen nådde steg ${step} av ${total}.`,
+      en: (step: number, total: number) => `Last run reached step ${step} of ${total}.`
+    },
+    lastSafe: {
+      sv: (safe: number) => `Säkrade steg: ${safe}.`,
+      en: (safe: number) => `Secured step: ${safe}.`
+    },
+    evidenceRow: {
+      sv: (step: number) => `Nådde steg ${step} i Kunskapsstegen och valde att stanna.`,
+      en: (step: number) => `Reached step ${step} on The Ladder and chose to stay.`
+    },
+    guestsFrom: {
+      sv: (n: number) => `${n} gäster kom efter din kväll på Teatern.`,
+      en: (n: number) => `${n} guests came after your night at the Theatre.`
+    }
+  },
   // ORDER 350K (Anders 2026-12-04) — Dagens vin (Stensöta): meny + spelbar + evidens i portföljen.
   dagensVin: {
     menuItem: { sv: 'Dagens vin', en: "Today's wine" },
