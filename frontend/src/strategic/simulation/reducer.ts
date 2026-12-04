@@ -462,9 +462,13 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         : action.state;
     case 'VISIT_PAVILION':
       return startVisit(state, action.pavilion, action.mode);
-    case 'ANSWER_VISIT': {
+    case 'ANSWER_VISIT':
+    case 'ANSWER_VISIT_ORDNING': {
       if (!state.pavilionVisit) return state;
-      const r = answerVisit(state.pavilionVisit, action.chosenIndex);
+      const input = action.type === 'ANSWER_VISIT_ORDNING'
+        ? { ordering: action.ordering }
+        : { chosenIndex: action.chosenIndex };
+      const r = answerVisit(state.pavilionVisit, input);
       if (!r) return state;
       const next = { ...state, pavilionVisit: r.visit };
       if (!r.correct) return next;
@@ -474,7 +478,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       const seen = next.correctlyAnsweredIds?.[pav] ?? [];
       if (seen.includes(r.question.id)) return next;
       const marked = { ...next, correctlyAnsweredIds: { ...(next.correctlyAnsweredIds ?? {}), [pav]: [...seen, r.question.id] } };
-      return creditQuestion(marked, r.question.axis, r.question.track, 1);
+      // ORDER 350J — förlopp: krediten i proportion till poängen (delpoäng per rätt par).
+      return creditQuestion(marked, r.question.axis, r.question.track, r.score);
     }
     case 'NEXT_VISIT_QUESTION': {
       const next = nextVisitQuestion(state);

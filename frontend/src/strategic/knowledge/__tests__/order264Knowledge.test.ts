@@ -24,6 +24,7 @@ import {
   THEATRE
 } from '../pavilionVisit';
 import { bankQuestionById } from '../questionBank';
+import { forloppQuestionById, isForloppId } from '../forloppRegistry';
 import { createRng } from '../../util/rng';
 import type { PavilionKey, SimAction, SimulationState } from '../../types';
 import { stocked } from '../../testHarness/stocked';
@@ -34,10 +35,20 @@ const SRC = resolve(HERE, '../../..');
 function answerAll(s: SimulationState, correctCount: number): SimulationState {
   const visit = s.pavilionVisit!;
   for (let i = 0; i < visit.questionIds.length; i++) {
-    const q = bankQuestionById(s.pavilionVisit!.questionIds[i])!;
+    const id = s.pavilionVisit!.questionIds[i];
     const right = i < correctCount;
-    const idx = right ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
-    s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: idx });
+    if (isForloppId(id)) {
+      // ORDER 350J — förlopp: ordning i rätt följd ger score 1 (correct = true); omvänd ordning ger 0 (fel).
+      const ord = forloppQuestionById(id)!;
+      const ordering = right
+        ? [...Array(ord.steps.length).keys()]
+        : [...Array(ord.steps.length).keys()].reverse();
+      s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
+    } else {
+      const q = bankQuestionById(id)!;
+      const idx = right ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
+      s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: idx });
+    }
     expect(s.pavilionVisit!.showingExplanation).toBe(true);
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
@@ -122,8 +133,13 @@ describe('ORDER 264 — prov och medaljer', () => {
     s = freshMorning(s, 2);
     s = reducer(s, { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'exam' });
     expect(s.pavilionVisit!.level).toBe('silver');
-    // Silver har ännu inga egna frågor: bronsfrågor märkta som platshållare.
-    expect(s.pavilionVisit!.questionIds.every((id) => id.endsWith('@silver'))).toBe(true);
+    // ORDER 350A §5 — silver har egna utkastfrågor (somm-*, från drafts) och bronsplaceholders som reserv.
+    // ORDER 350J — förlopp ligger bara på brons och ingår inte i silverpoolen.
+    for (const id of s.pavilionVisit!.questionIds) {
+      const isPlaceholder = id.endsWith('@silver');
+      const isOwnSilver = !id.includes('@') && !id.startsWith('forlopp-');
+      expect(isPlaceholder || isOwnSilver, `${id} ska vara @silver eller egen silverfråga`).toBe(true);
+    }
   });
 
   it('platina är taket: inget prov över platina, och platina ger belöningsflaggan', () => {
@@ -202,7 +218,9 @@ describe('ORDER 264 — ingen väg sänker en medalj', () => {
       // ORDER 296 — Designs hostShop.ts: typen för vad sim-lagret lämnar till butiken.
       /^strategic\/ui\/host\/hostShop\.ts:\d+: medals: Record<Pavilion, Medal \| null>;$/,
       // ORDER 321 — provspelets starttillstånd (?prov): medaljerna kraven begär, höjda med awardMedal.
-      /^strategic\/prov\/provState\.ts:\d+: .*medals: medalsFor\((to|'foodtruck'), s\.medals\)/
+      /^strategic\/prov\/provState\.ts:\d+: .*medals: medalsFor\((to|'foodtruck'), s\.medals\)/,
+      // ORDER 350H2/350J — kunskapsstegen läser medaljerna för upplåsningsregeln (ingen skrivning).
+      /^strategic\/stensota\/kunskapsstegen\.ts:\d+: const medals = state\.medals;$/
     ];
     const unexpected = writers.filter((w) => !allowed.some((re) => re.test(w)));
     expect(unexpected).toEqual([]);
@@ -220,8 +238,17 @@ describe('ORDER 264 — ingen väg sänker en medalj', () => {
         // Oftast rätt svar, så att proven ibland ger medaljer och
         // medaljvägen prövas (slumpsvar ger nästan aldrig sex av åtta).
         const qid = s.pavilionVisit?.questionIds[s.pavilionVisit.answers.length];
-        const q = qid ? bankQuestionById(qid) : null;
-        action = { type: 'ANSWER_VISIT', chosenIndex: q && rng.chance(0.85) ? q.correctIndex : rng.int(0, 3) };
+        if (qid && isForloppId(qid)) {
+          // ORDER 350J — förlopp: 85 % chans rätt ordning.
+          const ord = forloppQuestionById(qid)!;
+          const ordering = rng.chance(0.85)
+            ? [...Array(ord.steps.length).keys()]
+            : [...Array(ord.steps.length).keys()].reverse();
+          action = { type: 'ANSWER_VISIT_ORDNING', ordering };
+        } else {
+          const q = qid ? bankQuestionById(qid) : null;
+          action = { type: 'ANSWER_VISIT', chosenIndex: q && rng.chance(0.85) ? q.correctIndex : rng.int(0, 3) };
+        }
       }
       else if (r < 0.62) action = { type: 'NEXT_VISIT_QUESTION' };
       else if (r < 0.7) action = { type: 'CLOSE_VISIT' };

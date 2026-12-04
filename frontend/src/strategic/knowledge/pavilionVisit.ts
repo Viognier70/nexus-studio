@@ -18,12 +18,28 @@ import { EXAM, MEDAL_LEVELS, PAVILIONS, PRACTICE, type MedalLevel } from '../../
 import { calendarFor } from '../../sim/calendar';
 import { createRng } from '../util/rng';
 import type {
+  KnowledgeAxis,
   MedalLevelId,
   PavilionKey,
   PavilionVisitState,
-  SimulationState
+  SimulationState,
+  YrkesSpar
 } from '../types';
 import { bankQuestionById, questionsFor, type BankQuestion } from './questionBank';
+// ORDER 350J (Anders 2026-12-04) — förloppsregistret mixas in i Metodkökets och Stensötas pool.
+import { forloppFor, forloppQuestionById, isForloppId } from './forloppRegistry';
+import type { OrdningQuestion } from './questionFormats';
+import { scoreQuestion } from './questionFormats';
+
+// ORDER 350J — paviljongens pool kan bära både flerval (BankQuestion) och förlopp (OrdningQuestion).
+// Pool-ordningen och picker:n använder bara `id`, så båda typerna passar.
+export type VisitPoolItem = BankQuestion | OrdningQuestion;
+
+// Sök upp en fråga på id, oavsett om den ligger i banken eller bland förloppen.
+export function visitQuestionById(id: string): BankQuestion | OrdningQuestion | null {
+  if (isForloppId(id)) return forloppQuestionById(id);
+  return bankQuestionById(id);
+}
 
 export const THEATRE: PavilionKey = 'gastronomiskateatern';
 
@@ -75,12 +91,20 @@ export function hasPlatinumReward(state: SimulationState, pavilion: PavilionKey)
   return state.medals[pavilion] === MEDAL_LEVELS[MEDAL_LEVELS.length - 1];
 }
 
-// Frågorna en paviljong har på en nivå.
-export function visitPool(pavilion: PavilionKey, level: MedalLevelId): BankQuestion[] {
-  if (pavilion !== THEATRE) return questionsFor(pavilion, level);
-  return THEATRE_PLACEHOLDER_SOURCES.flatMap((p) =>
-    questionsFor(p, level).map((q) => ({ ...q, id: `${q.sourceId}@${level}`, level, placeholder: true }))
-  );
+// Frågorna en paviljong har på en nivå. ORDER 350J: Metodköket och Stensöta har också förlopp
+// (OrdningQuestion) i poolen; båda typerna delar fältet `id` och utnyttjas i picker:n lika.
+export function visitPool(pavilion: PavilionKey, level: MedalLevelId): VisitPoolItem[] {
+  if (pavilion === THEATRE) {
+    return THEATRE_PLACEHOLDER_SOURCES.flatMap((p) =>
+      questionsFor(p, level).map((q) => ({ ...q, id: `${q.sourceId}@${level}`, level, placeholder: true }))
+    );
+  }
+  const bank: VisitPoolItem[] = questionsFor(pavilion, level);
+  if (pavilion === 'metodkoket' || pavilion === 'stensota') {
+    const forlopp = forloppFor(pavilion, level);
+    return [...bank, ...forlopp];
+  }
+  return bank;
 }
 
 export function scheduleSlotsUsed(state: SimulationState): number {
@@ -130,10 +154,10 @@ export function canVisit(state: SimulationState, pavilion: PavilionKey, mode: 'p
 // Separerat ur startVisit så reducern (COMPLETE_EXAM) kan räkna upp
 // `pavilionExamReserveUsed` på samma räkning.
 function orderPoolUnseenFirst(
-  pool: readonly BankQuestion[],
+  pool: readonly VisitPoolItem[],
   seenSet: ReadonlySet<string>,
   state: SimulationState
-): { ordered: BankQuestion[]; rngState: number; unseenCount: number } {
+): { ordered: VisitPoolItem[]; rngState: number; unseenCount: number } {
   const unseen = pool.filter((q) => !seenSet.has(q.id));
   const seen = pool.filter((q) => seenSet.has(q.id));
   const shuffledUnseen = shuffle(unseen, state);
@@ -154,7 +178,7 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
   const count = mode === 'exam' ? EXAM.questionsDrawn : PRACTICE.questions;
   const pool = visitPool(pavilion, level);
 
-  let ordered: BankQuestion[];
+  let ordered: VisitPoolItem[];
   let rngState: number;
   let reserveUsedThisExam = 0;
   if (mode === 'exam') {
@@ -224,16 +248,50 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
 
 // Svaret på aktuell fråga. Returnerar besöket med svaret och frågan
 // (för kreditering i reducern), eller null om inget svar kan tas emot.
+// ORDER 350J — input kan vara ett flervals-index eller en ordning (förlopp).
+export type VisitAnswerInput =
+  | { chosenIndex: number }
+  | { ordering: number[] };
+
+interface AnsweredQuestionInfo {
+  id: string;
+  axis: KnowledgeAxis;
+  track: YrkesSpar | null;
+}
+
 export function answerVisit(
   visit: PavilionVisitState,
-  chosenIndex: number
-): { visit: PavilionVisitState; question: BankQuestion; correct: boolean } | null {
+  input: VisitAnswerInput | number
+): { visit: PavilionVisitState; question: AnsweredQuestionInfo; correct: boolean; score: number } | null {
   if (visit.showingExplanation || visit.result) return null;
   const questionId = visit.questionIds[visit.answers.length];
-  const question = questionId ? bankQuestionById(questionId) : null;
+  if (!questionId) return null;
+
+  // Förlopp (ordning-formatet) — poäng per rätt par; kritiskt steg fail:ar hela.
+  if (isForloppId(questionId)) {
+    const ord = forloppQuestionById(questionId);
+    if (!ord) return null;
+    const ordering = typeof input === 'number' ? null : 'ordering' in input ? input.ordering : null;
+    if (!Array.isArray(ordering)) return null;
+    const score = scoreQuestion(ord, { format: 'ordning', ordering });
+    // "Rätt" när mer än hälften av paren ligger rätt och det kritiska steget är på plats.
+    const correct = score >= 0.5;
+    return {
+      visit: {
+        ...visit,
+        answers: [...visit.answers, { questionId, chosenIndex: correct ? 1 : 0, correct, ordering, score }],
+        showingExplanation: true
+      },
+      question: { id: ord.id, axis: ord.axis, track: ord.spar },
+      correct,
+      score
+    };
+  }
+
+  // Flerval — oförändrat.
+  const question = bankQuestionById(questionId);
   if (!question) return null;
-  // ORDER 270 — i provet är tiden per fråga begränsad; −1 betyder att
-  // tiden gick ut, och det räknas som fel.
+  const chosenIndex = typeof input === 'number' ? input : 'chosenIndex' in input ? input.chosenIndex : NaN;
   const timedOut = chosenIndex === TIMED_OUT && visit.mode === 'exam';
   if (!timedOut && (!Number.isInteger(chosenIndex) || chosenIndex < 0 || chosenIndex >= question.options.length)) return null;
   const correct = !timedOut && chosenIndex === question.correctIndex;
@@ -243,8 +301,9 @@ export function answerVisit(
       answers: [...visit.answers, { questionId, chosenIndex, correct }],
       showingExplanation: true
     },
-    question,
-    correct
+    question: { id: question.id, axis: question.axis, track: question.track },
+    correct,
+    score: correct ? 1 : 0
   };
 }
 

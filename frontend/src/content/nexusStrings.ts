@@ -1099,6 +1099,8 @@ export const TABLE = {
       en: 'Opens when you have silver in two pavilions'
     },
     noSlotsLeft: { sv: 'Dagens val är gjorda', en: "Today's choices are made" },
+    // ORDER 350J — rubrik i vänsterspalten när frågan är ett förlopp (ordning-formatet).
+    forloppKicker: { sv: 'Förlopp', en: 'Sequence' },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },
       sommelier: { sv: 'Sommelieren', en: 'The sommelier' },

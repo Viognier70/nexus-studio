@@ -35,6 +35,8 @@ import {
 } from '../pavilionVisit';
 import { bankQuestionById } from '../questionBank';
 import { QuestionCard } from './QuestionCard';
+import { OrdningCard } from '../../ui/service/OrdningCard';
+import { forloppQuestionById, isForloppId } from '../forloppRegistry';
 import { numberWord } from '../../simulation/eveningAccount';
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion';
 import { NxButton } from '../../ui/system/components';
@@ -180,11 +182,56 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
   // O1 — en fråga.
   if (visit) {
     const i = visit.showingExplanation ? visit.answers.length - 1 : visit.answers.length;
-    const question = bankQuestionById(visit.questionIds[i]);
+    const currentId = visit.questionIds[i];
     const answer = visit.showingExplanation ? visit.answers[i] : null;
     const last = visit.answers.length >= visit.questionIds.length;
     const pavilionName = k.pavilions[visit.pavilion];
     const modeLabel = visit.mode === 'practice' ? k.practice : k.exam(k.medals[visit.level]);
+
+    // ORDER 350J — förlopp (OrdningQuestion): dra stegen i rätt ordning.
+    if (currentId && isForloppId(currentId)) {
+      const ord = forloppQuestionById(currentId);
+      if (!ord) return null;
+      return (
+        <div className="nx nxs-q" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+          <div className="nxs-q-left">
+            <div className="nxs-q-name">
+              <div className="nx-label">{pavilionName} · {modeLabel}</div>
+              <div className="nx-mid nxs-mt-8">{k.forloppKicker ?? 'Förlopp'}</div>
+            </div>
+          </div>
+          <div className="nxs-q-right" data-testid="screen-O1-ordning">
+            <div className="nx-label nx-accent-text" style={{ marginBottom: 8 }}>
+              {(visit.mode === 'practice' ? h.practiceLabel : modeLabel)} · {k.questionOf(i + 1, visit.questionIds.length)}
+            </div>
+            {!answer ? (
+              <OrdningCard
+                key={currentId}
+                question={ord}
+                onSubmit={(_score, ordering) => dispatch({ type: 'ANSWER_VISIT_ORDNING', ordering })}
+              />
+            ) : (
+              <div data-testid="ordning-answered">
+                <h3>{ord.prompt}</h3>
+                <p className="nx-body">
+                  <strong>{answer.correct ? k.right : k.wrong}.</strong> {ord.explanation}
+                </p>
+                <ol>
+                  {ord.steps.map((s, idx) => <li key={idx}>{s}</li>)}
+                </ol>
+                <div className="nxs-btn-primary-w" style={{ marginTop: 16 }}>
+                  <NxButton testId="next-question" onClick={() => dispatch({ type: 'NEXT_VISIT_QUESTION' })} autoFocus>
+                    {last ? k.seeResult : k.nextQuestion}
+                  </NxButton>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const question = bankQuestionById(currentId);
     return (
       <div className="nx nxs-q" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
         <div className="nxs-q-left">

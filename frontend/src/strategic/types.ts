@@ -1463,6 +1463,9 @@ export interface QuestionAnswerRecord {
   questionId: string;
   chosenIndex: number;
   correct: boolean;
+  // ORDER 350J — förlopp (ordning-formatet): spelarens ordning över stegen och den uppnådda poängen [0,1].
+  ordering?: number[];
+  score?: number;
 }
 
 export interface PavilionVisitState {
@@ -1992,6 +1995,8 @@ export type SimAction =
   // ORDER 264 (Nexus v1 etapp 2) — paviljongerna och quizen.
   | { type: 'VISIT_PAVILION'; pavilion: PavilionKey; mode: 'practice' | 'exam' }
   | { type: 'ANSWER_VISIT'; chosenIndex: number }
+  // ORDER 350J — svar för förlopp (ordning-formatet) i Metodköket och Stensöta.
+  | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
   | { type: 'NEXT_VISIT_QUESTION' }
   | { type: 'CLOSE_VISIT' }
   | { type: 'ANSWER_INCIDENT'; optionId: string }
