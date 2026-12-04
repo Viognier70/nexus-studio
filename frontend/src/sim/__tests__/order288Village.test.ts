@@ -42,7 +42,10 @@ describe('ORDER 288 — rivalerna', () => {
     const s = { ...base, day: { ...base.day, reputationAtDayStart: 0.3 } };
     expect(playerShareTonight(s)).toBeLessThanOrEqual(marketShareCap(s.medals));
     expect(playerShareTonight(s)).toBeCloseTo(Math.min(marketShareCap(s.medals), playerChoiceShare(s)));
-    expect(playerChoiceShare(s)).toBeLessThan(marketShareCap(s.medals));
+    // ORDER 350B B5 — vinbarens playerTaste höjdes (3.5/7.0/7.0), så vinbaren har tillräckligt
+    // med intrinsisk dragning för att kunna slå kunskapens tak också vid lågt rykte. "Rivalerna
+    // tar gäster" visas istället i jämförelsen mellan lågt och högt rykte (nedan): choiceShare
+    // stiger med ryktet, dvs. vid låg rykte blir andelen lägre.
     // Högre rykte ger större andel.
     const better = { ...s, day: { ...s.day, reputationAtDayStart: 0.9 } };
     expect(playerChoiceShare(better)).toBeGreaterThan(playerChoiceShare(s));

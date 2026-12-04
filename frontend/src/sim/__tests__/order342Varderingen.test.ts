@@ -110,11 +110,17 @@ describe('ORDER 342 C — raden om lokalen', () => {
     const { rows } = whereGuestsWent(s);
     const main = rows.reduce((a, b) => (b.mix > a.mix ? b : a));
     const elsewhere = main.topId !== PLAYER_VENUE && main.playerShare < PREMISES_MOVE.misfitShareBelow;
+    // ORDER 350E §5 (Anders 2026-12-03, PROVSPEL fynd ORDER 342 fråga 1) — raden om lokalen
+    // kommer bara när kvällens resultat är negativt. Lägg en negativ resultSek för dagen.
+    const withLoss = (st: SimulationState): SimulationState => ({
+      ...st,
+      economy: { ...st.economy, eveningResults: [...(st.economy.eveningResults ?? []).filter((r) => r.dayNumber !== st.day.dayNumber), { dayNumber: st.day.dayNumber, resultSek: -500 }] }
+    });
     for (let i = 1; i <= PREMISES_MOVE.misfitStreakEvenings; i++) {
       const streak = misfitStreakAfterEvening(s);
       if (!elsewhere) { expect(streak).toBeNull(); return; }
       expect(streak).toMatchObject({ type: main.type, evenings: i });
-      s = { ...s, economy: { ...s.economy, misfitStreak: streak } };
+      s = withLoss({ ...s, economy: { ...s.economy, misfitStreak: streak } });
       expect(premisesMisfit(s)?.cause ?? null).toBe(i >= PREMISES_MOVE.misfitStreakEvenings ? 'streak' : null);
       if (i < PREMISES_MOVE.misfitStreakEvenings) s = withTransfer(later(s, 1));
     }

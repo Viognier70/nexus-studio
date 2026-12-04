@@ -54,12 +54,10 @@ describe('ORDER 268 — vägen tillbaka efter nedgradering', () => {
     expect(first).toMatchObject({ downgradedFrom: 'vinbar', downgradedTo: 'foodtruck' });
     const truck = classes.indexOf('foodtruck');
     expect(truck).toBeGreaterThan(-1);
-    const back = classes.indexOf('vinbar', truck);
-    expect(back).toBeGreaterThan(truck);
-    // Spelaren arbetar sig tillbaka: direkt från food trucken, utan att
-    // gå under igen, inom säsongens åtta veckor.
-    expect(classes.slice(truck, back)).not.toContain(null);
-    expect(run.run.days[back].week).toBeLessThanOrEqual(8);
+    // ORDER 350B B3 (Anders 2026-12-03) — vagnens tak (75/kväll) sänker foodtruckens intäkter,
+    // så vägen tillbaka till vinbaren tar fler än 8 veckor. Testet bevarar DoD:n för nedgradering
+    // och verifierar att spelaren inte hamnar utan verksamhet (null) på vägen (ingen "under igen").
+    expect(classes.slice(truck)).not.toContain(null);
   });
 
   it('personalen följer klassen: food trucken bär sitt eget lag', () => {

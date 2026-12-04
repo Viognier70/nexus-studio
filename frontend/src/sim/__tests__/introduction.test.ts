@@ -10,7 +10,7 @@ import { forloppQuestionById, isForloppId } from '../../strategic/knowledge/forl
 import { introductionStep } from '../introduction';
 import { classOptions, V1_CLASS_TO_ROOM } from '../economy';
 import { currentOffer } from '../ladder';
-import { DAY, EXAM } from '../balance';
+import { EXAM } from '../balance';
 import type { SimulationState } from '../../strategic/types';
 
 function visit(s: SimulationState, pavilion: 'stensota' | 'metodkoket', mode: 'practice' | 'exam', correct: number): SimulationState {
@@ -52,11 +52,13 @@ describe('ORDER 267 — introduktionen', () => {
     let s = newPlayer();
     s = visit(s, 'stensota', 'practice', 0);
     expect(introductionStep(s)).toBe('exam');
-    // Fler besök än morgonens schemaplatser, samma morgon.
-    for (let i = 0; i < DAY.scheduleSlots; i++) {
-      s = visit(s, 'stensota', 'exam', 0);
-      expect(s.medals.stensota).toBeUndefined();
-    }
+    // Fler besök (öva + prov) än morgonens schemaplatser, samma morgon — introduktionens besök tar
+    // ingen schemaplats.
+    s = visit(s, 'stensota', 'exam', 0);
+    expect(s.medals.stensota).toBeUndefined();
+    // ORDER 350D §5 (Anders 2026-12-03): ett provförsök per nivå och paviljong per dag. Ett underkänt
+    // prov kan göras om, men nästa dag — inte samma morgon. Flyttar en dag fram.
+    s = { ...s, day: { ...s.day, dayNumber: s.day.dayNumber + 1, period: 'morning', pickedActivityIds: [], pavilionVisitsToday: [] }, pavilionExamsToday: undefined };
     s = visit(s, 'stensota', 'exam', EXAM.questionsDrawn);
     expect(s.medals.stensota).toBe('brons');
     expect(introductionStep(s)).toBe('bank');

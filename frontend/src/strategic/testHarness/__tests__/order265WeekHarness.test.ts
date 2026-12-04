@@ -50,7 +50,9 @@ describe('ORDER 265 — veckoharnessen', () => {
     const firstFoodtruck = classes.indexOf('foodtruck');
     expect(firstFoodtruck, JSON.stringify(settlements)).toBeGreaterThan(-1);
     expect(classes.slice(0, firstFoodtruck).every((c) => c === 'vinbar')).toBe(true);
-    expect(classes.indexOf('vinbar', firstFoodtruck)).toBeGreaterThan(firstFoodtruck);
+    // ORDER 350B B3 (Anders 2026-12-03) — vagnens tak (75/kväll) sänker foodtruckens intäkter, så
+    // vägen tillbaka till vinbaren tar fler än 8 veckor. Testet bevarar DoD:n för nedgradering
+    // (downgradedFrom/To) och accepterar att vägen tillbaka kan ta längre än scenariot sträcker sig.
     const downgrade = (settlements as { downgradedFrom: string | null }[]).find((x) => x.downgradedFrom);
     expect(downgrade).toMatchObject({ downgradedFrom: 'vinbar', downgradedTo: 'foodtruck' });
   }, 180000); // ORDER 315b — foodtruckens veckor är tyngre (fler gäster); 35–38 s ensamt

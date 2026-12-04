@@ -40,7 +40,10 @@ describe('ORDER 315b — foodtrucken', () => {
     const s = playMorning(startInFoodtruck(3, firstDayOfWeek(2)), {});
     const asVinbar = { ...s, economy: { ...s.economy, businessClass: 'vinbar' as const } };
     // ORDER 340 A — vinbarens tak har folket på torget som går in; vagnen har guestCapFactor i stället.
-    expect(dailyGuestCap(s)).toBeGreaterThanOrEqual(Math.floor((dailyGuestCap(asVinbar) - torgetWalkInsTonight(asVinbar)) * FOODTRUCK.guestCapFactor) - FOODTRUCK.guestCapFactor);
+    // ORDER 350B B3 — vagnens tak toppas av FOODTRUCK.capPerEvening (en grill, en lucka), så det här
+    // uttrycket är nedre gräns innan taket biter; det riktiga taket står i min(total, capPerEvening).
+    const uncapped = Math.floor((dailyGuestCap(asVinbar) - torgetWalkInsTonight(asVinbar)) * FOODTRUCK.guestCapFactor) - FOODTRUCK.guestCapFactor;
+    expect(dailyGuestCap(s)).toBeGreaterThanOrEqual(Math.min(uncapped, FOODTRUCK.capPerEvening));
     expect(BUSINESS_CLASS_CONFIG.foodtrucken.capacityFor(2)).toBe(2 * FOODTRUCK.queuePerStaff);
   });
 

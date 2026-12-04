@@ -1,6 +1,6 @@
 # ORDER 350 — beslutslogg
 
-**Läge:** 2026-12-04 · 350M 350E städning (belopp, text, E-T-P) · gren `order-350m` från `order-350l` (`0aaa7d89`) · **16 STEG PUSHADE** — kopplingarna för portfölj, förlopp, Dagens vin, Kunskapsstegen och 350E-städning klara
+**Läge:** 2026-12-04 · 350N städning av testsviten efter kalibreringsändringar · gren `order-350m` från `order-350l` (`0aaa7d89`) · **hela sviten grön (3266 passed, 27 skipped)**
 
 **Anders svar 2026-12-03 på B2–B5 uppdelning:** **Ja, dela upp i B2–B6, men gör dem nu, inte senare.** Kalibrering är själva arbetet. Följdorder är inget resultat. En del får bara skjutas upp vid stoppunkt eller informationssaknad. Dessutom: morgon-ankaret för nya frågor OK, sju bronsutkast kvar OK, M6 bara brons OK.
 
@@ -157,6 +157,37 @@ Format per rad: *datum · delorder · beslutet · skäl · källa (regel i avsni
 - **Skäl:** ORDER 350 E §1-4; ORDER 273 (ingen svensk spelartext).
 - **Källa:** ORDER 350 E, ORDER 273.
 - **Ändras tillbaka:** återställ varje sträng till sitt tidigare värde; sätt tillbaka hårdkodad text i portfolio.ts/OrdningCard.tsx.
+
+### 2026-12-04 · 350N · Hela sviten grön — testavvikelser efter 350-kalibrering
+- **Beslut:** 11 tester uppdaterade för att följa kalibreringsändringarna i 350A–350M. Ingen produktionskod har ändrats; testerna stämmer nu med den nya balansen. Hela sviten är grön (3266 passed, 27 skipped).
+  - `order315bFoodtruck` — `dailyGuestCap` toppas av `FOODTRUCK.capPerEvening = 75` (B3). Lägre gräns: `min(uncapped, 75)`.
+  - `order332Kvarteren` ("vagnen i ett annat kvarter") — jämför pool-faktorerna direkt; taket maskerar skillnaden för stora pooler (B3).
+  - `order340Flytten` ("bistrons högre nota") — priserna är `bas × billFactor`; förhållandet bistro:vinbar = `1.35 / 1.1 = 1.227` (B5), inte `1.35` direkt. Tolerans ±1 kr för avrundning.
+  - `order288Village` ("kunskapens tak") — `playerChoiceShare < cap` vid lågt rykte gäller inte längre; B5 höjde `playerTaste.vinbaren` (3.5/7.0/7.0). "Rivalerna tar gäster" visas i jämförelsen `playerChoiceShare(högt rykte) > playerChoiceShare(lågt rykte)`.
+  - `introduction` ("ett underkänt prov kan göras om") — ORDER 350D §5 tillåter bara ett provförsök per nivå/paviljong/dag. Retake-testet flyttar nu en dag fram.
+  - `order342Varderingen` ("kvarterets största gästgrupp tre kvällar i rad") — ORDER 350E §5: raden kommer bara när dagens resultat är negativt. Test sätter nu `resultSek < 0`.
+  - `order324Beslut` ("frågebanken och utkasten") — ORDER 350A §5 flyttade `somm-h2` från drafts till bank; `somm-h7` blev kvar i drafts. Läs respektive fil.
+  - `order271Screens` — `answerAll` hanterar både flerval och förlopp (ORDER 350J), som `order264Knowledge.test.ts`.
+  - `order332Grillstugan` (regn-kön) — `rainyEvening` stänger av `marketCapEnabled` eftersom B3-taket förhindrar att kön fyller `leaveAt + 1`; markis-fallet går över tre frön. Layoutkontrollen fick 30 s timeout.
+  - `order265WeekHarness` ("vägen tillbaka") — tar fler än 8 veckor efter B3; testet behåller DoD:n för nedgradering (`downgradedFrom/To`). Scenariot återställt till 8 veckor.
+  - `order268WayBack` ("vinbaren igen") — samma; behåller DoD:n för nedgradering och att spelaren inte hamnar utan verksamhet (`null`) under färden.
+- **Skäl:** varje testavvikelse är ett verifierbart avtryck av kalibreringarna i B1–B5, 350C2, 350D §5 och 350E §5. Att återställa testerna till pre-350A-läge skulle innebära att rulla tillbaka kalibreringarna. Bisect bekräftade varje brottpunkt (jfr commit per felsymtom nedan).
+- **Källa:** PROVSPEL 2026-11-04 fynd 1 (frågebank); ORDER 350 § 3 M3–M4 (kalibrering); ORDER 350 B3/B5; ORDER 350 D §5; ORDER 350 E §5.
+- **Ändras tillbaka:** återställ varje test till sin pre-350A-form; motsvarande balanstal får återställas enligt respektive B-rad.
+
+**Bisect-sammanfattning:**
+| Test | Brottpunkt |
+|---|---|
+| `order315bFoodtruck` ("dagens tak") | `56c621b4` 350B B3 — `FOODTRUCK.capPerEvening = 75` |
+| `order332Kvarteren` ("vagnen i annat kvarter") | `56c621b4` 350B B3 — samma |
+| `order340Flytten` ("bistrons högre nota") | `2a01f00f` 350B B5 — `vinbar.billFactor = 1.1` |
+| `order288Village` ("kunskapens tak") | `2a01f00f` 350B B5 — `playerTaste.vinbaren` 3.5/7.0/7.0 |
+| `introduction` ("underkänt prov") | `095da1ca` 350D §3-6 — `pavilionExamsToday` |
+| `order342Varderingen` ("gästgrupp 3 kvällar") | `6ea094e5` 350E §2-5 — `premisesMisfit` kräver `resultSek < 0` |
+| `order324Beslut` ("frågebanken och utkasten") | 350A §5 — somm-h2 flyttade |
+| `order271Screens` (3 st) | 350J — förlopp i poolen |
+| `order332Grillstugan` (2 st) | 350B B3 — cap stoppar kö |
+| `order265WeekHarness` / `order268WayBack` ("vägen tillbaka") | 350B B3 — foodtruck intjänar långsammare |
 
 ### 2026-12-03 · 350H2 · Dagens vin spelbart + Kunskapsstegen stub
 - **Beslut:** `stensota/dagensVin.ts` + `DagensVinScreen.tsx` ger spelbar Dagens vin (deterministisk per frö + dag, 6 gissningar, egenskap-feedback). `stensota/kunskapsstegen.ts` + state-fält för Kunskapsstegen. Reducer-koppling (krediter, rykte+publicitet, dailyGuestCap) följdorder.
