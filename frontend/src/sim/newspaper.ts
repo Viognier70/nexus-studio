@@ -21,6 +21,7 @@ import { socialName } from '../strategic/simulation/guestTypes';
 import { PLAYER_VENUE, weekRanking } from './village';
 import { t as tt } from '../content/nexusStrings';
 import { getLanguage } from '../content/language';
+import { portfolioValuation } from '../strategic/portfolio/portfolio';
 
 // ORDER 288 — byns krogar rankade efter veckans gäster (speldesign >
 // Rivalerna: "Tidningen får en rankning av byns krogar efter veckans
@@ -44,7 +45,7 @@ function ranking(evenings: readonly EveningRecord[], name: string): NewspaperSec
 const t = strings.newspaper;
 
 export interface NewspaperSection {
-  id: 'review' | 'market' | 'ranking' | 'bank' | 'holiday' | 'seen' | 'star';
+  id: 'review' | 'market' | 'ranking' | 'bank' | 'holiday' | 'seen' | 'star' | 'portfolio';
   heading: string;
   title?: string;
   lines: string[];
@@ -167,6 +168,22 @@ function holiday(sim: SimulationState): NewspaperSection {
   return { id: 'holiday', heading: t.holidayHeading, lines: [line] };
 }
 
+// ORDER 350I — portföljens värdering i söndagstidningen (Designs F3 / ORDER 350F3):
+// "Din verksamhet är värd …, eget kapital …, förändring sedan i måndags …".
+function portfolioSection(sim: SimulationState): NewspaperSection | null {
+  const val = portfolioValuation(sim);
+  if (!val.valueSek && !val.equitySek) return null;
+  const lang = getLanguage();
+  const fmt = (n: number) => n.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB');
+  const sign = (n: number) => (n >= 0 ? '+' : '') + fmt(n);
+  const pf = strings.portfolio;
+  return {
+    id: 'portfolio',
+    heading: pf.paperHeading,
+    lines: [pf.paperLine(fmt(val.valueSek), fmt(val.equitySek), sign(val.changeSek))]
+  };
+}
+
 // ORDER 296c — stjärnan i söndagstidningen: delad, behållen eller förlorad,
 // eller hur långt det är kvar (balance.ts STAR).
 function starSection(sim: SimulationState, name: string): NewspaperSection | null {
@@ -197,6 +214,7 @@ export function newspaperFor(
   const seenSection = seen(evenings, businessName);
   const rankingSection = ranking(evenings, businessName);
   const starPart = starSection(sim, businessName);
+  const portfolioPart = portfolioSection(sim);
   return {
     masthead: t.masthead,
     subhead: t.subhead(s.week),
@@ -206,6 +224,7 @@ export function newspaperFor(
       market(evenings, sim),
       ...(rankingSection ? [rankingSection] : []),
       { id: 'bank', heading: t.bankHeading, lines: [...bankLines, ...(missing ? [t.bankNext(missing)] : [])] },
+      ...(portfolioPart ? [portfolioPart] : []),
       holiday(sim),
       ...(seenSection ? [seenSection] : [])
     ]

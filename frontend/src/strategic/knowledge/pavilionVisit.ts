@@ -18,12 +18,28 @@ import { EXAM, MEDAL_LEVELS, PAVILIONS, PRACTICE, type MedalLevel } from '../../
 import { calendarFor } from '../../sim/calendar';
 import { createRng } from '../util/rng';
 import type {
+  KnowledgeAxis,
   MedalLevelId,
   PavilionKey,
   PavilionVisitState,
-  SimulationState
+  SimulationState,
+  YrkesSpar
 } from '../types';
 import { bankQuestionById, questionsFor, type BankQuestion } from './questionBank';
+// ORDER 350J (Anders 2026-12-04) — förloppsregistret mixas in i Metodkökets och Stensötas pool.
+import { forloppFor, forloppQuestionById, isForloppId } from './forloppRegistry';
+import type { OrdningQuestion } from './questionFormats';
+import { scoreQuestion } from './questionFormats';
+
+// ORDER 350J — paviljongens pool kan bära både flerval (BankQuestion) och förlopp (OrdningQuestion).
+// Pool-ordningen och picker:n använder bara `id`, så båda typerna passar.
+export type VisitPoolItem = BankQuestion | OrdningQuestion;
+
+// Sök upp en fråga på id, oavsett om den ligger i banken eller bland förloppen.
+export function visitQuestionById(id: string): BankQuestion | OrdningQuestion | null {
+  if (isForloppId(id)) return forloppQuestionById(id);
+  return bankQuestionById(id);
+}
 
 export const THEATRE: PavilionKey = 'gastronomiskateatern';
 
@@ -75,12 +91,20 @@ export function hasPlatinumReward(state: SimulationState, pavilion: PavilionKey)
   return state.medals[pavilion] === MEDAL_LEVELS[MEDAL_LEVELS.length - 1];
 }
 
-// Frågorna en paviljong har på en nivå.
-export function visitPool(pavilion: PavilionKey, level: MedalLevelId): BankQuestion[] {
-  if (pavilion !== THEATRE) return questionsFor(pavilion, level);
-  return THEATRE_PLACEHOLDER_SOURCES.flatMap((p) =>
-    questionsFor(p, level).map((q) => ({ ...q, id: `${q.sourceId}@${level}`, level, placeholder: true }))
-  );
+// Frågorna en paviljong har på en nivå. ORDER 350J: Metodköket och Stensöta har också förlopp
+// (OrdningQuestion) i poolen; båda typerna delar fältet `id` och utnyttjas i picker:n lika.
+export function visitPool(pavilion: PavilionKey, level: MedalLevelId): VisitPoolItem[] {
+  if (pavilion === THEATRE) {
+    return THEATRE_PLACEHOLDER_SOURCES.flatMap((p) =>
+      questionsFor(p, level).map((q) => ({ ...q, id: `${q.sourceId}@${level}`, level, placeholder: true }))
+    );
+  }
+  const bank: VisitPoolItem[] = questionsFor(pavilion, level);
+  if (pavilion === 'metodkoket' || pavilion === 'stensota') {
+    const forlopp = forloppFor(pavilion, level);
+    return [...bank, ...forlopp];
+  }
+  return bank;
 }
 
 export function scheduleSlotsUsed(state: SimulationState): number {
@@ -109,8 +133,42 @@ export function canVisit(state: SimulationState, pavilion: PavilionKey, mode: 'p
   if (!isPavilionUnlocked(state, pavilion)) return false;
   if (mode === 'exam' && nextExamLevel(state.medals[pavilion]) === null) return false;
   const level = mode === 'exam' ? nextExamLevel(state.medals[pavilion])! : practiceLevel(state.medals[pavilion]);
+  // ORDER 350D §5 (Anders 2026-12-03) — ett provförsök per nivå och paviljong per dag. Om spelaren
+  // redan har försökt den nivån i denna paviljong i dag (dagen räknas i dayNumber), blockera.
+  if (mode === 'exam') {
+    const pt = state.pavilionExamsToday;
+    if (pt && pt.dayNumber === state.day.dayNumber) {
+      const attempts = pt.attempts[pavilion] ?? [];
+      if (attempts.includes(level)) return false;
+    }
+  }
   const need = mode === 'exam' ? EXAM.questionsDrawn : PRACTICE.questions;
   return visitPool(pavilion, level).length >= need;
+}
+
+// ORDER 343 D (via 350A) — provet drar osedda frågor först. Pool:en
+// delas i två: frågor som inte visats i övning för paviljongen, och
+// de som visats. Båda halvorna blandas med spelets delade rng och
+// läggs ihop osedda-först. `reserveUsedCount` är hur många av de
+// uttagna frågorna som kom ur sedda-halvan — noll när osedda räcker.
+// Separerat ur startVisit så reducern (COMPLETE_EXAM) kan räkna upp
+// `pavilionExamReserveUsed` på samma räkning.
+function orderPoolUnseenFirst(
+  pool: readonly VisitPoolItem[],
+  seenSet: ReadonlySet<string>,
+  state: SimulationState
+): { ordered: VisitPoolItem[]; rngState: number; unseenCount: number } {
+  const unseen = pool.filter((q) => !seenSet.has(q.id));
+  const seen = pool.filter((q) => seenSet.has(q.id));
+  const shuffledUnseen = shuffle(unseen, state);
+  // En rng-ström för unseen, så förbrukas och sedan för seen. Så två
+  // identiska pool-delningar drar samma frågor med samma frö.
+  const shuffledSeen = shuffle(seen, { ...state, rngState: shuffledUnseen.rngState });
+  return {
+    ordered: [...shuffledUnseen.out, ...shuffledSeen.out],
+    rngState: shuffledSeen.rngState,
+    unseenCount: unseen.length
+  };
 }
 
 export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 'practice' | 'exam'): SimulationState {
@@ -118,20 +176,69 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
   const held = state.medals[pavilion];
   const level = mode === 'exam' ? nextExamLevel(held)! : practiceLevel(held);
   const count = mode === 'exam' ? EXAM.questionsDrawn : PRACTICE.questions;
-  const { out, rngState } = shuffle(visitPool(pavilion, level), state);
+  const pool = visitPool(pavilion, level);
+
+  let ordered: VisitPoolItem[];
+  let rngState: number;
+  let reserveUsedThisExam = 0;
+  if (mode === 'exam') {
+    const seenSet = new Set(state.pavilionPracticeSeenIds?.[pavilion] ?? []);
+    const res = orderPoolUnseenFirst(pool, seenSet, state);
+    ordered = res.ordered;
+    rngState = res.rngState;
+    reserveUsedThisExam = Math.max(0, Math.min(count, pool.length) - Math.min(count, res.unseenCount));
+  } else {
+    const r = shuffle(pool, state);
+    ordered = r.out;
+    rngState = r.rngState;
+  }
+
+  const questionIds = ordered.slice(0, count).map((q) => q.id);
   const visit: PavilionVisitState = {
     pavilion,
     mode,
     level,
-    questionIds: out.slice(0, count).map((q) => q.id),
+    questionIds,
     answers: [],
     showingExplanation: false,
     result: null
   };
+
+  // Öva: lägg frågorna i sedda-listan direkt. Att de gick fram i UI:t
+  // räcker för att betrakta dem som exponerade; svar behövs inte för
+  // att reglen "osedda först" ska bita (ORDER 343 D). Dedupas.
+  let nextSeen: SimulationState['pavilionPracticeSeenIds'] = state.pavilionPracticeSeenIds;
+  if (mode === 'practice') {
+    const prev = new Set(state.pavilionPracticeSeenIds?.[pavilion] ?? []);
+    for (const id of questionIds) prev.add(id);
+    nextSeen = { ...(state.pavilionPracticeSeenIds ?? {}), [pavilion]: [...prev] };
+  }
+
+  const nextReserveUsed = reserveUsedThisExam > 0
+    ? { ...(state.pavilionExamReserveUsed ?? {}), [pavilion]: (state.pavilionExamReserveUsed?.[pavilion] ?? 0) + reserveUsedThisExam }
+    : state.pavilionExamReserveUsed;
+
+  // ORDER 350D §5 — markera paviljong+nivå som provad i dag. Blockerar fler försök samma dag.
+  let nextExamsToday = state.pavilionExamsToday;
+  if (mode === 'exam') {
+    const dayNumber = state.day.dayNumber;
+    const existing = state.pavilionExamsToday && state.pavilionExamsToday.dayNumber === dayNumber
+      ? state.pavilionExamsToday.attempts
+      : {};
+    const existingForPav = existing[pavilion] ?? [];
+    nextExamsToday = {
+      dayNumber,
+      attempts: { ...existing, [pavilion]: [...existingForPav, level] }
+    };
+  }
+
   return {
     ...state,
     rngState,
     pavilionVisit: visit,
+    pavilionPracticeSeenIds: nextSeen,
+    pavilionExamReserveUsed: nextReserveUsed,
+    pavilionExamsToday: nextExamsToday,
     examsTaken: (state.examsTaken ?? 0) + (mode === 'exam' ? 1 : 0),
     day: state.introduction
       ? state.day
@@ -141,16 +248,50 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
 
 // Svaret på aktuell fråga. Returnerar besöket med svaret och frågan
 // (för kreditering i reducern), eller null om inget svar kan tas emot.
+// ORDER 350J — input kan vara ett flervals-index eller en ordning (förlopp).
+export type VisitAnswerInput =
+  | { chosenIndex: number }
+  | { ordering: number[] };
+
+interface AnsweredQuestionInfo {
+  id: string;
+  axis: KnowledgeAxis;
+  track: YrkesSpar | null;
+}
+
 export function answerVisit(
   visit: PavilionVisitState,
-  chosenIndex: number
-): { visit: PavilionVisitState; question: BankQuestion; correct: boolean } | null {
+  input: VisitAnswerInput | number
+): { visit: PavilionVisitState; question: AnsweredQuestionInfo; correct: boolean; score: number } | null {
   if (visit.showingExplanation || visit.result) return null;
   const questionId = visit.questionIds[visit.answers.length];
-  const question = questionId ? bankQuestionById(questionId) : null;
+  if (!questionId) return null;
+
+  // Förlopp (ordning-formatet) — poäng per rätt par; kritiskt steg fail:ar hela.
+  if (isForloppId(questionId)) {
+    const ord = forloppQuestionById(questionId);
+    if (!ord) return null;
+    const ordering = typeof input === 'number' ? null : 'ordering' in input ? input.ordering : null;
+    if (!Array.isArray(ordering)) return null;
+    const score = scoreQuestion(ord, { format: 'ordning', ordering });
+    // "Rätt" när mer än hälften av paren ligger rätt och det kritiska steget är på plats.
+    const correct = score >= 0.5;
+    return {
+      visit: {
+        ...visit,
+        answers: [...visit.answers, { questionId, chosenIndex: correct ? 1 : 0, correct, ordering, score }],
+        showingExplanation: true
+      },
+      question: { id: ord.id, axis: ord.axis, track: ord.spar },
+      correct,
+      score
+    };
+  }
+
+  // Flerval — oförändrat.
+  const question = bankQuestionById(questionId);
   if (!question) return null;
-  // ORDER 270 — i provet är tiden per fråga begränsad; −1 betyder att
-  // tiden gick ut, och det räknas som fel.
+  const chosenIndex = typeof input === 'number' ? input : 'chosenIndex' in input ? input.chosenIndex : NaN;
   const timedOut = chosenIndex === TIMED_OUT && visit.mode === 'exam';
   if (!timedOut && (!Number.isInteger(chosenIndex) || chosenIndex < 0 || chosenIndex >= question.options.length)) return null;
   const correct = !timedOut && chosenIndex === question.correctIndex;
@@ -160,8 +301,9 @@ export function answerVisit(
       answers: [...visit.answers, { questionId, chosenIndex, correct }],
       showingExplanation: true
     },
-    question,
-    correct
+    question: { id: question.id, axis: question.axis, track: question.track },
+    correct,
+    score: correct ? 1 : 0
   };
 }
 

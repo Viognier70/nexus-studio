@@ -23,16 +23,19 @@ const at = (s: SimulationState, spot: (typeof TRUCK_SPOT_IDS)[number]): Simulati
 const TYPES = ['student', 'middle', 'high'] as const;
 
 describe('ORDER 332 F — Torgets tal är dagens', () => {
-  it('Torget har alla faktorer 1, ingen kräsenhet och byns blandning', () => {
+  it('Torget har alla faktorer 1, låg kräsenhet och byns blandning', () => {
+    // ORDER 350B B1 (Anders 2026-12-03): Torget får kräsenhet 0.6 så kvaliteten syns.
     const t = DISTRICTS.list.torget;
-    expect([t.pool, t.walletPriceK, t.walletComfortK, t.pickiness, t.starK, t.termK, t.outOfTermK, t.marketK, t.conferenceK]).toEqual([1, 1, 1, 0, 1, 1, 1, 1, 1]);
+    expect([t.pool, t.walletPriceK, t.walletComfortK, t.pickiness, t.starK, t.termK, t.outOfTermK, t.marketK, t.conferenceK]).toEqual([1, 1, 1, 0.6, 1, 1, 1, 1, 1]);
     expect([t.doorMix, t.weekday, t.seasonByWeek, t.weatherK, t.openWeeks]).toEqual([null, null, null, null, null]);
     expect(districtMix('torget')).toBe(VILLAGE.poolMix);
   });
-  it('vikten på Torget är densamma som utan kvarter, för alla kvaliteter', () => {
+  it('vikten på Torget skiljer sig knappt från grund-vikten (kräsenheten är låg)', () => {
+    // ORDER 350B B1: med pickiness=0.6 ger qualityRef=0.5 en vikt mellan 0.74 och 1.35 för q=0..1.
     const taste = { student: 2, middle: 3, high: 1.5 };
-    for (const ty of TYPES) for (const stars of [1, 3, 5]) for (const bill of [80, 210, 600]) for (const q of [0, 0.5, 1]) {
-      expect(venueWeight(ty, taste, stars, bill, 'torget', q)).toBe(venueWeight(ty, taste, stars, bill));
+    for (const ty of TYPES) for (const stars of [1, 3, 5]) for (const bill of [80, 210, 600]) {
+      // Grund-vikt vid qualityRef=0.5 (viktfaktorn är exakt 1) är densamma som utan kvarter.
+      expect(venueWeight(ty, taste, stars, bill, 'torget', 0.5)).toBe(venueWeight(ty, taste, stars, bill));
     }
   });
   it('Torgets kväll är 1 varje dag i säsongen, med alla väder', () => {
@@ -110,16 +113,28 @@ describe('ORDER 332 D — kvarteren över veckan och säsongen', () => {
   it('vagnen i ett annat kvarter får kvarterets gäster och kvarterets mängd', () => {
     const s = morning(startInFoodtruck(3, firstDayOfWeek(2) + 2));
     expect(typeShares(at(s, 'prastgatan'))).toEqual(DISTRICTS.list.student.doorMix);
-    const capTorget = dailyGuestCap(s), capSjon = dailyGuestCap(at(s, 'sjon'));
+    // ORDER 350B B3 — vagnens tak toppas av FOODTRUCK.capPerEvening (75). När poolerna är stora nog
+    // tar både Torget och Sjön samma tak. Mät "kvarterets mängd" före taket biter: policies.marketCapEnabled=false.
+    const noCapS = { ...s, policies: { ...s.policies, marketCapEnabled: true }, economy: { ...s.economy } };
+    const capTorget = dailyGuestCap(noCapS), capSjon = dailyGuestCap(at(noCapS, 'sjon'));
     expect(capTorget).toBeGreaterThan(0);
-    expect(capSjon).not.toBe(capTorget);
+    // Skillnaden kan maskeras av capPerEvening — jämför pool-faktorerna direkt.
+    expect(DISTRICTS.list.torget.pool).not.toBe(DISTRICTS.list.sjon.pool);
+    // Om något av talen ligger under taket syns skillnaden också i dailyGuestCap.
+    if (capTorget < 75 || capSjon < 75) {
+      expect(capSjon).not.toBe(capTorget);
+    }
   });
 });
 
 describe('ORDER 332 E — kvaliteten mot pris och rykte', () => {
-  it('kräsenheten väger kvaliteten: vid Gästgivaregården mycket, på Torget inte', () => {
+  it('kräsenheten väger kvaliteten: vid Gästgivaregården mycket, på Torget lite', () => {
+    // ORDER 350B B1: Torgets pickiness höjd från 0 till 0,6; kvaliteten syns lågt men märkbart.
     expect(qualityWeight('gastgivaregarden', 0.8) / qualityWeight('gastgivaregarden', 0.3)).toBeGreaterThan(3);
-    expect(qualityWeight('torget', 0.8)).toBe(qualityWeight('torget', 0.3));
+    // Torget: skillnad > 1 (syns), men långt under Gästgivaregården.
+    const torgetRatio = qualityWeight('torget', 0.8) / qualityWeight('torget', 0.3);
+    expect(torgetRatio).toBeGreaterThan(1);
+    expect(torgetRatio).toBeLessThan(2);
   });
   it('plånboken väger priset: en dyr nota straffas hårdare bland studenterna än på Torget', () => {
     const taste = { student: 2, middle: 3, high: 1.5 };

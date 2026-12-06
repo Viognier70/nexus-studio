@@ -396,6 +396,8 @@ export const STRINGS = {
   'shop.today': { sv: 'I dag', en: 'Today' },
   'shop.star': { sv: 'Stjärnan', en: 'The star' },
   'shop.credits': { sv: '{n} krediter', en: '{n} credits' },
+  // ORDER 350D §3 (Anders 2026-12-03) — krediterna visas som E · T · P separat.
+  'shop.creditsSplit': { sv: 'E {e} · T {t} · P {p}', en: 'E {e} · T {t} · P {p}' },
   'shop.price': { sv: '{n} krediter', en: '{n} credits' },
   'shop.medals': { sv: 'Medaljerna', en: 'Medals' },
   'shop.needs': { sv: 'Kräver {medal} i {pavilion}', en: 'Needs {medal} in {pavilion}' },
@@ -531,7 +533,8 @@ export const STRINGS = {
   // ORDER 333 B — vagnens sjätte plats.
   'spot.name.magasinsgatan': { sv: 'Magasinsgatan', en: 'Magasinsgatan' },
   'spot.fee': { sv: '{price} per kväll', en: '{price} an evening' },
-  'spot.feeTorget': { sv: 'Ingår i veckans tillstånd', en: 'Included in the weekly permit' },
+  // ORDER 350M (Anders 2026-12-04, provspel fynd 10) — Torgets veckoavgift syns.
+  'spot.feeTorget': { sv: 'Ingår i veckans tillstånd ({price}/vecka)', en: 'Included in the weekly permit ({price}/week)' },
   'spot.closed': { sv: 'Badsäsongen är slut', en: 'The bathing season is over' },
   'spot.chosen': { sv: 'Vagnen står vid {spot} i kväll.', en: 'The truck stands at {spot} tonight.' },
   'spot.who.torget': { sv: 'Bybor, förbipasserande och marknadsbesökare. Plånbok och kräsenhet i mitten.', en: 'Villagers, passers-by and market-goers. Middling wallets, middling standards.' },
@@ -970,9 +973,11 @@ export const TABLE = {
       nattklubb: { sv: 'en nattklubb', en: 'a nightclub' }
     },
     chooseFirst: { sv: (cls: string) => `Öppna ${cls}`, en: (cls: string) => `Open ${cls}` },
+    // ORDER 350M (fynd 19) — foodtrucken får inget lån (truckPrice: 'Ingen insats och inget lån');
+    // texten här använde dock "Banken lånar ut till ...". Ändrat till neutral ägarfras.
     nameBody: {
-      sv: (cls: string) => `Banken lånar ut till ${cls} vid torget. Vad ska den heta?`,
-      en: (cls: string) => `The bank will lend you enough for ${cls} by the square. What should it be called?`
+      sv: (cls: string) => `Din ${cls} står vid torget. Vad ska den heta?`,
+      en: (cls: string) => `Your ${cls} stands by the square. What should it be called?`
     },
     namePlaceholder: { sv: 'Verksamhetens namn', en: 'Name of the business' },
     endContinue: { sv: 'Fortsätt', en: 'Continue' }
@@ -1097,6 +1102,19 @@ export const TABLE = {
       en: 'Opens when you have silver in two pavilions'
     },
     noSlotsLeft: { sv: 'Dagens val är gjorda', en: "Today's choices are made" },
+    // ORDER 350J — rubrik i vänsterspalten när frågan är ett förlopp (ordning-formatet).
+    forloppKicker: { sv: 'Förlopp', en: 'Sequence' },
+    // ORDER 350M — texter i OrdningCard (tidigare hårdkodade).
+    ordning: {
+      submit: { sv: 'Lämna in', en: 'Submit' },
+      scoreLabel: { sv: 'Poäng', en: 'Score' },
+      moveUp: { sv: 'Flytta upp', en: 'Move up' },
+      moveDown: { sv: 'Flytta ner', en: 'Move down' },
+      criticalWrong: {
+        sv: 'Det kritiska steget ligger fel — hela uppgiften underkänd.',
+        en: 'The critical step is in the wrong place — the whole task fails.'
+      }
+    },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },
       sommelier: { sv: 'Sommelieren', en: 'The sommelier' },
@@ -2106,9 +2124,11 @@ export const TABLE = {
       name: { sv: 'AW i källaren', en: 'After work in the cellar' },
       description: { sv: 'En skylt på Prästgatan och ett billigare glas från fem. Byborna kommer efter jobbet.', en: 'A sign on Prästgatan and a cheaper glass from five. The villagers come after work.' }
     },
+    // ORDER 350O (fynd 4-8, verksamhetsfilter) — "Ett bord på torget" bytt till "Ett stånd på torget"
+    // så raden passar också vagnens spelgång (ordet "bord" väcker restaurang-föreställning).
     'square-tasting': {
       name: { sv: 'Provsmakning på torget', en: 'A tasting on the square' },
-      description: { sv: 'Ett bord på torget med vinet och något att äta till. Den som smakar kommer in i kväll.', en: 'A table on the square with the wine and a bite to go with it. Those who taste come in tonight.' }
+      description: { sv: 'Ett stånd på torget med vinet och något att äta till. Den som smakar kommer in i kväll.', en: 'A stand on the square with the wine and a bite to go with it. Those who taste come in tonight.' }
     },
     'book-dj': {
       name: { sv: 'DJ i kväll', en: 'A DJ tonight' },
@@ -2246,6 +2266,11 @@ export const TABLE = {
   activityChosen: {
     sv: (list: string) => `I dag valde du: ${list}.`,
     en: (list: string) => `Today you chose: ${list}.`
+  },
+  // ORDER 350Q — kvällens resultat listar de rader som stod på menyn och deras samlade effekt.
+  menuRowsChosen: {
+    sv: (list: string, pct: number) => `På menyn: ${list}. Notan var ${pct >= 0 ? '+' : ''}${pct}% mot grundmenyn.`,
+    en: (list: string, pct: number) => `On the menu: ${list}. The bill was ${pct >= 0 ? '+' : ''}${pct}% versus the base menu.`
   },
   listAnd: { sv: 'och', en: 'and' },
   // ORDER 290 — svarens följd som händelser i rummet, över bordet.
@@ -2632,16 +2657,17 @@ export const TABLE = {
       en: 'The forms of knowledge episteme, techne and phronesis come from Aristotle. The selection, the interpretation and how they are used in professional practice are the TRIAD model, developed by Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
     },
     formsHeading: { sv: 'Tre kunskapsformer', en: 'Three forms of knowledge' },
+    // ORDER 350M (fynd 23) — ordningen E-T-P överallt i spelet. Tidigare hade Kunskapsgrunden E-P-T.
     forms: {
       sv: [
         { name: 'Episteme · Att veta', register: 'Analytiskt: avgränsar, standardiserar, jämför.', inference: 'Deduktion: från regel till fall.', question: 'Vad finns i glaset?' },
-        { name: 'Phronesis · Att bedöma', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' },
-        { name: 'Techne · Att göra', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' }
+        { name: 'Techne · Att göra', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' },
+        { name: 'Phronesis · Att bedöma', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' }
       ] as { name: string; register: string; inference: string; question: string }[],
       en: [
         { name: 'Episteme · To know', register: 'Analytical: delimits, standardises, compares.', inference: 'Deduction: from rule to case.', question: 'What is in the glass?' },
-        { name: 'Phronesis · To judge', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' },
-        { name: 'Techne · To do', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' }
+        { name: 'Techne · To do', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' },
+        { name: 'Phronesis · To judge', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' }
       ] as { name: string; register: string; inference: string; question: string }[]
     },
     gripHeading: { sv: 'Det dubbla greppet', en: 'The double grip' },
@@ -2702,6 +2728,206 @@ export const TABLE = {
     model: {
       sv: 'Kunskapsgrunden: TRIAD-modellen och det dubbla greppet, Anders Crichton-Fock (tidigare Herdenstam), Campus Grythyttan, Örebro universitet.',
       en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
+    }
+  },
+  // ORDER 350Q (Anders 2026-12-04) — menyvalet: spelaren väljer menyraderna själv.
+  menuPicker: {
+    menuItem: { sv: 'Menyn', en: 'Menu' },
+    headingVagnen: { sv: 'Menyn vid luckan', en: 'The menu at the hatch' },
+    headingVinbaren: { sv: 'Menyn på vinbaren', en: 'The menu at the wine bar' },
+    leadVagnen: { sv: (n: number) => `Välj upp till ${n} rader. Varje rad kräver en medalj; låsta rader står kvar med kravet.`, en: (n: number) => `Choose up to ${n} rows. Each row requires a medal; locked rows show the requirement.` },
+    leadVinbaren: { sv: (n: number) => `Välj upp till ${n} rader. Varje rad kräver en medalj; låsta rader står kvar med kravet.`, en: (n: number) => `Choose up to ${n} rows. Each row requires a medal; locked rows show the requirement.` },
+    slotCount: { sv: (chosen: number, slots: number) => `${chosen} av ${slots} rader på menyn`, en: (chosen: number, slots: number) => `${chosen} of ${slots} rows on the menu` },
+    requires: { sv: (level: string, pavilion: string) => `Kräver ${level} i ${pavilion}`, en: (level: string, pavilion: string) => `Requires ${level} at ${pavilion}` },
+    locked: { sv: 'Låst', en: 'Locked' },
+    price: { sv: (sek: string) => `${sek} kr nota`, en: (sek: string) => `SEK ${sek} price` },
+    cost: { sv: (sek: string) => `${sek} kr råvaror`, en: (sek: string) => `SEK ${sek} ingredients` },
+    guestGroup: { sv: 'Gäster', en: 'Guests' },
+    openedBy: { sv: 'Öppnad av', en: 'Opened by' },
+    chosen: { sv: 'På menyn', en: 'On the menu' },
+    pick: { sv: 'Välj', en: 'Pick' },
+    unpick: { sv: 'Ta bort', en: 'Remove' },
+    close: { sv: 'Stäng', en: 'Close' },
+    tooMany: { sv: 'Du har valt så många rader som platserna räcker till. Ta bort en för att lägga till en annan.', en: 'You have picked as many rows as slots allow. Remove one to add another.' },
+    guestGroups: {
+      sv: { student: 'studenter', middle: 'medelgäster', high: 'högbetalande', vegetarian: 'vegetarianer', allergy: 'allergier', 'non-alcohol': 'alkoholfria', all: 'alla' } as Record<string, string>,
+      en: { student: 'students', middle: 'middle-wallet', high: 'high-wallet', vegetarian: 'vegetarian', allergy: 'allergy', 'non-alcohol': 'non-alcoholic', all: 'everyone' } as Record<string, string>
+    }
+  },
+  // ORDER 350L (Anders 2026-12-04) — Kunskapsstegen i Gastronomiska Teatern: hela flödet.
+  kunskapsstegen: {
+    menuItem: { sv: 'Kunskapsstegen', en: 'The Ladder' },
+    heading: { sv: 'Kunskapsstegen', en: 'The Ladder' },
+    lead: {
+      sv: 'Nio frågor som stiger från brons till guld. Efter varje rätt svar: stanna och säkra, eller gå vidare. Fel svar tar dig tillbaka till det senaste säkra steget. Belöningen är rykte och fler gäster.',
+      en: 'Nine questions rising from bronze to gold. After each correct answer: stay and secure, or go on. A wrong answer sends you back to the last safe step. The reward is reputation and more guests.'
+    },
+    start: { sv: 'Starta körningen', en: 'Start the run' },
+    close: { sv: 'Stäng', en: 'Close' },
+    needSilver: { sv: 'Kräver silver i minst två paviljonger.', en: 'Requires silver in at least two pavilions.' },
+    stepOf: { sv: (n: number, total: number) => `Steg ${n} av ${total}`, en: (n: number, total: number) => `Step ${n} of ${total}` },
+    right: { sv: 'Rätt', en: 'Correct' },
+    wrong: { sv: 'Fel', en: 'Wrong' },
+    stayOrContinuePrompt: {
+      sv: (n: number) => `Stanna och säkra på steg ${n}, eller gå vidare?`,
+      en: (n: number) => `Stay and secure at step ${n}, or go on?`
+    },
+    stay: { sv: 'Stanna och säkra', en: 'Stay and secure' },
+    goOn: { sv: 'Gå vidare', en: 'Go on' },
+    backToSafe: {
+      sv: (n: number) => `Tillbaka till det säkra steget ${n}.`,
+      en: (n: number) => `Back to the safe step ${n}.`
+    },
+    backButton: { sv: 'Tillbaka', en: 'Back' },
+    rewardHint: {
+      sv: (days: number) => `Belöningen: rykte + fler gäster de närmaste ${days} servicekvällarna, i förhållande till steget.`,
+      en: (days: number) => `Reward: reputation + more guests over the next ${days} service nights, in proportion to the step.`
+    },
+    noQuestions: { sv: 'Inga frågor kunde dras.', en: 'No questions could be drawn.' },
+    lastRun: {
+      sv: (step: number, total: number) => `Senaste körningen nådde steg ${step} av ${total}.`,
+      en: (step: number, total: number) => `Last run reached step ${step} of ${total}.`
+    },
+    lastSafe: {
+      sv: (safe: number) => `Säkrade steg: ${safe}.`,
+      en: (safe: number) => `Secured step: ${safe}.`
+    },
+    evidenceRow: {
+      sv: (step: number) => `Nådde steg ${step} i Kunskapsstegen och valde att stanna.`,
+      en: (step: number) => `Reached step ${step} on The Ladder and chose to stay.`
+    },
+    guestsFrom: {
+      sv: (n: number) => `${n} gäster kom efter din kväll på Teatern.`,
+      en: (n: number) => `${n} guests came after your night at the Theatre.`
+    }
+  },
+  // ORDER 350K (Anders 2026-12-04) — Dagens vin (Stensöta): meny + spelbar + evidens i portföljen.
+  dagensVin: {
+    menuItem: { sv: 'Dagens vin', en: "Today's wine" },
+    heading: { sv: 'Dagens vin', en: "Today's wine" },
+    lead: {
+      sv: 'Sex gissningar. Efter varje visas vilka egenskaper som stämmer.',
+      en: 'Six guesses. After each guess the properties that match are shown.'
+    },
+    labels: {
+      farg: { sv: 'Färg', en: 'Colour' },
+      druva: { sv: 'Druva', en: 'Grape' },
+      land: { sv: 'Land', en: 'Country' },
+      region: { sv: 'Region', en: 'Region' },
+      klimat: { sv: 'Klimat', en: 'Climate' },
+      stil: { sv: 'Stil', en: 'Style' }
+    },
+    distance: {
+      closer: { sv: 'närmare', en: 'closer' },
+      farther: { sv: 'längre bort', en: 'farther' },
+      same: { sv: 'samma', en: 'same' }
+    },
+    guess: {
+      sv: (n: number, max: number) => `Gissa (${n}/${max})`,
+      en: (n: number, max: number) => `Guess (${n}/${max})`
+    },
+    wonHeading: {
+      sv: (n: number) => `Du löste Dagens vin på ${n} gissningar!`,
+      en: (n: number) => `You solved Today's wine in ${n} ${n === 1 ? 'guess' : 'guesses'}!`
+    },
+    lostHeading: {
+      sv: (name: string) => `Dagens vin var ${name}.`,
+      en: (name: string) => `Today's wine was ${name}.`
+    },
+    answer: {
+      sv: (name: string, farg: string, druva: string, region: string, land: string) => `${name} — ${farg} ${druva} från ${region}, ${land}.`,
+      en: (name: string, farg: string, druva: string, region: string, land: string) => `${name} — ${farg} ${druva} from ${region}, ${land}.`
+    },
+    alreadyPlayed: { sv: 'Dagens försök är redan gjort', en: "Today's attempt is already made" },
+    todaySolved: {
+      sv: (n: number) => `Du löste det på ${n} gissningar i dag.`,
+      en: (n: number) => `You solved it in ${n} ${n === 1 ? 'guess' : 'guesses'} today.`
+    },
+    todayFailed: { sv: 'Du nådde inte fram i dag.', en: "You didn't get it today." },
+    firstCreditsNote: {
+      sv: '+ en kredit på techne (sommellerie) för första lösningen.',
+      en: '+ one credit on techne (sommellerie) for the first solve.'
+    },
+    close: { sv: 'Stäng', en: 'Close' },
+    evidenceRow: {
+      sv: (count: number, avg: string) => `Löste Dagens vin ${count === 1 ? '1 gång' : `${count} gånger`} (snitt ${avg} gissningar).`,
+      en: (count: number, avg: string) => `Solved Today's wine ${count === 1 ? 'once' : `${count} times`} (avg ${avg} guesses).`
+    }
+  },
+  // ORDER 350I (Anders 2026-12-04) — portföljen i menyn och söndagstidningen.
+  portfolio: {
+    menuItem: { sv: 'Portföljen', en: 'Portfolio' },
+    heading: { sv: 'Portföljen', en: 'Portfolio' },
+    axisEpisteme: { sv: 'Episteme', en: 'Episteme' },
+    axisTechne: { sv: 'Techne', en: 'Techne' },
+    axisPhronesis: { sv: 'Phronesis', en: 'Phronesis' },
+    empty: { sv: '(inga evidens än)', en: '(no evidence yet)' },
+    value: { sv: 'Verksamhetens värde', en: 'Business value' },
+    equity: { sv: 'eget kapital', en: 'equity' },
+    changeSince: { sv: 'förändring sedan i måndags', en: 'change since Monday' },
+    // ORDER 350M (fynd 273-ingen-svensk-spelartext) — evidensraderna gick direkt ur portfolio.ts med
+    // svensk text; de flyttas hit för att hålla modulen språkoberoende.
+    evidence: {
+      medalMaltid: {
+        sv: (level: string) => `${level} i Måltidsbiblioteket`,
+        en: (level: string) => `${level} at Måltidsbiblioteket`
+      },
+      medalKalas: {
+        sv: (level: string) => `${level} i Kalastorget`,
+        en: (level: string) => `${level} at Kalastorget`
+      },
+      medalStensota: {
+        sv: (level: string) => `${level} i Stensöta (sommellerie)`,
+        en: (level: string) => `${level} at Stensöta (sommelier)`
+      },
+      medalMetod: {
+        sv: (level: string) => `${level} i Metodköket (kok)`,
+        en: (level: string) => `${level} at Metodköket (cook)`
+      },
+      medalTeater: {
+        sv: (level: string) => `${level} i Gastronomiska Teatern`,
+        en: (level: string) => `${level} at Gastronomiska Teatern`
+      },
+      kvittRight: {
+        sv: (n: number) => `Rätt beslut i kvitt eller dubbelt: ${n}`,
+        en: (n: number) => `Right calls on double-or-nothing: ${n}`
+      },
+      curiousRight: {
+        sv: (n: number) => `Rätt svar vid luckan: ${n}`,
+        en: (n: number) => `Right answers at the hatch: ${n}`
+      },
+      correctAnswers: {
+        sv: (n: number) => `Rätt svar på frågor: ${n}`,
+        en: (n: number) => `Right answers on questions: ${n}`
+      },
+      dagensVin: {
+        sv: (count: number, avg: string) => `Löste Dagens vin ${count === 1 ? '1 gång' : `${count} gånger`} (snitt ${avg} gissningar).`,
+        en: (count: number, avg: string) => `Solved Today's wine ${count === 1 ? 'once' : `${count} times`} (avg ${avg} guesses).`
+      },
+      kunskapsstegen: {
+        sv: (step: number) => `Nådde steg ${step} i Kunskapsstegen och valde att stanna.`,
+        en: (step: number) => `Reached step ${step} on the Ladder and chose to stay.`
+      }
+    },
+    close: { sv: 'Stäng', en: 'Close' },
+    maturity: {
+      novis: { sv: 'Novis', en: 'Novice' },
+      praktiker: { sv: 'Praktiker', en: 'Practitioner' },
+      reflekterande: { sv: 'Reflekterande praktiker', en: 'Reflective practitioner' },
+      professionell: { sv: 'Professionell', en: 'Professional' },
+      expert: { sv: 'Expert', en: 'Expert' }
+    } as Record<string, { sv: string; en: string }>,
+    maturityWhy: {
+      novis: { sv: 'Du har precis börjat.', en: 'You have just begun.' },
+      praktiker: { sv: 'Evidens i minst två kunskapsformer.', en: 'Evidence in at least two forms of knowledge.' },
+      reflekterande: { sv: 'Samma förmåga visad i minst två verksamheter eller lokaler.', en: 'The same ability shown in at least two businesses or venues.' },
+      professionell: { sv: 'Goda beslut under press.', en: 'Good decisions under pressure.' },
+      expert: { sv: 'Omdöme där målen står emot varandra, upprepat.', en: 'Judgement where goals stand opposed, repeatedly.' }
+    } as Record<string, { sv: string; en: string }>,
+    paperHeading: { sv: 'Portföljen', en: 'Portfolio' },
+    paperLine: {
+      sv: (value: string, equity: string, change: string) => `Din verksamhet är värd ${value} kr, eget kapital ${equity} kr, förändring sedan i måndags ${change} kr.`,
+      en: (value: string, equity: string, change: string) => `Your business is worth SEK ${value}, equity SEK ${equity}, change since Monday SEK ${change}.`
     }
   },
   // ORDER 280 — Designs leverans kassan och kvällen (nexusStrings.kassan.ts),
@@ -3970,16 +4196,20 @@ export const TABLE = {
       up: { sv: (n: number) => `Ryktet +${n}`, en: (n: number) => `Reputation +${n}` },
       even: { sv: 'Ryktet ±0', en: 'Reputation ±0' },
       next: { sv: 'Till inköpen', en: 'On to purchasing' },
+      // ORDER 350M (fynd 13) — knappen får inte lova inköp när det inte finns inköpspaket (foodtruck): visa ett annat läge.
+      nextClose: { sv: 'Vidare', en: 'Continue' },
       voice: {
         sv: { student: 'En student', villager: 'En bybo', tourist: 'En turist', gourmet: 'En gourmet', business: 'En affärsresenär', village: 'Byn', staff: 'Personalen' } as Record<string, string>,
         en: { student: 'A student', villager: 'A villager', tourist: 'A tourist', gourmet: 'A food lover', business: 'A business guest', village: 'The village', staff: 'The staff' } as Record<string, string>
       },
+      // ORDER 350O (Anders 2026-12-04, PROVSPEL fynd 5) — "En fin kväll i vinbaren" syns också hos
+      // foodtrucken; raden gjord neutral ("hos er") så den passar alla verksamhetstyper.
       quote: {
         sv: {
           wrong: ['”Det blev inte riktigt som vi hade tänkt oss.”', '”Personalen verkade osäker.”', '”Synd, för maten var fin.”'],
           grave: ['”Vi gick innan vi hade ätit klart.”', '”Där går vi inte igen i första taget.”'],
           cleared: ['”De visste precis vad de gjorde.”', '”Vi fick ett råd vi kommer att minnas.”', '”Vi stannade på ett glas till.”'],
-          restUp: ['”En fin kväll i vinbaren.”', '”Det var varmt och livligt.”'],
+          restUp: ['”En fin kväll hos er.”', '”Det var varmt och livligt.”'],
           restDown: ['”Vi fick vänta länge.”', '”Det var en ojämn kväll.”'],
           staff: ['”Personalen såg trött ut mot slutet.”'],
           quiet: ['”Det var en lugn kväll.”']
@@ -3988,7 +4218,7 @@ export const TABLE = {
           wrong: ['“It wasn’t quite what we had hoped for.”', '“The staff seemed unsure.”', '“A pity, because the food was lovely.”'],
           grave: ['“We left before we had finished.”', '“We won’t be back in a hurry.”'],
           cleared: ['“They knew exactly what they were doing.”', '“We got a piece of advice we will remember.”', '“We stayed on for another glass.”'],
-          restUp: ['“A lovely evening at the wine bar.”', '“It was warm and lively.”'],
+          restUp: ['“A lovely evening with you.”', '“It was warm and lively.”'],
           restDown: ['“We had a long wait.”', '“It was an uneven evening.”'],
           staff: ['“The staff looked tired towards the end.”'],
           quiet: ['“It was a quiet evening.”']

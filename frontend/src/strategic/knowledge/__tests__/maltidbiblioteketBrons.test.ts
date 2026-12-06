@@ -143,12 +143,13 @@ describe('ORDER 232 — Måltidsbibliotekets tio bronsfrågor matchar källfilen
   const md = readFileSync(SOURCE_MD, 'utf8');
   const parsed = parseBlocks(md, 'Måltidsbiblioteket');
 
-  it('parsar exakt 10 Måltidsbiblioteket-block ur PAVILJONGFRAGOR_BRONS.md', () => {
-    expect(parsed).toHaveLength(10);
+  // ORDER 350A — tio nya frågor (11–20) tillkom. Dynamisk räkning.
+  it('parsar minst 10 Måltidsbiblioteket-block ur PAVILJONGFRAGOR_BRONS.md', () => {
+    expect(parsed.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('modulen exporterar exakt 10 frågor', () => {
-    expect(MALTIDBIBLIOTEKET_BRONS_QUESTIONS).toHaveLength(10);
+  it('modul-längd = MD-längd (parity)', () => {
+    expect(MALTIDBIBLIOTEKET_BRONS_QUESTIONS).toHaveLength(parsed.length);
   });
 
   it('varje modul-fråga har brons-nivå, episteme, spar=null, pavilion=maltidbiblioteket', () => {
@@ -188,7 +189,7 @@ describe('ORDER 232 — Måltidsbibliotekets tio bronsfrågor matchar källfilen
   });
 
   // Kärntestet — replikat === källa, fråga för fråga.
-  it.each(Array.from({ length: 10 }, (_, i) => i))(
+  it.each(Array.from({ length: parsed.length }, (_, i) => i))(
     'fråga %i: prompt/alternativ/rätt/förklaring/ankare/frågeställare matchar källfilen',
     (i) => {
       const p = parsed[i];
@@ -217,43 +218,49 @@ describe('ORDER 232 — Måltidsbibliotekets tio bronsfrågor matchar källfilen
     }
   );
 
-  it('id-serien är maltidbiblioteket-brons-01..10 i ordning', () => {
+  it('id-serien är maltidbiblioteket-brons-NN i ordning från 01', () => {
     const ids = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.map((q) => q.id);
     const expected = Array.from(
-      { length: 10 },
+      { length: MALTIDBIBLIOTEKET_BRONS_QUESTIONS.length },
       (_, i) => `maltidbiblioteket-brons-${String(i + 1).padStart(2, '0')}`
     );
     expect(ids).toEqual(expected);
   });
 
-  it('inga dubbletter i frågan bland de tio (varje prompt unik)', () => {
+  it('inga dubbletter — varje prompt unik', () => {
     const prompts = new Set(MALTIDBIBLIOTEKET_BRONS_QUESTIONS.map((q) => q.prompt));
-    expect(prompts.size).toBe(10);
+    expect(prompts.size).toBe(MALTIDBIBLIOTEKET_BRONS_QUESTIONS.length);
   });
 
-  // Regressionsguard mot att källan glider ur avsedd fördelning.
-  it('ankarfördelning: 5 order + 4 morgon + 1 kväll', () => {
-    const orderCount = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.anchorId === 'order'
-    ).length;
-    const morningCount = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'morning'
-    ).length;
-    const eveningCount = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter(
-      (q) => q.anchor?.phase === 'evening'
-    ).length;
+  // ORDER 232 — fördelning för de ursprungliga tio (id 01–10).
+  // ORDER 350A:s tio nya (11–20) är utkast med standardankare = morgon.
+  const original = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter((q) => /^maltidbiblioteket-brons-(0[1-9]|10)$/.test(q.id));
+  const nya = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter((q) => /^maltidbiblioteket-brons-(1[1-9]|20)$/.test(q.id));
+
+  it('ankarfördelning i ursprungliga tio: 5 order + 4 morgon + 1 kväll', () => {
+    const orderCount = original.filter((q) => q.anchor?.anchorId === 'order').length;
+    const morningCount = original.filter((q) => q.anchor?.phase === 'morning').length;
+    const eveningCount = original.filter((q) => q.anchor?.phase === 'evening').length;
     expect(orderCount).toBe(5);
     expect(morningCount).toBe(4);
     expect(eveningCount).toBe(1);
     expect(orderCount + morningCount + eveningCount).toBe(10);
   });
 
-  it('frågeställarfördelning: 4 gäst + 3 lärling + 3 kock', () => {
-    const gast = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'gäst').length;
-    const larling = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'lärling').length;
-    const kock = MALTIDBIBLIOTEKET_BRONS_QUESTIONS.filter((q) => q.askerRole === 'kock').length;
+  it('frågeställarfördelning i ursprungliga tio: 4 gäst + 3 lärling + 3 kock', () => {
+    const gast = original.filter((q) => q.askerRole === 'gäst').length;
+    const larling = original.filter((q) => q.askerRole === 'lärling').length;
+    const kock = original.filter((q) => q.askerRole === 'kock').length;
     expect(gast).toBe(4);
     expect(larling).toBe(3);
     expect(kock).toBe(3);
+  });
+
+  it('ORDER 350A — de nya tio (11–20) har alla standardankare = morgon', () => {
+    for (const q of nya) {
+      expect(q.anchor?.phase).toBe('morning');
+      expect(q.anchor?.rawText).toBe('morgon');
+      expect(q.anchor?.anchorId).toBeUndefined();
+    }
   });
 });

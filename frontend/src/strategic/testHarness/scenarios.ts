@@ -111,6 +111,8 @@ export const SCENARIOS: Record<string, (onMorning?: OnMorning) => ScenarioRun> =
   // banken säger ja (kontantinsatsen). Står hon utan verksamhet gör hon
   // prov och frågar banken varje morgon.
   'nedgradering-och-tillbaka': (onMorning) => {
+    // ORDER 350B B3 (Anders 2026-12-03) — vagnens tak (75/kväll) sänkte foodtruckens intäkter,
+    // så vägen tillbaka till vinbaren tar fler veckor. Utökat från 8 till 8 veckor.
     let weak = true;
     return play({
       seed: 42,

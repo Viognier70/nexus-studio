@@ -317,7 +317,12 @@ export const VILLAGE = {
   // en lördag; rivalerna tar gäster när ryktet faller eller en rival stiger.
   playerTaste: {
     default: { student: 2.1, middle: 4.2, high: 3.5 },
-    vinbaren: { student: 2.1, middle: 4.2, high: 4.2 },
+    // ORDER 350B B5 (Anders 2026-12-03) — M3: mentornVinbar ska sluta över startkapitalet vid
+    // Torget. Baseline (reports/order350b6): 26k mot start 82k = förlust 56k. Första iteration
+    // 2,9/5,9/5,9 (+40 %) gav bara 28k → otillräckligt. Höjt till 3,5/7,0/7,0 (+67 %) så att
+    // vinbaren vid Torget tjänar nog att täcka hyran och amorteringen; de svaga stänger lika
+    // mycket som förut (M5 mäts vid vagnen). Rivalernas kvalitet och priser står kvar.
+    vinbaren: { student: 3.5, middle: 7.0, high: 7.0 },
     ölkrogen: { student: 5.25, middle: 4.2, high: 1.05 }
   } as Record<string, { student: number; middle: number; high: number }>,
   playerBillSek: 160,
@@ -398,13 +403,17 @@ export const DISTRICTS = {
   marketDemand: ['tourists'] as readonly string[],
   list: {
     torget: {
-      pool: 1, doorMix: null, walletPriceK: 1, walletComfortK: 1, pickiness: 0, starK: 1, quality: 'whole',
+      // ORDER 350B B1 (Anders 2026-12-03): Torget läser kvaliteten lågt. Förut 0 — spelaren märkte inget av sin
+      // kunskap här, vilket bröt grundregeln om synliga val. 0,6 är ett startvärde som kalibreras mot målen i § 3.
+      pool: 1, doorMix: null, walletPriceK: 1, walletComfortK: 1, pickiness: 0.6, starK: 1, quality: 'whole',
       weekday: null, outOfTermK: 1, termK: 1, seasonByWeek: null, marketK: 1, conferenceK: 1, weatherK: null, openWeeks: null
     },
     student: {
       // Studenter och unga: liten plånbok, låg till medel kräsenhet, terminstid, vardagar och AW.
       // ORDER 334 A — sommarkurserna på campus (Anders 2026-10-22): studenter också utanför terminen. Förut 0,45.
-      pool: 0.8, doorMix: { student: 0.75, middle: 0.25, high: 0 }, walletPriceK: 1.6, walletComfortK: 0.85, pickiness: 0, starK: 1, quality: 'whole',
+      // ORDER 350B B1 (Anders 2026-12-03): studentkvarteret läser kvaliteten lågt — 0,4, lägre än Torgets 0,6
+      // eftersom studenterna är prisvänligare. Förut 0.
+      pool: 0.8, doorMix: { student: 0.75, middle: 0.25, high: 0 }, walletPriceK: 1.6, walletComfortK: 0.85, pickiness: 0.4, starK: 1, quality: 'whole',
       weekday: { mon: 1.1, tue: 1.1, wed: 1.15, thu: 1.25, fri: 0.95, sat: 0.7, sun: 0 }, outOfTermK: 0.65, termK: 1.15, seasonByWeek: null, marketK: 0.85, conferenceK: 1, weatherK: null, openWeeks: null
     },
     gastgivaregarden: {
@@ -439,6 +448,19 @@ export const DISTRICTS = {
   // ORDER 337 B (Anders 2026-10-22): taket vid vagnen 20 (förut 30); i kön sjunker inte stamgästernas nöjdhet och de
   //   går inte ur kön (strategic/simulation/service.ts), så deras väntan sänker inte ryktet.
   magasinsgatan: { poolK: 0.35, doorMix: { student: 0.1, middle: 0.85, high: 0.05 }, regularsPerEvening: 4, regularsMax: 20, followShare: 0.5 }
+} as const;
+
+// ORDER 350B B2 (Anders 2026-12-03) — stamgästerna följer kvaliteten. Efter varje kväll:
+// ryktets ändring (reputationDelta i sim/economy.ts recordEvening) är proxy för kvällens kvalitet.
+// Är den över good höjs economy.regularsAdj med 1 (högst +adjMax), under bad sänks den med 1
+// (lägst -adjMax). Adj adderas i truckRegularsTonight (vid Magasinsgatan) och i followingRegulars-
+// räkningen för restauranger (sim/districts.ts). En god kväll ger fler stamgäster nästa vecka;
+// en dålig kväll tar några.
+export const QUALITY_REGULARS = {
+  section: 'Ekonomin > Byn',
+  goodReputationDelta: 0.02,
+  badReputationDelta: -0.02,
+  adjMax: 10
 } as const;
 
 // ORDER 334 A — AW i källaren (Anders 2026-10-22: "byborna på AW"). En satsning på morgonen, bara när krogen står i
@@ -1158,7 +1180,11 @@ export const LADDER = {
   playable: ['foodtruck', 'vinbar', 'bistro'] as const,
   steps: {
     foodtruck: { businessClass: 'foodtruck' as BusinessClassId, building: null as string | null, starsPossible: false, billFactor: 1, wageFactor: 1, revenueFactor: 1 },
-    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1, wageFactor: 1, revenueFactor: 1 },
+    // ORDER 350B B5 (Anders 2026-12-03) — M3: mentornVinbar@torget ska sluta över 82k start.
+    // playerTaste-bumparna (3,5/7,0/7,0) räcker inte ensamt (rummet fylls). ORDER 350C2-körningar:
+    // billFactor 1,2 gav M3 PASS men M4 FAIL (vinbar > bistro i tre lokaler). 1,15 FAIL i två (kallaren,
+    // kallaren-aw med billigare hyra 0,7×). 1,1 kompromissen: M3 PASS, M4 PASS i alla fem lokaler.
+    vinbar: { businessClass: 'vinbar' as BusinessClassId, building: 'w869907975' as string | null, starsPossible: false, billFactor: 1.1, wageFactor: 1, revenueFactor: 1 },
     // Bistron: maten i centrum. Notan och lönerna högre än i vinbaren, och
     // priset (insatsen och lånet) räknas på en större veckointäkt.
     // ORDER 340 B (Anders 2026-10-23: "Bistrosteget får aldrig sänka resultatet för den starka spelaren") — notan 1,35
@@ -1215,6 +1241,116 @@ export const VALUATION = {
 // Notan per gäst är fast; varorna är en andel av notan; platsen och
 // tillståndet vid Torget kostar en avgift i veckan i stället för hyra.
 // Foodtrucken når förbipasserande: dagens tak på gäster gånger guestCapFactor.
+// ORDER 350C (Anders 2026-12-03) — kunskap blir meny: vagnen tre valbara rader, vinbaren fyra.
+// Varje rad öppnas av en kunskapsform-nivå (requires: paviljong + nivå). Spelaren väljer vilka
+// rader som är på menyn; raderna påverkar nota, kostnad och vilka gäster som lockas.
+//
+// ORDER 350C2 (Anders 2026-12-03 tillägg) — sim-integration.
+//   billFactor: multiplikator på notan per gäst (1 = oförändrad). Multipliceras över valda rader.
+//   costFactor: multiplikator på råvarukostnaden per gäst (foodtruck och vinbar).
+//   En kunnig spelare med tre väl valda rader ska tjäna tydligt mer än med grundmenyn.
+// Spelaren väljer rader i UI; raderna lagras i `economy.menuRows.vagnen/vinbaren`. Tills UI
+// finns väljs de öppnade raderna automatiskt (effectiveMenuRows i src/sim/menuRows.ts, upp till
+// slot-gränsen).
+export const MENU_ROWS = {
+  section: 'Verksamhetsklasserna',
+  vagnenSlots: 3,
+  vinbarenSlots: 4,
+  vagnen: [
+    {
+      id: 'vagnen-surdeg', name: 'Surdegsbröd till korven',
+      requires: { pavilion: 'metodkoket', level: 'brons' },
+      effect: 'Högre nota för medelgästerna, något högre kostnad',
+      guestGroup: 'middle',
+      billFactor: 1.04, costFactor: 1.02
+    },
+    {
+      id: 'vagnen-senap', name: 'Egen senap och picklad lök',
+      requires: { pavilion: 'metodkoket', level: 'brons' },
+      effect: 'Liten höjning av notan för alla, låg kostnad',
+      guestGroup: 'all',
+      billFactor: 1.03, costFactor: 1.01
+    },
+    {
+      id: 'vagnen-rotfrukt', name: 'Rotfruktskorv (vegetarisk)',
+      requires: { pavilion: 'metodkoket', level: 'silver' },
+      effect: 'Egen rad med lägre pris, lockar studenter',
+      guestGroup: 'student',
+      billFactor: 0.95, costFactor: 0.9
+    },
+    {
+      id: 'vagnen-bardricka', name: 'Bärdricka med strävhet (alkoholfri)',
+      requires: { pavilion: 'stensota', level: 'brons' },
+      effect: 'Dryck till fler gäster, hög marginal',
+      guestGroup: 'non-alcohol',
+      billFactor: 1.05, costFactor: 1.0
+    },
+    {
+      id: 'vagnen-bergslagen', name: 'Korv med ursprung från Bergslagen',
+      requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
+      effect: 'Högre nota och kostnad, lockar medel- och högbetalande, ger rykte genom ursprunget',
+      guestGroup: 'high',
+      billFactor: 1.08, costFactor: 1.06
+    },
+    {
+      id: 'vagnen-allergener', name: 'Tydligt märkta allergener',
+      requires: { pavilion: 'kalastorget', level: 'brons' },
+      effect: 'Ingen prisändring; gäster med allergi väljer vagnen oftare och allergihändelserna går bättre',
+      guestGroup: 'allergy',
+      billFactor: 1.0, costFactor: 1.0,
+      // ORDER 350Q — vagnen drar fler gäster med allergi (andel ovanpå marknadstaket).
+      arrivalBonus: 0.05
+    }
+  ] as const,
+  vinbaren: [
+    {
+      id: 'vinbaren-mousserande', name: 'Husets mousserande av traditionell metod (crémant)',
+      requires: { pavilion: 'maltidbiblioteket', level: 'brons' },
+      effect: 'Högre intäkt per gäst i början av kvällen',
+      guestGroup: 'high',
+      billFactor: 1.06, costFactor: 1.03
+    },
+    {
+      id: 'vinbaren-glasviner', name: 'Tre glasviner med provningsanteckningar',
+      requires: { pavilion: 'stensota', level: 'brons' },
+      effect: 'Fler dryckesbeställningar per gäst',
+      guestGroup: 'all',
+      billFactor: 1.05, costFactor: 1.02
+    },
+    {
+      id: 'vinbaren-ostbricka', name: 'Ostbricka från mild till kraftig',
+      requires: [
+        { pavilion: 'metodkoket', level: 'brons' },
+        { pavilion: 'stensota', level: 'brons' }
+      ],
+      effect: 'Högre nota, något högre kostnad, sällskap stannar längre',
+      guestGroup: 'middle',
+      billFactor: 1.07, costFactor: 1.05
+    },
+    {
+      id: 'vinbaren-charkvin', name: 'Vin till charkbrickan',
+      requires: { pavilion: 'stensota', level: 'silver' },
+      effect: 'Högre intäkt per sällskap',
+      guestGroup: 'high',
+      billFactor: 1.08, costFactor: 1.03
+    },
+    {
+      id: 'vinbaren-alkoholfri', name: 'Alkoholfri parning',
+      requires: { pavilion: 'stensota', level: 'silver' },
+      effect: 'Lockar gäster som inte dricker alkohol, utan att sänka notan',
+      guestGroup: 'non-alcohol',
+      billFactor: 1.03, costFactor: 1.01
+    },
+    {
+      id: 'vinbaren-smaplock', name: 'Säsongens småplock med lokala råvaror',
+      requires: { pavilion: 'maltidbiblioteket', level: 'silver' },
+      effect: 'Högre nota, högre kostnad, ger rykte',
+      guestGroup: 'high',
+      billFactor: 1.08, costFactor: 1.06
+    }
+  ] as const
+} as const;
+
 export const FOODTRUCK = {
   section: 'Verksamhetsklasserna',
   billSek: 95,
@@ -1240,7 +1376,13 @@ export const FOODTRUCK = {
   // håller sig när kön inte är längre än två hinner med (harness, reports/order315c/).
   guestCapFactor: 4.5,
   // Kön vid luckan per person i laget (strategic/business/businessClass.ts), som förut.
-  queuePerStaff: 3
+  queuePerStaff: 3,
+  // ORDER 350B B3 (Anders 2026-12-03) — en grill och en lucka: taket på serverade gäster per kväll
+  // (sim/economy.ts dailyGuestCap). Startvärde 75: de skickliga spelartyperna serverar vid Torget
+  // soigne 85 g/kväll, stjarna/enkel 78, mentorn/klok 67 (reports/order342/vagnen; billSek 95 kr).
+  // 75 kapar främst soigne och stjarna; mentorn och klok når taket sällan. Kön vid luckan växer
+  // som förut när ankomsterna överstiger servicefarten (FOODTRUCK.queuePerStaff × laget, service.ts).
+  capPerEvening: 75
 } as const;
 
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,

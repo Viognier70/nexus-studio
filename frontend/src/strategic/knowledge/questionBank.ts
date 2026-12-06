@@ -200,18 +200,22 @@ export function authoredQuestions(language: BankLanguage = activeBankLanguage())
   return BANK_META.filter((m) => !m.placeholder).map((m) => join(m, language));
 }
 
-// Frågorna för en paviljong och nivå. Saknar nivån egna frågor lånas
-// paviljongens bronsfrågor och märks som platshållare.
+// Frågorna för en paviljong och nivå. Brons returnerar bara egna. För
+// silver–platina kombineras egna med paviljongens bronsfrågor som
+// reserv, märkta som platshållare (ORDER 350A § 5 / B6: "där egna
+// silverfrågor saknas används reserven"). Egna kommer först så att
+// `visitPool`-ordningen i `pavilionVisit.ts` plockar de riktiga först.
 export function questionsFor(
   pavilion: PavilionId,
   level: QuestionLevel,
   language: BankLanguage = activeBankLanguage()
 ): BankQuestion[] {
   const own = authoredQuestions(language).filter((q) => q.pavilion === pavilion && q.level === level);
-  if (own.length > 0 || level === 'brons') return own;
-  return authoredQuestions(language)
+  if (level === 'brons') return own;
+  const reserve = authoredQuestions(language)
     .filter((q) => q.pavilion === pavilion && q.level === 'brons')
     .map((q) => ({ ...q, id: `${q.id}@${level}`, level, placeholder: true, sourceId: q.id }));
+  return [...own, ...reserve];
 }
 
 // ORDER 264 — slå upp en fråga på id, också platshållarnas

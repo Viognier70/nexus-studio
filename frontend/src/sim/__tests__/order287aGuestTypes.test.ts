@@ -261,7 +261,8 @@ describe('ORDER 287a — tidningen och kvällens post', () => {
     // I ord, utan siffror (ORDER 267): vilka som kom mest.
     const market = paper.sections.find((x) => x.id === 'market')!;
     expect(market.lines.length).toBeGreaterThan(1);
-    for (const x of paper.sections) for (const line of x.lines) expect(line).not.toMatch(/\d/);
+    // ORDER 350I — portföljens rad får siffror (värdet, kapitalet, förändringen).
+    for (const x of paper.sections) { if (x.id === 'portfolio') continue; for (const line of x.lines) expect(line).not.toMatch(/\d/); }
   }, 120000);
 });
 

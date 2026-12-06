@@ -361,7 +361,13 @@ export function premisesMisfit(state: SimulationState): PremisesMisfit | null {
   }
   const streak = state.economy.misfitStreak;
   if (streak && streak.dayNumber === today && streak.premises === premises && streak.evenings >= PREMISES_MOVE.misfitStreakEvenings) {
-    return { cause: 'streak', row: mainGroupElsewhere(state), evenings: streak.evenings, eveningsSek: 0, rentSek: 0 };
+    // ORDER 350E §5 (Anders 2026-12-03, PROVSPEL 2026-11-04 fynd ORDER 342 fråga 1) — raden om
+    // lokalen kommer bara när kvällens resultat faller, inte när kvarterets största grupp går
+    // till någon annan medan spelaren tjänar bra. Läs dagens result ur eveningResults.
+    const todayResult = (state.economy.eveningResults ?? []).find((r) => r.dayNumber === today);
+    if (todayResult && todayResult.resultSek < 0) {
+      return { cause: 'streak', row: mainGroupElsewhere(state), evenings: streak.evenings, eveningsSek: 0, rentSek: 0 };
+    }
   }
   return null;
 }

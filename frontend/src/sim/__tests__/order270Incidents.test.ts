@@ -522,9 +522,13 @@ describe('ORDER 270 — tillägg efter provspel 2026-09-27', () => {
     expect(s.day.period).toBe('evening');
   });
 
-  it('frågebanken och händelsebanken har fältet reference, tomt tills vidare', async () => {
+  // ORDER 350A — de nya frågorna (id 11–20 per paviljong) har reference satt
+  // till källan i nya_fragor.sv.json. Testet justerat: bara de ursprungliga
+  // 40 ska ha reference=null.
+  it('frågebankens ursprungliga 40 har reference=null, händelsebanken likaså', async () => {
     const { BANK_META } = await import('../../strategic/knowledge/questionBank');
-    expect(BANK_META.every((q) => q.reference === null)).toBe(true);
+    const original = BANK_META.filter((q) => /^(stensota|metodkoket|maltidbiblioteket|kalastorget)-brons-(0[1-9]|10)$/.test(q.id));
+    expect(original.every((q) => q.reference === null)).toBe(true);
     expect(incidentBankFor('vinbar').every((i) => i.reference === null)).toBe(true);
   });
 });

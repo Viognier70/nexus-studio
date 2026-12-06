@@ -1,0 +1,104 @@
+// ORDER 350F2 (Anders 2026-12-03) — portföljen, mognaden och värderingen.
+//
+// Portföljen visar evidens ur det som redan sparas i state (types.ts): medaljer, svar på frågor
+// (kvittLog, curiousLog), kvällarna (eveningResults), och förlopp (när de är inbyggda). Inga
+// omdömen, bara evidens med tal.
+//
+// Mognadsnivån: Novis → Praktiker → Reflekterande praktiker → Professionell → Expert, med
+// gränser som läses här och kalibreras i harnessen (mentorn och läsaren ska nå minst
+// "Reflekterande praktiker" på en säsong).
+
+import type { KnowledgeAxis, SimulationState } from '../types';
+import { MEDAL_LEVELS } from '../../sim/balance';
+import { strings } from '../../content/strings';
+
+export type MaturityLevel = 'novis' | 'praktiker' | 'reflekterande' | 'professionell' | 'expert';
+
+export interface EvidenceRow {
+  axis: KnowledgeAxis;
+  text: string;
+  value: number;
+}
+
+/** Evidens ur spelarens state. Varje rad har en axel, en förklarande sträng och ett tal. */
+export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
+  const out: EvidenceRow[] = [];
+  const e = strings.portfolio.evidence;
+  const rank = (lvl: string | undefined) => (lvl ? (MEDAL_LEVELS as readonly string[]).indexOf(lvl) + 1 : 0);
+  const pav = state.medals;
+
+  // Medaljer → episteme/techne/phronesis beroende på paviljong.
+  if (pav.maltidbiblioteket) out.push({ axis: 'episteme', text: e.medalMaltid(pav.maltidbiblioteket), value: rank(pav.maltidbiblioteket) });
+  if (pav.kalastorget) out.push({ axis: 'phronesis', text: e.medalKalas(pav.kalastorget), value: rank(pav.kalastorget) });
+  if (pav.stensota) out.push({ axis: 'techne', text: e.medalStensota(pav.stensota), value: rank(pav.stensota) });
+  if (pav.metodkoket) out.push({ axis: 'techne', text: e.medalMetod(pav.metodkoket), value: rank(pav.metodkoket) });
+  if (pav.gastronomiskateatern) {
+    const r = rank(pav.gastronomiskateatern);
+    out.push({ axis: 'episteme', text: e.medalTeater(pav.gastronomiskateatern), value: r });
+    out.push({ axis: 'techne', text: e.medalTeater(pav.gastronomiskateatern), value: r });
+    out.push({ axis: 'phronesis', text: e.medalTeater(pav.gastronomiskateatern), value: r });
+  }
+
+  // Kvittlog → phronesis (varje rätt beslut i kvitt-eller-dubbelt).
+  const kvittRight = (state.kvittLog ?? []).filter((x) => x.choice === 'goRight' || x.choice === 'stopRight').length;
+  if (kvittRight > 0) out.push({ axis: 'phronesis', text: e.kvittRight(kvittRight), value: kvittRight });
+
+  // Curious-log → phronesis (rätta svar vid luckan).
+  const curiousRight = (state.curiousLog ?? []).filter((x) => x.grade === 'right').length;
+  if (curiousRight > 0) out.push({ axis: 'phronesis', text: e.curiousRight(curiousRight), value: curiousRight });
+
+  // Correctly answered questions (ORDER 350D §4) → episteme.
+  const correctAnswers = Object.values(state.correctlyAnsweredIds ?? {}).reduce((s, arr) => s + (arr?.length ?? 0), 0);
+  if (correctAnswers > 0) out.push({ axis: 'episteme', text: e.correctAnswers(correctAnswers), value: correctAnswers });
+
+  // ORDER 350K — Dagens vin lösta → techne (sommellerie-spår).
+  const dv = state.dagensVinLog ?? [];
+  const solved = dv.filter((x) => x.solved);
+  if (solved.length > 0) {
+    const avg = solved.reduce((s, x) => s + x.guesses, 0) / solved.length;
+    out.push({ axis: 'techne', text: e.dagensVin(solved.length, avg.toFixed(1)), value: solved.length });
+  }
+
+  // ORDER 350L — Kunskapsstegen: evidensrad när en körning avslutats (stannat eller nått platina).
+  const ks = state.kunskapsstegen;
+  if (ks && ks.completed && (ks.stepReached ?? 0) > 0) {
+    out.push({ axis: 'phronesis', text: e.kunskapsstegen(ks.stepReached ?? 0), value: ks.stepReached ?? 0 });
+  }
+
+  return out;
+}
+
+/** Mognadsnivån baserat på evidens: minst 2 axlar med tal i praktiker; samma förmåga i 2
+ *  verksamheter → reflekterande; goda beslut under press → professionell; omdöme där mål står
+ *  emot → expert. Minimal implementation — kalibreras i följdorder. */
+export function maturityLevel(state: SimulationState): MaturityLevel {
+  const ev = portfolioEvidence(state);
+  if (ev.length === 0) return 'novis';
+  const axesWithEvidence = new Set(ev.map((e) => e.axis));
+  // Praktiker: evidens i minst 2 av 3 axlar.
+  if (axesWithEvidence.size < 2) return 'novis';
+  // Reflekterande: evidens i minst 2 verksamheter (approx: 2 lokaler el. 2 paviljonger).
+  const pav = state.medals;
+  const medalCount = Object.values(pav).filter((v) => !!v).length;
+  if (medalCount < 2) return 'praktiker';
+  // Professionell: goda beslut under press — gäster handskades bra (happyDepartures) + raketer.
+  const happy = state.metrics?.happyDeparturesTotal ?? 0;
+  const cleanServices = state.metrics?.consecutiveCleanServices ?? 0;
+  if (happy < 50 && cleanServices < 2) return 'reflekterande';
+  // Expert: omdöme där mål står emot varandra, upprepat.
+  if (happy < 150 && cleanServices < 4) return 'professionell';
+  return 'expert';
+}
+
+/** Verksamhetens värde + förändring, för söndagstidningen. ORDER 350I: changeSek = kassan nu −
+ *  kassan vid veckans start (economy.weekStartCashSek). */
+export function portfolioValuation(state: SimulationState): { valueSek: number; equitySek: number; changeSek: number } {
+  const cash = Math.round(state.cash);
+  const v = state.economy?.lastSettlement;
+  const weekStart = state.economy?.weekStartCashSek;
+  return {
+    valueSek: v?.cashAfterSek ?? cash,
+    equitySek: cash,
+    changeSek: typeof weekStart === 'number' ? cash - weekStart : 0
+  };
+}

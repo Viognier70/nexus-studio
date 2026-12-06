@@ -21,6 +21,7 @@ import { equipmentOwned, equipmentSpec } from '../../sim/goods';
 import type { Allergen, Guest, SimulationState } from '../types';
 import { GUESTS, GUEST_TYPES, HOST, INCIDENTS, SERVICE_STREAM, SHOP, STOCK } from '../../sim/balance';
 import { abilityActive } from '../../sim/shop';
+import { menuRowActive } from '../../sim/menuRows';
 import { strings } from '../../content/strings';
 import { clampReputation } from './reputation';
 import { dishAllergens, dishDiet, findDish } from './m4Catalogue';
@@ -176,7 +177,10 @@ export function orderForGuest(draft: SimulationState, guest: Guest, rand: () => 
   const lost = (reason: MissingReason): GuestOrder => {
     // ORDER 296 — allergenkorten: en gäst som inte hittar något för sin kost
     // vet det direkt, utan att fråga köket; ryktet rörs inte och sällskapet stannar.
-    const cards = abilityActive(draft, 'allergen') && reason !== 'soldOut' && reason !== 'wallet';
+    // ORDER 350Q — menyraden "vagnen-allergener" ger vagnen samma skydd: tydligt märkta allergener
+    // → gästen vet att inget passar utan att köket får skulden, och sällskapet stannar.
+    const allergenMenu = menuRowActive(draft, 'vagnen', 'vagnen-allergener') && draft.economy.businessClass === 'foodtruck';
+    const cards = (abilityActive(draft, 'allergen') || allergenMenu) && reason !== 'soldOut' && reason !== 'wallet';
     if (!cards) draft.reputation = clampReputation(draft.reputation - GUESTS.missingOptionReputation);
     const partyLeft = !cards && rand() < GUESTS.partyLeavesChance ? partyLeaves(draft, guest) : 0;
     // ORDER 299b — rummet ser gästen gå utan mat (stämningen, inte nöjdheten).

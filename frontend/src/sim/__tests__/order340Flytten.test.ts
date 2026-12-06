@@ -78,13 +78,17 @@ describe('ORDER 340 — flytten är ett omdöme', () => {
       expect(billAboveVinbarPct(bis)).toBe(Math.round((LADDER.steps.bistro.billFactor / LADDER.steps.vinbar.billFactor - 1) * 100));
       const a = morningRows(vin), b = morningRows(bis);
       expect(a.dishes.length).toBeGreaterThan(0);
+      // ORDER 350B B5 — vinbarens billFactor sänktes till 1,1 (350C2 kalibrering). Bistros pris är
+      // bas × bistro.billFactor och vinbarens är bas × vinbar.billFactor, så förhållandet mellan
+      // dem är bistro.billFactor / vinbar.billFactor. Jämförelsen tolererar 1 kr avrundning.
+      const ratio = LADDER.steps.bistro.billFactor / LADDER.steps.vinbar.billFactor;
       for (const d of a.dishes) {
         const x = b.dishes.find((y) => y.dishId === d.dishId)!;
-        expect([p, d.dishId, x.priceSek]).toEqual([p, d.dishId, Math.round(d.priceSek * LADDER.steps.bistro.billFactor)]);
+        expect(Math.abs(x.priceSek - d.priceSek * ratio)).toBeLessThanOrEqual(1);
       }
       for (const d of a.drinks) {
         const x = b.drinks.find((y) => y.dishId === d.dishId)!;
-        expect([p, d.dishId, x.glassPriceSek]).toEqual([p, d.dishId, Math.round(d.glassPriceSek * LADDER.steps.bistro.billFactor)]);
+        expect(Math.abs(x.glassPriceSek - d.glassPriceSek * ratio)).toBeLessThanOrEqual(1);
       }
     }
   });

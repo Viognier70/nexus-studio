@@ -1463,6 +1463,9 @@ export interface QuestionAnswerRecord {
   questionId: string;
   chosenIndex: number;
   correct: boolean;
+  // ORDER 350J — förlopp (ordning-formatet): spelarens ordning över stegen och den uppnådda poängen [0,1].
+  ordering?: number[];
+  score?: number;
 }
 
 export interface PavilionVisitState {
@@ -1591,6 +1594,42 @@ export interface SimulationState {
   medals: Partial<Record<PavilionKey, MedalLevelId>>;
   // ORDER 264 — pågående paviljongsbesök (Öva eller Prov), annars null.
   pavilionVisit: PavilionVisitState | null;
+  // ORDER 343 D (via 350A) — frågor som spelaren har sett i övning per
+  // paviljong. Provet drar osedda först och fyller på med sedda som
+  // reserv. Delat per paviljong-id; silver–platina slås inte samman med
+  // brons eftersom id:na har `@level`-suffix (`questionBank.ts:214`).
+  // Saknas i sparfiler från före 350A, och tolkas då som att ingen
+  // övning är gjord (alla frågor räknas som osedda).
+  pavilionPracticeSeenIds?: Partial<Record<PavilionKey, string[]>>;
+  // ORDER 350D §4 (Anders 2026-12-03) — frågor som har besvarats rätt tidigare. Nästa gång samma
+  // fråga dyker upp får spelaren förklaringen men inga krediter. Delat per paviljong-id.
+  // Saknas i sparfiler från före 350D2: då är alla frågor "första gången".
+  correctlyAnsweredIds?: Partial<Record<PavilionKey, string[]>>;
+  // ORDER 350D §5 (Anders 2026-12-03) — paviljong+nivå som har provats i dag (dagens dayNumber;
+  // nollställs vid dagsbyte). Ett prov per nivå och paviljong per dag. Saknas i äldre sparfiler.
+  pavilionExamsToday?: { dayNumber: number; attempts: Partial<Record<PavilionKey, string[]>> };
+  // ORDER 350H2 (Anders 2026-12-03) — Kunskapsstegen i Teatern. En körning i veckan; nio steg
+  // från brons till platina. Belöningen är rykte + publicitet, inte krediter.
+  // ORDER 350L (Anders 2026-12-04) — full körning: nio frågor, Stanna/Gå vidare efter varje rätt,
+  // tillbaka till säkra steget vid fel, rykte + buzz vid avslut.
+  kunskapsstegen?: {
+    weekStarted: number;
+    step: number;
+    safeStep: number;
+    completed: boolean;
+    questionIds?: string[];
+    // Senaste svarets utfall: null = väntar på svar; true/false = svarat, förklaring visas.
+    lastCorrect?: boolean | null;
+    // Stegen spelaren nådde innan avslut (för belöning). Sätts samtidigt som completed.
+    stepReached?: number;
+  };
+  // ORDER 350K (Anders 2026-12-04) — Dagens vin: ett försök per dag, sex gissningar.
+  // Första lösningen någonsin ger krediter på T. Loggen räknar snittet för portföljen.
+  dagensVinLog?: { dayNumber: number; guesses: number; solved: boolean }[];
+  // ORDER 343 D (via 350A) — hur många frågor som drogs ur sedda-
+  // reserven i prov per paviljong, ackumulerat. Mäts så rapporten kan
+  // räkna hur ofta reserven används. Saknas i äldre sparfiler.
+  pavilionExamReserveUsed?: Partial<Record<PavilionKey, number>>;
   // ORDER 267 (Nexus v1 etapp 5) — introduktionen (speldesign > Ramar
   // för version 1 > Introduktionen). Satt från att spelaren kliver av
   // bussen tills banken öppnat hennes första verksamhet; saknas annars.
@@ -1966,6 +2005,18 @@ export type SimAction =
   // ORDER 264 (Nexus v1 etapp 2) — paviljongerna och quizen.
   | { type: 'VISIT_PAVILION'; pavilion: PavilionKey; mode: 'practice' | 'exam' }
   | { type: 'ANSWER_VISIT'; chosenIndex: number }
+  // ORDER 350J — svar för förlopp (ordning-formatet) i Metodköket och Stensöta.
+  | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
+  // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
+  | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
+  // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).
+  | { type: 'SET_MENU_ROWS'; kind: 'vagnen' | 'vinbaren'; rowIds: readonly string[] }
+  // ORDER 350L — Kunskapsstegen.
+  | { type: 'KUNSKAPSSTEGEN_START' }
+  | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }
+  | { type: 'KUNSKAPSSTEGEN_CONTINUE' }
+  | { type: 'KUNSKAPSSTEGEN_STAY' }
+  | { type: 'KUNSKAPSSTEGEN_CLOSE' }
   | { type: 'NEXT_VISIT_QUESTION' }
   | { type: 'CLOSE_VISIT' }
   | { type: 'ANSWER_INCIDENT'; optionId: string }

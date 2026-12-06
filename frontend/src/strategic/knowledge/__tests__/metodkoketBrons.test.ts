@@ -142,12 +142,14 @@ describe('ORDER 229 — Metodkökets tio bronsfrågor matchar källfilen', () =>
   const md = readFileSync(SOURCE_MD, 'utf8');
   const parsed = parseBlocks(md, 'Metodköket');
 
-  it('parsar exakt 10 Metodköket-block ur PAVILJONGFRAGOR_BRONS.md', () => {
-    expect(parsed).toHaveLength(10);
+  // ORDER 350A — tio nya frågor (11–20) tillkom. Testet räknar längden
+  // dynamiskt och parar modulen mot MD-källan block för block.
+  it('parsar minst 10 Metodköket-block ur PAVILJONGFRAGOR_BRONS.md', () => {
+    expect(parsed.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('modulen exporterar exakt 10 frågor', () => {
-    expect(METODKOKET_BRONS_QUESTIONS).toHaveLength(10);
+  it('modul-längd = MD-längd (parity)', () => {
+    expect(METODKOKET_BRONS_QUESTIONS).toHaveLength(parsed.length);
   });
 
   it('varje modul-fråga har brons-nivå, kock som frågeställare, techne/kok/metodkoket', () => {
@@ -178,7 +180,7 @@ describe('ORDER 229 — Metodkökets tio bronsfrågor matchar källfilen', () =>
   });
 
   // Kärntestet — replikat === källa, fråga för fråga.
-  it.each(Array.from({ length: 10 }, (_, i) => i))(
+  it.each(Array.from({ length: parsed.length }, (_, i) => i))(
     'fråga %i: prompt/alternativ/rätt/förklaring/ankare matchar källfilens block',
     (i) => {
       const p = parsed[i];
@@ -195,17 +197,17 @@ describe('ORDER 229 — Metodkökets tio bronsfrågor matchar källfilen', () =>
     }
   );
 
-  it('id-serien är metodkoket-brons-01..10 i ordning', () => {
+  it('id-serien är metodkoket-brons-NN i ordning från 01', () => {
     const ids = METODKOKET_BRONS_QUESTIONS.map((q) => q.id);
     const expected = Array.from(
-      { length: 10 },
+      { length: METODKOKET_BRONS_QUESTIONS.length },
       (_, i) => `metodkoket-brons-${String(i + 1).padStart(2, '0')}`
     );
     expect(ids).toEqual(expected);
   });
 
-  it('inga dubbletter i frågan bland de tio (varje prompt unik)', () => {
+  it('inga dubbletter — varje prompt unik', () => {
     const prompts = new Set(METODKOKET_BRONS_QUESTIONS.map((q) => q.prompt));
-    expect(prompts.size).toBe(10);
+    expect(prompts.size).toBe(METODKOKET_BRONS_QUESTIONS.length);
   });
 });

@@ -65,11 +65,14 @@ describe('ORDER 324 A — termer och språk', () => {
   it('frågebanken och utkasten', () => {
     const bank = json('../strategic/content/questions/bank.text.en.json').texts;
     expect(bank['stensota-brons-02'].prompt).toContain('well-aged rib-eye');
-    const sv = json('../strategic/content/questions/drafts.text.sv.draft.json').texts;
-    const en = json('../strategic/content/questions/drafts.text.en.json').texts;
-    expect(sv['somm-h2'].options[1]).toMatch(/^Låt flaskan stå upprätt ett dygn, svalt\./);
-    expect(en['somm-h2'].options[1]).toMatch(/^Stand it upright for 24 hours, somewhere cool\./);
-    expect(sv['somm-h7'].explanation).toContain('fuktig, möglig, unken ton');
+    // ORDER 350A §5 (Anders 2026-12-03) — somm-h2 flyttade från drafts till bank (silver-utkastet),
+    // somm-h7 blev kvar i drafts (brons-utkast som kräver omskrivning innan M6-kvalificering).
+    const svBank = json('../strategic/content/questions/bank.text.sv.draft.json').texts;
+    const enBank = json('../strategic/content/questions/bank.text.en.json').texts;
+    const svDrafts = json('../strategic/content/questions/drafts.text.sv.draft.json').texts;
+    expect(svBank['somm-h2'].options[1]).toMatch(/^Låt flaskan stå upprätt ett dygn, svalt\./);
+    expect(enBank['somm-h2'].options[1]).toMatch(/^Stand it upright for 24 hours, somewhere cool\./);
+    expect(svDrafts['somm-h7'].explanation).toContain('fuktig, möglig, unken ton');
   });
 
   it('de svenska felen', () => {

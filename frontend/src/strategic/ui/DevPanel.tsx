@@ -64,6 +64,9 @@ interface Props {
 
 export function DevPanel({ lastKey }: Props) {
   if (!import.meta.env.DEV) return null;
+  // ORDER 350E2 (Anders 2026-12-03, PROVSPEL fynd 24) — DEV-panelen och siktet dolda i #playtest=1.
+  // Tidigare gömdes bara siktet + pixel-rad (ORDER 081); hela panelen täckte datum/kassa i spelarflödet.
+  if (harnessParams.playtest) return null;
   const sim = useSimState();
   // Vision Owner 2026-08-15 — seat-diagnos next to the waiting
   // readout. Same reason the camera distance got its own suffix in

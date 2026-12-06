@@ -47,7 +47,10 @@ const ALLOWED = [
   'Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen', 'Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse',
   // Kodens interna nycklar (typer och uppräkningar), inte spelartext.
   'värd', 'servitör', 'kock', 'lärling', 'ölkrog', 'gästgiveri', 'säsong', 'låg', 'hög', 'förbättras', 'försämras',
-  'besökare', 'gäst', 'leverantör', 'boende', 'faluröd'
+  'besökare', 'gäst', 'leverantör', 'boende', 'faluröd',
+  // ORDER 350M — land-namn i Dagens vin-mekaniken (LAND_INDEX): keys som matchar vinlista.sv.json.
+  // De är data (platsnamn), inte spelartext; UI-visningen går via JSON-filerna.
+  'Österrike'
 ];
 
 // Filer utan spelartext: Designs rumsmodeller och golvzoner (mått, flaggor

@@ -16,6 +16,7 @@ import { MaltidensHusDialog } from '../../../knowledge/ui/MaltidensHusDialog';
 import { QuestionCard } from '../../../knowledge/ui/QuestionCard';
 import { DayActionBar } from '../../../scenario/DayActionBar';
 import { bankQuestionById } from '../../../knowledge/questionBank';
+import { forloppQuestionById, isForloppId } from '../../../knowledge/forloppRegistry';
 import { EXAM, RENT } from '../../../../sim/balance';
 import type { SimAction, SimulationState } from '../../../types';
 import { stocked } from '../../../testHarness/stocked';
@@ -45,8 +46,19 @@ function withSim(state: SimulationState, node: ReactNode, onAction: (a: SimActio
 function answerAll(s: SimulationState, correct: number): SimulationState {
   const v = s.pavilionVisit!;
   for (let i = 0; i < v.questionIds.length; i++) {
-    const q = bankQuestionById(s.pavilionVisit!.questionIds[i])!;
-    s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: i < correct ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
+    const id = s.pavilionVisit!.questionIds[i];
+    const right = i < correct;
+    // ORDER 350J — förlopp (OrdningQuestion) i stensota/metodkoket-poolen: svara via ordering.
+    if (isForloppId(id)) {
+      const ord = forloppQuestionById(id)!;
+      const ordering = right
+        ? [...Array(ord.steps.length).keys()]
+        : [...Array(ord.steps.length).keys()].reverse();
+      s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
+    } else {
+      const q = bankQuestionById(id)!;
+      s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: right ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
+    }
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
   return s;

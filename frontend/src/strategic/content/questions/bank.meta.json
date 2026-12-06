@@ -629,6 +629,1385 @@
       },
       "placeholder": false,
       "reference": null
+    },
+    {
+      "id": "maltidbiblioteket-brons-11",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "lärling",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Gustafsson, I-B., Öström, Å., Johansson, J. & Mossberg, L. (2006). The Five Aspects Meal Model: a tool for developing meal services in restaurants. Journal of Foodservice 17, 84–93.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-12",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Brillat-Savarin, J. A. (1825). Physiologie du goût. Paris.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-13",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Manifest för det nya nordiska köket, Köpenhamn 2004; Nordiska ministerrådet, programmet Ny Nordisk Mat.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-14",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Bäst före och sista förbrukningsdag; förordning (EU) nr 1169/2011, art. 24.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-15",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "lärling",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Listeria.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-16",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "lärling",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-17",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-18",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press, uppslagsordet ”lees”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-19",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "maltidbiblioteket-brons-20",
+      "pavilion": "maltidbiblioteket",
+      "level": "brons",
+      "asker": "lärling",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-11",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-12",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-13",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-14",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-15",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-16",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Nedkylning av mat i storkök och restaurang.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-17",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-18",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-19",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Calvel, R. (1990). Le goût du pain; McGee (2004).",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "metodkoket-brons-20",
+      "pavilion": "metodkoket",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Undvik korskontaminering.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-11",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl. Oxford University Press.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-12",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”glasses”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-13",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Breslin, P. A. S. & Beauchamp, G. K. (1997). Salt enhances flavour by suppressing bitterness. Nature 387, 563.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-14",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”food and wine matching”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-15",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”bag-in-box”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-16",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”reduction”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-17",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Oliver, G. (red.) (2012). The Oxford Companion to Beer. Oxford University Press, uppslagsordet ”serving temperature”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-18",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner (salt och is).",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-19",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Illy, A. & Viani, R. (red.) (2005). Espresso Coffee: The Science of Quality. 2 uppl. Elsevier.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "stensota-brons-20",
+      "pavilion": "stensota",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Robinson, J. & Harding, J. (red.) (2015). The Oxford Companion to Wine. 4 uppl., uppslagsordet ”screwcaps”.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-11",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Celiaki och gluten; förordning (EU) nr 1169/2011.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-12",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Förordning (EU) nr 1169/2011, art. 7 (information får inte vilseleda).",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-13",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Arbetsmiljölagen (1977:1160), 3 kap. (arbetsgivarens ansvar).",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-14",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "värd",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-15",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "värd",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-16",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "kock",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Minska matsvinnet i restaurang och storkök.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-17",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "värd",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-18",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "gäst",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-19",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "servitör",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "kalastorget-brons-20",
+      "pavilion": "kalastorget",
+      "level": "brons",
+      "asker": "servitör",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Diskrimineringslagen (2008:567), 2 kap. 3 § (arbetsgivarens skyldighet att utreda och åtgärda trakasserier).",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "nya_fragor.sv.json (Claude Code 2026-12-03)"
+    },
+    {
+      "id": "somm-v2",
+      "pavilion": "maltidbiblioteket",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Harrington, the Food & Beverage Pyramid",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v2"
+    },
+    {
+      "id": "somm-v3",
+      "pavilion": "maltidbiblioteket",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v3"
+    },
+    {
+      "id": "somm-v5",
+      "pavilion": "maltidbiblioteket",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v5"
+    },
+    {
+      "id": "somm-v6",
+      "pavilion": "maltidbiblioteket",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v6"
+    },
+    {
+      "id": "somm-v7",
+      "pavilion": "maltidbiblioteket",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Harrington, the Food & Beverage Pyramid",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v7"
+    },
+    {
+      "id": "somm-h2",
+      "pavilion": "stensota",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS h2"
+    },
+    {
+      "id": "somm-h4",
+      "pavilion": "stensota",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS h4"
+    },
+    {
+      "id": "somm-h5",
+      "pavilion": "stensota",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS h5"
+    },
+    {
+      "id": "somm-h6",
+      "pavilion": "stensota",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS h6"
+    },
+    {
+      "id": "somm-e1",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH; Crichton-Fock, Spence & Pettersson (2023), Frontiers in Psychology",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e1"
+    },
+    {
+      "id": "somm-e2",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e2"
+    },
+    {
+      "id": "somm-e3",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e3"
+    },
+    {
+      "id": "somm-e4",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e4"
+    },
+    {
+      "id": "somm-e5",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e5"
+    },
+    {
+      "id": "somm-e6",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock, Spence & Pettersson (2023), Frontiers in Psychology",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e6"
+    },
+    {
+      "id": "somm-v8",
+      "pavilion": "maltidbiblioteket",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Harrington, the Food & Beverage Pyramid",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS v8"
+    },
+    {
+      "id": "somm-e7",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam), 2011, Den arbetande gommen, KTH",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS e7"
+    },
+    {
+      "id": "somm-dg1",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock & Spence (2024), Journal of Wine Research",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS dg1"
+    },
+    {
+      "id": "somm-dg2",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam) et al., 2018, International Journal of Gastronomy and Food Science; Crichton-Fock (Herdenstam) et al., 2020, \"Breaking the Silence\", International Journal of Gastronomy and Food Science",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS dg2"
+    },
+    {
+      "id": "somm-cc1",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock, Spence & Pettersson (2023), Frontiers in Psychology",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS cc1"
+    },
+    {
+      "id": "somm-bs1",
+      "pavilion": "maltidbiblioteket",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "episteme",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Crichton-Fock (Herdenstam) et al., 2020, \"Breaking the Silence\", International Journal of Gastronomy and Food Science",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS bs1"
+    },
+    {
+      "id": "somm-hs1",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Hult & Scander (2024), Gastronomy & Tourism",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS hs1"
+    },
+    {
+      "id": "somm-hs2",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Hult & Scander (2024), Gastronomy & Tourism",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS hs2"
+    },
+    {
+      "id": "somm-hs4",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Hult & Scander (2024), Gastronomy & Tourism",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS hs4"
+    },
+    {
+      "id": "somm-hs5",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Hult & Scander (2024), Gastronomy & Tourism",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS hs5"
+    },
+    {
+      "id": "somm-sc1",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Scander et al. (2020)",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS sc1"
+    },
+    {
+      "id": "somm-sc2",
+      "pavilion": "kalastorget",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Scander et al. (2020)",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS sc2"
+    },
+    {
+      "id": "somm-sc4",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Scander et al. (2020)",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS sc4"
+    },
+    {
+      "id": "somm-sc5",
+      "pavilion": "stensota",
+      "level": "silver",
+      "asker": "sommelier",
+      "axis": "techne",
+      "track": "sommellerie",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Scander et al. (2020)",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS sc5"
+    },
+    {
+      "id": "somm-sc6",
+      "pavilion": "kalastorget",
+      "level": "guld",
+      "asker": "sommelier",
+      "axis": "phronesis",
+      "track": null,
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "i paviljongen"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Scander et al. (2020)",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "SommelierChampionship.jsx QUESTIONS sc6"
     }
   ]
 }

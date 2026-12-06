@@ -2,22 +2,22 @@
   "language": "sv",
   "status": "draft",
   "reviewedBy": null,
-  "note": "Utkast översatt av Claude Code i ORDER 262 (etapp 0), i en körning för enhetlig ton och terminologi. Ej granskat av Vision Owner. Spelet läser den engelska texten tills detta utkast är granskat och status satt till 'reviewed'.",
+  "note": "Utkast översatt av Claude Code i ORDER 262 (etapp 0), i en körning för enhetlig ton och terminologi. Ej granskat av Vision Owner. Alternativens längd jämnad per ORDER 343 (C), så att det längsta svaret inte är rätt oftare än slumpen. Innehållet i rätt svar är oförändrat.",
   "texts": {
     "maltidbiblioteket-brons-01": {
       "prompt": "Vad är egentligen skillnaden mellan champagne och crémant?",
       "options": [
-        "Champagne jäser en andra gång på flaska, crémant på tank",
+        "Champagne jäser andra gången på flaska, crémant i en trycksatt tank av rostfritt stål",
         "Champagne är en skyddad ursprungsbeteckning; crémant görs på samma sätt i andra franska regioner",
         "Champagne får bara göras på chardonnay, crémant på vilken druva som helst",
-        "Champagne är torr, crémant är alltid halvtorr"
+        "Champagne är alltid torr brut; crémant tappas traditionellt i en halvtorr stil med tydligt mer restsocker"
       ],
       "explanation": "Båda görs med den traditionella metoden, med andra jäsningen på flaska. Skillnaden är var: champagne får bara komma från det avgränsade Champagneområdet, medan crémant är samma metod i till exempel Loire, Alsace eller Bourgogne. A är det lockande felsvaret, eftersom tankjäsning är vad man förknippar med billigare mousserande vin — men det gäller inte crémant."
     },
     "maltidbiblioteket-brons-02": {
       "prompt": "Vad är umami egentligen, och var kommer idén ifrån?",
       "options": [
-        "En blandning av salt och sött, beskriven av franska kockar på 1800-talet",
+        "En blandning av salt och sött tillsammans med känslan av fett i munnen, beskriven av franska kockar på 1800-talet",
         "Smaken av glutamat och vissa nukleotider, beskriven av Kikunae Ikeda i Japan 1908",
         "Känslan av fett i munnen, namngiven av en japansk forskare på 1950-talet",
         "Ett samlingsnamn för fermenterade smaker, lånat från koreansk matlagning"
@@ -37,7 +37,7 @@
     "maltidbiblioteket-brons-04": {
       "prompt": "Vad är skillnaden mellan torrhängt kött och kött som mörats i vakuumpåse?",
       "options": [
-        "Vakuummörat blir alltid mörare, eftersom fukten stannar kvar",
+        "Vakuummörat blir alltid mörare än torrhängt, eftersom fukten som gör köttet saftigt stannar kvar i muskelfibrerna",
         "Torrhängningen påverkar bara ytan; insidan är densamma",
         "Torrhängt tappar fukt och får en koncentrerad, nötig smak; båda mörnar genom köttets egna enzymer",
         "Den enda skillnaden är hur länge köttet har hängt"
@@ -47,9 +47,9 @@
     "maltidbiblioteket-brons-05": {
       "prompt": "Den här tomatsåsen känns som något riktigt gammalt. Har italienarna ätit tomatsås sedan romartiden?",
       "options": [
-        "Ja, tomater odlades redan i romarriket",
+        "Ja, tomater odlades och åts redan i romarriket",
         "Nej, tomaten kom från Amerika på 1500-talet och fick sin plats i det italienska köket först från slutet av 1600-talet",
-        "Ja, tomaten kom från Asien längs Sidenvägen under medeltiden",
+        "Ja, tomaten kom från Asien längs Sidenvägen under medeltiden, och odlades först av munkarna i klosterträdgårdar runt om i Italien",
         "Nej, tomatsåsen uppfanns i USA och fördes till Italien av hemvändande emigranter"
       ],
       "explanation": "Tomaten kommer från Sydamerika och nådde Europa efter Columbus. Den sågs länge med misstro, och de första tryckta italienska recepten på tomatsås är från 1690-talet. A lockar eftersom tomaten känns så grundläggande i italiensk mat, men i det köket är den yngre än både pastan och olivoljan."
@@ -60,7 +60,7 @@
         "Den jordiga doft som vissa viner har",
         "En plats samlade inverkan — jord, klimat, läge och ofta lokal tradition — på det som växer där",
         "Den druvsort ett vin är gjort på",
-        "En officiell kvalitetsklassning av franska vingårdar"
+        "En officiell fransk kvalitetsklassning av vingårdar inom varje appellation, beslutad av odlarna och det regionala vinrådet"
       ],
       "explanation": "Terroir beskriver hur en plats formar en produkt genom jord, klimat, sluttning och ofta sedan länge etablerade arbetssätt. Begreppet används om vin men också om ost, kaffe och te. A lockar eftersom ordet liknar terre, jord, och jordiga toner ibland tillskrivs terroir — men begreppet handlar om platsen, inte om en doft."
     },
@@ -69,7 +69,7 @@
       "options": [
         "Halten lösta ämnen, i praktiken mest socker, i vätskan",
         "Syrahalten i fruktpurén",
-        "Vätskans viskositet vid serveringstemperatur",
+        "Vätskans viskositet vid serveringstemperatur, uppmätt med en liten rotationsviskosimeter i grader",
         "Andelen fast fruktkött i basen"
       ],
       "explanation": "En grad Brix motsvarar ungefär ett gram löst socker per hundra gram lösning och mäts med refraktometer. I sorbet avgör sockerhalten hur hårt den fryser, så Brix är ett arbetsmått — samma som används för mognad i druvmust. C lockar eftersom sockret påverkar konsistensen, men Brix mäter halt, inte hur tjock vätskan är."
@@ -90,14 +90,14 @@
         "Den byggdes efter förebild från Paris brandkår",
         "Escoffier organiserade köket efter militär förebild runt år 1900",
         "Den kommer från klosterkök under medeltiden",
-        "Den infördes av franska revolutionens nya restauranger"
+        "Den infördes av franska revolutionens nya restauranger och deras disciplinerade köksarbete"
       ],
       "explanation": "Auguste Escoffier, som själv hade tjänstgjort i armén, delade in köket i stationer med tydlig befälsordning för att klara stora hotellserveringar. Strukturen lever kvar i dag i titlar som sous-chef och chef de partie. Revolutionen lockar eftersom den gav upphov till de första restaurangerna, men köksbrigaden kom ett sekel senare."
     },
     "maltidbiblioteket-brons-10": {
       "prompt": "Vad betyder confit egentligen — är det bara ett finare ord för stekt anka?",
       "options": [
-        "Nej, det betyder marinerad i vin före tillagning",
+        "Nej, det betyder att köttet har marinerats i vin, brandy eller vinäger innan det tillagas skonsamt",
         "Nej, det betyder kallrökt och lagrad",
         "Nej, det betyder konserverad genom långsam tillagning och förvaring i fett eller socker",
         "Nej, det betyder inlagd i vinäger och kryddor"
@@ -110,7 +110,7 @@
         "Maillard kräver aminosyror tillsammans med reducerande socker; karamellisering är socker som bryts ner på egen hand, utan kväve",
         "Maillard sker i fett, karamellisering i vatten",
         "Maillard kräver högre temperatur än karamellisering",
-        "Maillard ger färgen, karamelliseringen ger smaken"
+        "Maillard ger färgen, karamelliseringen ger smaken, och därför behövs båda i samspel på stekt kött och rostade rotgrönsaker vid service"
       ],
       "explanation": "Maillard är en reaktion mellan en aminogrupp och ett reducerande socker, och därför ger den kvävehaltiga aromer som karamellisering saknar. C är det lockande felsvaret eftersom båda sker vid hög värme — men rent socker karamelliseras först runt 160 °C, medan Maillard kommer igång långt under det."
     },
@@ -120,14 +120,14 @@
         "Enbart kärntemperaturen — kyckling under 70 °C är aldrig säker",
         "Temperatur och hålltid tillsammans; tillräckligt länge i 60 °C ger samma reduktion som ett ögonblick i 70 °C",
         "Den syrefattiga miljön i vakuumpåsen, som stoppar salmonella",
-        "Vilotiden efter badet, medan värmen jämnar ut sig"
+        "Vilotiden efter badet, under vilken värmen jämnar ut sig genom hela köttet och lyfter ytan till en säker temperatur"
       ],
       "explanation": "Pastörisering är en logaritmisk reduktion som beror på både temperatur och tid, så tillräckligt många minuter i 60 °C är lika säkert som några sekunder i 70 °C. A är vad en halvutbildad kock svarar, eftersom 70 °C är siffran man lär sig för snabb tillagning — men den siffran förutsätter kort tid. Syrebrist hjälper inte: salmonella är fakultativt anaerob."
     },
     "metodkoket-brons-03": {
       "prompt": "En gelatingelé ska bli vegetarisk med agar. Vilken skillnad märker gästen mest i munnen?",
       "options": [
-        "Agargelén stelnar bara kall och rinner så fort den lämnar kylen",
+        "Agargelén stelnar bara när den är kall och börjar rinna så fort den lämnar kylen vid serveringen",
         "Agargelén smälter inte vid kroppstemperatur; den bryts i bitar i stället",
         "Agargelén är mjukare och lösare än gelatingelén",
         "Agargelén behöver syra för att stelna, så den smakar surt"
@@ -137,7 +137,7 @@
     "metodkoket-brons-04": {
       "prompt": "Hollandaisen skär sig när den blir för varm. Vad har hänt med emulsionen?",
       "options": [
-        "Smöret har avdunstat och lämnat vattenfasen ensam",
+        "Smöret har avdunstat och lämnat vattenfasen ensam att bryta sig ur emulsionen i kastrullen",
         "Syran från citronen har neutraliserats, så pH har stigit",
         "Äggulans proteiner har koagulerat och släppt fettdropparna de höll isär",
         "Fettdropparna har blivit för små för att hålla ihop"
@@ -150,7 +150,7 @@
         "Efter tio minuter ligger den utdragna vätskan kvar på ytan och hindrar bryningen; efter fyrtio har den sugits tillbaka",
         "Saltet hinner inte lösas upp på tio minuter och kryddar ojämnt",
         "Efter tio minuter har saltet koagulerat ytans proteiner så att de inte kan brynas",
-        "Kort kontakt med salt smakar beskt; längre kontakt mildrar det"
+        "Kort kontakt med salt smakar beskt i munnen, medan längre kontakt mildrar smaken och till och med drar fram en aning sötma ur köttet"
       ],
       "explanation": "Saltet drar först ut vätska genom osmos, och den vätskan måste koka bort innan ytan kan nå bryningstemperatur. Med mer tid löses saltet i vätskan och dras tillbaka in i köttet, så ytan torkar igen. B är det troligaste felsvaret — salt löses snabbt; problemet är var vätskan ligger, inte hur jämnt saltet fördelas."
     },
@@ -160,7 +160,7 @@
         "Syran binder vattnet, så det blir mindre kvar åt stärkelsen",
         "Syran sänker kokpunkten, så stärkelsen förklistras aldrig",
         "Syran hydrolyserar stärkelsekedjorna, som blir för korta för att reda",
-        "Syran denaturerar glutenet i mjölet, som bär konsistensen"
+        "Syran denaturerar glutenet i mjölet, som bär konsistensen i såsen och håller den samman"
       ],
       "explanation": "Under värme klipper syran de långa amylos- och amylopektinkedjorna i kortare bitar, och korta kedjor håller betydligt mindre vatten. Därför tillsätts syra helst sent, när såsen har satt sig. D lockar eftersom gluten är vad man förknippar med vetemjöl, men i en sås är det stärkelsen, inte proteinet, som gör jobbet."
     },
@@ -168,7 +168,7 @@
       "prompt": "En grönsaksfermentering står i fyraprocentig lake. Vad gör saltet framför allt?",
       "options": [
         "Håller tillbaka saltkänsliga mikrober så att mjölksyrabakterierna får ett försprång",
-        "Sänker pH direkt och sätter därmed igång fermenteringen",
+        "Sänker pH direkt och sätter därmed igång fermenteringen genom att göra laken fientlig mot förstöringsmikrober",
         "Ger näring som mjölksyrabakterierna behöver för att föröka sig",
         "Stoppar all mikrobiell aktivitet tills syra börjar bildas"
       ],
@@ -177,7 +177,7 @@
     "metodkoket-brons-08": {
       "prompt": "Ärtor förvälls innan de fryses. Vad är huvudsyftet?",
       "options": [
-        "Att döda bakterier så att ärtorna håller längre i frysen",
+        "Att döda bakterierna så att ärtorna håller mycket längre i frysen utan att få lagerbismak",
         "Att inaktivera enzymer som annars bryter ner färg och smak under fryslagring",
         "Att driva ut luft så att iskristallerna blir mindre",
         "Att fixera klorofyllet permanent"
@@ -187,7 +187,7 @@
     "metodkoket-brons-09": {
       "prompt": "En högrev har fått tre timmar i 62 °C i vattenbad och är fortfarande seg. Vad saknas?",
       "options": [
-        "Högre kärntemperatur, eftersom kollagen inte löses upp under 70 °C",
+        "Högre kärntemperatur, eftersom kollagenet inte löses upp alls innan det når över 70 °C i köttets mitt",
         "Tid, eftersom kollagen omvandlas till gelatin långsamt vid låg temperatur",
         "Vila, så att muskelfibrerna slappnar av och tar upp saften igen",
         "Salt, som måste tränga in för att bryta ner bindväven"
@@ -207,7 +207,7 @@
     "stensota-brons-01": {
       "prompt": "Det röda smakar varmt och platt i kväll. Flaskan har stått framme i matsalen, där det är 23 grader. Vad gör du?",
       "options": [
-        "Dekanterar vinet för att ge det mer luft",
+        "Dekanterar vinet för att ge det mer luft, så att aromerna lossnar i den öppna karaffen",
         "Kyler flaskan några minuter, ner mot 16–17 °C",
         "Byter till ett glas med större kupa",
         "Öppnar en ny flaska av samma vin"
@@ -217,7 +217,7 @@
     "stensota-brons-02": {
       "prompt": "Varför fungerar ett tanninrikt rött så bra till en fet, välhängd entrecôte?",
       "options": [
-        "Syran i vinet bryter ner fettet kemiskt i munnen",
+        "Syran i vinet bryter ner fettet kemiskt i munnen och sköljer bort det från gommen under tuggan",
         "Alkoholen löser upp fettet så att det sköljs bort",
         "Tanninerna binder till proteiner, så strävheten mjuknar och fettet känns lättare",
         "Tanninerna förstärker köttets umami så att vinet smakar fylligare"
@@ -230,7 +230,7 @@
         "Hög alkohol förstärker den upplevda hettan; ett vin med lägre alkohol och lite sötma fungerar bättre",
         "Tanninerna i ett kraftigt rött neutraliserar chilins hetta",
         "Hög syra i vinet släcker chili bättre än alkohol gör",
-        "Ett ekfatslagrat vin mildrar hettan med sina vaniljtoner"
+        "Ett ekfatslagrat vin mildrar hettan med sina vanilj- och rostade toner, som lägger sig som en hinna över chilin"
       ],
       "explanation": "Alkohol förstärker hur capsaicin uppfattas, så hettan blir skarpare och vinet smakar bränt. Restsötma och låg alkohol verkar åt andra hållet. B är det lockande felsvaret, men tannin och chili förstärker varandra — strävhet och hetta läggs ihop."
     },
@@ -240,7 +240,7 @@
         "Nej, det är troligen korkdefekt; flaskan ska bytas",
         "Ja, det är brettanomyces och en del av vinets stil",
         "Nej, vinet behöver en halvtimmes luft så går lukten bort",
-        "Ja, det är svavel från buteljeringen och försvinner i glaset"
+        "Ja, det är svavel från buteljeringen som försvinner i glaset när vinet öppnar sig under de första minuterna"
       ],
       "explanation": "Doft av fuktig källare och blöt kartong är kännetecknet för TCA, den vanligaste korkdefekten. Den går inte att lufta bort och den dämpar dessutom vinets frukt, så flaskan byts. B lockar eftersom brett också ger jordiga toner, men den luktar stall och läder, inte blött papper."
     },
@@ -249,7 +249,7 @@
       "options": [
         "Tar av buren helt, greppar korken och vrider den försiktigt",
         "Lossar buren men håller tummen kvar på den, och vrider flaskan medan korken hålls still",
-        "Öppnar med flaskan upprätt så att skummet stannar i halsen",
+        "Öppnar med flaskan hållen upprätt så att skummet stannar i halsen, och släpper trycket långsamt från toppen",
         "Vrider korken snabbt så att trycket släpps på en gång"
       ],
       "explanation": "Buren sitter kvar som grepp och skydd, och flaskan vrids i ungefär 45 graders vinkel medan korken hålls fast. Trycket pyser då ut med en suck i stället för en smäll. A lockar eftersom det känns naturligt, men utan bur och tumme kan korken skjutas iväg i samma stund som den lossnar."
@@ -280,7 +280,7 @@
         "En fyllig, fatlagrad chardonnay som möter smöret",
         "Ett ungt, tanninrikt rött som står emot såsen",
         "Ett friskt, ekfritt vitt med grön ton, som sauvignon blanc eller grüner veltliner",
-        "En söt riesling som balanserar sparrisens beska"
+        "En söt riesling som balanserar sparrisens beska och lyfter citronnoten i hollandaisen hos gästen"
       ],
       "explanation": "Sparrisens svavelföreningar och beska gör att ek och tannin smakar metalliskt, medan ett friskt, ekfritt vin med gröna toner möter dem. Syran står dessutom emot smöret i hollandaisen. A lockar eftersom smörsåser ofta matchas med fatlagrad chardonnay, men eken krockar med sparrisen."
     },
@@ -290,7 +290,7 @@
         "Troligen korkdefekt; flaskan ska bytas",
         "Den behöver dekanteras för att öppna sig",
         "Den är för kall; låt den värmas mot 10–12 °C i glaset",
-        "Glaset är för stort, så doften sprids ut"
+        "Glaset är för stort, så doften sprids ut innan den hinner samlas vid kupans kant och nå gästen"
       ],
       "explanation": "Kyla håller kvar aromämnena i vinet, så ett fylligt vitt som stått länge i is blir stumt. Några minuter i handen eller på bordet räcker för att doften ska komma fram. A lockar eftersom stumhet kan vara korkdefekt, men ett korkat vin har sin egen doft av fuktig källare — det är inte bara tyst."
     },
@@ -309,7 +309,7 @@
       "options": [
         "Säger att ett bord blir ledigt alldeles strax, så att de stannar",
         "Ger dem en ärlig väntetid och erbjuder plats i baren eller en bokning en annan kväll",
-        "Klämmer in dem vid ett fyrabord med en extra stol",
+        "Klämmer in dem vid ett fyrabord med en extra stol hämtad från ett närstående bord, och hoppas att de får plats",
         "Ber om ursäkt för att det är fullt och ber dem komma tillbaka"
       ],
       "explanation": "En ärlig väntetid låter sällskapet bestämma själva, och baren eller en ny bokning gör att de inte går tomhänta. C lockar eftersom de skulle få sitta direkt, men ett trångt bord ger en sämre kväll för dem och sämre service för borden runt omkring. A köper tid men kostar förtroende när fyrtio minuter blir en timme."
@@ -320,17 +320,17 @@
         "Förklarar att köttet fortsätter tillagas medan det vilar",
         "Tar tallriken direkt, ber kort om ursäkt och ser till att en ny biff går före i köket",
         "Stämmer av med kocken innan du säger något till gästen",
-        "Erbjuder rabatt på notan så att hon slipper vänta"
+        "Erbjuder rabatt på notan så att hon slipper vänta längre på en ny biff som ska komma ut ur köket"
       ],
       "explanation": "Felet är uppenbart och gästen har rätt, så det viktigaste är att agera direkt och synligt. En kort ursäkt räcker; det är den nya biffen som räddar kvällen. C lockar eftersom det känns noggrant, men att gå därifrån utan att ta tallriken lämnar gästen med felet framför sig."
     },
     "kalastorget-brons-03": {
       "prompt": "Jag är nötallergiker. Kan jag ta pannacottan?",
       "options": [
-        "Ja, det står inga nötter i menybeskrivningen",
+        "Ja, det står inga nötter i menybeskrivningen av pannacottan",
         "Nej, för säkerhets skull avråder vi från alla desserter",
         "Du stämmer av med köket vad den innehåller och hur den hanteras, och återkommer innan något serveras",
-        "Ja, så länge gästen har sin medicin med sig"
+        "Ja, så länge gästen har sin egen medicin med sig och själv kan reagera snabbt om det skulle behövas"
       ],
       "explanation": "Menyn beskriver rätten, inte allt i den eller allt den har varit i kontakt med — pralin, garnityr och delade redskap syns inte där. Att kontrollera och återkomma tar en minut och tar allergin på allvar. A är det lockande felsvaret eftersom det låter hjälpsamt, men ett snabbt ja på fel grunder kan bli allvarligt."
     },
@@ -340,27 +340,27 @@
         "Ja, stamgäster ska alltid få det de ber om",
         "Nej, vi lagar bara det som står på menyn",
         "Du frågar köket innan du svarar, och går det inte föreslår du det som ligger närmast",
-        "Ja, och du ber köket prioritera den eftersom gästen är stamgäst"
+        "Ja, och du ber köket prioritera den före de andra beställningarna eftersom gästen är en långvarig stamgäst"
       ],
       "explanation": "Om det går beror på vad köket har inne och hur pressat det är just då — det vet inte den som sitter vid bordet. Att fråga först gör att du inte lovar något köket inte kan leverera. A lockar eftersom stamgäster är viktiga, men ett löfte som köket sedan måste bryta skadar relationen mer än ett vänligt nej med ett alternativ."
     },
     "kalastorget-brons-05": {
       "prompt": "Gästen vid bord sju är märkbart berusad och beställer ett glas till. Vad gör jag?",
       "options": [
-        "Serverar, men ett mindre glas",
-        "Frågar resten av sällskapet om det är okej",
+        "Serverar glaset, men betydligt mindre än den normala mängden",
+        "Frågar resten av sällskapet tyst om det är okej att servera ett glas till åt deras vän i kväll",
         "Säger diskret att du inte serverar mer alkohol i kväll, och erbjuder vatten och något att äta",
-        "Ber gästen lämna restaurangen"
+        "Ber gästen att lämna restaurangen genast och diskret"
       ],
       "explanation": "Enligt svensk lag får alkohol inte serveras till någon som är märkbart påverkad, så svaret är nej oavsett glasets storlek. Att säga det diskret och samtidigt erbjuda vatten och mat låter gästen behålla sin värdighet. B lockar eftersom sällskapet känner gästen, men ansvaret för serveringen går inte att lämna över till dem."
     },
     "kalastorget-brons-06": {
       "prompt": "Jag tror inte att vi beställde den här flaskan på notan. Kan du titta på det?",
       "options": [
-        "Visar kassautskriften som bevis",
+        "Visar kassautskriften som bevis för att den beställdes",
         "Går lugnt igenom beställningen med gästen, och tar bort posten om det inte går att reda ut",
-        "Hämtar chefen direkt",
-        "Säger att den ska betalas, men erbjuder rabatt nästa gång"
+        "Hämtar chefen direkt till bordet för att reda ut det",
+        "Säger att den ska betalas, men erbjuder generös rabatt eller ett glas på husets nästa gång som en goodwill-gest"
       ],
       "explanation": "Kvällens sista minuter formar gästens minne av hela besöket, och en omtvistad flaska är värd mindre än den relationen. Att gå igenom beställningen tillsammans utan att peka ut någon löser de flesta fall. A lockar eftersom systemet oftast har rätt, men att bevisa att gästen har fel vinner diskussionen och förlorar gästen."
     },
@@ -370,7 +370,7 @@
         "Väntar tills varmrätterna går ut och förklarar då",
         "Går till bordet nu, säger som det är och föreslår ett par alternativ",
         "Skickar ut en annan rätt och förklarar när den serveras",
-        "Ber köket improvisera något liknande utan att säga något"
+        "Ber köket improvisera något liknande utan att säga något, så att gästen inte märker bytet mellan rätterna"
       ],
       "explanation": "Ju tidigare gästen vet, desto mer tid finns att välja om utan att rubba bordets tempo. Två konkreta alternativ gör beskedet till ett val snarare än en förlust. A lockar eftersom det skjuter upp ett obekvämt samtal, men då sitter gästen utan mat medan resten av bordet äter."
     },
@@ -380,29 +380,729 @@
         "Börjar duka av runt dem så att de förstår vinken",
         "Låter dem sitta kvar och ber nästa sällskap vänta vid dörren",
         "Säger vänligt och i god tid att bordet är bokat, och erbjuder kaffe i baren",
-        "Väntar tills nästa sällskap står i dörren och ber sedan det första att gå"
+        "Väntar tills nästa sällskap står i dörren, och ber sedan det första sällskapet artigt men bestämt att resa sig"
       ],
       "explanation": "Ett vänligt besked i god tid låter sällskapet avsluta i lugn och ro, och kaffe i baren gör flytten till en fortsättning snarare än en avhysning. A lockar eftersom det undviker ett samtal, men ordlösa vinkar uppfattas som oartiga. B skyddar ett sällskap på det andras bekostnad."
     },
     "kalastorget-brons-09": {
       "prompt": "En servitör har sjukanmält sig. Sextio kuvert är bokade i kväll. Vad gör du före öppning?",
       "options": [
-        "Kör som vanligt och hoppas att kvällen håller",
+        "Kör som vanligt och hoppas att kvällen håller ihop utan extra hjälp",
         "Avbokar de sista bokningarna för att få ner antalet",
         "Förenklar kvällen — till exempel färre sittningar eller en kortare meny — och går igenom den nya fördelningen med teamet",
-        "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete"
+        "Tar över den frånvarande servitörens hela station ovanpå ditt eget arbete, och ansvarar för båda uppsättningarna bord under kvällen"
       ],
       "explanation": "Ett team som är en person kort klarar samma kväll om tempot anpassas och alla vet sitt nya jobb innan dörrarna öppnar. Att förenkla är ett beslut; att hoppas är det inte. D lockar eftersom det känns ansvarsfullt, men en värd som gör två jobb tappar den överblick kvällen behöver."
     },
     "kalastorget-brons-10": {
       "prompt": "Lärlingen gjorde ett misstag vid bord tolv som ledde till ett klagomål. Hur tar du upp det?",
       "options": [
-        "Inför hela teamet vid kvällens genomgång, så att alla lär sig",
+        "Inför hela teamet vid kvällens genomgång, så att alla lär sig av det specifika misstaget som gjordes under kvällen",
         "Enskilt, efter servicen eller på morgonen, med fokus på vad som hände och vad som görs annorlunda",
         "Vid nästa medarbetarsamtal, så att det inte blir för känsloladdat",
         "Låter det bero, eftersom gästen redan fått en ursäkt"
       ],
       "explanation": "Ett enskilt samtal medan händelsen är färsk gör det möjligt att förstå vad som hände utan att lärlingen behöver försvara sig inför andra. Fokus på nästa gång gör misstaget till lärande. A lockar eftersom andra också kunde lära sig, men den lärdomen kan delas som ett exempel utan namn."
+    },
+    "maltidbiblioteket-brons-11": {
+      "prompt": "Måltidskunskapen i Grythyttan utgår ofta från Five Aspects Meal Model. Vilka är de fem aspekterna?",
+      "options": [
+        "Rummet, mötet, produkten, styrsystemet och stämningen",
+        "Smaken, doften, utseendet, konsistensen och ljudet",
+        "Råvaran, tekniken, smaken, priset och presentationen",
+        "Gästerna, kocken, servitören, ägaren och leverantören"
+      ],
+      "explanation": "Modellen från Restaurang- och hotellhögskolan i Grythyttan ser måltiden som en helhet: rummet där den äts, mötet mellan gäst och personal, produkten (mat och dryck), styrsystemet (ekonomi, ledning och lagar) och stämningen som uppstår ur helheten. B lockar eftersom sinnena är centrala i måltiden, men de ryms i produkten och stämningen och är inte modellens aspekter."
+    },
+    "maltidbiblioteket-brons-12": {
+      "prompt": "På väggen står det: ”Säg mig vad du äter, så ska jag säga dig vem du är.” Vem skrev det?",
+      "options": [
+        "Auguste Escoffier, i Le Guide culinaire från 1903",
+        "Marie-Antoine Carême, i en kokbok från 1830-talet",
+        "Brillat-Savarin, i Smakens fysiologi från 1825",
+        "Alexandre Dumas, i sin stora kokboksordbok 1873"
+      ],
+      "explanation": "Jean Anthelme Brillat-Savarin var jurist och gastronom. Hans Physiologie du goût från 1825 räknas som en av grundtexterna för gastronomin som kunskapsfält. A lockar eftersom Escoffier är det mest kända namnet i det klassiska franska köket, men han skrev om teknik och köksorganisation, inte aforismer om vad ätandet säger om oss."
+    },
+    "maltidbiblioteket-brons-13": {
+      "prompt": "Menyn talar om ”det nya nordiska köket”. Var kommer begreppet ifrån?",
+      "options": [
+        "Från ett manifest som nordiska kockar skrev under i Köpenhamn 2004",
+        "Från en EU-förordning om skyddade nordiska livsmedel från 1990-talet",
+        "Från Svenska kockars förening, som ville ersätta det franska köket",
+        "Från en kokbok av Tore Wretman som kom ut i början av 1970-talet"
+      ],
+      "explanation": "År 2004 samlades kockar från de nordiska länderna på initiativ av Claus Meyer och skrev under ett manifest i tio punkter om renhet, säsong, lokala råvaror, hälsa och djurvälfärd. Nordiska ministerrådet tog sedan upp idéerna i programmet Ny Nordisk Mat. D lockar eftersom Wretman förnyade den svenska husmanskosten, men begreppet är yngre."
+    },
+    "maltidbiblioteket-brons-14": {
+      "prompt": "I kylen ligger färsk kyckling märkt ”sista förbrukningsdag” i går och yoghurt märkt ”bäst före” i går. Vad gäller?",
+      "options": [
+        "Båda kan användas ett par dagar till om de luktar och ser bra ut",
+        "Kycklingen kasseras; yoghurten kan användas om den bedöms vara bra",
+        "Båda ska kasseras, eftersom datumet är en gräns för all servering",
+        "Yoghurten kasseras, eftersom syrade produkter blir osäkra snabbast"
+      ],
+      "explanation": "Sista förbrukningsdag sätts på livsmedel som snabbt kan bli farliga, och de får inte serveras efter datumet. Bäst före är en kvalitetsgaranti: varan kan vara bra längre, och den som serverar gör bedömningen. A lockar eftersom lukt och utseende fungerar för bäst före, men bakterier som listeria och salmonella varken syns eller luktar."
+    },
+    "maltidbiblioteket-brons-15": {
+      "prompt": "Kylen håller 4 °C. Är den gravade laxen då skyddad mot bakterietillväxt?",
+      "options": [
+        "Ja, under 5 °C står bakterietillväxten i princip still tills varan värms",
+        "Ja, om laxen är saltad, eftersom saltet ensamt hindrar all tillväxt",
+        "Nej, men bara om förpackningen har öppnats och syre har kommit in",
+        "Nej, listeria kan växa långsamt i kylan, så hållbarheten måste följas"
+      ],
+      "explanation": "Listeria monocytogenes tål salt och växer även vid kylskåpstemperatur, långsamt men stadigt. Därför är gravad och kallrökt fisk riskvaror, särskilt för gravida och äldre, och hållbarheten är kort. A lockar eftersom kyla bromsar de flesta bakterier, men just listeria är undantaget."
+    },
+    "maltidbiblioteket-brons-16": {
+      "prompt": "Varför ska en bröddeg knådas länge, medan en mördeg ska bearbetas så lite som möjligt?",
+      "options": [
+        "Knådning bygger glutennätet, som ger brödet spänst men gör mördegen seg",
+        "Knådning värmer degen så att jästen vaknar, men smöret i mördegen smälter",
+        "Knådning tillför luft som brödet behöver, men som får mördegen att spricka",
+        "Knådning löser upp sockret i brödet, men i mördegen blir sockret kornigt"
+      ],
+      "explanation": "Proteinerna gliadin och glutenin i vetemjöl bildar gluten när de får vatten och bearbetas. I bröd ska nätet bli starkt och elastiskt så att det håller gasen. I mördeg ger samma nät en seg och hård kaka. B lockar eftersom smöret verkligen ska hållas kallt i en mördeg, men det förklarar inte varför brödet ska knådas länge."
+    },
+    "maltidbiblioteket-brons-17": {
+      "prompt": "Varför smakar en espresso med robusta i blandningen beskare än en med ren arabica?",
+      "options": [
+        "Robusta rostas alltid mörkare, så beskan kommer från rostningen",
+        "Robusta har ungefär dubbelt så mycket koffein och mindre socker",
+        "Robusta odlas högre upp, där kylan gör bönorna hårda och beska",
+        "Robusta mals finare, så vattnet drar ut mer av de beska ämnena"
+      ],
+      "explanation": "Robusta (Coffea canephora) har ungefär dubbelt så mycket koffein, som smakar beskt, och mindre socker och olja än arabica. Det ger en strävare och beskare kopp men en tjockare crema. C lockar eftersom odlingshöjden påverkar bönan, men det är arabica som odlas högst upp."
+    },
+    "maltidbiblioteket-brons-18": {
+      "prompt": "På vinlistan står det ”Muscadet sur lie”. Vad betyder det?",
+      "options": [
+        "Vinet har jäst i ekfat med jäst från vingården i stället för köpt jäst",
+        "Vinet har buteljerats utan filtrering, så det kan finnas fällning i flaskan",
+        "Vinet kommer från gamla stockar som växer i den kalkrika jorden vid floden",
+        "Vinet har legat kvar på jästfällningen efter jäsningen, vilket ger fyllighet"
+      ],
+      "explanation": "Sur lie betyder ”på jästfällningen”. Vinet får ligga kvar på den döda jästen över vintern, vilket ger mer textur, en brödig ton och ibland en lätt pirrighet. Muscadet är det klassiska exemplet. B lockar eftersom ett ofiltrerat vin också har haft kontakt med fällning, men sur lie beskriver lagringen före buteljering."
+    },
+    "maltidbiblioteket-brons-19": {
+      "prompt": "På fjällstationen, 1 500 meter över havet, tar pastan längre tid att koka. Varför?",
+      "options": [
+        "Luften är torrare, så mer vatten avdunstar och kastrullen svalnar av",
+        "Vattnet där har mindre mineraler och leder därför värmen sämre",
+        "Lägre lufttryck gör att vattnet kokar under 100 °C och blir svalare",
+        "Kylan utanför sänker temperaturen i kastrullen trots full platta"
+      ],
+      "explanation": "Vattnets kokpunkt beror på lufttrycket. På 1 500 meters höjd kokar det vid ungefär 95 °C, och vattnet blir inte varmare hur mycket plattan än ger. Därför tar allt som kokas längre tid. A lockar eftersom avdunstningen ökar på höjden, men den ändrar inte vattnets temperatur."
+    },
+    "maltidbiblioteket-brons-20": {
+      "prompt": "Vad är det som får en surdeg att både jäsa och bli syrlig?",
+      "options": [
+        "Ättikssyra som tillsätts i grunden och sedan binder vattnet i mjölet",
+        "Rågmjölets enzymer, som bryter ned stärkelsen till både gas och syra",
+        "Vildjäst som ger kolsyran, och mjölksyrabakterier som ger syrligheten",
+        "Bryggerijäst som blandas i mjölet och sedan förökar sig av sig själv"
+      ],
+      "explanation": "En surdeg är en kultur av vildjäst och mjölksyrabakterier. Jästen bildar koldioxid som får degen att resa sig, och bakterierna bildar mjölk- och ättiksyra som ger smak och bättre hållbarhet. B lockar eftersom mjölets enzymer verkligen bryter ned stärkelse till socker, men sockret är maten för jästen och bakterierna. Det är inte enzymerna som jäser."
+    },
+    "metodkoket-brons-11": {
+      "prompt": "Lärlingen sköljer arborioriset innan risotton. Varför stoppar du honom?",
+      "options": [
+        "Sköljningen tar bort ytstärkelsen som ska ge risotton dess krämighet",
+        "Sköljningen gör att riset suger åt sig för mycket vatten före buljongen",
+        "Sköljningen tar bort ett skyddande lager som hindrar kornen att spricka",
+        "Sköljningen spolar bort aromen, som sitter i kornets yttersta lager"
+      ],
+      "explanation": "Krämigheten i en risotto kommer från stärkelse som lossnar från kornens yta när riset rörs med varm buljong. Sköljer man bort den blir risotton lös. B lockar eftersom blött ris tar upp vatten, men det är stärkelsen och inte vätskan som avgör resultatet."
+    },
+    "metodkoket-brons-12": {
+      "prompt": "Gräddsåsen till pastan har skurit sig och ser oljig ut. Vad tar du till först?",
+      "options": [
+        "Mer smör i kalla bitar, så att fettet får något att binda sig till igen",
+        "En skvätt av pastans kokvatten, vars stärkelse binder fett och vätska",
+        "En matsked mjöl som vispas in direkt, för att reda den tunna delen",
+        "Högre värme en kort stund, så att vattnet kokar bort och såsen tjocknar"
+      ],
+      "explanation": "Pastavattnet innehåller stärkelse som har lossnat från pastan. Stärkelsen fungerar som stabilisator och hjälper fett och vätska att hålla ihop till en blank sås. A lockar eftersom kallt smör kan rädda en beurre blanc, men i en sås som redan är oljig blir det bara mer fett utan något som binder. D gör det värre."
+    },
+    "metodkoket-brons-13": {
+      "prompt": "Kalvfonden har kokat kraftigt hela förmiddagen och blivit grumlig. Vad borde ha gjorts?",
+      "options": [
+        "Benen skulle ha rostats längre, så att proteinerna stelnat före vattnet",
+        "Fonden skulle ha saltats tidigt, så att grumligheten sjunker till botten",
+        "Fonden skulle ha sjudit, för kraftig kokning blandar in fett och protein",
+        "Fonden skulle ha haft lock, så att ångan inte drar med sig smakämnena"
+      ],
+      "explanation": "När fonden kokar kraftigt slås fett och lösta proteiner sönder till små droppar och partiklar som blandas in i vätskan och gör den grumlig. Vid lätt sjudning flyter de upp och kan skummas av. A lockar eftersom rostning ger färg och smak, men en fond blir inte klar om den sedan kokar hårt."
+    },
+    "metodkoket-brons-14": {
+      "prompt": "Varför friteras pommes frites två gånger, först vid lägre och sedan vid högre värme?",
+      "options": [
+        "Första gången stelnar ytan av hettan, andra gången får den sin färg",
+        "Första gången kokas potatisen genom, andra gången blir ytan krispig",
+        "Första gången tränger fettet in, andra gången droppar det av igen",
+        "Första gången bildas ett skal av stärkelse, andra steks potatisen klar"
+      ],
+      "explanation": "Vid den första friteringen, kring 140–160 °C, kokas potatisen igenom utan att ytan hinner bli mörk. Efter en vila har ytan torkat, och vid den andra friteringen, kring 180 °C, blir den krispig. C lockar eftersom potatisen verkligen tar upp fett, men målet är tvärtom att hålla fettupptaget lågt."
+    },
+    "metodkoket-brons-15": {
+      "prompt": "Ryggbiffen ska hålla 56 °C i mitten när den skärs upp. När tar du ut den ur ugnen?",
+      "options": [
+        "Vid 56 °C, så att den ligger exakt rätt när den har vilat färdigt",
+        "Vid 60 °C, eftersom köttet svalnar några grader medan det vilar",
+        "Vid 50 °C, och sedan in igen på högsta värme strax före servering",
+        "Vid cirka 52 °C, eftersom värmen i ytan fortsätter in mot mitten"
+      ],
+      "explanation": "Ytan på en stek är varmare än mitten när den tas ut, och värmen fortsätter att vandra inåt medan steken vilar. En tjock stek kan stiga några grader i mitten. B lockar eftersom köttet svalnar till slut, men först stiger temperaturen i mitten."
+    },
+    "metodkoket-brons-16": {
+      "prompt": "Tjugo liter buljong ska kylas till i morgon. Hur gör du?",
+      "options": [
+        "Häller upp i grunda kärl och kyler snabbt i isbad före kylrummet",
+        "Låter grytan svalna med lock i köket över natten, så inget kommer in",
+        "Ställer in hela grytan varm i kylrummet direkt, så att kylan verkar",
+        "Låter grytan sjuda på svag värme till i morgon, så att den håller sig"
+      ],
+      "explanation": "En stor varm volym svalnar långsamt och blir länge kvar i temperaturer där bakterier växer snabbt. Grunda kärl och isbad förkortar den tiden. C lockar eftersom kylrummet känns säkert, men en stor gryta håller värmen i timmar och värmer dessutom upp det som står runt omkring."
+    },
+    "metodkoket-brons-17": {
+      "prompt": "De pocherade äggen flyter ut och blir trådiga. Vad gör störst skillnad?",
+      "options": [
+        "Mer salt i vattnet, så att äggvitan stelnar snabbare runt gulan",
+        "Färskare ägg, eftersom den tjocka vitan blir tunnare med tiden",
+        "Kraftigt kokande vatten, så att virveln håller ihop hela ägget",
+        "Rumsvarma ägg, så att vitan inte chockas av det varma vattnet"
+      ],
+      "explanation": "I ett färskt ägg är det mesta av vitan tjock och håller ihop runt gulan. Med tiden blir vitan tunnare och flyter ut i vattnet. Sjudande vatten är bättre än kraftig kokning, som river sönder vitan. A lockar eftersom salt och ättika kan få ytan att stelna något snabbare, men de ersätter inte ett färskt ägg."
+    },
+    "metodkoket-brons-18": {
+      "prompt": "Gösfiléns skinn fastnar i pannan och filén kröker sig. Vad gör du nästa gång?",
+      "options": [
+        "Steker på medelvärme i kall panna, så att skinnet släpper av sig självt",
+        "Mjölar hela filén noga, så att mjölet skyddar skinnet mot den heta pannan",
+        "Torkar skinnet, hettar pannan och trycker ned filén de första sekunderna",
+        "Lägger filén med köttsidan ned först, så att skinnet hinner bli varmt"
+      ],
+      "explanation": "Fukt på skinnet gör att det ångkokas i stället för att stekas, och då fastnar det. Skinnet krymper av värmen och kröker filén, och ett lätt tryck de första sekunderna håller det mot pannan. A lockar eftersom fisken är ömtålig, men i en sval panna fastnar skinnet ännu mer."
+    },
+    "metodkoket-brons-19": {
+      "prompt": "Receptet säger: blanda mjöl och vatten och låt vila 30 minuter före salt och jäst. Vad vinner du?",
+      "options": [
+        "Glutenet börjar utvecklas av sig självt, så degen blir lättare att knåda",
+        "Mjölet hinner jäsa lite på egen hand, vilket ger mer smak åt brödet",
+        "Vattnet hinner bli rumsvarmt, så att jästen trivs när den tillsätts",
+        "Mjölets enzymer bryts ned, så att brödet får en tätare och jämnare inkråm"
+      ],
+      "explanation": "Under vilan tar mjölet upp vattnet och glutenet börjar bildas utan knådning. Degen blir smidigare och behöver kortare knådning. Metoden kallas autolys och beskrevs av bagaren Raymond Calvel. B lockar eftersom vila ofta ger smak, men utan jäst sker ingen jäsning."
+    },
+    "metodkoket-brons-20": {
+      "prompt": "Du ska skära kycklingfilé och sallad till samma rätt. Hur lägger du upp arbetet?",
+      "options": [
+        "Kycklingen först, sedan sköljer du brädan i kallt vatten och tar salladen",
+        "Båda på samma bräda i följd, eftersom kycklingen ändå ska stekas igenom",
+        "Kycklingen först och sedan salladen, men med en ny kniv till salladen",
+        "Salladen först på ren bräda och kycklingen sist, eller skilda brädor"
+      ],
+      "explanation": "Salladen äts rå, så inget från den råa kycklingen får hamna på den. Ta det som inte ska upphettas först, eller använd skilda brädor och knivar. A lockar eftersom sköljning känns som rengöring, men kallt vatten tar inte bort bakterierna. B glömmer att salladen inte steks."
+    },
+    "stensota-brons-11": {
+      "prompt": "Fem viner ska gå till avsmakningsmenyn. Vilken princip för ordningen håller oftast?",
+      "options": [
+        "Från dyrt till billigt, så att gästerna minns det bästa vinet från början",
+        "Från lätt till kraftigt och från torrt till sött, så att inget slår ut nästa",
+        "Från gammalt till ungt, eftersom äldre viner tappar sin doft i glaset",
+        "Från rött till vitt, eftersom de röda vinerna behöver mest tid att andas"
+      ],
+      "explanation": "Ett kraftigt eller sött vin gör att ett lättare och torrare vin efteråt smakar tunt och surt. Därför går man oftast från lätt till kraftigt och från torrt till sött, och anpassar sedan efter rätterna. C lockar eftersom äldre viner kan vara ömtåliga i glaset, men det avgör inte ordningen."
+    },
+    "stensota-brons-12": {
+      "prompt": "Hur mycket rött vin häller du i ett stort vinglas vid bordet?",
+      "options": [
+        "Nästan fullt, så att gästen ser att restaurangen är generös med vinet",
+        "Halva glaset, eftersom det brukar motsvara restaurangens standardmått",
+        "Ungefär en tredjedel, så att det finns plats att snurra och för doften",
+        "Så lite som möjligt, så att vinet hinner bli rumsvarmt till påfyllningen"
+      ],
+      "explanation": "Ett stort glas som fylls till ungefär en tredjedel lämnar plats att snurra vinet och för doften att samlas ovanför ytan. B lockar eftersom halva glaset låter lagom, men i ett stort glas blir det för mycket för att kunna snurra och dofta."
+    },
+    "stensota-brons-13": {
+      "prompt": "Gästen säger att det strama röda vinet smakar mjukare till den salta lagrade osten. Varför?",
+      "options": [
+        "Saltet dämpar upplevelsen av beska och strävhet i vinet",
+        "Saltet löser upp tanninerna i vinet, så att de faller ur",
+        "Osten är söt och täcker vinets syra, som en dessert gör",
+        "Saltet höjer alkoholen i vinet, så att det känns fylligare"
+      ],
+      "explanation": "Salt dämpar hur vi uppfattar beska, och ett strävt vin upplevs därför mjukare till salt mat. Fettet i osten bidrar också. B lockar eftersom det låter kemiskt rimligt, men tanninerna finns kvar i vinet. Det är upplevelsen i munnen som ändras."
+    },
+    "stensota-brons-14": {
+      "prompt": "Förrätten har mycket citron och vinäger. Vad behöver vinet till den?",
+      "options": [
+        "Mycket fruktsötma, som balanserar syran i rätten och gör den mjukare",
+        "Mycket ek och fyllighet, så att vinet står emot den skarpa rätten",
+        "Låg syra, så att munnen inte får syra från två håll på samma gång",
+        "Minst lika hög syra som rätten, annars smakar vinet platt och tunt"
+      ],
+      "explanation": "Syra i maten gör att vinet upplevs mindre syrligt. Har vinet lägre syra än rätten smakar det platt och tunt. C lockar eftersom det känns logiskt att undvika dubbel syra, men det är just ett syrligt vin som håller."
+    },
+    "stensota-brons-15": {
+      "prompt": "Varför håller boxvinet i veckor efter att det öppnats, när en öppnad flaska bara klarar några dagar?",
+      "options": [
+        "Påsen dras ihop när vinet tappas, så att luft inte kommer åt vinet",
+        "Boxvinet har mer svavel tillsatt, eftersom det säljs i stor volym",
+        "Boxvinet är pastöriserat före tappningen och kan inte bli dåligt",
+        "Kartongen stänger ute ljuset, som är det som får vin att oxidera"
+      ],
+      "explanation": "Vinet ligger i en plastpåse med kran. När vinet tappas drar påsen ihop sig, luft kommer inte in och vinet oxiderar långsamt. I en öppnad flaska ersätts vinet av luft. D lockar eftersom ljus verkligen skadar vin, men det är syret som oxiderar det."
+    },
+    "stensota-brons-16": {
+      "prompt": "Ett ungt rött vin doftar tändsticka och gummi när det öppnas. Gästen undrar om det är fel. Vad gör du?",
+      "options": [
+        "Byter flaskan genast, eftersom doften visar att vinet är korkat",
+        "Dekanterar och ger vinet luft, eftersom doften ofta försvinner",
+        "Kyler vinet ett par grader, eftersom doften kommer av för hög värme",
+        "Förklarar att det är vinets stil och att doften kommer att stanna"
+      ],
+      "explanation": "Doft av tändsticka, gummi eller ruttna ägg kommer ofta av reduktion: svavelföreningar från jäsningen i ett vin som har varit utan syre. Luft får ofta de lättare föreningarna att försvinna. A lockar eftersom doften är avvikande, men korkdefekt luktar fuktig källare och inte tändsticka."
+    },
+    "stensota-brons-17": {
+      "prompt": "Den mörka alen smakar nästan ingenting i kväll. Den kom direkt ur kylen. Vad är fel?",
+      "options": [
+        "Den har stått öppnad för länge och tappat sin kolsyra och smak",
+        "Glaset var för varmt, så att skummet tog med sig aromen ut ur glaset",
+        "Mörk ale ska alltid serveras iskall, så det är ölets egen stil",
+        "Den är för kall, så aromerna stängs inne och maltsmaken försvinner"
+      ],
+      "explanation": "Låg temperatur dämpar doft och smak. Ljus lager serveras kall, men mörka och kraftiga aler kommer fram först några grader varmare. A lockar eftersom en avslagen öl smakar mindre, men den här kom direkt ur kylen."
+    },
+    "stensota-brons-18": {
+      "prompt": "Champagnen till ett oväntat firande är rumsvarm. Hur kyler du den snabbast?",
+      "options": [
+        "Lägger den i frysen, eftersom kylan där är lägst av alla alternativ",
+        "Ställer den i en hink med bara is, så att kylan inte späds ut av vatten",
+        "Is, vatten och en näve salt i hinken, och vrider flaskan då och då",
+        "Sveper in den i en blöt handduk och ställer den i kylskåpet en stund"
+      ],
+      "explanation": "Isvatten har kontakt med hela flaskans yta, och salt sänker temperaturen under noll. Det kyler betydligt snabbare än is ensam, där flaskan bara rör vid några isbitar, och snabbare än luften i en frys. B lockar eftersom is känns kallast, men luften mellan isbitarna isolerar."
+    },
+    "stensota-brons-19": {
+      "prompt": "Espresson rinner ut på tio sekunder och smakar surt och tunt. Vad justerar du?",
+      "options": [
+        "Malningen till finare, så att vattnet tar längre tid genom kaffet",
+        "Vattnet till kallare, så att de sura ämnena inte dras ut ur kaffet",
+        "Kaffet till en mörkare rostning, eftersom ljus rost alltid blir sur",
+        "Mindre kaffe i korgen, så att vattnet får plats att röra sig fritt"
+      ],
+      "explanation": "Rinner espresson för snabbt hinner vattnet inte dra ut socker och aromer, och den smakar surt och tunt. Finare malning bromsar flödet, och man siktar ofta på 25–30 sekunder. B lockar eftersom temperaturen påverkar, men kallare vatten drar ut ännu mindre och gör kaffet surare."
+    },
+    "stensota-brons-20": {
+      "prompt": "Vinet jag valde har skruvkork. Betyder det att det är ett billigt vin?",
+      "options": [
+        "Ja, skruvkork används för vin som ska drickas inom några månader",
+        "Nej, skruvkork är vanligt för kvalitetsvin och ger ingen korkdefekt",
+        "Ja, eftersom vin med skruvkork inte kan lagras alls utan att oxidera",
+        "Nej, men vinet måste dekanteras eftersom skruvkorken stänger in det"
+      ],
+      "explanation": "I Nya Zeeland och Australien har de flesta viner skruvkork, även dyra. Skruvkorken ger ingen korkdefekt och släpper in mycket lite syre, vilket bevarar fräschören. D lockar eftersom vin med skruvkork ibland kan ha reduktiva toner, men det betyder inte att allt måste dekanteras."
+    },
+    "kalastorget-brons-11": {
+      "prompt": "Jag har celiaki. Är pommes fritesen glutenfria?",
+      "options": [
+        "Ja, potatis innehåller inget gluten, så de är helt säkra för dig",
+        "Ja, om du tar dem utan sås, eftersom glutenet finns i majonnäsen",
+        "Det beror på. Fritösen delas med panerad fisk, så jag kollar med köket",
+        "Nej, och därför kan vi tyvärr inte servera dig något från vårt kök"
+      ],
+      "explanation": "Potatisen är glutenfri, men oljan i en delad fritös tar upp gluten från paneringen, och för den som har celiaki räcker små mängder. Rätt hantering är att säga som det är och se vad köket kan göra i stället. A lockar eftersom det stämmer för råvaran, men inte för tillagningen. D stänger dörren i onödan."
+    },
+    "kalastorget-brons-12": {
+      "prompt": "Leverantören har bytt till billigare utländsk kyckling. Menyn säger ”svensk kyckling”. Vad gör ni?",
+      "options": [
+        "Låter menyn stå tills nästa tryck, eftersom gästen inte märker någon skillnad",
+        "Ändrar texten i dag, eller tackar nej om ursprunget är en del av rätten",
+        "Behåller texten men säger till servisen att svara ärligt om någon frågar",
+        "Skriver ”nordisk kyckling”, eftersom det täcker båda leverantörerna"
+      ],
+      "explanation": "Uppgifter om ursprung får inte vilseleda gästen. Står det svensk kyckling på menyn ska det vara svensk kyckling. Är ursprunget en del av det ni säljer kan bytet kosta mer i förtroende än det sparar. C lockar eftersom den låter ärlig, men den lägger ansvaret på gästen att fråga."
+    },
+    "kalastorget-brons-13": {
+      "prompt": "En kock kommer till kvällspasset och luktar alkohol. Det är fullbokat. Vad gör du?",
+      "options": [
+        "Tar honom avsides, tar bort honom från kniv och spis och följer upp i morgon",
+        "Låter honom jobba på en lugnare station, eftersom laget behövs i kväll",
+        "Säger till honom inför laget, så att alla förstår att det inte är okej",
+        "Låtsas inte märka något och tar upp saken om det skulle hända igen"
+      ],
+      "explanation": "Säkerheten i köket går först, både för honom och för de andra. Att tala med honom i enrum skyddar hans värdighet, och samtalet dagen efter är där det verkliga problemet kan komma fram. B lockar eftersom kvällen måste fungera, men knivar och het olja finns på alla stationer. C skämmer ut honom."
+    },
+    "kalastorget-brons-14": {
+      "prompt": "En gäst skriver en hård recension på nätet. Hälften stämmer, resten är fel. Hur svarar ni?",
+      "options": [
+        "Rättar varje sakfel punkt för punkt, så att andra läsare får veta sanningen",
+        "Tackar, tar till er det som stämmer, rättar lugnt ett fel och bjuder in igen",
+        "Svarar inte alls, eftersom ett svar bara ger recensionen mer uppmärksamhet",
+        "Ber gästen ta bort recensionen mot att ni bjuder på middag nästa gång"
+      ],
+      "explanation": "Svaret läses av alla framtida gäster, inte bara av den som skrev. Ett lugnt svar som erkänner det som stämmer visar att ni lyssnar, och ett sakligt rättat fel räcker. A lockar eftersom sanningen ska fram, men en lista med rättelser läses som försvar. D är att köpa bort kritik."
+    },
+    "kalastorget-brons-15": {
+      "prompt": "Ett barn skriker vid bord fem. Paret vid bord sex suckar högt och tittar mot dig. Vad gör du?",
+      "options": [
+        "Ber familjen gå ut med barnet en stund, så att de andra får lugn",
+        "Gör ingenting, eftersom barn hör till och andra får tåla lite ljud",
+        "Bjuder paret på ett glas vin och lovar att familjen snart ska gå",
+        "Erbjuder paret ett annat bord och ger barnet något att pyssla med"
+      ],
+      "explanation": "Båda borden är dina gäster. Att ge paret en väg ut och familjen något som hjälper barnet löser situationen utan att någon pekas ut. A lockar eftersom det ger lugn snabbt, men det skämmer ut familjen inför hela rummet. C lovar något du inte kan hålla."
+    },
+    "kalastorget-brons-16": {
+      "prompt": "Varje kväll slängs nästan en tredjedel av brödet som ställs fram. Vad gör ni?",
+      "options": [
+        "Bakar mindre bröd och tar slut tidigt, även om någon gäst blir utan",
+        "Mäter vad som går åt, minskar korgen och erbjuder påfyllning vid behov",
+        "Slutar servera bröd helt, eftersom det ändå inte ingår i något pris",
+        "Ger det överblivna brödet till personalen, så att inget behöver slängas"
+      ],
+      "explanation": "Att mäta först ger svar på hur mycket som faktiskt behövs. En mindre korg med påfyllning minskar svinnet utan att någon blir utan, sparar pengar och råvaror och känns som uppmärksam service. D lockar eftersom inget slängs, men det löser inte att för mycket bakas och ställs fram, och bröd som har stått på ett gästbord ska inte serveras igen."
+    },
+    "kalastorget-brons-17": {
+      "prompt": "Ägaren vill ha en servitör mindre på lördagar för att spara. Bokningarna växer. Vad gör du?",
+      "options": [
+        "Visar bokningarna och föreslår att bemanningen följer antalet gäster",
+        "Säger ja, eftersom ägaren bestämmer och laget får springa lite fortare",
+        "Säger nej, eftersom ett mindre lag alltid ger sämre service och klagomål",
+        "Går med på det men tar själv servitörens pass utan att säga något"
+      ],
+      "explanation": "Ägaren har rätt att vilja spara, och du har kunskapen om vad lördagen kräver. Att visa underlaget och föreslå en bemanning som följer bokningarna väger ekonomin mot personalens arbetsmiljö och gästernas upplevelse. D lockar eftersom kvällen räddas, men det gömmer problemet och tär på dig."
+    },
+    "kalastorget-brons-18": {
+      "prompt": "Välj något gott vin åt oss, vad som helst som du själv gillar!",
+      "options": [
+        "Väljer listans dyraste vin, eftersom de bad om det du tycker är bäst",
+        "Väljer det billigaste, så att ingen vid bordet blir obekväm av priset",
+        "Föreslår två eller tre viner i olika prisnivåer och pekar på listan",
+        "Frågar högt vid bordet hur mycket de är beredda att lägga på vinet"
+      ],
+      "explanation": "Genom att föreslå några viner och diskret peka på priserna i listan kan gästen välja nivå utan att säga en summa inför sällskapet. A lockar eftersom de bad om ditt val, men den som betalar kan få en obehaglig överraskning. D gör det obekvämt för alla."
+    },
+    "kalastorget-brons-19": {
+      "prompt": "Köket vill ha del av dricksen. Salen tycker att den är deras. Hur löser ni det?",
+      "options": [
+        "Salen behåller dricksen, eftersom det är de som möter gästerna varje kväll",
+        "Köket får det mesta, eftersom maten är skälet till att gästerna kommer",
+        "Ni kommer överens om en öppen fördelning som alla har fått säga sitt om",
+        "Chefen fördelar dricksen efter eget omdöme varje kväll utan att redovisa"
+      ],
+      "explanation": "Dricksen är gästens tack till hela laget. En fördelning som är öppen och som alla har varit med och format skapar förtroende, även om ingen får precis det den ville. A lockar eftersom salen får dricksen i handen, men köket gör halva kvällen. D bygger misstro."
+    },
+    "kalastorget-brons-20": {
+      "prompt": "En stamgäst lägger handen på min rygg och kommenterar mitt utseende varje gång han är här. Vad gör vi?",
+      "options": [
+        "Du undviker hans bord, så att du slipper honom utan att göra en scen",
+        "Vi låter det vara, eftersom han är en av restaurangens bästa gäster",
+        "Du ber honom själv sluta nästa gång, eftersom det är du som har problemet",
+        "Jag tar det med honom, och fortsätter det får han inte komma tillbaka"
+      ],
+      "explanation": "Arbetsgivaren har ansvar för att stoppa sexuella trakasserier, även när det är en gäst som står för dem. Det är chefen som ska ta samtalet, inte den som utsätts. A lockar eftersom det skyddar i stunden, men det låter beteendet fortsätta och flyttar problemet till en kollega."
+    },
+    "somm-v2": {
+      "prompt": "En gäst på Herrgårdsköket beställer en fyllig Alsace Riesling till sin foie gras. Din kollega ifrågasätter valet — 'Riesling och foie gras? Det kan inte fungera.' Vilket vetenskapligt resonemang försvarar kombinationen bäst?",
+      "options": [
+        "Rieslings höga syra skär igenom foie gras' fetma och rensar gommen — palate cleansing — medan en eventuell restsötma balanserar leversmaken",
+        "Rieslings petrolnyanser kompletterar leveraromen direkt",
+        "Foie gras är alltid bättre med rött vin oavsett region",
+        "Rieslings höga alkohol balanserar fettets tyngd"
+      ],
+      "explanation": "Palate cleansing: hög syra skär igenom fett och återställer gommens känslighet. Restsötma i en demi-sec Riesling balanserar dessutom leversmakens intensitet. Harringtons pyramid: grundsmaknivån (syra vs fett) löses innan man adresserar flavours."
+    },
+    "somm-v3": {
+      "prompt": "Du är på en vinmässa och ska prova igenom 80 viner på en dag. Du börjar med lätta vita och avslutar med kraftiga röda. Halvvägs in märker du att din gom inte längre reagerar lika distinkt. Vad är den primära fysiologiska orsaken till att bedömningsförmågan försämras under en lång provningssession?",
+      "options": [
+        "Rumstemperaturen stiger och påverkar vinets flyktiga ämnen negativt",
+        "Hunger påverkar hjärnans signalsubstanser",
+        "Du glömmer de första vinerna",
+        "Alkohol, tanniner och hög smakintensitet tröttar ut smakreceptorerna — palate fatigue — vilket gör att distinktioner suddas ut"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) beskriver detta precist ur sin yrkesvardag: alkoholen bedövar, tanninsträvheten sitter kvar, och smakintensiteten från kraftiga viner gör det svårt att ställa om gommen till subtila viner. Lösningen är vatten, neutrala livsmedel och rätt provningsordning."
+    },
+    "somm-v5": {
+      "prompt": "Nocturne ska bygga en ny vinlista med fokus på hållbarhet. Du ska argumentera inför ägaren varför biodynamisk odling (Demeter) är ett starkare val än vanlig ekologisk certifiering. Vilket argument är vetenskapligt mest välgrundat?",
+      "options": [
+        "Biodynamisk odling producerar alltid bättre vin",
+        "Biodynamisk odling (Demeter) behandlar vingården som ett slutet ekosystem med biologisk mångfald, utan syntetiska insatser — ger ekologisk resiliens och trovärdighet utöver det som ekocertifiering kräver",
+        "Demeter-certifiering är billigare än ekocertifiering",
+        "Biodynamisk odling eliminerar all risk för klimatpåverkan"
+      ],
+      "explanation": "Demeter kräver att hela gården ses som ett levande system med biologisk mångfald och månkalender-anpassad odling. Det går längre än EU:s ekologiska certifiering som tillåter vissa insatser. För en hållbarhetsprofil ger Demeter starkast argumentation gentemot gäster och revisorer."
+    },
+    "somm-v6": {
+      "prompt": "En gäst på Ekbacken frågar varför ett vin som luktar körsbär på flaskan börjar smaka av smör och rostat bröd när det väl är i munnen. Vad är den vetenskapliga förklaringen till skillnaden mellan retronasal och orthonasal arom?",
+      "options": [
+        "Orthonasal olfaktion är lukten via näsan utifrån — retronasal olfaktion är aromerna som stiger upp via svalget under tuggning och utgör vad vi kallar 'smak' till upp emot 80%",
+        "Muntemperaturen bryter ned körsbärsaromer till smörföreningar",
+        "Gästens smakminne är defekt",
+        "Glasets form förändrar aromerna kemiskt"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) betonar retronasal olfaktion som central för vinprovarens arbete — 'det som vi kallar smak är till stor del en luktupplevelse bakvägen'. Dryckeskombinering handlar i hög grad om att harmonisera just dessa retronasala aromer mellan mat och vin."
+    },
+    "somm-v7": {
+      "prompt": "Du håller en utbildning för personalen på Järnvägshotellet. Du ska förklara Harringtons Food & Beverage Pyramid och varför man alltid börjar med grundsmaker. Varför är Harringtons hierarki (grundsmaker → textur → flavours) pedagogiskt och praktiskt riktig?",
+      "options": [
+        "Varje nivå måste vara i harmoni innan nästa adresseras: om grundsmaknivån är i konflikt (t.ex. hög syra mot sött) kan ingen mängd smaklig likhet på flavour-nivå rädda kombinationen",
+        "Pyramiden gäller bara vita viner",
+        "Grundsmaker är lättast att förstå för nybörjare, utan annan praktisk relevans",
+        "Flavours är de viktigaste och bör alltid adresseras först"
+      ],
+      "explanation": "Harringtons pyramid är en processhierarki, inte bara en taxonomi. Om grundsmakbalansen misslyckas — t.ex. ett torrt tanninrikt vin till en söt sås — störs upplevelsen på nivå ett och inga aromer kan rädda kombinationen. Metodisk provning börjar alltid i botten av pyramiden."
+    },
+    "somm-h2": {
+      "prompt": "En stamgäst på Bryggan tar med en flaska Chambolle-Musigny 2005 (Premier Cru, 20 år gammal). Han vill att du ska hantera den professionellt. Vad är rätt hantering av en gammal fin Bourgogne?",
+      "options": [
+        "Dekanteras i minst 2 timmar för maximal syresättning",
+        "Låt flaskan stå upprätt ett dygn, svalt. Öppna sedan och servera direkt — gammal fin Bourgogne är känslig och kollapsar vid lång dekantering",
+        "Serveras direkt ur källartemperatur (10°C)",
+        "Skakas lätt för att väcka sedimentet"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) beskriver hur erfarenhetsbaserat omdöme — förtrogenhetskunskapen — avgör dessa beslut. Gammal fin Bourgogne har en delikat struktur som riskerar att kollapsa vid för lång exponering mot syre. Sediment avskiljs med lätt dekantering men exponering minimeras. Rätt temperatur: 14–16°C."
+    },
+    "somm-h4": {
+      "prompt": "Du bygger en avsmakningsmeny med sju rätter på Qvarnen och ska presentera sju viner. En kollega föreslår att starta med en kraftig Amarone för att 'imponera direkt'. Varför är det fel att starta med ett kraftigt vin och vad är korrekt ordning?",
+      "options": [
+        "Ordningen spelar ingen roll om vinerna är av hög kvalitet",
+        "Starta alltid med rött för att imponera",
+        "Det är inte fel — börja alltid med det dyraste",
+        "Kraftiga viner tröttar ut gommen tidigt — korrekt ordning är Mousserande → Lätta vita → Fylliga vita → Lätta röda → Fylliga röda → Dessertviner, torrt → sött, lätt → fylligt"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) beskriver ur egen mässerfarenhet hur gommen tröttnar och hur en fel ordning gör att subtila viner upplevs platta efter kraftiga. Progressionsprincipen är ett av hantverkets grundläggande verktyg — Mousserande öppnar gommen, dessertviner avslutar utan att söta igen den."
+    },
+    "somm-h5": {
+      "prompt": "En av Nocturnes bäst säljande viner är ett naturvin som klarnas med äggvita. En ny stamgäst berättar diskret att hennes son är allergisk mot ägg. Vad gör du och vad borde du redan ha gjort?",
+      "options": [
+        "Ta bort vinet från menyn tills vidare",
+        "Servera vinet — en liten mängd äggvita är inga problem",
+        "Informera gästen om att vinet innehåller äggvita och erbjud ett alternativ utan djurbaserade klarningsmedel — proaktiv kommunikation är sommelierlagets ansvar, inte producentens",
+        "Säg att alla naturviner är veganska och servera"
+      ],
+      "explanation": "Social hållbarhet kräver inkludering och proaktiv kommunikation. Crichton-Fock (tidigare Herdenstam) betonar att sommelierens yrkeskunnande inbegriper att känna sina produkter in i minsta detalj. Att kommunicera allergener är både lagkrav och professionell etik — och skapar förtroende hos gästerna."
+    },
+    "somm-h6": {
+      "prompt": "Lärkan vill minska sin vinlistas klimatavtryck med 40% inom ett år utan att kompromissa med kvaliteten. Du presenterar en plan för ägaren. Vilket konkret åtgärdspaket ger störst ekologisk effekt?",
+      "options": [
+        "Byta alla korkar till skruv och servera vin kallare",
+        "Prioritera lokala och nordiska producenter + introducera bag-in-box för husviner (70% lägre CO₂ per liter vs glasflaska) + dokumentera hela listans klimatavtryck",
+        "Ta bort alla importerade viner och servera bara svensk cider",
+        "Minska portionsstorlekarna med 20%"
+      ],
+      "explanation": "Transport och förpackning dominerar vinets klimatavtryck. Lokala producenter eliminerar långa transportkedjor. Bag-in-box ger dramatiskt lägre förpackningsavtryck per liter. Dokumentation möjliggör dessutom gästkommunikation om klimatval — en social och ekologisk vinst i ett."
+    },
+    "somm-e1": {
+      "prompt": "Ekbacken ska ta emot en känd matskribent för en utvärdering. Du funderar på hur du kan skapa en minnesvärd upplevelse utan att byta ut en enda rätt på menyn. Vilket tillvägagångssätt är mest i linje med det dubbla greppet och atmosfärens påverkan, så som Crichton-Fock (tidigare Herdenstam) beskriver dem?",
+      "options": [
+        "Anpassa rummets belysning, musikval och serveringstempo till vinernas karaktär — och berätta aktivt om varje vins ursprung, odlarens filosofi och årgångens karaktär",
+        "Byt till dyrare viner för recensentens skull",
+        "Låt recensenten välja allt själv utan guidning",
+        "Sänk priset den kvällen för att imponera"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam): 'Det som sker, handlandets kunskap, är det viktiga.' Crichton-Fock visar att rummets alla sinnesintryck samverkar och skapar en stämningsbas. Crossmodal correspondence (Spence) bekräftar att ljus och musik konkret förändrar smakupplevelsen. Gestaltningen handlar om att orkestrera hela miljön."
+    },
+    "somm-e2": {
+      "prompt": "En stammis på Bryggan beställer alltid 'det bästa rödvinet'. Idag avslöjar han att han fyller 60 år. Du har tre alternativ: Barolo 2015, Châteauneuf-du-Pape 2018, och Pinot Noir från Bourgogne 2010. Vad är det estetiskt gestaltande beslutet — och hur fattar du det?",
+      "options": [
+        "Servera det vin som du personligen föredrar",
+        "Låt gästen välja bland de tre utan guidning",
+        "Välj det dyraste automatiskt — det är alltid säkrast",
+        "Fråga diskret om gästen har en koppling till en region, ett minne eller ett livsögonblick — och välj sedan det vin vars historia bäst resonerar med hans berättelse"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) visar att estetisk gestaltning börjar med lyssning och situationsläsning. Expectation priming: när gästen förstår berättelsen bakom vinet aktiveras fler kognitiva lager och upplevelsen djupnar. Personalisering överstiger alltid prisets signalvärde."
+    },
+    "somm-e3": {
+      "prompt": "Du ska skriva menytexterna för en ny avsmakningsmeny på Herrgårdsköket. Din kollega föreslår korta neutrala beskrivningar: 'Riesling, Mosel, 2019'. Varför är Crichton-Focks (tidigare Herdenstam) kunskap om expectation priming relevant här — och hur skriver du bättre menytexten?",
+      "options": [
+        "Menytexten påverkar inte smakupplevelsen",
+        "Neutrala beskrivningar är alltid bäst — gästerna vill inte bli påverkade",
+        "Menytexten privar gästens upplevelse innan första klunken — en text som väcker en bild, ett minne eller en känsla förändrar bokstavligen hur gästen smakar vinet. Skriv: 'Riesling från Mosel — bergig mineralitet, citrusblomstersyrlig friskhet, en doft av skiffersten efter regn'",
+        "Längre texter är alltid sämre — håll det kort"
+      ],
+      "explanation": "Expectation priming är vetenskapligt belagd: studier visar att en välskriven menytext aktiverar förväntningar som konkret förändrar hur gästen upplever smaken. Crichton-Fock (tidigare Herdenstam): 'I naturvetenskapen mäter vi det som är. I gestaltningen skapar vi det som blir.' Menytexten är ett gestaltande verktyg."
+    },
+    "somm-e4": {
+      "prompt": "Du håller en terroir-middag på Viken med fokus på Loire Valley. En av gästerna, en professor i kulturgeografi, frågar hur du kan förmedla känslan av floden och kalkstenen utan att gästen befinner sig där. Vilket svar bäst illustrerar Crichton-Focks (tidigare Herdenstam) gestaltande grepp?",
+      "options": [
+        "Det är omöjligt — terroir kan bara upplevas på plats",
+        "Berätta odlarens historia, lägg fram en bit kalksten på bordet, visa en bild av flodlandskapet, och låt doften av mineralitet i vinet bära berättelsen — analogier och sinnesintryck skapar gemensam förståelse utan att gästen behöver vara på plats",
+        "Servera bara viner med starka egenskaper och hoppas att gästen förstår",
+        "Förklara terroir med kemiska termer"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam): 'Kopplingen till verkligheten blir viktig, och insikten att det inte finns en verklighet utan flera ännu viktigare.' Analogier, sinnesintryck och berättelser skapar intransitiv förståelse — gästen smakar med hela sin kulturella förståelse. Det är estetisk gestaltning i praktiken."
+    },
+    "somm-e5": {
+      "prompt": "Nocturne ska lansera en alkoholfri parningsmeny. En kollega är skeptisk: 'Ingen riktig sommelier ägnar tid åt alkoholfritt — det är inte prestige nog.' Hur bemöter du argumentet ur ett hållbarhets- och gestaltningsperspektiv?",
+      "options": [
+        "Alkoholfria alternativ med samma omsorg, berättelse och presentation som vinmenyn är ett uttryck för social hållbarhet och inkludering — och ett växande affärssegment. En sommelier som inte behärskar alkoholfri parning behärskar inte hela sitt hantverk",
+        "Erbjud bara alkoholfritt om gästen frågar specifikt",
+        "Alkoholfritt är alltid underlägset och bör minimeras",
+        "Kollegan har rätt — prioritera vinmenyn"
+      ],
+      "explanation": "Social hållbarhet innebär att alla gäster är välkomna oavsett val. Crichton-Fock (tidigare Herdenstam) visar att gestaltningskunskapen handlar om att skapa en upplevelse för gästen — inte om den egna prestigen. En alkoholfri parningsmeny med samma berättelse och presentation är fullt värdig sommelierens hantverk."
+    },
+    "somm-e6": {
+      "prompt": "Under en avsmakningsmeny på Ekbacken spelar du musik som du valt ut. En gäst kommenterar att det tredje vinet, en kraftig Syrah, verkar 'sötare och rundare' nu än vid förprovningen i kväll — du spelade då tyngre jazzmusik, nu spelar du lättare stråkkvartett. Vilket fenomen förklarar gästens upplevelse och vad lär det oss om sommelierens roll?",
+      "options": [
+        "Temperaturen i lokalen har förändrat vinets egenskaper",
+        "Gästen har druckit för mycket och bedömer felaktigt",
+        "Gästen har fel — vinet förändras inte av musik",
+        "Crossmodal correspondence (Spence): hög, ljus musik framhäver upplevd sötma och elegans; tyngre musik framhäver bitterhet och strävhet. Sommelieren som orkestrerar miljön är en del av smakupplevelsen"
+      ],
+      "explanation": "Spences forskning (Oxford) är vetenskapligt belagd: ljud, ljus och miljö förändrar bokstavligen smakperceptionen. Crichton-Fock (tidigare Herdenstam): alla sinnesintryck i matsalen samverkar. Sommelieren som medvetet orkestrerar miljön utövar estetisk gestaltningskunskap på sin högsta nivå."
+    },
+    "somm-v8": {
+      "prompt": "En gäst på Qvarnen undrar varför hennes favorit-Sauvignon Blanc smakar 'plattare' när hon dricker det till sin gräddsås jämfört med ostron. Vad är den vetenskapliga förklaringen?",
+      "options": [
+        "Sauvignon Blanc passar aldrig till gräddsåser",
+        "Gräddsåsens höga fetthalt och sötma dämpar Sauvignon Blancs syra och aromer — syrliga viner upplevs tunnare mot fett eftersom fettet 'tar' syran. Ostron förstärker istället vinets mineralitet och fräschör",
+        "Gästen har fel — vinet smakar likadant oavsett mat",
+        "Grädden koagulerar vinets proteiner kemiskt"
+      ],
+      "explanation": "Grundsmakinteraktion: syra mot fett ger ett komplext samspel där fettet dämpar syrans skärpa — men om fetthalten är för hög upplevs vinet tunnare. Ostronens mineralitet och sälta kompletterar och förstärker istället vinets egna egenskaper. Harringtons pyramid, grundsmaknivå."
+    },
+    "somm-e7": {
+      "prompt": "En ensam gäst sitter tyst vid Vikens fönsterbord med utsikt mot sjön. Hon ser ledsen ut och beställer 'ett glas vitt vin — valfritt'. Du märker hennes humör. Vad gör du — och hur använder du sommelierens gestaltande kompetens i denna situation?",
+      "options": [
+        "Väljer ett vin med en berättelse som matchar stunden — kanske ett mineraliskt naturvin från en liten producent vid havet — och presenterar det kort med ett enkelt berättande: 'Det här är från en familj som odlat vid Atlantkusten i tre generationer. Något lugnt och rent.' Läser av om hon vill ha mer kontakt",
+        "Frågar ingående om hennes kvälls- och livssituation",
+        "Erbjuder det dyraste vinet för att kompensera",
+        "Häller upp närmaste öppna flaska och lämnar henne i fred"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) visar att sommelier-hantverket inbegriper situationsläsning och social förmåga. Det gestaltande greppet handlar om att skapa en upplevelse som möter gästen där hon är. En kort berättelse med rätt ton är ett estetiskt val — inte bara en produktpresentation."
+    },
+    "somm-dg1": {
+      "prompt": "Du leder en Double-Grip Analysis-session med ditt sommelierlag inför en avsmakningsmeny på Ekbacken. Du delar ut papper och ber alla prova en Bourgogne tyst — utan WSET-protokollet. Första frågan du ställer är inte 'Vad hittar ni i glaset?' Vilken är den korrekta inledningsfrågan i den analogiska provningen enligt Double-Grip Analysis? (Crichton-Fock, tidigare Herdenstam, & Spence, 2024)",
+      "options": [
+        "'Vilken druvsort är detta troligen?'",
+        "'Beskriv doftprofilen med WSET-terminologi'",
+        "'Identifiera syrans intensitet på en skala 1–9'",
+        "'Vad väcks i er när era sinnen möter vinet?' — autobiografiskt flöde, utan analytiskt filter"
+      ],
+      "explanation": "Double-Grip Analysis har två parallella provningar: analytisk (deduktiv — vad hittar jag i glaset?) och analogisk (induktiv — vad väcks i mig?). Den analogiska startar med autobiografisk provning där personliga luktminnen och associationer flödar fritt utan a priori-mallar. Grupper i studien nådde 8 gemensamma attribut i båda kategorierna och skapade analogviner som fick högre betyg än kommersiella motsvarigheter."
+    },
+    "somm-dg2": {
+      "prompt": "Under ett dialogseminarium (Crichton-Fock, tidigare Herdenstam, et al., 2018) delar en sommelier sin autobiografiska provning: 'Det är sommar, högt gräs, min mormors trädgård, jordgubbskakan har stått för länge i solen...' En kollega avbryter: 'Det där är inte en vinbeskrivning — det är en saga.' Varför är kollegans invändning fel ur ett Phronesis-perspektiv?",
+      "options": [
+        "Autobiografiska beskrivningar är bara pedagogiska övningar, inte professionella verktyg",
+        "Kollegan har rätt — vinbeskrivningar ska vara objektiva och analytiska",
+        "Analogier och autobiografiska minnen är kunskapsbärare med lägre mätbarhet men hög förståelsekraft — de fångar helhetskaraktären som isolerade analytiska attribut inte kan",
+        "Beskrivningen är användbar bara om sommelier och gäst delar exakt kulturell bakgrund"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam, 2011, 2018, 2020): analogier och autobiografiska berättelser är legitima kunskapsbärare — de har 'lägre mätbarhet men hög förståelsekraft' och fångar vinets gestalt. 'Breaking the Silence' (2020) visar att analogisk träning faktiskt ökar konsistensen i bedömningar och utökar det gemensamma vokabuläret från 3 till 8 kategorier."
+    },
+    "somm-cc1": {
+      "prompt": "Crichton-Fock (tidigare Herdenstam), Spence & Pettersson (2023, Frontiers in Psychology) genomförde en studie med 329 vinkonsumenter om crossmodal kommunikation. Laget på Nocturne diskuterar hur ni kan använda resultaten i er gästkommunikation. Vilket fynd är viktigast från studien för en sommelier som vill kommunicera sitt sortiment mer effektivt?",
+      "options": [
+        "Konsumenterna föredrar uteslutande analytisk terminologi — druvsorter och syranivåer",
+        "Visuell kommunikation via former och färger rankades högst (54%) och 91% var positiva till vin baserat enbart på sensorisk information — konsumenter är mer öppna för crossmodal kommunikation än branschen antar",
+        "Auditiv kommunikation (musik, ljud) var den mest populära alternativa kommunikationsformen",
+        "Konsumenterna vill inte ha alternativ kommunikation — pris och ursprung räcker"
+      ],
+      "explanation": "Crichton-Fock (tidigare Herdenstam) et al. (2023): 91% var positiva till att köpa vin baserat enbart på sensorisk information. Former och färger (54%), smak (45%) och doft (38%) dominerade. En sommelier som använder crossmodal kommunikation — former, analogier, berättande — möter bättre konsumenternas faktiska preferenser och kan minska svinnet av viner med okonventionell profil."
+    },
+    "somm-bs1": {
+      "prompt": "I 'Breaking the Silence' (Crichton-Fock, tidigare Herdenstam, et al., 2020) genomfördes dialogseminarier med klassisk litteratur — Proust, Faulkner, Woolf, Joyce — för att stimulera analogiskt tänkande hos sommelierer. Din kollega frågar varför man använder skönlitteratur i vinprovningsutbildning. Vad var det vetenskapliga skälet till att använda modernistiska litteraturutdrag i träningen?",
+      "options": [
+        "Modernistiska texter stimulerar analogiskt och associativt tänkande — de inspirerar till att fånga helheten och progressionen av en upplevelse snarare än att analysera delar, vilket är exakt vad Phronesis-kompetensen kräver vid provning",
+        "Litteraturen distraherade sommeliererna från teknisk terminologi vilket var oönskat",
+        "Det var en slumpmässig metod utan specifikt pedagogiskt syfte",
+        "Litteraturen lärde sommeliererna ny vinvokabulär direkt"
+      ],
+      "explanation": "Crichton-Fock et al. (tidigare Herdenstam, 2020): Proust, Faulkner, Woolf och Joyce valdes för sin avant-garde-experimentalism och förmåga att fånga sensorisk progression, gestalt och dynamik. Resultaten: deltagarna gick från analytiska listbeskrivningar till narrativa helhetsbeskrivningar med starkare personliga ankare, och konsistensen i bedömningarna ökade trots att antalet attribut nästan fördubblades."
+    },
+    "somm-hs1": {
+      "prompt": "Nocturne har en öppen kökslösning — inga dörrar, delad toalett med gäster, vinflaskor synliga längs hela baren. Gästerna ser sommelierlaget skölja glas, smaka av och ibland ta en klunk vatten. En kollega är obekväm: 'Vi borde ha en tydligare backstage-zon.' Vilket perspektiv stöder Hult & Scander (2024) om upplösningen av frontstage och backstage?",
+      "options": [
+        "Transparens fungerar bara i informella restauranger, aldrig i fine dining",
+        "Gäster som ser backstage-aktiviteter tappar alltid förtroendet för servicen",
+        "Kollegan har rätt — gäster ska aldrig se service-backstage",
+        "Upplöst gräns mellan frontstage och backstage skapar organisk, transparent service som bygger förtroende och gemenskap med gästerna — förutsatt att laget behärskar situationsläsning och kan visa sig 'som sig själva' professionellt"
+      ],
+      "explanation": "Hult & Scander (2024): i samtida restauranger skapar upplöst frontstage/backstage ett 'fellowship' och transparens som stärker gästupplevelsen. Goffman: nya scener skapas ständigt. Organisk service kräver att laget behärskar självrepresentation — att vara sig själv är en professionell kompetens, inte en brist på formalism."
+    },
+    "somm-hs2": {
+      "prompt": "På Bergsmannen diskuterar laget hur man ska sälja ett naturvin från en udda producent i Jura. Vinet är tekniskt sett lite instabilt men har en fantastisk historia: producenten lämnade en etablerad vingård efter en konflikt och startade eget. Sommelieren berättar historien för gästen — inte om druvsorten. Vilket koncept från Hult & Scander (2024) förklarar bäst varför producentens personliga historia kan vara mer säljande än vinets sensoriska profil?",
+      "options": [
+        "Berättelsen är irrelevant — gäster vill ha objektiva smakbeskrivningar",
+        "Gäster väljer alltid på pris och ursprung, aldrig på berättelse",
+        "Sommelieren fungerar som kulturell intermediär — vinmakarens personlighet och historia kommunicerar smak symboliskt. Gästen köper berättelsen och identiteten, inte bara drycken i glaset",
+        "Tekniska defekter i vinet kan aldrig kompenseras med storytelling"
+      ],
+      "explanation": "Hult & Scander (2024): i studien säljs ett vin med 'instabila' egenskaper via producentens personliga historia — gästerna utbrister 'Vilken härlig berättelse, vi tar det!' Smaken kommuniceras symboliskt, inte analytiskt. Sommelieren är en kulturell intermediär vars förmåga att gestalta personlighet och autenticitet är lika viktig som WSET-kunskapen."
+    },
+    "somm-hs4": {
+      "prompt": "Ekbacken ska rekrytera en ny matsalssommelier. Kandidat A är tekniskt perfekt — korrekt, formell, felfri WSET-kunskap. Kandidat B har lite mer varierande teknisk stil men en stark personlighet, djupa smakpreferenser för naturvin och förmåga att berätta om producenter på ett levande sätt. Gästerna minns Kandidat B:s bord länge. Vilket synsätt stöder Hult & Scander (2024) om vad samtida gästrumsprofessionalism kräver?",
+      "options": [
+        "Samtida restaurangkultur kräver en kulturell intermediär vars självrepresentation, smakpreferenser och personlighet är en del av servicekompetensen — Kandidat B:s förmåga att inkarnera autenticitet och skapa minnesvärda upplevelser är lika värdefull som formell teknik",
+        "Personlighet och teknik är alltid likvärdiga — välj på lön",
+        "Kandidat B:s stil fungerar bara på hipsterrestauranger, aldrig på fine dining",
+        "Kandidat A är alltid bäst — teknik övervinner allt"
+      ],
+      "explanation": "Hult & Scander (2024): 'Det är inte bara servitören som behöver verka genuin; det är hela restaurangens personlighet.' Samtida gästrumsprofessionalism handlar om att vara sig själv autentiskt, inte att spela en roll. Sommelierens identitet och smakpreferenser är en resurs, inte ett problem — förutsatt att det kombineras med grundläggande Techne-kompetens."
+    },
+    "somm-hs5": {
+      "prompt": "Qvarnen genomgår en renovering. Laget diskuterar den nya interiören: ska man gå för polerade ytor och vit-svart estetik, eller naturmaterial, synliga förvaringsytor och enkelt hantverk? Ägaren frågar vad som passar restaurangens identitet och gästprofil. Hur relaterar estetisk inramning (aesthetical framing) till sommelierlagets kompetensuttryck? (Hult & Scander, 2024)",
+      "options": [
+        "Estetik handlar bara om att ta bra Instagram-bilder",
+        "Polerade ytor signalerar alltid högre kompetens än naturmaterial",
+        "Inredning är orelaterad till sommelierens yrkeskompetens",
+        "Restaurangens estetiska inramning — material, belysning, vinflaskornas exponering, matpresentation — är en förlängning av lagets smakidentitet och kommunicerar direkt vad gästerna kan förvänta sig av upplevelsen"
+      ],
+      "explanation": "Hult & Scander (2024): 'Aesthetical framing' är en av tre kärnkategorier i samtida restaurangprestationer. Inredning, produktexponering och matpresentation kommunicerar smakidentitet och sätter förväntningarna. En vinlista som speglar autenticitet och hantverksproduktion, exponerad på rätt sätt i rummet, är en del av sommelierens Phronesis-kompetens."
+    },
+    "somm-sc1": {
+      "prompt": "En ung sommelier på Bryggan har just fått en inbjudan att delta som medhjälpare under en vinmakarmiddag arrangerad av en berömd Bourgogne-producent i Göteborg. Kollegan frågar: 'Är det verkligen värt att åka dit — du lär dig mer av att läsa böcker?' Varför är deltagandet i sådana nätverk avgörande för sommelierens kompetensutveckling? (Scander et al., 2020)",
+      "options": [
+        "Vinmakarmiddagar är bara för gäster, inte för sommelierer i utbildning",
+        "Böcker räcker — praktisk erfarenhet tillför inget teorin inte täcker",
+        "Socialt kapital omvandlas till kulturellt kapital: rätt nätverk ger tillgång till legitim smak och erfarenhet som inte kan läras ur böcker — att smaka rätt viner i rätt sällskap inbäddas i kroppen som förtrogenhetskunskap",
+        "Det handlar bara om prestige — nätverket ger inga faktiska kunskaper"
+      ],
+      "explanation": "Scander et al. (2020): socialt kapital (att känna rätt personer) konverteras till kulturellt kapital (att veta vad som är gott). Studien visar att sommelierens kompetens i hög grad formas av vem man umgås med, vilka erfarenheter man får tillgång till och hur dessa inbäddas som förtrogenhetskunskap — inte enbart av formell utbildning."
+    },
+    "somm-sc2": {
+      "prompt": "Under en temakväll på Nocturne serverar ditt lag enkel mat: potatischips, enkla smörgåsar och ett fåtal tillbehör. Priset per kuvert är ändå 800 kr. En gäst höjer ett ögonbryn. Du förklarar valet. Vilket resonemang speglar bäst Scander et al.:s fynd om dryckens roll som kulturbärare?",
+      "options": [
+        "Enkel mat är ett misstag — priset motiveras aldrig av enkel mat oavsett dryck",
+        "Vinet ger maten legitimitet: ett enastående vin kan adla det mest anspråkslösa mål. Sommelierens kompetens ligger i att visa hur rätt dryck höjer hela upplevelsens kulturella och sensoriska värde",
+        "Gästen har rätt — enkel mat och högt pris är alltid felaktigt",
+        "Det viktiga är att maten är dyr, inte vinet"
+      ],
+      "explanation": "Scander et al. (2020): sommeliererna i studien betonade att 'ett bra vin är förenligt med enkel mat — men inte tvärtom.' Drycken fungerar som kulturbärare och ger legitimitet åt kombinationen. Att kombinera potatischips med champagne är ett uttryck för sommelierens kulturella kapital, inte ett tecken på bristande kompetens."
+    },
+    "somm-sc4": {
+      "prompt": "Bergsmannen lanserar en ny matsedel med utpräglade 'lowbrow'-rätter: varmkorv med tillbehör, potatissallad och klassisk falukorv. Priset är högt. Ditt lag diskuterar om konceptet är rimligt ur ett professionellt sommelierperspektiv. Hur motiverar ni konceptet med stöd av Scander et al.:s forskning?",
+      "options": [
+        "Konceptet fungerar bara om man inte berättar om råvarorna för gästerna",
+        "Enkla råvaror motiverar alltid lägre pris — det finns inga undantag",
+        "Konceptet är omöjligt att motivera — priset är alltid knutet till råvarornas kvalitet",
+        "Sommelierens kulturella kapital gör att 'lowbrow'-mat kan ges legitimitet genom rätt dryckeskombination. Konceptet kräver att lagets kompetensnivå är hög nog att välja och kommunicera viner som höjer och transformerar rätternas kulturella status"
+      ],
+      "explanation": "Scander et al. (2020): studien visar att 'lowbrow'-mat — inklusive potatischips och enkel korv — legitimeras i kombination med rätt dryck. Det är sommelierens förmåga att kommunicera denna transformation som utgör det kulturella kapitalets kärna. Konceptet kräver hög kompetens, inte hög råvarukostnad."
+    },
+    "somm-sc5": {
+      "prompt": "Lärkan ska rekrytera en ny sommelier. Två kandidater söker: Kandidat A har WSET Level 3 och tre år på skolrestaurang. Kandidat B saknar formell utbildning men har arbetat fem år på välkända restauranger, deltagit i sommeliertävlingar och har ett brett professionellt nätverk. Vilket resonemang om kompetensvärdering är mest i linje med Scander et al.:s forskning?",
+      "options": [
+        "Kandidat B är alltid bättre — praktisk erfarenhet övertrumfar alltid utbildning",
+        "Kandidat A är alltid bättre — formell utbildning är det enda som räknas",
+        "Kandidat B:s informellt förvärvade sociala och kulturella kapital — praktisk erfarenhet, rätt nätverk, tävlingsexponering — kan vara lika eller mer värdefullt än formella meriter, beroende på restaurangens behov",
+        "Kandidaterna är identiska — erfarenhet och utbildning väger alltid lika"
+      ],
+      "explanation": "Scander et al. (2020) visar att sommelierens kompetens förvärvas genom en kombination av formell kunskap och socialt kapital. Tävlingsdeltagande, mentorskap av framstående sommelierer och professionella nätverk bygger en förtrogenhetskunskap som är svår att ersätta med enbart skolstudier — men inte heller tillräcklig utan grundläggande analytisk kompetens."
+    },
+    "somm-sc6": {
+      "prompt": "Under ett möte i sommelierlaget på Ekbacken diskuterar ni hur ni ska presentera en ovanlig kombination för kvällens gäster: ett kraftigt orange naturvin från Georgien till traditionell husmanskost. Kollegan är nervös: 'Tänk om gästerna tycker att det är konstigt?' Vilket förhållningssätt speglar bäst Scander et al.:s syn på sommelierens agens och experimentlust?",
+      "options": [
+        "Välj alltid det trygga — ovanliga kombinationer skadar alltid gästernas förtroende",
+        "Sommelierens agens innebär frihet och ansvar att experimentera och prova oortodoxa kombinationer. Med rätt kommunikation — berättelse om vinets ursprung, analogier om smakprogression — kan laget transformera gästernas förväntan och öppna nya smakupplevelser",
+        "Experimentella kombinationer ska bara göras på temakvällar, aldrig reguljärt",
+        "Gästens preferenser avgör alltid — sommelieren ska aldrig utmana gästens komfortzon"
+      ],
+      "explanation": "Scander et al. (2020): 'Den enskilda sommelierens agens är lika viktig som strukturella villkor. Socialisering in i professionen kräver sällskaplighet, kreativitet och en vilja att experimentera med ibland udda kombinationer.' Att kommunicera experimentella val professionellt — med berättelse och kunnig vägledning — är ett tecken på hög Phronesis-kompetens."
     }
   }
 }

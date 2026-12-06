@@ -9,6 +9,7 @@
 import { premisesAreaK, premisesCapK, premisesWageK } from './premisesScale';
 import { afterWorkGuestsTonight, districtTonight, isMarketDay, playerDistrictOf, playerPremisesOf, truckRegularsTonight, truckSpotPoolK, type PremisesId, type TruckSpotId } from './districts';
 import { truckWeatherOf } from './truckLife';
+import { effectiveMenuRows } from './menuRows';
 import { ladderWageFactor, starsPossible } from './ladderStep';
 import { staffSnapshot } from './staffCondition';
 import {
@@ -42,6 +43,7 @@ import {
   CONCEPT,
   LADDER,
   PREMISES_MOVE,
+  QUALITY_REGULARS,
   SEASON
 } from './balance';
 import { calendarFor } from './calendar';
@@ -176,7 +178,12 @@ export function recordEvening(before: SimulationState, after: SimulationState): 
   // ORDER 288/298 — i byn räknas spelarens gäster som de som satt vid ett
   // bord, också gästerna som ett rätt svar släppte in.
   record.village = villageEvening(before, { guests: record.guests, revenueSek: record.revenueSek, typeGuests: record.typeGuests ?? {}, tourists: d.touristsToday ?? 0, content: after.day.contentTonight ?? d.contentTonight ?? 0 });
-  return { ...after.economy, weekEvenings: [...(after.economy.weekEvenings ?? []), record] };
+  // ORDER 350B B2 — stamgästerna följer kvaliteten. Ryktets ändring i kväll avgör: en god kväll
+  // höjer regularsAdj med 1 (max adjMax), en dålig kväll sänker den med 1 (lägst -adjMax).
+  const prevAdj = after.economy.regularsAdj ?? 0;
+  const deltaAdj = record.reputationDelta > QUALITY_REGULARS.goodReputationDelta ? 1 : record.reputationDelta < QUALITY_REGULARS.badReputationDelta ? -1 : 0;
+  const nextAdj = Math.max(-QUALITY_REGULARS.adjMax, Math.min(QUALITY_REGULARS.adjMax, prevAdj + deltaAdj));
+  return { ...after.economy, weekEvenings: [...(after.economy.weekEvenings ?? []), record], regularsAdj: nextAdj };
 }
 
 // ORDER 303 E — veckans sociala hållbarhet ur kvällarnas personalrad.
@@ -223,6 +230,8 @@ export interface EconomyState {
   loan: LoanState | null;
   // state.revenue när veckan började (efter förra avräkningen).
   weekRevenueStartSek: number;
+  // ORDER 350I — kassan vid veckans start, för söndagstidningens portföljvärdering (förändring sedan i måndags).
+  weekStartCashSek?: number;
   // ORDER 267 — kvällarna sedan förra avräkningen (söndagstidningen).
   weekEvenings?: EveningRecord[];
   // ORDER 290 — kvällarnas resultat över veckorna, till prognosen
@@ -254,6 +263,15 @@ export interface EconomyState {
   truckNightDay?: number;
   // ORDER 336 C — stamgästerna från Magasinsgatan som följde med till vinbaren och kommer varje kväll.
   followingRegulars?: number;
+  // ORDER 350B B2 (Anders 2026-12-03) — stamgästerna följer kvaliteten. Efter varje kväll avgör
+  // reputationDelta (ryktet upp eller ner den kvällen) om adj höjs eller sänks med 1 (clamp ±max).
+  // Adj adderas i truckRegularsTonight (vid Magasinsgatan) och i restaurangens followingRegulars-
+  // räkning. Saknas i äldre sparfiler: då är den 0. Ryktet är en bra proxy för kvällens kvalitet.
+  regularsAdj?: number;
+  // ORDER 350C2 (Anders 2026-12-03) — spelarens valda menyrader per verksamhet (balance.ts
+  // MENU_ROWS). Tomt/undefined = auto (de öppnade raderna upp till slot-gränsen). Spelaren
+  // väljer i morgonen; UI följdorder.
+  menuRows?: { vagnen?: string[]; vinbaren?: string[] };
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.
@@ -351,6 +369,11 @@ export function dailyGuestCap(state: SimulationState): number {
   const dj = state.day.pickedActivityIds?.includes('book-dj') ? EVENING_ECONOMY.djGuestShare : 0;
   // ORDER 296 — stamgästboken: stamgästerna kommer tillbaka oftare.
   const regulars = abilityActive(state, 'regulars') ? SHOP.effects.regularsArrivals : 0;
+  // ORDER 350Q — menyraden "vagnen-allergener": gäster med allergi söker vagnen oftare, en liten
+  // andel extra bokningar per kväll (MENU_ROWS[].arrivalBonus). Summeras över aktiva rader.
+  const allergenMenu = state.economy.businessClass === 'foodtruck'
+    ? effectiveMenuRows(state, 'vagnen').reduce((s, r) => s + ((r as { arrivalBonus?: number }).arrivalBonus ?? 0), 0)
+    : 0;
   // ORDER 292 — gårdagens svar: bokningar tack vare (eller avbokade), sim/nextDay.ts.
   // ORDER 315b — foodtrucken når förbipasserande vid Torget (FOODTRUCK.guestCapFactor).
   const truck = state.economy.businessClass === 'foodtruck' ? FOODTRUCK.guestCapFactor : 1;
@@ -364,10 +387,12 @@ export function dailyGuestCap(state: SimulationState): number {
   const atTruck = state.economy.businessClass === 'foodtruck';
   const loyal = truckRegularsTonight(state);
   // ORDER 339 A — taket växer med lokalens platser (sim/premisesScale.ts premisesCapK; 1 vid Torget).
-  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars)));
+  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars + allergenMenu)));
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
-  return (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
+  const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
+  // ORDER 350B B3 — vagnens tak per kväll (balance.ts FOODTRUCK.capPerEvening). En grill och en lucka.
+  return atTruck ? Math.min(total, FOODTRUCK.capPerEvening) : total;
 }
 
 // Nedgraderingskedjan (speldesign > Nedgradering).
@@ -801,7 +826,7 @@ export function settleWeek(state: SimulationState): SimulationState {
   let next: SimulationState = {
     ...draft,
     star,
-    economy: { ...e, loan, risk, rentUncovered, weekRevenueStartSek: state.revenue, weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
+    economy: { ...e, loan, risk, rentUncovered, weekRevenueStartSek: state.revenue, weekStartCashSek: Math.round(state.cash), weekEvenings: [], weekScenarioCashSek: 0, weekWagesSek: 0, weekCoursesSek: 0 }
   };
   let downgradedTo: BusinessClassId | null = null;
   const downgradedFrom = e.downgradePending ? e.businessClass : null;

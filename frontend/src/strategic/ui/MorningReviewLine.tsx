@@ -214,8 +214,9 @@ export function MorningReviewCard({ onOpenBuy }: { onOpenBuy?: () => void }) {
           ))}
         </ol>
         <footer className="nx-review-foot">
+          {/* ORDER 350M (fynd 13) — när inga inköpspaket finns för verksamheten (foodtruck): texten lovar inget inköp. */}
           <button type="button" className="nx-review-next" data-testid="morning-review-next" onClick={() => close(true)}>
-            <span>{r.next}</span><ArrowRight size={18} aria-hidden />
+            <span>{canBuy ? r.next : r.nextClose}</span><ArrowRight size={18} aria-hidden />
           </button>
         </footer>
       </section>

@@ -66,7 +66,7 @@ export interface QuestionAnchor {
 // Fyra format per ORDER 107 §3. `gestaltning` är den omarbetade
 // varianten som visar tre färdiga gestaltningar och låter spelaren
 // välja mellan dem (i stället för fritext, §3.4).
-export type QuestionFormat = 'flerval' | 'situation' | 'parning' | 'gestaltning';
+export type QuestionFormat = 'flerval' | 'situation' | 'parning' | 'gestaltning' | 'ordning';
 
 // ORDER 108 — källhänvisning per fråga. Strukturerad (inte fritext) så
 // APA-strängen kan formateras deterministiskt och paviljongen kan visa
@@ -170,11 +170,24 @@ export interface GestaltningQuestion extends BaseQuestion {
   intendedIndex: number;     // 0..2
 }
 
+// ORDER 350G2 (Anders 2026-12-03) — ordning: ett förlopp med steg som dras i rätt ordning.
+// Delpoäng per par som ligger rätt efter varandra. Kritiskt steg: hamnar det fel → poäng 0 för
+// hela uppgiften, förklaringen säger varför. Format för Metodkökets/Stensötas förlopp
+// (src/content/forlopp/forlopp.sv.json).
+export interface OrdningQuestion extends BaseQuestion {
+  format: 'ordning';
+  prompt: string;
+  steps: string[];                 // i rätt ordning (index 0 = första steget)
+  criticalIndex?: number;          // index i steps[] för det kritiska steget
+  explanation: string;
+}
+
 export type Question =
   | FlervalQuestion
   | SituationQuestion
   | ParningQuestion
-  | GestaltningQuestion;
+  | GestaltningQuestion
+  | OrdningQuestion;
 
 // Spelarens svar per format. Diskriminerad union så score-funktionen
 // kan matcha rätt tolkning mot rätt fråga.
@@ -182,7 +195,8 @@ export type Answer =
   | { format: 'flerval'; index: number }
   | { format: 'situation'; ranking: number[] }
   | { format: 'parning'; pairs: number[] }
-  | { format: 'gestaltning'; index: number };
+  | { format: 'gestaltning'; index: number }
+  | { format: 'ordning'; ordering: number[] };
 
 // ---------------------------------------------------------------------------
 // Validering — försäkrar att en fråga är välformad innan den används
@@ -226,6 +240,11 @@ export function validateQuestion(q: Question): void {
         throw new Error(`gestaltning ${q.id}: needs exactly 3 gestaltningar (§3.4)`);
       if (q.intendedIndex < 0 || q.intendedIndex >= 3)
         throw new Error(`gestaltning ${q.id}: intendedIndex out of range`);
+      return;
+    case 'ordning':
+      if (q.steps.length < 2) throw new Error(`ordning ${q.id}: steps.length < 2`);
+      if (q.criticalIndex !== undefined && (q.criticalIndex < 0 || q.criticalIndex >= q.steps.length))
+        throw new Error(`ordning ${q.id}: criticalIndex out of range`);
       return;
   }
 }
@@ -293,6 +312,22 @@ function scoreGestaltning(q: GestaltningQuestion, a: { index: number }): number 
   return a.index === q.intendedIndex ? 1 : 0;
 }
 
+// ORDER 350G2 — ordning: delpoäng per par som ligger rätt efter varandra. Kritiskt steg som
+// hamnar fel → poäng 0 för hela uppgiften.
+function scoreOrdning(q: OrdningQuestion, a: { ordering: number[] }): number {
+  const n = q.steps.length;
+  if (a.ordering.length !== n) return 0;
+  if (!isPermutation(a.ordering, n)) return 0;
+  // Kritiskt steg: om det inte ligger på sitt avsedda index, hela uppgiften underkänd.
+  if (q.criticalIndex !== undefined && a.ordering[q.criticalIndex] !== q.criticalIndex) return 0;
+  // Delpoäng per par (i, i+1) som ligger rätt efter varandra (dvs. a[i]+1 === a[i+1]).
+  let correctPairs = 0;
+  for (let i = 0; i < n - 1; i++) {
+    if (a.ordering[i] + 1 === a.ordering[i + 1]) correctPairs++;
+  }
+  return correctPairs / (n - 1);
+}
+
 // Union-typad score. Diskriminerar via format-fältet.
 export function scoreQuestion(q: Question, a: Answer): number {
   if (q.format !== a.format) {
@@ -303,5 +338,6 @@ export function scoreQuestion(q: Question, a: Answer): number {
     case 'situation':    return scoreSituation(q, a as { ranking: number[] });
     case 'parning':      return scoreParning(q, a as { pairs: number[] });
     case 'gestaltning':  return scoreGestaltning(q, a as { index: number });
+    case 'ordning':      return scoreOrdning(q, a as { ordering: number[] });
   }
 }

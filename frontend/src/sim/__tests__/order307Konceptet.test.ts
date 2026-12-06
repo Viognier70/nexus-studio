@@ -7,7 +7,7 @@ import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
 import { bookingFor, typeShares } from '../../strategic/simulation/guestTypes';
 import { firstDayOfWeek } from '../calendar';
-import { CONCEPT, EQUIPMENT, GOODS_SUPPLIERS, GUEST_TYPES, REPUTATION } from '../balance';
+import { CONCEPT, EQUIPMENT, GUEST_TYPES, REPUTATION } from '../balance';
 import {
   avecShareFor, basketLevel, conceptOf, driftConceptReputation, equipmentStone, goodAvailable, moveConceptReputation,
   reputationByTier, supplierStone, tierForLevel
@@ -51,7 +51,8 @@ describe('ORDER 307 — leverantörerna', () => {
     const credits = totalCredits(s);
     s = reducer(s, { type: 'BUY_SUPPLIER', id: 'fiskaren' });
     expect(s.goodsSuppliers).toContain('fiskaren');
-    expect(totalCredits(s)).toBe(credits - GOODS_SUPPLIERS.fiskaren.credits);
+    // ORDER 350D: krediterna står kvar efter köpet.
+    expect(totalCredits(s)).toBe(credits);
     expect(morningRows(s).dishes.some((d) => d.dishId === 'char-plate')).toBe(true);
     expect(reducer(s, { type: 'BUY_ITEMS', items: { 'char-plate': 4 } }).stock).not.toEqual(s.stock);
   });

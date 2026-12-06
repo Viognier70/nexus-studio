@@ -6,13 +6,24 @@ import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
+import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
+import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
 import { onNewMorning, onServiceClose, onServiceOpen, trackHygiene } from '../../sim/serviceEvents';
 import { afterVisitClosed, beginIntroduction, firstExamPassed, investLocked } from '../../sim/introduction';
 import { isStrandedWithoutBusiness, canChangeClassToday, changeClass, classOptions, recordEvening, creditLineSek, dailyGuestCap, dayEnd, dayEndHeadroom, dailyWagesSek, recordExamWithoutBusiness, scenarioUnitSek, scenarioChoiceUnits, clampScenarioCash, postDailyInterest, settleWeek, isClosed } from '../../sim/economy';
 import { answerVisit, closeVisit, nextVisitQuestion, scheduleSlotsLeft, startVisit } from '../knowledge/pavilionVisit';
+import { bankQuestionById } from '../knowledge/questionBank';
+import { forloppQuestionById, isForloppId } from '../knowledge/forloppRegistry';
+import { scoreQuestion } from '../knowledge/questionFormats';
+import {
+  NUM_STEPS as KS_NUM_STEPS,
+  STEG_REWARD,
+  canStartKunskapsstegen,
+  drawKunskapsstegenQuestions,
+  nextSafeStep
+} from '../stensota/kunskapsstegen';
 import { createRng } from '../util/rng';
 import type {
   AxisTracks,
@@ -461,12 +472,24 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         : action.state;
     case 'VISIT_PAVILION':
       return startVisit(state, action.pavilion, action.mode);
-    case 'ANSWER_VISIT': {
+    case 'ANSWER_VISIT':
+    case 'ANSWER_VISIT_ORDNING': {
       if (!state.pavilionVisit) return state;
-      const r = answerVisit(state.pavilionVisit, action.chosenIndex);
+      const input = action.type === 'ANSWER_VISIT_ORDNING'
+        ? { ordering: action.ordering }
+        : { chosenIndex: action.chosenIndex };
+      const r = answerVisit(state.pavilionVisit, input);
       if (!r) return state;
       const next = { ...state, pavilionVisit: r.visit };
-      return r.correct ? creditQuestion(next, r.question.axis, r.question.track, 1) : next;
+      if (!r.correct) return next;
+      // ORDER 350D §4 — krediter bara första gången. Om frågan redan är rättbesvarad: ge
+      // förklaringen (som alltid) men hoppa över krediteringen. Markera som sedd oavsett.
+      const pav = state.pavilionVisit.pavilion;
+      const seen = next.correctlyAnsweredIds?.[pav] ?? [];
+      if (seen.includes(r.question.id)) return next;
+      const marked = { ...next, correctlyAnsweredIds: { ...(next.correctlyAnsweredIds ?? {}), [pav]: [...seen, r.question.id] } };
+      // ORDER 350J — förlopp: krediten i proportion till poängen (delpoäng per rätt par).
+      return creditQuestion(marked, r.question.axis, r.question.track, r.score);
     }
     case 'NEXT_VISIT_QUESTION': {
       const next = nextVisitQuestion(state);
@@ -487,6 +510,92 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // dagen av sig själv, så att rutan inte behöver fler knappar.
       if (isStrandedWithoutBusiness(closed) && !closed.pavilionVisit && scheduleSlotsLeft(closed) <= 0) return closeDay(closed);
       return closed;
+    }
+    case 'KUNSKAPSSTEGEN_START': {
+      // ORDER 350L — starta en körning. Villkor: silver i två paviljonger + inte redan igång + högst
+      // en körning per vecka. canStartKunskapsstegen prövar allt.
+      if (!canStartKunskapsstegen(state)) return state;
+      const drawn = drawKunskapsstegenQuestions(state);
+      return {
+        ...state,
+        rngState: drawn.rngState,
+        kunskapsstegen: {
+          weekStarted: state.day.dayNumber,
+          step: 0,
+          safeStep: 0,
+          completed: false,
+          questionIds: drawn.ids,
+          lastCorrect: null
+        }
+      };
+    }
+    case 'KUNSKAPSSTEGEN_ANSWER': {
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || !ks.questionIds || ks.lastCorrect !== null) return state;
+      const id = ks.questionIds[ks.step];
+      if (!id) return state;
+      let correct = false;
+      if (isForloppId(id)) {
+        const ord = forloppQuestionById(id);
+        if (!ord || !Array.isArray(action.ordering)) return state;
+        const score = scoreQuestion(ord, { format: 'ordning', ordering: action.ordering });
+        correct = score >= 0.5;
+      } else {
+        const q = bankQuestionById(id);
+        if (!q || typeof action.chosenIndex !== 'number') return state;
+        correct = action.chosenIndex === q.correctIndex;
+      }
+      return { ...state, kunskapsstegen: { ...ks, lastCorrect: correct } };
+    }
+    case 'KUNSKAPSSTEGEN_CONTINUE': {
+      // Efter rätt svar och spelaren valde Gå vidare, eller efter fel svar (tillbaka till säkra steget).
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || ks.lastCorrect === null) return state;
+      if (ks.lastCorrect) {
+        const nextStep = ks.step + 1;
+        // Nått platina? → avslutad med maxsteg.
+        if (nextStep >= KS_NUM_STEPS) {
+          return rewardKunskapsstegen(state, KS_NUM_STEPS);
+        }
+        return { ...state, kunskapsstegen: { ...ks, step: nextStep, lastCorrect: null } };
+      }
+      // Fel svar: tillbaka till säkra steget.
+      return { ...state, kunskapsstegen: { ...ks, step: ks.safeStep, lastCorrect: null } };
+    }
+    case 'KUNSKAPSSTEGEN_STAY': {
+      // Stanna och säkra: avslutar med det steg spelaren nådde (step+1, för att korrekt svar räknas).
+      const ks = state.kunskapsstegen;
+      if (!ks || ks.completed || ks.lastCorrect !== true) return state;
+      const finalStep = ks.step + 1;
+      // safeStep för belöningen: nextSafeStep bara om säkringsrättens checkpoint är klar.
+      return rewardKunskapsstegen(state, finalStep);
+    }
+    case 'KUNSKAPSSTEGEN_CLOSE': {
+      // Stäng screen. Om inte avslutad: lämna state oförändrad (spelaren kan komma tillbaka).
+      return state;
+    }
+    case 'SET_MENU_ROWS': {
+      // ORDER 350Q — spelarens val av menyraderna (vagn 3, vinbar 4). Validerar slot-gränsen och
+      // att varje rad finns i MENU_ROWS[kind]; annars ignoreras raden.
+      const slots = action.kind === 'vagnen' ? MENU_ROWS.vagnenSlots : MENU_ROWS.vinbarenSlots;
+      const valid = (MENU_ROWS[action.kind] as readonly { id: string }[]).map((r) => r.id);
+      const picked = Array.from(new Set(action.rowIds)).filter((id) => valid.includes(id)).slice(0, slots);
+      return {
+        ...state,
+        economy: { ...state.economy, menuRows: { ...(state.economy.menuRows ?? {}), [action.kind]: picked } }
+      };
+    }
+    case 'DAGENS_VIN_RESULT': {
+      // ORDER 350K — ett försök per dag; en lograd läggs oavsett utfall. Första gången någonsin
+      // som spelet löses ger krediter på T (techne/sommellerie). Fortsättningslösningar ger inga
+      // krediter, bara en ny lograd och en bättre snittrad i portföljen.
+      const log = state.dagensVinLog ?? [];
+      if (log.some((e) => e.dayNumber === state.day.dayNumber)) return state;
+      const firstSolveEver = action.solved && !log.some((e) => e.solved);
+      const nextLog = [...log, { dayNumber: state.day.dayNumber, guesses: action.guesses, solved: action.solved }];
+      const next = { ...state, dagensVinLog: nextLog };
+      if (!firstSolveEver) return next;
+      return creditQuestion(next, 'techne', 'sommellerie', 1);
     }
     case 'BEGIN_INTRODUCTION':
       return beginIntroduction(state);
@@ -1325,6 +1434,47 @@ function creditQuestion(
   });
 }
 
+// ORDER 350L — Kunskapsstegen avslutas: rykte + publicitet (guestBuzz) i proportion till nådda steg.
+// Inga krediter (konstitutionen: kunskap stegras i paviljongerna, Teatern delar ut rykte och gäster).
+function rewardKunskapsstegen(state: SimulationState, stepReached: number): SimulationState {
+  const safe = nextSafeStep(stepReached);
+  const reward = Math.max(0, safe); // Belöningen går bara på säkrade steg (0, 3, 6, 9).
+  const repBoost = Math.min(1, state.reputation + STEG_REWARD.reputationPerStep * reward);
+  // Buzz på de närmaste tre servicedagarna (STEG_REWARD.guestBuzzDays).
+  const d = state.day.dayNumber;
+  const { from, until } = nextServiceDays(d, STEG_REWARD.guestBuzzDays);
+  const factor = STEG_REWARD.guestBuzzPerStep * reward;
+  const buzz = factor > 0
+    ? [...(state.guestBuzz ?? []), { fromDay: from, untilDay: until, factor, nameIndex: -1 }]
+    : state.guestBuzz;
+  return {
+    ...state,
+    reputation: repBoost,
+    guestBuzz: buzz,
+    kunskapsstegen: {
+      ...state.kunskapsstegen!,
+      step: stepReached,
+      safeStep: safe,
+      completed: true,
+      stepReached,
+      lastCorrect: null
+    }
+  };
+}
+
+// De närmaste servicedagarna (speglar sim/guestTypes.ts privata helpers).
+function nextServiceDays(day: number, n: number): { from: number; until: number } {
+  let d = day;
+  let from = 0;
+  for (let found = 0; found < n; ) {
+    d += 1;
+    if (!calendarFor(d).isServiceDay) continue;
+    if (found === 0) from = d;
+    found += 1;
+  }
+  return { from, until: d };
+}
+
 // ORDER 264 — quizens avdrag vid fel svar ("fel svar kostar en").
 // Dras från frågans spår och därefter från axelns övriga spår; krediter
 // går aldrig under noll. Medaljer rörs inte.
@@ -1433,49 +1583,44 @@ function hostAction(state: SimulationState, action: Extract<SimAction, { type: '
   return draft;
 }
 
-// ORDER 296 — butiken: medaljen öppnar, krediterna betalar (en i taget från
-// axeln med flest). Köpet läggs i facket
-// om det finns plats.
+// ORDER 296 → ORDER 350D (Anders 2026-12-03) — butiken: medaljen öppnar,
+// krediterna är en NIVÅ (inte dras av), kronor betalar. Före 350D drogs
+// price-krediter en i taget från den tyngsta axeln; nu är price en gräns.
+// Krediterna minskar aldrig.
+//
+// PROVISORISKT (350D): orden säger "en kunskapsform" (per-axel). Här
+// används tills vidare sum-gränsen som tidigare räknade; en följdorder
+// tilldelar axel per förmåga och ändrar till per-axel-tröskel.
 function shopBuy(state: SimulationState, id: string): SimulationState {
   const spec = SHOP.abilities[id];
   const shop = shopOf(state);
-  if (!spec || shop.owned.includes(id) || !abilityUnlocked(state, id) || creditsOf(state) < spec.price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < spec.price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  s = { ...s, shop: { owned: [...shop.owned, id], slot: shop.slot } };
+  if (!spec || shop.owned.includes(id) || !abilityUnlocked(state, id)) return state;
+  if (creditsOf(state) < spec.price) return state;
+  // Ingen debit — krediterna står kvar (ORDER 350D §1).
+  const s: SimulationState = { ...state, shop: { owned: [...shop.owned, id], slot: shop.slot } };
   return setSlot(s, id, true);
 }
 
-// ORDER 307 — en leverantör öppnas med medaljen och betalas med krediter (en
-// i taget från axeln med flest, som butikens förmågor).
+// ORDER 307 → ORDER 350D — leverantören öppnas med medaljen och krediterna
+// (som nivå, inte avdrag). Krediterna minskar aldrig.
 function buySupplier(state: SimulationState, id: string): SimulationState {
   const sid = id as GoodsSupplierId;
   if (!GOODS_SUPPLIER_IDS.includes(sid) || sid === 'grossisten' || supplierOwned(state, sid) || !supplierUnlocked(state, sid)) return state;
   const price = supplierPrice(sid);
   if (creditsOf(state) < price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  return { ...s, goodsSuppliers: [...(s.goodsSuppliers ?? []), sid] };
+  // Ingen debit — ORDER 350D §1.
+  return { ...state, goodsSuppliers: [...(state.goodsSuppliers ?? []), sid] };
 }
 
-// ORDER 307 — krediterna öppnar utrustningen (en gång, medaljen krävs) …
+// ORDER 307 → ORDER 350D — krediterna öppnar utrustningen (en nivå, inte
+// avdrag). Priset i kronor står kvar (`priceSek`, dras i BUY_EQUIPMENT).
 function openEquipment(state: SimulationState, id: string): SimulationState {
   const eid = id as EquipmentId;
   if (!EQUIPMENT_IDS.includes(eid) || equipmentOpened(state, eid) || !equipmentUnlocked(state, eid)) return state;
   const price = equipmentSpec(eid).credits;
   if (creditsOf(state) < price) return state;
-  let s: SimulationState = state;
-  for (let i = 0; i < price; i++) {
-    const axis = BACK_AXES.reduce((best, a) => (s.knowledgeCredits[a] > s.knowledgeCredits[best] ? a : best), BACK_AXES[0]);
-    s = debitQuestion(s, axis, null, 1);
-  }
-  return { ...s, equipmentOpened: [...(s.equipmentOpened ?? []), eid] };
+  // Ingen debit — ORDER 350D §1.
+  return { ...state, equipmentOpened: [...(state.equipmentOpened ?? []), eid] };
 }
 
 // … och kassan köper den.
@@ -1912,6 +2057,10 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       if (concept) rev *= CONCEPT.billFactor[concept];
       // ORDER 315a — stegets nota (bistron högre än vinbaren).
       rev *= ladderBillFactor(draft);
+      // ORDER 350C2 — vinbarens menyrader höjer notan per gäst för vinbar-klassens steg (vinbar och
+      // bistro, som delar businessClass). Bistrons nota × 1,35 (LADDER.steps.bistro.billFactor)
+      // multipliceras ovanpå; kunskapen som öppnade raderna följer med spelaren uppåt i stegen.
+      if (draft.economy.businessClass === 'vinbar') rev *= menuRowsBillFactor(draft, 'vinbaren');
       // ORDER 303 B — en nöjd gäst vid bord räknas i byns placering.
       if (guestMoodValue(guest, draft.day.roomMoodLift ?? 0) >= MOOD_BALANCE.threshold.content) draft.day.contentTonight = (draft.day.contentTonight ?? 0) + 1;
     } else if (draft.menu.length > 0 && draft.economy.businessClass !== 'foodtruck') {
@@ -1938,10 +2087,13 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       // en andel av den.
       const truck = draft.economy.businessClass === 'foodtruck';
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
+      // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
+      if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');
       // ORDER 319b del 2 — efter ett rätt svar till en nyfiken blir köpet större (sim/curious.ts).
       if (truck && guest.fromCurious) rev *= 1 + (guest.billBonus ?? 0);
       if (truck) {
-        ingredientCostSek = rev * FOODTRUCK.goodsShare;
+        // ORDER 350C2 — menyraderna påverkar också råvarukostnaden.
+        ingredientCostSek = rev * FOODTRUCK.goodsShare * menuRowsCostFactor(draft, 'vagnen');
         // ORDER 315b — kvällens gäster i foodtrucken är de som handlat vid
         // luckan (som gästerna vid borden i vinbaren: byn, bandet och
         // kvällens tal), och en nöjd gäst räknas i byns placering.

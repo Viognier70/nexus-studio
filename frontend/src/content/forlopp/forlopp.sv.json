@@ -1,0 +1,95 @@
+{
+  "language": "sv",
+  "status": "utkast",
+  "note": "ORDER 350G (Anders 2026-12-03) — fem förlopp som utkast. Spelaren drar stegen i rätt ordning; delpoäng per par som ligger rätt; ett kritiskt steg som underkänner hela uppgiften om det ligger fel. Format och sim-integration i följdorder 350G2.",
+  "forlopp": [
+    {
+      "id": "forlopp-dekantera-aldre-rott",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "level": "brons",
+      "prompt": "Dekantera ett äldre rött vin",
+      "steps": [
+        { "text": "Visa flaskan och etiketten för gästen.", "critical": false },
+        { "text": "Skär kapsylen under flaskhalsens läpp och torka halsen.", "critical": false },
+        { "text": "Dra korken försiktigt och kontrollera den.", "critical": false },
+        { "text": "Smaka av vinet innan det serveras.", "critical": false },
+        { "text": "Häll långsamt över ett ljus, så att fällningen syns.", "critical": false },
+        { "text": "Sluta hälla när fällningen når flaskhalsen.", "critical": true },
+        { "text": "Servera gästen som beställde en liten mängd först.", "critical": false }
+      ],
+      "explanation": "Dekanteringen av ett äldre vin handlar om att lämna fällningen i flaskan. Därför är ljuset under halsen och beslutet att sluta hälla i rätt stund de avgörande momenten. Att smaka av är artigt men inte strikt nödvändigt."
+    },
+    {
+      "id": "forlopp-servera-fran-ostvagnen",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "level": "brons",
+      "prompt": "Servera från ostvagnen",
+      "steps": [
+        { "text": "Presentera ostarna från mild till kraftig.", "critical": false },
+        { "text": "Låt gästen välja.", "critical": false },
+        { "text": "En ren kniv för varje ost, så att mögel och smak inte förs över.", "critical": true },
+        { "text": "Lägg upp från mild till kraftig i tallrikens ordning.", "critical": false },
+        { "text": "Lägg till tillbehören.", "critical": false },
+        { "text": "Servera med bröd och förklara ordningen.", "critical": false }
+      ],
+      "explanation": "Hygienen (en kniv per ost) går före presentationen. Mild-till-kraftig gäller både ordningen i vagnen och på tallriken, så smakerna bygger på varandra i gästens mun."
+    },
+    {
+      "id": "forlopp-flambera-crepe-suzette",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "level": "brons",
+      "prompt": "Flambera crêpe Suzette vid bordet",
+      "steps": [
+        { "text": "Karamellisera socker och smör i pannan.", "critical": false },
+        { "text": "Tillsätt apelsinjuice och skal och låt koka ihop.", "critical": false },
+        { "text": "Vänd ned crêperna i såsen.", "critical": false },
+        { "text": "Häll likören i en slev eller i pannan, bort från lågan.", "critical": false },
+        { "text": "Häll aldrig direkt från flaskan nära en öppen låga.", "critical": true },
+        { "text": "Tänd med pannan vänd bort från gästen.", "critical": false },
+        { "text": "Servera på varm tallrik med såsen.", "critical": false }
+      ],
+      "explanation": "Säkerheten är den kritiska linjen: eld från flaskan kan följa ångan upp och ta eld. Alla andra steg handlar om ordning och smak."
+    },
+    {
+      "id": "forlopp-oppna-mousserande",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "track": "sommellerie",
+      "level": "brons",
+      "prompt": "Öppna mousserande vid bordet",
+      "steps": [
+        { "text": "Visa flaskan för gästen.", "critical": false },
+        { "text": "Ta bort folien.", "critical": false },
+        { "text": "Håll tummen på korken från att buren lossas tills korken är ute.", "critical": true },
+        { "text": "Lossa buren.", "critical": false },
+        { "text": "Vrid flaskan, inte korken, med flaskan lutad bort från gästerna.", "critical": false },
+        { "text": "Låt korken glida ut med en suck, utan smäll.", "critical": false },
+        { "text": "Häll i två omgångar så att mousset inte svämmar över.", "critical": false }
+      ],
+      "explanation": "Tummen på korken är det kritiska momentet: utan den kan korken skjutas iväg i samma stund som buren lossas. Trycket är stort nog att skada."
+    },
+    {
+      "id": "forlopp-hollandaise",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "track": "kok",
+      "level": "brons",
+      "prompt": "Hollandaise",
+      "steps": [
+        { "text": "Reducera vinäger med schalottenlök och peppar, sila.", "critical": false },
+        { "text": "Vispa äggulor med reduktionen över vattenbad.", "critical": false },
+        { "text": "Håll värmen låg så att gulorna inte koagulerar.", "critical": true },
+        { "text": "Vispa i smält, varmt smör i en tunn stråle.", "critical": false },
+        { "text": "Smaka av med salt och citron.", "critical": false },
+        { "text": "Håll såsen varm, men under 65 °C, tills den serveras.", "critical": false }
+      ],
+      "explanation": "Värmen är hollandaisens kritiska parameter: för hög och äggulans proteiner koagulerar, för låg och den stelnar inte. 65 °C är gränsen."
+    }
+  ]
+}

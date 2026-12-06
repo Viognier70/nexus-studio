@@ -135,9 +135,19 @@ export function activityDescription(a: Activity): string {
   return t?.description ?? a.description;
 }
 
-/** ORDER 334 A — satsningar som bara går i vissa lokaler och dagar (AW i källaren); de andra alltid. */
+/** ORDER 334 A — satsningar som bara går i vissa lokaler och dagar (AW i källaren); de andra alltid.
+ *  ORDER 350O (Anders 2026-12-04, PROVSPEL fynd 6) — vagnen har bara satsningar som hör vid luckan:
+ *  provsmakningen, lokala råvaror och kompost-genomgången. Övriga (Utbilda salen, Springare,
+ *  Vinprovning, Gästkock, DJ, AW) hör hemma i krogen.  */
+const TRUCK_ACTIVITIES: ReadonlySet<string> = new Set([
+  'local-sourcing',
+  'compost-audit',
+  TASTING.activityId
+]);
+
 export function activityAvailable(state: Pick<SimulationState, 'economy' | 'day'>, a: Activity): boolean {
   if (a.id === AFTER_WORK.activityId) return afterWorkAvailable(state);
+  if (state.economy?.businessClass === 'foodtruck' && !TRUCK_ACTIVITIES.has(a.id)) return false;
   return true;
 }
 
