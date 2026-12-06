@@ -1,0 +1,277 @@
+{
+  "language": "sv",
+  "status": "utkast",
+  "note": "15 silverfrågor för Metodköket (nivån tillämpa), skrivna av Claude 2026-12-04. Granskas av Anders innan de blir slutgiltiga. Engelsk text skrivs efter granskningen.",
+  "questions": [
+    {
+      "id": "metodkoket-silver-01",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Grytan som är provlagad för fyra ska skalas upp till tjugo portioner. Hur gör du med saltet?",
+      "options": [
+        "Tar fem gånger mängden direkt, eftersom receptet är provat och fungerar",
+        "Tar dubbla mängden, eftersom salt alltid ska minskas kraftigt vid stora satser",
+        "Tar en del av mängden först och smakar av mot slutet, när vätskan har kokat in",
+        "Saltar bara vid serveringen, så att varje tallrik kan saltas efter gästens smak"
+      ],
+      "explanation": "I en stor sats kokar vätskan in olika mycket, och salt från fond och andra råvaror följer inte receptets proportioner exakt. Därför saltar man en del först och justerar mot slutet. A lockar eftersom receptet är provat, men en femdubblad gryta beter sig inte som fem små."
+    },
+    {
+      "id": "metodkoket-silver-02",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Du ska bräsera högrev. Lärlingen vill täcka köttet helt med vätska. Vad säger du?",
+      "options": [
+        "Vätska till ungefär halva höjden, lock och låg värme, så att smaken koncentreras",
+        "Täck gärna helt, eftersom köttet annars torkar ut i ugnen på den torra ovansidan",
+        "Ingen vätska alls, eftersom högreven har tillräckligt med eget fett och kollagen",
+        "Täck helt och koka kraftigt, så att bindväven bryts ned så snabbt som möjligt"
+      ],
+      "explanation": "Vid bräsering ligger köttet delvis i vätska under lock. Ångan sköter resten, smaken koncentreras och såsen blir fyllig. Helt täckt kokas köttet och smaken späds ut. B lockar eftersom ovansidan kan torka, men locket håller ångan kvar. D gör köttet torrt och trådigt."
+    },
+    {
+      "id": "metodkoket-silver-03",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Vinägretten skiljer sig så fort du slutar vispa. Vad tillsätter du för att den ska hålla ihop?",
+      "options": [
+        "Mer olja i en tunn stråle, så att förhållandet blir rätt mellan olja och syra",
+        "Mer vinäger, eftersom syran är det som binder ihop oljan med de andra delarna",
+        "En skvätt kallt vatten, så att oljedropparna stelnar och blir kvar i vätskan",
+        "En tesked senap, vars ämnen lägger sig runt oljedropparna och håller dem kvar"
+      ],
+      "explanation": "Senap innehåller ämnen som fungerar som emulgeringsmedel och lägger sig mellan olja och vatten, så att dropparna inte flyter ihop igen. A lockar eftersom förhållandet påverkar konsistensen, men utan emulgeringsmedel skiljer sig vinägretten ändå. B gör det värre."
+    },
+    {
+      "id": "metodkoket-silver-04",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Svampen blir blek och vattnig i pannan i stället för gyllene. Vad gör du annorlunda?",
+      "options": [
+        "Saltar svampen redan i början, så att vätskan dras ut och kokar bort snabbare",
+        "Steker i omgångar i het panna, så att svampen inte kokar i sin egen vätska",
+        "Lägger på lock, så att värmen stannar i pannan och svampen blir klar fortare",
+        "Sänker värmen och låter svampen stå länge, så att den hinner få färg i lugn takt"
+      ],
+      "explanation": "När pannan är full sjunker temperaturen, vätskan från svampen kan inte koka bort och svampen ångkokas. I omgångar och med hög värme avdunstar vätskan och ytan får färg. A lockar eftersom salt drar ut vätska, men i en full panna blir det mer vätska att koka bort."
+    },
+    {
+      "id": "metodkoket-silver-05",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Det är rusning, och lärlingen lägger hela korgen fisk i fritösen på en gång. Vad blir följden?",
+      "options": [
+        "Fisken blir klar snabbare, eftersom mer fisk håller kvar värmen i oljan bättre",
+        "Ingen skillnad, eftersom fritösens termostat genast håller samma temperatur",
+        "Oljan blir för sval, fisken suger åt sig fett och paneringen blir slapp",
+        "Oljan blir för het, så att paneringen bränns innan fisken hinner bli klar"
+      ],
+      "explanation": "Kall fisk sänker oljans temperatur, och termostaten hinner inte ta igen det. I för sval olja blir ytan inte krispig fort nog, och fisken tar upp fett. Fritera i mindre omgångar. B lockar eftersom fritösen har termostat, men den värmer inte upp så snabbt."
+    },
+    {
+      "id": "metodkoket-silver-06",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Bearnaisen har skurit sig mitt under servicen. Hur räddar du den?",
+      "options": [
+        "Ny äggula med en skvätt vatten i en ren skål, och den skurna vispas i lite i taget",
+        "Mer smält smör direkt i såsen, så att emulsionen får fett att samlas kring igen",
+        "Kraftig värme en kort stund, så att äggulorna i såsen hinner binda den på nytt",
+        "En matsked mjöl som vispas in, så att såsen reds och skilda delar hålls ihop"
+      ],
+      "explanation": "En ny äggula ger nya emulgeringsmedel. När den skurna såsen vispas in lite i taget byggs emulsionen upp igen. B lockar eftersom smör är såsens fett, men mer fett utan ny bindning gör det värre. C koagulerar gulorna."
+    },
+    {
+      "id": "metodkoket-silver-07",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Pastan ska vändas i såsen i stället för att läggas på tallriken direkt. När tar du upp den ur vattnet?",
+      "options": [
+        "När den är helt mjuk, så att den inte blir hård igen när den möter den kalla såsen",
+        "Precis när paketets tid har gått, eftersom den är framtagen för just den rätten",
+        "När den har kokat dubbelt så länge, eftersom såsen inte kan tillföra någon värme",
+        "En minut eller två före paketets tid, så att den blir klar i såsen och tar upp den"
+      ],
+      "explanation": "Pastan fortsätter att ta upp vätska och värme i såsen. Tas den upp lite tidigare blir den al dente när den serveras, och den tar upp smak från såsen. B lockar eftersom paketet anger tiden, men den gäller pasta som serveras direkt."
+    },
+    {
+      "id": "metodkoket-silver-08",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": null,
+      "prompt": "Du köper en hel lax på 10 kg. Utbytet till filé utan skinn är 55 %. Hur många portioner på 150 g får du?",
+      "options": [
+        "Omkring 66 portioner, eftersom 10 kg räcker till lika många portioner av filé",
+        "Omkring 36 portioner, eftersom 5,5 kg filé räcker till så många portioner",
+        "Omkring 50 portioner, eftersom huvud och ben väger ungefär en fjärdedel",
+        "Omkring 30 portioner, eftersom hälften av den filé som finns kvar blir svinn"
+      ],
+      "explanation": "10 kg × 0,55 = 5,5 kg filé, och 5 500 g / 150 g ≈ 36 portioner. A lockar eftersom det är den räkning som görs när man glömmer utbytet, och då blir kalkylen för portionspriset fel med nästan det dubbla."
+    },
+    {
+      "id": "metodkoket-silver-09",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": null,
+      "prompt": "Två timmar före service. Vad förbereder du först?",
+      "options": [
+        "Örterna, så att de är hackade och klara när rätterna ska läggas upp i kväll",
+        "Garnityren, så att tallrikarna går fort att lägga upp när första bordet beställer",
+        "Det som tar längst tid, som fonden och bräseringen, medan örterna får vänta",
+        "Efterrätterna, eftersom de serveras sist och annars glöms bort i stressen"
+      ],
+      "explanation": "Mise en place planeras bakifrån: det som tar längst tid startar först, och det som tappar kvalitet, som hackade örter, görs så sent som möjligt. A lockar eftersom örterna ska vara klara, men hackade örter mörknar och tappar doft om de står i flera timmar."
+    },
+    {
+      "id": "metodkoket-silver-10",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "Livsmedelsverket, Bacillus cereus.",
+      "prompt": "Det blev mycket kokt ris över efter lunchen. Det ska användas till stekt ris i morgon. Hur gör du?",
+      "options": [
+        "Breder ut riset i ett tunt lager, kyler det snabbt och ställer det kallt",
+        "Låter riset stå kvar i kastrullen med lock tills det har svalnat helt",
+        "Håller riset varmt på spisen till i morgon, så att det inte hinner bli dåligt",
+        "Ställer in hela kastrullen i kylen direkt, så att kylan börjar verka med en gång"
+      ],
+      "explanation": "Ris kan innehålla sporer av Bacillus cereus som överlever kokningen. Står riset länge i rumstemperatur kan bakterien bilda gift som inte förstörs när riset steks. Ett tunt lager kyls snabbt. D lockar eftersom kylen känns säker, men en full kastrull svalnar långsamt i mitten."
+    },
+    {
+      "id": "metodkoket-silver-11",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Potatismoset blev segt och klistrigt. Lärlingen använde matberedaren. Vad har hänt?",
+      "options": [
+        "Potatisen var för gammal, så stärkelsen hade hunnit bli till socker i lagret",
+        "Moset fick för lite smör, och utan tillräckligt mycket fett för att skydda kan stärkelsen inte omslutas",
+        "Potatisen kokades för länge, så att den sög upp mer vatten än den kunde hålla",
+        "Matberedaren slog sönder cellerna, så att stärkelsen frigjordes och blev klister"
+      ],
+      "explanation": "I kokt potatis ligger stärkelsen inne i cellerna. En matberedare slår sönder cellväggarna, stärkelsen frigörs och moset blir klistrigt. En potatispress eller passerstock lämnar cellerna hela. B lockar eftersom smör gör moset krämigt, men det kan inte rädda trasiga celler."
+    },
+    {
+      "id": "metodkoket-silver-12",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 1,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Beurre blancen ska stå klar hela kvällen. Hur håller du den?",
+      "options": [
+        "På spisen på låg värme, och sedan rör du om i den med jämna mellanrum",
+        "Ljummen i ett vattenbad eller en termos, varm men inte så varm att den skär sig",
+        "I kylen, och sedan värmer du en portion i taget i mikron när den beställs",
+        "Kokande het, eftersom smörsåser bara går att hålla säkra vid hög temperatur"
+      ],
+      "explanation": "Beurre blanc är en emulsion av smör som skär sig om den blir för varm och stelnar om den blir för kall. Ett vattenbad eller en termos håller den jämnt ljummen. A lockar eftersom låg värme låter försiktigt, men plattan blir ojämnt varm. C och D förstör emulsionen."
+    },
+    {
+      "id": "metodkoket-silver-13",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 2,
+      "reference": null,
+      "prompt": "Laxfilén är tjock i ena änden och tunn i den andra. Hur får du den jämnt tillagad?",
+      "options": [
+        "Steker den längre på den tunna sidan, så att värmen hinner jämnas ut",
+        "Höjer värmen kraftigt, så att hela filén blir klar på samma korta tid",
+        "Viker in den tunna änden under filén, så att tjockleken blir jämnare",
+        "Skär bort den tunna änden helt, eftersom den alltid blir torr ändå"
+      ],
+      "explanation": "Tillagningstiden följer tjockleken. Viks den tunna änden in blir filén jämnt tjock och klar på samma tid. Ett annat sätt är att skära den tunna delen för sig och lägga i den senare. D lockar eftersom den tunna delen ofta blir torr, men den går att rädda och ger svinn om den skärs bort."
+    },
+    {
+      "id": "metodkoket-silver-14",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 0,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Biffen har just kommit ur pannan och ska skäras i skivor till ett delat fat. Hur skär du?",
+      "options": [
+        "Tvärs över fibrerna, så att varje skiva får korta fibrer och blir mör att tugga",
+        "Längs med fibrerna, så att skivorna håller ihop och ser hela ut på fatet",
+        "Diagonalt längs fibrerna, eftersom det ger de största och snyggaste skivorna att visa fram på fatet",
+        "I tjocka skivor oavsett riktning, så att köttsaften stannar kvar i skivan"
+      ],
+      "explanation": "Muskelfibrerna i köttet är långa och sega. Skärs köttet tvärs över dem blir fibrerna korta i varje skiva, och köttet känns mörare. B lockar eftersom skivorna håller ihop bättre, men de blir sega att tugga. Låt gärna köttet vila några minuter först."
+    },
+    {
+      "id": "metodkoket-silver-15",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "axis": "techne",
+      "track": "kok",
+      "asker": "kock",
+      "correctIndex": 3,
+      "reference": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+      "prompt": "Karamellen kristalliserar och blir grynig varje gång. Vad ändrar du?",
+      "options": [
+        "Rör hela tiden under kokningen, så att sockret inte bränns fast i botten",
+        "Höjer värmen, så att sockret smälter innan det hinner bilda några kristaller",
+        "Tar strösocker av en annan sort, eftersom vissa sorter alltid kristalliserar",
+        "Slutar röra och penslar ned kristallerna från kanten med en våt pensel"
+      ],
+      "explanation": "Sockerkristaller på kanten eller från skeden faller ned och startar en kedja där hela karamellen kristalliserar. Låt sockret koka utan att röra, och pensla ned kristallerna från kanten med vatten. Lite glukos eller citronsaft hjälper också. A lockar eftersom omrörning känns säkert, men det är just omrörningen som startar kristalliseringen."
+    }
+  ]
+}
