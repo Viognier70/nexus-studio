@@ -46,6 +46,20 @@ export function RulesPanel({ open, onClose }: { open: boolean; onClose: () => vo
           <>
             {/* ORDER 311 — konkurs i säsongens sista bokslut. */}
             <p className="nx-small nxs-mt-16" data-testid="rules-season-end">{r.seasonEnd}</p>
+            {/* ORDER 360B §3 — Spelets regler samlar alla regler spelaren behöver. */}
+            <h3 className="nx-label nxs-mt-24">{r.examsHeading}</h3>
+            <ul className="nxs-rules-not" data-testid="rules-exams">
+              <li className="nx-small">{r.examsOnePerDay}</li>
+              <li className="nx-small">{r.examsCreditsOnce}</li>
+            </ul>
+            <h3 className="nx-label nxs-mt-24">{r.medalsHeading}</h3>
+            <p className="nx-small nxs-measure" data-testid="rules-medals">{r.medalsBody}</p>
+            <h3 className="nx-label nxs-mt-24">{r.menuHeading}</h3>
+            <p className="nx-small nxs-measure" data-testid="rules-menu">{r.menuBody}</p>
+            <h3 className="nx-label nxs-mt-24">{r.feesHeading}</h3>
+            <p className="nx-small nxs-measure" data-testid="rules-fees">{r.feesBody}</p>
+            <h3 className="nx-label nxs-mt-24">{r.seasonHeading}</h3>
+            <p className="nx-small nxs-measure" data-testid="rules-season">{r.seasonBody(word(SEASON.weeks))}</p>
             <h3 className="nx-label nxs-mt-24">{r.notHeading}</h3>
             <ul className="nxs-rules-not">
               <li className="nx-small">{r.notMoney}</li>

@@ -911,6 +911,49 @@ export const TABLE = {
     startHeading: { sv: 'Nexus', en: 'Nexus' },
     startSubtitle: { sv: 'Grythyttan', en: 'Grythyttan' },
     newGame: { sv: 'Nytt spel', en: 'New game' },
+    // ORDER 360B (Anders 2026-12-07) — startsidans inramning. Markerad utkast
+    // tills Anders godkänner. Konstitutionen ORDER 100: episteme, techne, phronesis;
+    // kunskap är kapital, kompetens visas i handling.
+    framing: {
+      draftLabel: { sv: 'utkast', en: 'draft' },
+      kicker: { sv: 'Grythyttan · digital tvilling', en: 'Grythyttan · digital twin' },
+      tagline: {
+        sv: 'En säsong i Grythyttan. Du lär dig, prövar och driver en krog på en digital tvilling av byn. Kunskapen är ditt kapital.',
+        en: 'A season in Grythyttan. You learn, you test and you run a kitchen in a digital twin of the village. Knowledge is your capital.'
+      },
+      whatHeading: { sv: 'Vad spelet är', en: 'What the game is' },
+      whatBody: {
+        sv: 'Ett spel om kunskapen som krävs för att bli professionell inom gastronomi och måltid — episteme (att veta), techne (att kunna) och phronesis (att välja rätt när det gäller). Kunskapen används i din verksamhet och syns i din portfölj.',
+        en: 'A game about the knowledge needed to become a professional in gastronomy and the meal — episteme (to know), techne (to be able), and phronesis (to choose well when it matters). The knowledge shows up in your business and in your portfolio.'
+      },
+      whyHeading: { sv: 'Vad du lär dig', en: 'What you learn' },
+      whyBody: {
+        sv: 'Råvaror, dryck, matsäkerhet, ekonomi, bemötande, hållbarhet och omdöme. Varje prov du klarar öppnar nya möjligheter i verksamheten och nya rader i menyn.',
+        en: 'Ingredients, drink, food safety, economy, hospitality, sustainability, and judgment. Every exam you pass opens new tools in your business and new rows on your menu.'
+      },
+      howHeading: { sv: 'Så spelar du', en: 'How you play' },
+      howBody: {
+        sv: 'Måltidens hus för kunskap och prov → verksamheten (foodtruck → vinbar → bistro) → kvällen med gästerna → bokslutet.',
+        en: 'The House of the Meal for knowledge and exams → your business (food truck → wine bar → bistro) → the evening with guests → the night report.'
+      },
+      winHeading: { sv: 'Vad du kan vinna', en: 'What you can win' },
+      winBody: {
+        sv: 'Att växa från foodtruck till krog, bygga rykte i byn och en portfölj som visar vad du har visat.',
+        en: 'To grow from food truck to kitchen, build reputation in the village, and a portfolio that shows what you have shown.'
+      },
+      bgHeading: { sv: 'Platsen', en: 'The place' },
+      bgBody: {
+        sv: 'Grythyttan är en by i Bergslagen med gastronomisk tradition. Måltidens hus i Sevillapaviljongen och Campus Grythyttan (Örebro universitet) lär sedan 1993 ut yrket — i spelet är de dina läromästare.',
+        en: 'Grythyttan is a village in Bergslagen with a gastronomic tradition. The House of the Meal in the Seville pavilion and Campus Grythyttan (Örebro University) have taught the craft since 1993 — in the game they are your teachers.'
+      },
+      modesHeading: { sv: 'Spellägen', en: 'Game modes' },
+      modeLocal: { sv: 'Spela mot byn', en: 'Play against the village' },
+      modeLocalBody: { sv: 'lokalt mot AI-gäster (öppet)', en: 'local, against AI guests (open)' },
+      modeCampaign: { sv: 'Kampanj', en: 'Campaign' },
+      modeComing: { sv: 'kommande', en: 'coming' },
+      modeOnline: { sv: 'Online på grythyttan.online', en: 'Online at grythyttan.online' },
+      continueSaved: { sv: 'Fortsätt sparat spel', en: 'Continue saved game' }
+    },
     // ORDER 300 §4 — registreringen efter startskärmen: namnet och
     // samtycket. Texten om liggaren är Designs (leveransen början i
     // Grythyttan, arrivalStrings.ts arrival.ingrid.1, arrival.ingrid.3 och
@@ -4091,6 +4134,37 @@ export const TABLE = {
         `Stjärnan kräver ${p.medal} i ${p.pavilion}, ett rykte på minst ${p.reputation} av 100 och att du klarar minst ${p.judgementPct} % av veckans situationer, av minst ${p.minRockets}. Gränserna ska hålla ${p.weeks} veckor i rad. En vecka under någon av dem, och stjärnan går förlorad.`,
       en: (p: { medal: string; pavilion: string; reputation: number; judgementPct: number; minRockets: number; weeks: string }) =>
         `The star needs ${p.medal} in ${p.pavilion}, a reputation of at least ${p.reputation} out of 100, and clearing at least ${p.judgementPct}% of the week's situations, out of at least ${p.minRockets}. The thresholds must hold for ${p.weeks} weeks in a row. One week below any of them, and the star is lost.`
+    },
+    // ORDER 360B §3 — Spelets regler samlar reglerna som spelaren behöver.
+    // Utkast tills Anders godkänner (framing.draftLabel markerar utkast också här).
+    examsHeading: { sv: 'Prov och övning', en: 'Exams and practice' },
+    examsOnePerDay: {
+      sv: 'Ett provförsök per nivå och paviljong per dag. Du kan öva så ofta du vill.',
+      en: 'One exam attempt per level and pavilion per day. You may practise as often as you wish.'
+    },
+    examsCreditsOnce: {
+      sv: 'Övningen ger krediter första gången du svarar rätt på en fråga. Därefter får du förklaringen men inga krediter.',
+      en: 'Practice gives credits the first time you answer a question correctly. After that you get the explanation but no credits.'
+    },
+    medalsHeading: { sv: 'Medaljerna', en: 'The medals' },
+    medalsBody: {
+      sv: 'Medaljer i paviljongerna låser upp menyraderna, satsningarna och verksamheterna. Du ser kraven vid varje låst del.',
+      en: 'Medals in the pavilions unlock menu rows, initiatives, and businesses. The requirements are shown at every locked part.'
+    },
+    menuHeading: { sv: 'Menyraderna', en: 'The menu rows' },
+    menuBody: {
+      sv: 'Vagnen har plats för tre menyrader, vinbaren för fyra. Kunskapen öppnar raden, pengar betalar råvarorna, du väljer vad som står på menyn.',
+      en: 'The food truck has room for three menu rows, the wine bar for four. Knowledge opens the row, cash pays for the ingredients, you choose what goes on the menu.'
+    },
+    feesHeading: { sv: 'Tillståndet och platsavgifterna', en: 'Permit and plats fees' },
+    feesBody: {
+      sv: 'Tillståndet (1 500 kr i veckan) omfattar Torget och gäller alltid. Övriga platser kostar en avgift per kväll utöver tillståndet. Varje plats visar vad du får för avgiften.',
+      en: 'The permit (SEK 1,500 per week) covers Torget and always applies. Other spots cost a fee per evening on top of the permit. Each spot shows what the fee gives you.'
+    },
+    seasonHeading: { sv: 'Säsongen', en: 'The season' },
+    seasonBody: {
+      sv: (weeks: string) => `${weeks} veckor från midsommar till kräftskiva. Söndagar är stängda och vecka blir bokslut.`,
+      en: (weeks: string) => `${weeks} weeks from Midsummer to the crayfish party. Sundays are closed and settle the week.`
     },
     numberWord: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'] as readonly string[],

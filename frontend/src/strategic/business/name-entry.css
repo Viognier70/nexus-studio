@@ -97,3 +97,85 @@
   font-style: italic;
   margin-top: 4px;
 }
+
+/* ORDER 360B — startsidans ramning. Bredare kort med flera avsnitt. */
+.business-name-card--framing {
+  max-width: 720px;
+  padding: 40px 48px 32px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.business-name-card--framing h2 {
+  font-size: 44px;
+}
+
+.business-name-draft {
+  font-style: italic;
+  color: #a37a4a;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.business-name-tagline {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #43382d;
+  margin-top: 4px;
+}
+
+.business-name-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+  margin-top: 16px;
+}
+
+.business-name-sections section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.business-name-sections h3 {
+  margin: 0;
+  font-family: var(--w-font-heading, Georgia, serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a3f2b;
+  letter-spacing: 0.02em;
+}
+
+.business-name-sections p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #43382d;
+}
+
+.business-name-modes {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #43382d;
+}
+
+.business-name-modes li em {
+  font-style: italic;
+  color: #8a6c4c;
+}
+
+@media (max-width: 720px) {
+  .business-name-card--framing {
+    padding: 24px 24px 20px;
+  }
+  .business-name-sections {
+    grid-template-columns: 1fr;
+  }
+  .business-name-card--framing h2 {
+    font-size: 32px;
+  }
+}

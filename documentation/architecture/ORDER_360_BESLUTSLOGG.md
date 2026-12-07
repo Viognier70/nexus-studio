@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360A pågår · gren `order-360a` från `main` (`b971e79d`) · **repro skrivet, lockupet gick inte att återskapa i #playtest=1-flödet** · hela flödet går igenom (reducer-testerna 2/2 gröna, Playwright-flödet 23 steg utan krasch) · fortsätter med 360B direkt efter commit och push.
+**Läge:** 2026-12-07 · 360B klart, 360C nästa · gren `order-360b` från `order-360a` (`cdfddcc8`) · startsidans ramning + utökad Spelets regler-sida pushad; typecheck och hela sviten (258 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
@@ -25,6 +25,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Vad som istället kan ha upplevts som en lockup:** "Din verksamhet" (namn-overlayen) visas direkt efter "Ta över". Texten säger "Din en food truck står vid torget" (grammatiskt ovanligt — missad böjning) med ett tomt inmatningsfält och en avstängd "Öppna verksamheten"-knapp. Utan tydlig uppmaning kan en spelare tolka den som att spelet står still. 360E §4 adresserar just detta: "Namnet på foodtrucken: vid namngivningen står köket (Din foodtruck: svensk grill)." — jag föreslår att 360E implementerar både den klargörande texten och fixar grammatiken.
 - **Källa:** mina egna provkörningar 2026-12-07; `reports/order360a/`.
 - **Ändras tillbaka:** om Anders kan återskapa i annan webbläsare/sparfil/sekvens — återöppna 360A och börja från den konkreta repro:n.
+
+### 2026-12-07 · 360B · Utkastmarkerad text, inget kräver godkännande förrän publicering
+- **Beslut:** `nexusStrings.ts introduction.framing.draftLabel` ("utkast" / "draft") visas i kickern på startsidan; alla framingsträngar är nya och skrivna av Code. Anders godkänner före publicering.
+- **Skäl:** ORDER 360B §2 — "Ett första utkast skrivs av Code utifrån konstitutionen och märks utkast; Anders godkänner."
+- **Källa:** ORDER 360B §2.
+- **Ändras tillbaka:** ta bort `draftLabel`-raden i kickern och lämna `framing.*` som de är när Anders godkänt.
+
+### 2026-12-07 · 360B · Faktakoll: Campus Grythyttan sedan 1993
+- **Beslut:** `introduction.framing.bgBody` säger "sedan 1993". Jag har inte källa i repot.
+- **Skäl:** allmän kännedom — kolla i brännpunkten för publicering.
+- **Källa:** ingen i repot; flagga i rapporten.
+- **Ändras tillbaka:** stryk årtalet eller ändra siffran.
 
 ### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
 - **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.
