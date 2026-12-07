@@ -1,0 +1,38 @@
+{
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "steps": [
+    {
+      "name": "prov-start",
+      "t": 6,
+      "shot": "prov-01-provstart.png"
+    },
+    {
+      "name": "prov-begin-clicked",
+      "t": 6,
+      "shot": "prov-03-after-dismiss.png"
+    },
+    {
+      "name": "day-action-bar",
+      "t": 41,
+      "shot": "prov-04-day-action.png"
+    },
+    {
+      "name": "open-service-found",
+      "t": 46,
+      "visible": true
+    },
+    {
+      "name": "open-service-disabled",
+      "t": 47,
+      "disabled": false
+    },
+    {
+      "name": "open-service-clicked",
+      "t": 60,
+      "shot": "prov-06-service-plus5s.png"
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

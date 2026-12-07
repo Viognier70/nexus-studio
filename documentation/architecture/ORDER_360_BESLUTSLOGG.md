@@ -1,0 +1,33 @@
+# ORDER 360 — beslutslogg
+
+**Läge:** 2026-12-07 · 360A pågår · gren `order-360a` från `main` (`b971e79d`) · **repro skrivet, lockupet gick inte att återskapa i #playtest=1-flödet** · hela flödet går igenom (reducer-testerna 2/2 gröna, Playwright-flödet 23 steg utan krasch) · fortsätter med 360B direkt efter commit och push.
+
+**Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
+1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
+2. Är det en hängning med spinnande CPU (infinite loop) eller en frusen UI där ingenting händer?
+3. Blev det ett fel i konsolen (Browser DevTools) när låset skedde?
+
+---
+
+## Beslut som fattas i ordning
+
+Format per rad: *datum · delorder · beslutet · skäl · källa · hur det ändras tillbaka*.
+
+### 2026-12-07 · 360A · Grenkedja börjar i `order-360a` från `main`
+- **Beslut:** 360A läggs på en ny gren utgående från `main` (`b971e79d`, "ORDER 350R: silverfrågor för Metodköket"). Delordrarna 360A–360I läggs sedan som en kedja (360B från 360A, 360C från 360B, osv), som ORDER 350 gjorde.
+- **Skäl:** ORDER 360 §Arbetssätt pekar på ORDER 350:s regler. Main är där 350-kedjan slutade, så det är rätt startpunkt.
+- **Källa:** ORDER 360 inledning; ORDER 350 § Grenar och push.
+- **Ändras tillbaka:** `git branch -D order-360a`.
+
+### 2026-12-07 · 360A · Lockup gick inte att återskapa — flödet passerar
+- **Beslut:** Jag kan inte reproducera "spelet låser sig när foodtrucken skulle börja köra efter inträdesprovet" från ett rent flöde i `#playtest=1` på nuvarande `main` (`b971e79d`). Både sim-nivå (`src/sim/__tests__/order360aFlow.test.ts`, 2/2 gröna) och UI-nivå (`scripts/order360a-repro.mjs`) går igenom hela flödet (ny spelare → brons i Stensöta → ladder-take → namn → öppna för kvällen → service startar).
+- **Skäl:** Flera repros kördes mot `vite dev` på port 5173, i Chromium. Alla 23 stegen gick fram: foodtrucken togs, namnet "Testvagnen" skrevs in, "Öppna för kvällen"-knappen var aktiv och klickbar, service startade (screenshots `reports/order360a/11-service-plus5s.png` visar att spelet körs med klockan som tickar 18.16 → 18.24). 94 varningar om `THREE.Material: parameter 'emissive' has value of undefined` syns i konsolen men inga JS-fel; de kommer från `scene/playerTruck.ts:234` och `scene/village/VillageVenues.tsx:84` där `emissive: e ? new THREE.Color(e) : undefined` sätter undefined i stället för att inte sätta fältet alls.
+- **Vad som istället kan ha upplevts som en lockup:** "Din verksamhet" (namn-overlayen) visas direkt efter "Ta över". Texten säger "Din en food truck står vid torget" (grammatiskt ovanligt — missad böjning) med ett tomt inmatningsfält och en avstängd "Öppna verksamheten"-knapp. Utan tydlig uppmaning kan en spelare tolka den som att spelet står still. 360E §4 adresserar just detta: "Namnet på foodtrucken: vid namngivningen står köket (Din foodtruck: svensk grill)." — jag föreslår att 360E implementerar både den klargörande texten och fixar grammatiken.
+- **Källa:** mina egna provkörningar 2026-12-07; `reports/order360a/`.
+- **Ändras tillbaka:** om Anders kan återskapa i annan webbläsare/sparfil/sekvens — återöppna 360A och börja från den konkreta repro:n.
+
+### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
+- **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.
+- **Skäl:** ORDER 360A kräver "skriv ett test som går igenom hela flödet". Sim-testet körs av CI; Playwright-scriptet är dokumentation för hur jag försökte reproducera.
+- **Källa:** ORDER 360A sista meningen.
+- **Ändras tillbaka:** ta bort `order360aFlow.test.ts` och `scripts/order360a-repro.mjs` + `scripts/order360a-prov.mjs`.

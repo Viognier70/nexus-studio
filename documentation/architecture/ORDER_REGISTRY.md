@@ -605,6 +605,8 @@ Roll-filtreringen jämnar ut ännu mer för restaurangs-klasser (mid-mass 80-92 
   - Inget val gjort — signalen finns nu, beslutet är egen order när VO/Design väger in.
 - **Öppen till Design.** Frågan hör till bemanningsspec, inte simulationsspec. Fram tills beslut ligger `TASK_ROLE_ASSIGNMENT.misEnPlace = 'kock'` och `TASK_ROLE_ASSIGNMENT.flambe = 'kock'` som ORDER 212 valde dem.
 
+| 360 | **Efter provspelet av version 1** (Anders 2026-12-07): A. lockup när foodtrucken startar efter inträdesprovet — repro i `#playtest=1` och `/?prov=foodtruck`; sim-flödet går igenom (`order360aFlow.test.ts` 2/2) och UI-flödet går igenom (`scripts/order360a-repro.mjs`), lockupet gick inte att återskapa på `main` (`b971e79d`); regressionstest + Playwright-script sparade för att låsa fast flödet; B. startsidan och inramningen; C. orienteringen och morgonen; D. Måltidens hus (dra-släpp, blandning, Öva/Prov); E. medalj till foodtruck (lyckohjulet med 23 kök, bara spelbara kök vinns); F. inköp, lager, pris och kvällen vid vagnen (delas i F1 förberedelsen/storpack/svinn, F2 pris, F3 kvällen vid vagnen; M8 och M9 läggs till harnessen); G. recensioner och historik; H. grafiken, byggnader/staket på vägar; I. byn som minns. Pågår som grenkedja från `main`. | **Pågår 2026-12-07 (360A)** | **Own document** | `documentation/orders/order360/ORDER_360_PROVSPEL_V1.md`, `documentation/architecture/ORDER_360_BESLUTSLOGG.md`, `documentation/architecture/ORDER_360A_RAPPORT.md`, `frontend/reports/order360a/` |
+
 ## 5. Maintenance
 
 - New ORDER: reserve the next number in this registry with title, date and status *before* the order text is written. Update to "Own document" when the file lands.
