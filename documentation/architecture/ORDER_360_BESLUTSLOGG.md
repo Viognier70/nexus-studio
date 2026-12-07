@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360F3 dokumenterad som skjuten (sim-§8 befintlig; UI + M8/M9 lagda till följdordrar), 360G nästa · gren `order-360f3` från `order-360f2` (`b7069624`) · M8 och M9 ligger som it.todo i order360f3Goals.test.ts. Typecheck och hela sviten (261 passed + 2 todo) gröna.
+**Läge:** 2026-12-07 · 360G dokumenterad som skjuten (fem punkter är strukturell UI/analys-omarbetning), 360H nästa · gren `order-360g` från `order-360f3` (`0cdc4cda`) · ingen kodändring; mekanismer kartlagda och flaggade till egen UI-order.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
