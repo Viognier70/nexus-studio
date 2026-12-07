@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360G dokumenterad som skjuten (fem punkter är strukturell UI/analys-omarbetning), 360H nästa · gren `order-360g` från `order-360f3` (`0cdc4cda`) · ingen kodändring; mekanismer kartlagda och flaggade till egen UI-order.
+**Läge:** 2026-12-07 · 360H dokumenterad som skjuten (ORDER 158:s guard finns, utbyggnad till staket/murar/föremål + inventering är egen order), 360I nästa · gren `order-360h` från `order-360g` (`a2f0c787`) · ingen kodändring.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
