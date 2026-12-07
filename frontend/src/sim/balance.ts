@@ -1433,6 +1433,19 @@ export function playableTruckCuisines(): readonly TruckCuisineId[] {
   return TRUCK_CUISINES.list.filter((c) => c.playable).map((c) => c.id);
 }
 
+// ORDER 360F2 (Anders 2026-12-07) — pris som löfte. Spelaren sätter priset per rätt
+// inom ett spann kring grundpriset (DISHES[].suggestedPrice). Band ±40 % enligt ordern
+// (360F2 §6). Clamp görs där priset läses (sim/pricing.ts dishPrice).
+export const PRICE_BAND = {
+  section: 'Verksamhetsklasserna',
+  // Lägsta tillåtna multiplikator mot grundpriset.
+  minMultiplier: 0.6,
+  // Högsta tillåtna multiplikator mot grundpriset.
+  maxMultiplier: 1.4,
+  // Steget i priset per klick (10 kr).
+  stepSek: 10
+} as const;
+
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,
 // Designs D9 curiousMarker.ts och tilläggets curiousCard.ts). En förbipasserande blir nyfiken,
 // läser skylten, luktar och tvekar. Ett klick öppnar en fråga ur foodtruckens bank, och svaret avgör:

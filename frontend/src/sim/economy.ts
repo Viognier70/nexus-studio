@@ -276,6 +276,10 @@ export interface EconomyState {
   // Sätts när foodtrucken öppnas (sim/ladder.ts openFoodtruck) av lyckohjulet; i v1 alltid
   // defaultCuisineId. Saknas i äldre sparfiler: då läses defaultCuisineId.
   foodtruckCuisine?: import('./balance').TruckCuisineId;
+  // ORDER 360F2 §6 (Anders 2026-12-07) — spelarens egna priser per rätt (dishId → priceSek).
+  // Clamp:as till DISHES[].suggestedPrice × PRICE_BAND när priset läses (sim/pricing.ts dishPrice).
+  // Tomt/undefined = använd grundpriset.
+  menuPrices?: Record<string, number>;
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.

@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360F1 §1+§5 klart, 360F2 nästa · gren `order-360f1` från `order-360e` (`0cc272ba`) · knappen heter "Förbered kvällen", marginalen syns per rätt (Inköp X · säljs för Y · marginal Z); §3 storpack/småpack och §4 ekologiskt svinnmått skjutna. Typecheck och hela sviten (260 passed) gröna.
+**Läge:** 2026-12-07 · 360F2 datamodell klar, 360F3 nästa · gren `order-360f2` från `order-360f1` (`83f0ec40`) · PRICE_BAND (±40 %) + menuPrices + sim/pricing.ts (dishPrice, clampPrice, priceBandSek) + 5 tester; UI-sättare och sim-löfte-effekten lagda till 360F3. Typecheck och hela sviten (261 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
