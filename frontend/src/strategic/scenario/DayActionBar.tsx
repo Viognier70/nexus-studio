@@ -214,6 +214,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
           <NxLabel>
             <span className="nx-accent-text">
               {s.label(strings.calendar.weekdays[cal.weekday], cal.week, SEASON.weeks)}
+              {/* ORDER 360C §5 — tiden syns alltid: dagens service står med. */}
+              <span data-testid="morning-label-service">{s.labelService(cal.isServiceDay)}</span>
               {/* ORDER 315b del 2 — Designs D7 (venueTier.ts morningLine): krogens namn, steget och nivån.
                   ORDER 334 D — namnet är det spelaren gav banken när lokalen var vald. */}
               {business && bizName && <> · <span data-testid="morning-business-name">{bizName}</span></>}
@@ -242,6 +244,12 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
               ? strings.economy.noBusinessBody
               : cal.isServiceDay ? strings.morning.serviceDayBody : strings.morning.sundayBody}
           </p>
+          {/* ORDER 360C §1 — morgonen som orientering: en mening var om Måltidens hus och verksamheten. */}
+          <div className="nxs-dark-box nxs-mt-16" data-testid="morning-orientation" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+            <div className="nx-label nx-accent-text">{s.orientationHeading}</div>
+            <p className="nx-small" data-testid="morning-orientation-house"><strong>{strings.knowledge.houseButton}:</strong> {s.orientationHouse}</p>
+            <p className="nx-small" data-testid="morning-orientation-business"><strong>{business ? (stepName ?? strings.economy.classes[business]) : strings.economy.classes.foodtruck}:</strong> {s.orientationBusiness}</p>
+          </div>
           {morningEvents.length > 0 && (
             <p className="nx-small nxs-mt-8" data-testid="morning-events">
               <strong>{strings.service.morningEvents}:</strong> {morningEvents.map((e) => e.text).join(' ')}

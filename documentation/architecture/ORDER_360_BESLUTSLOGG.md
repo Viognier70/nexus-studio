@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360B klart, 360C nästa · gren `order-360b` från `order-360a` (`cdfddcc8`) · startsidans ramning + utökad Spelets regler-sida pushad; typecheck och hela sviten (258 passed) gröna.
+**Läge:** 2026-12-07 · 360C klart (minimalt), 360D nästa · gren `order-360c` från `order-360b` (`929408bf`) · orienteringsraden och tiden-syns-alltid pushade; §2 karta, §3 satsningar (skjuts till 360F1), §4 låst och §6 vägen tillbaka dokumenterade som delvis befintliga/skjutna. Typecheck och hela sviten (258 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
@@ -37,6 +37,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Skäl:** allmän kännedom — kolla i brännpunkten för publicering.
 - **Källa:** ingen i repot; flagga i rapporten.
 - **Ändras tillbaka:** stryk årtalet eller ändra siffran.
+
+### 2026-12-07 · 360C · Datum (onsdag 3 juni) inte infört
+- **Beslut:** labeln utvidgas med `· kvällsservice i kväll` / `· söndagsstängt`, men inte med ett kalenderdatum.
+- **Skäl:** spelet räknar dagar relativt säsongens start, inte som en Julianskt datum. Att fejka "onsdag 3 juni" från midsommar kräver en datumskala som rimligen hör ihop med en kalenderreform; större än 360C.
+- **Källa:** ORDER 360C §5 (ville "onsdag 3 juni · kvällsservice"), begränsat till "kvällsservice".
+- **Ändras tillbaka:** lägg till ett datum i `morning.labelService` eller en ny `morning.labelDate`.
+
+### 2026-12-07 · 360C · Karta (§2), flytt av satsningar (§3), låst-visning (§4) skjuts
+- **Beslut:** kartan av vägen blir en egen (tyngre) delorder; flytten av satsningar ligger i 360F1 "Förbered kvällen"; den enhetliga låst-visningen av vinbaren och bistron i morgonens vy sparas som en följdpunkt, eftersom DinVagButton redan ger en vy med vägen och krav.
+- **Skäl:** scope — 360C är en av nio delordrar och ska vara minimalt.
+- **Källa:** ORDER 360 inledning (det minsta som löser problemet).
+- **Ändras tillbaka:** utred kartan som egen order; flytta satsningar som del av 360F1; lägg till en "låst"-rad för vinbaren/bistron i DayActionBar.
 
 ### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
 - **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.

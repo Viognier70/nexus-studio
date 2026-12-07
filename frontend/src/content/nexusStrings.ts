@@ -1296,6 +1296,21 @@ export const TABLE = {
         sv: (weekday: string, week: number, weeks: number) => `${weekday} morgon · vecka ${week} av ${weeks}`,
         en: (weekday: string, week: number, weeks: number) => `${weekday} morning · week ${week} of ${weeks}`
       },
+      // ORDER 360C §5 — tiden syns alltid: dagens service står på morgonens radrubrik.
+      labelService: {
+        sv: (serviceDay: boolean) => serviceDay ? ' · kvällsservice i kväll' : ' · söndagsstängt',
+        en: (serviceDay: boolean) => serviceDay ? ' · evening service tonight' : ' · Sunday closed'
+      },
+      // ORDER 360C §1 — morgonen som orientering. En mening var om Måltidens hus och verksamheten.
+      orientationHeading: { sv: 'Två vägar varje dag', en: 'Two paths each day' },
+      orientationHouse: {
+        sv: 'Måltidens hus är där du övar och gör prov — kunskapen öppnar menyn, satsningarna och vägen uppåt.',
+        en: 'The House of the Meal is where you practise and take exams — knowledge opens the menu, the initiatives, and the path upward.'
+      },
+      orientationBusiness: {
+        sv: 'Verksamheten är där du använder kunskapen: välj plats och satsningar, öppna för kvällen och sälj.',
+        en: 'The business is where you use the knowledge: pick spot and initiatives, open for the evening and serve.'
+      },
       heading: { sv: 'Vad gör du i dag?', en: 'What will you do today?' },
       sundayHeading: { sv: 'Söndag. Fyra platser, en lång dag.', en: 'Sunday. Four slots, a long day.' },
       slot: { sv: (n: number) => `Plats ${n}`, en: (n: number) => `Slot ${n}` },
