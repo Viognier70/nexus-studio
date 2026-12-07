@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360F2 datamodell klar, 360F3 nästa · gren `order-360f2` från `order-360f1` (`83f0ec40`) · PRICE_BAND (±40 %) + menuPrices + sim/pricing.ts (dishPrice, clampPrice, priceBandSek) + 5 tester; UI-sättare och sim-löfte-effekten lagda till 360F3. Typecheck och hela sviten (261 passed) gröna.
+**Läge:** 2026-12-07 · 360F3 dokumenterad som skjuten (sim-§8 befintlig; UI + M8/M9 lagda till följdordrar), 360G nästa · gren `order-360f3` från `order-360f2` (`b7069624`) · M8 och M9 ligger som it.todo i order360f3Goals.test.ts. Typecheck och hela sviten (261 passed + 2 todo) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
