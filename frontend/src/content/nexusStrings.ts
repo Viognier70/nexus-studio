@@ -1022,6 +1022,11 @@ export const TABLE = {
       sv: (cls: string) => `Din ${cls} står vid torget. Vad ska den heta?`,
       en: (cls: string) => `Your ${cls} stands by the square. What should it be called?`
     },
+    // ORDER 360E §4 — vid namngivningen står köket: "Din foodtruck: svensk grill".
+    nameBodyTruck: {
+      sv: (cuisine: string) => `Din foodtruck: ${cuisine}. Den står vid Torget. Vad ska den heta?`,
+      en: (cuisine: string) => `Your food truck: ${cuisine}. It stands by Torget. What should it be called?`
+    },
     namePlaceholder: { sv: 'Verksamhetens namn', en: 'Name of the business' },
     endContinue: { sv: 'Fortsätt', en: 'Continue' }
   },

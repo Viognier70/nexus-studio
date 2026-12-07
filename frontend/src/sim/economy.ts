@@ -272,6 +272,10 @@ export interface EconomyState {
   // MENU_ROWS). Tomt/undefined = auto (de öppnade raderna upp till slot-gränsen). Spelaren
   // väljer i morgonen; UI följdorder.
   menuRows?: { vagnen?: string[]; vinbaren?: string[] };
+  // ORDER 360E §3 (Anders 2026-12-07) — foodtruckens kök (balance.ts TRUCK_CUISINES.id).
+  // Sätts när foodtrucken öppnas (sim/ladder.ts openFoodtruck) av lyckohjulet; i v1 alltid
+  // defaultCuisineId. Saknas i äldre sparfiler: då läses defaultCuisineId.
+  foodtruckCuisine?: import('./balance').TruckCuisineId;
   // ORDER 340 A — inredningen som lades på lånet när vinbaren togs över i en annan lokal än Torget (balance.ts PREMISES_MOVE).
   fitOutSek?: number;
   // ORDER 341 C — flyttarna under säsongen (sim/ladder.ts movePremises) och dagen för den senaste.

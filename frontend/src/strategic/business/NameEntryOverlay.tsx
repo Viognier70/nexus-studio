@@ -16,6 +16,8 @@ import { useCamera } from '../camera/CameraContext';
 import './name-entry.css';
 import { useSave } from '../save/SaveContext';
 import { useSimState } from '../simulation/SimulationProvider';
+import { useLanguage } from '../../content/language';
+import { TRUCK_CUISINES } from '../../sim/balance';
 import type { PlayerRegistration } from '../types';
 
 const intro = strings.introduction;
@@ -146,7 +148,13 @@ export function NameEntryOverlay({ onNewGame }: Props) {
     );
   }
   const cls = sim.economy.businessClass;
-  const body = cls ? intro.nameBody(intro.classesIndefinite[cls]) : strings.business.firstRunBody;
+  const lang = useLanguage();
+  // ORDER 360E §4 — vid namngivningen står köket: "Din foodtruck: svensk grill".
+  const cuisineId = sim.economy.foodtruckCuisine ?? TRUCK_CUISINES.defaultCuisineId;
+  const cuisineName = TRUCK_CUISINES.list.find((c) => c.id === cuisineId)?.name[lang] ?? cuisineId;
+  const body = cls === 'foodtruck'
+    ? intro.nameBodyTruck(cuisineName)
+    : cls ? intro.nameBody(intro.classesIndefinite[cls]) : strings.business.firstRunBody;
   const placeholder = cls ? intro.namePlaceholder : strings.business.firstRunPlaceholder;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {

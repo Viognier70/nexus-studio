@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360D §3 + §6 klart, 360E nästa · gren `order-360d` från `order-360c` (`9a0933cd`) · svarsalternativen blandas (nytt test 3/3), "salen" → "matsalspersonalen" i de tydliga personalsyftningarna; §1 dra-släpp, §2 förloppstexter, §4 Öva/Prov-form, §5 summering skjutna till följdordrar. Typecheck och hela sviten (259 passed) gröna.
+**Läge:** 2026-12-07 · 360E §3+§4 klart, 360F1 nästa · gren `order-360e` från `order-360d` (`7776e7c7`) · TRUCK_CUISINES datamodell (23 kök, bara svensk-grill spelbar), köket sätts vid openFoodtruck, namnsidan säger "Din foodtruck: svensk grill"; §1 medaljsidans "nästa steg" och §2 större lån per medalj samt lyckohjuls-UI skjutna. Typecheck och hela sviten (260 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
@@ -67,6 +67,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Skäl:** "salen bjuder på champagne" (gäster) och "ljusen sköter salen" (rum) är inte personalreferenser; ordet funkar i sin ursprungliga betydelse där.
 - **Källa:** ORDER 360D §6 ("salen om personalen byts mot matsalspersonalen"). Inte "salen överallt".
 - **Ändras tillbaka:** rulla tillbaka strängändringarna i `nexusStrings.ts` och frågan `kalastorget-brons-19`.
+
+### 2026-12-07 · 360E · Lyckohjuls-UI skjuts; köket sätts direkt vid openFoodtruck
+- **Beslut:** `economy.foodtruckCuisine` sätts till `TRUCK_CUISINES.defaultCuisineId` ('svensk-grill') när vagnen öppnas i v1. Inget hjul visas för spelaren.
+- **Skäl:** i v1 är bara ett kök spelbart; hjulets jobb är då att alltid landa där. UI-komponenten är scope för en egen följdorder; data-modellen räcker för att §4 ska fungera (namnsidan säger köket).
+- **Källa:** ORDER 360E §3 ("Bara spelbara kök kan vinnas. I version 1 är det svensk grill.") och scopebegränsning i ORDER 360-inledningen.
+- **Ändras tillbaka:** bygg en `WheelOfFortune`-komponent som renderar efter LADDER_TAKE och sätter foodtruckCuisine via ny action.
+
+### 2026-12-07 · 360E · TRUCK_CUISINES section pekar på 'Verksamhetsklasserna'
+- **Beslut:** `TRUCK_CUISINES.section = 'Verksamhetsklasserna'` (samma som FOODTRUCK).
+- **Skäl:** `order262 balance.test.ts` kräver att varje section finns i speldesignens rubriker. 'Foodtruckens kök' finns inte där; 'Verksamhetsklasserna' är den naturliga ägaren för foodtruckens kök.
+- **Källa:** `src/sim/__tests__/balance.test.ts`, konvention från FOODTRUCK, GASTGIVERI, OLKROG etc.
+- **Ändras tillbaka:** lägg till rubriken 'Foodtruckens kök' i speldesignen och byt section.
 
 ### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
 - **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.

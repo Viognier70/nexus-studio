@@ -15,7 +15,7 @@
 // Stjärnan delas bara ut från bistron (LadderStep.starsPossible).
 
 import type { BusinessClassId } from './balance';
-import { FLOOR, FOODTRUCK, LADDER, MEDAL_LEVELS, ECONOMY, LOAN, PREMISES_MOVE, TEAM_BY_CLASS } from './balance';
+import { FLOOR, FOODTRUCK, LADDER, MEDAL_LEVELS, ECONOMY, LOAN, PREMISES_MOVE, TEAM_BY_CLASS, TRUCK_CUISINES } from './balance';
 import { teamForClass } from '../strategic/simulation/team';
 import { ladderOf, nextStep, refitClosedToday, stepSpec, type LadderOffer, type LadderState, type PlayableStep, type StepRequirement } from './ladderStep';
 export * from './ladderStep';
@@ -145,14 +145,21 @@ export function currentOffer(state: SimulationState): LadderOffer | null {
   return ladderOf(state)?.offer ?? introOffer(state);
 }
 
-/** ORDER 315b — foodtrucken öppnas: utan lån, laget kocken (spelaren) och medhjälparen. */
+/** ORDER 315b — foodtrucken öppnas: utan lån, laget kocken (spelaren) och medhjälparen.
+ *  ORDER 360E §3 — köket sätts samtidigt. I v1 alltid TRUCK_CUISINES.defaultCuisineId ('svensk-grill');
+ *  lyckohjuls-UI införs i en följdorder. */
 export function openFoodtruck(state: SimulationState): SimulationState {
   const opened = openFirstBusiness(state, 'foodtruck');
   return {
     ...opened,
     // Foodtruckens lag: spelaren vid grillen (kocken) och medhjälparen.
     team: teamForClass(state.team, TEAM_BY_CLASS.roles.foodtruck, false, state.day.dayNumber),
-    economy: { ...opened.economy, loan: null },
+    economy: {
+      ...opened.economy,
+      loan: null,
+      // ORDER 360E §3 — köket avgörs av lyckohjulet; i v1 alltid svensk-grill.
+      foodtruckCuisine: opened.economy.foodtruckCuisine ?? TRUCK_CUISINES.defaultCuisineId
+    },
     ladder: { step: 'foodtruck', reachedOnDay: { foodtruck: state.day.dayNumber }, offer: null }
   };
 }

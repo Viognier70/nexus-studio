@@ -1385,6 +1385,54 @@ export const FOODTRUCK = {
   capPerEvening: 75
 } as const;
 
+// ORDER 360E §3 (Anders 2026-12-07) — foodtruckens kök avgörs av lyckohjulet vid namngivningen.
+// Datamodellen: 23 fält, men bara spelbara kök kan vinnas i v1 (svensk grill). Ett nytt kök
+// görs spelbart genom att lägga till en egen frågebank och meny (`playable: true`) — ingen kodändring.
+// Nycklarna används som `foodtruckCuisine` i SimulationState och i strängar.
+export const TRUCK_CUISINES = {
+  section: 'Verksamhetsklasserna',
+  // 23 kök (ORDER 360E §3). I v1 är bara 'svensk-grill' spelbar; övriga visas som "kommer"
+  // och lyckohjulet landar aldrig på dem. Namnen är utkast tills Anders godkänner.
+  list: [
+    { id: 'svensk-grill', name: { sv: 'svensk grill', en: 'Swedish grill' }, playable: true },
+    { id: 'balkan', name: { sv: 'Balkan', en: 'Balkan' }, playable: false },
+    { id: 'nordafrikanskt', name: { sv: 'nordafrikanskt', en: 'North African' }, playable: false },
+    { id: 'mexikanskt', name: { sv: 'mexikanskt', en: 'Mexican' }, playable: false },
+    { id: 'brasilianskt', name: { sv: 'brasilianskt', en: 'Brazilian' }, playable: false },
+    { id: 'thailandskt', name: { sv: 'thailändskt', en: 'Thai' }, playable: false },
+    { id: 'smorrebrod', name: { sv: 'dansk smørrebrød', en: 'Danish smørrebrød' }, playable: false },
+    { id: 'pinchos-tapas', name: { sv: 'pinchos och tapas', en: 'pinchos and tapas' }, playable: false },
+    { id: 'libanesiskt', name: { sv: 'libanesiskt', en: 'Lebanese' }, playable: false },
+    { id: 'indisk-gatumat', name: { sv: 'indisk gatumat', en: 'Indian street food' }, playable: false },
+    { id: 'vietnamesiskt', name: { sv: 'vietnamesiskt', en: 'Vietnamese' }, playable: false },
+    { id: 'japanskt', name: { sv: 'japanskt', en: 'Japanese' }, playable: false },
+    { id: 'koreanskt', name: { sv: 'koreanskt', en: 'Korean' }, playable: false },
+    { id: 'grekiskt', name: { sv: 'grekiskt', en: 'Greek' }, playable: false },
+    { id: 'turkiskt', name: { sv: 'turkiskt', en: 'Turkish' }, playable: false },
+    { id: 'etiopiskt', name: { sv: 'etiopiskt', en: 'Ethiopian' }, playable: false },
+    { id: 'peruanskt', name: { sv: 'peruanskt', en: 'Peruvian' }, playable: false },
+    { id: 'karibiskt', name: { sv: 'karibiskt', en: 'Caribbean' }, playable: false },
+    { id: 'italienskt', name: { sv: 'italienskt', en: 'Italian' }, playable: false },
+    { id: 'amerikansk-bbq', name: { sv: 'amerikansk barbecue', en: 'American barbecue' }, playable: false },
+    { id: 'kinesiska-dumplings', name: { sv: 'kinesiska dumplings', en: 'Chinese dumplings' }, playable: false },
+    { id: 'georgiskt', name: { sv: 'georgiskt', en: 'Georgian' }, playable: false },
+    { id: 'finskt-samiskt', name: { sv: 'finskt och samiskt', en: 'Finnish and Sámi' }, playable: false }
+  ] as const,
+  // Default när hjulet landar — i v1 alltid svensk grill.
+  defaultCuisineId: 'svensk-grill',
+  // Antalet val på hjulet efter antal medaljer vid foodtruck-starten (360E §3):
+  // 1 medalj → hjulet avgör (ingen valfrihet); 2 medaljer eller 7/8 → ett nytt snurr eller
+  // val mellan två; 3 medaljer eller 8/8 → fritt val. Siffrorna är startvärden att kalibrera.
+  wheelChoices: { oneMedal: 1, twoMedals: 2, threeMedals: 3 }
+} as const;
+
+export type TruckCuisineId = (typeof TRUCK_CUISINES.list)[number]['id'];
+
+/** Spelbara kök (playable: true). I v1: ['svensk-grill']. */
+export function playableTruckCuisines(): readonly TruckCuisineId[] {
+  return TRUCK_CUISINES.list.filter((c) => c.playable).map((c) => c.id);
+}
+
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,
 // Designs D9 curiousMarker.ts och tilläggets curiousCard.ts). En förbipasserande blir nyfiken,
 // läser skylten, luktar och tvekar. Ett klick öppnar en fråga ur foodtruckens bank, och svaret avgör:
