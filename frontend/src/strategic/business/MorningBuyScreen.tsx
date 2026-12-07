@@ -92,7 +92,7 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
     <div key={r.dishId} className="nxs-buy-row" data-testid={`buy-row-${r.dishId}`}>
       <div style={{ minWidth: 0 }}>
         <div className="nxs-row-title">{r.name}</div>
-        <div className="nxs-row-sub">{T.dishSub(formatSek(r.costSek), formatSek(r.priceSek))}</div>
+        <div className="nxs-row-sub">{T.dishSub(formatSek(r.costSek), formatSek(r.priceSek), formatSek(Math.max(0, r.priceSek - r.costSek)))}</div>
         <div className="nxs-row-sub nxs-row-stock" data-testid={`stock-${r.dishId}`} data-portions={r.portions} data-evenings={r.evenings ?? ''} data-expires={r.expiresInDays ?? ''}>
           {r.portions > 0 ? [T.stockDish(r.portions), r.evenings !== null ? T.lasts(r.evenings) : null, r.expiresInDays !== null ? T.expires(r.expiresInDays) : null].filter(Boolean).join(' · ') : T.stockEmpty}
         </div>

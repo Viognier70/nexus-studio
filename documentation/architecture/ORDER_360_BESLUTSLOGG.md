@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360E §3+§4 klart, 360F1 nästa · gren `order-360e` från `order-360d` (`7776e7c7`) · TRUCK_CUISINES datamodell (23 kök, bara svensk-grill spelbar), köket sätts vid openFoodtruck, namnsidan säger "Din foodtruck: svensk grill"; §1 medaljsidans "nästa steg" och §2 större lån per medalj samt lyckohjuls-UI skjutna. Typecheck och hela sviten (260 passed) gröna.
+**Läge:** 2026-12-07 · 360F1 §1+§5 klart, 360F2 nästa · gren `order-360f1` från `order-360e` (`0cc272ba`) · knappen heter "Förbered kvällen", marginalen syns per rätt (Inköp X · säljs för Y · marginal Z); §3 storpack/småpack och §4 ekologiskt svinnmått skjutna. Typecheck och hela sviten (260 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
@@ -79,6 +79,12 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Skäl:** `order262 balance.test.ts` kräver att varje section finns i speldesignens rubriker. 'Foodtruckens kök' finns inte där; 'Verksamhetsklasserna' är den naturliga ägaren för foodtruckens kök.
 - **Källa:** `src/sim/__tests__/balance.test.ts`, konvention från FOODTRUCK, GASTGIVERI, OLKROG etc.
 - **Ändras tillbaka:** lägg till rubriken 'Foodtruckens kök' i speldesignen och byt section.
+
+### 2026-12-07 · 360F1 · Storpack/småpack och ekologiskt svinnmått skjuts
+- **Beslut:** datamodellen och UI för två paket-storlekar per råvara samt ett ekologiskt mått i bokslutet läggs som separata jobb.
+- **Skäl:** båda är datamodellsändringar som inte ryms i F1:s scope; F1 fokuserar på termen "Förbered kvällen" och marginalen per rätt, som båda kan göras i ren UI/sträng.
+- **Källa:** ORDER 360F1 §3 och §4.
+- **Ändras tillbaka:** utred storpack/småpack i egen order; lägg ekologiskt svinnmått i bokslutet under 360G eller egen order.
 
 ### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
 - **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.

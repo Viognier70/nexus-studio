@@ -3015,7 +3015,10 @@ export const TABLE = {
     minus: { sv: (n: string) => `−${n} kr`, en: (n: string) => `−SEK ${n}` }
   },
   morningBuy: {
-    open: { sv: 'Köp in för kvällen', en: "Buy in for tonight" },
+    // ORDER 360F1 §1 — "Förbered kvällen" som steget mellan morgonen och servicen.
+    // Där ser spelaren kassan och lagret, köper in, väljer menyrader, sätter priser och
+    // gör satsningar.
+    open: { sv: 'Förbered kvällen', en: 'Prepare the evening' },
     summary: {
       sv: (dishes: number, bottles: number) => `I lager: ${dishes} ${pl(dishes, 'portion', 'portioner')} och ${bottles} ${pl(bottles, 'flaska', 'flaskor')}.`,
       en: (dishes: number, bottles: number) => `In stock: ${dishes} ${pl(dishes, 'portion', 'portions')} and ${bottles} ${pl(bottles, 'bottle', 'bottles')}.`
@@ -3025,7 +3028,11 @@ export const TABLE = {
     menuStep: { sv: '+ köper 5 portioner', en: '+ buys 5 portions' },
     wine: { sv: 'Dryckeslista', en: 'Drinks list' },
     wineStep: { sv: '+ köper 2 flaskor', en: '+ buys 2 bottles' },
-    dishSub: { sv: (cost: string, price: string) => `Inköp ${cost} · säljs för ${price}`, en: (cost: string, price: string) => `Cost ${cost} · sells for ${price}` },
+    // ORDER 360F1 §5 — råvarukostnad per portion ställd mot priset, marginalen syns.
+    dishSub: {
+      sv: (cost: string, price: string, margin: string) => `Inköp ${cost} · säljs för ${price} · marginal ${margin}`,
+      en: (cost: string, price: string, margin: string) => `Cost ${cost} · sells for ${price} · margin ${margin}`
+    },
     wineSub: { sv: (cost: string, glasses: number, price: string) => `Inköp ${cost}/fl · ${glasses} glas à ${price}`, en: (cost: string, glasses: number, price: string) => `Cost ${cost}/btl · ${glasses} ${pl(glasses, 'glass', 'glasses')} at ${price}` },
     beerSub: { sv: (cost: string, price: string) => `Inköp ${cost}/fl · säljs för ${price}`, en: (cost: string, price: string) => `Cost ${cost}/btl · sells for ${price}` },
     // ORDER 318 — foten är lagret (värdet till inköpspris), inte dagens inköp.
