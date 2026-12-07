@@ -2008,6 +2008,297 @@
       },
       "status": "utkast",
       "source": "SommelierChampionship.jsx QUESTIONS sc6"
+    },
+    {
+      "id": "metodkoket-silver-01",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-02",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-03",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-04",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-05",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-06",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-07",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-08",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-09",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-10",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "Livsmedelsverket, Bacillus cereus.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-11",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-12",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 1,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-13",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 2,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": null,
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-14",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 0,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
+    },
+    {
+      "id": "metodkoket-silver-15",
+      "pavilion": "metodkoket",
+      "level": "silver",
+      "asker": "kock",
+      "axis": "techne",
+      "track": "kok",
+      "correctIndex": 3,
+      "anchor": {
+        "phase": "morning",
+        "rawText": "morgon"
+      },
+      "placeholder": false,
+      "reference": {
+        "title": "McGee, H. (2004). On Food and Cooking. New York: Scribner.",
+        "url": null
+      },
+      "status": "utkast",
+      "source": "metodkoket_silver.sv.json (Claude Code 2026-12-04)"
     }
   ]
 }

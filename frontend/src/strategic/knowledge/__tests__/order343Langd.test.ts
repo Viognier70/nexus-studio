@@ -46,14 +46,13 @@ function size(s: string): number {
   return s.trim().length;
 }
 
-function perPavilion(): Record<string, { id: string; correctIndex: number }[]> {
-  // ORDER 350A: filtrera på nivå = 'brons'. Silver/guld-utkast ligger i
-  // samma fil (via ORDER 350A §5) men balanseras separat i en senare
-  // delorder. M6 i ORDER 350 pekar explicit på bronsprovet (provspelet
-  // 2026-11-04), så det är nivån testet mäter.
+function perPavilion(level: 'brons' | 'silver' = 'brons'): Record<string, { id: string; correctIndex: number }[]> {
+  // ORDER 350A: filtrera på nivå = 'brons' som förut (M6 i ORDER 350 pekar explicit på
+  // bronsprovet / provspelet 2026-11-04). ORDER 350R (Anders 2026-12-06): när `level = 'silver'`
+  // gäller M6 också silverfrågorna som införts för Metodköket.
   const out: Record<string, { id: string; correctIndex: number }[]> = {};
   for (const q of bank.questions) {
-    if (q.level !== 'brons') continue;
+    if (q.level !== level) continue;
     (out[q.pavilion] ??= []).push({ id: q.id, correctIndex: q.correctIndex });
   }
   return out;
@@ -121,6 +120,41 @@ describe('ORDER 343 — längsta alternativet är inte rätt oftare än slumpen'
 describe('ORDER 343 — antal alternativ per fråga oförändrat', () => {
   for (const q of bank.questions) {
     if (q.level !== 'brons') continue;
+    for (const lang of ['sv', 'en'] as const) {
+      it(`${q.id} (${lang}): ${OPTIONS_PER_QUESTION} alternativ`, () => {
+        expect(texts[lang].texts[q.id].options).toHaveLength(OPTIONS_PER_QUESTION);
+      });
+    }
+  }
+});
+
+// ORDER 350R (Anders 2026-12-06) — M6 gäller också Metodkökets silverfrågor
+// (15 nya, importerade från documentation/orders/order350/metodkoket_silver.sv.json).
+// Övriga paviljongers silverfrågor (somm-* från drafts.* ORDER 350A § 5) skrivs om i
+// egen omgång och omfattas inte av testet än.
+describe('ORDER 350R — M6 också för Metodkökets silverfrågor', () => {
+  const silver = perPavilion('silver');
+  const metodkoketSilver = silver.metodkoket ?? [];
+  for (const lang of ['sv', 'en'] as const) {
+    it(`metodkoket silver (${lang}): längsta=rätt ≤ ${Math.round(MAX_LONGEST_CORRECT_RATE * 100)} %`, () => {
+      expect(metodkoketSilver.length, 'metodkoket silver ska finnas i banken').toBeGreaterThan(0);
+      const rate = rateLongestCorrect(metodkoketSilver, lang);
+      expect(rate, `metodkoket silver (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_LONGEST_CORRECT_RATE);
+    });
+
+    it(`metodkoket silver (${lang}): kortaste=rätt ≤ ${Math.round(MAX_SHORTEST_CORRECT_RATE * 100)} %`, () => {
+      const rate = rateShortestCorrect(metodkoketSilver, lang);
+      expect(rate, `metodkoket silver (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_SHORTEST_CORRECT_RATE);
+    });
+
+    it(`metodkoket silver (${lang}): rätt ≥ ${RATIO_THRESHOLD}× felsvarens snitt i ≤ ${Math.round(MAX_HIGH_RATIO_RATE * 100)} %`, () => {
+      const rate = rateHighRatio(metodkoketSilver, lang);
+      expect(rate, `metodkoket silver (${lang}): ${(rate * 100).toFixed(1)} %`).toBeLessThanOrEqual(MAX_HIGH_RATIO_RATE);
+    });
+  }
+
+  for (const q of bank.questions) {
+    if (q.pavilion !== 'metodkoket' || q.level !== 'silver') continue;
     for (const lang of ['sv', 'en'] as const) {
       it(`${q.id} (${lang}): ${OPTIONS_PER_QUESTION} alternativ`, () => {
         expect(texts[lang].texts[q.id].options).toHaveLength(OPTIONS_PER_QUESTION);

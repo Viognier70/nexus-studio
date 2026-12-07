@@ -1101,6 +1101,156 @@
         "The guest's preferences always decide — the sommelier should never challenge their comfort zone"
       ],
       "explanation": "Scander et al. (2020): 'The individual sommelier's agency matters as much as structural conditions. Becoming part of the profession requires sociability, creativity and a willingness to experiment with sometimes odd pairings.' Communicating experimental choices professionally — with a story and knowledgeable guidance — is a sign of strong phronesis."
+    },
+    "metodkoket-silver-01": {
+      "prompt": "The stew you tested for four has to scale to twenty portions. What do you do with the salt?",
+      "options": [
+        "Multiply by five straight away, since the recipe is tested and works",
+        "Double the amount, since salt always needs to come down sharply in large batches",
+        "Take part of the amount first and season to taste at the end, when the liquid has reduced",
+        "Salt only at service, so that each plate can be seasoned to the guest"
+      ],
+      "explanation": "In a large batch the liquid reduces unevenly, and salt from stock and other ingredients does not scale exactly with the recipe. That is why you salt part of the amount up front and adjust at the end. A is tempting because the recipe is proven, but a fivefold stew does not behave like five small ones."
+    },
+    "metodkoket-silver-02": {
+      "prompt": "You are braising short rib. The apprentice wants to cover the meat completely with liquid. What do you say?",
+      "options": [
+        "Liquid up to about half the height, lid on, low heat — so the flavour concentrates",
+        "Cover it well, otherwise the meat dries out on the dry top",
+        "No liquid at all — the short rib has enough fat and collagen of its own",
+        "Cover it and boil hard, so the connective tissue breaks down as quickly as possible"
+      ],
+      "explanation": "In a braise the meat sits partly in liquid under a lid. The steam does the rest, the flavour concentrates and the sauce gains body. Fully covered, the meat is boiled and the flavour is diluted. B is tempting because the top can dry, but the lid keeps the steam in. D makes the meat dry and stringy."
+    },
+    "metodkoket-silver-03": {
+      "prompt": "Your vinaigrette splits the moment you stop whisking. What do you add to hold it together?",
+      "options": [
+        "More oil in a thin stream, so the ratio of oil to acid is right",
+        "More vinegar, since the acid is what binds the oil to the other parts",
+        "A splash of cold water, so the oil droplets firm up and stay in the liquid",
+        "A teaspoon of mustard, whose compounds surround the oil droplets and hold them in place"
+      ],
+      "explanation": "Mustard contains compounds that act as emulsifiers and sit between oil and water, so the droplets do not merge again. A is tempting because the ratio affects texture, but without an emulsifier the vinaigrette still splits. B makes it worse."
+    },
+    "metodkoket-silver-04": {
+      "prompt": "The mushrooms come out pale and watery in the pan instead of golden. What do you change?",
+      "options": [
+        "Salt the mushrooms early on, so the liquid draws out and evaporates faster",
+        "Cook in batches in a hot pan, so the mushrooms do not boil in their own liquid",
+        "Put a lid on, so the heat stays in the pan and the mushrooms cook faster",
+        "Lower the heat and let the mushrooms cook slowly, so they colour at their own pace"
+      ],
+      "explanation": "When the pan is full the temperature drops, the liquid from the mushrooms cannot evaporate, and the mushrooms steam. In batches over high heat the liquid evaporates and the surface browns. A is tempting because salt draws out liquid, but in a full pan that just means more liquid to evaporate."
+    },
+    "metodkoket-silver-05": {
+      "prompt": "The service is at its peak and the apprentice drops a whole basket of fish into the fryer at once. What follows?",
+      "options": [
+        "The fish cooks faster, since more fish holds the heat in the oil better",
+        "No difference, because the thermostat in the fryer keeps the same temperature",
+        "The oil gets too cool, the fish takes up fat and the breading goes soggy",
+        "The oil gets too hot, so the breading burns before the fish is cooked through"
+      ],
+      "explanation": "Cold fish drops the oil temperature, and the thermostat cannot catch up fast enough. In oil that is too cool the surface does not crisp quickly enough, and the fish absorbs fat. Fry in smaller batches. B is tempting because the fryer has a thermostat, but it does not heat that fast."
+    },
+    "metodkoket-silver-06": {
+      "prompt": "The béarnaise splits in the middle of service. How do you save it?",
+      "options": [
+        "A fresh egg yolk with a splash of water in a clean bowl, and the broken sauce whisked in a little at a time",
+        "More melted butter straight into the sauce, so the emulsion has fat to gather around again",
+        "High heat for a short moment, so the yolks already in the sauce can bind it again",
+        "A tablespoon of flour whisked in, so the sauce is thickened and the separated parts hold together"
+      ],
+      "explanation": "A fresh yolk brings fresh emulsifiers. When the broken sauce is whisked in a little at a time the emulsion rebuilds. B is tempting because butter is the sauce's fat, but more fat without a new bond makes it worse. C coagulates the yolks."
+    },
+    "metodkoket-silver-07": {
+      "prompt": "The pasta is to be finished in the sauce, not plated straight away. When do you take it out of the water?",
+      "options": [
+        "When it is completely tender, so it does not firm up again as it meets the cold sauce",
+        "Right at the time on the packet, since that is written for this dish",
+        "When it has cooked twice as long, since the sauce cannot add any heat",
+        "A minute or two before the time on the packet, so it finishes in the sauce and takes it up"
+      ],
+      "explanation": "The pasta keeps absorbing liquid and heat in the sauce. Taken out a little earlier it ends up al dente when served and picks up flavour from the sauce. B is tempting because the packet gives the time, but that applies to pasta served straight away."
+    },
+    "metodkoket-silver-08": {
+      "prompt": "You buy a whole salmon of 10 kg. The yield to skinless fillet is 55%. How many 150 g portions do you get?",
+      "options": [
+        "Around 66 portions, since 10 kg gives that many portions of fillet",
+        "Around 36 portions, since 5.5 kg of fillet gives that many portions",
+        "Around 50 portions, since the head and bones weigh about a quarter",
+        "Around 30 portions, since half of the fillet that is left ends up as waste"
+      ],
+      "explanation": "10 kg × 0.55 = 5.5 kg fillet, and 5 500 g / 150 g ≈ 36 portions. A is tempting because it is the maths you do when you forget the yield, and then the portion-cost calculation is off by almost double."
+    },
+    "metodkoket-silver-09": {
+      "prompt": "Two hours before service. What do you prepare first?",
+      "options": [
+        "The herbs, so they are chopped and ready when the plates go up tonight",
+        "The garnishes, so the plates go together quickly when the first table orders",
+        "What takes the longest, like the stock and the braise, while the herbs wait",
+        "The desserts, since they are served last and otherwise get forgotten in the rush"
+      ],
+      "explanation": "Mise en place is planned backwards: what takes the longest starts first, and what loses quality quickly — like chopped herbs — is done as late as possible. A is tempting because the herbs need to be ready, but chopped herbs darken and lose aroma standing for hours."
+    },
+    "metodkoket-silver-10": {
+      "prompt": "There is a lot of cooked rice left after lunch. It is for fried rice tomorrow. What do you do?",
+      "options": [
+        "Spread the rice in a thin layer, cool it quickly and put it in the fridge",
+        "Leave the rice in the pot with the lid on until it has cooled right down",
+        "Keep the rice warm on the stove until tomorrow, so it does not go off",
+        "Put the whole pot in the fridge straight away, so the cold starts working right now"
+      ],
+      "explanation": "Rice can contain spores of Bacillus cereus that survive cooking. Standing at room temperature the bacteria can produce a toxin that does not break down when the rice is fried. A thin layer cools quickly. D is tempting because the fridge feels safe, but a full pot cools slowly in the middle."
+    },
+    "metodkoket-silver-11": {
+      "prompt": "The mash has come out stringy and sticky. The apprentice used the food processor. What happened?",
+      "options": [
+        "The potatoes were too old, so the starch had turned to sugar in storage",
+        "The mash got too little butter, and without enough fat to coat and protect it the starch cannot be contained",
+        "The potatoes were boiled too long, so they took up more water than they could hold",
+        "The food processor broke the cells, so the starch was released and turned to glue"
+      ],
+      "explanation": "In a cooked potato the starch sits inside the cells. A food processor breaks the cell walls, the starch is released and the mash turns sticky. A potato ricer or a passer leaves the cells whole. B is tempting because butter gives mash its richness, but it cannot save broken cells."
+    },
+    "metodkoket-silver-12": {
+      "prompt": "The beurre blanc has to stand ready through the whole evening. How do you hold it?",
+      "options": [
+        "On the stove on low heat, and you stir it from time to time",
+        "Lukewarm in a bain-marie or a thermos — warm, but not so warm that it splits",
+        "In the fridge, and you warm one portion at a time in the microwave when it is ordered",
+        "Piping hot, since butter sauces are only safe to hold at high temperature"
+      ],
+      "explanation": "Beurre blanc is a butter emulsion that splits if it gets too hot and seizes if it gets too cold. A bain-marie or a thermos holds it evenly lukewarm. A is tempting because low heat sounds careful, but the hob is unevenly warm. C and D destroy the emulsion."
+    },
+    "metodkoket-silver-13": {
+      "prompt": "The salmon fillet is thick at one end and thin at the other. How do you cook it evenly?",
+      "options": [
+        "Cook it longer on the thin side, so the heat has time to even out",
+        "Turn the heat up sharply, so the whole fillet is done in the same short time",
+        "Tuck the thin end under the fillet, so the thickness is even",
+        "Cut the thin end off, since it always turns out dry anyway"
+      ],
+      "explanation": "Cooking time follows thickness. If the thin end is tucked under, the fillet is evenly thick and ready in the same time. Another way is to cut off the thin part and add it later. D is tempting because the thin part often turns dry, but it can be saved and cutting it off is waste."
+    },
+    "metodkoket-silver-14": {
+      "prompt": "The beef has just come off the pan and is to be sliced for a shared plate. How do you cut it?",
+      "options": [
+        "Across the grain, so each slice has short fibres and chews tender",
+        "With the grain, so the slices hold together and look whole on the plate",
+        "Diagonally with the grain, since that gives the biggest, smartest-looking slices to show off on the plate",
+        "In thick slices whatever the direction, so the juices stay in the slice"
+      ],
+      "explanation": "The muscle fibres in meat are long and tough. Cut across them, the fibres are short in each slice and the meat feels tender. B is tempting because the slices hold together better, but they chew tough. Let the meat rest for a few minutes first."
+    },
+    "metodkoket-silver-15": {
+      "prompt": "The caramel crystallises and turns grainy every time. What do you change?",
+      "options": [
+        "Stir throughout the cooking, so the sugar does not scorch at the bottom",
+        "Turn the heat up, so the sugar melts before any crystals can form",
+        "Use another kind of granulated sugar, since some kinds always crystallise",
+        "Stop stirring and brush the crystals down from the side with a wet brush"
+      ],
+      "explanation": "Sugar crystals on the side or from the spoon fall in and start a chain where the whole caramel crystallises. Let the sugar cook without stirring, and brush the crystals down from the side with water. A little glucose or lemon juice helps too. A is tempting because stirring feels safe, but it is precisely the"
     }
   }
 }
