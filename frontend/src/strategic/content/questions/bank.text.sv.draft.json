@@ -785,14 +785,14 @@
       "explanation": "Genom att föreslå några viner och diskret peka på priserna i listan kan gästen välja nivå utan att säga en summa inför sällskapet. A lockar eftersom de bad om ditt val, men den som betalar kan få en obehaglig överraskning. D gör det obekvämt för alla."
     },
     "kalastorget-brons-19": {
-      "prompt": "Köket vill ha del av dricksen. Salen tycker att den är deras. Hur löser ni det?",
+      "prompt": "Köket vill ha del av dricksen. Matsalspersonalen tycker att den är deras. Hur löser ni det?",
       "options": [
-        "Salen behåller dricksen, eftersom det är de som möter gästerna varje kväll",
+        "Matsalspersonalen behåller dricksen, eftersom det är de som möter gästerna varje kväll",
         "Köket får det mesta, eftersom maten är skälet till att gästerna kommer",
         "Ni kommer överens om en öppen fördelning som alla har fått säga sitt om",
         "Chefen fördelar dricksen efter eget omdöme varje kväll utan att redovisa"
       ],
-      "explanation": "Dricksen är gästens tack till hela laget. En fördelning som är öppen och som alla har varit med och format skapar förtroende, även om ingen får precis det den ville. A lockar eftersom salen får dricksen i handen, men köket gör halva kvällen. D bygger misstro."
+      "explanation": "Dricksen är gästens tack till hela laget. En fördelning som är öppen och som alla har varit med och format skapar förtroende, även om ingen får precis det den ville. 'Matsalspersonalen behåller dricksen' lockar eftersom den som möter gästen också får dricksen i handen, men köket gör halva kvällen. 'Chefen fördelar efter eget omdöme utan att redovisa' bygger misstro."
     },
     "kalastorget-brons-20": {
       "prompt": "En stamgäst lägger handen på min rygg och kommenterar mitt utseende varje gång han är här. Vad gör vi?",

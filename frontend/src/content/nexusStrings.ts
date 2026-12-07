@@ -2155,7 +2155,7 @@ export const TABLE = {
   // båda språken, inte bara DJ:n.
   activityText: {
     'train-service': {
-      name: { sv: 'Utbilda salen', en: 'Train the floor staff' },
+      name: { sv: 'Utbilda matsalspersonalen', en: 'Train the floor staff' },
       description: { sv: 'En halvtimmes genomgång av tempot vid passet och rytmen vid borden.', en: 'A half-hour run-through of the pace at the pass and the rhythm at the tables.' }
     },
     'runner-shift': {
@@ -2272,7 +2272,7 @@ export const TABLE = {
     hired: { sv: (r: string, d: number) => `Anställde ${r} — kontrakt till dag ${d}.`, en: (r: string, d: number) => `Hired ${r} — contract until day ${d}.` },
     terrace: { sv: 'Uteplatsen öppnade. Ståbord ute på gatan.', en: 'Terrace opened. Standing tables out on the street.' },
     cutShort: {
-      sv: (where: 'kitchen' | 'room' | 'house') => `Kvällen tog slut i förtid — ${where === 'kitchen' ? 'köket' : where === 'room' ? 'salen' : 'huset'} höll inte.`,
+      sv: (where: 'kitchen' | 'room' | 'house') => `Kvällen tog slut i förtid — ${where === 'kitchen' ? 'köket' : where === 'room' ? 'matsalspersonalen' : 'huset'} höll inte.`,
       en: (where: 'kitchen' | 'room' | 'house') => `The evening was cut short — ${where === 'kitchen' ? 'the kitchen' : where === 'room' ? 'the room' : 'the house'} could not keep up.`
     },
     mentor: { sv: (c: string) => `Åsa: ${c}`, en: (c: string) => `Åsa: ${c}` },

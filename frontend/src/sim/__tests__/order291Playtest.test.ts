@@ -96,7 +96,8 @@ describe('ORDER 291 — innehållet på spelarens språk', () => {
     expect(authoredQuestions()[0].prompt).not.toBe(questionEn);
     expect(findDish('root-soup')!.name).toBe('Rotfruktssoppa');
     expect(dishEn).toBe('Root vegetable soup');
-    expect(activityName(activityById('train-service')!)).toBe('Utbilda salen');
+    // ORDER 360D §6 — "salen" ersatt med "matsalspersonalen" i spelartexter.
+    expect(activityName(activityById('train-service')!)).toBe('Utbilda matsalspersonalen');
     expect(activityEn).toBe('Train the floor staff');
     expect(scenarioById('moral-dilemma')!.subjectBody).not.toBe(scenarioEn);
     expect(scenarioById('moral-dilemma')!.choices.A.outcomes[0]).toMatch(/förrätterna/);

@@ -40,12 +40,27 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 type OptionState = 'open' | 'correct' | 'wrong' | 'other';
 
-function optionState(i: number, props: Props): OptionState {
+function optionState(originalIndex: number, props: Props): OptionState {
   const a = props.answered;
   if (!a) return 'open';
-  if (i === props.question.correctIndex) return 'correct';
-  if (i === a.chosenIndex) return 'wrong';
+  if (originalIndex === props.question.correctIndex) return 'correct';
+  if (originalIndex === a.chosenIndex) return 'wrong';
   return 'other';
+}
+
+// ORDER 360D §3 — svarsalternativen blandas varje gång en fråga visas, så att
+// rätt svar inte går att lära sig efter plats. Permutationen sätts vid mount
+// (per komponentinstans) och är stabil inom samma visning av frågan.
+function useOptionPerm(optionCount: number): number[] {
+  const [perm] = useState<number[]>(() => {
+    const p = Array.from({ length: optionCount }, (_, i) => i);
+    for (let i = p.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [p[i], p[j]] = [p[j], p[i]];
+    }
+    return p;
+  });
+  return perm;
 }
 
 // Nedräkningen startar om för varje fråga; när den når noll skickas
@@ -77,6 +92,7 @@ function useQuestionTimer(props: Props): number | null {
 export function QuestionCard(props: Props) {
   const { question, answered } = props;
   const left = useQuestionTimer(props);
+  const perm = useOptionPerm(question.options.length);
   const k = strings.knowledge;
   const asker = k.askers[question.asker];
   return (
@@ -104,21 +120,26 @@ export function QuestionCard(props: Props) {
         <span className="nxs-quote-mark">{question.prompt}</span>
       </h2>
       <div className="nxs-options">
-        {question.options.map((opt, i) => {
-          const state = optionState(i, props);
+        {perm.map((originalIdx, displayIdx) => {
+          const opt = question.options[originalIdx];
+          const state = optionState(originalIdx, props);
           return (
             <button
-              key={i}
+              key={originalIdx}
               type="button"
               className="nxs-option"
               data-state={state}
               disabled={answered !== null}
-              data-testid={`option-${i}`}
-              onClick={() => props.onAnswer(i)}
+              // ORDER 360D §3 — testid följer det ursprungliga indexet, så att tester och
+              // dispatch-kontraktet mot reducern (ANSWER_VISIT chosenIndex refererar till
+              // bankens originalordning) förblir stabila. Spelaren ser bokstaven LETTERS[displayIdx].
+              data-testid={`option-${originalIdx}`}
+              data-display-index={displayIdx}
+              onClick={() => props.onAnswer(originalIdx)}
             >
-              <span className="nxs-option-letter">{LETTERS[i]}</span>
+              <span className="nxs-option-letter">{LETTERS[displayIdx]}</span>
               <span style={{ flex: 1 }}>{opt}</span>
-              {answered && i === answered.chosenIndex && state !== 'correct' && (
+              {answered && originalIdx === answered.chosenIndex && state !== 'correct' && (
                 <span className="nx-label nxs-tag">{strings.screens.house.yourAnswer}</span>
               )}
               {state === 'correct' && <NxIcon name="check" size={32} />}

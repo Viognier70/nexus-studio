@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · 360C klart (minimalt), 360D nästa · gren `order-360c` från `order-360b` (`929408bf`) · orienteringsraden och tiden-syns-alltid pushade; §2 karta, §3 satsningar (skjuts till 360F1), §4 låst och §6 vägen tillbaka dokumenterade som delvis befintliga/skjutna. Typecheck och hela sviten (258 passed) gröna.
+**Läge:** 2026-12-07 · 360D §3 + §6 klart, 360E nästa · gren `order-360d` från `order-360c` (`9a0933cd`) · svarsalternativen blandas (nytt test 3/3), "salen" → "matsalspersonalen" i de tydliga personalsyftningarna; §1 dra-släpp, §2 förloppstexter, §4 Öva/Prov-form, §5 summering skjutna till följdordrar. Typecheck och hela sviten (259 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
@@ -49,6 +49,24 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Skäl:** scope — 360C är en av nio delordrar och ska vara minimalt.
 - **Källa:** ORDER 360 inledning (det minsta som löser problemet).
 - **Ändras tillbaka:** utred kartan som egen order; flytta satsningar som del av 360F1; lägg till en "låst"-rad för vinbaren/bistron i DayActionBar.
+
+### 2026-12-07 · 360D · Testid följer originalindex (inte displayindex)
+- **Beslut:** `QuestionCard` renderar `data-testid="option-${originalIndex}"` även efter shuffle, med `data-display-index="${displayIdx}"` för blandningssynlighet.
+- **Skäl:** reducern tar emot ANSWER_VISIT `chosenIndex` i bankens originalordning; att byta testid till displayindex skulle bryta tester och spelarens klick (båda skickar originalindex). Blandningen är rent visuell; letters A/B/C/D följer displayindex, vilket spelaren ser.
+- **Källa:** ORDER 360D §3 ("blandas visuellt"); omfattande testbas som läser `option-N`.
+- **Ändras tillbaka:** byt tillbaka testid-formatet till displayindex om en framtida order kräver det.
+
+### 2026-12-07 · 360D · Övriga underpunkter skjuts (§1 §2 §4 §5)
+- **Beslut:** dra-och-släpp, förloppstext-omskrivning, Öva/Prov-formarbete och summering efter provet läggs som egna ordrar.
+- **Skäl:** scope — 360D ska vara minimalt.
+- **Källa:** ORDER 360 inledning.
+- **Ändras tillbaka:** utred i följdordrar (en per punkt rimligen).
+
+### 2026-12-07 · 360D · "salen" → "matsalspersonalen" bara i tydliga personalsyftningar
+- **Beslut:** bytet gjort i tre strängnycklar + en frågetext. Övriga "salen"-förekomster (gäster, allmän referens till rummet) lämnas.
+- **Skäl:** "salen bjuder på champagne" (gäster) och "ljusen sköter salen" (rum) är inte personalreferenser; ordet funkar i sin ursprungliga betydelse där.
+- **Källa:** ORDER 360D §6 ("salen om personalen byts mot matsalspersonalen"). Inte "salen överallt".
+- **Ändras tillbaka:** rulla tillbaka strängändringarna i `nexusStrings.ts` och frågan `kalastorget-brons-19`.
 
 ### 2026-12-07 · 360A · Test som går igenom hela flödet läggs som regressionstest
 - **Beslut:** `src/sim/__tests__/order360aFlow.test.ts` innehåller två tester: (1) ny spelare klarar brons i Stensöta och kan ta foodtrucken, (2) OPEN_SERVICE efter LADDER_TAKE kraschar inte. Playwright-scriptet `scripts/order360a-repro.mjs` körs manuellt mot `vite dev` och skriver `reports/order360a/`.
