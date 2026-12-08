@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-08 · 360J klart (ekonomin: pris, storpack, lager, svinn, vagnen stänger, M8+M9 20 frön gröna), 360K nästa · gren `order-360j` från `order-360i` (`be4850de`). Typecheck och hela sviten (262 passed) gröna.
+**Läge:** 2026-12-08 · 360K klart (låst syns låst, vägen tillbaka, satsningar i förberedelsen, karta över vägen), 360L nästa · gren `order-360k` från `order-360j` (`dd7019b5`). Typecheck och hela sviten (262 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)

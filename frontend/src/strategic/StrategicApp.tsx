@@ -54,6 +54,7 @@ import { FocusMode } from './ui/FocusMode';
 import { KnowledgeFoundationLayer, openCredits } from './knowledge/ui/KnowledgeFoundation';
 import { PrepHint } from './ui/service/PrepHint';
 import { ControlsHint } from './ui/ControlsHint';
+import { BackToDay } from './ui/BackToDay';
 import { DevPanel } from './ui/DevPanel';
 import { primeStreamAudio } from './ui/streamArrivalCue';
 import { SpeedToggle } from './ui/SpeedToggle';
@@ -379,6 +380,8 @@ function StrategicShell() {
         <ModeKeys />
         <LevelBar />
       </div>
+      {/* ORDER 360K §2 — "Till dagens val"-knappen, alltid synlig på morgonen. */}
+      <BackToDay />
       <VillageNotice />
       {/* ORDER 290 — Designs serviceläget: panelerna som tre flikar nere till vänster. */}
       <ServiceTabs />

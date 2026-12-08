@@ -39,7 +39,7 @@ import { stockForecast } from '../../sim/stockForecast';
 import { eventsSince } from '../../sim/serviceEvents';
 import { numberWord } from '../simulation/eveningAccount';
 import { activityById, activityName } from '../simulation/activities';
-import { MorningActivityPanel } from '../business/MorningActivityPanel';
+import { DinVag } from '../ui/DinVag';
 import { MorningMenuPanel } from '../business/MorningMenuPanel';
 import { morningRows } from '../simulation/morningBuy';
 import { packagesFor } from '../simulation/packages';
@@ -283,10 +283,12 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
 
           <div className="nxs-two-col">
             {/* ORDER 300 §1/§3 — listorna scrollar i sin egen panel om de
-                inte ryms; skärmen scrollar inte. */}
+                inte ryms; skärmen scrollar inte.
+                ORDER 360K §3 — satsningarna flyttade till förberedelsen (MorningBuyScreen).
+                Här står bara en liten påminnelse och Din väg. */}
             <div>
-              <div className="nxs-list-head"><NxLabel>{s.activities}</NxLabel></div>
-              <div className="nxs-list-scroll" data-testid="morning-activities-scroll"><MorningActivityPanel /></div>
+              <div className="nxs-list-head"><NxLabel>{s.pathTitle}</NxLabel></div>
+              <div className="nxs-list-scroll" data-testid="morning-path-scroll"><DinVag sim={sim} /></div>
             </div>
             <div>
               <div className="nxs-list-head"><NxLabel>{s.pavilions}</NxLabel></div>

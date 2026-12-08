@@ -23,6 +23,7 @@ import { billAboveVinbarPct } from './bistroPrices';
 import { baseItemsFor, coverage, morningRows, spentTodaySek, stockValueSek, type DishRow, type DrinkRow } from '../simulation/morningBuy';
 import { ITEM_BATCH, PRICE_BAND } from '../../sim/balance';
 import { priceBandSek, dishPrice } from '../../sim/pricing';
+import { MorningActivityPanel } from './MorningActivityPanel';
 import { stockReadiness } from '../simulation/stockPackages';
 import { NxButton, NxLabel, u } from '../ui/system/components';
 import { formatSek } from '../ui/CashCounter';
@@ -218,6 +219,13 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
             <NxLabel>{T.potential}</NxLabel>
             <div className="nx-num" style={{ fontSize: u(30), marginTop: u(6) }}>{T.potentialIn(formatSek(cov.potentialSek))}</div>
             <div className="nxs-row-sub" style={{ marginTop: u(6) }}>{T.potentialNote}</div>
+          </div>
+          {/* ORDER 360K §3 — satsningarna flyttade hit från morgonens rullflik. */}
+          <div className="nxs-buy-block" data-testid="buy-activities">
+            <NxLabel>{strings.morning.activitiesHeading}</NxLabel>
+            <div style={{ maxHeight: u(200), overflowY: 'auto', marginTop: u(8) }}>
+              <MorningActivityPanel />
+            </div>
           </div>
           <div className="nxs-buy-actions" data-testid="buy-actions">
             {notice && <p className="nx-small nx-accent-text" style={{ fontWeight: 700 }} role="status" data-testid="buy-notice">{notice}</p>}

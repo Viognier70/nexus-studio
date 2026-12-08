@@ -1306,6 +1306,10 @@ export const TABLE = {
         sv: (serviceDay: boolean) => serviceDay ? ' · kvällsservice i kväll' : ' · söndagsstängt',
         en: (serviceDay: boolean) => serviceDay ? ' · evening service tonight' : ' · Sunday closed'
       },
+      // ORDER 360K §4 — "Din väg": karta över stegen och kraven, syns alltid på morgonen.
+      pathTitle: { sv: 'Din väg', en: 'Your path' },
+      // ORDER 360K §2 — "Till dagens val"-knappen som tar spelaren tillbaka från rummet.
+      backToDay: { sv: 'Till dagens val', en: 'Back to day choices' },
       // ORDER 360C §1 — morgonen som orientering. En mening var om Måltidens hus och verksamheten.
       orientationHeading: { sv: 'Två vägar varje dag', en: 'Two paths each day' },
       orientationHouse: {

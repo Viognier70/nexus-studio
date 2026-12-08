@@ -1,0 +1,42 @@
+// ORDER 360K §2 (Anders 2026-12-08) — vägen tillbaka till dagens val.
+// En synlig knapp som alltid finns på morgonen (när DayActionBar inte redan fyller skärmen,
+// t.ex. när spelaren har zoomat in på rummet). Går till district-nivån, där DayActionBar
+// ligger överst och täcker scenen.
+//
+// Den bytte plats i ORDER 300 §6 (knappen "Tillbaka" togs bort, Esc skulle räcka).
+// 360K återför en tydlig knapp: Esc är inte synlig förrän man vet om den.
+
+import { strings } from '../../content/strings';
+import { useCamera } from '../camera/CameraContext';
+import { useSimState } from '../simulation/SimulationProvider';
+
+export function BackToDay() {
+  const sim = useSimState();
+  const { jumpToPreset } = useCamera();
+  // Visas på morgonen.
+  if (sim.day.period !== 'morning') return null;
+  return (
+    <button
+      type="button"
+      className="nx-btn nx-btn-quiet"
+      data-testid="back-to-day"
+      style={{
+        position: 'fixed',
+        top: 'calc(140 * var(--nx-u))',
+        left: 'calc(16 * var(--nx-u))',
+        zIndex: 50,
+        padding: 'calc(8 * var(--nx-u)) calc(16 * var(--nx-u))',
+        fontSize: 'max(12px, calc(14 * var(--nx-u)))',
+        fontWeight: 600,
+        borderRadius: 'calc(8 * var(--nx-u))',
+        background: 'var(--w-paper, #f5ead5)',
+        color: 'var(--w-ink, #2a1c13)',
+        boxShadow: '0 4px 12px rgba(0,0,0,.25)',
+        cursor: 'pointer'
+      }}
+      onClick={() => jumpToPreset('district')}
+    >
+      ← {strings.screens.morning.backToDay}
+    </button>
+  );
+}
