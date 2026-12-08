@@ -1428,6 +1428,20 @@ export const TRUCK_CUISINES = {
 
 export type TruckCuisineId = (typeof TRUCK_CUISINES.list)[number]['id'];
 
+// ORDER 360Q (Anders 2026-12-08) — byn som minns: tröskeltal för strategic/village/villageMemory.ts.
+export const VILLAGE_MEMORY = {
+  section: 'Verksamhetsklasserna',
+  staffLearnThreshold: 5,
+  signatureRightThreshold: 12,
+  inspectorBaseRisk: 0.1,
+  inspectorWasteBump: 0.15,
+  inspectorWasteOver: 20,
+  inspectorMissingMedalBump: 0.1,
+  inspectorRiskCap: 0.7,
+  upcomingWeeksAhead: 3,
+  asaMedalThreshold: 2
+} as const;
+
 // ORDER 360L §2 (Anders 2026-12-08) — lån vid foodtruck-start efter inträdesprovet.
 // Grundvillkor baseRightsToPass/8: inget lån. Varje extra provsvar (7/8 eller 8/8) och varje
 // extra medalj över grundkravet ger ett tillskott upp till maxExtra. Används av

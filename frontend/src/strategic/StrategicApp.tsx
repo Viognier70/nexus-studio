@@ -57,6 +57,7 @@ import { PrepHint } from './ui/service/PrepHint';
 import { ControlsHint } from './ui/ControlsHint';
 import { BackToDay } from './ui/BackToDay';
 import { HistoryScreen } from './ui/HistoryScreen';
+import { VillageMemoryScreen } from './ui/VillageMemoryScreen';
 import { DevPanel } from './ui/DevPanel';
 import { primeStreamAudio } from './ui/streamArrivalCue';
 import { SpeedToggle } from './ui/SpeedToggle';
@@ -144,6 +145,8 @@ function StrategicShell() {
   const [menuPickerOpen, setMenuPickerOpen] = useState(false);
   // ORDER 360O §3 — historiken från menyn.
   const [historyOpen, setHistoryOpen] = useState(false);
+  // ORDER 360Q — byn minns från menyn.
+  const [villageMemoryOpen, setVillageMemoryOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
   // ORDER 280 — morgonens inköp (Designs M1).
@@ -397,7 +400,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} onOpenHistory={() => setHistoryOpen(true)} />
+        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} onOpenHistory={() => setHistoryOpen(true)} onOpenVillageMemory={() => setVillageMemoryOpen(true)} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -488,6 +491,8 @@ function StrategicShell() {
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
       {/* ORDER 360O §3 — historiken från menyn. */}
       {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
+      {/* ORDER 360Q — byn minns från menyn. */}
+      {villageMemoryOpen && <VillageMemoryScreen onClose={() => setVillageMemoryOpen(false)} />}
       {/* ORDER 350K — Dagens vin, öppnas från menyn. Ett försök per dag. */}
       {dagensVinOpen && <DagensVinScreen onDone={() => setDagensVinOpen(false)} />}
       {/* ORDER 350L — Kunskapsstegen, öppnas från menyn. En körning i veckan. */}

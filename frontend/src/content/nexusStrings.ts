@@ -1498,6 +1498,78 @@ export const TABLE = {
       },
       continue: { sv: 'Fortsätt', en: 'Continue' }
     },
+    // ORDER 360Q (Anders 2026-12-08) — byn som minns: en vy med alla sex punkter.
+    villageMemory: {
+      kicker: { sv: 'Byn som minns', en: 'The village remembers' },
+      heading: { sv: 'Byn minns dig', en: 'The village remembers you' },
+      regularsHeading: { sv: 'Stamgäster', en: 'Regulars' },
+      regularsBody: {
+        sv: 'Några gäster har namn och minns hur det var sist. De berättar för andra, åt båda hållen.',
+        en: 'A few guests have names and remember how it was last time. They tell others, either way.'
+      },
+      regularHome: {
+        sv: (home: string) => `från ${home}`,
+        en: (home: string) => `from ${home}`
+      },
+      kinds: {
+        wine: { sv: 'kommer för vinet', en: 'comes for the wine' },
+        food: { sv: 'kommer för maten', en: 'comes for the food' },
+        coffee: { sv: 'kommer för kaffet', en: 'comes for the coffee' }
+      },
+      calendarHeading: { sv: 'Nästa i byn', en: "What's next in the village" },
+      calendarNone: { sv: 'Inget planerat de närmaste veckorna.', en: 'Nothing planned in the coming weeks.' },
+      weekLabel: {
+        sv: (week: number, weekday: string) => `vecka ${week} · ${weekday}`,
+        en: (week: number, weekday: string) => `week ${week} · ${weekday}`
+      },
+      staffHeading: { sv: 'Personalen växer', en: 'The staff is learning' },
+      staffBody: {
+        sv: (n: number) => `Efter ${n} rätta svar på ett område lär sig medhjälparen att klara det själv.`,
+        en: (n: number) => `After ${n} right answers in an area, the assistant learns to handle it alone.`
+      },
+      inspectorHeading: { sv: 'Inspektören', en: 'The inspector' },
+      inspectorBody: {
+        sv: (pct: number) => `Risken att inspektionen kommer den här veckan: ${pct} %. Svinn och slarv höjer den.`,
+        en: (pct: number) => `Risk of an inspection this week: ${pct}%. Waste and shortcuts raise it.`
+      },
+      signatureHeading: { sv: 'Signaturrätten', en: 'The signature dish' },
+      signatureLocked: {
+        sv: (n: number) => `Öppnas efter ${n} rätta svar i vagnens egen bank.`,
+        en: (n: number) => `Unlocks after ${n} right answers in the truck's own bank.`
+      },
+      signatureUnlocked: { sv: 'Signaturrätten är upplåst. Bara du kan sälja den, till ett högre pris.', en: "The signature dish is unlocked. Only you can sell it, at a higher price." },
+      momentsHeading: { sv: 'Åsa berättar säsongen', en: 'Åsa narrates the season' },
+      momentsNone: { sv: 'Inga vändpunkter än.', en: 'No turning points yet.' },
+      close: { sv: 'Stäng', en: 'Close' },
+      // Kalendertext per id (villageMemory.ts VILLAGE_CALENDAR).
+      calendarLabels: {
+        cal01: { sv: 'Fredagsmarknad på Torget', en: 'Friday market at Torget' },
+        cal02: { sv: 'Konsert i kyrkan',          en: 'Concert at the church' },
+        cal03: { sv: 'Regn i luften',             en: 'Rain in the air' },
+        cal04: { sv: 'Konferens på Campus',       en: 'Conference at Campus' },
+        cal05: { sv: 'Marknadsdag',               en: 'Market day' },
+        cal06: { sv: 'Livemusik på byfesten',     en: 'Live music at the town festival' },
+        cal07: { sv: 'Varmt och klart',           en: 'Warm and clear' },
+        cal08: { sv: 'Kräftskiva vid sjön',       en: 'Crayfish party by the lake' }
+      },
+      // Veckodagar som visas i kalenderraden.
+      weekdays: {
+        mon: { sv: 'måndag', en: 'Monday' },
+        tue: { sv: 'tisdag', en: 'Tuesday' },
+        wed: { sv: 'onsdag', en: 'Wednesday' },
+        thu: { sv: 'torsdag', en: 'Thursday' },
+        fri: { sv: 'fredag', en: 'Friday' },
+        sat: { sv: 'lördag', en: 'Saturday' },
+        sun: { sv: 'söndag', en: 'Sunday' }
+      },
+      // Åsa-vändpunkter.
+      moments: {
+        firstProfit: { sv: 'Första gången du gick plus. Det var kvällen jag väntade på.', en: 'First time you ran a profit. That was the evening I was waiting for.' },
+        firstLoss:   { sv: 'Första förlusten. Alla har sin. Vi lär av den.',               en: 'First loss. Everyone has one. We learn from it.' },
+        newMedal:    { sv: 'Ny medalj. Byn börjar läsa dig annorlunda.',                   en: 'A new medal. The village is starting to read you differently.' },
+        newPremises: { sv: 'Du har tagit nästa steg. Min plats är på Campus — ring om det går illa.', en: "You've taken the next step. I'm at Campus — call if things go badly." }
+      }
+    },
     // ORDER 360O §3/§5 — historikvy med veckans bästa/sämsta ögonblick.
     history: {
       kicker: { sv: 'Historik', en: 'History' },

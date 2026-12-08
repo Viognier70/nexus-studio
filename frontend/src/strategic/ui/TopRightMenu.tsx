@@ -49,6 +49,8 @@ interface Props {
   onOpenMenuPicker: () => void;
   // ORDER 360O §3 — öppnar historiken.
   onOpenHistory: () => void;
+  // ORDER 360Q — öppnar byn-minns-vyn.
+  onOpenVillageMemory: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -122,7 +124,7 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker, onOpenHistory }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker, onOpenHistory, onOpenVillageMemory }: Props) {
   const sound = useSoundSettings();
   const player = useSimState().player;
   const dispatch = useSimDispatch();
@@ -229,6 +231,21 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             }}
           >
             {strings.screens.history.kicker}
+          </button>
+          {/* ORDER 360Q — byn minns från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-village-memory"
+            style={itemStyle(4)}
+            onMouseEnter={() => setHoverIdx(4)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenVillageMemory();
+              setOpen(false);
+            }}
+          >
+            {strings.screens.villageMemory.kicker}
           </button>
           {/* ORDER 350K — Dagens vin från menyn. */}
           <button

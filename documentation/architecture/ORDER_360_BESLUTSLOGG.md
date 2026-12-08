@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-08 · 360P klart (nytt staket-vs-väg-test, 38 fynd rättade i OsmFences med MIN_ROAD_DIST=4), 360Q nästa · gren `order-360p` från `order-360o` (`fc3d9632`). Typecheck och hela sviten (263 passed) gröna.
+**Läge:** 2026-12-08 · 360Q klart (byn minns-vy med alla sex punkter: stamgäster med namn, kalender, personalen växer-tröskel, inspektör-risk, signaturrätt, Åsas vändpunkter), slutleverans nästa · gren `order-360q` från `order-360p` (`32c6b398`). Typecheck och hela sviten (263 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)
