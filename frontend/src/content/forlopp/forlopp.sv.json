@@ -49,12 +49,12 @@
         { "text": "Karamellisera socker och smör i pannan.", "critical": false },
         { "text": "Tillsätt apelsinjuice och skal och låt koka ihop.", "critical": false },
         { "text": "Vänd ned crêperna i såsen.", "critical": false },
-        { "text": "Häll likören i en slev eller i pannan, bort från lågan.", "critical": false },
-        { "text": "Häll aldrig direkt från flaskan nära en öppen låga.", "critical": true },
+        { "text": "Ta pannan från lågan.", "critical": true },
+        { "text": "Häll likören i en slev vid sidan av lågan.", "critical": false },
         { "text": "Tänd med pannan vänd bort från gästen.", "critical": false },
         { "text": "Servera på varm tallrik med såsen.", "critical": false }
       ],
-      "explanation": "Säkerheten är den kritiska linjen: eld från flaskan kan följa ångan upp och ta eld. Alla andra steg handlar om ordning och smak."
+      "explanation": "Säkerheten är den kritiska linjen: pannan måste av från lågan innan likören hälls i, så att en eldstråle från flaskan inte kan följa ångan upp. Alla andra steg handlar om ordning och smak."
     },
     {
       "id": "forlopp-oppna-mousserande",
@@ -83,11 +83,11 @@
       "prompt": "Hollandaise",
       "steps": [
         { "text": "Reducera vinäger med schalottenlök och peppar, sila.", "critical": false },
-        { "text": "Vispa äggulor med reduktionen över vattenbad.", "critical": false },
-        { "text": "Håll värmen låg så att gulorna inte koagulerar.", "critical": true },
+        { "text": "Sätt skålen över kokande vatten och sänk värmen till medel.", "critical": true },
+        { "text": "Vispa äggulor med reduktionen i skålen.", "critical": false },
         { "text": "Vispa i smält, varmt smör i en tunn stråle.", "critical": false },
         { "text": "Smaka av med salt och citron.", "critical": false },
-        { "text": "Håll såsen varm, men under 65 °C, tills den serveras.", "critical": false }
+        { "text": "Ställ skålen över varmt (inte kokande) vatten tills den serveras.", "critical": false }
       ],
       "explanation": "Värmen är hollandaisens kritiska parameter: för hög och äggulans proteiner koagulerar, för låg och den stelnar inte. 65 °C är gränsen."
     }

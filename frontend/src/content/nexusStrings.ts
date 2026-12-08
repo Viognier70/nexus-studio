@@ -1173,6 +1173,11 @@ export const TABLE = {
       criticalWrong: {
         sv: 'Det kritiska steget ligger fel — hela uppgiften underkänd.',
         en: 'The critical step is in the wrong place — the whole task fails.'
+      },
+      // ORDER 360M §1 — tips som förklarar att man drar stegen (fungerar med mus eller tangentbord).
+      dragHint: {
+        sv: 'Dra stegen i rätt ordning. Tangentbord: Tab för att växla, Enter väljer och Enter igen släpper.',
+        en: 'Drag the steps into the right order. Keyboard: Tab to focus, Enter picks and Enter drops.'
       }
     },
     askers: {
@@ -1458,6 +1463,25 @@ export const TABLE = {
       toMedals: { sv: 'Till medaljerna', en: 'To the medals' },
       // ORDER 360L §1 — direkt väg från medaljsidan till foodtrucken.
       toTruck: { sv: 'Till foodtrucken', en: 'To the food truck' },
+      // ORDER 360M §4 — summering per kunskapsaxel efter provet.
+      axisSummary: {
+        heading: { sv: 'Så gick det per område', en: 'How each area went' }
+      },
+      // ORDER 360M §3 — övningens ämnesval och bakgrund innan frågorna.
+      practiceStart: {
+        heading: { sv: 'Öva och läs bakgrunden', en: 'Practise and read the background' },
+        intro: {
+          sv: (pavilion: string) => `${pavilion} öppnar tre områden. Läs raderna nedan en gång, så att frågorna blir enklare att förstå.`,
+          en: (pavilion: string) => `${pavilion} opens three areas. Read the lines below once so the questions make more sense.`
+        },
+        axesHeading: { sv: 'De tre områdena', en: 'The three areas' },
+        axisBodies: {
+          episteme: { sv: 'att veta — fakta, referenser, kunskapen bakom.', en: 'to know — facts, references, the knowledge behind.' },
+          techne: { sv: 'att kunna — handgreppen, verktygen, hur man gör.', en: 'to be able — the craft, the tools, how things are done.' },
+          phronesis: { sv: 'att välja rätt när det gäller — omdömet i stunden.', en: 'to choose well when it matters — judgment in the moment.' }
+        },
+        begin: { sv: 'Börja öva', en: 'Start practising' }
+      },
       newMedal: { sv: 'Ny medalj', en: 'New medal' },
       medalTitle: {
         sv: (level: string, pavilion: string) => `${level} i ${pavilion}`,

@@ -1,9 +1,11 @@
 // ORDER 350G2 (Anders 2026-12-03) — UI för ordning-formatet: spelaren ordnar stegen i rätt
-// ordning (minimal: upp/ner-pilar; ingen drag-drop ännu). Delpoäng per par som ligger rätt
-// efter varandra; ett kritiskt steg fail:ar hela uppgiften.
+// ordning. Delpoäng per par som ligger rätt efter varandra; ett kritiskt steg fail:ar hela
+// uppgiften.
 // ORDER 350M (Anders 2026-12-04) — spelartexten flyttad till strings.knowledge.ordning.
+// ORDER 360M §1 (Anders 2026-12-08) — dra-och-släpp. Pilarna tas bort (HTML5 drag-and-drop)
+// med tangentbord som fallback (sortable via Tab + Enter/Mellanslag för att välja/släppa).
 
-import { useState } from 'react';
+import { useState, type DragEvent } from 'react';
 import type { OrdningQuestion } from '../../knowledge/questionFormats';
 import { scoreQuestion } from '../../knowledge/questionFormats';
 import { strings } from '../../../content/strings';
@@ -18,13 +20,55 @@ export function OrdningCard({ question, onSubmit }: Props) {
   // Initialt: steg i omvänd ordning (så spelaren måste ordna om).
   const [ordering, setOrdering] = useState<number[]>(() => [...Array(question.steps.length).keys()].reverse());
   const [submitted, setSubmitted] = useState<null | { score: number; ordering: number[] }>(null);
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+  // Tangentbords-fallback: Enter/Mellanslag väljer en rad; nästa Enter/Mellanslag släpper den på hovrade raden.
+  const [keyboardPicked, setKeyboardPicked] = useState<number | null>(null);
 
-  const move = (from: number, dir: -1 | 1) => {
-    const to = from + dir;
-    if (to < 0 || to >= ordering.length) return;
+  const move = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= ordering.length) return;
     const next = [...ordering];
-    [next[from], next[to]] = [next[to], next[from]];
+    const [picked] = next.splice(from, 1);
+    next.splice(to, 0, picked);
     setOrdering(next);
+  };
+
+  const onDragStart = (pos: number) => (e: DragEvent<HTMLLIElement>) => {
+    setDragFrom(pos);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(pos));
+  };
+  const onDragOver = (pos: number) => (e: DragEvent<HTMLLIElement>) => {
+    e.preventDefault();
+    setDragOver(pos);
+  };
+  const onDrop = (pos: number) => (e: DragEvent<HTMLLIElement>) => {
+    e.preventDefault();
+    if (dragFrom !== null) move(dragFrom, pos);
+    setDragFrom(null);
+    setDragOver(null);
+  };
+
+  const onKey = (pos: number) => (e: React.KeyboardEvent<HTMLLIElement>) => {
+    if (submitted) return;
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (keyboardPicked === null) setKeyboardPicked(pos);
+      else {
+        move(keyboardPicked, pos);
+        setKeyboardPicked(null);
+      }
+    } else if (e.key === 'Escape') {
+      setKeyboardPicked(null);
+    } else if (e.key === 'ArrowDown' && keyboardPicked !== null) {
+      e.preventDefault();
+      move(keyboardPicked, Math.min(ordering.length - 1, pos + 1));
+      setKeyboardPicked(Math.min(ordering.length - 1, pos + 1));
+    } else if (e.key === 'ArrowUp' && keyboardPicked !== null) {
+      e.preventDefault();
+      move(keyboardPicked, Math.max(0, pos - 1));
+      setKeyboardPicked(Math.max(0, pos - 1));
+    }
   };
 
   const submit = () => {
@@ -36,18 +80,44 @@ export function OrdningCard({ question, onSubmit }: Props) {
   return (
     <div className="nx nx-ordning-card" data-testid="ordning-card">
       <h3>{question.prompt}</h3>
-      <ol style={{ listStyle: 'none', padding: 0 }}>
-        {ordering.map((originalIndex, pos) => (
-          <li key={originalIndex} style={{ display: 'flex', alignItems: 'center', padding: 6, marginBottom: 4, background: 'rgba(255,255,255,.05)' }}>
-            <span style={{ minWidth: 24 }}>{pos + 1}.</span>
-            <span style={{ flex: 1 }}>{question.steps[originalIndex]}</span>
-            <button type="button" onClick={() => move(pos, -1)} disabled={pos === 0 || !!submitted} aria-label={t.moveUp}>↑</button>
-            <button type="button" onClick={() => move(pos, 1)} disabled={pos === ordering.length - 1 || !!submitted} aria-label={t.moveDown}>↓</button>
-          </li>
-        ))}
+      <p className="nx-small nx-muted" data-testid="ordning-hint">{t.dragHint}</p>
+      <ol style={{ listStyle: 'none', padding: 0 }} data-testid="ordning-list">
+        {ordering.map((originalIndex, pos) => {
+          const picked = keyboardPicked === pos || dragFrom === pos;
+          const over = dragOver === pos && dragFrom !== null && dragFrom !== pos;
+          return (
+            <li
+              key={originalIndex}
+              data-testid={`ordning-step-${pos}`}
+              data-original-index={originalIndex}
+              draggable={!submitted}
+              tabIndex={submitted ? -1 : 0}
+              onDragStart={onDragStart(pos)}
+              onDragOver={onDragOver(pos)}
+              onDrop={onDrop(pos)}
+              onDragLeave={() => setDragOver(null)}
+              onKeyDown={onKey(pos)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                padding: 8,
+                marginBottom: 4,
+                background: picked ? 'rgba(201,162,74,.22)' : over ? 'rgba(201,162,74,.12)' : 'rgba(255,255,255,.05)',
+                border: picked ? '1px dashed #c9a24a' : '1px solid transparent',
+                borderRadius: 4,
+                cursor: submitted ? 'default' : 'grab',
+                outline: 'none'
+              }}
+            >
+              <span style={{ minWidth: 24, color: '#c9a24a' }}>{pos + 1}.</span>
+              <span style={{ flex: 1 }}>{question.steps[originalIndex]}</span>
+              <span style={{ opacity: 0.5, fontSize: 14 }} aria-hidden>⋮⋮</span>
+            </li>
+          );
+        })}
       </ol>
       {!submitted ? (
-        <button type="button" className="nx-button" onClick={submit}>{t.submit}</button>
+        <button type="button" className="nx-button" onClick={submit} data-testid="ordning-submit">{t.submit}</button>
       ) : (
         <div className="nx-ordning-result" data-testid="ordning-result">
           <p><strong>{t.scoreLabel}:</strong> {(submitted.score * 100).toFixed(0)}%</p>

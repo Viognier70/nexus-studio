@@ -55,6 +55,41 @@ function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+// ORDER 360M §4 — summering per kunskapsaxel efter provet.
+function AxisSummary({ visit }: { visit: PavilionVisitState }) {
+  const byAxis: Record<string, { correct: number; total: number }> = {
+    episteme: { correct: 0, total: 0 },
+    techne: { correct: 0, total: 0 },
+    phronesis: { correct: 0, total: 0 }
+  };
+  visit.answers.forEach((a, i) => {
+    const id = visit.questionIds[i];
+    let axis: string | undefined;
+    if (isForloppId(id)) axis = forloppQuestionById(id)?.axis;
+    else axis = bankQuestionById(id)?.axis;
+    if (axis && byAxis[axis]) {
+      byAxis[axis].total += 1;
+      if (a.correct) byAxis[axis].correct += 1;
+    }
+  });
+  const rows = Object.entries(byAxis).filter(([_, v]) => v.total > 0);
+  if (rows.length === 0) return null;
+  const a = strings.screens.house.axisSummary;
+  return (
+    <div className="nxs-mt-24" data-testid="axis-summary">
+      <div className="nx-label nx-accent-text">{a.heading}</div>
+      <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
+        {rows.map(([axis, v]) => (
+          <li key={axis} data-testid={`axis-${axis}`} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+            <span>{k.axes[axis as keyof typeof k.axes]}</span>
+            <strong>{v.correct} / {v.total}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 interface Props {
   open: boolean;
   onClose: () => void;
@@ -73,6 +108,8 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
   // Medaljen som just tagits (MD1: "Silver i dag"), tills huset stängs.
   const [fresh, setFresh] = useState<{ pavilion: PavilionKey; level: MedalLevelId } | null>(null);
   const [momentSeen, setMomentSeen] = useState<string | null>(null);
+  // ORDER 360M §3 — övningens ämnesvalssida visas en gång per visit.
+  const [practiceStarted, setPracticeStarted] = useState(false);
   const awarded = visit?.result?.medalAwarded ?? null;
   useEffect(() => {
     if (visit && awarded) setFresh({ pavilion: visit.pavilion, level: awarded });
@@ -81,6 +118,11 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
   useEffect(() => {
     if (!open && !visit) setFresh(null);
   }, [open, visit]);
+  // Nollställ ämnesvalet mellan besök (visit.mode === exam saknar skärmen helt).
+  useEffect(() => {
+    if (!visit || visit.answers.length > 0) return;
+    setPracticeStarted(false);
+  }, [visit?.pavilion, visit?.mode, visit]);
   if (!open && !visit) return null;
 
   // MD2 — ny medalj.
@@ -144,6 +186,8 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
               </div>
               <h2 className="nx-display nxs-mt-40" data-testid="result-headline">{headline}</h2>
               <p className="nx-body nxs-mt-24">{lines.join(' ')}</p>
+              {/* ORDER 360M §4 — summering: antal rätt per kunskapsaxel (episteme/techne/phronesis). */}
+              {visit.mode === 'exam' && <AxisSummary visit={visit} />}
             </div>
             <div>
               <MedalDisc level={shown} size={280} pavilion={visit.pavilion} />
@@ -184,6 +228,46 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
                   </NxButton>
                 </div>
               )}
+            </div>
+          </footer>
+        </div>
+      </div>
+    );
+  }
+
+  // ORDER 360M §3 — övningens ämnesval och bakgrund: innan första frågan visas en kort
+  // sida med paviljongens ämnen och en "Börja öva"-knapp. Visas bara i övningen och bara
+  // innan första svar.
+  if (visit && visit.mode === 'practice' && visit.answers.length === 0 && !practiceStarted) {
+    const pavilionName = k.pavilions[visit.pavilion];
+    const ps = strings.screens.house.practiceStart;
+    return (
+      <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+        <div data-testid="practice-start" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
+          <header className="nxs-head">
+            <div>
+              <SenderTag sender="house" />
+              <div className="nx-label nx-accent-text">{pavilionName} · {k.practice}</div>
+              <h1 className="nx-heading">{ps.heading}</h1>
+            </div>
+          </header>
+          <div style={{ padding: '24px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p className="nx-body nxs-measure">{ps.intro(pavilionName)}</p>
+            <div>
+              <div className="nx-label nx-accent-text">{ps.axesHeading}</div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
+                <li style={{ padding: '6px 0' }}><strong>{k.axes.episteme}</strong> — {ps.axisBodies.episteme}</li>
+                <li style={{ padding: '6px 0' }}><strong>{k.axes.techne}</strong> — {ps.axisBodies.techne}</li>
+                <li style={{ padding: '6px 0' }}><strong>{k.axes.phronesis}</strong> — {ps.axisBodies.phronesis}</li>
+              </ul>
+            </div>
+          </div>
+          <footer className="nxs-foot" style={{ marginTop: 'auto' }}>
+            <span />
+            <div className="nxs-btn-primary-w">
+              <NxButton testId="practice-start-begin" onClick={() => setPracticeStarted(true)} autoFocus>
+                {ps.begin}
+              </NxButton>
             </div>
           </footer>
         </div>
