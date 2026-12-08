@@ -183,6 +183,9 @@ export function computeEveningAccount(state: SimulationState): EveningAccount {
   // läggs först, före morgonens val och kvällens omdöme.
   const good = wentWell(state);
   if (good.length > 0) paragraph = `${good.join(' ')} ${paragraph}`;
+  // ORDER 360J §8 / 360O §4 — kvällens största orsak läggs sist som en egen rad.
+  const cause = biggestCause(state);
+  if (cause) paragraph = `${paragraph} ${cause}`;
   return {
     branch,
     paragraph,
@@ -201,6 +204,22 @@ export function wentWell(state: SimulationState): string[] {
   if (!state.day.serviceCollapsed && state.metrics.giveUpsThisService === 0 && happy > 0) out.push(w.clean);
   if (state.incidents?.turnedTonight) out.push(w.turned);
   return out;
+}
+
+// ORDER 360J §6 / 360O §4 — kvällens största orsak: det som påverkade resultatet mest.
+// Ordningen: varorna tog slut (vagnen stängde) > många fel svar > kollaps > service-kollaps > ryktet föll.
+export function biggestCause(state: SimulationState): string | null {
+  const w = strings.service.biggestCause;
+  const walked = state.day.walkedCount ?? 0;
+  const stockOut = state.day.stockOutEvents?.length ?? 0;
+  const failedIncidents = (state.incidents?.log ?? []).filter((r) => r.step !== null).length;
+  const repDelta = state.reputation - (state.day.reputationAtServiceStart ?? state.reputation);
+  if (stockOut > 0 && walked > 0) return w.ranOut(walked);
+  if (stockOut > 0) return w.ranOutNone;
+  if (state.day.serviceCollapsed) return w.collapsed;
+  if (failedIncidents >= 3) return w.manyFailed(failedIncidents);
+  if (repDelta <= -0.05) return w.reputationFell;
+  return null;
 }
 
 export function numberWord(n: number): string {

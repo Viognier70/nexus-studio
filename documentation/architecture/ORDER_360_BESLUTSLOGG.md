@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-07 · **SLUTLEVERANS** · alla 11 delordrar pushade som en kedja från `main` · byggt kod: 360A (regressionstest + repro), 360B (startsidan 6 avsnitt + regler 5 nya avsnitt), 360C (orienteringsrad + tid visar service), 360D (svaren blandas + matsalspersonalen), 360E (TRUCK_CUISINES + köket på namnsidan), 360F1 (Förbered kvällen + marginal), 360F2 (pris-datamodell); dokumenterat: 360A lockup, 360C §2§3§4§6, 360D §1§2§4§5, 360E lyckohjul-UI, 360F1 §3§4, 360F3, 360G, 360H, 360I. Typecheck och hela sviten (261 passed + 2 todo) gröna. Se `ORDER_360_SLUTLEVERANS.md` för tabell och rekommenderad merge-ordning.
+**Läge:** 2026-12-08 · 360J klart (ekonomin: pris, storpack, lager, svinn, vagnen stänger, M8+M9 20 frön gröna), 360K nästa · gren `order-360j` från `order-360i` (`be4850de`). Typecheck och hela sviten (262 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)

@@ -1446,6 +1446,22 @@ export const PRICE_BAND = {
   stepSek: 10
 } as const;
 
+// ORDER 360J §2 (Anders 2026-12-08) — pris som löfte: sim-effekten på ankomsten
+// OCH på ryktet. Dyrare än grundpriset drar färre gäster (moduleras av ryktet)
+// och drar också ned ryktet varje serverad gäst (faller utan kunskap). Billigare
+// drar fler (oberoende av ryktet). Används av sim/economy.ts priceAttractFactor
+// och strategic/simulation/reducer.ts repHitPriceOverkvalitet.
+export const PRICE_ATTRACT = {
+  section: 'Verksamhetsklasserna',
+  penaltyK: 4.0,         // Vid ratio 1.4 och rep 0.3 ger −112 % (klämmd till golvet).
+  bonusK: 0.35,          // Max +14 % vid ratio 0.6.
+  minFactor: 0.1,        // Golv för straff (−90 %).
+  maxFactor: 1.25,       // Tak för bonus (+25 %).
+  // Rykteförändring per serverad gäst när priset är över grundpriset. Summan över
+  // kvällen flyttar ryktet; för hög pris över tid sänker det snabbt.
+  repDeltaPerHighPricedGuest: -0.002
+} as const;
+
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,
 // Designs D9 curiousMarker.ts och tilläggets curiousCard.ts). En förbipasserande blir nyfiken,
 // läser skylten, luktar och tvekar. Ett klick öppnar en fråga ur foodtruckens bank, och svaret avgör:
@@ -2365,7 +2381,12 @@ export const ITEM_BATCH = {
   // en flaska kvar (glas).
   lowShare: 0.2,
   lowMinPortions: 3,
-  lowGlasses: 5
+  lowGlasses: 5,
+  // ORDER 360J §3 (Anders 2026-12-08) — storpack och småpack.
+  // Storpaket av rätter: större mängd per inköp till rabatterat pris per portion.
+  // "Räcker för flera dagar; tar det slut måste spelaren komplettera med småpack."
+  dishLargeMultiplier: 4,       // 4 × dish = 20 portioner i ett storpack.
+  dishLargeDiscount: 0.85       // 15 % rabatt per portion i storpack.
 } as const;
 
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,

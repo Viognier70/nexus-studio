@@ -2011,6 +2011,8 @@ export type SimAction =
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
   // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).
   | { type: 'SET_MENU_ROWS'; kind: 'vagnen' | 'vinbaren'; rowIds: readonly string[] }
+  // ORDER 360J §1 — spelaren sätter priset på en rätt (clampas av sim/pricing.ts clampPrice).
+  | { type: 'SET_DISH_PRICE'; dishId: string; priceSek: number }
   // ORDER 350L — Kunskapsstegen.
   | { type: 'KUNSKAPSSTEGEN_START' }
   | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }
@@ -2114,7 +2116,7 @@ export type SimAction =
   // ORDER 275 — lagret är insatsen: köp ett paket (baspaket eller tillköp).
   | { type: 'BUY_PACKAGE'; packageId: string }
   // ORDER 277 — morgonens inköpslista: portioner per rätt och dryck.
-  | { type: 'BUY_ITEMS'; items: Record<string, number> }
+  | { type: 'BUY_ITEMS'; items: Record<string, number>; discount?: number }
   // ORDER 280 — ångra ett inköp på morgonen: inköpspriset tillbaka.
   | { type: 'RETURN_ITEMS'; items: Record<string, number> }
   // ORDER 280 — Back your knowledge: spelaren startar själv en raket.

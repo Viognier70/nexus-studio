@@ -1772,6 +1772,20 @@ export const TABLE = {
         en: 'When the evening came to a head, you made the right decision.'
       }
     },
+    // ORDER 360J §8 / 360O §4 — kvällens största orsak (biggestCause).
+    biggestCause: {
+      ranOut: {
+        sv: (n: number) => `Varorna tog slut — ${n} ${pl(n, 'gäst', 'gäster')} blev utan.`,
+        en: (n: number) => `The stock ran out — ${n} ${pl(n, 'guest', 'guests')} went away.`
+      },
+      ranOutNone: { sv: 'Varorna tog slut mitt i kvällen.', en: 'The stock ran out mid-service.' },
+      collapsed: { sv: 'Servicen kollapsade i kväll.', en: 'Service collapsed tonight.' },
+      manyFailed: {
+        sv: (n: number) => `${n} situationer gick inte i mål.`,
+        en: (n: number) => `${n} situations did not reach their mark.`
+      },
+      reputationFell: { sv: 'Ryktet föll i kväll.', en: 'Reputation fell tonight.' }
+    },
     numberWords: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv', 'tretton', 'fjorton', 'femton', 'sexton', 'sjutton', 'arton', 'nitton', 'tjugo'],
       en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
@@ -3032,6 +3046,17 @@ export const TABLE = {
     dishSub: {
       sv: (cost: string, price: string, margin: string) => `Inköp ${cost} · säljs för ${price} · marginal ${margin}`,
       en: (cost: string, price: string, margin: string) => `Cost ${cost} · sells for ${price} · margin ${margin}`
+    },
+    // ORDER 360J §1 — spelaren sätter priset per rätt.
+    priceLabel: { sv: 'Pris', en: 'Price' },
+    priceBand: {
+      sv: (min: string, max: string) => `${min} – ${max}`,
+      en: (min: string, max: string) => `${min} – ${max}`
+    },
+    // ORDER 360J §3 — storpack-knappen.
+    largePack: {
+      sv: (portions: number, savePct: number) => `+ ${portions} i storpack (−${savePct} %)`,
+      en: (portions: number, savePct: number) => `+ ${portions} large pack (−${savePct}%)`
     },
     wineSub: { sv: (cost: string, glasses: number, price: string) => `Inköp ${cost}/fl · ${glasses} glas à ${price}`, en: (cost: string, glasses: number, price: string) => `Cost ${cost}/btl · ${glasses} ${pl(glasses, 'glass', 'glasses')} at ${price}` },
     beerSub: { sv: (cost: string, price: string) => `Inköp ${cost}/fl · säljs för ${price}`, en: (cost: string, price: string) => `Cost ${cost}/btl · sells for ${price}` },

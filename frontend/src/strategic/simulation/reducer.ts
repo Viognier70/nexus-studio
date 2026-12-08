@@ -1,3 +1,4 @@
+import { clampPrice } from '../../sim/pricing';
 import { drainStamina, staffNight, tipStamina } from '../../sim/staffCondition';
 import { applyTruckSpotAtDoors, setTruckSpot } from '../../sim/truckSpot';
 import { playerTruckSpotOf, truckSpotOpen } from '../../sim/districts';
@@ -240,6 +241,25 @@ export {
 // watch". After this many sim-seconds from the RESOLVE_SCENARIO, the
 // mentor comment surfaces in the world.
 const SCENARIO_SETTLE_AFTER = 35;
+
+// ORDER 360J §1 — snittförhållandet player/suggested för de rätter spelaren har satt pris på.
+// Används av foodtrucken: notan är fast (FOODTRUCK.billSek) men skalas med spelarens pris.
+// Läser direkt från economy.menuPrices så det fungerar även för foodtruck som saknar
+// paket-baserad meny (sim/packages.ts: PACKAGES har bara vinbar i v1).
+function foodtruckPriceFactor(draft: SimulationState): number {
+  const mp = draft.economy.menuPrices;
+  if (!mp) return 1;
+  let sumPlayer = 0;
+  let sumSuggested = 0;
+  for (const [dishId, custom] of Object.entries(mp)) {
+    const d = findDish(dishId);
+    if (!d || d.kind === 'drink') continue;
+    sumPlayer += custom;
+    sumSuggested += d.suggestedPrice;
+  }
+  if (sumSuggested <= 0) return 1;
+  return sumPlayer / sumSuggested;
+}
 
 // Party size for walk-in-of-five now lives on the scenario spec
 // (scenarios.ts WALK_IN_OF_FIVE.choices.*.spawnedRemaining). Kept
@@ -585,6 +605,20 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         economy: { ...state.economy, menuRows: { ...(state.economy.menuRows ?? {}), [action.kind]: picked } }
       };
     }
+    case 'SET_DISH_PRICE': {
+      // ORDER 360J §1 — spelarens pris per rätt. Clampas av sim/pricing.ts clampPrice.
+      // Uppdatera också state.menu så att redan köpta rätter får det nya priset — annars
+      // sitter det gamla priset kvar till nästa morgon.
+      const clamped = clampPrice(action.dishId, action.priceSek);
+      const nextEconomy = {
+        ...state.economy,
+        menuPrices: { ...(state.economy.menuPrices ?? {}), [action.dishId]: clamped }
+      };
+      const nextMenu = state.menu.map((m) =>
+        m.dishId === action.dishId ? { ...m, price: clamped } : m
+      );
+      return { ...state, economy: nextEconomy, menu: nextMenu };
+    }
     case 'DAGENS_VIN_RESULT': {
       // ORDER 350K — ett försök per dag; en lograd läggs oavsett utfall. Första gången någonsin
       // som spelet löses ger krediter på T (techne/sommellerie). Fortsättningslösningar ger inga
@@ -703,7 +737,7 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     case 'BUY_PACKAGE':
       return buyPackage(state, action.packageId);
     case 'BUY_ITEMS':
-      return buyItems(state, action.items);
+      return buyItems(state, action.items, action.discount);
     case 'RETURN_ITEMS':
       return returnItems(state, action.items);
     case 'COMPOSE_MENU':
@@ -2089,6 +2123,10 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
       // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
       if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');
+      // ORDER 360J §1 — spelarens pris per rätt läses också vid vagnen: snittförhållandet
+      // player/suggested multipliceras på notan. Så "sätt priset" påverkar också foodtruckens
+      // intäkt per gäst. Läses från economy.menuPrices, oavsett om state.menu är ifylld.
+      if (truck) rev *= foodtruckPriceFactor(draft);
       // ORDER 319b del 2 — efter ett rätt svar till en nyfiken blir köpet större (sim/curious.ts).
       if (truck && guest.fromCurious) rev *= 1 + (guest.billBonus ?? 0);
       if (truck) {

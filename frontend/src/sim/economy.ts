@@ -29,6 +29,7 @@ import {
   REPUTATION,
   MARKET,
   MEDAL_LEVELS,
+  PRICE_ATTRACT,
   TEAM_BY_CLASS,
   UPGRADE,
   WAGES,
@@ -47,6 +48,7 @@ import {
   SEASON
 } from './balance';
 import { calendarFor } from './calendar';
+import { findDish } from '../strategic/simulation/m4Catalogue';
 import type { GuestType, PavilionKey, SimulationState } from '../strategic/types';
 import { applyCashCost, applyCashDelta, postLedger } from '../strategic/simulation/cashReading';
 import { answerBookingsFor } from './nextDay';
@@ -394,13 +396,51 @@ export function dailyGuestCap(state: SimulationState): number {
   // rummet tar och lägre rykte, reports/order336/lokaler.json magasinsgatan). Vid vagnen ligger de ovanpå som förut.
   const atTruck = state.economy.businessClass === 'foodtruck';
   const loyal = truckRegularsTonight(state);
+  // ORDER 360J §2 (Anders 2026-12-08) — priset som löfte: gästerna jämför spelarens pris med
+  // grundpriset. Dyrt utan rykte skrämmer bort, dyrt med rykte går fram.
+  //   ratio = Σ playerDishPrice(dishId) / Σ suggestedPrice(dishId)
+  //   effekt = 1 − (ratio − 1) × (1 − reputation) × PRICE_PENALTY_K  (när ratio > 1)
+  //   effekt = 1 + (1 − ratio) × PRICE_BONUS_K                       (när ratio < 1, oberoende av rykte)
+  const priceFactor = priceAttractFactor(state);
   // ORDER 339 A — taket växer med lokalens platser (sim/premisesScale.ts premisesCapK; 1 vid Torget).
-  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * Math.max(0, 1 + buzz + dj + regulars + allergenMenu)));
+  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * priceFactor * Math.max(0, 1 + buzz + dj + regulars + allergenMenu)));
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
   const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
   // ORDER 350B B3 — vagnens tak per kväll (balance.ts FOODTRUCK.capPerEvening). En grill och en lucka.
   return atTruck ? Math.min(total, FOODTRUCK.capPerEvening) : total;
+}
+
+// ORDER 360J §2 — pris-löftet: gästernas reaktion på spelarens priser.
+// Ratio = summa(player) / summa(suggested) för menyn som finns i lager. Utan priser satta
+// är ratio = 1 och faktorn 1 (ingen förändring). Konstanterna står i balance.ts PRICE_ATTRACT.
+//   ratio > 1 (dyrare): factor = 1 − (ratio−1) × (1 − reputation) × penaltyK
+//     — en låg reputation (nära 0) ger full straff; en hög (nära 1) nästan inget.
+//   ratio < 1 (billigare): factor = 1 + (1 − ratio) × bonusK
+//     — fler kommer till ett lågt pris, oberoende av rykte.
+export function priceAttractFactor(state: SimulationState): number {
+  const mp = state.economy.menuPrices;
+  if (!mp || Object.keys(mp).length === 0) return 1;
+  // Läser alla rätter spelaren satt pris på (fungerar även för foodtruck som saknar menu).
+  let sumPlayer = 0;
+  let sumSuggested = 0;
+  for (const [dishId, custom] of Object.entries(mp)) {
+    const d = findDish(dishId);
+    if (!d || d.kind === 'drink') continue;
+    sumPlayer += custom;
+    sumSuggested += d.suggestedPrice;
+  }
+  if (sumSuggested <= 0) return 1;
+  const ratio = sumPlayer / sumSuggested;
+  if (ratio > 1) {
+    // state.reputation ligger på skalan 0..1 (model.ts), inte 0..100.
+    const rep = Math.max(0, Math.min(1, state.reputation));
+    return Math.max(PRICE_ATTRACT.minFactor, 1 - (ratio - 1) * (1 - rep) * PRICE_ATTRACT.penaltyK);
+  }
+  if (ratio < 1) {
+    return Math.min(PRICE_ATTRACT.maxFactor, 1 + (1 - ratio) * PRICE_ATTRACT.bonusK);
+  }
+  return 1;
 }
 
 // Nedgraderingskedjan (speldesign > Nedgradering).
