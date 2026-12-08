@@ -1428,6 +1428,21 @@ export const TRUCK_CUISINES = {
 
 export type TruckCuisineId = (typeof TRUCK_CUISINES.list)[number]['id'];
 
+// ORDER 360L §2 (Anders 2026-12-08) — lån vid foodtruck-start efter inträdesprovet.
+// Grundvillkor baseRightsToPass/8: inget lån. Varje extra provsvar (7/8 eller 8/8) och varje
+// extra medalj över grundkravet ger ett tillskott upp till maxExtra. Används av
+// sim/ladder.ts foodtruckLoanSek.
+export const FOODTRUCK_LOAN = {
+  section: 'Verksamhetsklasserna',
+  baseSek: 0,
+  baseRightsToPass: 6,         // 6 av 8 rätta svar = grundvillkor, inget lån.
+  maxExtraRights: 2,           // 7/8 ger +1, 8/8 ger +2.
+  perExtraRightSek: 5000,
+  baseMedals: 1,               // Första medaljen = grund.
+  maxExtraMedals: 2,           // Extra medalj två och tre ger tillskott.
+  perExtraMedalSek: 10000
+} as const;
+
 /** Spelbara kök (playable: true). I v1: ['svensk-grill']. */
 export function playableTruckCuisines(): readonly TruckCuisineId[] {
   return TRUCK_CUISINES.list.filter((c) => c.playable).map((c) => c.id);

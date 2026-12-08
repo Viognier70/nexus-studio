@@ -67,9 +67,12 @@ describe('ORDER 360E §3 — foodtruckens kök', () => {
     expect(def!.playable).toBe(true);
   });
 
-  it('economy.foodtruckCuisine sätts när vagnen öppnas (LADDER_TAKE i introduktionen)', () => {
+  it('economy.foodtruckCuisine är null tills lyckohjulet satt den (ORDER 360L §3)', () => {
     const s = passBronzeAndTakeTruck(7);
-    expect(s.economy.foodtruckCuisine).toBe(TRUCK_CUISINES.defaultCuisineId);
+    // Lyckohjulet sätter köket via SET_TRUCK_CUISINE efter LADDER_TAKE; ingenting förväntas vara satt här.
+    expect(s.economy.foodtruckCuisine).toBeUndefined();
+    const next = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: TRUCK_CUISINES.defaultCuisineId });
+    expect(next.economy.foodtruckCuisine).toBe(TRUCK_CUISINES.defaultCuisineId);
   });
 
   it('varje köks sv- och en-namn har värden', () => {

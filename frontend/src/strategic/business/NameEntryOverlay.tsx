@@ -39,6 +39,9 @@ export function NameEntryOverlay({ onNewGame }: Props) {
   const save = useSave();
   const sim = useSimState();
   const { jumpToPreset } = useCamera();
+  // ORDER 360L §3 — useLanguage ska ligga ovanför alla early-returns (Rules of Hooks),
+  // annars kastar React "Rendered more hooks than during the previous render".
+  const lang = useLanguage();
   const [draft, setDraft] = useState('');
   const [registering, setRegistering] = useState(false);
   const [playerName, setPlayerName] = useState('');
@@ -148,7 +151,6 @@ export function NameEntryOverlay({ onNewGame }: Props) {
     );
   }
   const cls = sim.economy.businessClass;
-  const lang = useLanguage();
   // ORDER 360E §4 — vid namngivningen står köket: "Din foodtruck: svensk grill".
   const cuisineId = sim.economy.foodtruckCuisine ?? TRUCK_CUISINES.defaultCuisineId;
   const cuisineName = TRUCK_CUISINES.list.find((c) => c.id === cuisineId)?.name[lang] ?? cuisineId;

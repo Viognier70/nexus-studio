@@ -524,7 +524,17 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return examDone ? { ...next, ...said, ...unlocked, economy: recordExamWithoutBusiness(next.economy) } : next;
     }
     case 'CLOSE_VISIT': {
-      const closed = afterVisitClosed(state, closeVisit(state));
+      // ORDER 360L §2 — spara det bästa inträdesprovets rätt-antal i introduktionen,
+      // så att lånet vid foodtruck-starten kan räknas (sim/ladder.ts foodtruckLoanSek).
+      let next = state;
+      const v = state.pavilionVisit;
+      if (v && v.mode === 'exam' && v.pavilion === 'stensota' && v.result && state.introduction) {
+        const prev = state.introduction.bestExamCorrect ?? 0;
+        if (v.result.correct > prev) {
+          next = { ...state, introduction: { ...state.introduction, bestExamCorrect: v.result.correct } };
+        }
+      }
+      const closed = afterVisitClosed(next, closeVisit(next));
       // ORDER 270 (provspel 2026-09-27) — utan verksamhet är Måltidens hus
       // den enda vägen vidare. När dagens schemaplatser är använda slutar
       // dagen av sig själv, så att rutan inte behöver fler knappar.
@@ -604,6 +614,11 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         ...state,
         economy: { ...state.economy, menuRows: { ...(state.economy.menuRows ?? {}), [action.kind]: picked } }
       };
+    }
+    case 'SET_TRUCK_CUISINE': {
+      // ORDER 360L §3 — lyckohjulet sätter foodtruckens kök en gång, efter LADDER_TAKE.
+      if (state.economy.businessClass !== 'foodtruck') return state;
+      return { ...state, economy: { ...state.economy, foodtruckCuisine: action.cuisineId } };
     }
     case 'SET_DISH_PRICE': {
       // ORDER 360J §1 — spelarens pris per rätt. Clampas av sim/pricing.ts clampPrice.

@@ -24,6 +24,7 @@ import { useEffect, useState } from 'react';
 import { strings } from '../../../content/strings';
 import { EXAM, MEDAL_LEVELS } from '../../../sim/balance';
 import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider';
+import { introductionStep } from '../../../sim/introduction';
 import type { MedalLevelId, PavilionKey, PavilionVisitState } from '../../types';
 import {
   canVisit,
@@ -167,11 +168,22 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
                   {k.back}
                 </NxButton>
               </div>
-              <div className="nxs-btn-primary-w">
-                <NxButton testId="visit-to-medals" onClick={() => dispatch({ type: 'CLOSE_VISIT' })} autoFocus>
-                  {h.toMedals}
-                </NxButton>
-              </div>
+              {/* ORDER 360L §1 — direkt väg från medaljsidan till foodtrucken när
+                  spelaren just har klarat inträdesprovet. Stänger huset och lämnar
+                  Åsas erbjudande och lyckohjulet på morgonens vy. */}
+              {introductionStep(sim) === 'bank' && r.passed ? (
+                <div className="nxs-btn-primary-w">
+                  <NxButton testId="visit-to-truck" onClick={() => { dispatch({ type: 'CLOSE_VISIT' }); onClose(); }} autoFocus>
+                    {h.toTruck}
+                  </NxButton>
+                </div>
+              ) : (
+                <div className="nxs-btn-primary-w">
+                  <NxButton testId="visit-to-medals" onClick={() => dispatch({ type: 'CLOSE_VISIT' })} autoFocus>
+                    {h.toMedals}
+                  </NxButton>
+                </div>
+              )}
             </div>
           </footer>
         </div>

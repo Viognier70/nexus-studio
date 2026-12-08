@@ -10,6 +10,7 @@ import { TillBar } from './ui/service/TillBar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BusinessProvider } from './business/BusinessContext';
 import { NameEntryOverlay } from './business/NameEntryOverlay';
+import { WheelGate } from './business/WheelGate';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
 import { useDesktopControls } from './camera/useDesktopControls';
@@ -114,6 +115,9 @@ export function StrategicApp({ startIntroduction = false, onNewGame, player, ope
             <StrategicShell />
             {provState && <ProvBadge />}
             <NameEntryOverlay onNewGame={onNewGame} />
+            {/* ORDER 360L §3 — lyckohjulet avgör köket efter LADDER_TAKE. Måste
+                renderas EFTER NameEntryOverlay så att det ligger överst i DOM. */}
+            <WheelGate />
             <SaveMenu />
             {opening && <OpeningSequence onDone={() => onOpeningDone?.()} />}
           </SaveProvider>

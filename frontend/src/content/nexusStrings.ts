@@ -78,6 +78,18 @@ export const STRINGS = {
   // ── HUD ───────────────────────────────────────────────────────
   // ORDER 317 — Designs D6 (nexus-leverans-2026-10-07-d6-asa/asaStrings.ts): pratbubblans namn,
   // etikett och knapp. Replikerna står i introduction och mentor (Åsas repliker utan banken, ORDER 315b).
+  // ORDER 360L §3 — lyckohjulet som avgör foodtruckens kök (TRUCK_CUISINES).
+  'wheel.kicker': { sv: 'Foodtruckens kök', en: 'Food truck cuisine' },
+  'wheel.title': { sv: 'Lyckohjulet avgör', en: 'The wheel decides' },
+  'wheel.choicesOne': {
+    sv: 'Hjulet avgör. Flera medaljer eller högre resultat ger fler val nästa gång.',
+    en: 'The wheel decides. More medals or a higher result give more choices next time.'
+  },
+  'wheel.choicesTwo': { sv: 'Två val: snurra igen eller ta ett av två kök.', en: 'Two choices: spin again or pick one of two cuisines.' },
+  'wheel.choicesFree': { sv: 'Fritt val bland de spelbara köken.', en: 'Free pick among the playable cuisines.' },
+  'wheel.landedOn': { sv: 'Hjulet landade på', en: 'The wheel landed on' },
+  'wheel.accept': { sv: 'Ta det köket', en: 'Take this cuisine' },
+  'wheel.pickFree': { sv: 'Välj det du vill ha:', en: 'Pick what you want:' },
   'asa.name': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
   'asa.from': { sv: 'Campus', en: 'Campus' },
   'asa.next': { sv: 'Vidare', en: 'Continue' },
@@ -1444,6 +1456,8 @@ export const TABLE = {
         en: (correct: number, total: number) => `${correct} of ${total} right`
       },
       toMedals: { sv: 'Till medaljerna', en: 'To the medals' },
+      // ORDER 360L §1 — direkt väg från medaljsidan till foodtrucken.
+      toTruck: { sv: 'Till foodtrucken', en: 'To the food truck' },
       newMedal: { sv: 'Ny medalj', en: 'New medal' },
       medalTitle: {
         sv: (level: string, pavilion: string) => `${level} i ${pavilion}`,

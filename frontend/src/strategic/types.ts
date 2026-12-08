@@ -1635,7 +1635,9 @@ export interface SimulationState {
   // bussen tills banken öppnat hennes första verksamhet; saknas annars.
   // Stegen härleds i sim/introduction.ts.
   // ORDER 315b — truckDeclined: spelaren har svarat "Inte än" på foodtrucken.
-  introduction?: { practiced: boolean; truckDeclined?: boolean } | null;
+  // ORDER 360L §2 — bestExamCorrect är det bästa antalet rätta svar i inträdesprovet
+  // (Stensöta). Används för att räkna lån vid foodtruck-start (sim/ladder.ts foodtruckLoanSek).
+  introduction?: { practiced: boolean; truckDeclined?: boolean; bestExamCorrect?: number } | null;
   // ORDER 313 §2 — spelaren börjar från noll: satsningarna, butiken och
   // "Stå för ditt svar" är låsta tills första provet är klarat (en medalj).
   // Sätts när ett nytt spel börjar (sim/introduction.ts beginIntroduction);
@@ -2013,6 +2015,8 @@ export type SimAction =
   | { type: 'SET_MENU_ROWS'; kind: 'vagnen' | 'vinbaren'; rowIds: readonly string[] }
   // ORDER 360J §1 — spelaren sätter priset på en rätt (clampas av sim/pricing.ts clampPrice).
   | { type: 'SET_DISH_PRICE'; dishId: string; priceSek: number }
+  // ORDER 360L §3 — lyckohjulets val av foodtruckens kök.
+  | { type: 'SET_TRUCK_CUISINE'; cuisineId: import('../sim/balance').TruckCuisineId }
   // ORDER 350L — Kunskapsstegen.
   | { type: 'KUNSKAPSSTEGEN_START' }
   | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }
