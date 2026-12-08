@@ -1,6 +1,6 @@
 # ORDER 360 — beslutslogg
 
-**Läge:** 2026-12-08 · 360M klart (dra-släpp i förloppen, förloppens steg som handling, ämnesval i övningen, summering per axel), 360N nästa · gren `order-360m` från `order-360l` (`6206699e`). Typecheck och hela sviten (262 passed) gröna.
+**Läge:** 2026-12-08 · 360N klart (mindre curious-kort, ring befintlig, tipset i teckenförklaringen, avgifterna förklarade), 360O nästa · gren `order-360n` från `order-360m` (`d9c80bf6`). Typecheck och hela sviten (262 passed) gröna.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:
 1. När återskapar sig felet? (vilken webbläsare, vilken sparfil, vilken sekvens klick/tangenter?)

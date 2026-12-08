@@ -96,6 +96,12 @@ export function StatusLegendBody({ withWhy }: { withWhy?: boolean } = {}) {
           ))}
         </ul>
       </div>
+      {/* ORDER 360N §11 — fler gäster att hjälpa: tipset om tre punkter. */}
+      <div className="nx-legend-group" data-testid="legend-group-curious">
+        <div className="nx-legend-head">{d('legend.curious')}</div>
+        {why('curious')}
+        <p className="nx-small">{d('legend.curious.body')}</p>
+      </div>
     </div>
   );
 }

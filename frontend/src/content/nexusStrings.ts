@@ -547,6 +547,11 @@ export const STRINGS = {
   'spot.fee': { sv: '{price} per kväll', en: '{price} an evening' },
   // ORDER 350M (Anders 2026-12-04, provspel fynd 10) — Torgets veckoavgift syns.
   'spot.feeTorget': { sv: 'Ingår i veckans tillstånd ({price}/vecka)', en: 'Included in the weekly permit ({price}/week)' },
+  // ORDER 360N §12 — avgifterna förklaras: tillstånd + plats per kväll utöver.
+  'spot.feesExplained': {
+    sv: 'Tillståndet är {fee} i veckan och omfattar Torget. Övriga platser kostar en avgift per kväll utöver tillståndet. Varje plats visar vad du får för pengarna.',
+    en: 'The permit is {fee} a week and covers Torget. Other spots cost a fee per evening on top of the permit. Each spot shows what you get for the money.'
+  },
   'spot.closed': { sv: 'Badsäsongen är slut', en: 'The bathing season is over' },
   'spot.chosen': { sv: 'Vagnen står vid {spot} i kväll.', en: 'The truck stands at {spot} tonight.' },
   'spot.who.torget': { sv: 'Bybor, förbipasserande och marknadsbesökare. Plånbok och kräsenhet i mitten.', en: 'Villagers, passers-by and market-goers. Middling wallets, middling standards.' },
