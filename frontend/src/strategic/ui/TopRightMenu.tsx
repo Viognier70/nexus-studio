@@ -47,6 +47,8 @@ interface Props {
   onOpenKunskapsstegen: () => void;
   // ORDER 350Q — öppnar menyvalet.
   onOpenMenuPicker: () => void;
+  // ORDER 360O §3 — öppnar historiken.
+  onOpenHistory: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -120,7 +122,7 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker, onOpenHistory }: Props) {
   const sound = useSoundSettings();
   const player = useSimState().player;
   const dispatch = useSimDispatch();
@@ -213,13 +215,28 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
           >
             {strings.portfolio.menuItem}
           </button>
+          {/* ORDER 360O §3 — historiken från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-history"
+            style={itemStyle(4)}
+            onMouseEnter={() => setHoverIdx(4)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenHistory();
+              setOpen(false);
+            }}
+          >
+            {strings.screens.history.kicker}
+          </button>
           {/* ORDER 350K — Dagens vin från menyn. */}
           <button
             role="menuitem"
             type="button"
             data-testid="menu-dagens-vin"
-            style={itemStyle(4)}
-            onMouseEnter={() => setHoverIdx(4)}
+            style={itemStyle(5)}
+            onMouseEnter={() => setHoverIdx(5)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenDagensVin();
@@ -233,8 +250,8 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             role="menuitem"
             type="button"
             data-testid="menu-kunskapsstegen"
-            style={itemStyle(5)}
-            onMouseEnter={() => setHoverIdx(5)}
+            style={itemStyle(6)}
+            onMouseEnter={() => setHoverIdx(6)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenKunskapsstegen();
@@ -248,8 +265,8 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             role="menuitem"
             type="button"
             data-testid="menu-menu-picker"
-            style={itemStyle(6)}
-            onMouseEnter={() => setHoverIdx(6)}
+            style={itemStyle(7)}
+            onMouseEnter={() => setHoverIdx(7)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenMenuPicker();

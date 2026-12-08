@@ -1497,6 +1497,24 @@ export const TABLE = {
         en: (level: string, pavilion: string) => `${level} · ${pavilion}`
       },
       continue: { sv: 'Fortsätt', en: 'Continue' }
+    },
+    // ORDER 360O §3/§5 — historikvy med veckans bästa/sämsta ögonblick.
+    history: {
+      kicker: { sv: 'Historik', en: 'History' },
+      heading: { sv: 'Vad har varit', en: 'What has been' },
+      weekHeading: {
+        sv: (week: number) => `Vecka ${week} just nu`,
+        en: (week: number) => `Week ${week} so far`
+      },
+      bestLabel: { sv: 'Veckans bästa kväll', en: "Week's best evening" },
+      worstLabel: { sv: 'Veckans sämsta kväll', en: "Week's worst evening" },
+      allEvenings: { sv: 'Varje kväll', en: 'Every evening' },
+      dayLabel: {
+        sv: (weekday: string, week: number, season: number) => `${weekday} · vecka ${week}${season > 1 ? ` · säsong ${season}` : ''}`,
+        en: (weekday: string, week: number, season: number) => `${weekday} · week ${week}${season > 1 ? ` · season ${season}` : ''}`
+      },
+      noneYet: { sv: 'Inga kvällar har gått än.', en: 'No evenings have passed yet.' },
+      close: { sv: 'Stäng', en: 'Close' }
     }
   },
   // ORDER 265 (Nexus v1 etapp 3) — ekonomin och banken.

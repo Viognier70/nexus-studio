@@ -56,6 +56,7 @@ import { KnowledgeFoundationLayer, openCredits } from './knowledge/ui/KnowledgeF
 import { PrepHint } from './ui/service/PrepHint';
 import { ControlsHint } from './ui/ControlsHint';
 import { BackToDay } from './ui/BackToDay';
+import { HistoryScreen } from './ui/HistoryScreen';
 import { DevPanel } from './ui/DevPanel';
 import { primeStreamAudio } from './ui/streamArrivalCue';
 import { SpeedToggle } from './ui/SpeedToggle';
@@ -141,6 +142,8 @@ function StrategicShell() {
   const [kunskapsstegenOpen, setKunskapsstegenOpen] = useState(false);
   // ORDER 350Q — menyvalet från menyn.
   const [menuPickerOpen, setMenuPickerOpen] = useState(false);
+  // ORDER 360O §3 — historiken från menyn.
+  const [historyOpen, setHistoryOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
   // ORDER 280 — morgonens inköp (Designs M1).
@@ -394,7 +397,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} />
+        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} onOpenHistory={() => setHistoryOpen(true)} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -483,6 +486,8 @@ function StrategicShell() {
       <RulesPanel open={rulesOpen} onClose={() => setRulesOpen(false)} />
       {/* ORDER 350I — portföljen som vy, öppnas från menyn. */}
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
+      {/* ORDER 360O §3 — historiken från menyn. */}
+      {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
       {/* ORDER 350K — Dagens vin, öppnas från menyn. Ett försök per dag. */}
       {dagensVinOpen && <DagensVinScreen onDone={() => setDagensVinOpen(false)} />}
       {/* ORDER 350L — Kunskapsstegen, öppnas från menyn. En körning i veckan. */}
