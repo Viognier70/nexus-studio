@@ -1815,6 +1815,9 @@ export interface SimulationState {
   lastInspectorWeek?: number;
   // ORDER 360T — signaturrättens meddelande är redan visat (en gång per spel).
   signatureDishNoticed?: boolean;
+  // ORDER 370B.5 — nycklar för evidensrader som spelaren redan har sett i portföljen.
+  // Varje nyckel = `${axis}:${text}`. Nya rader (inte i listan) glider in med "Ny"-brickan.
+  portfolioSeenEvidenceKeys?: string[];
   // ORDER 288 — konkurrensen i byn: rivalerna (rykte och vem som styr dem).
   // Saknas i äldre sparfiler; sim/village.ts villageOf ger startläget.
   competition?: import('../sim/village').VillageState;
@@ -2148,6 +2151,8 @@ export type SimAction =
   | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
   // ORDER 360S — spelaren öppnar lokaltidningen och alla nya recensioner räknas som lästa.
   | { type: 'MARK_REVIEWS_READ' }
+  // ORDER 370B.5 — spelaren öppnar portföljen och markerar alla aktuella evidensrader som sedda.
+  | { type: 'MARK_PORTFOLIO_SEEN'; keys: readonly string[] }
   // ORDER 280 — ångra ett inköp på morgonen: inköpspriset tillbaka.
   | { type: 'RETURN_ITEMS'; items: Record<string, number> }
   // ORDER 280 — Back your knowledge: spelaren startar själv en raket.

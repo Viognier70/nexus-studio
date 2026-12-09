@@ -769,6 +769,13 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return state.reviewInbox
         ? { ...state, reviewInbox: { ...state.reviewInbox, unread: 0 } }
         : state;
+    case 'MARK_PORTFOLIO_SEEN': {
+      // ORDER 370B.5 — slå ihop de aktuella nycklarna med listan över sedda så att
+      // "Ny"-brickan bara visas första gången.
+      const seen = new Set(state.portfolioSeenEvidenceKeys ?? []);
+      for (const k of action.keys) seen.add(k);
+      return { ...state, portfolioSeenEvidenceKeys: [...seen] };
+    }
     case 'RETURN_ITEMS':
       return returnItems(state, action.items);
     case 'COMPOSE_MENU':
