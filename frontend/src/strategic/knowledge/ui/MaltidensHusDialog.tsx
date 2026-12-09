@@ -39,6 +39,7 @@ import { QuestionCard } from './QuestionCard';
 import { MaltidensHusRoom } from './MaltidensHusRoom';
 import { OrdningCard } from '../../ui/service/OrdningCard';
 import { BildvalCard } from '../../ui/service/BildvalCard';
+import { InspektionScreen } from '../../ui/service/InspektionScreen';
 import { forloppQuestionById, isForloppId } from '../forloppRegistry';
 import { bildvalQuestionById, isBildvalId } from '../bildvalRegistry';
 import { numberWord } from '../../simulation/eveningAccount';
@@ -127,7 +128,13 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     if (!visit || visit.answers.length > 0) return;
     setPracticeStarted(false);
   }, [visit?.pavilion, visit?.mode, visit]);
-  if (!open && !visit) return null;
+  if (!open && !visit && !sim.inspektion) return null;
+
+  // ORDER 377 §2 — Inspektionen i Metodköket. Visa dess skärm så länge rundan pågår;
+  // post-runda kör InspektionScreen själv facitet och ropar onClose när spelaren stänger.
+  if (sim.inspektion) {
+    return <InspektionScreen onClose={onClose} />;
+  }
 
   // MD2 — ny medalj.
   if (visit && visit.result && awarded && momentSeen !== visitKey(visit)) {
@@ -500,6 +507,17 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
                   >
                     {next ? k.exam(k.medals[next]) : k.examDone}
                   </NxButton>
+                  {/* ORDER 377 §2 — Inspektionen är en tredje aktivitet i Metodköket. */}
+                  {p === 'metodkoket' && (
+                    <NxButton
+                      kind="quiet"
+                      testId="metodkoket-inspektion"
+                      disabled={sim.day.period !== 'morning' || sim.pavilionVisit !== null || !!sim.inspektion}
+                      onClick={() => dispatch({ type: 'INSPEKTION_START' })}
+                    >
+                      {strings.knowledge.inspektion.enter}
+                    </NxButton>
+                  )}
                 </div>
               </div>
             </div>

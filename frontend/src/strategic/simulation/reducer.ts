@@ -31,6 +31,8 @@ import {
   nextSafeStep
 } from '../stensota/kunskapsstegen';
 import { createRng } from '../util/rng';
+import { inspektionRound, resolveClick, scoreInspektion } from '../inspektion/engine';
+import { INSPEKTION } from '../../sim/balance';
 import type {
   AxisTracks,
   EveningAccount,
@@ -529,6 +531,83 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // ORDER 317 — D6 det låsta i början: dagen låset släppte (brickan "Öppet nu" den morgonen).
       const unlocked = examDone && next.startLocked && !firstExamPassed(state) && firstExamPassed(next) ? { startUnlockedDay: next.day.dayNumber } : {};
       return examDone ? { ...next, ...said, ...unlocked, economy: recordExamWithoutBusiness(next.economy) } : next;
+    }
+    // ORDER 377 §2 — Inspektionen i Metodköket.
+    case 'INSPEKTION_START': {
+      // Villkor: morgonen, ingen pågående runda, inget paviljongsbesök på gång.
+      if (state.day.period !== 'morning') return state;
+      if (state.pavilionVisit) return state;
+      if (state.inspektion) return state;
+      const rng = createRng(state.rngState);
+      const seed = Math.floor(rng.next() * 0xffffffff);
+      return {
+        ...state,
+        rngState: rng.state,
+        inspektion: {
+          seed,
+          startedOnDay: state.day.dayNumber,
+          hits: [],
+          lures: [],
+          misses: 0,
+          startedAtMs: Date.now(),
+          result: null
+        }
+      };
+    }
+    case 'INSPEKTION_CLICK': {
+      if (!state.inspektion || state.inspektion.result) return state;
+      const round = inspektionRound(state.inspektion.seed);
+      const hit = resolveClick(round, action.x, action.y);
+      if (hit.kind === 'miss') return { ...state, inspektion: { ...state.inspektion, misses: state.inspektion.misses + 1 } };
+      if (hit.kind === 'lure') {
+        if (state.inspektion.lures.includes(hit.id)) return state;
+        return { ...state, inspektion: { ...state.inspektion, lures: [...state.inspektion.lures, hit.id] } };
+      }
+      if (state.inspektion.hits.includes(hit.id)) return state;
+      return { ...state, inspektion: { ...state.inspektion, hits: [...state.inspektion.hits, hit.id] } };
+    }
+    case 'INSPEKTION_END': {
+      if (!state.inspektion || state.inspektion.result) return state;
+      const round = inspektionRound(state.inspektion.seed);
+      const result = scoreInspektion(round, {
+        hits: state.inspektion.hits,
+        lures: state.inspektion.lures,
+        misses: state.inspektion.misses,
+        seconds: Math.min(action.seconds, INSPEKTION.timeSeconds)
+      });
+      const logEntry = {
+        dayNumber: state.day.dayNumber,
+        seed: state.inspektion.seed,
+        hits: result.hits.length,
+        total: round.fel.length,
+        allCritical: result.allCritical,
+        lures: result.lures.length,
+        seconds: result.seconds,
+        score: result.score,
+        maxScore: result.maxScore,
+        passed: result.passed
+      };
+      const log = [...(state.inspektionLog ?? []), logEntry];
+      const passedWeek = result.passed ? calendarFor(state.day.dayNumber).absoluteWeek : state.inspektionPassedWeek ?? null;
+      return {
+        ...state,
+        inspektion: {
+          ...state.inspektion,
+          result: {
+            seconds: result.seconds,
+            score: result.score,
+            maxScore: result.maxScore,
+            allCritical: result.allCritical,
+            passed: result.passed
+          }
+        },
+        inspektionLog: log,
+        inspektionPassedWeek: passedWeek
+      };
+    }
+    case 'INSPEKTION_CLOSE': {
+      if (!state.inspektion) return state;
+      return { ...state, inspektion: null };
     }
     case 'CLOSE_VISIT': {
       // ORDER 360L §2 — spara det bästa inträdesprovets rätt-antal i introduktionen,

@@ -1820,6 +1820,38 @@ export interface SimulationState {
   // ORDER 370B.5 — nycklar för evidensrader som spelaren redan har sett i portföljen.
   // Varje nyckel = `${axis}:${text}`. Nya rader (inte i listan) glider in med "Ny"-brickan.
   portfolioSeenEvidenceKeys?: string[];
+  // ORDER 377 §2 — Inspektionen i Metodköket. Finns så länge spelaren är i rutan (pågående eller
+  // facit); null innan rundan börjat och efter facit stängts. result null medan rundan pågår,
+  // satt till poäng + klarad när tiden gått ut eller spelaren lämnat in.
+  inspektion?: {
+    seed: number;
+    startedOnDay: number;
+    hits: string[];       // id av hittade fel (unika)
+    lures: string[];      // id av klickade lockbeten (unika)
+    misses: number;       // rena missar (ingen zon)
+    startedAtMs: number;  // Date.now() när rundan startade (för realtidsklockan)
+    result: null | {
+      seconds: number;
+      score: number;
+      maxScore: number;
+      allCritical: boolean;
+      passed: boolean;
+    };
+  } | null;
+  inspektionLog?: Array<{
+    dayNumber: number;
+    seed: number;
+    hits: number;
+    total: number;
+    allCritical: boolean;
+    lures: number;
+    seconds: number;
+    score: number;
+    maxScore: number;
+    passed: boolean;
+  }>;
+  // ORDER 377 §2 — veckan då inspektionen klarades (sänker inspektörens risk den veckan).
+  inspektionPassedWeek?: number | null;
   // ORDER 288 — konkurrensen i byn: rivalerna (rykte och vem som styr dem).
   // Saknas i äldre sparfiler; sim/village.ts villageOf ger startläget.
   competition?: import('../sim/village').VillageState;
@@ -2038,6 +2070,12 @@ export type SimAction =
   | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
   // ORDER 377 — svar för bildval (markerade bilder) i Metodköket och Stensöta.
   | { type: 'ANSWER_VISIT_BILDVAL'; selected: number[] }
+  // ORDER 377 §2 — Inspektionen i Metodköket: starta en omgång, klicka, avsluta (tiden gick ut
+  // eller spelaren släppte). Fröet kommer från morgonens rngState så rundan är deterministisk.
+  | { type: 'INSPEKTION_START' }
+  | { type: 'INSPEKTION_CLICK'; x: number; y: number }
+  | { type: 'INSPEKTION_END'; seconds: number }
+  | { type: 'INSPEKTION_CLOSE' }
   // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
   // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).

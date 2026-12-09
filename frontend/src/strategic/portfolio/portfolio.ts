@@ -67,6 +67,23 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
     out.push({ axis: 'phronesis', text: e.kunskapsstegen(ks.stepReached ?? 0), value: ks.stepReached ?? 0 });
   }
 
+  // ORDER 377 §2 — klarad inspektion i Metodköket: techne-rad per klarad runda, och en
+  // phronesis-rad när samtliga lockbeten lämnats orörda (LEVERANSNOT: "Om alla lockbeten
+  // lämnades tillkommer en rad i phronesis.").
+  const insp = state.inspektionLog ?? [];
+  const passedInsp = insp.filter((r) => r.passed);
+  if (passedInsp.length > 0) {
+    const best = passedInsp.reduce((a, b) => (a.hits > b.hits ? a : (a.hits === b.hits && a.seconds < b.seconds ? a : b)));
+    out.push({
+      axis: 'techne',
+      text: e.inspektion(best.hits, best.total, Math.round(best.seconds)),
+      value: best.hits
+    });
+    if (passedInsp.some((r) => r.lures === 0)) {
+      out.push({ axis: 'phronesis', text: e.inspektionAllLuresLeft, value: 1 });
+    }
+  }
+
   // ORDER 370C §3 — förloppen per paviljong: "Klarade N av M förlopp i X". Ger en rad
   // när spelaren har klarat minst ett förlopp i paviljongen. Axeln följer förloppet
   // (techne för kök/sommellerie, episteme/phronesis för övriga). Räknar antal unika
