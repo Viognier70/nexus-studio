@@ -1,17 +1,28 @@
 // ORDER 350F2 (Anders 2026-12-03) — portföljen som vy: tre spalter E / T / P, evidensrader
 // räknade ur state, mognadsnivån överst.
 // ORDER 350I (Anders 2026-12-04) — texter via strängtabellen + söndagstidningens värderingsrad.
+// ORDER 370B.5 (Anders 2026-12-09) — nya evidensrader glider in med "Ny"-brickan. När
+// portföljen stängs markeras raderna som sedda så att brickan bara dyker upp en gång per rad.
 
+import { useEffect, useMemo } from 'react';
+import type { EvidenceRow } from '../../portfolio/portfolio';
 import { portfolioEvidence, maturityLevel, portfolioValuation } from '../../portfolio/portfolio';
-import { useSimState } from '../../simulation/SimulationProvider';
+import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider';
+import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion';
 import { useLanguage } from '../../../content/language';
 import { strings } from '../../../content/strings';
 
 const AXIS_KEYS = ['episteme', 'techne', 'phronesis'] as const;
 
+function keyOf(row: EvidenceRow): string {
+  return `${row.axis}:${row.text}`;
+}
+
 export function PortfolioScreen({ onDone }: { onDone: () => void }) {
   const sim = useSimState();
+  const dispatch = useSimDispatch();
   const lang = useLanguage();
+  const reduced = usePrefersReducedMotion();
   const t = strings.portfolio;
   const evidence = portfolioEvidence(sim);
   const level = maturityLevel(sim);
@@ -21,6 +32,26 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
   const axisLabel = { episteme: t.axisEpisteme, techne: t.axisTechne, phronesis: t.axisPhronesis };
   const maturityNames = t.maturity as unknown as Record<string, string>;
   const maturityWhys = t.maturityWhy as unknown as Record<string, string>;
+  // ORDER 370B.5 — fryses vid öppning så att brickan inte blinkar när state uppdateras under tiden
+  // portföljen är öppen; stängningen kommer markera dessa nycklar (och ev. nya som dykt upp under
+  // besöket) som sedda.
+  const seenAtOpen = useMemo(() => new Set(sim.portfolioSeenEvidenceKeys ?? []), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const isNew = (row: EvidenceRow) => !seenAtOpen.has(keyOf(row));
+  const close = () => {
+    const keys = evidence.map(keyOf);
+    if (keys.length > 0) dispatch({ type: 'MARK_PORTFOLIO_SEEN', keys });
+    onDone();
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const slideInStyle: React.CSSProperties | undefined = reduced ? undefined : {
+    animation: 'nxPortfolioSlideIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both'
+  };
 
   return (
     <div className="nx nx-screen nx-portfolio-screen" role="dialog" aria-modal="true" data-testid="screen-portfolio">
@@ -47,21 +78,56 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
             <h2 className="nx-portfolio-axis">{axisLabel[axis]}</h2>
             <ul className="nx-portfolio-list">
               {perAxis(axis).length === 0 && <li className="nx-small" style={{ opacity: 0.6 }}>{t.empty}</li>}
-              {perAxis(axis).map((e, i) => (
-                <li key={i} className="nx-portfolio-row">
-                  <span>{e.text}</span>
-                </li>
-              ))}
+              {perAxis(axis).map((e, i) => {
+                const fresh = isNew(e);
+                return (
+                  <li
+                    key={i}
+                    className="nx-portfolio-row"
+                    data-testid={`portfolio-row-${axis}-${i}`}
+                    data-new={fresh}
+                    style={fresh ? slideInStyle : undefined}
+                  >
+                    <span>{e.text}</span>
+                    {fresh && (
+                      <span
+                        className="nx-portfolio-new-badge"
+                        data-testid={`portfolio-new-${axis}-${i}`}
+                        style={{
+                          marginLeft: 8,
+                          padding: '1px 6px',
+                          background: '#c9a24a',
+                          color: '#2b2416',
+                          fontSize: 10,
+                          fontWeight: 800,
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          borderRadius: 3,
+                          verticalAlign: 'middle'
+                        }}
+                      >
+                        {t.newBadge}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}
       </div>
 
       <footer className="nx-portfolio-foot" style={{ marginTop: 24 }}>
-        <button type="button" className="nx-button" data-testid="portfolio-close" onClick={onDone}>
+        <button type="button" className="nx-button" data-testid="portfolio-close" onClick={close}>
           {t.close}
         </button>
       </footer>
+      <style>{`
+        @keyframes nxPortfolioSlideIn {
+          from { transform: translateY(-6px); opacity: 0; }
+          to   { transform: translateY(0); opacity: 1; }
+        }
+      `}</style>
     </div>
   );
 }

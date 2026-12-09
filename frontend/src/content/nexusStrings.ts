@@ -3105,6 +3105,8 @@ export const TABLE = {
     axisTechne: { sv: 'Techne', en: 'Techne' },
     axisPhronesis: { sv: 'Phronesis', en: 'Phronesis' },
     empty: { sv: '(inga evidens än)', en: '(no evidence yet)' },
+    // ORDER 370B.5 — brickan på en ny evidensrad. Visas en gång per rad, sedan är den borta.
+    newBadge: { sv: 'Ny', en: 'New' },
     value: { sv: 'Verksamhetens värde', en: 'Business value' },
     equity: { sv: 'eget kapital', en: 'equity' },
     changeSince: { sv: 'förändring sedan i måndags', en: 'change since Monday' },
