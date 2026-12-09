@@ -1,6 +1,6 @@
 # ORDER 370 — beslutslogg
 
-**Läge:** 2026-12-09 · **PÅGÅR** · 370A pushad från `order-360u`. D13a:s rum monterade som scen bakom dialogen i Måltidens hus. 370B (Spelen, D13b) saknar underlag (`nexus-leverans-2026-12-08-d13b-spelen/` ännu inte i repot); 370C (Bildval, Inspektionen, evidensrad, meny-rad) väntar.
+**Läge:** 2026-12-09 · **PÅGÅR** · 370A pushad från `order-360u` (D13a:s rum bakom dialogen). 370C pushad från `order-370a` — §3 (evidensrad för förloppen i portföljen) byggd; §1 Bildval, §2 Inspektionen och §4 menyrader i kvällens resultat väntar på D13b-leveransen eller Designs bilder. 370B (Spelen, D13b) saknar underlag (`nexus-leverans-2026-12-08-d13b-spelen/` ännu inte i repot).
 
 **Väntar på Anders:**
 1. **D13b-leveransen:** `documentation/leveranser/nexus-leverans-2026-12-08-d13b-spelen/` behöver läggas i repot innan 370B kan börja.
@@ -40,6 +40,18 @@ Format per rad: *datum · delorder · beslutet · skäl · källa · hur det än
 - **Skäl:** ORDER 370A §2 "Prov med sitt ljus"; D13a:s mässingsskylt visar valets färg.
 - **Källa:** d13Rum.ts `MEDAL_TINT`.
 - **Ändras tillbaka:** skicka `null` till `MaltidensHusRoom` så att rummet föll tillbaka till `brons`.
+
+### 2026-12-09 · 370C · 370C delas i tre faser
+- **Beslut:** Bara §3 (evidensrad för förloppen) byggs i 370C. §1 Bildval och §2 Inspektionen flaggas som väntande på Designs bilder (saknas i leveransmappen). §4 menyrad-rader i kvällens resultat flaggas som väntande på D13b-klargörande om menyraderna är individuella artiklar eller multiplikatorer.
+- **Skäl:** D13b saknas; §1/§2 kräver Designs bilder (köksbild, bildval-exemplen). §4 kräver ett tydligare datamodell-beslut som D13b förväntas ta.
+- **Källa:** ORDER 370C §1, §2, §4.
+- **Ändras tillbaka:** när D13b landar, öppna en §1/§2/§4-gren från `order-370c`.
+
+### 2026-12-09 · 370C §3 · Axis för förlopps-raden: dominerande axel bland de klarade
+- **Beslut:** varje förlopps-evidensrad får axeln från den axel som flest klarade förlopp har (fallback `techne`).
+- **Skäl:** förlopp i Metodköket är `techne` (kok), i Stensöta `techne` (sommellerie). Blandar man axlar, går dominerande. Håller portföljens axel-fördelning informativ.
+- **Källa:** `forlopp.sv.json` har axeln per förlopp.
+- **Ändras tillbaka:** använd första klarade förloppets axel i stället för dominerande.
 
 ### 2026-12-09 · 370A · Reduced motion: en enda rendering
 - **Beslut:** med `usePrefersReducedMotion() === true` renderas scenen en gång (vid mount + vid propsändringar) och inget `requestAnimationFrame`-loop startar.
