@@ -1,0 +1,20 @@
+{
+  "seeds": 20,
+  "days": 4,
+  "kunniga": {
+    "mentorn": 42685,
+    "klok": 42685,
+    "lasare": 42685
+  },
+  "svaga": {
+    "halva": 33049,
+    "halvbra": 19677,
+    "ignorerar": 43869,
+    "slarvig": 16934
+  },
+  "kunnigaSnitt": 42685,
+  "svagaSnitt": 28382,
+  "ratio": 0.665,
+  "m1Pass": true,
+  "m5Pass": false
+}
