@@ -1,0 +1,388 @@
+{
+  "order": "D13b",
+  "date": "2026-12-08",
+  "beslut": "2026-12-09: Stanna behåller högsta nådda steget; stegen slutar på guld i v1; \"lika långt\" godkänt",
+  "note": "Bildvalets illustrationer och inspektionskökets första version, med transparent bakgrund och utan text. Bildsamlingen i sin helhet finns i D13c, och inspektionen som lagrad SVG i D14d (ersätter inspektion-kok-d13b).",
+  "bilder": [
+    {
+      "id": "glas-bordeaux",
+      "sv": "Bordeauxglas",
+      "en": "Bordeaux glass",
+      "svg": "svg/glas-bordeaux.svg",
+      "png": "png/glas-bordeaux.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-bourgogne",
+      "sv": "Bourgogneglas",
+      "en": "Burgundy glass",
+      "svg": "svg/glas-bourgogne.svg",
+      "png": "png/glas-bourgogne.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-vitvin",
+      "sv": "Vitvinsglas",
+      "en": "White wine glass",
+      "svg": "svg/glas-vitvin.svg",
+      "png": "png/glas-vitvin.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-flute",
+      "sv": "Champagneflöjt",
+      "en": "Champagne flute",
+      "svg": "svg/glas-flute.svg",
+      "png": "png/glas-flute.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-coupe",
+      "sv": "Champagneskål",
+      "en": "Champagne coupe",
+      "svg": "svg/glas-coupe.svg",
+      "png": "png/glas-coupe.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-sherry",
+      "sv": "Sherryglas (copita)",
+      "en": "Sherry glass (copita)",
+      "svg": "svg/glas-sherry.svg",
+      "png": "png/glas-sherry.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-portvin",
+      "sv": "Portvinsglas",
+      "en": "Port glass",
+      "svg": "svg/glas-portvin.svg",
+      "png": "png/glas-portvin.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-avec",
+      "sv": "Avecglas",
+      "en": "Brandy glass",
+      "svg": "svg/glas-avec.svg",
+      "png": "png/glas-avec.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-ol",
+      "sv": "Ölglas",
+      "en": "Beer glass",
+      "svg": "svg/glas-ol.svg",
+      "png": "png/glas-ol.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "glas-vatten",
+      "sv": "Vattenglas",
+      "en": "Water glass",
+      "svg": "svg/glas-vatten.svg",
+      "png": "png/glas-vatten.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anvands_i": [
+        "bild.ett"
+      ]
+    },
+    {
+      "id": "kniv-fisk",
+      "sv": "Fiskkniv",
+      "en": "Fish knife",
+      "svg": "svg/kniv-fisk.svg",
+      "png": "png/kniv-fisk.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    },
+    {
+      "id": "gaffel-fisk",
+      "sv": "Fiskgaffel",
+      "en": "Fish fork",
+      "svg": "svg/gaffel-fisk.svg",
+      "png": "png/gaffel-fisk.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    },
+    {
+      "id": "kniv-biff",
+      "sv": "Biffkniv",
+      "en": "Steak knife",
+      "svg": "svg/kniv-biff.svg",
+      "png": "png/kniv-biff.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    },
+    {
+      "id": "sked-dessert",
+      "sv": "Dessertsked",
+      "en": "Dessert spoon",
+      "svg": "svg/sked-dessert.svg",
+      "png": "png/sked-dessert.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    },
+    {
+      "id": "tang-hummer",
+      "sv": "Hummertång",
+      "en": "Lobster cracker",
+      "svg": "svg/tang-hummer.svg",
+      "png": "png/tang-hummer.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    },
+    {
+      "id": "kniv-ost-hard",
+      "sv": "Ostkniv (hård ost)",
+      "en": "Hard cheese knife",
+      "svg": "svg/kniv-ost-hard.svg",
+      "png": "png/kniv-ost-hard.png",
+      "viewBox": [
+        0,
+        0,
+        80,
+        300
+      ],
+      "anvands_i": [
+        "bild.flera"
+      ]
+    }
+  ],
+  "inspektion": {
+    "svg": "svg/inspektion-kok-d13b.svg",
+    "viewBox": [
+      0,
+      0,
+      1200,
+      700
+    ],
+    "ersatt_av": "nexus-leverans-2026-12-09-d14d-inspektionen",
+    "fel": [
+      {
+        "id": "meat",
+        "x": 172,
+        "y": 262,
+        "r": 70
+      },
+      {
+        "id": "thermo",
+        "x": 284,
+        "y": 138,
+        "r": 46
+      },
+      {
+        "id": "sink",
+        "x": 1012,
+        "y": 300,
+        "r": 70
+      },
+      {
+        "id": "board",
+        "x": 470,
+        "y": 420,
+        "r": 62
+      },
+      {
+        "id": "bin",
+        "x": 1090,
+        "y": 560,
+        "r": 62
+      },
+      {
+        "id": "box",
+        "x": 300,
+        "y": 610,
+        "r": 64
+      },
+      {
+        "id": "ring",
+        "x": 708,
+        "y": 418,
+        "r": 52
+      }
+    ]
+  },
+  "bakgrunder": [
+    "prototyp/d13b/bg-bibliotek-ova.jpg",
+    "prototyp/d13b/bg-metodkok-ova.jpg",
+    "prototyp/d13b/bg-metodkok-prov.jpg",
+    "prototyp/d13b/bg-stensota-ova.jpg",
+    "prototyp/d13b/bg-stensota-prov.jpg",
+    "prototyp/d13b/bg-teater-prov.jpg",
+    "prototyp/d13b/bg-vagnen.jpg"
+  ],
+  "data": {
+    "forlopp": [
+      {
+        "id": "forlopp-dekantera-aldre-rott",
+        "pavilion": "stensota",
+        "critical": 5,
+        "steg": 7
+      },
+      {
+        "id": "forlopp-servera-fran-ostvagnen",
+        "pavilion": "stensota",
+        "critical": 2,
+        "steg": 6
+      },
+      {
+        "id": "forlopp-flambera-crepe-suzette",
+        "pavilion": "metodkoket",
+        "critical": 4,
+        "steg": 7
+      },
+      {
+        "id": "forlopp-oppna-mousserande",
+        "pavilion": "stensota",
+        "critical": 2,
+        "steg": 7
+      },
+      {
+        "id": "forlopp-hollandaise",
+        "pavilion": "metodkoket",
+        "critical": 2,
+        "steg": 6
+      }
+    ],
+    "dagensVin": {
+      "gissningar": 6,
+      "viner": 20
+    },
+    "stegen": {
+      "steps": 9,
+      "safe": [
+        3,
+        6
+      ],
+      "levels": [
+        "brons",
+        "brons",
+        "brons",
+        "silver",
+        "silver",
+        "silver",
+        "guld",
+        "guld",
+        "guld"
+      ]
+    },
+    "meny": {
+      "vagnen": 3,
+      "vinbaren": 4
+    }
+  },
+  "strangar": "d13bStrings.js"
+}

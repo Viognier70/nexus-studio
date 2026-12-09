@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="d13Bild.js"></script>
+<script src="d13Bildsamling.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  a { color: #f0cd82; } a:hover { color: #e8b93a; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D13c bildsamlingen" ref="{{ stageRef }}" lang="{{ lang }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; container-type: size; overflow: hidden; background: #f5ead5; color: #2a1c13;">
+
+        <sc-if value="{{ isSheet }}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.4cqh 3cqh; padding: 2.4cqh 3.2cqh 2.2cqh; box-sizing: border-box;">
+            <div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 2cqh; padding-bottom: 1cqh; border-bottom: 2px solid rgba(138,98,36,.35);">
+              <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.4cqh; line-height: 1;">{{ s.title }}</span>
+              <span style="font-size: max(10px, 1.6cqh); font-weight: 700; color: #8a6224; white-space: nowrap;">{{ s.sub }}</span>
+            </div>
+            <div style="display: grid; grid-template-rows: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 1.2cqh; min-height: 0;">
+              <div style="display: flex; flex-direction: column; gap: 0.5cqh; min-height: 0;">
+                <div style="display: flex; align-items: baseline; gap: 1cqh;">
+                  <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.1cqh;">{{ knives.label }}</span>
+                  <span style="font-size: max(9px, 1.35cqh); font-weight: 800; color: #8a6224;">{{ knives.count }}</span>
+                </div>
+                <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.4cqh 1.4cqh;">
+                  <sc-for list="{{ knives.items }}" as="it" hint-placeholder-count="12">
+                    <button onClick="{{ it.pick }}" title="{{ it.id }}" style="display: flex; flex-direction: column; align-items: stretch; gap: 0.1cqh; min-height: 0; min-width: 0; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; color: #2a1c13; text-align: left;">
+                      <span role="img" aria-label="{{ it.name }}" style="flex: 1; min-height: 0; background-image: {{ it.img }}; background-size: contain; background-repeat: no-repeat; background-position: left center;"></span>
+                      <span style="font-size: max(9px, 1.32cqh); font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ it.name }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+                <div style="display: flex; flex-direction: column; gap: 0.5cqh; min-height: 0;">
+                  <div style="display: flex; align-items: baseline; gap: 1cqh;">
+                    <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.1cqh;">{{ r.label }}</span>
+                    <span style="font-size: max(9px, 1.35cqh); font-weight: 800; color: #8a6224;">{{ r.count }}</span>
+                  </div>
+                  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat({{ r.n }}, minmax(0, 1fr)); gap: 0.5cqh;">
+                    <sc-for list="{{ r.items }}" as="it" hint-placeholder-count="12">
+                      <button onClick="{{ it.pick }}" title="{{ it.id }}" style="display: flex; flex-direction: column; align-items: stretch; gap: 0.4cqh; min-height: 0; min-width: 0; padding: 0.3cqh 0.2cqh; border: 0; background: transparent; font-family: inherit; cursor: pointer; color: #2a1c13;">
+                        <span role="img" aria-label="{{ it.name }}" style="flex: 1; min-height: 0; background-image: {{ it.img }}; background-size: contain; background-repeat: no-repeat; background-position: center bottom;"></span>
+                        <span style="font-size: max(9px, 1.32cqh); font-weight: 700; line-height: 1.12; text-align: center; hyphens: manual; overflow-wrap: break-word; max-width: 100%;">{{ it.name }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1cqh; min-height: 0; padding-left: 3cqh; border-left: 2px solid rgba(138,98,36,.35);">
+              <div style="display: flex; align-items: baseline; gap: 1cqh;">
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.1cqh;">{{ cuts.label }}</span>
+                <span style="font-size: max(9px, 1.35cqh); font-weight: 800; color: #8a6224;">{{ cuts.count }}</span>
+              </div>
+              <div style="position: relative; width: 100%; aspect-ratio: 5 / 3; flex-shrink: 0;">
+                <span role="img" aria-label="{{ cuts.animalAlt }}" style="position: absolute; inset: 0; background-image: {{ cuts.animal }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+                <sc-for list="{{ cuts.badges }}" as="b" hint-placeholder-count="9">
+                  <span style="position: absolute; left: {{ b.x }}; top: {{ b.y }}; width: 2.8cqh; height: 2.8cqh; margin: -1.4cqh 0 0 -1.4cqh; border-radius: 50%; background: #fbf4e6; border: 0.25cqh solid #2a1c13; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.5cqh; color: #2a1c13; opacity: {{ b.op }};">{{ b.n }}</span>
+                </sc-for>
+              </div>
+              <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.8cqh;">
+                <sc-for list="{{ cuts.tiles }}" as="t" hint-placeholder-count="8">
+                  <button onClick="{{ t.pick }}" onMouseEnter="{{ t.enter }}" onMouseLeave="{{ t.leave }}" title="{{ t.id }}" style="position: relative; display: flex; flex-direction: column; gap: 0.3cqh; min-height: 0; padding: 0.6cqh; border-radius: 1.2cqh; border: {{ t.bd }}; background: {{ t.bg }}; font-family: inherit; cursor: pointer; color: #2a1c13; box-sizing: border-box;">
+                    <span role="img" aria-label="{{ t.name }}" style="flex: 1; min-height: 0; background-image: {{ t.img }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+                    <span style="display: flex; align-items: center; gap: 0.6cqh; font-size: max(9px, 1.32cqh); font-weight: 700; line-height: 1.1;">
+                      <span style="flex-shrink: 0; width: 2.2cqh; height: 2.2cqh; border-radius: 50%; background: {{ t.col }}; color: #fbf4e6; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.25cqh;">{{ t.n }}</span>
+                      <span style="min-width: 0;">{{ t.name }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isGroup }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 1.6cqh; padding: 2.6cqh 3.4cqh 2.4cqh; box-sizing: border-box;">
+            <div style="display: flex; align-items: baseline; gap: 2cqh; padding-bottom: 1.1cqh; border-bottom: 2px solid rgba(138,98,36,.35);">
+              <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.6cqh; line-height: 1;">{{ g.label }}</span>
+              <span style="flex: 1; min-width: 0; font-size: max(10px, 1.6cqh); font-weight: 700; color: #8a6224; text-wrap: pretty;">{{ g.note }}</span>
+            </div>
+            <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat({{ g.cols }}, minmax(0, 1fr)); grid-template-rows: {{ g.rowsCss }}; align-content: center; gap: {{ g.gap }};">
+              <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="12">
+                <button onClick="{{ it.pick }}" title="{{ it.id }}" style="display: flex; flex-direction: {{ g.dir }}; align-items: stretch; gap: 0.4cqh 1.4cqh; min-height: 0; min-width: 0; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; color: #2a1c13; text-align: {{ g.align }};">
+                  <span role="img" aria-label="{{ it.name }}" style="flex: {{ g.imgFlex }}; aspect-ratio: {{ g.ar }}; min-height: 0; min-width: 0; background-image: {{ it.img }}; background-size: contain; background-repeat: no-repeat; background-position: {{ g.pos }};"></span>
+                  <span style="flex: {{ g.labelFlex }}; display: flex; flex-direction: column; justify-content: center; gap: 0.3cqh;">
+                    <span style="font-size: max(10px, {{ g.fs }}); font-weight: 800; line-height: 1.12; hyphens: manual; overflow-wrap: break-word;">{{ it.name }}</span>
+                    <span style="font-size: max(9px, 1.3cqh); font-weight: 600; line-height: 1.12; color: #6b5640; hyphens: manual; overflow-wrap: break-word;">{{ it.other }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCuts }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.6cqh 3cqh; padding: 2.6cqh 3.4cqh 2.4cqh; box-sizing: border-box;">
+            <div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 2cqh; padding-bottom: 1.1cqh; border-bottom: 2px solid rgba(138,98,36,.35);">
+              <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.6cqh; line-height: 1;">{{ cuts.label }}</span>
+              <span style="flex: 1; min-width: 0; font-size: max(10px, 1.6cqh); font-weight: 700; color: #8a6224;">{{ cuts.note }}</span>
+            </div>
+            <div style="position: relative; align-self: center; width: 100%; aspect-ratio: 5 / 3;">
+              <span role="img" aria-label="{{ cuts.animalAlt }}" style="position: absolute; inset: 0; background-image: {{ cuts.animal }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+              <sc-for list="{{ cuts.badges }}" as="b" hint-placeholder-count="9">
+                <span style="position: absolute; left: {{ b.x }}; top: {{ b.y }}; width: 4cqh; height: 4cqh; margin: -2cqh 0 0 -2cqh; border-radius: 50%; background: #fbf4e6; border: 0.3cqh solid #2a1c13; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 2.1cqh; color: #2a1c13; opacity: {{ b.op }};">{{ b.n }}</span>
+              </sc-for>
+            </div>
+            <div style="min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 1cqh;">
+              <sc-for list="{{ cuts.tiles }}" as="t" hint-placeholder-count="8">
+                <button onClick="{{ t.pick }}" onMouseEnter="{{ t.enter }}" onMouseLeave="{{ t.leave }}" title="{{ t.id }}" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1cqh; align-items: center; min-height: 0; padding: 0.6cqh 1cqh; border-radius: 1.4cqh; border: {{ t.bd }}; background: {{ t.bg }}; font-family: inherit; cursor: pointer; color: #2a1c13; text-align: left; box-sizing: border-box;">
+                  <span role="img" aria-label="{{ t.name }}" style="height: 100%; background-image: {{ t.img }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+                  <span style="display: flex; flex-direction: column; gap: 0.4cqh;">
+                    <span style="width: 2.8cqh; height: 2.8cqh; border-radius: 50%; background: {{ t.col }}; color: #fbf4e6; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.55cqh;">{{ t.n }}</span>
+                    <span style="font-size: max(11px, 1.9cqh); font-weight: 800; line-height: 1.1;">{{ t.name }}</span>
+                    <span style="font-size: max(9px, 1.35cqh); font-weight: 600; color: #6b5640;">{{ t.other }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4cqh; padding: 4cqh 4.4cqh; box-sizing: border-box;">
+            <div style="position: relative; border-radius: 2.4cqh; background: repeating-conic-gradient(#efe2c8 0% 25%, #f8f0e0 0% 50%) 0 0 / 3.2cqh 3.2cqh; border: 2px solid rgba(138,98,36,.35);">
+              <span role="img" aria-label="{{ d.name }}" style="position: absolute; inset: 3cqh; background-image: {{ d.img }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1.6cqh; min-width: 0;">
+              <span style="font-size: max(11px, 1.55cqh); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6224;">{{ d.group }}</span>
+              <span style="font-family: 'Young Serif', Georgia, serif; font-size: 5.2cqh; line-height: 1.05;">{{ d.name }}</span>
+              <span style="font-size: max(13px, 2.2cqh); font-weight: 600; color: #4a3a2c;">{{ d.other }}</span>
+              <span style="font-size: max(12px, 1.75cqh); line-height: 1.45; color: #2a1c13; text-wrap: pretty;">{{ d.mark }}</span>
+              <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8cqh 2cqh; padding: 1.6cqh 0; border-top: 2px solid rgba(138,98,36,.3); border-bottom: 2px solid rgba(138,98,36,.3); font-size: max(11px, 1.6cqh);">
+                <sc-for list="{{ d.facts }}" as="f" hint-placeholder-count="4">
+                  <span style="font-weight: 800; color: #8a6224;">{{ f.k }}</span>
+                  <span style="font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;">{{ f.v }}</span>
+                </sc-for>
+              </div>
+              <sc-if value="{{ d.isCut }}" hint-placeholder-val="{{ false }}">
+                <div style="position: relative; width: 100%; aspect-ratio: 5 / 3;">
+                  <span role="img" aria-label="{{ d.animalAlt }}" style="position: absolute; inset: 0; background-image: {{ d.animal }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></span>
+                </div>
+              </sc-if>
+              <div style="display: flex; gap: 1cqh; margin-top: auto;">
+                <button onClick="{{ d.prev }}" style="min-height: max(40px, 5.4cqh); padding: 0 2cqh; border-radius: 1.4cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.7cqh); cursor: pointer; text-align: left;">{{ s.prev }}</button>
+                <button onClick="{{ d.next }}" style="min-height: max(40px, 5.4cqh); padding: 0 2cqh; border-radius: 1.4cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.7cqh); cursor: pointer; text-align: left;">{{ s.next }}</button>
+                <button onClick="{{ d.download }}" style="min-height: max(40px, 5.4cqh); padding: 0 2cqh; border-radius: 1.4cqh; border: 0; background: #efc75e; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.7cqh); cursor: pointer; text-align: left;">{{ s.svg }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <aside style="flex: 1 1 320px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ s.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ s.title }}</div>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; text-align: left; padding: 5px 10px;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'sheet', sel: 'kniv-kock', hl: null, lang: 'sv', size: 1280, fit: 1 };
+  wrapRef = React.createRef(); stageRef = React.createRef();
+  T = {
+    kicker: { sv: 'D13c · Måltidens hus', en: 'D13c · Måltidens Hus' }, title: { sv: 'Bildsamlingen', en: 'The picture collection' },
+    sub: { sv: '45 egna illustrationer till frågebanken, med transparent bakgrund', en: '45 original illustrations for the question bank, on transparent backgrounds' },
+    view: { sv: 'Vyn', en: 'View' }, sheet: { sv: 'Arket', en: 'Sheet' }, detail: { sv: 'En bild', en: 'One picture' }, size: { sv: 'Storlek · språk', en: 'Size · language' },
+    prev: { sv: 'Föregående', en: 'Previous' }, next: { sv: 'Nästa', en: 'Next' }, svg: { sv: 'Ladda ned SVG', en: 'Download SVG' },
+    id: { sv: 'Id', en: 'Id' }, file: { sv: 'Fil', en: 'File' }, group: { sv: 'Grupp', en: 'Group' }, scale: { sv: 'Ram', en: 'Frame' },
+    noteKniv: { sv: 'Liggande, i millimeter och inbördes rätt längd. Det som skiljer dem åt syns i bladets form, eggen och handtaget.', en: 'Lying flat, in millimetres and true relative length. What sets them apart shows in the blade, the edge and the handle.' },
+    noteBestick: { sv: 'Stående som vid ett kuvert, i millimeter och inbördes rätt längd.', en: 'Standing as at a place setting, in millimetres and true relative length.' },
+    noteGlas: { sv: 'I inbördes rätt höjd. Kupan och foten skiljer dem åt.', en: 'At true relative height. The bowl and the foot set them apart.' },
+    noteCuts: { sv: 'Var för sig och i djuret, efter svensk styckning.', en: 'One by one and on the animal, after Swedish butchery.' },
+    animal: { sv: 'Nötkreaturet med utskärningarna', en: 'The beef animal with the cuts' }
+  };
+  MARK = {
+    'kniv-kock': { sv: 'Bred häl, rak rygg som faller mot spetsen och en buk som stiger. Bolster med fingerskydd.', en: 'Broad heel, straight spine falling to the tip and a rising belly. Bolster with a finger guard.' },
+    'kniv-tranchering': { sv: 'Lång och smal, spetsig, med olivgropar längs eggen så att skivorna släpper.', en: 'Long and narrow, pointed, with hollow dimples along the edge so slices release.' },
+    'kniv-file': { sv: 'Mycket smal och böjlig, uppsvept spets, handtag i björk.', en: 'Very slim and flexible, upswept tip, birch handle.' },
+    'kniv-urbening': { sv: 'Kort, smal och styv, urtag vid hälen och stort fingerskydd på det halkfria handtaget.', en: 'Short, slim and stiff, a choil at the heel and a large finger guard on the non-slip handle.' },
+    'kniv-skal': { sv: 'Liten, åtta centimeter blad, spetsen mitt på bladet.', en: 'Small, an eight-centimetre blade, the point on the centre line.' },
+    'kniv-brod': { sv: 'Lång och parallell, rundad ände, vågtänder längs hela eggen.', en: 'Long and parallel, rounded end, scalloped teeth along the whole edge.' },
+    'kniv-ost-hard': { sv: 'Kort mandelformat tveeggat blad som bryter hårdosten i stället för att skära.', en: 'Short almond-shaped double-edged blade that breaks hard cheese rather than slicing it.' },
+    'kniv-ost-mjuk': { sv: 'Brett blad med stora hål så att osten inte fastnar, kluven spets att lyfta bitarna med.', en: 'Wide blade with large holes so cheese does not stick, a forked tip to lift the pieces.' },
+    'kniv-ost-bla': { sv: 'Smalt genombrutet blad med kluven spets, så att den smuliga osten släpper.', en: 'Narrow open-framed blade with a forked tip, so crumbly cheese releases.' },
+    'kniv-smor': { sv: 'Hela kniven i trä, trubbigt brett blad utan egg.', en: 'All wood, a blunt wide blade with no edge.' },
+    'kniv-fisk': { sv: 'Bordskniv i silver, brett blad med urtag i ryggen och spetsen uppåt, utan skarp egg.', en: 'Silver table knife, wide blade with a notch in the spine and an upturned tip, no sharp edge.' },
+    'kniv-biff': { sv: 'Spetsigt blad med fin sågtandning, svängt trähandtag med bolster i båda ändar.', en: 'Pointed blade with fine serration, curved wooden handle with bolsters at both ends.' }
+  };
+  t(k) { return (this.T[k] || {})[this.state.lang] || k; }
+  hy(s) { const H = { Serverings: 'Ser-ve-rings', Middags: 'Mid-dags', Förrätts: 'För-rätts', Hummer: 'Hum-mer', Dessert: 'Des-sert', Champagne: 'Cham-pagne', Bourgogne: 'Bour-gogne', Bordeaux: 'Bor-deaux', Ostron: 'Ost-ron' }; return s.replace(/(\S{3,}?)(kniv|gaffel|sked|tång|krok|glas|flöjt|skål)\b/g, '$1-$2').split(' ').map((w) => w.split('-').map((p) => H[p] || p).join('-')).join(' ').split('-').join('\u00AD'); }
+  dims() { return this.state.size === 1024 ? { w: 1024, h: 600 } : { w: 1280, h: 720 }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.002) this.setState({ fit: Math.max(0.1, f) }); }
+  componentDidMount() { this.onReady = () => this.forceUpdate(); window.addEventListener('d13bild-ready', this.onReady); const poll = () => { if (this.dead) return; if (window.D13Bild && window.D13Bild.samlingReady) this.forceUpdate(); else setTimeout(poll, 50); }; poll(); this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); setTimeout(() => this.fitStage(), 300); window.__d13c = this; }
+  componentWillUnmount() { this.dead = true; window.removeEventListener('d13bild-ready', this.onReady); this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { if (this.fitSize !== this.state.size) { this.fitSize = this.state.size; this.fitStage(); } }
+  tile(dx, dy) { const s = this.stageRef.current; if (s) s.style.transform = 'translate(' + (-dx) + 'px,' + (-dy) + 'px) scale(' + this.state.fit + ')'; }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.setState({ fit: 1 }); }
+  shot(view, sel, size, lang) { return new Promise((res) => this.setState({ view, sel: sel || this.state.sel, size: size || 1280, lang: lang || this.state.lang, hl: null }, () => setTimeout(() => res(true), 60))); }
+  renderVals() {
+    if (!(window.D13Bild && window.D13Bild.samlingReady)) { const { w, h } = this.dims(); return { wrapRef: this.wrapRef, stageRef: this.stageRef, lang: this.state.lang, boxW: Math.round(w * this.state.fit), boxH: Math.round(h * this.state.fit), stageW: w, stageH: h, fit: this.state.fit, s: { kicker: this.t('kicker'), title: this.t('title'), sub: '', prev: '', next: '', svg: '' }, isSheet: false, isGroup: false, isCuts: false, isDetail: false, groups: [], knives: { items: [] }, rows: [], g: { items: [] }, cuts: { badges: [], tiles: [] }, d: { facts: [] } }; }
+    const st = this.state, B = window.D13Bild, L = st.lang, O = L === 'sv' ? 'en' : 'sv', { w, h } = this.dims();
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' };
+    const opt = (sel, label, pick) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick });
+    const img = (id) => 'url("' + B.url(id) + '")', G = B.GROUPS, all = G.flatMap((g) => g.ids), it = B.ITEMS[st.sel], grp = G.find((g) => g.ids.includes(st.sel));
+    const cutIds = G[3].ids, num = (id) => String(cutIds.indexOf(id) + 1), pick = (id) => () => this.setState({ view: 'detail', sel: id });
+    const go = (k) => () => { const i = all.indexOf(st.sel); this.setState({ sel: all[(i + k + all.length) % all.length] }); };
+    const item = (id, hy) => ({ id, name: hy ? this.hy(B.ITEMS[id][L]) : B.ITEMS[id][L], other: B.ITEMS[id][O], img: img(id), pick: pick(id) });
+    const badges = (big) => [...cutIds.map((id) => [id, B.CUT_POS[id]]), ['utskarning-lagg', B.LAGG_HIND]].map(([id, p]) => ({ n: num(id), x: (p[0] / 10) + '%', y: (p[1] / 6) + '%', op: !st.hl || st.hl === id ? 1 : 0.35 }));
+    const GV = { kniv: { cols: 2, rows: 6, gap: '0.8cqh 4cqh', pos: 'left center', align: 'left', fs: '1.9cqh', note: 'noteKniv', dir: 'row', labelFlex: '0 0 17cqh', rowsCss: 'repeat(6, minmax(0, 1fr))', imgFlex: '1', ar: 'auto' }, bestick: { cols: 15, rows: 1, gap: '0.6cqh', pos: 'center bottom', align: 'center', fs: '1.45cqh', note: 'noteBestick', dir: 'column', labelFlex: '0 0 auto', rowsCss: 'auto', imgFlex: 'none', ar: '64 / 280' }, glas: { cols: 10, rows: 1, gap: '1cqh', pos: 'center bottom', align: 'center', fs: '1.7cqh', note: 'noteGlas', dir: 'column', labelFlex: '0 0 auto', rowsCss: 'auto', imgFlex: 'none', ar: '2 / 3' } }[st.view];
+    const gid = GV ? st.view : null, gObj = gid ? G.find((x) => x.id === gid) : null;
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, lang: L, boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit,
+      s: { kicker: this.t('kicker'), title: this.t('title'), sub: this.t('sub'), prev: this.t('prev'), next: this.t('next'), svg: this.t('svg') },
+      isSheet: st.view === 'sheet', isGroup: !!GV, isCuts: st.view === 'utskarning', isDetail: st.view === 'detail',
+      knives: { label: G[0][L], count: String(G[0].ids.length), items: G[0].ids.map((id) => item(id)) },
+      rows: G.slice(1, 3).map((g) => ({ label: g[L], count: String(g.ids.length), n: g.ids.length, items: g.ids.map((id) => item(id, true)) })),
+      g: GV ? { label: gObj[L], note: this.t(GV.note), cols: GV.cols, rows: GV.rows, gap: GV.gap, pos: GV.pos, align: GV.align, fs: GV.fs, dir: GV.dir, labelFlex: GV.labelFlex, rowsCss: GV.rowsCss, imgFlex: GV.imgFlex, ar: GV.ar, items: gObj.ids.map((id) => item(id, gid !== 'kniv')) } : { label: '', note: '', cols: 1, rows: 1, gap: '0', pos: 'center', align: 'left', fs: '1cqh', dir: 'column', labelFlex: '0 0 auto', rowsCss: 'auto', imgFlex: '1', ar: 'auto', items: [] },
+      cuts: { label: G[3][L], count: String(cutIds.length), note: this.t('noteCuts'), animal: 'url("' + B.animalUrl(st.hl) + '")', animalAlt: this.t('animal'), badges: badges(),
+        tiles: cutIds.map((id) => ({ id, name: B.ITEMS[id][L], other: B.ITEMS[id][O], img: img(id), n: num(id), col: B.CUT_COL[id], pick: pick(id), enter: () => this.setState({ hl: id }), leave: () => this.setState({ hl: null }),
+          bd: st.hl === id ? '2px solid ' + B.CUT_COL[id] : '2px solid transparent', bg: st.hl === id ? '#fffaf0' : 'transparent' })) },
+      d: { name: it[L], other: it[O], img: img(st.sel), group: grp[L], mark: (this.MARK[st.sel] || {})[L] || '', isCut: grp.id === 'utskarning', animal: 'url("' + B.animalUrl(st.sel) + '")', animalAlt: this.t('animal'),
+        facts: [{ k: this.t('id'), v: st.sel }, { k: this.t('file'), v: 'svg/' + st.sel + '.svg · png/' + st.sel + '.png' }, { k: this.t('group'), v: grp.id }, { k: this.t('scale'), v: it.frame || '' }],
+        prev: go(-1), next: go(1), download: () => { const a = document.createElement('a'); a.href = B.url(st.sel); a.download = st.sel + '.svg'; document.body.appendChild(a); a.click(); a.remove(); } },
+      groups: [
+        { label: this.t('view'), opts: [opt(st.view === 'sheet', this.t('sheet'), () => this.setState({ view: 'sheet' })), ...G.map((g) => opt(st.view === g.id, g[L], () => this.setState({ view: g.id, hl: null }))), opt(st.view === 'detail', this.t('detail'), () => this.setState({ view: 'detail' }))] },
+        ...G.map((g) => ({ label: g[L], opts: g.ids.map((id) => opt(st.view === 'detail' && st.sel === id, B.ITEMS[id][L], pick(id))) })),
+        { label: this.t('size'), opts: [opt(st.size === 1280, '1280 × 720', () => this.setState({ size: 1280 })), opt(st.size === 1024, '1024 × 600', () => this.setState({ size: 1024 })), opt(L === 'sv', 'SV', () => this.setState({ lang: 'sv' })), opt(L === 'en', 'EN', () => this.setState({ lang: 'en' }))] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

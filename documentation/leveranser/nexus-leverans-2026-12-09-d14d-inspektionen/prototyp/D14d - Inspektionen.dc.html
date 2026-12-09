@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="inspektionData.js"></script>
+<script src="inspektionRita.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  a { color: #f0cd82; } a:hover { color: #e8b93a; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+  @keyframes d14dPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D14d inspektionen" ref="{{ stageRef }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; container-type: size; overflow: hidden; background: #2a1d14; color: #2a1c13; user-select: none;">
+        <div style="position: absolute; left: 2.6cqh; top: 2.6cqh; z-index: 3; display: flex; align-items: center; gap: 1.2cqh;">
+          <div style="display: flex; flex-direction: column; gap: 0.3cqh; padding: 0.9cqh 1.6cqh; background: rgba(44,30,21,.94); border: 0.25cqh solid rgba(215,162,76,.55); border-radius: 1.6cqh;">
+            <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.4cqh; line-height: 1.1; color: #f5ead5; white-space: nowrap;">{{ s.room }}</span>
+            <span style="font-size: 1.6cqh; font-weight: 700; color: #f0cd82; white-space: nowrap;">{{ s.axis }}</span>
+          </div>
+        </div>
+        <div style="position: absolute; left: 2.6cqh; top: 10.6cqh; width: {{ picW }}; aspect-ratio: 16 / 10; border-radius: 1.8cqh; border: 0.8cqh solid #f5ead5; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); overflow: hidden; background: #d8cfbf;">
+          <div ref="{{ svgRef }}" onClick="{{ click }}" style="position: absolute; inset: 0; cursor: {{ cursor }};"></div>
+          <sc-for list="{{ marks }}" as="m" hint-placeholder-count="3">
+            <div style="position: absolute; left: {{ m.x }}; top: {{ m.y }}; width: {{ m.d }}; margin-left: {{ m.ml }}; margin-top: {{ m.mt }}; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: {{ m.bd }}; box-shadow: {{ m.sh }}; pointer-events: none; animation: d14dPop 200ms ease-out both;">
+              <span style="position: absolute; right: -0.4cqh; top: -0.4cqh; min-width: 3cqh; height: 3cqh; padding: 0 0.6cqh; box-sizing: border-box; border-radius: 999px; background: {{ m.tagBg }}; color: {{ m.tagFg }}; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.6cqh;">{{ m.tag }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ showMiss }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; left: {{ miss.x }}; top: {{ miss.y }}; width: 3cqh; height: 3cqh; margin: -1.5cqh 0 0 -1.5cqh; border-radius: 50%; border: 0.3cqh solid rgba(255,250,240,.9); box-shadow: 0 0 0 0.3cqh rgba(42,28,19,.4); pointer-events: none; animation: d14dPop 160ms ease-out both;"></div>
+          </sc-if>
+        </div>
+        <div style="position: absolute; left: {{ panelL }}; top: 2.6cqh; right: 2.6cqh; bottom: 2.6cqh; display: flex; flex-direction: column; gap: 1cqh; padding: 2cqh 2cqh; box-sizing: border-box; background: #f5ead5; border-radius: 2.2cqh; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); overflow: hidden;">
+          <span style="font-size: max(10px, 1.35cqh); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6224;">{{ s.kicker }}</span>
+          <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.3cqh; line-height: 1.18; text-wrap: pretty;">{{ s.title }}</span>
+          <div style="display: flex; align-items: center; gap: 1.2cqh;">
+            <svg viewBox="0 0 40 40" style="width: 5.4cqh; height: 5.4cqh; flex-shrink: 0;"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(185,138,60,.3)" stroke-width="5"></circle><circle cx="20" cy="20" r="16" fill="none" stroke="{{ arcCol }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ arcDash }}" transform="rotate(-90 20 20)"></circle></svg>
+            <div style="display: flex; flex-direction: column; gap: 0.2cqh;">
+              <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.6cqh; line-height: 1; font-variant-numeric: tabular-nums;">{{ clock }}</span>
+              <span style="font-size: max(10px, 1.35cqh); font-weight: 700; color: #6b5640;">{{ count }}</span>
+            </div>
+          </div>
+          <sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size: max(11px, 1.5cqh); line-height: 1.4; color: #4a3a2c; text-wrap: pretty;">{{ s.hint }}</span>
+            <div style="display: flex; flex-direction: column; gap: 0.6cqh; min-height: 0; overflow: hidden;">
+              <sc-for list="{{ foundList }}" as="f" hint-placeholder-count="3">
+                <div style="display: grid; grid-template-columns: 2.6cqh minmax(0, 1fr); gap: 0.8cqh; align-items: center; animation: d14dPop 200ms ease-out both;">
+                  <span style="width: 2.6cqh; height: 2.6cqh; border-radius: 50%; background: {{ f.bg }}; color: {{ f.fg }}; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.4cqh;">{{ f.n }}</span>
+                  <span style="font-size: max(11px, 1.5cqh); font-weight: 750; line-height: 1.2;">{{ f.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <button onClick="{{ finish }}" style="margin-top: auto; min-height: max(40px, 5cqh); padding: 0 1.6cqh; border-radius: 1.3cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.6cqh); cursor: pointer; text-align: left;">{{ s.done }}</button>
+          </sc-if>
+          <sc-if value="{{ facit }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8cqh;">
+              <sc-for list="{{ score }}" as="k" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 0.2cqh; padding: 0.8cqh 1cqh; border-radius: 1.2cqh; background: {{ k.bg }};">
+                  <span style="font-size: max(9px, 1.2cqh); font-weight: 800; color: {{ k.lf }};">{{ k.l }}</span>
+                  <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.4cqh; line-height: 1.05; color: {{ k.vf }};">{{ k.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding: 0.8cqh 1.2cqh; border-radius: 1.2cqh; background: {{ verdict.bg }}; border: {{ verdict.bd }}; color: {{ verdict.fg }}; font-size: max(11px, 1.45cqh); font-weight: 800; line-height: 1.3; text-wrap: pretty;">{{ verdict.text }}</div>
+            <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.7cqh; overflow: auto; padding-right: 0.4cqh;">
+              <sc-for list="{{ facitList }}" as="f" hint-placeholder-count="5">
+                <div style="display: grid; grid-template-columns: 2.6cqh minmax(0, 1fr); gap: 0.8cqh; align-items: start; padding: 0.6cqh 0.8cqh; border-radius: 1cqh; background: {{ f.rowBg }};">
+                  <span style="width: 2.6cqh; height: 2.6cqh; border-radius: 50%; background: {{ f.bg }}; color: {{ f.fg }}; border: {{ f.bd }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.4cqh;">{{ f.n }}</span>
+                  <span style="display: flex; flex-direction: column; gap: 0.2cqh;">
+                    <span style="display: flex; align-items: center; gap: 0.8cqh; flex-wrap: wrap;"><span style="font-size: max(11px, 1.5cqh); font-weight: 800; line-height: 1.2;">{{ f.name }}</span><span style="height: 2cqh; padding: 0 0.7cqh; border-radius: 999px; display: flex; align-items: center; background: {{ f.svBg }}; color: {{ f.svFg }}; font-size: max(9px, 1.1cqh); font-weight: 800;">{{ f.sev }}</span></span>
+                    <span style="font-size: max(10px, 1.3cqh); line-height: 1.32; color: #4a3a2c; text-wrap: pretty;">{{ f.why }}</span>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+            <button onClick="{{ again }}" style="min-height: max(40px, 5cqh); padding: 0 1.6cqh; border-radius: 1.3cqh; border: 0; background: #efc75e; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.6cqh); cursor: pointer; text-align: left;">{{ s.again }}</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside style="flex: 1 1 300px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ ui.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ ui.title }}</div>
+    <span style="font-size: 13px; line-height: 1.45; color: #cdb898; text-wrap: pretty;">{{ ui.note }}</span>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; text-align: left; padding: 5px 10px;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { seed: 1, view: 'round', phase: 'play', hits: [], lures: [], miss: null, t: 90, lang: 'sv', size: 1280, fit: 1, zones: false };
+  wrapRef = React.createRef(); stageRef = React.createRef(); svgRef = React.createRef();
+  TIME = 90; SEV_W = { kritisk: 3, allvarlig: 2, mindre: 1 };
+  T = {
+    room: { sv: 'Metodköket', en: 'Metodköket' }, axis: { sv: 'Techne · Phronesis', en: 'Techne · Phronesis' },
+    kicker: { sv: 'Inspektionen · utkast', en: 'The inspection · draft' }, title: { sv: 'Hitta felen innan inspektören gör det', en: 'Find the faults before the inspector does' },
+    hint: { sv: 'Klicka där något är fel. Allt som ser ovant ut är inte fel, och fel klick kostar.', en: 'Click wherever something is wrong. Not everything unusual is wrong, and wrong clicks cost.' },
+    done: { sv: 'Klar, visa facit', en: 'Done, show the answers' }, again: { sv: 'Ny omgång', en: 'New round' },
+    found: { sv: '{n} hittade · {l} lockbeten', en: '{n} found · {l} decoys' }, left: { sv: '{n} fel i köket', en: '{n} faults in the kitchen' },
+    sFound: { sv: 'Hittade', en: 'Found' }, sLure: { sv: 'Lockbeten', en: 'Decoys' }, sScore: { sv: 'Poäng', en: 'Score' }, pass: { sv: 'Klarad: inspektörens risk sänks ett steg den här veckan', en: 'Passed: the inspector risk drops one step this week' }, fail: { sv: 'Inte klarad: alla kritiska fel, 70 % av poängen och högst ett lockbete krävs', en: 'Not passed: all critical faults, 70 % of the score and at most one decoy are required' },
+    missed: { sv: 'Missat', en: 'Missed' }, lureRow: { sv: 'Rätt, inte fel', en: 'Right, not wrong' },
+    ui_kicker: { sv: 'D14d · Metodköket', en: 'D14d · Metodköket' }, ui_title: { sv: 'Inspektionen', en: 'The inspection' },
+    ui_note: { sv: 'Prototypen visar känslan. Tiden (90 s), poängen (kritisk 3, allvarlig 2, mindre 1) och avdraget för lockbeten (−2) är exempel till balance.ts.', en: 'The prototype shows the feel. The time (90 s), the score (critical 3, serious 2, minor 1) and the decoy penalty (−2) are examples for balance.ts.' },
+    gView: { sv: 'Vyn', en: 'View' }, vRound: { sv: 'Omgång', en: 'Round' }, vBase: { sv: 'Allt rätt', en: 'All correct' }, vAll: { sv: 'Alla fel', en: 'All faults' },
+    gRound: { sv: 'Omgång', en: 'Round' }, gZones: { sv: 'Klickzoner', en: 'Click zones' }, on: { sv: 'Visa', en: 'Show' }, off: { sv: 'Dölj', en: 'Hide' }, gSize: { sv: 'Storlek · språk', en: 'Size · language' }
+  };
+  t(k, v) { let s = (this.T[k] || {})[this.state.lang] || k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+  D() { return window.INSPEKTION_DATA; } R() { return window.InspektionRita; }
+  active() { const st = this.state, R = this.R(); return st.view === 'base' ? [] : st.view === 'all' ? R.IDS : R.omgang(st.seed); }
+  dims() { return this.state.size === 1024 ? { w: 1024, h: 600 } : { w: 1280, h: 720 }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.002) this.setState({ fit: Math.max(0.1, f) }); }
+  paint() { const el = this.svgRef.current; if (!el || !this.R()) return; const key = this.active().join(',') + '|' + this.state.zones; if (this.painted === key) return; this.painted = key; let svg = this.R().build(this.active(), { attrs: ' width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block"' });
+    if (this.state.zones) { const D = this.D(); const z = [...D.fel, ...D.lockbeten].map((f) => `<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="none" stroke="${f.allvar ? '#3f7390' : '#b98a3c'}" stroke-width="3" stroke-dasharray="8 6"/>`).join(''); svg = svg.replace('</svg>', z + '</svg>'); }
+    el.innerHTML = svg; }
+  componentDidMount() {
+    this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); setTimeout(() => this.fitStage(), 300);
+    const wait = () => { if (this.dead) return; if (window.InspektionRita && window.INSPEKTION_DATA) { this.paint(); this.forceUpdate(); } else setTimeout(wait, 40); }; wait();
+    this.tick = setInterval(() => { const st = this.state; if (this.freeze || st.phase !== 'play' || st.view !== 'round') return; if (st.t <= 0.05) this.setState({ phase: 'facit', t: 0 }); else this.setState({ t: Math.max(0, st.t - 0.25) }); }, 250);
+    window.__d14d = this;
+  }
+  componentWillUnmount() { this.dead = true; clearInterval(this.tick); this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { this.paint(); if (this.fitSize !== this.state.size) { this.fitSize = this.state.size; this.fitStage(); } }
+  tile(dx, dy) { const s = this.stageRef.current; if (s) s.style.transform = 'translate(' + (-dx) + 'px,' + (-dy) + 'px) scale(' + this.state.fit + ')'; }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.freeze = on; this.setState({ fit: 1 }); }
+  /** Förinställda lägen för kontrollbilderna. */
+  preset(name, size, lang) { const act = this.R().omgang(3); const D = this.D(); const found = act.slice(0, 5); const P = { letar: { phase: 'play', hits: found, lures: ['knivlist'], t: 41 }, facit: { phase: 'facit', hits: found, lures: ['knivlist'], t: 0 } }[name];
+    return new Promise((res) => this.setState({ seed: 3, view: 'round', miss: null, size: size || 1280, lang: lang || 'sv', ...P }, () => setTimeout(() => res(true), 80))); }
+  newRound(seed) { this.setState({ seed: seed ?? (this.state.seed % 97) + 1, view: 'round', phase: 'play', hits: [], lures: [], miss: null, t: this.TIME }); }
+  onClick(e) {
+    const st = this.state; if (st.phase !== 'play' || st.view !== 'round') return; const el = this.svgRef.current; if (!el) return;
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1600, y = (e.clientY - r.top) / r.height * 1000, D = this.D(), act = new Set(this.active());
+    const cand = [...D.fel.filter((f) => act.has(f.id)).map((f) => ({ ...f, kind: 'fel' })), ...D.lockbeten.map((f) => ({ ...f, kind: 'lock' }))].map((f) => ({ f, d: Math.hypot(f.x - x, f.y - y) })).filter((c) => c.d <= c.f.r).sort((a, b) => a.d / a.f.r - b.d / b.f.r);
+    const hit = cand[0] && cand[0].f;
+    if (hit && hit.kind === 'fel' && !st.hits.includes(hit.id)) this.setState({ hits: [...st.hits, hit.id], miss: null });
+    else if (hit && hit.kind === 'lock' && !st.lures.includes(hit.id)) this.setState({ lures: [...st.lures, hit.id], miss: null });
+    else if (!hit) this.setState({ miss: [x / 16 + '%', y / 10 + '%'] }, () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ miss: null }), 500); });
+  }
+  renderVals() {
+    const st = this.state, L = st.lang, D = this.D(), R = this.R(), { w, h } = this.dims();
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' }, opt = (sel, label, pick) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick });
+    const base = { wrapRef: this.wrapRef, stageRef: this.stageRef, svgRef: this.svgRef, boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit,
+      picW: (w === 1024 ? 104 : 116) + 'cqh', panelL: (w === 1024 ? 110 : 122) + 'cqh', s: { room: this.t('room'), axis: this.t('axis'), kicker: this.t('kicker'), title: this.t('title'), hint: this.t('hint'), done: this.t('done'), again: this.t('again') },
+      ui: { kicker: this.t('ui_kicker'), title: this.t('ui_title'), note: this.t('ui_note') }, click: (e) => this.onClick(e), cursor: 'crosshair' };
+    if (!D || !R) return { ...base, verdict: { text: '', bg: '', bd: '', fg: '' }, marks: [], foundList: [], facitList: [], score: [], groups: [], playing: true, facit: false, showMiss: false, miss: { x: 0, y: 0 }, clock: '', count: '', arcDash: '0 100', arcCol: '#b98a3c' };
+    const act = this.active(), facit = st.phase === 'facit' || st.view !== 'round', num = (id) => String(act.indexOf(id) + 1);
+    const byId = Object.fromEntries([...D.fel, ...D.lockbeten].map((f) => [f.id, f]));
+    const ring = (f, kind) => { const S = { hit: ['0.45cqh solid #5cb86a', '0 0 0 0.3cqh rgba(20,48,26,.35), 0 0 2cqh rgba(92,184,106,.55)', '#5cb86a', '#14301a'], miss: ['0.45cqh dashed #f0cd82', '0 0 0 0.3cqh rgba(42,28,19,.45)', '#2c1e15', '#f0cd82'], lure: ['0.45cqh solid #e0533f', '0 0 0 0.3cqh rgba(80,20,10,.35)', '#e0533f', '#fff'], lureOk: ['0.35cqh dotted #b98a3c', 'none', '#fffaf0', '#8a6224'] }[kind];
+      return { x: (f.x / 16) + '%', y: (f.y / 10) + '%', d: (f.r * 2 / 16) + '%', ml: (-f.r / 16) + '%', mt: (-f.r / 16) + '%', bd: S[0], sh: S[1], tagBg: S[2], tagFg: S[3], tag: kind === 'lure' ? '−' : kind === 'lureOk' ? '✓' : num(f.id) }; };
+    const marks = [...act.filter((id) => st.hits.includes(id) || facit).map((id) => ring(byId[id], st.hits.includes(id) || st.view !== 'round' ? 'hit' : 'miss')), ...st.lures.map((id) => ring(byId[id], 'lure')), ...(facit && st.view === 'round' ? D.lockbeten.filter((l) => !st.lures.includes(l.id)).map((l) => ring(l, 'lureOk')) : [])];
+    const sevBg = { kritisk: '#2c1e15', allvarlig: '#b98a3c', mindre: '#efe1bf' }, sevFg = { kritisk: '#f0cd82', allvarlig: '#2a1c13', mindre: '#5a4420' };
+    const pts = st.hits.reduce((a, id) => a + this.SEV_W[byId[id].allvar], 0) - 2 * st.lures.length, maxPts = act.reduce((a, id) => a + this.SEV_W[byId[id].allvar], 0);
+    const facitList = [...act.map((id) => { const f = byId[id], ok = st.hits.includes(id); return { n: num(id), name: f[L], why: f['forklaring_' + L], sev: D.allvar[f.allvar][L], svBg: sevBg[f.allvar], svFg: sevFg[f.allvar], bg: ok ? '#5cb86a' : '#2c1e15', fg: ok ? '#14301a' : '#f0cd82', bd: ok ? '0' : '0.2cqh dashed #f0cd82', rowBg: ok ? 'rgba(92,184,106,.12)' : 'transparent' }; }),
+      ...D.lockbeten.map((l) => { const c = st.lures.includes(l.id); return { n: c ? '−' : '✓', name: l[L], why: l['forklaring_' + L], sev: this.t('lureRow'), svBg: '#fffaf0', svFg: '#8a6224', bg: c ? '#e0533f' : '#fffaf0', fg: c ? '#fff' : '#8a6224', bd: c ? '0' : '0.2cqh dotted #b98a3c', rowBg: c ? 'rgba(224,83,63,.08)' : 'transparent' }; })];
+    const frac = st.t / this.TIME, C = 2 * Math.PI * 16;
+    return { ...base, cursor: facit ? 'default' : 'crosshair', marks, playing: !facit, facit: facit && st.view === 'round',
+      showMiss: !!st.miss && !facit, miss: { x: st.miss ? st.miss[0] : 0, y: st.miss ? st.miss[1] : 0 },
+      clock: st.view !== 'round' ? '—' : '0:' + String(Math.ceil(st.t)).padStart(2, '0'), count: facit ? this.t('found', { n: st.hits.length + '/' + act.length, l: st.lures.length }) : this.t('left', { n: act.length }),
+      arcDash: (C * frac).toFixed(1) + ' ' + C.toFixed(1), arcCol: frac < 0.25 ? '#e8b93a' : '#b98a3c',
+      foundList: st.hits.map((id) => ({ n: num(id), name: byId[id][L], bg: '#5cb86a', fg: '#14301a' })).concat(st.lures.map((id) => ({ n: '−', name: byId[id][L], bg: '#e0533f', fg: '#fff' }))),
+      finish: () => this.setState({ phase: 'facit' }), again: () => this.newRound(),
+      verdict: (() => { const critOk = act.filter((id) => byId[id].allvar === 'kritisk').every((id) => st.hits.includes(id)); const ok = critOk && pts >= 0.7 * maxPts && st.lures.length <= 1; return { text: this.t(ok ? 'pass' : 'fail'), bg: ok ? '#5cb86a' : '#efe1bf', bd: ok ? '1px solid #3f9a52' : '1px solid rgba(138,98,36,.5)', fg: ok ? '#14301a' : '#5a4420' }; })(),
+      score: [{ l: this.t('sFound'), v: st.hits.length + ' / ' + act.length, bg: '#fffaf0', lf: '#8a6224', vf: '#2a1c13' }, { l: this.t('sLure'), v: String(st.lures.length), bg: '#fffaf0', lf: '#8a6224', vf: '#2a1c13' }, { l: this.t('sScore'), v: pts + ' / ' + maxPts, bg: '#2c1e15', lf: '#f0cd82', vf: '#f5ead5' }],
+      facitList,
+      groups: [
+        { label: this.t('gView'), opts: [opt(st.view === 'round', this.t('vRound'), () => this.setState({ view: 'round' })), opt(st.view === 'base', this.t('vBase'), () => this.setState({ view: 'base' })), opt(st.view === 'all', this.t('vAll'), () => this.setState({ view: 'all' }))] },
+        { label: this.t('gRound'), opts: [1, 2, 3, 4, 5].map((n) => opt(st.seed === n && st.view === 'round', String(n), () => this.newRound(n))) },
+        { label: this.t('gZones'), opts: [opt(st.zones, this.t('on'), () => this.setState({ zones: true })), opt(!st.zones, this.t('off'), () => this.setState({ zones: false }))] },
+        { label: this.t('gSize'), opts: [opt(st.size === 1280, '1280 × 720', () => this.setState({ size: 1280 })), opt(st.size === 1024, '1024 × 600', () => this.setState({ size: 1024 })), opt(L === 'sv', 'SV', () => this.setState({ lang: 'sv' })), opt(L === 'en', 'EN', () => this.setState({ lang: 'en' }))] }
+      ] };
+  }
+}
+</script>
+</body>
+</html>

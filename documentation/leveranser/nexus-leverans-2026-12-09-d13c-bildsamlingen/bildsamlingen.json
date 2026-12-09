@@ -1,0 +1,992 @@
+{
+  "order": "D13c",
+  "date": "2026-12-09",
+  "revision": "omtag 2026-12-09: knivar, bestick, utskärningar och djuret omritade efter verkliga mått och kännetecken",
+  "note": "Egna illustrationer, transparent bakgrund, ingen text i bilderna. Knivar liggande (spetsen åt höger) och bestick stående, i millimeter (1 enhet = 1 mm), inbördes rätt storlek inom gruppen. Glas i 200 × 300 i inbördes rätt höjd. Utskärningar i 240 × 180. Djuret 1000 × 600 med data-cut på varje utskärning; djur-<id>.svg visar en utskärning i taget.",
+  "groups": [
+    {
+      "id": "kniv",
+      "sv": "Knivar",
+      "en": "Knives",
+      "ids": [
+        "kniv-kock",
+        "kniv-tranchering",
+        "kniv-file",
+        "kniv-urbening",
+        "kniv-skal",
+        "kniv-brod",
+        "kniv-ost-hard",
+        "kniv-ost-mjuk",
+        "kniv-ost-bla",
+        "kniv-smor",
+        "kniv-fisk",
+        "kniv-biff"
+      ]
+    },
+    {
+      "id": "bestick",
+      "sv": "Bestick",
+      "en": "Cutlery",
+      "ids": [
+        "kniv-middag",
+        "gaffel-middag",
+        "sked-soppa",
+        "kniv-forratt",
+        "gaffel-forratt",
+        "gaffel-fisk",
+        "sked-dessert",
+        "gaffel-dessert",
+        "sked-kaffe",
+        "sked-servering",
+        "gaffel-ostron",
+        "gaffel-snacka",
+        "tang-snacka",
+        "krok-hummer",
+        "tang-hummer"
+      ]
+    },
+    {
+      "id": "glas",
+      "sv": "Glas",
+      "en": "Glasses",
+      "ids": [
+        "glas-bordeaux",
+        "glas-bourgogne",
+        "glas-vitvin",
+        "glas-flute",
+        "glas-coupe",
+        "glas-sherry",
+        "glas-portvin",
+        "glas-avec",
+        "glas-ol",
+        "glas-vatten"
+      ]
+    },
+    {
+      "id": "utskarning",
+      "sv": "Utskärningar",
+      "en": "Beef cuts",
+      "ids": [
+        "utskarning-hogrev",
+        "utskarning-entrecote",
+        "utskarning-oxfile",
+        "utskarning-fransyska",
+        "utskarning-flankstek",
+        "utskarning-bringa",
+        "utskarning-lagg",
+        "utskarning-rostbiff"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kniv-kock",
+      "group": "kniv",
+      "sv": "Kockkniv",
+      "en": "Chef's knife",
+      "svg": "svg/kniv-kock.svg",
+      "png": "png/kniv-kock.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-tranchering",
+      "group": "kniv",
+      "sv": "Trancherkniv",
+      "en": "Carving knife",
+      "svg": "svg/kniv-tranchering.svg",
+      "png": "png/kniv-tranchering.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-file",
+      "group": "kniv",
+      "sv": "Filékniv",
+      "en": "Filleting knife",
+      "svg": "svg/kniv-file.svg",
+      "png": "png/kniv-file.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-urbening",
+      "group": "kniv",
+      "sv": "Urbeningskniv",
+      "en": "Boning knife",
+      "svg": "svg/kniv-urbening.svg",
+      "png": "png/kniv-urbening.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-skal",
+      "group": "kniv",
+      "sv": "Skalkniv",
+      "en": "Paring knife",
+      "svg": "svg/kniv-skal.svg",
+      "png": "png/kniv-skal.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-brod",
+      "group": "kniv",
+      "sv": "Brödkniv",
+      "en": "Bread knife",
+      "svg": "svg/kniv-brod.svg",
+      "png": "png/kniv-brod.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-ost-hard",
+      "group": "kniv",
+      "sv": "Ostkniv för hårdost",
+      "en": "Hard cheese knife",
+      "svg": "svg/kniv-ost-hard.svg",
+      "png": "png/kniv-ost-hard.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-ost-mjuk",
+      "group": "kniv",
+      "sv": "Ostkniv för mjukost",
+      "en": "Soft cheese knife",
+      "svg": "svg/kniv-ost-mjuk.svg",
+      "png": "png/kniv-ost-mjuk.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-ost-bla",
+      "group": "kniv",
+      "sv": "Ostkniv för blåmögelost",
+      "en": "Blue cheese knife",
+      "svg": "svg/kniv-ost-bla.svg",
+      "png": "png/kniv-ost-bla.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-smor",
+      "group": "kniv",
+      "sv": "Smörkniv",
+      "en": "Butter knife",
+      "svg": "svg/kniv-smor.svg",
+      "png": "png/kniv-smor.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-fisk",
+      "group": "kniv",
+      "sv": "Fiskkniv",
+      "en": "Fish knife",
+      "svg": "svg/kniv-fisk.svg",
+      "png": "png/kniv-fisk.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-biff",
+      "group": "kniv",
+      "sv": "Biffkniv",
+      "en": "Steak knife",
+      "svg": "svg/kniv-biff.svg",
+      "png": "png/kniv-biff.png",
+      "viewBox": [
+        0,
+        20,
+        360,
+        68
+      ],
+      "frame": "liggande, 360 × 68 mm (y 20–88)",
+      "pngSize": [
+        1440,
+        272
+      ]
+    },
+    {
+      "id": "kniv-middag",
+      "group": "bestick",
+      "sv": "Middagskniv",
+      "en": "Dinner knife",
+      "svg": "svg/kniv-middag.svg",
+      "png": "png/kniv-middag.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-middag",
+      "group": "bestick",
+      "sv": "Middagsgaffel",
+      "en": "Dinner fork",
+      "svg": "svg/gaffel-middag.svg",
+      "png": "png/gaffel-middag.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "sked-soppa",
+      "group": "bestick",
+      "sv": "Soppsked",
+      "en": "Soup spoon",
+      "svg": "svg/sked-soppa.svg",
+      "png": "png/sked-soppa.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "kniv-forratt",
+      "group": "bestick",
+      "sv": "Förrättskniv",
+      "en": "Starter knife",
+      "svg": "svg/kniv-forratt.svg",
+      "png": "png/kniv-forratt.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-forratt",
+      "group": "bestick",
+      "sv": "Förrättsgaffel",
+      "en": "Starter fork",
+      "svg": "svg/gaffel-forratt.svg",
+      "png": "png/gaffel-forratt.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-fisk",
+      "group": "bestick",
+      "sv": "Fiskgaffel",
+      "en": "Fish fork",
+      "svg": "svg/gaffel-fisk.svg",
+      "png": "png/gaffel-fisk.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "sked-dessert",
+      "group": "bestick",
+      "sv": "Dessertsked",
+      "en": "Dessert spoon",
+      "svg": "svg/sked-dessert.svg",
+      "png": "png/sked-dessert.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-dessert",
+      "group": "bestick",
+      "sv": "Dessertgaffel",
+      "en": "Pastry fork",
+      "svg": "svg/gaffel-dessert.svg",
+      "png": "png/gaffel-dessert.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "sked-kaffe",
+      "group": "bestick",
+      "sv": "Kaffesked",
+      "en": "Coffee spoon",
+      "svg": "svg/sked-kaffe.svg",
+      "png": "png/sked-kaffe.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "sked-servering",
+      "group": "bestick",
+      "sv": "Serveringssked",
+      "en": "Serving spoon",
+      "svg": "svg/sked-servering.svg",
+      "png": "png/sked-servering.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-ostron",
+      "group": "bestick",
+      "sv": "Ostrongaffel",
+      "en": "Oyster fork",
+      "svg": "svg/gaffel-ostron.svg",
+      "png": "png/gaffel-ostron.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "gaffel-snacka",
+      "group": "bestick",
+      "sv": "Snäckgaffel",
+      "en": "Snail fork",
+      "svg": "svg/gaffel-snacka.svg",
+      "png": "png/gaffel-snacka.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "tang-snacka",
+      "group": "bestick",
+      "sv": "Snäcktång",
+      "en": "Snail tongs",
+      "svg": "svg/tang-snacka.svg",
+      "png": "png/tang-snacka.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "krok-hummer",
+      "group": "bestick",
+      "sv": "Hummerkrok",
+      "en": "Lobster pick",
+      "svg": "svg/krok-hummer.svg",
+      "png": "png/krok-hummer.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "tang-hummer",
+      "group": "bestick",
+      "sv": "Hummertång",
+      "en": "Lobster cracker",
+      "svg": "svg/tang-hummer.svg",
+      "png": "png/tang-hummer.png",
+      "viewBox": [
+        13,
+        0,
+        64,
+        280
+      ],
+      "frame": "stående, 64 × 280 mm (x 13–77)",
+      "pngSize": [
+        256,
+        1120
+      ]
+    },
+    {
+      "id": "glas-bordeaux",
+      "group": "glas",
+      "sv": "Bordeauxglas",
+      "en": "Bordeaux glass",
+      "svg": "svg/glas-bordeaux.svg",
+      "png": "png/glas-bordeaux.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-bourgogne",
+      "group": "glas",
+      "sv": "Bourgogneglas",
+      "en": "Burgundy glass",
+      "svg": "svg/glas-bourgogne.svg",
+      "png": "png/glas-bourgogne.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-vitvin",
+      "group": "glas",
+      "sv": "Vitvinsglas",
+      "en": "White wine glass",
+      "svg": "svg/glas-vitvin.svg",
+      "png": "png/glas-vitvin.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-flute",
+      "group": "glas",
+      "sv": "Champagneflöjt",
+      "en": "Champagne flute",
+      "svg": "svg/glas-flute.svg",
+      "png": "png/glas-flute.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-coupe",
+      "group": "glas",
+      "sv": "Champagneskål",
+      "en": "Champagne coupe",
+      "svg": "svg/glas-coupe.svg",
+      "png": "png/glas-coupe.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-sherry",
+      "group": "glas",
+      "sv": "Sherryglas (copita)",
+      "en": "Sherry glass (copita)",
+      "svg": "svg/glas-sherry.svg",
+      "png": "png/glas-sherry.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-portvin",
+      "group": "glas",
+      "sv": "Portvinsglas",
+      "en": "Port glass",
+      "svg": "svg/glas-portvin.svg",
+      "png": "png/glas-portvin.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-avec",
+      "group": "glas",
+      "sv": "Avecglas",
+      "en": "Brandy glass",
+      "svg": "svg/glas-avec.svg",
+      "png": "png/glas-avec.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-ol",
+      "group": "glas",
+      "sv": "Ölglas",
+      "en": "Beer glass",
+      "svg": "svg/glas-ol.svg",
+      "png": "png/glas-ol.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "glas-vatten",
+      "group": "glas",
+      "sv": "Vattenglas",
+      "en": "Water glass",
+      "svg": "svg/glas-vatten.svg",
+      "png": "png/glas-vatten.png",
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "frame": "200 × 300",
+      "pngSize": [
+        400,
+        600
+      ]
+    },
+    {
+      "id": "utskarning-hogrev",
+      "group": "utskarning",
+      "sv": "Högrev",
+      "en": "Chuck",
+      "svg": "svg/utskarning-hogrev.svg",
+      "png": "png/utskarning-hogrev.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#c58a2e",
+      "animalPos": [
+        368,
+        212
+      ]
+    },
+    {
+      "id": "utskarning-entrecote",
+      "group": "utskarning",
+      "sv": "Entrecôte",
+      "en": "Rib-eye",
+      "svg": "svg/utskarning-entrecote.svg",
+      "png": "png/utskarning-entrecote.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#9e3b2c",
+      "animalPos": [
+        502,
+        208
+      ]
+    },
+    {
+      "id": "utskarning-oxfile",
+      "group": "utskarning",
+      "sv": "Oxfilé",
+      "en": "Fillet",
+      "svg": "svg/utskarning-oxfile.svg",
+      "png": "png/utskarning-oxfile.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#e3b04a",
+      "animalPos": [
+        668,
+        280
+      ]
+    },
+    {
+      "id": "utskarning-fransyska",
+      "group": "utskarning",
+      "sv": "Fransyska",
+      "en": "Thick flank",
+      "svg": "svg/utskarning-fransyska.svg",
+      "png": "png/utskarning-fransyska.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#4f6b45",
+      "animalPos": [
+        812,
+        330
+      ]
+    },
+    {
+      "id": "utskarning-flankstek",
+      "group": "utskarning",
+      "sv": "Flankstek",
+      "en": "Flank",
+      "svg": "svg/utskarning-flankstek.svg",
+      "png": "png/utskarning-flankstek.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#6f5a74",
+      "animalPos": [
+        708,
+        375
+      ]
+    },
+    {
+      "id": "utskarning-bringa",
+      "group": "utskarning",
+      "sv": "Bringa",
+      "en": "Brisket",
+      "svg": "svg/utskarning-bringa.svg",
+      "png": "png/utskarning-bringa.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#2f4b6e",
+      "animalPos": [
+        362,
+        370
+      ]
+    },
+    {
+      "id": "utskarning-lagg",
+      "group": "utskarning",
+      "sv": "Lägg",
+      "en": "Shin",
+      "svg": "svg/utskarning-lagg.svg",
+      "png": "png/utskarning-lagg.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#8a6446",
+      "animalPos": [
+        392,
+        462
+      ]
+    },
+    {
+      "id": "utskarning-rostbiff",
+      "group": "utskarning",
+      "sv": "Rostbiff",
+      "en": "Rump",
+      "svg": "svg/utskarning-rostbiff.svg",
+      "png": "png/utskarning-rostbiff.png",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "frame": "240 × 180",
+      "pngSize": [
+        960,
+        720
+      ],
+      "animalColour": "#6e2a24",
+      "animalPos": [
+        770,
+        196
+      ]
+    }
+  ],
+  "animal": {
+    "all": "svg/djur-utskarningar.svg",
+    "perCut": "svg/djur-{id}.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      600
+    ],
+    "laggHind": [
+      858,
+      466
+    ]
+  }
+}
