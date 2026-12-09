@@ -1188,6 +1188,17 @@ export const TABLE = {
       // svaret visas." Brickan står bredvid steget när det är rätt besvarat eller fel besvarat.
       criticalBadge: { sv: 'Kritiskt', en: 'Critical' }
     },
+    // ORDER 377 (Anders 2026-12-09) — texter i BildvalCard. Namnen under bilderna visas först
+    // efter svaret, så spelaren inte känner igen svaret på etiketten.
+    bildval: {
+      submit: { sv: 'Lämna in', en: 'Submit' },
+      scoreLabel: { sv: 'Poäng', en: 'Score' },
+      hintSingle: { sv: 'Välj den bild som stämmer.', en: 'Pick the image that matches.' },
+      hintMulti: { sv: 'Välj alla bilder som stämmer.', en: 'Pick all images that match.' },
+      correctBadge: { sv: 'Rätt', en: 'Correct' },
+      wrongBadge: { sv: 'Fel', en: 'Wrong' },
+      missedBadge: { sv: 'Borde ha valts', en: 'Should have been picked' }
+    },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },
       sommelier: { sv: 'Sommelieren', en: 'The sommelier' },

@@ -1470,6 +1470,8 @@ export interface QuestionAnswerRecord {
   correct: boolean;
   // ORDER 350J — förlopp (ordning-formatet): spelarens ordning över stegen och den uppnådda poängen [0,1].
   ordering?: number[];
+  // ORDER 377 — bildval: spelarens markerade bilder (index i items[]).
+  selected?: number[];
   score?: number;
 }
 
@@ -2034,6 +2036,8 @@ export type SimAction =
   | { type: 'ANSWER_VISIT'; chosenIndex: number }
   // ORDER 350J — svar för förlopp (ordning-formatet) i Metodköket och Stensöta.
   | { type: 'ANSWER_VISIT_ORDNING'; ordering: number[] }
+  // ORDER 377 — svar för bildval (markerade bilder) i Metodköket och Stensöta.
+  | { type: 'ANSWER_VISIT_BILDVAL'; selected: number[] }
   // ORDER 350K — Dagens vin är spelad: antalet gissningar och om det blev rätt.
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
   // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).

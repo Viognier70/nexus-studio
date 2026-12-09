@@ -38,7 +38,9 @@ import { bankQuestionById } from '../questionBank';
 import { QuestionCard } from './QuestionCard';
 import { MaltidensHusRoom } from './MaltidensHusRoom';
 import { OrdningCard } from '../../ui/service/OrdningCard';
+import { BildvalCard } from '../../ui/service/BildvalCard';
 import { forloppQuestionById, isForloppId } from '../forloppRegistry';
+import { bildvalQuestionById, isBildvalId } from '../bildvalRegistry';
 import { numberWord } from '../../simulation/eveningAccount';
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion';
 import { NxButton } from '../../ui/system/components';
@@ -67,6 +69,7 @@ function AxisSummary({ visit }: { visit: PavilionVisitState }) {
     const id = visit.questionIds[i];
     let axis: string | undefined;
     if (isForloppId(id)) axis = forloppQuestionById(id)?.axis;
+    else if (isBildvalId(id)) axis = bildvalQuestionById(id)?.axis;
     else axis = bankQuestionById(id)?.axis;
     if (axis && byAxis[axis]) {
       byAxis[axis].total += 1;
@@ -284,6 +287,48 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     const last = visit.answers.length >= visit.questionIds.length;
     const pavilionName = k.pavilions[visit.pavilion];
     const modeLabel = visit.mode === 'practice' ? k.practice : k.exam(k.medals[visit.level]);
+
+    // ORDER 377 — bildval (BildvalQuestion): markera rätt bild(er) i rutnätet.
+    if (currentId && isBildvalId(currentId)) {
+      const bild = bildvalQuestionById(currentId);
+      if (!bild) return null;
+      return (
+        <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+          <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
+          <div className="nxs-q-left">
+            <div className="nxs-q-name">
+              <div className="nx-label">{pavilionName} · {modeLabel}</div>
+              <div className="nx-mid nxs-mt-8">{k.askers[bild.askerRole ?? 'kock']}</div>
+            </div>
+          </div>
+          <div className="nxs-q-right" data-testid="screen-O1-bildval">
+            <div className="nx-label nx-accent-text" style={{ marginBottom: 8 }}>
+              {(visit.mode === 'practice' ? h.practiceLabel : modeLabel)} · {k.questionOf(i + 1, visit.questionIds.length)}
+            </div>
+            {bild.placeholder && <p className="nx-small nx-muted" style={{ marginBottom: 'calc(12 * var(--nx-u))' }}>{k.placeholderNote}</p>}
+            {!answer ? (
+              <BildvalCard
+                key={currentId}
+                question={bild}
+                onSubmit={(_score, selected) => dispatch({ type: 'ANSWER_VISIT_BILDVAL', selected })}
+              />
+            ) : (
+              <div data-testid="bildval-answered">
+                <h3>{bild.prompt}</h3>
+                <p className="nx-body">
+                  <strong>{answer.correct ? k.right : k.wrong}.</strong> {bild.explanation}
+                </p>
+                <div className="nxs-btn-primary-w" style={{ marginTop: 16 }}>
+                  <NxButton testId="next-question" onClick={() => dispatch({ type: 'NEXT_VISIT_QUESTION' })} autoFocus>
+                    {last ? k.seeResult : k.nextQuestion}
+                  </NxButton>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
 
     // ORDER 350J — förlopp (OrdningQuestion): dra stegen i rätt ordning.
     if (currentId && isForloppId(currentId)) {

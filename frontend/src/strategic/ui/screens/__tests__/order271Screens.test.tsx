@@ -16,7 +16,7 @@ import { MaltidensHusDialog } from '../../../knowledge/ui/MaltidensHusDialog';
 import { QuestionCard } from '../../../knowledge/ui/QuestionCard';
 import { DayActionBar } from '../../../scenario/DayActionBar';
 import { bankQuestionById } from '../../../knowledge/questionBank';
-import { forloppQuestionById, isForloppId } from '../../../knowledge/forloppRegistry';
+import { answerCurrentVisit } from '../../../testHarness/answerVisitHelper';
 import { EXAM, RENT } from '../../../../sim/balance';
 import type { SimAction, SimulationState } from '../../../types';
 import { stocked } from '../../../testHarness/stocked';
@@ -46,19 +46,8 @@ function withSim(state: SimulationState, node: ReactNode, onAction: (a: SimActio
 function answerAll(s: SimulationState, correct: number): SimulationState {
   const v = s.pavilionVisit!;
   for (let i = 0; i < v.questionIds.length; i++) {
-    const id = s.pavilionVisit!.questionIds[i];
     const right = i < correct;
-    // ORDER 350J — förlopp (OrdningQuestion) i stensota/metodkoket-poolen: svara via ordering.
-    if (isForloppId(id)) {
-      const ord = forloppQuestionById(id)!;
-      const ordering = right
-        ? [...Array(ord.steps.length).keys()]
-        : [...Array(ord.steps.length).keys()].reverse();
-      s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
-    } else {
-      const q = bankQuestionById(id)!;
-      s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: right ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
-    }
+    s = reducer(s, answerCurrentVisit(s, right));
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
   return s;
@@ -133,7 +122,10 @@ describe('ORDER 271 — Måltidens hus (O1, O2, MD1, MD2)', () => {
   // aldrig är rött gäller inte längre. Tillstånden är desamma.
   it('ett fel svar och det rätta svaret har var sitt tillstånd', () => {
     const s = reducer(makeNewGameState(7), { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'practice' });
-    const q = bankQuestionById(s.pavilionVisit!.questionIds[0])!;
+    // ORDER 377 — stensotas pool kan innehålla förlopp och bildval; QuestionCard är till
+    // för flerval, så sök upp det första flerval-id:t i besöket.
+    const bankId = s.pavilionVisit!.questionIds.find((id) => bankQuestionById(id)) ?? '';
+    const q = bankQuestionById(bankId)!;
     const wrong = (q.correctIndex + 1) % q.options.length;
     const { getByTestId } = render(
       <QuestionCard question={q} index={0} total={5} answered={{ chosenIndex: wrong, correct: false }} onAnswer={() => {}} onNext={() => {}} nextLabel="Nästa" />

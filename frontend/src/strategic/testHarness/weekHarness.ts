@@ -15,7 +15,7 @@ import { ladderStep } from '../../sim/ladderStep';
 import { SALVAGE_BEST, SALVAGE_OPTIONS, salvageGroup } from '../simulation/salvage';
 import { reducer } from '../simulation/reducer';
 import { makeNewGameState } from '../simulation/model';
-import { bankQuestionById } from '../knowledge/questionBank';
+import { answerCurrentVisit } from './answerVisitHelper';
 import { calendarFor } from '../../sim/calendar';
 import { floorSek } from '../../sim/economy';
 import { mountRoomLikeScene } from './roomParity';
@@ -234,11 +234,10 @@ export function answerScenario(s: SimulationState, given: ScenarioAnswer = 'best
 function answer(s: SimulationState, correctCount: number): SimulationState {
   const visit = s.pavilionVisit;
   if (!visit) return s;
+  // ORDER 377 — poolen kan innehålla flerval (BankQuestion), förlopp (OrdningQuestion) och
+  // bildval (BildvalQuestion); hjälpen i answerVisitHelper hanterar alla tre format.
   for (let i = 0; i < visit.questionIds.length; i++) {
-    const q = bankQuestionById(s.pavilionVisit!.questionIds[i]);
-    if (!q) break;
-    const idx = i < correctCount ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
-    s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: idx });
+    s = reducer(s, answerCurrentVisit(s, i < correctCount));
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
   return reducer(s, { type: 'CLOSE_VISIT' });

@@ -11,8 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
-import { bankQuestionById } from '../../strategic/knowledge/questionBank';
-import { forloppQuestionById, isForloppId } from '../../strategic/knowledge/forloppRegistry';
+import { answerCurrentVisit } from '../../strategic/testHarness/answerVisitHelper';
 import { firstExamPassed, investLocked } from '../introduction';
 import { STRINGS, TABLE, pickLang } from '../../content/nexusStrings';
 import { ABILITY_LIST } from '../shop';
@@ -27,18 +26,7 @@ const read = (p: string) => readFileSync(resolve(SRC, p), 'utf8');
 function exam(s: SimulationState, correct: number): SimulationState {
   s = reducer(s, { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'exam' });
   for (let i = 0; i < s.pavilionVisit!.questionIds.length; i++) {
-    const id = s.pavilionVisit!.questionIds[i];
-    const right = i < correct;
-    if (isForloppId(id)) {
-      const ord = forloppQuestionById(id)!;
-      const ordering = right
-        ? [...Array(ord.steps.length).keys()]
-        : [...Array(ord.steps.length).keys()].reverse();
-      s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
-    } else {
-      const q = bankQuestionById(id)!;
-      s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: right ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
-    }
+    s = reducer(s, answerCurrentVisit(s, i < correct));
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
   return reducer(s, { type: 'CLOSE_VISIT' });

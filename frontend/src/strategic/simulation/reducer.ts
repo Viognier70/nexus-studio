@@ -498,10 +498,12 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     case 'VISIT_PAVILION':
       return startVisit(state, action.pavilion, action.mode);
     case 'ANSWER_VISIT':
-    case 'ANSWER_VISIT_ORDNING': {
+    case 'ANSWER_VISIT_ORDNING':
+    case 'ANSWER_VISIT_BILDVAL': {
       if (!state.pavilionVisit) return state;
-      const input = action.type === 'ANSWER_VISIT_ORDNING'
-        ? { ordering: action.ordering }
+      const input =
+        action.type === 'ANSWER_VISIT_ORDNING' ? { ordering: action.ordering }
+        : action.type === 'ANSWER_VISIT_BILDVAL' ? { selected: action.selected }
         : { chosenIndex: action.chosenIndex };
       const r = answerVisit(state.pavilionVisit, input);
       if (!r) return state;

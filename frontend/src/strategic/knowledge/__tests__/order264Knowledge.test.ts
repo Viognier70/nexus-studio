@@ -25,6 +25,7 @@ import {
 } from '../pavilionVisit';
 import { bankQuestionById } from '../questionBank';
 import { forloppQuestionById, isForloppId } from '../forloppRegistry';
+import { bildvalQuestionById, isBildvalId } from '../bildvalRegistry';
 import { createRng } from '../../util/rng';
 import type { PavilionKey, SimAction, SimulationState } from '../../types';
 import { stocked } from '../../testHarness/stocked';
@@ -44,6 +45,13 @@ function answerAll(s: SimulationState, correctCount: number): SimulationState {
         ? [...Array(ord.steps.length).keys()]
         : [...Array(ord.steps.length).keys()].reverse();
       s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
+    } else if (isBildvalId(id)) {
+      // ORDER 377 — bildval: markera alla rätta för correct; markera alla fel för wrong.
+      const b = bildvalQuestionById(id)!;
+      const selected = b.items
+        .map((item, i) => (item.correct === right ? i : -1))
+        .filter((i) => i >= 0);
+      s = reducer(s, { type: 'ANSWER_VISIT_BILDVAL', selected });
     } else {
       const q = bankQuestionById(id)!;
       const idx = right ? q.correctIndex : (q.correctIndex + 1) % q.options.length;
@@ -245,6 +253,12 @@ describe('ORDER 264 — ingen väg sänker en medalj', () => {
             ? [...Array(ord.steps.length).keys()]
             : [...Array(ord.steps.length).keys()].reverse();
           action = { type: 'ANSWER_VISIT_ORDNING', ordering };
+        } else if (qid && isBildvalId(qid)) {
+          // ORDER 377 — bildval: 85 % chans alla rätta markerade, 15 % chans alla fel.
+          const b = bildvalQuestionById(qid)!;
+          const correctPicks = b.items.map((item, i) => (item.correct ? i : -1)).filter((i) => i >= 0);
+          const wrongPicks = b.items.map((item, i) => (!item.correct ? i : -1)).filter((i) => i >= 0);
+          action = { type: 'ANSWER_VISIT_BILDVAL', selected: rng.chance(0.85) ? correctPicks : wrongPicks };
         } else {
           const q = qid ? bankQuestionById(qid) : null;
           action = { type: 'ANSWER_VISIT', chosenIndex: q && rng.chance(0.85) ? q.correctIndex : rng.int(0, 3) };
