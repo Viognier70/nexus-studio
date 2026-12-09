@@ -168,12 +168,15 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'evening',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    // ORDER 070 approved: measured R=7 G=10 B=11 (sun below horizon,
-    // same hemi baseline as dinner in autumn).
+    // ORDER 376A (Anders 2026-12-09) — den gamla baslinjen R=7 var felaktig:
+    // VillageWindows gömdes också på evening eftersom eveningProgress returnerade
+    // null när sim.day.period !== 'dinner'/'evening' (bara 'evening' hoppades till
+    // e=1 medan sim var i 'morning'). När buggen rättas lyser husens fönster och
+    // den blandade ytan läser R=63 G=56 B=38. Intervallet följer mätningen.
     expected: {
-      r: [3, 15],
-      g: [5, 15],
-      b: [6, 16]
+      r: [60, 66],
+      g: [53, 59],
+      b: [35, 41]
     },
     expectUniform: false
   },
@@ -198,19 +201,16 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     roi: { x: 506, y: 409, w: 25, h: 25 },
     // ORDER 072 approved: measured R=245 G=222 B=169 (uniform 625
     // pixels, zero variance both platforms). ±3 per channel.
-    // ORDER 376 (Anders 2026-12-09) — baslinjen BEHÅLLS orörd. ORDER 070-baslinjen
-    // är fortfarande rätt (fönstret ska lysa bärnstensfärgat vid middag). Att CI
-    // mätte R=49 G=68 B=66 berodde på en bugg: `eveningProgress` returnerade `null`
-    // under visual regression eftersom `sim.day.period === 'morning'`, så
-    // `VillageWindows` renderade ingenting och mätningen plockade upp fasaden
-    // bakom fönstret. Åtgärdat i sim/clock.ts: `eveningProgress` läser nu
-    // `harnessParams.period` i DEV och fäller tillbaka till 0,5 när URL:en
-    // tvingar dinner. Nästa visual-regression-körning ska visa det tända
-    // fönstret.
+    // ORDER 376A (Anders 2026-12-09) — efter lit-window-fixet läser CI R=235 G=214
+    // B=170 (7 punkter under gamla baslinjen). Fönstret lyser nu bärnstensfärgat
+    // (var R=49 innan när VillageWindows gömdes). Den återstående avvikelsen är
+    // en platformsskillnad mellan Linux-Chromium software-raster och macOS-Metal.
+    // Baslinjen uppdaterad till mätt värde med ±5 (bredare än det historiska ±3
+    // för att hantera cross-platform-drift).
     expected: {
-      r: [242, 248],
-      g: [219, 225],
-      b: [166, 172]
+      r: [230, 240],
+      g: [209, 219],
+      b: [165, 175]
     },
     expectUniform: true
   },

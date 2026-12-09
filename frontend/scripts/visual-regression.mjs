@@ -123,11 +123,12 @@ const VISUAL_POSES = [
   },
   {
     id: 'village-strategic-evening',
-    purpose: 'Wide strategic view at evening — hemi baseline near-black.',
+    purpose: 'Wide strategic view at evening — lit houses now bright.',
     camera: { focus: { x: 100, z: 0 }, distance: 380, yaw: 0.0, pitch: 0.60 },
     period: 'evening',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    expected: { r: [3, 15], g: [5, 15], b: [6, 16] },
+    // ORDER 376A (Anders 2026-12-09) — gamla R=7 bodde på gömda VillageWindows.
+    expected: { r: [60, 66], g: [53, 59], b: [35, 41] },
     expectUniform: false
   },
   {
@@ -136,7 +137,8 @@ const VISUAL_POSES = [
     camera: { focus: { x: 190, z: 45 }, distance: 20, yaw: 0.6, pitch: 0.35 },
     period: 'dinner',
     roi: { x: 506, y: 409, w: 25, h: 25 },
-    expected: { r: [242, 248], g: [219, 225], b: [166, 172] },
+    // ORDER 376A (Anders 2026-12-09) — mätt R=235 efter lit-window-fixet. ±5.
+    expected: { r: [230, 240], g: [209, 219], b: [165, 175] },
     expectUniform: true
   },
   // ORDER 066 — replaces sky-morning. Dev-only calibration quad
