@@ -1,5 +1,7 @@
 # ORDER 360 — beslutslogg
 
+**Läge:** 2026-12-09 · **RUNDA 3 PÅGÅR** · 360R pushad som första delorder i uppföljande kedjan från `order-360q`. Foodtruckens lager (storpack/småpack, två kvällars hållbarhet, svinn i kronor, stängning med rykteskyrr) byggt — M8 skiljer typerna åt med 20 frön (behov=28 504, over=24 109, under=13 804). 360S (recensioner), 360T (byn som minns i simuleringen) och 360U (harness M1–M9) återstår.
+
 **Läge:** 2026-12-08 · **SLUTLEVERANS 2** · hela runda-2-kedjan (360J → 360Q) pushad · allt som stod som "skjutet" i runda 1 är byggt: priset påverkar gäster, storpack, M8+M9 20 frön (M9 passerar; M8 tie i foodtruck-läge), låst syns + karta + satsningar flyttade + BackToDay, medaljsidans "Till foodtrucken" + lån + lyckohjulet, dra-släpp + förloppstexter + ämnesval + axis-summary, mindre curious-kort + tipset + avgifterna, HistoryScreen med veckans bästa/sämsta, staket-vs-väg (38 fynd rättade), VillageMemoryScreen med alla sex punkter. Typecheck och hela sviten (263 passed) gröna. Se `ORDER_360_SLUTLEVERANS_2.md`.
 
 **Väntar på Anders:** inget just nu — 360A kan återöppnas om lockupet syns igen och dessa steg inte räcker:

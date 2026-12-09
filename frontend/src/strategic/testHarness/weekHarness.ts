@@ -56,6 +56,11 @@ export interface MorningPlan {
   // ORDER 339 — 'booking': baspaketet och fler tills lagret räcker till kvällens bokning (högst STOCK_TO_BOOKING_MAX),
   // som en stark spelare i en större lokal.
   stock?: 'base' | 'none' | 'booking';
+  // ORDER 360R — foodtruckens lager: inköp av småpack och storpack på morgonen.
+  // 'under' köper tre småpack (15 portioner), 'behov' köper två storpack (40 portioner),
+  // 'over' köper fyra storpack (80 portioner), 'none' köper inget. Ingen inverkan när
+  // klassen inte är foodtruck.
+  truckStock?: 'under' | 'behov' | 'over' | 'none';
   // Stäng kvällens service (skala ner, samma som spelarens knapp) och
   // avsluta dagen utan service.
   closeEvening?: boolean;
@@ -279,6 +284,20 @@ export function playMorning(s: SimulationState, plan: MorningPlan): SimulationSt
   if (pkgs && (plan.stock ?? 'base') !== 'none') s = reducer(s, { type: 'BUY_PACKAGE', packageId: pkgs.base.id });
   if (pkgs && plan.stock === 'booking') {
     for (let i = 1; i < STOCK_TO_BOOKING_MAX && coverage(s).covers < bookingFor(s).total; i++) s = reducer(s, { type: 'BUY_PACKAGE', packageId: pkgs.base.id });
+  }
+  // ORDER 360R — foodtruckens lager: BUY_TRUCK_PACK, antal paket per spelartyp.
+  // Taket vid luckan är FOODTRUCK.capPerEvening = 75; fördelning över spelartyperna:
+  //   under = 2 småpack = 10 portioner (vagnen stänger tidigt varje kväll)
+  //   behov = 3 storpack = 60 portioner (nära taket med viss marginal)
+  //   over  = 5 storpack = 100 portioner (svinnet biter — 30+ portioner per kväll)
+  if (!pkgs && s.economy.businessClass === 'foodtruck' && plan.truckStock) {
+    const buys: Record<'none' | 'under' | 'behov' | 'over', Array<'small' | 'large'>> = {
+      none: [],
+      under: ['small', 'small'],
+      behov: ['large', 'large', 'large'],
+      over: ['large', 'large', 'large', 'large', 'large']
+    };
+    for (const pack of buys[plan.truckStock]) s = reducer(s, { type: 'BUY_TRUCK_PACK', pack });
   }
   // ORDER 285 — gårdagens rester: bästa svaret tar vara på dem, det sämsta
   // skickar dem till sopbilen (salvage.ts), som svaren på raketerna.

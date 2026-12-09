@@ -5,6 +5,8 @@ import { playerTruckSpotOf, truckSpotOpen } from '../../sim/districts';
 import { guestMoodValue } from '../../sim/guestMood';
 import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
+import { addTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckPackDetails, type TruckPack } from '../../sim/truckInventory';
+import { spreadWord } from '../../sim/streetWord';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
 import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
@@ -115,7 +117,7 @@ import {
 // during-service into the evening account only.
 import { SERVICE_REPORT_PREP_CARRYOVER } from '../../content/serviceReport';
 import { SERVICE_REPORT_PREP_CARRYOVER_SV } from '../../content/serviceReport.sv';
-import { getLanguage } from '../../content/language';
+import { getLanguage, numberLocale } from '../../content/language';
 import { buyItems, buyPackage, computePlatesRemaining, menuAtServiceStart, recordStockAtOpen, returnItems, settleWaste, stockReadiness, usesPackages } from './stockPackages';
 import { orderFeedLines, orderForGuest, tableOf, tipShare, streamOrderLine } from './guestOrders';
 import { maybeChance, planChance } from '../../sim/serviceChance';
@@ -753,6 +755,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyPackage(state, action.packageId);
     case 'BUY_ITEMS':
       return buyItems(state, action.items, action.discount);
+    case 'BUY_TRUCK_PACK':
+      return buyTruckPack(state, action.pack);
     case 'RETURN_ITEMS':
       return returnItems(state, action.items);
     case 'COMPOSE_MENU':
@@ -958,6 +962,31 @@ function buyStock(
       }
     ];
   }
+  return next;
+}
+
+// ORDER 360R — foodtruckens lager: storpack (20 portioner × 0,85 per portion) eller
+// småpack (5 portioner × fullt pris). Går att köpa bara på morgonen när klassen är
+// foodtruck. Kassan sjunker direkt och partiet läggs till day.truckInventory med
+// inköpsdag och sista kväll (TRUCK_SHELF_EVENINGS, sim/truckInventory.ts).
+function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  const { portions, costSek } = truckPackDetails(pack);
+  if (portions <= 0 || costSek <= 0) return state;
+  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  const nextInv = addTruckLot(inv, pack, state.day.dayNumber);
+  const next: SimulationState = {
+    ...state,
+    day: { ...state.day, truckInventory: nextInv, stockBoughtToday: true }
+  };
+  applyCashDelta(next, -costSek);
+  postLedger(next, {
+    category: 'stock',
+    amount: -costSek,
+    cause: strings.truckStock.ledger(pack === 'large' ? strings.truckStock.largePack : strings.truckStock.smallPack, portions),
+    causeId: `truck-pack-${pack}`
+  });
   return next;
 }
 
@@ -1592,7 +1621,20 @@ function startService(state: SimulationState): SimulationState {
   const endsAt = opened.day.periodStartAt + SERVICE.simMinutes * 60;
   // ORDER 278 — slumpens händelser i kväll (klasser med paket).
   // ORDER 280 — och lagret när dörrarna öppnar (Designs L1).
-  const withChance = usesPackages(paid) ? recordStockAtOpen(planChance(paid, opened.day.doorsOpenAt, endsAt)) : paid;
+  let withChance = usesPackages(paid) ? recordStockAtOpen(planChance(paid, opened.day.doorsOpenAt, endsAt)) : paid;
+  // ORDER 360R — foodtruckens lager vid öppning: nollställ servedTonight och
+  // skriv startPortions. Rensar också klockslaget för "vagnen stängde" från
+  // föregående kväll.
+  if (withChance.economy.businessClass === 'foodtruck' && withChance.day.truckInventory) {
+    withChance = {
+      ...withChance,
+      day: {
+        ...withChance.day,
+        truckInventory: recordTruckStockAtOpen(withChance.day.truckInventory),
+        truckSoldOutAt: null
+      }
+    };
+  }
   const planned = planIncidents(withChance, withChance.day.doorsOpenAt ?? opened.day.doorsOpenAt, endsAt);
   if (!planned.incidents?.enabled) return planned;
   return { ...planned, day: { ...planned.day, scenariosPlanned: 0, scenarioTriggerTimes: [] } };
@@ -2135,6 +2177,31 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       // ORDER 315b — foodtruckens nota är fast (FOODTRUCK.billSek), och varorna
       // en andel av den.
       const truck = draft.economy.businessClass === 'foodtruck';
+      // ORDER 360R — vagnens lager räknas ned per betald gäst. Är lagret tomt stänger
+      // vagnen: ryktet faller (CONSEQUENCES.street.perWrong × 2), klockslaget skrivs,
+      // gästen räknas som walked och går inte att betala.
+      if (truck && draft.day.truckInventory) {
+        const result = takeOneTruckPortion(draft.day.truckInventory);
+        draft.day = { ...draft.day, truckInventory: result.inv };
+        if (!result.taken) {
+          if (!draft.day.truckSoldOutAt) {
+            const clock = formatClock(clockMinutes(draft));
+            draft.day = { ...draft.day, truckSoldOutAt: clock, foodOutClock: draft.day.foodOutClock ?? clock };
+            // ORDER 303 C — ordet på gatan: dubbel dos när vagnen tömts (kvällsstängning,
+            // inte bara ett fel svar). Gäster som kommer senare vänder på grund av det.
+            spreadWord(draft, CONSEQUENCES.street.perWrong * 2);
+            draft.eventStream = [...draft.eventStream, {
+              at: draft.simTime,
+              text: strings.truckStock.tonightOut(clock),
+              category: 'ambient', causeTag: 'stock_out', causeChainId: null,
+              sustainability: 'economic', kind: 'dish_ran_out', scenarioId: null
+            }];
+          }
+          draft.day.soldOutGuests = (draft.day.soldOutGuests ?? 0) + 1;
+          draft.day.walkedCount = (draft.day.walkedCount ?? 0) + 1;
+          return;
+        }
+      }
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
       // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
       if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');
@@ -2145,8 +2212,13 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       // ORDER 319b del 2 — efter ett rätt svar till en nyfiken blir köpet större (sim/curious.ts).
       if (truck && guest.fromCurious) rev *= 1 + (guest.billBonus ?? 0);
       if (truck) {
-        // ORDER 350C2 — menyraderna påverkar också råvarukostnaden.
-        ingredientCostSek = rev * FOODTRUCK.goodsShare * menuRowsCostFactor(draft, 'vagnen');
+        // ORDER 360R — när vagnens lager är aktivt är råvaran redan betald vid inköpet;
+        // den fasta goodsShare-andelen hoppas över så att dyrare storpack-inköp syns i kassan
+        // i stället för dubbelräknas per gäst.
+        if (!draft.day.truckInventory) {
+          // ORDER 350C2 — menyraderna påverkar också råvarukostnaden (legacy-utan-lager).
+          ingredientCostSek = rev * FOODTRUCK.goodsShare * menuRowsCostFactor(draft, 'vagnen');
+        }
         // ORDER 315b — kvällens gäster i foodtrucken är de som handlat vid
         // luckan (som gästerna vid borden i vinbaren: byn, bandet och
         // kvällens tal), och en nöjd gäst räknas i byns placering.
@@ -2412,6 +2484,26 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       const closingCredit = closeIncidents(next);
       // ORDER 280 — sopbilen kommer när servicen stänger (Designs S1).
       settleWaste(next);
+      // ORDER 360R — foodtruckens svinn vid stängning: partier vars sista kväll
+      // har passerat går till sopbilen (värdet skrivs i kassaboken och eventet i
+      // strömmen), resten står kvar till nästa dag.
+      if (next.economy.businessClass === 'foodtruck' && next.day.truckInventory) {
+        const settled = settleTruckWaste(next.day.truckInventory, next.day.dayNumber);
+        next.day = { ...next.day, truckInventory: settled.inv };
+        next.lastTruckWaste = settled.waste;
+        if (settled.waste.wastedSek > 0) {
+          applyCashCost(next, settled.waste.wastedSek);
+          postLedger(next, { category: 'waste', amount: -settled.waste.wastedSek, cause: strings.waste.ledger, causeId: 'truck-waste' });
+          const m = next.eveningAccount?.metrics;
+          if (m) next.eveningAccount = { ...next.eveningAccount!, metrics: { ...m, cost: m.cost + settled.waste.wastedSek, result: m.result - settled.waste.wastedSek } };
+          next.eventStream = [...next.eventStream, {
+            at: next.simTime,
+            text: strings.truckStock.wasteLine(settled.waste.wastedPortions, strings.service.meters.sek(settled.waste.wastedSek.toLocaleString(numberLocale()))),
+            category: 'ambient', causeTag: 'stock_out', causeChainId: null,
+            sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
+          }];
+        }
+      }
       // ORDER 289 — kvällens första skärm: sopbilen när den kom, annars
       // kvällens resultat.
       // ORDER 290 — kvällskassan vid stängning och överföringen till

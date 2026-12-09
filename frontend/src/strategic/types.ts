@@ -1032,6 +1032,11 @@ export interface DayState {
   portionsServed?: number;
   bottleGlassesPoured?: number;
   stockBoughtToday?: boolean;
+  // ORDER 360R — foodtruckens lager (portioner i partier med inköpsdag och sista kväll;
+  // sim/truckInventory.ts). Används bara när economy.businessClass === 'foodtruck'.
+  truckInventory?: import('../sim/truckInventory').TruckInventory;
+  // ORDER 360R — klockslaget när vagnens lager tog slut och ryktet föll (till bokslutet).
+  truckSoldOutAt?: string | null;
   // ORDER 318 — dagens inköp per vara: portioner per rätt, glas per dryck
   // (morgonens Inköp i dag; det som står i lager sedan förut räknas inte).
   boughtToday?: Record<string, number>;
@@ -1743,6 +1748,8 @@ export interface SimulationState {
   // dagen då den öppna flaskan av varje dryck öppnades (sim/shelfLife.ts).
   dishLots?: import('../sim/shelfLife').DishLots;
   openBottles?: import('../sim/shelfLife').OpenBottles;
+  /** ORDER 360R — senaste kvällens avräkning av foodtruck-svinnet, till bokslutet. */
+  lastTruckWaste?: import('../sim/truckInventory').TruckWasteSettlement | null;
   // ORDER 285 — gårdagens rester: osålda portioner av en rätt som lagts
   // undan i kylrummet. En fråga på morgonen om hur råvaran tas tillvara
   // avgör om de går att sälja i dag eller går till sopbilen (salvage.ts).
@@ -2121,6 +2128,9 @@ export type SimAction =
   | { type: 'BUY_PACKAGE'; packageId: string }
   // ORDER 277 — morgonens inköpslista: portioner per rätt och dryck.
   | { type: 'BUY_ITEMS'; items: Record<string, number>; discount?: number }
+  // ORDER 360R — storpack/småpack för foodtrucken (portioner till luckan).
+  // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
+  | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
   // ORDER 280 — ångra ett inköp på morgonen: inköpspriset tillbaka.
   | { type: 'RETURN_ITEMS'; items: Record<string, number> }
   // ORDER 280 — Back your knowledge: spelaren startar själv en raket.

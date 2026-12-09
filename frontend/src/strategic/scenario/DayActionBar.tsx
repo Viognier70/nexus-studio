@@ -49,6 +49,7 @@ import { NxButton, NxLabel } from '../ui/system/components';
 import { NxIcon, ACTIVITY_ICON, PAVILION_ICON } from '../ui/screens/icons';
 import { useMentor } from '../ui/screens/mentor';
 import { TruckSpotPicker } from '../business/TruckSpotPicker';
+import { TruckInventoryPrep } from '../business/TruckInventoryPrep';
 import { PremisesMove } from '../business/PremisesMove';
 import '../ui/screens/screens.css';
 import { useOpenGuard } from '../ui/OpenGuard';
@@ -354,6 +355,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
                       {truckOf(sim).weather === 'rain' ? ` ${tt(lang, 'truck.forecastRain')}` : ''}
                     </p>
                   )}
+                  {/* ORDER 360R — storpack/småpack för luckan, med lagret i dag. */}
+                  <TruckInventoryPrep />
                 </div>
               ) : <MorningMenuPanel />}
               {/* ORDER 341 C — flytta krogen till en annan lokal (samma lokalval som vid övertagandet). */}

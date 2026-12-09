@@ -3248,6 +3248,58 @@ export const TABLE = {
     less: { sv: (name: string) => `Ett parti färre ${name}`, en: (name: string) => `One batch fewer: ${name}` },
     more: { sv: (name: string) => `Ett parti till ${name}`, en: (name: string) => `One more batch: ${name}` }
   },
+  // ORDER 360R — foodtruckens lager: storpack/småpack, lagret under servicen,
+  // vagnen som stänger när varorna tar slut, och svinnet i bokslutet.
+  truckStock: {
+    heading: { sv: 'Vagnens lager', en: "Truck stock" },
+    intro: {
+      sv: 'Köp portioner i storpack (20 st, 15 % rabatt) eller småpack (5 st, fullt pris). Färsk mat håller två kvällar. Tar varorna slut stänger vagnen, och ryktet sjunker för gästerna som kommer senare.',
+      en: 'Buy portions in large packs (20, 15% discount) or small packs (5, full price). Fresh food keeps two evenings. If you run out, the cart closes and the reputation drops for guests who turn up later.'
+    },
+    smallPack: { sv: 'småpack', en: 'small pack' },
+    largePack: { sv: 'storpack', en: 'large pack' },
+    buyLarge: {
+      sv: (portions: number, kr: string) => `+ ${portions} portioner i storpack · ${kr}`,
+      en: (portions: number, kr: string) => `+ ${portions} portions in a large pack · ${kr}`
+    },
+    buySmall: {
+      sv: (portions: number, kr: string) => `+ ${portions} portioner i småpack · ${kr}`,
+      en: (portions: number, kr: string) => `+ ${portions} portions in a small pack · ${kr}`
+    },
+    inStock: {
+      sv: (portions: number) => `I lager: ${portions} ${pl(portions, 'portion', 'portioner')}`,
+      en: (portions: number) => `In stock: ${portions} ${pl(portions, 'portion', 'portions')}`
+    },
+    freshStale: {
+      sv: (fresh: number, stale: number) => `Färsk: ${fresh} · går ut i kväll: ${stale}`,
+      en: (fresh: number, stale: number) => `Fresh: ${fresh} · expires tonight: ${stale}`
+    },
+    emptyPrep: {
+      sv: 'Inget i lager. Vagnen kan inte öppna.',
+      en: 'Nothing in stock. The cart cannot open.'
+    },
+    ledger: {
+      sv: (pack: string, portions: number) => `Vagnens lager: ${pack}, ${portions} portioner`,
+      en: (pack: string, portions: number) => `Truck stock: ${pack}, ${portions} portions`
+    },
+    tonightOut: {
+      sv: (clock: string) => `Varorna tog slut ${clock} — vagnen stänger. Gäster som kommer senare vänder.`,
+      en: (clock: string) => `Sold out at ${clock} — the cart closes. Guests who come later turn away.`
+    },
+    wasteLine: {
+      sv: (portions: number, kr: string) => `Svinn efter kvällen: ${portions} ${pl(portions, 'portion', 'portioner')} (${kr}).`,
+      en: (portions: number, kr: string) => `Waste after the evening: ${portions} ${pl(portions, 'portion', 'portions')} (${kr}).`
+    },
+    carryLine: {
+      sv: (portions: number) => `Kvar till i morgon: ${portions} ${pl(portions, 'portion', 'portioner')}.`,
+      en: (portions: number) => `Carry to tomorrow: ${portions} ${pl(portions, 'portion', 'portions')}.`
+    },
+    needNowLabel: { sv: 'I lager nu', en: 'In stock now' },
+    openDoors: { sv: (hhmm: string) => `Öppna luckan ${hhmm}`, en: (hhmm: string) => `Open the hatch ${hhmm}` },
+    notEnough: { sv: 'Kassan räcker inte till paketet.', en: 'The till cannot cover that pack.' },
+    hudLabel: { sv: 'Lagret', en: 'Stock' },
+    hudOut: { sv: 'Vagnen stängd', en: 'Cart closed' }
+  },
   stockL1: {
     kitchen: { sv: 'Lagret · kök', en: 'Stock · kitchen' },
     bar: { sv: 'Lagret · bar', en: 'Stock · bar' },

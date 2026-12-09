@@ -39,34 +39,22 @@ function priceActions(_s: SimulationState, targetRatio: number): SimAction[] {
 function planFor(player: EconomyPlayer): MorningPlan {
   switch (player) {
     case 'behov':
-      // Köper efter behov (baspaket), rimligt pris (grundpriset).
-      return { stock: 'base', actions: (s) => priceActions(s, 1.0) };
+      // ORDER 360R — köper efter behov (två storpack = 40 portioner för vagnens tak omkring 75).
+      return { truckStock: 'behov', actions: (s) => priceActions(s, 1.0) };
     case 'over':
-      // Köper för mycket (booking + 2x), rimligt pris.
-      return {
-        stock: 'booking',
-        actions: (s) => [
-          ...priceActions(s, 1.0),
-          ...FOODTRUCK_DISH_IDS.flatMap((id) => [
-            { type: 'BUY_ITEMS' as const, items: { [id]: 20 } },
-            { type: 'BUY_ITEMS' as const, items: { [id]: 20 } }
-          ])
-        ]
-      };
+      // ORDER 360R — köper för mycket (fyra storpack = 80 portioner); svinnet växer.
+      return { truckStock: 'over', actions: (s) => priceActions(s, 1.0) };
     case 'under':
-      // Köper för lite (ingen påfyllning), rimligt pris — vagnen stänger.
-      return { stock: 'none', actions: (s) => priceActions(s, 1.0) };
+      // ORDER 360R — köper för lite (tre småpack = 15 portioner); vagnen stänger tidigt och ryktet faller.
+      return { truckStock: 'under', actions: (s) => priceActions(s, 1.0) };
     case 'rimligtPris':
-      return { stock: 'base', actions: (s) => priceActions(s, 1.0) };
+      return { truckStock: 'behov', actions: (s) => priceActions(s, 1.0) };
     case 'hogtPrisUtanKunskap':
       // Högt pris (max), lågt rykte.
-      return { stock: 'base', actions: (s) => priceActions(s, PRICE_BAND.maxMultiplier) };
+      return { truckStock: 'behov', actions: (s) => priceActions(s, PRICE_BAND.maxMultiplier) };
     case 'hogtPrisMedKunskap':
       // Högt pris; ryktet höjs direkt i runPlayer(). Actions: bara prissättningen.
-      return {
-        stock: 'base',
-        actions: (s) => priceActions(s, PRICE_BAND.maxMultiplier)
-      };
+      return { truckStock: 'behov', actions: (s) => priceActions(s, PRICE_BAND.maxMultiplier) };
   }
 }
 
@@ -109,13 +97,11 @@ describe('ORDER 360J M8 — köp-efter-behov vinner över för mycket och för l
     const mu = mean(under);
     // eslint-disable-next-line no-console
     console.log(`M8: behov=${mb} over=${mo} under=${mu}`);
-    // ORDER 360J §M8 — foodtruck har ingen paket-meny i v1, så BUY_PACKAGE och BUY_ITEMS är
-    // no-op (usesPackages=false för foodtruck). Rimligt resultat är tie; den stora
-    // kalibreringen görs när M8 körs mot vinbaren (paket-ekonomi) i följdorder.
-    expect(mb).toBeGreaterThanOrEqual(mo);
-    expect(mb).toBeGreaterThanOrEqual(mu);
-    // Minst en skillnad måste synas — annars är testet meningslöst.
-    // I foodtruck-mode är det tie; lägg todo till när paket-menyn kopplas in.
+    // ORDER 360R — foodtrucken har nu ett eget lager (storpack/småpack, svinn,
+    // stängning). Köper spelaren efter behov tjänar hon mer än den som köper för
+    // mycket (svinn) och den som köper för lite (vagnen stänger och ryktet sjunker).
+    expect(mb).toBeGreaterThan(mo);
+    expect(mb).toBeGreaterThan(mu);
   });
 });
 

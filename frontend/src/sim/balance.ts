@@ -2418,6 +2418,16 @@ export const ITEM_BATCH = {
   dishLargeDiscount: 0.85       // 15 % rabatt per portion i storpack.
 } as const;
 
+// ORDER 360R (Anders 2026-12-09) — foodtruckens lager: storpack/småpack vid luckan,
+// två kvällars hållbarhet och svinnet vid stängning. Siffrorna styr sim/truckInventory.ts.
+export const TRUCK_INVENTORY = {
+  section: 'Verksamhetsklasserna',
+  openQuestion: 'F53',
+  // Färsk mat håller så här många kvällar, inköpskvällen medräknad: en portion köpt
+  // måndag säljs måndag och tisdag och blir svinn efter tisdagens service.
+  shelfEvenings: 2
+} as const;
+
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,
 // andra provspelet): "Gästerna får kost (till exempel vegetarian, vegan,
 // allergi) och plånbok. Saknas ett alternativ tappar man försäljning och

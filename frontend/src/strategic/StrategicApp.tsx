@@ -7,6 +7,7 @@ import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
 import { ServiceTabs } from './ui/service/ServiceTabs';
 import { TillBar } from './ui/service/TillBar';
+import { TruckStockHud } from './ui/service/TruckStockHud';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BusinessProvider } from './business/BusinessContext';
 import { NameEntryOverlay } from './business/NameEntryOverlay';
@@ -380,6 +381,8 @@ function StrategicShell() {
         {/* ORDER 299b — Stämningen i rummet till höger om kassan (Designs D1 §5);
             bredvid kolumnen, så att bandet under klockan och kassan inte blir bredare. */}
         <MoodMeter />
+        {/* ORDER 360R — foodtruckens lager vid luckan under servicen. */}
+        <TruckStockHud />
       </div>
       {/* ORDER 288 — fyra nivåer med egna knappar och tangenter (byn och
           tillbaka med V som i ORDER 290), och byns aviseringar. */}
