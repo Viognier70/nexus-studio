@@ -1587,6 +1587,29 @@ export const TABLE = {
       },
       noneYet: { sv: 'Inga kvällar har gått än.', en: 'No evenings have passed yet.' },
       close: { sv: 'Stäng', en: 'Close' }
+    },
+    // ORDER 360S — lokaltidningen (inkorgen): gamla recensioner samlas, spelaren
+    // öppnar själv; knappen "lyser" tills inkorgen öppnas.
+    reviews: {
+      kicker: { sv: 'Lokaltidningen', en: 'The local paper' },
+      heading: { sv: 'Vad byn säger', en: 'What the village is saying' },
+      menuItem: { sv: 'Lokaltidningen', en: 'The local paper' },
+      buttonLabel: { sv: 'Öppna lokaltidningen', en: 'Open the local paper' },
+      newBadge: {
+        sv: (n: number) => n === 1 ? 'Nytt' : `${n} nya`,
+        en: (n: number) => n === 1 ? 'New' : `${n} new`
+      },
+      noneYet: { sv: 'Ingen kväll har recenserats än.', en: 'No evening has been reviewed yet.' },
+      weekdayLabel: {
+        sv: (weekday: string, week: number, season: number) => `${weekday} · vecka ${week}${season > 1 ? ` · säsong ${season}` : ''}`,
+        en: (weekday: string, week: number, season: number) => `${weekday} · week ${week}${season > 1 ? ` · season ${season}` : ''}`
+      },
+      change: {
+        sv: (n: number) => n > 0 ? `Ryktet +${n}` : n < 0 ? `Ryktet −${-n}` : 'Ryktet står',
+        en: (n: number) => n > 0 ? `Reputation +${n}` : n < 0 ? `Reputation −${-n}` : 'Reputation steady'
+      },
+      quiet: { sv: 'En lugn kväll.', en: 'A quiet evening.' },
+      close: { sv: 'Stäng', en: 'Close' }
     }
   },
   // ORDER 265 (Nexus v1 etapp 3) — ekonomin och banken.

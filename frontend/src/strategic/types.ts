@@ -1800,6 +1800,13 @@ export interface SimulationState {
   teamChangedDay?: number;
   // ORDER 296c — stjärnan (balance.ts STAR): hålls den, och veckorna i rad på nivån.
   star?: { held: boolean; weeksQualified: number; earnedWeek: number | null; lostWeek: number | null };
+  // ORDER 360S — lokaltidningen (inkorgen): gamla morgon-recensioner sparas här
+  // och spelaren öppnar dem själv. `unread` räknas upp varje gång en ny recension
+  // läggs till, nollställs när inkorgen öppnas (MARK_REVIEWS_READ).
+  reviewInbox?: {
+    entries: Array<import('../sim/morningReview').MorningReview>;
+    unread: number;
+  };
   // ORDER 288 — konkurrensen i byn: rivalerna (rykte och vem som styr dem).
   // Saknas i äldre sparfiler; sim/village.ts villageOf ger startläget.
   competition?: import('../sim/village').VillageState;
@@ -2131,6 +2138,8 @@ export type SimAction =
   // ORDER 360R — storpack/småpack för foodtrucken (portioner till luckan).
   // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
   | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
+  // ORDER 360S — spelaren öppnar lokaltidningen och alla nya recensioner räknas som lästa.
+  | { type: 'MARK_REVIEWS_READ' }
   // ORDER 280 — ångra ett inköp på morgonen: inköpspriset tillbaka.
   | { type: 'RETURN_ITEMS'; items: Record<string, number> }
   // ORDER 280 — Back your knowledge: spelaren startar själv en raket.

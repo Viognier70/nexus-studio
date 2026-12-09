@@ -18,7 +18,7 @@
 // ORDER 309c — under stapeln står båda ändringarna, konceptets och krogens
 // ("Ryktet som bistro +3 · Krogens rykte +1"); utan koncept bara krogens.
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import './foljder.css';
 import { ArrowDown, ArrowUp, ArrowRight } from 'lucide-react';
 import { strings } from '../../content/strings';
@@ -117,6 +117,16 @@ export function MorningReviewCard({ onOpenBuy }: { onOpenBuy?: () => void }) {
   const reduced = usePrefersReducedMotion();
   const staffName = useStaffName();
   const day = review?.dayNumber ?? null;
+  // ORDER 360S — kortet öppnas inte av sig själv. Spelaren öppnar lokaltidningen
+  // (reopen-raden eller TopRightMenu-knappen) för att läsa; en ny kväll stänger
+  // kortet direkt och knappen "lyser" i stället (reviewInbox.unread).
+  const lastReadyDay = useRef<number | null>(null);
+  useEffect(() => {
+    if (day !== null && lastReadyDay.current !== day) {
+      lastReadyDay.current = day;
+      setClosed(day);
+    }
+  }, [day]);
   const open = !!review && closed !== day;
   // Kortet kommer REVIEW_CARD.motion.inMs efter morgonen.
   const [shownDay, setShownDay] = useState<number | null>(null);

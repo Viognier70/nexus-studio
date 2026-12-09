@@ -757,6 +757,10 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyItems(state, action.items, action.discount);
     case 'BUY_TRUCK_PACK':
       return buyTruckPack(state, action.pack);
+    case 'MARK_REVIEWS_READ':
+      return state.reviewInbox
+        ? { ...state, reviewInbox: { ...state.reviewInbox, unread: 0 } }
+        : state;
     case 'RETURN_ITEMS':
       return returnItems(state, action.items);
     case 'COMPOSE_MENU':
@@ -2725,7 +2729,17 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // ORDER 303 E — natten: orken vilar upp sig, trivseln följer dricksen och kurserna.
       nextForDay.staff = staffNight(state, nextForDay);
       // ORDER 303 C — Recensioner i morse: gårdagens kväll och nattens ändring.
-      nextForDay.day = { ...nextForDay.day, morningReview: buildMorningReview(state, nextForDay) };
+      const freshReview = buildMorningReview(state, nextForDay);
+      nextForDay.day = { ...nextForDay.day, morningReview: freshReview };
+      // ORDER 360S — lokaltidningen samlar gårdagens recension; inkorgen räknas som
+      // ny (unread + 1) så att knappen "lyser" tills spelaren öppnar den.
+      if (freshReview) {
+        const inbox = nextForDay.reviewInbox ?? { entries: [], unread: 0 };
+        const already = inbox.entries.some((e) => e.dayNumber === freshReview.dayNumber);
+        nextForDay.reviewInbox = already
+          ? inbox
+          : { entries: [...inbox.entries, freshReview], unread: inbox.unread + 1 };
+      }
       // ORDER 315b del 2 — gårdagens nivå till morgonens bricka (D7).
       nextForDay.day = { ...nextForDay.day, conceptYesterday: conceptTonight(state) };
       // ORDER 265 — v1-lånets ränta varje dygn, och veckoavräkningen när
