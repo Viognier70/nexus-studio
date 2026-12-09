@@ -7,6 +7,8 @@ import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
 import { addTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckPackDetails, type TruckPack } from '../../sim/truckInventory';
 import { spreadWord } from '../../sim/streetWord';
+import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/villageMemoryLive';
+import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
 import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
@@ -973,6 +975,53 @@ function buyStock(
 // småpack (5 portioner × fullt pris). Går att köpa bara på morgonen när klassen är
 // foodtruck. Kassan sjunker direkt och partiet läggs till day.truckInventory med
 // inköpsdag och sista kväll (TRUCK_SHELF_EVENINGS, sim/truckInventory.ts).
+// ORDER 360T — byn som minns, sim-effekterna. Körs vid dygnsrollovern (ny morgon).
+// Två händelser kan fyras: inspektören (en gång i veckan, sannolikheten
+// `inspectorRiskPerWeek`) och Åsa-vändpunkter (varje nytt moment en gång).
+function applyVillageMemoryOnMorning(draft: SimulationState): void {
+  const cal = calendarFor(draft.day.dayNumber);
+  // §4 Inspektören: kommer bara en gång i veckan (måndag), med dragningen i villageMemoryLive.
+  if (cal.weekday === 'mon' && draft.lastInspectorWeek !== cal.absoluteWeek) {
+    const ev = inspectorEvent(draft);
+    if (ev) {
+      draft.lastInspectorWeek = cal.absoluteWeek;
+      draft.reputation = Math.max(0, draft.reputation - ev.reputationHit / 100);
+      draft.eventStream = [...draft.eventStream, {
+        at: draft.simTime,
+        text: ev.outcome === 'pass'
+          ? strings.villageMemory.inspector.pass(ev.reputationHit)
+          : strings.villageMemory.inspector.fail(ev.reputationHit),
+        category: 'ambient', causeTag: 'reviewer', causeChainId: null,
+        sustainability: 'social', kind: 'inspection', scenarioId: null
+      }];
+    }
+  }
+  // §6 Åsa: nya vändpunkter. En rad per moment, bara första gången.
+  const shown = draft.shownAsaMoments ?? [];
+  const fresh = newAsaMoments(draft, shown);
+  if (fresh.length > 0) {
+    draft.shownAsaMoments = [...shown, ...fresh];
+    for (const m of fresh) {
+      draft.eventStream = [...draft.eventStream, {
+        at: draft.simTime,
+        text: strings.villageMemory.asaMoment[m],
+        category: 'positive', causeTag: null, causeChainId: null,
+        sustainability: 'social', kind: 'asa_turning_point', scenarioId: null
+      }];
+    }
+  }
+  // §5 Signaturrätten: en rad i strömmen första gången den låses upp.
+  if (hasSignatureDish(draft) && !draft.signatureDishNoticed) {
+    draft.signatureDishNoticed = true;
+    draft.eventStream = [...draft.eventStream, {
+      at: draft.simTime,
+      text: strings.villageMemory.signature.unlocked,
+      category: 'positive', causeTag: null, causeChainId: null,
+      sustainability: 'social', kind: 'signature_dish_unlocked', scenarioId: null
+    }];
+  }
+}
+
 function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState {
   if (state.day.period !== 'morning') return state;
   if (state.economy.businessClass !== 'foodtruck') return state;
@@ -2215,6 +2264,8 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       if (truck) rev *= foodtruckPriceFactor(draft);
       // ORDER 319b del 2 — efter ett rätt svar till en nyfiken blir köpet större (sim/curious.ts).
       if (truck && guest.fromCurious) rev *= 1 + (guest.billBonus ?? 0);
+      // ORDER 360T §5 — signaturrätten höjer notan ett steg när spelaren har låst upp den.
+      if (truck) rev *= signatureBillFactor(draft);
       if (truck) {
         // ORDER 360R — när vagnens lager är aktivt är råvaran redan betald vid inköpet;
         // den fasta goodsShare-andelen hoppas över så att dyrare storpack-inköp syns i kassan
@@ -2740,6 +2791,9 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           ? inbox
           : { entries: [...inbox.entries, freshReview], unread: inbox.unread + 1 };
       }
+      // ORDER 360T — byn som minns, sim-effekterna: inspektören en gång i veckan,
+      // Åsas vändpunkter som nya händelser i strömmen.
+      applyVillageMemoryOnMorning(nextForDay);
       // ORDER 315b del 2 — gårdagens nivå till morgonens bricka (D7).
       nextForDay.day = { ...nextForDay.day, conceptYesterday: conceptTonight(state) };
       // ORDER 265 — v1-lånets ränta varje dygn, och veckoavräkningen när

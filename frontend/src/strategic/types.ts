@@ -1807,6 +1807,14 @@ export interface SimulationState {
     entries: Array<import('../sim/morningReview').MorningReview>;
     unread: number;
   };
+  // ORDER 360T — Åsas vändpunkter som redan visats för spelaren (så att varje moment
+  // bara kommer upp en gång). Fylls på i reducer.ts vid dygnsrollovern.
+  shownAsaMoments?: Array<import('./village/villageMemory').AsaMomentId>;
+  // ORDER 360T — senaste veckan då inspektören dök upp (så att han inte kommer två
+  // gånger samma vecka).
+  lastInspectorWeek?: number;
+  // ORDER 360T — signaturrättens meddelande är redan visat (en gång per spel).
+  signatureDishNoticed?: boolean;
   // ORDER 288 — konkurrensen i byn: rivalerna (rykte och vem som styr dem).
   // Saknas i äldre sparfiler; sim/village.ts villageOf ger startläget.
   competition?: import('../sim/village').VillageState;

@@ -3271,6 +3271,46 @@ export const TABLE = {
     less: { sv: (name: string) => `Ett parti färre ${name}`, en: (name: string) => `One batch fewer: ${name}` },
     more: { sv: (name: string) => `Ett parti till ${name}`, en: (name: string) => `One more batch: ${name}` }
   },
+  // ORDER 360T — "Byn som minns" i simuleringen: händelser som inspektören,
+  // signaturrätten och Åsas vändpunkter, som läggs i strömmen när de dyker upp.
+  villageMemory: {
+    inspector: {
+      pass: {
+        sv: (n: number) => `Livsmedelsinspektören kom på besök. Inget allvarligt men ryktet rör sig ${n > 0 ? `−${n}` : '±0'}.`,
+        en: (n: number) => `The food inspector dropped by. Nothing serious, but reputation moves ${n > 0 ? `−${n}` : '±0'}.`
+      },
+      fail: {
+        sv: (n: number) => `Livsmedelsinspektören kom och såg veckans slarv. Ryktet sjunker ${n}.`,
+        en: (n: number) => `The food inspector arrived and saw the week's shortcuts. Reputation drops ${n}.`
+      }
+    },
+    signature: {
+      unlocked: {
+        sv: 'Signaturrätten är upplåst. Gästerna betalar lite mer för den när den står på menyn.',
+        en: 'The signature dish is unlocked. Guests pay a bit more for it when it is on the menu.'
+      }
+    },
+    // Åsa-vändpunkter som läggs i strömmen första gången de dyker upp. Texterna
+    // går i första person (Åsa som avsändare).
+    asaMoment: {
+      firstProfit: {
+        sv: 'Åsa säger: Första gången du gick plus. Det var kvällen jag väntade på.',
+        en: "Åsa says: First time you ran a profit. That was the evening I was waiting for."
+      },
+      firstLoss: {
+        sv: 'Åsa säger: Första förlusten. Alla har sin. Vi lär av den.',
+        en: "Åsa says: First loss. Everyone has one. We learn from it."
+      },
+      newMedal: {
+        sv: 'Åsa säger: Ny medalj. Byn börjar läsa dig annorlunda.',
+        en: "Åsa says: A new medal. The village is starting to read you differently."
+      },
+      newPremises: {
+        sv: 'Åsa säger: Du har tagit nästa steg. Min plats är på Campus — ring om det går illa.',
+        en: "Åsa says: You've taken the next step. I'm at Campus — call if things go badly."
+      }
+    }
+  },
   // ORDER 360R — foodtruckens lager: storpack/småpack, lagret under servicen,
   // vagnen som stänger när varorna tar slut, och svinnet i bokslutet.
   truckStock: {

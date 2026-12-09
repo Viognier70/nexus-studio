@@ -1429,6 +1429,7 @@ export const TRUCK_CUISINES = {
 export type TruckCuisineId = (typeof TRUCK_CUISINES.list)[number]['id'];
 
 // ORDER 360Q (Anders 2026-12-08) — byn som minns: tröskeltal för strategic/village/villageMemory.ts.
+// ORDER 360T (Anders 2026-12-09) — nu också sim-effekterna.
 export const VILLAGE_MEMORY = {
   section: 'Verksamhetsklasserna',
   staffLearnThreshold: 5,
@@ -1439,7 +1440,17 @@ export const VILLAGE_MEMORY = {
   inspectorMissingMedalBump: 0.1,
   inspectorRiskCap: 0.7,
   upcomingWeeksAhead: 3,
-  asaMedalThreshold: 2
+  asaMedalThreshold: 2,
+  // ORDER 360T — sim-effekterna.
+  // Inspektörens ryktespåverkan när han kommer: grundstraff gånger antalet slarviga veckosvar
+  // (fel svar i servicen under föregående vecka). Högst inspectorWorstReputationHit.
+  inspectorReputationHit: 3,
+  inspectorWorstReputationHit: 10,
+  // Antal fel svar som räknas ett steg i inspektörens straff: hit ≈ base × (1 + wrongs / wrongsPerStep).
+  inspectorWrongsPerStep: 3,
+  // Signaturrätten ger ett kortare, dyrare pass: nota × signatureBillFactor per gäst
+  // när hasSignatureDish(state) är sann, och bara den som vinnklasserna låser upp.
+  signatureBillFactor: 1.1
 } as const;
 
 // ORDER 360L §2 (Anders 2026-12-08) — lån vid foodtruck-start efter inträdesprovet.
