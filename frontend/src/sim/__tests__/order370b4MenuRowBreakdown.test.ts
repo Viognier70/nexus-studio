@@ -26,8 +26,7 @@ describe('ORDER 370B.4 — menuRowBreakdown vid vagnen', () => {
     const base = seedWithMedals(1);
     const s: SimulationState = {
       ...base,
-      day: { ...base.day, billsTonight: 34 },
-      serviceRevenueToday: { lunch: 0, dinner: 3.4 } // 3 400 kr dinner
+      day: { ...base.day, billsTonight: 34, tillAtClose: 3400 }
     };
     const rows = menuRowBreakdown(s, 'vagnen');
     expect(rows.length).toBeGreaterThan(0);
@@ -45,8 +44,7 @@ describe('ORDER 370B.4 — menuRowBreakdown vid vagnen', () => {
     const base = seedWithMedals(1);
     const s: SimulationState = {
       ...base,
-      day: { ...base.day, billsTonight: 100 },
-      serviceRevenueToday: { lunch: 0, dinner: 10.0 } // 10 000 kr, avgBill = 100
+      day: { ...base.day, billsTonight: 100, tillAtClose: 10000 } // 10 000 kr, avgBill = 100
     };
     const rows = menuRowBreakdown(s, 'vagnen');
     const surdeg = rows.find((r) => r.id === 'vagnen-surdeg');
