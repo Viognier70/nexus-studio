@@ -61,13 +61,36 @@ export function MenuPickerScreen({ onDone }: { onDone: () => void }) {
     return tbl[g] ?? g;
   };
 
+  // ORDER 377.3 (Anders 2026-12-09, D13b §6) — vagnen är en svart tavla i trä, vinbaren är ett
+  // menykort på papper. Tonen är desamma som D8-paletten (mässing #b98a3c och papper #f5ead5).
+  const isVagn = kind === 'vagnen';
+  const boardStyle: React.CSSProperties = isVagn
+    ? {
+        background: 'radial-gradient(ellipse at top, #223 0%, #0d1620 70%)',
+        border: '8px solid #6b4a32',
+        borderRadius: 8,
+        boxShadow: '0 6px 20px rgba(0,0,0,.4) inset, 0 4px 12px rgba(0,0,0,.4)',
+        padding: 24,
+        color: '#efe9dd'
+      }
+    : {
+        background: 'linear-gradient(180deg, #f5ead5 0%, #eadcbf 100%)',
+        border: '1px solid rgba(110,80,40,.3)',
+        borderRadius: 6,
+        boxShadow: '0 4px 10px rgba(0,0,0,.25)',
+        padding: 24,
+        color: '#2a2016'
+      };
+
   return (
-    <div className="nx nx-screen nx-menu-picker" role="dialog" aria-modal="true" data-testid="screen-menu-picker" style={{ padding: 20 }}>
+    <div className="nx nx-screen nx-menu-picker" role="dialog" aria-modal="true" data-testid="screen-menu-picker" data-kind={kind} style={{ padding: 20 }}>
       <header style={{ marginBottom: 16 }}>
         <h1>{heading}</h1>
         <p className="nx-body">{lead}</p>
         <p className="nx-small nx-accent-text" data-testid="menu-picker-slots">{t.slotCount(chosen.length, slots)}</p>
       </header>
+
+      <div data-testid="menu-board" data-board={isVagn ? 'chalk' : 'paper'} style={boardStyle}>
 
       <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         {rows.map((row) => {
@@ -119,6 +142,7 @@ export function MenuPickerScreen({ onDone }: { onDone: () => void }) {
       </ul>
 
       {chosen.length >= slots && <p className="nx-small nx-muted" style={{ marginTop: 12 }}>{t.tooMany}</p>}
+      </div>
 
       <footer style={{ marginTop: 20 }}>
         <button type="button" className="nx-button" onClick={onDone} data-testid="menu-picker-close">{t.close}</button>

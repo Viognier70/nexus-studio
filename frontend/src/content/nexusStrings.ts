@@ -1223,7 +1223,10 @@ export const TABLE = {
       hintMulti: { sv: 'Välj alla bilder som stämmer.', en: 'Pick all images that match.' },
       correctBadge: { sv: 'Rätt', en: 'Correct' },
       wrongBadge: { sv: 'Fel', en: 'Wrong' },
-      missedBadge: { sv: 'Borde ha valts', en: 'Should have been picked' }
+      // D13b §4 (Anders 2026-12-08): "det som borde ha valts får en streckad grön kant med
+      // 'Hörde också dit', eller 'Det rätta glaset' när frågan har ett svar."
+      missedSingleBadge: { sv: 'Det rätta valet', en: 'The right pick' },
+      missedMultiBadge: { sv: 'Hörde också dit', en: 'Belonged here too' }
     },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },

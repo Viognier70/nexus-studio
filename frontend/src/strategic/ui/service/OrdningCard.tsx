@@ -89,12 +89,18 @@ export function OrdningCard({ question, onSubmit }: Props) {
           // när svaret visas. Före svaret ser alla steg likadana ut — spelaren får inte se
           // ledtråden "det här är det viktiga steget" förrän efter svaret.
           const isCritical = submitted !== null && question.criticalIndex === originalIndex;
+          // ORDER 377.3 (Anders 2026-12-09, D13b §1) — det lyfta kortet får mässingskant,
+          // skugga och 1,2° lutning; den streckade raden som öppnar sig markeras där kortet
+          // landar.
+          const lifted = picked && !submitted;
+          const landing = over && !submitted;
           return (
             <li
               key={originalIndex}
               data-testid={`ordning-step-${pos}`}
               data-original-index={originalIndex}
               data-critical={isCritical}
+              data-lifted={lifted}
               draggable={!submitted}
               tabIndex={submitted ? -1 : 0}
               onDragStart={onDragStart(pos)}
@@ -109,14 +115,20 @@ export function OrdningCard({ question, onSubmit }: Props) {
                 marginBottom: 4,
                 background: isCritical
                   ? 'rgba(201,162,74,.28)'
-                  : picked ? 'rgba(201,162,74,.22)' : over ? 'rgba(201,162,74,.12)' : 'rgba(255,255,255,.05)',
+                  : lifted ? 'rgba(201,162,74,.22)' : landing ? 'rgba(201,162,74,.08)' : 'rgba(255,255,255,.05)',
                 border: isCritical
                   ? '1px solid #c9a24a'
-                  : picked ? '1px dashed #c9a24a' : '1px solid transparent',
+                  : lifted ? '1px solid #b98a3c' : landing ? '1px dashed #c9a24a' : '1px solid transparent',
                 borderLeft: isCritical ? '4px solid #c9a24a' : undefined,
                 borderRadius: 4,
                 cursor: submitted ? 'default' : 'grab',
-                outline: 'none'
+                outline: 'none',
+                // D13b §1: det lyfta kortet lutar 1,2° och kastar en skugga; landningsplatsen är
+                // streckad så spelaren ser vart kortet hamnar.
+                transform: lifted ? 'rotate(1.2deg)' : undefined,
+                boxShadow: lifted ? '0 6px 14px rgba(0,0,0,.35)' : undefined,
+                opacity: landing ? 0.65 : 1,
+                transition: 'transform 80ms ease-out, box-shadow 80ms ease-out, background 80ms ease-out'
               }}
             >
               <span style={{ minWidth: 24, color: '#c9a24a' }}>{pos + 1}.</span>

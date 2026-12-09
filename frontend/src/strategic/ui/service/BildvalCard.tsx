@@ -99,13 +99,15 @@ export function BildvalCard({ question, onSubmit }: Props) {
                 <div style={{ marginTop: 6, textAlign: 'center' }}>
                   <div className="nx-small">{bildLabelSv(item.imageId)}</div>
                   {state === 'hit' && (
-                    <span className="nx-small" style={{ color: '#4a7a3a', fontWeight: 700 }}>{t.correctBadge}</span>
+                    <span className="nx-small" style={{ color: '#4a7a3a', fontWeight: 700 }}>✓ {t.correctBadge}</span>
                   )}
                   {state === 'wrong' && (
-                    <span className="nx-small" style={{ color: '#8a3a3a', fontWeight: 700 }}>{t.wrongBadge}</span>
+                    <span className="nx-small" style={{ color: '#8a3a3a', fontWeight: 700 }}>✗ {t.wrongBadge}</span>
                   )}
                   {state === 'miss' && (
-                    <span className="nx-small" style={{ color: '#4a7a3a', fontWeight: 700 }}>{t.missedBadge}</span>
+                    <span className="nx-small" style={{ color: '#4a7a3a', fontWeight: 700 }}>
+                      {multiCorrect ? t.missedMultiBadge : t.missedSingleBadge}
+                    </span>
                   )}
                 </div>
               )}
@@ -124,9 +126,24 @@ export function BildvalCard({ question, onSubmit }: Props) {
           {t.submit}
         </button>
       ) : (
-        <div className="nx-bildval-result" data-testid="bildval-result">
-          <p><strong>{t.scoreLabel}:</strong> {(submitted.score * 100).toFixed(0)}%</p>
-          <p className="nx-small">{question.explanation}</p>
+        // ORDER 377.3 (Anders 2026-12-09, D13b §4) — förklaringen står på ett papper under
+        // rutnätet. Mässing/papper-tonerna följer samma palett som de andra svarskorten.
+        <div
+          className="nx-bildval-result"
+          data-testid="bildval-result"
+          style={{
+            marginTop: 12,
+            padding: '12px 14px',
+            background: 'rgba(245,234,213,.08)',
+            border: '1px solid rgba(185,138,60,.4)',
+            borderRadius: 4,
+            boxShadow: '0 2px 4px rgba(0,0,0,.2)'
+          }}
+        >
+          <p style={{ margin: 0 }}>
+            <strong style={{ color: '#b98a3c' }}>{t.scoreLabel}:</strong> {(submitted.score * 100).toFixed(0)}%
+          </p>
+          <p className="nx-small" style={{ marginTop: 6, marginBottom: 0 }}>{question.explanation}</p>
         </div>
       )}
     </div>
