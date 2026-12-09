@@ -36,6 +36,7 @@ import {
 } from '../pavilionVisit';
 import { bankQuestionById } from '../questionBank';
 import { QuestionCard } from './QuestionCard';
+import { MaltidensHusRoom } from './MaltidensHusRoom';
 import { OrdningCard } from '../../ui/service/OrdningCard';
 import { forloppQuestionById, isForloppId } from '../forloppRegistry';
 import { numberWord } from '../../simulation/eveningAccount';
@@ -289,7 +290,9 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
       const ord = forloppQuestionById(currentId);
       if (!ord) return null;
       return (
-        <div className="nx nxs-q" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+        <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+          {/* ORDER 370A — rummet bakom dialogen (D13a). */}
+          <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
           <div className="nxs-q-left">
             <div className="nxs-q-name">
               <div className="nx-label">{pavilionName} · {modeLabel}</div>
@@ -329,7 +332,9 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
 
     const question = bankQuestionById(currentId);
     return (
-      <div className="nx nxs-q" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+      <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+        {/* ORDER 370A — rummet bakom dialogen (D13a). */}
+        <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
         <div className="nxs-q-left">
           {question?.asker === 'sommelier' && <Portrait who="sommelier" />}
           <div className="nxs-q-name">
