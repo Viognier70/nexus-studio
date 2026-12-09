@@ -4022,6 +4022,13 @@ export const TABLE = {
       heading: { sv: 'Kvällens avräkning', en: "The evening's account" },
       figuresHeading: { sv: 'Dagens siffror', en: "Today's figures" },
       ledgerHeading: { sv: 'Dagens kassabok', en: "Today's ledger" },
+      // ORDER 370B.4 (Anders 2026-12-09) — en rad per menyrad: "Surdeg: 34 sålda, +340 kr".
+      menuRowsHeading: { sv: 'Menyraderna', en: 'Menu rows' },
+      menuRowLine: {
+        sv: (name: string, count: number, sek: string) => `${name}: ${count} ${count === 1 ? 'sålt' : 'sålda'}, ${sek}`,
+        en: (name: string, count: number, sek: string) => `${name}: ${count} sold, ${sek}`
+      },
+      menuRowNone: { sv: 'Inga menyrader aktiva i kväll.', en: 'No menu rows active tonight.' },
       revenue: { sv: 'Intäkter', en: 'Revenue' },
       costs: { sv: 'Kostnader', en: 'Costs' },
       result: { sv: 'Resultat', en: 'Result' },

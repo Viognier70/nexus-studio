@@ -15,7 +15,7 @@ const question: OrdningQuestion = {
   pavilion: 'metodkoket',
   level: 'brons',
   axis: 'techne',
-  track: 'kok',
+  spar: null,
   prompt: 'Test-förlopp',
   steps: ['Steg A', 'Steg B (kritiskt)', 'Steg C'],
   criticalIndex: 1,
