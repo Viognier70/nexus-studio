@@ -39,9 +39,13 @@ describe('ORDER 360T — signaturrätten ger en nota-faktor efter låsningen', (
   it('en spelare med minst SIGNATURE_RIGHT_THRESHOLD rätta svar får notfaktorn', () => {
     const base = makeNewGameState(1);
     const log = Array.from({ length: VILLAGE_MEMORY.signatureRightThreshold }, (_v, i) => ({
-      id: `inc-${i}`, openedAt: i, step: null, ingredient: null, right: true,
-      source: 'incident' as const, situation: null, scenario: null, correct: true,
-      amount: 0, service: 'dinner' as const
+      id: `inc-${i}`,
+      step: null,
+      optionId: null,
+      quality: 'best' as const,
+      situation: null,
+      context: { table: 1, guestIds: [], guest: '', wine: '', staff: '', clock: '20.30' },
+      at: i
     }));
     const s = { ...base, incidents: { ...base.incidents!, log } };
     expect(signatureBillFactor(s)).toBeGreaterThan(1);
