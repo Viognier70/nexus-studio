@@ -3057,7 +3057,10 @@ export const TABLE = {
     distance: {
       closer: { sv: 'närmare', en: 'closer' },
       farther: { sv: 'längre bort', en: 'farther' },
-      same: { sv: 'samma', en: 'same' }
+      // ORDER 370 (Anders 2026-12-09), beslut 3: när två länder ligger lika långt bort står det
+      // "lika långt", inte "samma". "samma" är reserverat för landet som är rätt match (där distans-
+      // badgen inte renderas).
+      same: { sv: 'lika långt', en: 'equally far' }
     },
     guess: {
       sv: (n: number, max: number) => `Gissa (${n}/${max})`,
