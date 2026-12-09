@@ -32,6 +32,7 @@ import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import type { EveningAccountMetrics, LedgerCategory, LedgerLine } from '../types';
 import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
+import { menuRowBreakdown } from '../../sim/menuRows';
 
 const T = strings.panels.evening;
 
@@ -269,6 +270,10 @@ export function EveningAccountPanel() {
           </div>
         ) : null}
 
+        {/* ORDER 370B.4 (Anders 2026-12-09) — en resultatrad per menyrad vid vagnen eller
+            vinbaren: "Surdeg: 34 sålda, +340 kr". */}
+        <MenuRowsSection />
+
         <div style={LEDGER_SECTION_STYLE}>
           <div style={LEDGER_SUBHEADING_STYLE}>{T.ledgerHeading}</div>
           <TodaysLedger lines={todaysLedger} />
@@ -333,6 +338,36 @@ function formatSek(amount: number): string {
   const sign = amount >= 0 ? '+' : '−';
   const abs = Math.abs(Math.round(amount));
   return `${sign}${abs.toLocaleString(numberLocale())} ${T.currency}`;
+}
+
+// ORDER 370B.4 (Anders 2026-12-09) — en rad per aktiv menyrad i kvällens avräkning. Läser
+// serviceRevenueToday.dinner och billsTonight för att räkna kronor per rad. Visas bara för
+// vagnen och vinbaren — klasser utan menyrader får ingen rubrik.
+function MenuRowsSection() {
+  const sim = useSimState();
+  const cls = sim.economy.businessClass;
+  const kind: 'vagnen' | 'vinbaren' | null = cls === 'foodtruck' ? 'vagnen' : cls === 'vinbar' ? 'vinbaren' : null;
+  if (kind === null) return null;
+  const rows = menuRowBreakdown(sim, kind);
+  if (rows.length === 0) return null;
+  return (
+    <div data-testid="evening-menu-rows" style={{ margin: '16px 0 8px' }}>
+      <div style={LEDGER_SUBHEADING_STYLE}>{T.menuRowsHeading}</div>
+      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {rows.map((r) => (
+          <li
+            key={r.id}
+            data-testid={`menu-row-${r.id}`}
+            data-count={r.count}
+            data-extra-sek={r.extraSek}
+            style={{ padding: '2px 0', fontFamily: 'ui-monospace, monospace', fontSize: 13, opacity: 0.85 }}
+          >
+            {T.menuRowLine(r.name, r.count, formatSek(r.extraSek))}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function formatDelta(value: number, decimals: number): string {

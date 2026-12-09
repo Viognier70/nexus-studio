@@ -47,3 +47,31 @@ export function menuRowsCostFactor(state: SimulationState, kind: 'vagnen' | 'vin
 export function menuRowActive(state: SimulationState, kind: 'vagnen' | 'vinbaren', rowId: string): boolean {
   return effectiveMenuRows(state, kind).some((r) => r.id === rowId);
 }
+
+/** ORDER 370B.4 (Anders 2026-12-09) — en rad per aktiv menyrad i kvällens resultat.
+ *  Antal = antal betalda notor i kväll (varje bill får del av raderna när de är aktiva).
+ *  Extra kronor = (billFactor - 1) × genomsnittsnotan × antal; en interpreterbar uppskattning
+ *  av den intäkt raden stod för utöver baslinjen. billFactor < 1 ger negativ extra (billigare
+ *  rätt drar ner notan men lockar sin gästgrupp — extra-värdet visar hur mycket notan sjönk).
+ */
+export interface MenuRowBreakdownEntry {
+  id: string;
+  name: string;
+  count: number;
+  extraSek: number;
+}
+
+export function menuRowBreakdown(state: SimulationState, kind: 'vagnen' | 'vinbaren'): MenuRowBreakdownEntry[] {
+  const rows = effectiveMenuRows(state, kind);
+  const bills = state.day.billsTonight ?? 0;
+  if (bills <= 0 || rows.length === 0) return [];
+  // Kvällens totala intäkt i kronor (dinner-delen av serviceRevenueToday, i kSEK → SEK).
+  const revSek = Math.round((state.serviceRevenueToday?.dinner ?? 0) * 1000);
+  const avgBill = bills > 0 ? revSek / bills : 0;
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    count: bills,
+    extraSek: Math.round((r.billFactor - 1) * avgBill * bills)
+  }));
+}
