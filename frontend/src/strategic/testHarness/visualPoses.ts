@@ -141,14 +141,17 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'dinner',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    // ORDER 376 approved (Anders 2026-12-09) — kvällsbyn vid middag är ljusare än
-    // förut: tända fönster från VillageWindows och lyktor från EveningLighting
-    // lyfter upp blandade ytan omkring R=27. Rödkanalen dominerar (gula
-    // fönster + mässingslyktor). Baslinjen flyttas upp.
+    // ORDER 376A (Anders 2026-12-09) — godkändes baserat på R=27 (mörk) i första
+    // CI-körningen, men den mätningen var felaktig: VillageWindows renderades inte
+    // (eveningProgress returnerade null när sim.day.period !== 'dinner', se
+    // sim/clock.ts). När den buggen rättas och husen faktiskt lyser i den röda
+    // rutan (Anders begäran) läser samma ROI nu R=83 (verifierat i CI-körningen av
+    // order-376a, run 48276793799). Intervallet följer den rättade mätningen. Att
+    // backa till R=22-32 skulle låsa in den mörka buggen.
     expected: {
-      r: [22, 32],
-      g: [23, 33],
-      b: [17, 27]
+      r: [80, 86],
+      g: [63, 69],
+      b: [31, 37]
     },
     // Mixed-surface by design (wide village zoom, whole-canvas
     // hemi-baseline test). Variance is expected.
