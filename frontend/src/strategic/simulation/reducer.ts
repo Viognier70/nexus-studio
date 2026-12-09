@@ -24,6 +24,7 @@ import { forloppQuestionById, isForloppId } from '../knowledge/forloppRegistry';
 import { scoreQuestion } from '../knowledge/questionFormats';
 import {
   NUM_STEPS as KS_NUM_STEPS,
+  SAFE_STEPS,
   STEG_REWARD,
   canStartKunskapsstegen,
   drawKunskapsstegenQuestions,
@@ -587,21 +588,26 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       if (!ks || ks.completed || ks.lastCorrect === null) return state;
       if (ks.lastCorrect) {
         const nextStep = ks.step + 1;
-        // Nått platina? → avslutad med maxsteg.
+        // Nått platina? → avslutad med maxsteg. (I v1 är "platina" = sista guld-steget enligt
+        // ORDER 370 beslut 2.)
         if (nextStep >= KS_NUM_STEPS) {
           return rewardKunskapsstegen(state, KS_NUM_STEPS);
         }
-        return { ...state, kunskapsstegen: { ...ks, step: nextStep, lastCorrect: null } };
+        // ORDER 370B.2 beslut 1: säkra steg (SAFE_STEPS = [0, 3, 6, 9]) uppdateras automatiskt när
+        // spelaren klarar en nivå (3 brons, 3 silver, 3 guld). Ett fel svar senare faller tillbaka
+        // hit — den som kom till silver stannar kvar på silver, inte alltid tillbaka till start.
+        const nextSafe = SAFE_STEPS.reduce<number>((best, s) => (s <= nextStep ? Math.max(best, s) : best), ks.safeStep);
+        return { ...state, kunskapsstegen: { ...ks, step: nextStep, safeStep: nextSafe, lastCorrect: null } };
       }
       // Fel svar: tillbaka till säkra steget.
       return { ...state, kunskapsstegen: { ...ks, step: ks.safeStep, lastCorrect: null } };
     }
     case 'KUNSKAPSSTEGEN_STAY': {
-      // Stanna och säkra: avslutar med det steg spelaren nådde (step+1, för att korrekt svar räknas).
+      // ORDER 370B.2 beslut 1: stanna = behåll belöningen för det högsta steg spelaren har nått.
+      // rewardKunskapsstegen räknar belöningen direkt mot finalStep, inte mot närmaste säkra steg.
       const ks = state.kunskapsstegen;
       if (!ks || ks.completed || ks.lastCorrect !== true) return state;
       const finalStep = ks.step + 1;
-      // safeStep för belöningen: nextSafeStep bara om säkringsrättens checkpoint är klar.
       return rewardKunskapsstegen(state, finalStep);
     }
     case 'KUNSKAPSSTEGEN_CLOSE': {
@@ -1567,9 +1573,14 @@ function creditQuestion(
 
 // ORDER 350L — Kunskapsstegen avslutas: rykte + publicitet (guestBuzz) i proportion till nådda steg.
 // Inga krediter (konstitutionen: kunskap stegras i paviljongerna, Teatern delar ut rykte och gäster).
+// ORDER 370B.2 (Anders 2026-12-09, beslut 1): den som stannar behåller belöningen för det högsta
+// steg hon nått — belöningen räknas direkt mot stepReached, inte mot närmaste säkra steg. Den som
+// klickar sig till platina får belöningen för KS_NUM_STEPS (= 9, guld-taket i v1 enligt beslut 2).
 function rewardKunskapsstegen(state: SimulationState, stepReached: number): SimulationState {
+  const reward = Math.max(0, Math.min(stepReached, KS_NUM_STEPS));
+  // safeStep behålls för UI och för falltillbaka-punkt om spelaren återupptar körningen,
+  // men används inte längre för att räkna belöningen (ORDER 370B.2).
   const safe = nextSafeStep(stepReached);
-  const reward = Math.max(0, safe); // Belöningen går bara på säkrade steg (0, 3, 6, 9).
   const repBoost = Math.min(1, state.reputation + STEG_REWARD.reputationPerStep * reward);
   // Buzz på de närmaste tre servicedagarna (STEG_REWARD.guestBuzzDays).
   const d = state.day.dayNumber;
