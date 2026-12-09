@@ -85,11 +85,16 @@ export function OrdningCard({ question, onSubmit }: Props) {
         {ordering.map((originalIndex, pos) => {
           const picked = keyboardPicked === pos || dragFrom === pos;
           const over = dragOver === pos && dragFrom !== null && dragFrom !== pos;
+          // ORDER 370B.3 (Anders 2026-12-09) — det kritiska steget får sitt eget utseende först
+          // när svaret visas. Före svaret ser alla steg likadana ut — spelaren får inte se
+          // ledtråden "det här är det viktiga steget" förrän efter svaret.
+          const isCritical = submitted !== null && question.criticalIndex === originalIndex;
           return (
             <li
               key={originalIndex}
               data-testid={`ordning-step-${pos}`}
               data-original-index={originalIndex}
+              data-critical={isCritical}
               draggable={!submitted}
               tabIndex={submitted ? -1 : 0}
               onDragStart={onDragStart(pos)}
@@ -102,8 +107,13 @@ export function OrdningCard({ question, onSubmit }: Props) {
                 alignItems: 'center',
                 padding: 8,
                 marginBottom: 4,
-                background: picked ? 'rgba(201,162,74,.22)' : over ? 'rgba(201,162,74,.12)' : 'rgba(255,255,255,.05)',
-                border: picked ? '1px dashed #c9a24a' : '1px solid transparent',
+                background: isCritical
+                  ? 'rgba(201,162,74,.28)'
+                  : picked ? 'rgba(201,162,74,.22)' : over ? 'rgba(201,162,74,.12)' : 'rgba(255,255,255,.05)',
+                border: isCritical
+                  ? '1px solid #c9a24a'
+                  : picked ? '1px dashed #c9a24a' : '1px solid transparent',
+                borderLeft: isCritical ? '4px solid #c9a24a' : undefined,
                 borderRadius: 4,
                 cursor: submitted ? 'default' : 'grab',
                 outline: 'none'
@@ -111,7 +121,15 @@ export function OrdningCard({ question, onSubmit }: Props) {
             >
               <span style={{ minWidth: 24, color: '#c9a24a' }}>{pos + 1}.</span>
               <span style={{ flex: 1 }}>{question.steps[originalIndex]}</span>
-              <span style={{ opacity: 0.5, fontSize: 14 }} aria-hidden>⋮⋮</span>
+              {isCritical && (
+                <span
+                  data-testid="ordning-critical-badge"
+                  style={{ fontSize: 11, color: '#c9a24a', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginRight: 8 }}
+                >
+                  {t.criticalBadge}
+                </span>
+              )}
+              {!submitted && <span style={{ opacity: 0.5, fontSize: 14 }} aria-hidden>⋮⋮</span>}
             </li>
           );
         })}

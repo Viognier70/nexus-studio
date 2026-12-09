@@ -1183,7 +1183,10 @@ export const TABLE = {
       dragHint: {
         sv: 'Dra stegen i rätt ordning. Tangentbord: Tab för att växla, Enter väljer och Enter igen släpper.',
         en: 'Drag the steps into the right order. Keyboard: Tab to focus, Enter picks and Enter drops.'
-      }
+      },
+      // ORDER 370B.3 (Anders 2026-12-09) — "Det kritiska steget får sitt eget utseende först när
+      // svaret visas." Brickan står bredvid steget när det är rätt besvarat eller fel besvarat.
+      criticalBadge: { sv: 'Kritiskt', en: 'Critical' }
     },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },
