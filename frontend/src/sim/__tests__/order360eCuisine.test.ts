@@ -5,8 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
-import { bankQuestionById } from '../../strategic/knowledge/questionBank';
-import { forloppQuestionById, isForloppId } from '../../strategic/knowledge/forloppRegistry';
+import { answerCurrentVisit } from '../../strategic/testHarness/answerVisitHelper';
 import type { SimulationState } from '../../strategic/types';
 import { TRUCK_CUISINES, playableTruckCuisines } from '../balance';
 
@@ -14,14 +13,9 @@ function passBronzeAndTakeTruck(seed: number): SimulationState {
   let s = reducer(makeNewGameState(seed), { type: 'BEGIN_INTRODUCTION' });
   const practice = (s: SimulationState): SimulationState => {
     s = reducer(s, { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'practice' });
-    for (const id of s.pavilionVisit!.questionIds) {
-      if (isForloppId(id)) {
-        const ord = forloppQuestionById(id)!;
-        s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering: [...Array(ord.steps.length).keys()] });
-      } else {
-        const q = bankQuestionById(id)!;
-        s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: q.correctIndex });
-      }
+    const n = s.pavilionVisit!.questionIds.length;
+    for (let i = 0; i < n; i++) {
+      s = reducer(s, answerCurrentVisit(s, true));
       s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
     }
     return reducer(s, { type: 'CLOSE_VISIT' });
@@ -30,16 +24,7 @@ function passBronzeAndTakeTruck(seed: number): SimulationState {
     s = reducer(s, { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'exam' });
     const ids = s.pavilionVisit!.questionIds;
     for (let i = 0; i < ids.length; i++) {
-      const id = ids[i];
-      const right = i < correct;
-      if (isForloppId(id)) {
-        const ord = forloppQuestionById(id)!;
-        const n = ord.steps.length;
-        s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering: right ? [...Array(n).keys()] : [...Array(n).keys()].reverse() });
-      } else {
-        const q = bankQuestionById(id)!;
-        s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: right ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
-      }
+      s = reducer(s, answerCurrentVisit(s, i < correct));
       s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
     }
     return reducer(s, { type: 'CLOSE_VISIT' });

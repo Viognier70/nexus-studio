@@ -5,8 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
-import { bankQuestionById } from '../../strategic/knowledge/questionBank';
-import { forloppQuestionById, isForloppId } from '../../strategic/knowledge/forloppRegistry';
+import { answerCurrentVisit } from '../../strategic/testHarness/answerVisitHelper';
 import { introductionStep } from '../introduction';
 import { classOptions, V1_CLASS_TO_ROOM } from '../economy';
 import { currentOffer } from '../ladder';
@@ -18,19 +17,8 @@ function visit(s: SimulationState, pavilion: 'stensota' | 'metodkoket', mode: 'p
   const v = s.pavilionVisit;
   if (!v) throw new Error('besöket startade inte');
   for (let i = 0; i < v.questionIds.length; i++) {
-    const id = s.pavilionVisit!.questionIds[i];
     const right = i < correct;
-    if (isForloppId(id)) {
-      // ORDER 350J — förlopp (Metodköket/Stensöta): rätt ordning ger score 1.
-      const ord = forloppQuestionById(id)!;
-      const ordering = right
-        ? [...Array(ord.steps.length).keys()]
-        : [...Array(ord.steps.length).keys()].reverse();
-      s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering });
-    } else {
-      const q = bankQuestionById(id)!;
-      s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: right ? q.correctIndex : (q.correctIndex + 1) % q.options.length });
-    }
+    s = reducer(s, answerCurrentVisit(s, right));
     s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
   }
   return reducer(s, { type: 'CLOSE_VISIT' });

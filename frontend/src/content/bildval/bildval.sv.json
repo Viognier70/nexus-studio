@@ -1,0 +1,77 @@
+{
+  "language": "sv",
+  "status": "utkast",
+  "note": "ORDER 377 (Anders 2026-12-09) — bildvalet. Frågorna är utkast tills Campus Grythyttan har granskat dem; bilderna kommer från D13c (documentation/leveranser/nexus-leverans-2026-12-09-d13c-bildsamlingen/bildsamlingen.json). items.imageId matchar manifestet där. Flera-rätta-frågor markeras av att fler än en item har correct=true.",
+  "bildval": [
+    {
+      "id": "bildval-brod-kniv",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "spar": "kok",
+      "track": "kok",
+      "level": "brons",
+      "asker": "chef",
+      "prompt": "Vilken kniv skär du brödet med?",
+      "items": [
+        { "imageId": "kniv-kock", "correct": false },
+        { "imageId": "kniv-brod", "correct": true },
+        { "imageId": "kniv-file", "correct": false },
+        { "imageId": "kniv-urbening", "correct": false }
+      ],
+      "explanation": "Brödkniven har vågtänder längs hela eggen som sågar genom skorpan utan att trycka ihop brödet. Kockkniven är för slät; filékniven är för smal och mjuk; urbeningskniven är för kort."
+    },
+    {
+      "id": "bildval-fisk-bestick",
+      "pavilion": "stensota",
+      "axis": "phronesis",
+      "spar": "sommellerie",
+      "level": "brons",
+      "asker": "sommelier",
+      "prompt": "Vilka bestick lägger du till en fiskrätt?",
+      "items": [
+        { "imageId": "gaffel-fisk", "correct": true },
+        { "imageId": "kniv-fisk", "correct": true },
+        { "imageId": "gaffel-middag", "correct": false },
+        { "imageId": "gaffel-forratt", "correct": false },
+        { "imageId": "kniv-biff", "correct": false },
+        { "imageId": "kniv-brod", "correct": false }
+      ],
+      "explanation": "Fiskkuvertet har fiskkniv (brett blad med urtag i ryggen) och fiskgaffel (urtag i vänstra klyftan). Övriga är för andra rätter: middagsgaffel, förrättsgaffel, biffkniv och brödkniv."
+    },
+    {
+      "id": "bildval-glas-barolo",
+      "pavilion": "stensota",
+      "axis": "techne",
+      "spar": "sommellerie",
+      "track": "sommellerie",
+      "level": "silver",
+      "asker": "sommelier",
+      "prompt": "Vilket glas till en Barolo (Nebbiolo)?",
+      "items": [
+        { "imageId": "glas-bordeaux", "correct": false },
+        { "imageId": "glas-bourgogne", "correct": true },
+        { "imageId": "glas-vitvin", "correct": false },
+        { "imageId": "glas-champagne", "correct": false }
+      ],
+      "explanation": "Barolo bygger på Nebbiolo — ett tanninrikt vin med fin arom som vinner på bourgogneglasets stora skålform. Bordeaux-glaset är för kabernet-baserade viner med fastare tannin; vit-vinsglaset är för litet; champagneglaset för mousserande."
+    },
+    {
+      "id": "bildval-utskarning-entrecote",
+      "pavilion": "metodkoket",
+      "axis": "episteme",
+      "spar": "kok",
+      "level": "brons",
+      "asker": "chef",
+      "prompt": "Vilken utskärning är entrecôte?",
+      "items": [
+        { "imageId": "utskarning-hogrev", "correct": false },
+        { "imageId": "utskarning-entrecote", "correct": true },
+        { "imageId": "utskarning-oxfile", "correct": false },
+        { "imageId": "utskarning-fransyska", "correct": false },
+        { "imageId": "utskarning-rostbiff", "correct": false },
+        { "imageId": "utskarning-flankstek", "correct": false }
+      ],
+      "explanation": "Entrecôten skärs ur ryggen ovan revbenen. Den har en tydlig kärnmuskel, ett fettöga mellan ryggmuskel och lockmuskel, och en fettkant runt om. Högrev har flera muskler och grövre marmorering; oxfilé är smalare och magrare; fransyska är rund och mager; rostbiff är oval och mager; flankstek är platt med grova fibrer."
+    }
+  ]
+}

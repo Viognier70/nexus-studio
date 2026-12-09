@@ -9,7 +9,7 @@
 // Alla tal står i balance.ts VILLAGE_MEMORY.
 
 import { calendarFor } from '../../sim/calendar';
-import { VILLAGE_MEMORY } from '../../sim/balance';
+import { INSPEKTION, VILLAGE_MEMORY } from '../../sim/balance';
 import type { SimulationState } from '../types';
 
 export type NamedRegular = { id: string; name: string; home: string; kind: 'wine' | 'food' | 'coffee' };
@@ -46,12 +46,16 @@ export function upcomingVillageEvents(state: SimulationState, aheadWeeks: number
 /** §3 — tröskeln för att personalen lär sig ett ämne. */
 export const STAFF_LEARN_THRESHOLD = VILLAGE_MEMORY.staffLearnThreshold;
 
-/** §4 — inspektörens sannolikhet per vecka. Ökar vid svinn och missade medaljer. */
+/** §4 — inspektörens sannolikhet per vecka. Ökar vid svinn och missade medaljer.
+ *  ORDER 377 §2 — klarad inspektion i Metodköket samma vecka sänker risken ett steg
+ *  (INSPEKTION.klaradInspectorRiskDrop); klippt vid 0. */
 export function inspectorRiskPerWeek(state: SimulationState): number {
   const base = VILLAGE_MEMORY.inspectorBaseRisk;
   const waste = (state.waste ?? 0) > VILLAGE_MEMORY.inspectorWasteOver ? VILLAGE_MEMORY.inspectorWasteBump : 0;
   const noKalastorget = !state.medals?.kalastorget ? VILLAGE_MEMORY.inspectorMissingMedalBump : 0;
-  return Math.min(VILLAGE_MEMORY.inspectorRiskCap, base + waste + noKalastorget);
+  const thisWeek = calendarFor(state.day.dayNumber).absoluteWeek;
+  const inspektionDrop = state.inspektionPassedWeek === thisWeek ? INSPEKTION.klaradInspectorRiskDrop : 0;
+  return Math.max(0, Math.min(VILLAGE_MEMORY.inspectorRiskCap, base + waste + noKalastorget - inspektionDrop));
 }
 
 /** §5 — spelaren har låst upp signaturrätten när N rätta svar klarats. */

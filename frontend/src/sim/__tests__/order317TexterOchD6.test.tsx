@@ -18,8 +18,7 @@ import { MENTOR } from '../../strategic/opening/oppningManus';
 import { SenderTag } from '../../strategic/ui/SenderTag';
 import { reducer } from '../../strategic/simulation/reducer';
 import { makeNewGameState } from '../../strategic/simulation/model';
-import { bankQuestionById } from '../../strategic/knowledge/questionBank';
-import { forloppQuestionById, isForloppId } from '../../strategic/knowledge/forloppRegistry';
+import { answerCurrentVisit } from '../../strategic/testHarness/answerVisitHelper';
 import type { SimulationState } from '../../strategic/types';
 
 afterEach(() => { cleanup(); setLanguage('en'); });
@@ -93,14 +92,7 @@ describe('ORDER 317 — Designs D6 del 2', () => {
     let s: SimulationState = reducer(makeNewGameState(7), { type: 'BEGIN_INTRODUCTION' });
     s = reducer(s, { type: 'VISIT_PAVILION', pavilion: 'stensota', mode: 'exam' });
     for (let i = 0; i < s.pavilionVisit!.questionIds.length; i++) {
-      const id = s.pavilionVisit!.questionIds[i];
-      if (isForloppId(id)) {
-        const ord = forloppQuestionById(id)!;
-        s = reducer(s, { type: 'ANSWER_VISIT_ORDNING', ordering: [...Array(ord.steps.length).keys()] });
-      } else {
-        const q = bankQuestionById(id)!;
-        s = reducer(s, { type: 'ANSWER_VISIT', chosenIndex: q.correctIndex });
-      }
+      s = reducer(s, answerCurrentVisit(s, true));
       s = reducer(s, { type: 'NEXT_VISIT_QUESTION' });
     }
     expect(s.startUnlockedDay).toBe(s.day.dayNumber);

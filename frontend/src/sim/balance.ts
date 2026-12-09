@@ -2952,3 +2952,30 @@ export const NEXT_DAY = {
 // ORDER 330 H — leveransbilens fart: andel av turen per simsekund (förut inbyggt i reducer.ts, ORDER 042). Scenens tur
 // efter morgonens inköp (DeliveryVan.tsx) kör i samma fart.
 export const DELIVERY = { section: 'Byn', progressPerSecond: 0.08 } as const;
+
+// ORDER 377 §2 (Anders 2026-12-09, D14d LEVERANSNOT) — Inspektionen i Metodköket.
+// Spelaren letar hygien- och rutinfel i köket mot tid. En omgång har 8–10 fel (minst 2 kritiska)
+// och tre lockbeten som alltid finns kvar. Poäng per fel efter allvar; avdrag per klickat lockbete.
+// Klarad kräver: alla kritiska fel hittade, minst klaradMinScorePct % av möjlig poäng, och högst
+// klaradMaxLures lockbete klickade. Klarad sänker inspektörens risk ett steg veckan.
+export const INSPEKTION = {
+  section: 'Paviljongerna',
+  // Tiden i spelsekunder (klockan på skärmen räknar ned).
+  timeSeconds: 90,
+  // Poäng per allvarsgrad.
+  pointsKritisk: 3,
+  pointsAllvarlig: 2,
+  pointsMindre: 1,
+  // Avdrag per klickat lockbete.
+  lurePenalty: 2,
+  // Omgångens storlek per manifestets `omgang`-regel: 8–10 fel, minst 2 kritiska.
+  roundMin: 8,
+  roundMax: 10,
+  roundMinKritiska: 2,
+  // Klarad-tröskel: all kritiska hittade, ≥ 70 % av möjlig poäng, ≤ 1 lockbete klickat.
+  klaradMinScorePct: 70,
+  klaradMaxLures: 1,
+  // Inspektörens risk sänks ett steg veckan efter klarad; 0,1 drag av basrisken
+  // (VILLAGE_MEMORY.inspectorBaseRisk 0,1 — ett steg = en hel basrisk-sänkning).
+  klaradInspectorRiskDrop: 0.1
+} as const;

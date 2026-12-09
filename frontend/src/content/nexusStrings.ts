@@ -1188,6 +1188,46 @@ export const TABLE = {
       // svaret visas." Brickan står bredvid steget när det är rätt besvarat eller fel besvarat.
       criticalBadge: { sv: 'Kritiskt', en: 'Critical' }
     },
+    // ORDER 377 §2 (Anders 2026-12-09, D14d) — Inspektionen i Metodköket.
+    inspektion: {
+      heading: { sv: 'Metodköket', en: 'Metodköket' },
+      subheading: { sv: 'Inspektionen', en: 'The inspection' },
+      hint: { sv: 'Klicka på det som är fel. Vad som ser rätt ut, låt vara.', en: 'Click what is wrong. Leave what looks right alone.' },
+      stop: { sv: 'Lämna in', en: 'Submit' },
+      close: { sv: 'Stäng', en: 'Close' },
+      loading: { sv: 'Köket laddas …', en: 'Loading the kitchen …' },
+      passed: { sv: 'Klarad inspektion.', en: 'Inspection passed.' },
+      failed: { sv: 'Inte klarad.', en: 'Not passed.' },
+      progress: {
+        sv: (found: number, total: number) => `${found} av ${total} fel hittade`,
+        en: (found: number, total: number) => `${found} of ${total} faults found`
+      },
+      summary: {
+        sv: (found: number, total: number, score: number, max: number) =>
+          `Du hittade ${found} av ${total} fel och fick ${score} av ${max} poäng.`,
+        en: (found: number, total: number, score: number, max: number) =>
+          `You found ${found} of ${total} faults and scored ${score} of ${max} points.`
+      },
+      luresClicked: {
+        sv: (n: number) => n === 1 ? '− 2 poäng för ett klickat lockbete.' : `− ${n * 2} poäng för ${n} klickade lockbeten.`,
+        en: (n: number) => n === 1 ? '− 2 points for clicking a lure.' : `− ${n * 2} points for clicking ${n} lures.`
+      },
+      enter: { sv: 'Inspektion', en: 'Inspection' }
+    },
+    // ORDER 377 (Anders 2026-12-09) — texter i BildvalCard. Namnen under bilderna visas först
+    // efter svaret, så spelaren inte känner igen svaret på etiketten.
+    bildval: {
+      submit: { sv: 'Lämna in', en: 'Submit' },
+      scoreLabel: { sv: 'Poäng', en: 'Score' },
+      hintSingle: { sv: 'Välj den bild som stämmer.', en: 'Pick the image that matches.' },
+      hintMulti: { sv: 'Välj alla bilder som stämmer.', en: 'Pick all images that match.' },
+      correctBadge: { sv: 'Rätt', en: 'Correct' },
+      wrongBadge: { sv: 'Fel', en: 'Wrong' },
+      // D13b §4 (Anders 2026-12-08): "det som borde ha valts får en streckad grön kant med
+      // 'Hörde också dit', eller 'Det rätta glaset' när frågan har ett svar."
+      missedSingleBadge: { sv: 'Det rätta valet', en: 'The right pick' },
+      missedMultiBadge: { sv: 'Hörde också dit', en: 'Belonged here too' }
+    },
     askers: {
       kock: { sv: 'Kocken', en: 'The chef' },
       sommelier: { sv: 'Sommelieren', en: 'The sommelier' },
@@ -3157,6 +3197,16 @@ export const TABLE = {
       forlopp: {
         sv: (passed: number, total: number, pavilion: string) => `Klarade ${passed} av ${total} förlopp i ${pavilion}.`,
         en: (passed: number, total: number, pavilion: string) => `Completed ${passed} of ${total} procedures at ${pavilion}.`
+      },
+      // ORDER 377 §2 (D14d LEVERANSNOT) — portfolion efter en klarad inspektion.
+      inspektion: {
+        sv: (found: number, total: number, seconds: number) => `Inspektion i Metodköket: hittade ${found} av ${total} fel, alla kritiska, på ${seconds} sekunder.`,
+        en: (found: number, total: number, seconds: number) => `Inspection in Metodköket: found ${found} of ${total} faults, all critical ones, in ${seconds} seconds.`
+      },
+      // ORDER 377 §2 — ingen lockbete-klickad raden (phronesis), tilläggs-rad per LEVERANSNOT.
+      inspektionAllLuresLeft: {
+        sv: 'Lämnade alla lockbeten orörda vid inspektionen.',
+        en: 'Left every lure alone during the inspection.'
       }
     },
     close: { sv: 'Stäng', en: 'Close' },

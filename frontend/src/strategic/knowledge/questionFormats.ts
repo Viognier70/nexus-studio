@@ -66,7 +66,7 @@ export interface QuestionAnchor {
 // Fyra format per ORDER 107 §3. `gestaltning` är den omarbetade
 // varianten som visar tre färdiga gestaltningar och låter spelaren
 // välja mellan dem (i stället för fritext, §3.4).
-export type QuestionFormat = 'flerval' | 'situation' | 'parning' | 'gestaltning' | 'ordning';
+export type QuestionFormat = 'flerval' | 'situation' | 'parning' | 'gestaltning' | 'ordning' | 'bildval';
 
 // ORDER 108 — källhänvisning per fråga. Strukturerad (inte fritext) så
 // APA-strängen kan formateras deterministiskt och paviljongen kan visa
@@ -182,12 +182,30 @@ export interface OrdningQuestion extends BaseQuestion {
   explanation: string;
 }
 
+// ORDER 370C §1 / ORDER 377 (Anders 2026-12-09) — bildval. En eller flera bilder i ett rutnät;
+// namnen visas först efter svaret. Delpoäng per rätt markerad, avdrag för fel markering när flera
+// är rätt. Bilderna kommer från D13c (documentation/leveranser/nexus-leverans-2026-12-09-d13c-
+// bildsamlingen); `imageId` matchar manifestet i bildsamlingen.json. items-ordningen används som
+// renderingsordning i rutnätet.
+export interface BildvalQuestion extends BaseQuestion {
+  format: 'bildval';
+  prompt: string;
+  items: {
+    /** Id i bildsamlingen (D13c `items[].id`). */
+    imageId: string;
+    /** Är den en av de rätta? När fler än en är `true` är det en "flera rätta"-fråga. */
+    correct: boolean;
+  }[];
+  explanation: string;
+}
+
 export type Question =
   | FlervalQuestion
   | SituationQuestion
   | ParningQuestion
   | GestaltningQuestion
-  | OrdningQuestion;
+  | OrdningQuestion
+  | BildvalQuestion;
 
 // Spelarens svar per format. Diskriminerad union så score-funktionen
 // kan matcha rätt tolkning mot rätt fråga.
@@ -196,7 +214,8 @@ export type Answer =
   | { format: 'situation'; ranking: number[] }
   | { format: 'parning'; pairs: number[] }
   | { format: 'gestaltning'; index: number }
-  | { format: 'ordning'; ordering: number[] };
+  | { format: 'ordning'; ordering: number[] }
+  | { format: 'bildval'; selected: number[] };
 
 // ---------------------------------------------------------------------------
 // Validering — försäkrar att en fråga är välformad innan den används
@@ -245,6 +264,10 @@ export function validateQuestion(q: Question): void {
       if (q.steps.length < 2) throw new Error(`ordning ${q.id}: steps.length < 2`);
       if (q.criticalIndex !== undefined && (q.criticalIndex < 0 || q.criticalIndex >= q.steps.length))
         throw new Error(`ordning ${q.id}: criticalIndex out of range`);
+      return;
+    case 'bildval':
+      if (q.items.length < 2) throw new Error(`bildval ${q.id}: items.length < 2`);
+      if (!q.items.some((i) => i.correct)) throw new Error(`bildval ${q.id}: minst en bild måste vara rätt`);
       return;
   }
 }
@@ -328,6 +351,26 @@ function scoreOrdning(q: OrdningQuestion, a: { ordering: number[] }): number {
   return correctPairs / (n - 1);
 }
 
+// ORDER 370C §1 / ORDER 377 — bildval. Delpoäng per rätt markerad bild. Fel markering drar av.
+// En rätt fråga (en bild är rätt): rätt vald → 1, fel vald → 0. Flera-rätta-fråga: andel av de
+// rätta valda minus andel av de fel-valda; nedklippt till [0, 1]. Missade rätta räknas som
+// bortfall (noll poäng för det alternativet).
+function scoreBildval(q: BildvalQuestion, a: { selected: number[] }): number {
+  const correctSet = new Set(q.items.map((_, i) => i).filter((i) => q.items[i].correct));
+  const selectedSet = new Set(a.selected);
+  if (correctSet.size === 0) return 0;
+  let hits = 0;
+  let misses = 0;
+  for (const i of selectedSet) {
+    if (correctSet.has(i)) hits++;
+    else misses++;
+  }
+  const wrongTotal = q.items.length - correctSet.size;
+  const hitShare = hits / correctSet.size;
+  const missShare = wrongTotal > 0 ? misses / wrongTotal : 0;
+  return Math.max(0, Math.min(1, hitShare - missShare));
+}
+
 // Union-typad score. Diskriminerar via format-fältet.
 export function scoreQuestion(q: Question, a: Answer): number {
   if (q.format !== a.format) {
@@ -339,5 +382,6 @@ export function scoreQuestion(q: Question, a: Answer): number {
     case 'parning':      return scoreParning(q, a as { pairs: number[] });
     case 'gestaltning':  return scoreGestaltning(q, a as { index: number });
     case 'ordning':      return scoreOrdning(q, a as { ordering: number[] });
+    case 'bildval':      return scoreBildval(q, a as { selected: number[] });
   }
 }

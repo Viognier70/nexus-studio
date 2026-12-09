@@ -28,16 +28,19 @@ import type {
 import { bankQuestionById, questionsFor, type BankQuestion } from './questionBank';
 // ORDER 350J (Anders 2026-12-04) — förloppsregistret mixas in i Metodkökets och Stensötas pool.
 import { forloppFor, forloppQuestionById, isForloppId } from './forloppRegistry';
-import type { OrdningQuestion } from './questionFormats';
+// ORDER 377 (Anders 2026-12-09) — bildvalsregistret mixas in på samma sätt.
+import { bildvalFor, bildvalQuestionById, isBildvalId } from './bildvalRegistry';
+import type { BildvalQuestion, OrdningQuestion } from './questionFormats';
 import { scoreQuestion } from './questionFormats';
 
-// ORDER 350J — paviljongens pool kan bära både flerval (BankQuestion) och förlopp (OrdningQuestion).
-// Pool-ordningen och picker:n använder bara `id`, så båda typerna passar.
-export type VisitPoolItem = BankQuestion | OrdningQuestion;
+// ORDER 350J/377 — paviljongens pool kan bära flerval (BankQuestion), förlopp (OrdningQuestion)
+// och bildval (BildvalQuestion). Pool-ordningen och picker:n använder bara `id`, så alla tre passar.
+export type VisitPoolItem = BankQuestion | OrdningQuestion | BildvalQuestion;
 
-// Sök upp en fråga på id, oavsett om den ligger i banken eller bland förloppen.
-export function visitQuestionById(id: string): BankQuestion | OrdningQuestion | null {
+// Sök upp en fråga på id, oavsett vilket register den ligger i.
+export function visitQuestionById(id: string): BankQuestion | OrdningQuestion | BildvalQuestion | null {
   if (isForloppId(id)) return forloppQuestionById(id);
+  if (isBildvalId(id)) return bildvalQuestionById(id);
   return bankQuestionById(id);
 }
 
@@ -102,7 +105,8 @@ export function visitPool(pavilion: PavilionKey, level: MedalLevelId): VisitPool
   const bank: VisitPoolItem[] = questionsFor(pavilion, level);
   if (pavilion === 'metodkoket' || pavilion === 'stensota') {
     const forlopp = forloppFor(pavilion, level);
-    return [...bank, ...forlopp];
+    const bildval = bildvalFor(pavilion, level);
+    return [...bank, ...forlopp, ...bildval];
   }
   return bank;
 }
@@ -248,10 +252,11 @@ export function startVisit(state: SimulationState, pavilion: PavilionKey, mode: 
 
 // Svaret på aktuell fråga. Returnerar besöket med svaret och frågan
 // (för kreditering i reducern), eller null om inget svar kan tas emot.
-// ORDER 350J — input kan vara ett flervals-index eller en ordning (förlopp).
+// ORDER 350J/377 — input kan vara flervals-index, en ordning (förlopp) eller en markering (bildval).
 export type VisitAnswerInput =
   | { chosenIndex: number }
-  | { ordering: number[] };
+  | { ordering: number[] }
+  | { selected: number[] };
 
 interface AnsweredQuestionInfo {
   id: string;
@@ -283,6 +288,27 @@ export function answerVisit(
         showingExplanation: true
       },
       question: { id: ord.id, axis: ord.axis, track: ord.spar },
+      correct,
+      score
+    };
+  }
+
+  // ORDER 377 — bildval. Delpoäng per rätt markerad bild; en markering räknas som "rätt"
+  // när poängen är minst 0,5 (samma tröskel som förlopp, så kreditlogiken bakom är densamma).
+  if (isBildvalId(questionId)) {
+    const b = bildvalQuestionById(questionId);
+    if (!b) return null;
+    const selected = typeof input === 'number' ? null : 'selected' in input ? input.selected : null;
+    if (!Array.isArray(selected)) return null;
+    const score = scoreQuestion(b, { format: 'bildval', selected });
+    const correct = score >= 0.5;
+    return {
+      visit: {
+        ...visit,
+        answers: [...visit.answers, { questionId, chosenIndex: correct ? 1 : 0, correct, selected, score }],
+        showingExplanation: true
+      },
+      question: { id: b.id, axis: b.axis, track: b.spar },
       correct,
       score
     };
