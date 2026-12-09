@@ -8,9 +8,11 @@
 // gränser som läses här och kalibreras i harnessen (mentorn och läsaren ska nå minst
 // "Reflekterande praktiker" på en säsong).
 
-import type { KnowledgeAxis, SimulationState } from '../types';
+import type { KnowledgeAxis, PavilionKey, SimulationState } from '../types';
 import { MEDAL_LEVELS } from '../../sim/balance';
 import { strings } from '../../content/strings';
+import { allForlopp, forloppQuestionById, isForloppId } from '../knowledge/forloppRegistry';
+import { ALL_PAVILION_IDS } from '../knowledge/pavilions';
 
 export type MaturityLevel = 'novis' | 'praktiker' | 'reflekterande' | 'professionell' | 'expert';
 
@@ -63,6 +65,26 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
   const ks = state.kunskapsstegen;
   if (ks && ks.completed && (ks.stepReached ?? 0) > 0) {
     out.push({ axis: 'phronesis', text: e.kunskapsstegen(ks.stepReached ?? 0), value: ks.stepReached ?? 0 });
+  }
+
+  // ORDER 370C §3 — förloppen per paviljong: "Klarade N av M förlopp i X". Ger en rad
+  // när spelaren har klarat minst ett förlopp i paviljongen. Axeln följer förloppet
+  // (techne för kök/sommellerie, episteme/phronesis för övriga). Räknar antal unika
+  // klarade förlopp-id i correctlyAnsweredIds[pavilion].
+  const allF = allForlopp();
+  for (const p of ALL_PAVILION_IDS as readonly PavilionKey[]) {
+    const total = allF.filter((q) => q.pavilion === p).length;
+    if (total === 0) continue;
+    const correctIds = (state.correctlyAnsweredIds?.[p] ?? []).filter((id) => isForloppId(id));
+    const passed = correctIds.length;
+    if (passed === 0) continue;
+    // Välj dominerande axel ur de klarade förloppen (fallback techne).
+    const axes = correctIds.map((id) => forloppQuestionById(id)?.axis).filter((a): a is KnowledgeAxis => !!a);
+    const axisCount: Record<string, number> = {};
+    for (const a of axes) axisCount[a] = (axisCount[a] ?? 0) + 1;
+    const axis = (Object.entries(axisCount).sort((a, b) => b[1] - a[1])[0]?.[0] as KnowledgeAxis) ?? 'techne';
+    const pavilionName = strings.knowledge.pavilions[p];
+    out.push({ axis, text: e.forlopp(passed, total, pavilionName), value: passed });
   }
 
   return out;

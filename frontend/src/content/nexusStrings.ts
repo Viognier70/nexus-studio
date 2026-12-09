@@ -3144,6 +3144,11 @@ export const TABLE = {
       kunskapsstegen: {
         sv: (step: number) => `Nådde steg ${step} i Kunskapsstegen och valde att stanna.`,
         en: (step: number) => `Reached step ${step} on the Ladder and chose to stay.`
+      },
+      // ORDER 370C §3 — förloppen i en paviljong: "Klarade 3 av 4 förlopp i Metodköket".
+      forlopp: {
+        sv: (passed: number, total: number, pavilion: string) => `Klarade ${passed} av ${total} förlopp i ${pavilion}.`,
+        en: (passed: number, total: number, pavilion: string) => `Completed ${passed} of ${total} procedures at ${pavilion}.`
       }
     },
     close: { sv: 'Stäng', en: 'Close' },
