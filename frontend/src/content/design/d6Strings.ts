@@ -59,6 +59,13 @@ export const D6_STRINGS: Record<string, { sv: string; en: string }> = {
   'mood.displeased': { sv: 'Missnöjd', en: 'Displeased' },
   'legend.hint': { sv: 'S visar och döljer', en: 'S shows and hides' },
   'legend.fold': { sv: 'Dölj', en: 'Hide' },
+  // ORDER 360N §11 — de nyfikna i kön.
+  'legend.curious': { sv: 'Gäster med tre punkter', en: 'Guests with three dots' },
+  'legend.curious.why': { sv: 'Nyfiken gäst i kön eller vid luckan.', en: 'A curious guest in the queue or at the hatch.' },
+  'legend.curious.body': {
+    sv: 'Klicka på en gäst med tre punkter — hjälper du dem med deras fråga tjänar du krediter och drar fler gäster.',
+    en: 'Click a guest with three dots — helping with their question earns you credits and draws more guests.'
+  },
   'rules.title': { sv: 'Spelets regler', en: 'Rules of the game' },
   'rules.tab.symbols': { sv: 'Symbolerna', en: 'The symbols' },
   'rules.tab.knowing': { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },

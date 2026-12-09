@@ -67,7 +67,7 @@ describe('ORDER 267 — introduktionen', () => {
 
   // ORDER 315b (Anders 2026-10-07, BESLUT del 2) — inträdesprovet: Åsa
   // erbjuder foodtrucken vid Torget (ersätter bankens val av första verksamhet).
-  it('inträdet: Åsa erbjuder foodtrucken; Ta över ger foodtrucken utan lån, rummet, ryktet orört', () => {
+  it('inträdet: Åsa erbjuder foodtrucken; Ta över ger foodtrucken (ORDER 360L: lån efter rätt antal)', () => {
     let s = newPlayer();
     s = visit(s, 'stensota', 'practice', 0);
     s = visit(s, 'stensota', 'exam', EXAM.questionsDrawn);
@@ -78,7 +78,9 @@ describe('ORDER 267 — introduktionen', () => {
     const reputation = s.reputation;
     s = reducer(s, { type: 'LADDER_TAKE' });
     expect(s.economy.businessClass).toBe('foodtruck');
-    expect(s.economy.loan).toBeNull();
+    // ORDER 360L §2 — 8/8 ger det största lånet (FOODTRUCK_LOAN.perExtraRightSek × 2).
+    expect(s.economy.loan).not.toBeNull();
+    expect(s.economy.loan?.originalSek).toBeGreaterThan(0);
     expect(s.businessClass).toBe(V1_CLASS_TO_ROOM.foodtruck);
     expect(s.team.members.map((m) => m.role).sort()).toEqual(['kock', 'lärling']);
     expect(s.reputation).toBe(reputation);

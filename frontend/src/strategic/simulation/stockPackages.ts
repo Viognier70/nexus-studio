@@ -15,6 +15,7 @@ import { strings } from '../../content/strings';
 import { applyCashCost, applyCashDelta, postLedger } from './cashReading';
 import { findDish, findIngredient, minIngredientCost } from './m4Catalogue';
 import { ITEM_BATCH, MORNING_STAKE, SHOP, WASTE } from '../../sim/balance';
+import { dishPrice as playerDishPrice } from '../../sim/pricing';
 import { abilityActive } from '../../sim/shop';
 import { discardUnresolvedSalvage, pickSalvage } from './salvage';
 import { clockMinutes, formatClock } from '../../sim/clock';
@@ -116,12 +117,14 @@ function dishCostSek(dishId: string): number {
 }
 
 // Menyn ur lagret: klassens rätter och drycker som har minst en portion.
+// ORDER 360J §1 — priset per rätt läses ur economy.menuPrices (spelarens pris)
+// eller DISHES[].suggestedPrice som grundpris. Clampas till PRICE_BAND.
 export function menuFromStock(state: SimulationState): Menu {
   const menu: Menu = [];
   for (const dishId of packageDishIds(state.economy.businessClass)) {
     const dish = findDish(dishId);
     if (!dish) continue;
-    const entry = { dishId, price: dish.suggestedPrice, ingredientCostSek: dishCostSek(dishId) };
+    const entry = { dishId, price: playerDishPrice(state.economy, dishId), ingredientCostSek: dishCostSek(dishId) };
     if ((computePlatesRemaining([entry], state.stock, state.dishPortions)[dishId] ?? 0) > 0) menu.push(entry);
   }
   return menu;
@@ -162,13 +165,14 @@ export function buyPackage(state: SimulationState, packageId: string): Simulatio
 
 // ORDER 277 — morgonens inköpslista: portioner per rätt och dryck, som ett
 // paket. Kassan sjunker direkt.
-export function buyItems(state: SimulationState, items: Record<string, number>): SimulationState {
+export function buyItems(state: SimulationState, items: Record<string, number>, discount: number = 1): SimulationState {
   if (state.day.period !== 'morning' || !usesPackages(state)) return state;
   const allowed = new Set(packageDishIds(state.economy.businessClass).filter((id) => goodAvailable(state, id)));
   const clean: Record<string, number> = {};
   for (const [id, n] of Object.entries(items)) if (allowed.has(id) && n > 0) clean[id] = Math.floor(n);
   if (Object.keys(clean).length === 0) return state;
-  const costSek = itemsCostSek(clean);
+  // ORDER 360J §3 — storpack ger rabatt per enhet (ITEM_BATCH.dishLargeDiscount).
+  const costSek = itemsCostSek(clean) * Math.max(0, Math.min(1, discount));
   const stock = { ...state.stock };
   for (const [id, units] of Object.entries(packageIngredients({ id: 'sheet', items: Object.entries(clean).map(([dishId, portions]) => ({ dishId, portions })) }))) {
     stock[id] = (stock[id] ?? 0) + units;

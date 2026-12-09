@@ -209,6 +209,13 @@
 .nxs-q-name { position: absolute; left: 0; right: 0; bottom: 0; background: var(--w-hud); color: var(--w-cream); padding: calc(28 * var(--nx-u)); }
 .nxs-q-name .nx-label { color: var(--w-brass); }
 .nxs-q-right { padding: calc(64 * var(--nx-u)) var(--nx-margin) calc(64 * var(--nx-u)) calc(64 * var(--nx-u)); display: flex; flex-direction: column; overflow: auto; }
+/* ORDER 370A — när rummet (MaltidensHusRoom) monteras bakom dialogen tar det hela
+   skärmen; vänsterpanelen blir genomskinlig så att rummet syns, och högerpanelen
+   får en halvt genomskinlig papperston så att frågekortet står kvar läsbart. */
+.nxs-q-with-room { background: transparent; }
+.nxs-q-with-room .nxs-q-left { background: transparent; }
+.nxs-q-with-room .nxs-q-right { background: rgba(243, 234, 214, 0.92); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.nxs-q-with-room .nxs-q-name { background: rgba(26, 20, 20, 0.86); }
 .nxs-progress { display: flex; gap: calc(8 * var(--nx-u)); }
 .nxs-progress span { width: calc(56 * var(--nx-u)); height: calc(8 * var(--nx-u)); background: #d9d6d5; }
 .nxs-progress span[data-state='done'] { background: var(--nx-ink); }

@@ -45,6 +45,10 @@ const MAX_ROAD_DIST = 55;
 const MIN_AREA = 45;
 const MIN_LONG_SIDE = 5;
 const BOUNDARY_OFFSET = 3.5;
+// ORDER 360P §1 — staketpaneler får inte hamna på själva körbanan. Vägens halva bredd
+// är upp till ~3,5 m (bredaste körbanan i Grythyttan ~7 m, roadRoles.ts), och vi lämnar
+// en halvmeter marginal till asfalten. Paneler som landar närmare än MIN_ROAD_DIST slängs.
+const MIN_ROAD_DIST = 4;
 
 // Per-style geometry parameters. Height / thickness dimensions in
 // metres, colours in hex. Keep these single-source-of-truth so
@@ -188,6 +192,8 @@ export function OsmFences() {
       const distB = nearestB ? Math.sqrt(nearestB.distSq) : Infinity;
       const bestDist = Math.min(distA, distB);
       if (bestDist > MAX_ROAD_DIST) continue;
+      // ORDER 360P §1 — hoppa över panelen om den skulle landa på körbanan.
+      if (bestDist < MIN_ROAD_DIST) continue;
       const useA = distA <= distB;
       const midX = useA ? ax : bx;
       const midZ = useA ? az : bz;

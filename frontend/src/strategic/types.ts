@@ -1032,6 +1032,11 @@ export interface DayState {
   portionsServed?: number;
   bottleGlassesPoured?: number;
   stockBoughtToday?: boolean;
+  // ORDER 360R — foodtruckens lager (portioner i partier med inköpsdag och sista kväll;
+  // sim/truckInventory.ts). Används bara när economy.businessClass === 'foodtruck'.
+  truckInventory?: import('../sim/truckInventory').TruckInventory;
+  // ORDER 360R — klockslaget när vagnens lager tog slut och ryktet föll (till bokslutet).
+  truckSoldOutAt?: string | null;
   // ORDER 318 — dagens inköp per vara: portioner per rätt, glas per dryck
   // (morgonens Inköp i dag; det som står i lager sedan förut räknas inte).
   boughtToday?: Record<string, number>;
@@ -1635,7 +1640,9 @@ export interface SimulationState {
   // bussen tills banken öppnat hennes första verksamhet; saknas annars.
   // Stegen härleds i sim/introduction.ts.
   // ORDER 315b — truckDeclined: spelaren har svarat "Inte än" på foodtrucken.
-  introduction?: { practiced: boolean; truckDeclined?: boolean } | null;
+  // ORDER 360L §2 — bestExamCorrect är det bästa antalet rätta svar i inträdesprovet
+  // (Stensöta). Används för att räkna lån vid foodtruck-start (sim/ladder.ts foodtruckLoanSek).
+  introduction?: { practiced: boolean; truckDeclined?: boolean; bestExamCorrect?: number } | null;
   // ORDER 313 §2 — spelaren börjar från noll: satsningarna, butiken och
   // "Stå för ditt svar" är låsta tills första provet är klarat (en medalj).
   // Sätts när ett nytt spel börjar (sim/introduction.ts beginIntroduction);
@@ -1741,6 +1748,8 @@ export interface SimulationState {
   // dagen då den öppna flaskan av varje dryck öppnades (sim/shelfLife.ts).
   dishLots?: import('../sim/shelfLife').DishLots;
   openBottles?: import('../sim/shelfLife').OpenBottles;
+  /** ORDER 360R — senaste kvällens avräkning av foodtruck-svinnet, till bokslutet. */
+  lastTruckWaste?: import('../sim/truckInventory').TruckWasteSettlement | null;
   // ORDER 285 — gårdagens rester: osålda portioner av en rätt som lagts
   // undan i kylrummet. En fråga på morgonen om hur råvaran tas tillvara
   // avgör om de går att sälja i dag eller går till sopbilen (salvage.ts).
@@ -1791,6 +1800,21 @@ export interface SimulationState {
   teamChangedDay?: number;
   // ORDER 296c — stjärnan (balance.ts STAR): hålls den, och veckorna i rad på nivån.
   star?: { held: boolean; weeksQualified: number; earnedWeek: number | null; lostWeek: number | null };
+  // ORDER 360S — lokaltidningen (inkorgen): gamla morgon-recensioner sparas här
+  // och spelaren öppnar dem själv. `unread` räknas upp varje gång en ny recension
+  // läggs till, nollställs när inkorgen öppnas (MARK_REVIEWS_READ).
+  reviewInbox?: {
+    entries: Array<import('../sim/morningReview').MorningReview>;
+    unread: number;
+  };
+  // ORDER 360T — Åsas vändpunkter som redan visats för spelaren (så att varje moment
+  // bara kommer upp en gång). Fylls på i reducer.ts vid dygnsrollovern.
+  shownAsaMoments?: Array<import('./village/villageMemory').AsaMomentId>;
+  // ORDER 360T — senaste veckan då inspektören dök upp (så att han inte kommer två
+  // gånger samma vecka).
+  lastInspectorWeek?: number;
+  // ORDER 360T — signaturrättens meddelande är redan visat (en gång per spel).
+  signatureDishNoticed?: boolean;
   // ORDER 288 — konkurrensen i byn: rivalerna (rykte och vem som styr dem).
   // Saknas i äldre sparfiler; sim/village.ts villageOf ger startläget.
   competition?: import('../sim/village').VillageState;
@@ -2011,6 +2035,10 @@ export type SimAction =
   | { type: 'DAGENS_VIN_RESULT'; guesses: number; solved: boolean }
   // ORDER 350Q — spelaren sätter menyraderna för vagnen eller vinbaren (max 3/4).
   | { type: 'SET_MENU_ROWS'; kind: 'vagnen' | 'vinbaren'; rowIds: readonly string[] }
+  // ORDER 360J §1 — spelaren sätter priset på en rätt (clampas av sim/pricing.ts clampPrice).
+  | { type: 'SET_DISH_PRICE'; dishId: string; priceSek: number }
+  // ORDER 360L §3 — lyckohjulets val av foodtruckens kök.
+  | { type: 'SET_TRUCK_CUISINE'; cuisineId: import('../sim/balance').TruckCuisineId }
   // ORDER 350L — Kunskapsstegen.
   | { type: 'KUNSKAPSSTEGEN_START' }
   | { type: 'KUNSKAPSSTEGEN_ANSWER'; chosenIndex?: number; ordering?: number[] }
@@ -2114,7 +2142,12 @@ export type SimAction =
   // ORDER 275 — lagret är insatsen: köp ett paket (baspaket eller tillköp).
   | { type: 'BUY_PACKAGE'; packageId: string }
   // ORDER 277 — morgonens inköpslista: portioner per rätt och dryck.
-  | { type: 'BUY_ITEMS'; items: Record<string, number> }
+  | { type: 'BUY_ITEMS'; items: Record<string, number>; discount?: number }
+  // ORDER 360R — storpack/småpack för foodtrucken (portioner till luckan).
+  // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
+  | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
+  // ORDER 360S — spelaren öppnar lokaltidningen och alla nya recensioner räknas som lästa.
+  | { type: 'MARK_REVIEWS_READ' }
   // ORDER 280 — ångra ett inköp på morgonen: inköpspriset tillbaka.
   | { type: 'RETURN_ITEMS'; items: Record<string, number> }
   // ORDER 280 — Back your knowledge: spelaren startar själv en raket.

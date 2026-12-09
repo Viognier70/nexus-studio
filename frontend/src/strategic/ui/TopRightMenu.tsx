@@ -47,6 +47,12 @@ interface Props {
   onOpenKunskapsstegen: () => void;
   // ORDER 350Q — öppnar menyvalet.
   onOpenMenuPicker: () => void;
+  // ORDER 360O §3 — öppnar historiken.
+  onOpenHistory: () => void;
+  // ORDER 360Q — öppnar byn-minns-vyn.
+  onOpenVillageMemory: () => void;
+  // ORDER 360S — öppnar lokaltidningen (inkorgen med recensioner).
+  onOpenReviews: () => void;
 }
 
 const DROPDOWN_STYLE: React.CSSProperties = {
@@ -120,9 +126,11 @@ const LANGUAGE_ACTIVE_STYLE: React.CSSProperties = {
   fontWeight: 700
 };
 
-export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker }: Props) {
+export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSave, onOpenPortfolio, onOpenDagensVin, onOpenKunskapsstegen, onOpenMenuPicker, onOpenHistory, onOpenVillageMemory, onOpenReviews }: Props) {
   const sound = useSoundSettings();
-  const player = useSimState().player;
+  const sim = useSimState();
+  const player = sim.player;
+  const unreadReviews = sim.reviewInbox?.unread ?? 0;
   const dispatch = useSimDispatch();
   const [open, setOpen] = useState(false);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -152,7 +160,49 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
     hoverIdx === idx ? DROPDOWN_ITEM_HOVER_STYLE : DROPDOWN_ITEM_STYLE;
 
   return (
-    <div ref={containerRef} style={{ position: 'relative' }}>
+    <div ref={containerRef} style={{ position: 'relative', display: 'flex', gap: 6, alignItems: 'center' }}>
+      {/* ORDER 360S — Lokaltidningen som egen knapp; "lyser" när inkorgen har olästa. */}
+      <button
+        type="button"
+        className="nx"
+        data-testid="reviews-button"
+        data-unread={unreadReviews}
+        aria-label={strings.screens.reviews.buttonLabel}
+        title={strings.screens.reviews.buttonLabel}
+        onClick={() => onOpenReviews()}
+        style={{
+          height: '100%',
+          minWidth: 'calc(60 * var(--nx-u))',
+          position: 'relative',
+          background: unreadReviews > 0 ? 'var(--nx-accent, #e8b93a)' : 'var(--w-hud)',
+          color: unreadReviews > 0 ? '#2b2416' : 'var(--w-cream)',
+          border: 'var(--w-hud-border)',
+          borderRadius: 999,
+          boxShadow: unreadReviews > 0 ? '0 0 10px rgba(232,185,58,0.7)' : 'var(--w-shadow-hud)',
+          fontSize: 'max(11px, calc(18 * var(--nx-u)))',
+          padding: '0 14px',
+          cursor: 'pointer',
+          fontWeight: unreadReviews > 0 ? 800 : 500
+        }}
+      >
+        {strings.screens.reviews.kicker}
+        {unreadReviews > 0 && (
+          <span
+            data-testid="reviews-unread-badge"
+            style={{
+              marginLeft: 8,
+              padding: '2px 6px',
+              borderRadius: 10,
+              background: '#2b2416',
+              color: '#e8b93a',
+              fontSize: 'max(10px, calc(14 * var(--nx-u)))',
+              fontWeight: 800
+            }}
+          >
+            {strings.screens.reviews.newBadge(unreadReviews)}
+          </span>
+        )}
+      </button>
       <button
         type="button"
         className="nx"
@@ -213,13 +263,58 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
           >
             {strings.portfolio.menuItem}
           </button>
+          {/* ORDER 360O §3 — historiken från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-history"
+            style={itemStyle(4)}
+            onMouseEnter={() => setHoverIdx(4)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenHistory();
+              setOpen(false);
+            }}
+          >
+            {strings.screens.history.kicker}
+          </button>
+          {/* ORDER 360Q — byn minns från menyn. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-village-memory"
+            style={itemStyle(4)}
+            onMouseEnter={() => setHoverIdx(4)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenVillageMemory();
+              setOpen(false);
+            }}
+          >
+            {strings.screens.villageMemory.kicker}
+          </button>
+          {/* ORDER 360S — lokaltidningen också i menyn, med samma "lyser" när nytt finns. */}
+          <button
+            role="menuitem"
+            type="button"
+            data-testid="menu-reviews"
+            style={itemStyle(8)}
+            onMouseEnter={() => setHoverIdx(8)}
+            onMouseLeave={() => setHoverIdx(null)}
+            onClick={() => {
+              onOpenReviews();
+              setOpen(false);
+            }}
+          >
+            {strings.screens.reviews.menuItem}{unreadReviews > 0 ? ` · ${strings.screens.reviews.newBadge(unreadReviews)}` : ''}
+          </button>
           {/* ORDER 350K — Dagens vin från menyn. */}
           <button
             role="menuitem"
             type="button"
             data-testid="menu-dagens-vin"
-            style={itemStyle(4)}
-            onMouseEnter={() => setHoverIdx(4)}
+            style={itemStyle(5)}
+            onMouseEnter={() => setHoverIdx(5)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenDagensVin();
@@ -233,8 +328,8 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             role="menuitem"
             type="button"
             data-testid="menu-kunskapsstegen"
-            style={itemStyle(5)}
-            onMouseEnter={() => setHoverIdx(5)}
+            style={itemStyle(6)}
+            onMouseEnter={() => setHoverIdx(6)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenKunskapsstegen();
@@ -248,8 +343,8 @@ export function TopRightMenu({ onOpenAbout, onOpenRules, onOpenCredits, onOpenSa
             role="menuitem"
             type="button"
             data-testid="menu-menu-picker"
-            style={itemStyle(6)}
-            onMouseEnter={() => setHoverIdx(6)}
+            style={itemStyle(7)}
+            onMouseEnter={() => setHoverIdx(7)}
             onMouseLeave={() => setHoverIdx(null)}
             onClick={() => {
               onOpenMenuPicker();

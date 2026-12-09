@@ -78,6 +78,18 @@ export const STRINGS = {
   // ── HUD ───────────────────────────────────────────────────────
   // ORDER 317 — Designs D6 (nexus-leverans-2026-10-07-d6-asa/asaStrings.ts): pratbubblans namn,
   // etikett och knapp. Replikerna står i introduction och mentor (Åsas repliker utan banken, ORDER 315b).
+  // ORDER 360L §3 — lyckohjulet som avgör foodtruckens kök (TRUCK_CUISINES).
+  'wheel.kicker': { sv: 'Foodtruckens kök', en: 'Food truck cuisine' },
+  'wheel.title': { sv: 'Lyckohjulet avgör', en: 'The wheel decides' },
+  'wheel.choicesOne': {
+    sv: 'Hjulet avgör. Flera medaljer eller högre resultat ger fler val nästa gång.',
+    en: 'The wheel decides. More medals or a higher result give more choices next time.'
+  },
+  'wheel.choicesTwo': { sv: 'Två val: snurra igen eller ta ett av två kök.', en: 'Two choices: spin again or pick one of two cuisines.' },
+  'wheel.choicesFree': { sv: 'Fritt val bland de spelbara köken.', en: 'Free pick among the playable cuisines.' },
+  'wheel.landedOn': { sv: 'Hjulet landade på', en: 'The wheel landed on' },
+  'wheel.accept': { sv: 'Ta det köket', en: 'Take this cuisine' },
+  'wheel.pickFree': { sv: 'Välj det du vill ha:', en: 'Pick what you want:' },
   'asa.name': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
   'asa.from': { sv: 'Campus', en: 'Campus' },
   'asa.next': { sv: 'Vidare', en: 'Continue' },
@@ -535,6 +547,11 @@ export const STRINGS = {
   'spot.fee': { sv: '{price} per kväll', en: '{price} an evening' },
   // ORDER 350M (Anders 2026-12-04, provspel fynd 10) — Torgets veckoavgift syns.
   'spot.feeTorget': { sv: 'Ingår i veckans tillstånd ({price}/vecka)', en: 'Included in the weekly permit ({price}/week)' },
+  // ORDER 360N §12 — avgifterna förklaras: tillstånd + plats per kväll utöver.
+  'spot.feesExplained': {
+    sv: 'Tillståndet är {fee} i veckan och omfattar Torget. Övriga platser kostar en avgift per kväll utöver tillståndet. Varje plats visar vad du får för pengarna.',
+    en: 'The permit is {fee} a week and covers Torget. Other spots cost a fee per evening on top of the permit. Each spot shows what you get for the money.'
+  },
   'spot.closed': { sv: 'Badsäsongen är slut', en: 'The bathing season is over' },
   'spot.chosen': { sv: 'Vagnen står vid {spot} i kväll.', en: 'The truck stands at {spot} tonight.' },
   'spot.who.torget': { sv: 'Bybor, förbipasserande och marknadsbesökare. Plånbok och kräsenhet i mitten.', en: 'Villagers, passers-by and market-goers. Middling wallets, middling standards.' },
@@ -911,6 +928,49 @@ export const TABLE = {
     startHeading: { sv: 'Nexus', en: 'Nexus' },
     startSubtitle: { sv: 'Grythyttan', en: 'Grythyttan' },
     newGame: { sv: 'Nytt spel', en: 'New game' },
+    // ORDER 360B (Anders 2026-12-07) — startsidans inramning. Markerad utkast
+    // tills Anders godkänner. Konstitutionen ORDER 100: episteme, techne, phronesis;
+    // kunskap är kapital, kompetens visas i handling.
+    framing: {
+      draftLabel: { sv: 'utkast', en: 'draft' },
+      kicker: { sv: 'Grythyttan · digital tvilling', en: 'Grythyttan · digital twin' },
+      tagline: {
+        sv: 'En säsong i Grythyttan. Du lär dig, prövar och driver en krog på en digital tvilling av byn. Kunskapen är ditt kapital.',
+        en: 'A season in Grythyttan. You learn, you test and you run a kitchen in a digital twin of the village. Knowledge is your capital.'
+      },
+      whatHeading: { sv: 'Vad spelet är', en: 'What the game is' },
+      whatBody: {
+        sv: 'Ett spel om kunskapen som krävs för att bli professionell inom gastronomi och måltid — episteme (att veta), techne (att kunna) och phronesis (att välja rätt när det gäller). Kunskapen används i din verksamhet och syns i din portfölj.',
+        en: 'A game about the knowledge needed to become a professional in gastronomy and the meal — episteme (to know), techne (to be able), and phronesis (to choose well when it matters). The knowledge shows up in your business and in your portfolio.'
+      },
+      whyHeading: { sv: 'Vad du lär dig', en: 'What you learn' },
+      whyBody: {
+        sv: 'Råvaror, dryck, matsäkerhet, ekonomi, bemötande, hållbarhet och omdöme. Varje prov du klarar öppnar nya möjligheter i verksamheten och nya rader i menyn.',
+        en: 'Ingredients, drink, food safety, economy, hospitality, sustainability, and judgment. Every exam you pass opens new tools in your business and new rows on your menu.'
+      },
+      howHeading: { sv: 'Så spelar du', en: 'How you play' },
+      howBody: {
+        sv: 'Måltidens hus för kunskap och prov → verksamheten (foodtruck → vinbar → bistro) → kvällen med gästerna → bokslutet.',
+        en: 'The House of the Meal for knowledge and exams → your business (food truck → wine bar → bistro) → the evening with guests → the night report.'
+      },
+      winHeading: { sv: 'Vad du kan vinna', en: 'What you can win' },
+      winBody: {
+        sv: 'Att växa från foodtruck till krog, bygga rykte i byn och en portfölj som visar vad du har visat.',
+        en: 'To grow from food truck to kitchen, build reputation in the village, and a portfolio that shows what you have shown.'
+      },
+      bgHeading: { sv: 'Platsen', en: 'The place' },
+      bgBody: {
+        sv: 'Grythyttan är en by i Bergslagen med gastronomisk tradition. Måltidens hus i Sevillapaviljongen och Campus Grythyttan (Örebro universitet) lär sedan 1993 ut yrket — i spelet är de dina läromästare.',
+        en: 'Grythyttan is a village in Bergslagen with a gastronomic tradition. The House of the Meal in the Seville pavilion and Campus Grythyttan (Örebro University) have taught the craft since 1993 — in the game they are your teachers.'
+      },
+      modesHeading: { sv: 'Spellägen', en: 'Game modes' },
+      modeLocal: { sv: 'Spela mot byn', en: 'Play against the village' },
+      modeLocalBody: { sv: 'lokalt mot AI-gäster (öppet)', en: 'local, against AI guests (open)' },
+      modeCampaign: { sv: 'Kampanj', en: 'Campaign' },
+      modeComing: { sv: 'kommande', en: 'coming' },
+      modeOnline: { sv: 'Online på grythyttan.online', en: 'Online at grythyttan.online' },
+      continueSaved: { sv: 'Fortsätt sparat spel', en: 'Continue saved game' }
+    },
     // ORDER 300 §4 — registreringen efter startskärmen: namnet och
     // samtycket. Texten om liggaren är Designs (leveransen början i
     // Grythyttan, arrivalStrings.ts arrival.ingrid.1, arrival.ingrid.3 och
@@ -978,6 +1038,11 @@ export const TABLE = {
     nameBody: {
       sv: (cls: string) => `Din ${cls} står vid torget. Vad ska den heta?`,
       en: (cls: string) => `Your ${cls} stands by the square. What should it be called?`
+    },
+    // ORDER 360E §4 — vid namngivningen står köket: "Din foodtruck: svensk grill".
+    nameBodyTruck: {
+      sv: (cuisine: string) => `Din foodtruck: ${cuisine}. Den står vid Torget. Vad ska den heta?`,
+      en: (cuisine: string) => `Your food truck: ${cuisine}. It stands by Torget. What should it be called?`
     },
     namePlaceholder: { sv: 'Verksamhetens namn', en: 'Name of the business' },
     endContinue: { sv: 'Fortsätt', en: 'Continue' }
@@ -1113,6 +1178,11 @@ export const TABLE = {
       criticalWrong: {
         sv: 'Det kritiska steget ligger fel — hela uppgiften underkänd.',
         en: 'The critical step is in the wrong place — the whole task fails.'
+      },
+      // ORDER 360M §1 — tips som förklarar att man drar stegen (fungerar med mus eller tangentbord).
+      dragHint: {
+        sv: 'Dra stegen i rätt ordning. Tangentbord: Tab för att växla, Enter väljer och Enter igen släpper.',
+        en: 'Drag the steps into the right order. Keyboard: Tab to focus, Enter picks and Enter drops.'
       }
     },
     askers: {
@@ -1253,6 +1323,25 @@ export const TABLE = {
         sv: (weekday: string, week: number, weeks: number) => `${weekday} morgon · vecka ${week} av ${weeks}`,
         en: (weekday: string, week: number, weeks: number) => `${weekday} morning · week ${week} of ${weeks}`
       },
+      // ORDER 360C §5 — tiden syns alltid: dagens service står på morgonens radrubrik.
+      labelService: {
+        sv: (serviceDay: boolean) => serviceDay ? ' · kvällsservice i kväll' : ' · söndagsstängt',
+        en: (serviceDay: boolean) => serviceDay ? ' · evening service tonight' : ' · Sunday closed'
+      },
+      // ORDER 360K §4 — "Din väg": karta över stegen och kraven, syns alltid på morgonen.
+      pathTitle: { sv: 'Din väg', en: 'Your path' },
+      // ORDER 360K §2 — "Till dagens val"-knappen som tar spelaren tillbaka från rummet.
+      backToDay: { sv: 'Till dagens val', en: 'Back to day choices' },
+      // ORDER 360C §1 — morgonen som orientering. En mening var om Måltidens hus och verksamheten.
+      orientationHeading: { sv: 'Två vägar varje dag', en: 'Two paths each day' },
+      orientationHouse: {
+        sv: 'Måltidens hus är där du övar och gör prov — kunskapen öppnar menyn, satsningarna och vägen uppåt.',
+        en: 'The House of the Meal is where you practise and take exams — knowledge opens the menu, the initiatives, and the path upward.'
+      },
+      orientationBusiness: {
+        sv: 'Verksamheten är där du använder kunskapen: välj plats och satsningar, öppna för kvällen och sälj.',
+        en: 'The business is where you use the knowledge: pick spot and initiatives, open for the evening and serve.'
+      },
       heading: { sv: 'Vad gör du i dag?', en: 'What will you do today?' },
       sundayHeading: { sv: 'Söndag. Fyra platser, en lång dag.', en: 'Sunday. Four slots, a long day.' },
       slot: { sv: (n: number) => `Plats ${n}`, en: (n: number) => `Slot ${n}` },
@@ -1377,6 +1466,27 @@ export const TABLE = {
         en: (correct: number, total: number) => `${correct} of ${total} right`
       },
       toMedals: { sv: 'Till medaljerna', en: 'To the medals' },
+      // ORDER 360L §1 — direkt väg från medaljsidan till foodtrucken.
+      toTruck: { sv: 'Till foodtrucken', en: 'To the food truck' },
+      // ORDER 360M §4 — summering per kunskapsaxel efter provet.
+      axisSummary: {
+        heading: { sv: 'Så gick det per område', en: 'How each area went' }
+      },
+      // ORDER 360M §3 — övningens ämnesval och bakgrund innan frågorna.
+      practiceStart: {
+        heading: { sv: 'Öva och läs bakgrunden', en: 'Practise and read the background' },
+        intro: {
+          sv: (pavilion: string) => `${pavilion} öppnar tre områden. Läs raderna nedan en gång, så att frågorna blir enklare att förstå.`,
+          en: (pavilion: string) => `${pavilion} opens three areas. Read the lines below once so the questions make more sense.`
+        },
+        axesHeading: { sv: 'De tre områdena', en: 'The three areas' },
+        axisBodies: {
+          episteme: { sv: 'att veta — fakta, referenser, kunskapen bakom.', en: 'to know — facts, references, the knowledge behind.' },
+          techne: { sv: 'att kunna — handgreppen, verktygen, hur man gör.', en: 'to be able — the craft, the tools, how things are done.' },
+          phronesis: { sv: 'att välja rätt när det gäller — omdömet i stunden.', en: 'to choose well when it matters — judgment in the moment.' }
+        },
+        begin: { sv: 'Börja öva', en: 'Start practising' }
+      },
       newMedal: { sv: 'Ny medalj', en: 'New medal' },
       medalTitle: {
         sv: (level: string, pavilion: string) => `${level} i ${pavilion}`,
@@ -1387,6 +1497,119 @@ export const TABLE = {
         en: (level: string, pavilion: string) => `${level} · ${pavilion}`
       },
       continue: { sv: 'Fortsätt', en: 'Continue' }
+    },
+    // ORDER 360Q (Anders 2026-12-08) — byn som minns: en vy med alla sex punkter.
+    villageMemory: {
+      kicker: { sv: 'Byn som minns', en: 'The village remembers' },
+      heading: { sv: 'Byn minns dig', en: 'The village remembers you' },
+      regularsHeading: { sv: 'Stamgäster', en: 'Regulars' },
+      regularsBody: {
+        sv: 'Några gäster har namn och minns hur det var sist. De berättar för andra, åt båda hållen.',
+        en: 'A few guests have names and remember how it was last time. They tell others, either way.'
+      },
+      regularHome: {
+        sv: (home: string) => `från ${home}`,
+        en: (home: string) => `from ${home}`
+      },
+      kinds: {
+        wine: { sv: 'kommer för vinet', en: 'comes for the wine' },
+        food: { sv: 'kommer för maten', en: 'comes for the food' },
+        coffee: { sv: 'kommer för kaffet', en: 'comes for the coffee' }
+      },
+      calendarHeading: { sv: 'Nästa i byn', en: "What's next in the village" },
+      calendarNone: { sv: 'Inget planerat de närmaste veckorna.', en: 'Nothing planned in the coming weeks.' },
+      weekLabel: {
+        sv: (week: number, weekday: string) => `vecka ${week} · ${weekday}`,
+        en: (week: number, weekday: string) => `week ${week} · ${weekday}`
+      },
+      staffHeading: { sv: 'Personalen växer', en: 'The staff is learning' },
+      staffBody: {
+        sv: (n: number) => `Efter ${n} rätta svar på ett område lär sig medhjälparen att klara det själv.`,
+        en: (n: number) => `After ${n} right answers in an area, the assistant learns to handle it alone.`
+      },
+      inspectorHeading: { sv: 'Inspektören', en: 'The inspector' },
+      inspectorBody: {
+        sv: (pct: number) => `Risken att inspektionen kommer den här veckan: ${pct} %. Svinn och slarv höjer den.`,
+        en: (pct: number) => `Risk of an inspection this week: ${pct}%. Waste and shortcuts raise it.`
+      },
+      signatureHeading: { sv: 'Signaturrätten', en: 'The signature dish' },
+      signatureLocked: {
+        sv: (n: number) => `Öppnas efter ${n} rätta svar i vagnens egen bank.`,
+        en: (n: number) => `Unlocks after ${n} right answers in the truck's own bank.`
+      },
+      signatureUnlocked: { sv: 'Signaturrätten är upplåst. Bara du kan sälja den, till ett högre pris.', en: "The signature dish is unlocked. Only you can sell it, at a higher price." },
+      momentsHeading: { sv: 'Åsa berättar säsongen', en: 'Åsa narrates the season' },
+      momentsNone: { sv: 'Inga vändpunkter än.', en: 'No turning points yet.' },
+      close: { sv: 'Stäng', en: 'Close' },
+      // Kalendertext per id (villageMemory.ts VILLAGE_CALENDAR).
+      calendarLabels: {
+        cal01: { sv: 'Fredagsmarknad på Torget', en: 'Friday market at Torget' },
+        cal02: { sv: 'Konsert i kyrkan',          en: 'Concert at the church' },
+        cal03: { sv: 'Regn i luften',             en: 'Rain in the air' },
+        cal04: { sv: 'Konferens på Campus',       en: 'Conference at Campus' },
+        cal05: { sv: 'Marknadsdag',               en: 'Market day' },
+        cal06: { sv: 'Livemusik på byfesten',     en: 'Live music at the town festival' },
+        cal07: { sv: 'Varmt och klart',           en: 'Warm and clear' },
+        cal08: { sv: 'Kräftskiva vid sjön',       en: 'Crayfish party by the lake' }
+      },
+      // Veckodagar som visas i kalenderraden.
+      weekdays: {
+        mon: { sv: 'måndag', en: 'Monday' },
+        tue: { sv: 'tisdag', en: 'Tuesday' },
+        wed: { sv: 'onsdag', en: 'Wednesday' },
+        thu: { sv: 'torsdag', en: 'Thursday' },
+        fri: { sv: 'fredag', en: 'Friday' },
+        sat: { sv: 'lördag', en: 'Saturday' },
+        sun: { sv: 'söndag', en: 'Sunday' }
+      },
+      // Åsa-vändpunkter.
+      moments: {
+        firstProfit: { sv: 'Första gången du gick plus. Det var kvällen jag väntade på.', en: 'First time you ran a profit. That was the evening I was waiting for.' },
+        firstLoss:   { sv: 'Första förlusten. Alla har sin. Vi lär av den.',               en: 'First loss. Everyone has one. We learn from it.' },
+        newMedal:    { sv: 'Ny medalj. Byn börjar läsa dig annorlunda.',                   en: 'A new medal. The village is starting to read you differently.' },
+        newPremises: { sv: 'Du har tagit nästa steg. Min plats är på Campus — ring om det går illa.', en: "You've taken the next step. I'm at Campus — call if things go badly." }
+      }
+    },
+    // ORDER 360O §3/§5 — historikvy med veckans bästa/sämsta ögonblick.
+    history: {
+      kicker: { sv: 'Historik', en: 'History' },
+      heading: { sv: 'Vad har varit', en: 'What has been' },
+      weekHeading: {
+        sv: (week: number) => `Vecka ${week} just nu`,
+        en: (week: number) => `Week ${week} so far`
+      },
+      bestLabel: { sv: 'Veckans bästa kväll', en: "Week's best evening" },
+      worstLabel: { sv: 'Veckans sämsta kväll', en: "Week's worst evening" },
+      allEvenings: { sv: 'Varje kväll', en: 'Every evening' },
+      dayLabel: {
+        sv: (weekday: string, week: number, season: number) => `${weekday} · vecka ${week}${season > 1 ? ` · säsong ${season}` : ''}`,
+        en: (weekday: string, week: number, season: number) => `${weekday} · week ${week}${season > 1 ? ` · season ${season}` : ''}`
+      },
+      noneYet: { sv: 'Inga kvällar har gått än.', en: 'No evenings have passed yet.' },
+      close: { sv: 'Stäng', en: 'Close' }
+    },
+    // ORDER 360S — lokaltidningen (inkorgen): gamla recensioner samlas, spelaren
+    // öppnar själv; knappen "lyser" tills inkorgen öppnas.
+    reviews: {
+      kicker: { sv: 'Lokaltidningen', en: 'The local paper' },
+      heading: { sv: 'Vad byn säger', en: 'What the village is saying' },
+      menuItem: { sv: 'Lokaltidningen', en: 'The local paper' },
+      buttonLabel: { sv: 'Öppna lokaltidningen', en: 'Open the local paper' },
+      newBadge: {
+        sv: (n: number) => n === 1 ? 'Nytt' : `${n} nya`,
+        en: (n: number) => n === 1 ? 'New' : `${n} new`
+      },
+      noneYet: { sv: 'Ingen kväll har recenserats än.', en: 'No evening has been reviewed yet.' },
+      weekdayLabel: {
+        sv: (weekday: string, week: number, season: number) => `${weekday} · vecka ${week}${season > 1 ? ` · säsong ${season}` : ''}`,
+        en: (weekday: string, week: number, season: number) => `${weekday} · week ${week}${season > 1 ? ` · season ${season}` : ''}`
+      },
+      change: {
+        sv: (n: number) => n > 0 ? `Ryktet +${n}` : n < 0 ? `Ryktet −${-n}` : 'Ryktet står',
+        en: (n: number) => n > 0 ? `Reputation +${n}` : n < 0 ? `Reputation −${-n}` : 'Reputation steady'
+      },
+      quiet: { sv: 'En lugn kväll.', en: 'A quiet evening.' },
+      close: { sv: 'Stäng', en: 'Close' }
     }
   },
   // ORDER 265 (Nexus v1 etapp 3) — ekonomin och banken.
@@ -1708,6 +1931,20 @@ export const TABLE = {
         sv: 'När kvällen ställdes på sin spets tog du rätt beslut.',
         en: 'When the evening came to a head, you made the right decision.'
       }
+    },
+    // ORDER 360J §8 / 360O §4 — kvällens största orsak (biggestCause).
+    biggestCause: {
+      ranOut: {
+        sv: (n: number) => `Varorna tog slut — ${n} ${pl(n, 'gäst', 'gäster')} blev utan.`,
+        en: (n: number) => `The stock ran out — ${n} ${pl(n, 'guest', 'guests')} went away.`
+      },
+      ranOutNone: { sv: 'Varorna tog slut mitt i kvällen.', en: 'The stock ran out mid-service.' },
+      collapsed: { sv: 'Servicen kollapsade i kväll.', en: 'Service collapsed tonight.' },
+      manyFailed: {
+        sv: (n: number) => `${n} situationer gick inte i mål.`,
+        en: (n: number) => `${n} situations did not reach their mark.`
+      },
+      reputationFell: { sv: 'Ryktet föll i kväll.', en: 'Reputation fell tonight.' }
     },
     numberWords: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv', 'tretton', 'fjorton', 'femton', 'sexton', 'sjutton', 'arton', 'nitton', 'tjugo'],
@@ -2097,7 +2334,7 @@ export const TABLE = {
   // båda språken, inte bara DJ:n.
   activityText: {
     'train-service': {
-      name: { sv: 'Utbilda salen', en: 'Train the floor staff' },
+      name: { sv: 'Utbilda matsalspersonalen', en: 'Train the floor staff' },
       description: { sv: 'En halvtimmes genomgång av tempot vid passet och rytmen vid borden.', en: 'A half-hour run-through of the pace at the pass and the rhythm at the tables.' }
     },
     'runner-shift': {
@@ -2214,7 +2451,7 @@ export const TABLE = {
     hired: { sv: (r: string, d: number) => `Anställde ${r} — kontrakt till dag ${d}.`, en: (r: string, d: number) => `Hired ${r} — contract until day ${d}.` },
     terrace: { sv: 'Uteplatsen öppnade. Ståbord ute på gatan.', en: 'Terrace opened. Standing tables out on the street.' },
     cutShort: {
-      sv: (where: 'kitchen' | 'room' | 'house') => `Kvällen tog slut i förtid — ${where === 'kitchen' ? 'köket' : where === 'room' ? 'salen' : 'huset'} höll inte.`,
+      sv: (where: 'kitchen' | 'room' | 'house') => `Kvällen tog slut i förtid — ${where === 'kitchen' ? 'köket' : where === 'room' ? 'matsalspersonalen' : 'huset'} höll inte.`,
       en: (where: 'kitchen' | 'room' | 'house') => `The evening was cut short — ${where === 'kitchen' ? 'the kitchen' : where === 'room' ? 'the room' : 'the house'} could not keep up.`
     },
     mentor: { sv: (c: string) => `Åsa: ${c}`, en: (c: string) => `Åsa: ${c}` },
@@ -2952,7 +3189,10 @@ export const TABLE = {
     minus: { sv: (n: string) => `−${n} kr`, en: (n: string) => `−SEK ${n}` }
   },
   morningBuy: {
-    open: { sv: 'Köp in för kvällen', en: "Buy in for tonight" },
+    // ORDER 360F1 §1 — "Förbered kvällen" som steget mellan morgonen och servicen.
+    // Där ser spelaren kassan och lagret, köper in, väljer menyrader, sätter priser och
+    // gör satsningar.
+    open: { sv: 'Förbered kvällen', en: 'Prepare the evening' },
     summary: {
       sv: (dishes: number, bottles: number) => `I lager: ${dishes} ${pl(dishes, 'portion', 'portioner')} och ${bottles} ${pl(bottles, 'flaska', 'flaskor')}.`,
       en: (dishes: number, bottles: number) => `In stock: ${dishes} ${pl(dishes, 'portion', 'portions')} and ${bottles} ${pl(bottles, 'bottle', 'bottles')}.`
@@ -2962,7 +3202,22 @@ export const TABLE = {
     menuStep: { sv: '+ köper 5 portioner', en: '+ buys 5 portions' },
     wine: { sv: 'Dryckeslista', en: 'Drinks list' },
     wineStep: { sv: '+ köper 2 flaskor', en: '+ buys 2 bottles' },
-    dishSub: { sv: (cost: string, price: string) => `Inköp ${cost} · säljs för ${price}`, en: (cost: string, price: string) => `Cost ${cost} · sells for ${price}` },
+    // ORDER 360F1 §5 — råvarukostnad per portion ställd mot priset, marginalen syns.
+    dishSub: {
+      sv: (cost: string, price: string, margin: string) => `Inköp ${cost} · säljs för ${price} · marginal ${margin}`,
+      en: (cost: string, price: string, margin: string) => `Cost ${cost} · sells for ${price} · margin ${margin}`
+    },
+    // ORDER 360J §1 — spelaren sätter priset per rätt.
+    priceLabel: { sv: 'Pris', en: 'Price' },
+    priceBand: {
+      sv: (min: string, max: string) => `${min} – ${max}`,
+      en: (min: string, max: string) => `${min} – ${max}`
+    },
+    // ORDER 360J §3 — storpack-knappen.
+    largePack: {
+      sv: (portions: number, savePct: number) => `+ ${portions} i storpack (−${savePct} %)`,
+      en: (portions: number, savePct: number) => `+ ${portions} large pack (−${savePct}%)`
+    },
     wineSub: { sv: (cost: string, glasses: number, price: string) => `Inköp ${cost}/fl · ${glasses} glas à ${price}`, en: (cost: string, glasses: number, price: string) => `Cost ${cost}/btl · ${glasses} ${pl(glasses, 'glass', 'glasses')} at ${price}` },
     beerSub: { sv: (cost: string, price: string) => `Inköp ${cost}/fl · säljs för ${price}`, en: (cost: string, price: string) => `Cost ${cost}/btl · sells for ${price}` },
     // ORDER 318 — foten är lagret (värdet till inköpspris), inte dagens inköp.
@@ -3015,6 +3270,98 @@ export const TABLE = {
     unitBottle: { sv: 'fl', en: 'btl' },
     less: { sv: (name: string) => `Ett parti färre ${name}`, en: (name: string) => `One batch fewer: ${name}` },
     more: { sv: (name: string) => `Ett parti till ${name}`, en: (name: string) => `One more batch: ${name}` }
+  },
+  // ORDER 360T — "Byn som minns" i simuleringen: händelser som inspektören,
+  // signaturrätten och Åsas vändpunkter, som läggs i strömmen när de dyker upp.
+  villageMemory: {
+    inspector: {
+      pass: {
+        sv: (n: number) => `Livsmedelsinspektören kom på besök. Inget allvarligt men ryktet rör sig ${n > 0 ? `−${n}` : '±0'}.`,
+        en: (n: number) => `The food inspector dropped by. Nothing serious, but reputation moves ${n > 0 ? `−${n}` : '±0'}.`
+      },
+      fail: {
+        sv: (n: number) => `Livsmedelsinspektören kom och såg veckans slarv. Ryktet sjunker ${n}.`,
+        en: (n: number) => `The food inspector arrived and saw the week's shortcuts. Reputation drops ${n}.`
+      }
+    },
+    signature: {
+      unlocked: {
+        sv: 'Signaturrätten är upplåst. Gästerna betalar lite mer för den när den står på menyn.',
+        en: 'The signature dish is unlocked. Guests pay a bit more for it when it is on the menu.'
+      }
+    },
+    // Åsa-vändpunkter som läggs i strömmen första gången de dyker upp. Texterna
+    // går i första person (Åsa som avsändare).
+    asaMoment: {
+      firstProfit: {
+        sv: 'Åsa säger: Första gången du gick plus. Det var kvällen jag väntade på.',
+        en: "Åsa says: First time you ran a profit. That was the evening I was waiting for."
+      },
+      firstLoss: {
+        sv: 'Åsa säger: Första förlusten. Alla har sin. Vi lär av den.',
+        en: "Åsa says: First loss. Everyone has one. We learn from it."
+      },
+      newMedal: {
+        sv: 'Åsa säger: Ny medalj. Byn börjar läsa dig annorlunda.',
+        en: "Åsa says: A new medal. The village is starting to read you differently."
+      },
+      newPremises: {
+        sv: 'Åsa säger: Du har tagit nästa steg. Min plats är på Campus — ring om det går illa.',
+        en: "Åsa says: You've taken the next step. I'm at Campus — call if things go badly."
+      }
+    }
+  },
+  // ORDER 360R — foodtruckens lager: storpack/småpack, lagret under servicen,
+  // vagnen som stänger när varorna tar slut, och svinnet i bokslutet.
+  truckStock: {
+    heading: { sv: 'Vagnens lager', en: "Truck stock" },
+    intro: {
+      sv: 'Köp portioner i storpack (20 st, 15 % rabatt) eller småpack (5 st, fullt pris). Färsk mat håller två kvällar. Tar varorna slut stänger vagnen, och ryktet sjunker för gästerna som kommer senare.',
+      en: 'Buy portions in large packs (20, 15% discount) or small packs (5, full price). Fresh food keeps two evenings. If you run out, the cart closes and the reputation drops for guests who turn up later.'
+    },
+    smallPack: { sv: 'småpack', en: 'small pack' },
+    largePack: { sv: 'storpack', en: 'large pack' },
+    buyLarge: {
+      sv: (portions: number, kr: string) => `+ ${portions} portioner i storpack · ${kr}`,
+      en: (portions: number, kr: string) => `+ ${portions} portions in a large pack · ${kr}`
+    },
+    buySmall: {
+      sv: (portions: number, kr: string) => `+ ${portions} portioner i småpack · ${kr}`,
+      en: (portions: number, kr: string) => `+ ${portions} portions in a small pack · ${kr}`
+    },
+    inStock: {
+      sv: (portions: number) => `I lager: ${portions} ${pl(portions, 'portion', 'portioner')}`,
+      en: (portions: number) => `In stock: ${portions} ${pl(portions, 'portion', 'portions')}`
+    },
+    freshStale: {
+      sv: (fresh: number, stale: number) => `Färsk: ${fresh} · går ut i kväll: ${stale}`,
+      en: (fresh: number, stale: number) => `Fresh: ${fresh} · expires tonight: ${stale}`
+    },
+    emptyPrep: {
+      sv: 'Inget i lager. Vagnen kan inte öppna.',
+      en: 'Nothing in stock. The cart cannot open.'
+    },
+    ledger: {
+      sv: (pack: string, portions: number) => `Vagnens lager: ${pack}, ${portions} portioner`,
+      en: (pack: string, portions: number) => `Truck stock: ${pack}, ${portions} portions`
+    },
+    tonightOut: {
+      sv: (clock: string) => `Varorna tog slut ${clock} — vagnen stänger. Gäster som kommer senare vänder.`,
+      en: (clock: string) => `Sold out at ${clock} — the cart closes. Guests who come later turn away.`
+    },
+    wasteLine: {
+      sv: (portions: number, kr: string) => `Svinn efter kvällen: ${portions} ${pl(portions, 'portion', 'portioner')} (${kr}).`,
+      en: (portions: number, kr: string) => `Waste after the evening: ${portions} ${pl(portions, 'portion', 'portions')} (${kr}).`
+    },
+    carryLine: {
+      sv: (portions: number) => `Kvar till i morgon: ${portions} ${pl(portions, 'portion', 'portioner')}.`,
+      en: (portions: number) => `Carry to tomorrow: ${portions} ${pl(portions, 'portion', 'portions')}.`
+    },
+    needNowLabel: { sv: 'I lager nu', en: 'In stock now' },
+    openDoors: { sv: (hhmm: string) => `Öppna luckan ${hhmm}`, en: (hhmm: string) => `Open the hatch ${hhmm}` },
+    notEnough: { sv: 'Kassan räcker inte till paketet.', en: 'The till cannot cover that pack.' },
+    hudLabel: { sv: 'Lagret', en: 'Stock' },
+    hudOut: { sv: 'Vagnen stängd', en: 'Cart closed' }
   },
   stockL1: {
     kitchen: { sv: 'Lagret · kök', en: 'Stock · kitchen' },
@@ -4091,6 +4438,37 @@ export const TABLE = {
         `Stjärnan kräver ${p.medal} i ${p.pavilion}, ett rykte på minst ${p.reputation} av 100 och att du klarar minst ${p.judgementPct} % av veckans situationer, av minst ${p.minRockets}. Gränserna ska hålla ${p.weeks} veckor i rad. En vecka under någon av dem, och stjärnan går förlorad.`,
       en: (p: { medal: string; pavilion: string; reputation: number; judgementPct: number; minRockets: number; weeks: string }) =>
         `The star needs ${p.medal} in ${p.pavilion}, a reputation of at least ${p.reputation} out of 100, and clearing at least ${p.judgementPct}% of the week's situations, out of at least ${p.minRockets}. The thresholds must hold for ${p.weeks} weeks in a row. One week below any of them, and the star is lost.`
+    },
+    // ORDER 360B §3 — Spelets regler samlar reglerna som spelaren behöver.
+    // Utkast tills Anders godkänner (framing.draftLabel markerar utkast också här).
+    examsHeading: { sv: 'Prov och övning', en: 'Exams and practice' },
+    examsOnePerDay: {
+      sv: 'Ett provförsök per nivå och paviljong per dag. Du kan öva så ofta du vill.',
+      en: 'One exam attempt per level and pavilion per day. You may practise as often as you wish.'
+    },
+    examsCreditsOnce: {
+      sv: 'Övningen ger krediter första gången du svarar rätt på en fråga. Därefter får du förklaringen men inga krediter.',
+      en: 'Practice gives credits the first time you answer a question correctly. After that you get the explanation but no credits.'
+    },
+    medalsHeading: { sv: 'Medaljerna', en: 'The medals' },
+    medalsBody: {
+      sv: 'Medaljer i paviljongerna låser upp menyraderna, satsningarna och verksamheterna. Du ser kraven vid varje låst del.',
+      en: 'Medals in the pavilions unlock menu rows, initiatives, and businesses. The requirements are shown at every locked part.'
+    },
+    menuHeading: { sv: 'Menyraderna', en: 'The menu rows' },
+    menuBody: {
+      sv: 'Vagnen har plats för tre menyrader, vinbaren för fyra. Kunskapen öppnar raden, pengar betalar råvarorna, du väljer vad som står på menyn.',
+      en: 'The food truck has room for three menu rows, the wine bar for four. Knowledge opens the row, cash pays for the ingredients, you choose what goes on the menu.'
+    },
+    feesHeading: { sv: 'Tillståndet och platsavgifterna', en: 'Permit and plats fees' },
+    feesBody: {
+      sv: 'Tillståndet (1 500 kr i veckan) omfattar Torget och gäller alltid. Övriga platser kostar en avgift per kväll utöver tillståndet. Varje plats visar vad du får för avgiften.',
+      en: 'The permit (SEK 1,500 per week) covers Torget and always applies. Other spots cost a fee per evening on top of the permit. Each spot shows what the fee gives you.'
+    },
+    seasonHeading: { sv: 'Säsongen', en: 'The season' },
+    seasonBody: {
+      sv: (weeks: string) => `${weeks} veckor från midsommar till kräftskiva. Söndagar är stängda och vecka blir bokslut.`,
+      en: (weeks: string) => `${weeks} weeks from Midsummer to the crayfish party. Sundays are closed and settle the week.`
     },
     numberWord: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'] as readonly string[],

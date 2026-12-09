@@ -15,7 +15,7 @@
 // Stjärnan delas bara ut från bistron (LadderStep.starsPossible).
 
 import type { BusinessClassId } from './balance';
-import { FLOOR, FOODTRUCK, LADDER, MEDAL_LEVELS, ECONOMY, LOAN, PREMISES_MOVE, TEAM_BY_CLASS } from './balance';
+import { FLOOR, FOODTRUCK, FOODTRUCK_LOAN, LADDER, MEDAL_LEVELS, ECONOMY, LOAN, PREMISES_MOVE, TEAM_BY_CLASS } from './balance';
 import { teamForClass } from '../strategic/simulation/team';
 import { ladderOf, nextStep, refitClosedToday, stepSpec, type LadderOffer, type LadderState, type PlayableStep, type StepRequirement } from './ladderStep';
 export * from './ladderStep';
@@ -145,16 +145,47 @@ export function currentOffer(state: SimulationState): LadderOffer | null {
   return ladderOf(state)?.offer ?? introOffer(state);
 }
 
-/** ORDER 315b — foodtrucken öppnas: utan lån, laget kocken (spelaren) och medhjälparen. */
+/** ORDER 315b — foodtrucken öppnas: utan lån, laget kocken (spelaren) och medhjälparen.
+ *  ORDER 360L §3 — köket sätts INTE här; lyckohjulet (WheelOfCuisine) kör efter LADDER_TAKE
+ *  och sätter foodtruckCuisine via SET_TRUCK_CUISINE. Spelaren ser hjulet innan namnet skrivs.
+ *  ORDER 360L §2 — lånet är ordern:s "större lån beroende på provresultat och antalet medaljer".
+ *  Räknas ur state.introduction?.bestExamCorrect (6/7/8) + medaljantal.
+ */
 export function openFoodtruck(state: SimulationState): SimulationState {
   const opened = openFirstBusiness(state, 'foodtruck');
+  const loanSek = foodtruckLoanSek(state);
   return {
     ...opened,
     // Foodtruckens lag: spelaren vid grillen (kocken) och medhjälparen.
     team: teamForClass(state.team, TEAM_BY_CLASS.roles.foodtruck, false, state.day.dayNumber),
-    economy: { ...opened.economy, loan: null },
+    economy: {
+      ...opened.economy,
+      loan: loanSek > 0 ? { originalSek: loanSek, principalSek: loanSek, weeksLeft: LOAN.amortisationWeeks } : null
+      // foodtruckCuisine lämnas undefined här; lyckohjulet sätter den.
+    },
+    cash: opened.cash + loanSek,
     ladder: { step: 'foodtruck', reachedOnDay: { foodtruck: state.day.dayNumber }, offer: null }
   };
+}
+
+/** ORDER 360L §2 — lån vid foodtruck-start efter resultat och medaljantal.
+ *   Grundlån: ingen om bara 6/8 och en medalj (ordinär). Större steg: +5 000 kr per
+ *   medaljextra (max tre medaljer) och +2 000 kr per extra prov-rätt (0..2).
+ *   Konstanter står i balance.ts FOODTRUCK_LOAN.
+ */
+export function foodtruckLoanSek(state: SimulationState): number {
+  const best = state.introduction?.bestExamCorrect ?? FOODTRUCK_LOAN.baseRightsToPass;
+  const held = countMedals(state);
+  const extraRight = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraRights, best - FOODTRUCK_LOAN.baseRightsToPass));
+  const extraMedals = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraMedals, held - FOODTRUCK_LOAN.baseMedals));
+  return FOODTRUCK_LOAN.baseSek + extraRight * FOODTRUCK_LOAN.perExtraRightSek + extraMedals * FOODTRUCK_LOAN.perExtraMedalSek;
+}
+
+/** Antalet medaljer spelaren håller (används av foodtruckLoanSek och WheelGate.tsx). */
+export function countMedals(state: Pick<SimulationState, 'medals'>): number {
+  let n = 0;
+  for (const p in state.medals) if (state.medals[p as PavilionKey]) n += 1;
+  return n;
 }
 
 /**

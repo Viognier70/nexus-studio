@@ -1385,6 +1385,123 @@ export const FOODTRUCK = {
   capPerEvening: 75
 } as const;
 
+// ORDER 360E §3 (Anders 2026-12-07) — foodtruckens kök avgörs av lyckohjulet vid namngivningen.
+// Datamodellen: 23 fält, men bara spelbara kök kan vinnas i v1 (svensk grill). Ett nytt kök
+// görs spelbart genom att lägga till en egen frågebank och meny (`playable: true`) — ingen kodändring.
+// Nycklarna används som `foodtruckCuisine` i SimulationState och i strängar.
+export const TRUCK_CUISINES = {
+  section: 'Verksamhetsklasserna',
+  // 23 kök (ORDER 360E §3). I v1 är bara 'svensk-grill' spelbar; övriga visas som "kommer"
+  // och lyckohjulet landar aldrig på dem. Namnen är utkast tills Anders godkänner.
+  list: [
+    { id: 'svensk-grill', name: { sv: 'svensk grill', en: 'Swedish grill' }, playable: true },
+    { id: 'balkan', name: { sv: 'Balkan', en: 'Balkan' }, playable: false },
+    { id: 'nordafrikanskt', name: { sv: 'nordafrikanskt', en: 'North African' }, playable: false },
+    { id: 'mexikanskt', name: { sv: 'mexikanskt', en: 'Mexican' }, playable: false },
+    { id: 'brasilianskt', name: { sv: 'brasilianskt', en: 'Brazilian' }, playable: false },
+    { id: 'thailandskt', name: { sv: 'thailändskt', en: 'Thai' }, playable: false },
+    { id: 'smorrebrod', name: { sv: 'dansk smørrebrød', en: 'Danish smørrebrød' }, playable: false },
+    { id: 'pinchos-tapas', name: { sv: 'pinchos och tapas', en: 'pinchos and tapas' }, playable: false },
+    { id: 'libanesiskt', name: { sv: 'libanesiskt', en: 'Lebanese' }, playable: false },
+    { id: 'indisk-gatumat', name: { sv: 'indisk gatumat', en: 'Indian street food' }, playable: false },
+    { id: 'vietnamesiskt', name: { sv: 'vietnamesiskt', en: 'Vietnamese' }, playable: false },
+    { id: 'japanskt', name: { sv: 'japanskt', en: 'Japanese' }, playable: false },
+    { id: 'koreanskt', name: { sv: 'koreanskt', en: 'Korean' }, playable: false },
+    { id: 'grekiskt', name: { sv: 'grekiskt', en: 'Greek' }, playable: false },
+    { id: 'turkiskt', name: { sv: 'turkiskt', en: 'Turkish' }, playable: false },
+    { id: 'etiopiskt', name: { sv: 'etiopiskt', en: 'Ethiopian' }, playable: false },
+    { id: 'peruanskt', name: { sv: 'peruanskt', en: 'Peruvian' }, playable: false },
+    { id: 'karibiskt', name: { sv: 'karibiskt', en: 'Caribbean' }, playable: false },
+    { id: 'italienskt', name: { sv: 'italienskt', en: 'Italian' }, playable: false },
+    { id: 'amerikansk-bbq', name: { sv: 'amerikansk barbecue', en: 'American barbecue' }, playable: false },
+    { id: 'kinesiska-dumplings', name: { sv: 'kinesiska dumplings', en: 'Chinese dumplings' }, playable: false },
+    { id: 'georgiskt', name: { sv: 'georgiskt', en: 'Georgian' }, playable: false },
+    { id: 'finskt-samiskt', name: { sv: 'finskt och samiskt', en: 'Finnish and Sámi' }, playable: false }
+  ] as const,
+  // Default när hjulet landar — i v1 alltid svensk grill.
+  defaultCuisineId: 'svensk-grill',
+  // Antalet val på hjulet efter antal medaljer vid foodtruck-starten (360E §3):
+  // 1 medalj → hjulet avgör (ingen valfrihet); 2 medaljer eller 7/8 → ett nytt snurr eller
+  // val mellan två; 3 medaljer eller 8/8 → fritt val. Siffrorna är startvärden att kalibrera.
+  wheelChoices: { oneMedal: 1, twoMedals: 2, threeMedals: 3 }
+} as const;
+
+export type TruckCuisineId = (typeof TRUCK_CUISINES.list)[number]['id'];
+
+// ORDER 360Q (Anders 2026-12-08) — byn som minns: tröskeltal för strategic/village/villageMemory.ts.
+// ORDER 360T (Anders 2026-12-09) — nu också sim-effekterna.
+export const VILLAGE_MEMORY = {
+  section: 'Verksamhetsklasserna',
+  staffLearnThreshold: 5,
+  signatureRightThreshold: 12,
+  inspectorBaseRisk: 0.1,
+  inspectorWasteBump: 0.15,
+  inspectorWasteOver: 20,
+  inspectorMissingMedalBump: 0.1,
+  inspectorRiskCap: 0.7,
+  upcomingWeeksAhead: 3,
+  asaMedalThreshold: 2,
+  // ORDER 360T — sim-effekterna.
+  // Inspektörens ryktespåverkan när han kommer: grundstraff gånger antalet slarviga veckosvar
+  // (fel svar i servicen under föregående vecka). Högst inspectorWorstReputationHit.
+  inspectorReputationHit: 3,
+  inspectorWorstReputationHit: 10,
+  // Antal fel svar som räknas ett steg i inspektörens straff: hit ≈ base × (1 + wrongs / wrongsPerStep).
+  inspectorWrongsPerStep: 3,
+  // Signaturrätten ger ett kortare, dyrare pass: nota × signatureBillFactor per gäst
+  // när hasSignatureDish(state) är sann, och bara den som vinnklasserna låser upp.
+  signatureBillFactor: 1.1
+} as const;
+
+// ORDER 360L §2 (Anders 2026-12-08) — lån vid foodtruck-start efter inträdesprovet.
+// Grundvillkor baseRightsToPass/8: inget lån. Varje extra provsvar (7/8 eller 8/8) och varje
+// extra medalj över grundkravet ger ett tillskott upp till maxExtra. Används av
+// sim/ladder.ts foodtruckLoanSek.
+export const FOODTRUCK_LOAN = {
+  section: 'Verksamhetsklasserna',
+  baseSek: 0,
+  baseRightsToPass: 6,         // 6 av 8 rätta svar = grundvillkor, inget lån.
+  maxExtraRights: 2,           // 7/8 ger +1, 8/8 ger +2.
+  perExtraRightSek: 5000,
+  baseMedals: 1,               // Första medaljen = grund.
+  maxExtraMedals: 2,           // Extra medalj två och tre ger tillskott.
+  perExtraMedalSek: 10000
+} as const;
+
+/** Spelbara kök (playable: true). I v1: ['svensk-grill']. */
+export function playableTruckCuisines(): readonly TruckCuisineId[] {
+  return TRUCK_CUISINES.list.filter((c) => c.playable).map((c) => c.id);
+}
+
+// ORDER 360F2 (Anders 2026-12-07) — pris som löfte. Spelaren sätter priset per rätt
+// inom ett spann kring grundpriset (DISHES[].suggestedPrice). Band ±40 % enligt ordern
+// (360F2 §6). Clamp görs där priset läses (sim/pricing.ts dishPrice).
+export const PRICE_BAND = {
+  section: 'Verksamhetsklasserna',
+  // Lägsta tillåtna multiplikator mot grundpriset.
+  minMultiplier: 0.6,
+  // Högsta tillåtna multiplikator mot grundpriset.
+  maxMultiplier: 1.4,
+  // Steget i priset per klick (10 kr).
+  stepSek: 10
+} as const;
+
+// ORDER 360J §2 (Anders 2026-12-08) — pris som löfte: sim-effekten på ankomsten
+// OCH på ryktet. Dyrare än grundpriset drar färre gäster (moduleras av ryktet)
+// och drar också ned ryktet varje serverad gäst (faller utan kunskap). Billigare
+// drar fler (oberoende av ryktet). Används av sim/economy.ts priceAttractFactor
+// och strategic/simulation/reducer.ts repHitPriceOverkvalitet.
+export const PRICE_ATTRACT = {
+  section: 'Verksamhetsklasserna',
+  penaltyK: 4.0,         // Vid ratio 1.4 och rep 0.3 ger −112 % (klämmd till golvet).
+  bonusK: 0.35,          // Max +14 % vid ratio 0.6.
+  minFactor: 0.1,        // Golv för straff (−90 %).
+  maxFactor: 1.25,       // Tak för bonus (+25 %).
+  // Rykteförändring per serverad gäst när priset är över grundpriset. Summan över
+  // kvällen flyttar ryktet; för hög pris över tid sänker det snabbt.
+  repDeltaPerHighPricedGuest: -0.002
+} as const;
+
 // ORDER 319b (Anders 2026-10-07 och 2026-10-08) — de nyfikna vid foodtruckens lucka (sim/curious.ts,
 // Designs D9 curiousMarker.ts och tilläggets curiousCard.ts). En förbipasserande blir nyfiken,
 // läser skylten, luktar och tvekar. Ett klick öppnar en fråga ur foodtruckens bank, och svaret avgör:
@@ -2304,7 +2421,22 @@ export const ITEM_BATCH = {
   // en flaska kvar (glas).
   lowShare: 0.2,
   lowMinPortions: 3,
-  lowGlasses: 5
+  lowGlasses: 5,
+  // ORDER 360J §3 (Anders 2026-12-08) — storpack och småpack.
+  // Storpaket av rätter: större mängd per inköp till rabatterat pris per portion.
+  // "Räcker för flera dagar; tar det slut måste spelaren komplettera med småpack."
+  dishLargeMultiplier: 4,       // 4 × dish = 20 portioner i ett storpack.
+  dishLargeDiscount: 0.85       // 15 % rabatt per portion i storpack.
+} as const;
+
+// ORDER 360R (Anders 2026-12-09) — foodtruckens lager: storpack/småpack vid luckan,
+// två kvällars hållbarhet och svinnet vid stängning. Siffrorna styr sim/truckInventory.ts.
+export const TRUCK_INVENTORY = {
+  section: 'Verksamhetsklasserna',
+  openQuestion: 'F53',
+  // Färsk mat håller så här många kvällar, inköpskvällen medräknad: en portion köpt
+  // måndag säljs måndag och tisdag och blir svinn efter tisdagens service.
+  shelfEvenings: 2
 } as const;
 
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,

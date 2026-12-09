@@ -15,6 +15,7 @@
 
 import { ITEM_BATCH, MORNING_STAKE, STOCK } from '../../sim/balance';
 import { dailyGuestCap } from '../../sim/economy';
+import { dishPrice as playerDishPrice } from '../../sim/pricing';
 import { stockForecast } from '../../sim/stockForecast';
 import type { SimulationState } from '../types';
 import { findDish, GLASSES_PER_BOTTLE, minIngredientCost } from './m4Catalogue';
@@ -87,7 +88,7 @@ export function morningRows(state: SimulationState): { dishes: DishRow[]; drinks
       dishId: id,
       name: findDish(id)!.name,
       costSek: Math.round(dishCost(id)),
-      priceSek: Math.round(findDish(id)!.suggestedPrice * k),
+      priceSek: Math.round(playerDishPrice(state.economy, id) * k),
       portions: plates[id] ?? 0,
       step: ITEM_BATCH.dish,
       items: { [id]: ITEM_BATCH.dish },

@@ -16,6 +16,8 @@ import { useCamera } from '../camera/CameraContext';
 import './name-entry.css';
 import { useSave } from '../save/SaveContext';
 import { useSimState } from '../simulation/SimulationProvider';
+import { useLanguage } from '../../content/language';
+import { TRUCK_CUISINES } from '../../sim/balance';
 import type { PlayerRegistration } from '../types';
 
 const intro = strings.introduction;
@@ -37,6 +39,9 @@ export function NameEntryOverlay({ onNewGame }: Props) {
   const save = useSave();
   const sim = useSimState();
   const { jumpToPreset } = useCamera();
+  // ORDER 360L §3 — useLanguage ska ligga ovanför alla early-returns (Rules of Hooks),
+  // annars kastar React "Rendered more hooks than during the previous render".
+  const lang = useLanguage();
   const [draft, setDraft] = useState('');
   const [registering, setRegistering] = useState(false);
   const [playerName, setPlayerName] = useState('');
@@ -89,18 +94,55 @@ export function NameEntryOverlay({ onNewGame }: Props) {
     );
   }
   if (sim.introduction === undefined && onNewGame) {
+    // ORDER 360B — startsidan ramar in spelet: vad det är, varför det är värt
+    // att spela, så spelar du, vad du kan vinna, platsen och spellägena. Texten
+    // är utkast i väntan på Anders godkännande (nexusStrings.ts introduction.framing).
+    const f = intro.framing;
     return (
       <div className="business-name-overlay" role="dialog" aria-modal="true">
-        <div className="business-name-card" data-testid="start-screen">
-          <div className="business-name-kicker">{intro.startSubtitle}</div>
+        <div className="business-name-card business-name-card--framing" data-testid="start-screen">
+          <div className="business-name-kicker">
+            {f.kicker} · <span className="business-name-draft">{f.draftLabel}</span>
+          </div>
           <h2>{intro.startHeading}</h2>
+          <p className="business-name-tagline">{f.tagline}</p>
+          <div className="business-name-sections">
+            <section data-testid="start-framing-what">
+              <h3>{f.whatHeading}</h3>
+              <p>{f.whatBody}</p>
+            </section>
+            <section data-testid="start-framing-why">
+              <h3>{f.whyHeading}</h3>
+              <p>{f.whyBody}</p>
+            </section>
+            <section data-testid="start-framing-how">
+              <h3>{f.howHeading}</h3>
+              <p>{f.howBody}</p>
+            </section>
+            <section data-testid="start-framing-win">
+              <h3>{f.winHeading}</h3>
+              <p>{f.winBody}</p>
+            </section>
+            <section data-testid="start-framing-bg">
+              <h3>{f.bgHeading}</h3>
+              <p>{f.bgBody}</p>
+            </section>
+            <section data-testid="start-framing-modes">
+              <h3>{f.modesHeading}</h3>
+              <ul className="business-name-modes">
+                <li><strong>{f.modeLocal}</strong> — {f.modeLocalBody}</li>
+                <li>{f.modeCampaign} — <em>{f.modeComing}</em></li>
+                <li>{f.modeOnline} — <em>{f.modeComing}</em></li>
+              </ul>
+            </section>
+          </div>
           <div className="business-name-actions">
             <button type="button" data-testid="new-game" onClick={() => setRegistering(true)}>
               {intro.newGame}
             </button>
             {save.hasAnySave && (
               <button type="button" data-testid="continue-saved" onClick={save.openMenu}>
-                {strings.save.continueSaved}
+                {f.continueSaved}
               </button>
             )}
           </div>
@@ -109,7 +151,12 @@ export function NameEntryOverlay({ onNewGame }: Props) {
     );
   }
   const cls = sim.economy.businessClass;
-  const body = cls ? intro.nameBody(intro.classesIndefinite[cls]) : strings.business.firstRunBody;
+  // ORDER 360E §4 — vid namngivningen står köket: "Din foodtruck: svensk grill".
+  const cuisineId = sim.economy.foodtruckCuisine ?? TRUCK_CUISINES.defaultCuisineId;
+  const cuisineName = TRUCK_CUISINES.list.find((c) => c.id === cuisineId)?.name[lang] ?? cuisineId;
+  const body = cls === 'foodtruck'
+    ? intro.nameBodyTruck(cuisineName)
+    : cls ? intro.nameBody(intro.classesIndefinite[cls]) : strings.business.firstRunBody;
   const placeholder = cls ? intro.namePlaceholder : strings.business.firstRunPlaceholder;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {

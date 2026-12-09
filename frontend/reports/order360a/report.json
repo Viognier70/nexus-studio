@@ -1,0 +1,490 @@
+{
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 4,
+      "shot": "01-start.png"
+    },
+    {
+      "name": "registered",
+      "t": 51
+    },
+    {
+      "name": "opening-skip-0",
+      "t": 69
+    },
+    {
+      "name": "rules-close-0",
+      "t": 89
+    },
+    {
+      "name": "day-action-bar",
+      "t": 92,
+      "shot": "02-morgon.png"
+    },
+    {
+      "name": "mentor-skip-0",
+      "t": 109
+    },
+    {
+      "name": "open-house",
+      "t": 116
+    },
+    {
+      "name": "house-intro-continue",
+      "t": 127
+    },
+    {
+      "name": "practice-stensota",
+      "t": 133,
+      "shot": "03-practice-done.png"
+    },
+    {
+      "name": "visit-to-medals",
+      "t": 269
+    },
+    {
+      "name": "close-house",
+      "t": 279
+    },
+    {
+      "name": "open-house-exam",
+      "t": 286
+    },
+    {
+      "name": "exam-stensota",
+      "t": 292,
+      "shot": "04-exam-done.png"
+    },
+    {
+      "name": "medal-continue-0",
+      "t": 499
+    },
+    {
+      "name": "visit-to-medals",
+      "t": 510
+    },
+    {
+      "name": "close-house",
+      "t": 520,
+      "shot": "06-ladder-offer.png"
+    },
+    {
+      "name": "ladder-take-visible",
+      "t": 532,
+      "disabled": false
+    },
+    {
+      "name": "ladder-take-clicked",
+      "t": 536,
+      "shot": "07-efter-ladder-take.png"
+    },
+    {
+      "name": "truck-named",
+      "t": 559,
+      "shot": "08-efter-truck-name.png"
+    },
+    {
+      "name": "mentor-after-truck-0",
+      "t": 573,
+      "shot": "09-foodtruck-morgon.png"
+    },
+    {
+      "name": "open-service-visible",
+      "t": 578,
+      "visible": true,
+      "which": "start-service"
+    },
+    {
+      "name": "open-service-disabled",
+      "t": 579,
+      "disabled": false
+    },
+    {
+      "name": "open-service-clicked",
+      "t": 591,
+      "shot": "11-service-plus5s.png"
+    }
+  ],
+  "errors": [
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "[.WebGL-0x10400525600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "kind": "console-warning",
+      "msg": "[.WebGL-0x10400525600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "kind": "console-warning",
+      "msg": "[.WebGL-0x10400525600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "kind": "console-warning",
+      "msg": "[.WebGL-0x10400525600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    }
+  ],
+  "ok": false
+}

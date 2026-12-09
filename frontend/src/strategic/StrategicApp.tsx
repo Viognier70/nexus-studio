@@ -7,9 +7,11 @@ import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
 import { ServiceTabs } from './ui/service/ServiceTabs';
 import { TillBar } from './ui/service/TillBar';
+import { TruckStockHud } from './ui/service/TruckStockHud';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BusinessProvider } from './business/BusinessContext';
 import { NameEntryOverlay } from './business/NameEntryOverlay';
+import { WheelGate } from './business/WheelGate';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
 import { useDesktopControls } from './camera/useDesktopControls';
@@ -54,6 +56,10 @@ import { FocusMode } from './ui/FocusMode';
 import { KnowledgeFoundationLayer, openCredits } from './knowledge/ui/KnowledgeFoundation';
 import { PrepHint } from './ui/service/PrepHint';
 import { ControlsHint } from './ui/ControlsHint';
+import { BackToDay } from './ui/BackToDay';
+import { HistoryScreen } from './ui/HistoryScreen';
+import { VillageMemoryScreen } from './ui/VillageMemoryScreen';
+import { ReviewsInbox } from './ui/ReviewsInbox';
 import { DevPanel } from './ui/DevPanel';
 import { primeStreamAudio } from './ui/streamArrivalCue';
 import { SpeedToggle } from './ui/SpeedToggle';
@@ -113,6 +119,9 @@ export function StrategicApp({ startIntroduction = false, onNewGame, player, ope
             <StrategicShell />
             {provState && <ProvBadge />}
             <NameEntryOverlay onNewGame={onNewGame} />
+            {/* ORDER 360L §3 — lyckohjulet avgör köket efter LADDER_TAKE. Måste
+                renderas EFTER NameEntryOverlay så att det ligger överst i DOM. */}
+            <WheelGate />
             <SaveMenu />
             {opening && <OpeningSequence onDone={() => onOpeningDone?.()} />}
           </SaveProvider>
@@ -136,6 +145,11 @@ function StrategicShell() {
   const [kunskapsstegenOpen, setKunskapsstegenOpen] = useState(false);
   // ORDER 350Q — menyvalet från menyn.
   const [menuPickerOpen, setMenuPickerOpen] = useState(false);
+  // ORDER 360O §3 — historiken från menyn.
+  const [historyOpen, setHistoryOpen] = useState(false);
+  // ORDER 360Q — byn minns från menyn.
+  const [villageMemoryOpen, setVillageMemoryOpen] = useState(false);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
   // ORDER 280 — morgonens inköp (Designs M1).
@@ -369,6 +383,8 @@ function StrategicShell() {
         {/* ORDER 299b — Stämningen i rummet till höger om kassan (Designs D1 §5);
             bredvid kolumnen, så att bandet under klockan och kassan inte blir bredare. */}
         <MoodMeter />
+        {/* ORDER 360R — foodtruckens lager vid luckan under servicen. */}
+        <TruckStockHud />
       </div>
       {/* ORDER 288 — fyra nivåer med egna knappar och tangenter (byn och
           tillbaka med V som i ORDER 290), och byns aviseringar. */}
@@ -379,6 +395,8 @@ function StrategicShell() {
         <ModeKeys />
         <LevelBar />
       </div>
+      {/* ORDER 360K §2 — "Till dagens val"-knappen, alltid synlig på morgonen. */}
+      <BackToDay />
       <VillageNotice />
       {/* ORDER 290 — Designs serviceläget: panelerna som tre flikar nere till vänster. */}
       <ServiceTabs />
@@ -387,7 +405,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} />
+        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} onOpenHistory={() => setHistoryOpen(true)} onOpenVillageMemory={() => setVillageMemoryOpen(true)} onOpenReviews={() => setReviewsOpen(true)} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -476,6 +494,12 @@ function StrategicShell() {
       <RulesPanel open={rulesOpen} onClose={() => setRulesOpen(false)} />
       {/* ORDER 350I — portföljen som vy, öppnas från menyn. */}
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
+      {/* ORDER 360O §3 — historiken från menyn. */}
+      {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
+      {/* ORDER 360Q — byn minns från menyn. */}
+      {villageMemoryOpen && <VillageMemoryScreen onClose={() => setVillageMemoryOpen(false)} />}
+      {/* ORDER 360S — lokaltidningen (inkorgen med recensioner). */}
+      <ReviewsInbox open={reviewsOpen} onClose={() => setReviewsOpen(false)} />
       {/* ORDER 350K — Dagens vin, öppnas från menyn. Ett försök per dag. */}
       {dagensVinOpen && <DagensVinScreen onDone={() => setDagensVinOpen(false)} />}
       {/* ORDER 350L — Kunskapsstegen, öppnas från menyn. En körning i veckan. */}

@@ -32,6 +32,10 @@ export function TruckSpotPicker() {
   return (
     <div data-testid="truck-spot" data-spot={current} style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 12 }}>
       <div className="nx-label" style={{ color: 'inherit' }}>{tt(lang, 'spot.label')}</div>
+      {/* ORDER 360N §12 — platsvalet förklarar avgifterna. */}
+      <p className="nx-small" data-testid="truck-spot-fees-explained" style={{ margin: 0, opacity: 0.85 }}>
+        {tt(lang, 'spot.feesExplained', { fee: formatSek(FOODTRUCK.pitchFeeWeeklySek) })}
+      </p>
       <div role="radiogroup" aria-label={tt(lang, 'spot.label')} className="nxs-spot-grid">
         {TRUCK_SPOT_IDS.map((id) => {
           const open = truckSpotOpen(id, day);

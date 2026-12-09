@@ -1,0 +1,61 @@
+/* ORDER 360L §3 — lyckohjulets overlay och kort. */
+.nx-wheel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* Måste ligga över NameEntryOverlay (z-60) och business-name-overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 3, 0.85);
+  animation: nx-wheel-fade 220ms ease-out;
+}
+@keyframes nx-wheel-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.nx-wheel-card {
+  max-width: 500px;
+  width: 92%;
+  padding: 28px 32px 24px;
+  background: var(--w-paper, #f5ead5);
+  color: var(--w-ink, #2a1c13);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.nx-wheel-card h2 {
+  margin: 0;
+  font-family: var(--w-font-heading, Georgia, serif);
+}
+.nx-wheel-choices {
+  margin: 0;
+  opacity: 0.85;
+}
+.nx-wheel-stage {
+  margin: 10px 0;
+}
+.nx-wheel-pointer {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  color: var(--w-accent, #c9a24a);
+  z-index: 2;
+}
+.nx-wheel-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.nx-wheel-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

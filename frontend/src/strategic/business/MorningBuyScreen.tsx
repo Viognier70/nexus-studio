@@ -21,6 +21,9 @@ import { MISE_EN_PLACE } from '../../sim/balance';
 import { t as tt } from '../../content/nexusStrings';
 import { billAboveVinbarPct } from './bistroPrices';
 import { baseItemsFor, coverage, morningRows, spentTodaySek, stockValueSek, type DishRow, type DrinkRow } from '../simulation/morningBuy';
+import { ITEM_BATCH, PRICE_BAND } from '../../sim/balance';
+import { priceBandSek, dishPrice } from '../../sim/pricing';
+import { MorningActivityPanel } from './MorningActivityPanel';
 import { stockReadiness } from '../simulation/stockPackages';
 import { NxButton, NxLabel, u } from '../ui/system/components';
 import { formatSek } from '../ui/CashCounter';
@@ -71,15 +74,15 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
   const prep = misePlan(sim);
 
 
-  const buy = (items: Record<string, number>, from: HTMLElement) => {
-    const cost = itemsCostSek(items);
+  const buy = (items: Record<string, number>, from: HTMLElement, discount = 1) => {
+    const cost = itemsCostSek(items) * discount;
     if (sim.cash - cost < -creditLineSek(sim)) {
       shake(targetElement('cash'), 12);
       setNotice(T.notEnough);
       return;
     }
     setNotice(null);
-    dispatch({ type: 'BUY_ITEMS', items });
+    dispatch({ type: 'BUY_ITEMS', items, discount });
     flyTo('cash', from, strings.money.minus(Math.round(cost).toLocaleString(numberLocale())), -cost, { bg: 'var(--nx-accent)' });
   };
   const giveBack = (items: Record<string, number>, have: number, from: HTMLElement) => {
@@ -88,19 +91,51 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
     dispatch({ type: 'RETURN_ITEMS', items });
     flyTo('cash', from, strings.money.plus(Math.round(refund).toLocaleString(numberLocale())), refund, { bg: 'var(--nx-ink)' });
   };
-  const dishRow = (r: DishRow) => (
+  // ORDER 360J §1 — priset per rätt: en liten stepper som sätter menuPrices[dishId].
+  const setPrice = (dishId: string, delta: number) => {
+    const current = dishPrice(sim.economy, dishId);
+    dispatch({ type: 'SET_DISH_PRICE', dishId, priceSek: current + delta * PRICE_BAND.stepSek });
+  };
+  const dishRow = (r: DishRow) => {
+    const band = priceBandSek(r.dishId);
+    const atMin = band ? r.priceSek <= band.min : false;
+    const atMax = band ? r.priceSek >= band.max : false;
+    return (
     <div key={r.dishId} className="nxs-buy-row" data-testid={`buy-row-${r.dishId}`}>
       <div style={{ minWidth: 0 }}>
         <div className="nxs-row-title">{r.name}</div>
-        <div className="nxs-row-sub">{T.dishSub(formatSek(r.costSek), formatSek(r.priceSek))}</div>
+        <div className="nxs-row-sub">{T.dishSub(formatSek(r.costSek), formatSek(r.priceSek), formatSek(Math.max(0, r.priceSek - r.costSek)))}</div>
+        {/* ORDER 360J §1 — pris-sättare per rätt: ±10 kr-knappar inom ±40 % kring grundpriset. */}
+        {band && (
+          <div className="nxs-row-sub" data-testid={`price-${r.dishId}`} data-price={r.priceSek} data-min={band.min} data-max={band.max} style={{ display: 'flex', alignItems: 'center', gap: u(10), marginTop: u(4) }}>
+            <span className="nx-label" style={{ fontSize: `max(11px, ${u(12)})`, letterSpacing: '0.04em', opacity: 0.75 }}>{T.priceLabel}</span>
+            <button type="button" className="nx-btn nx-btn-secondary" style={{ padding: `${u(2)} ${u(10)}`, minWidth: u(28), borderRadius: 999 }} data-testid={`price-less-${r.dishId}`} disabled={atMin} onClick={() => setPrice(r.dishId, -1)}>−</button>
+            <span className="nx-num" style={{ minWidth: u(44), textAlign: 'center' }}>{formatSek(r.priceSek)}</span>
+            <button type="button" className="nx-btn nx-btn-secondary" style={{ padding: `${u(2)} ${u(10)}`, minWidth: u(28), borderRadius: 999 }} data-testid={`price-more-${r.dishId}`} disabled={atMax} onClick={() => setPrice(r.dishId, +1)}>+</button>
+            <span className="nx-label" style={{ fontSize: `max(10px, ${u(11)})`, opacity: 0.6 }}>{T.priceBand(formatSek(band.min), formatSek(band.max))}</span>
+          </div>
+        )}
         <div className="nxs-row-sub nxs-row-stock" data-testid={`stock-${r.dishId}`} data-portions={r.portions} data-evenings={r.evenings ?? ''} data-expires={r.expiresInDays ?? ''}>
           {r.portions > 0 ? [T.stockDish(r.portions), r.evenings !== null ? T.lasts(r.evenings) : null, r.expiresInDays !== null ? T.expires(r.expiresInDays) : null].filter(Boolean).join(' · ') : T.stockEmpty}
         </div>
       </div>
-      <Stepper id={r.dishId} qty={r.today} unit={T.unitPortion} name={r.name}
-        onLess={(el) => giveBack(r.items, r.today, el)} onMore={(el) => buy(r.items, el)} />
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: u(6) }}>
+        <Stepper id={r.dishId} qty={r.today} unit={T.unitPortion} name={r.name}
+          onLess={(el) => giveBack(r.items, r.today, el)} onMore={(el) => buy(r.items, el)} />
+        {/* ORDER 360J §3 — storpack: 4× dish-stepet (20 portioner) med 15 % rabatt per portion. */}
+        <button type="button" className="nx-btn nx-btn-quiet" data-testid={`buy-large-${r.dishId}`}
+          style={{ fontSize: `max(11px, ${u(12)})`, padding: `${u(4)} ${u(12)}` }}
+          onClick={(e) => buy(
+            Object.fromEntries(Object.entries(r.items).map(([k, n]) => [k, n * ITEM_BATCH.dishLargeMultiplier])),
+            e.currentTarget as HTMLElement,
+            ITEM_BATCH.dishLargeDiscount
+          )}>
+          {T.largePack(ITEM_BATCH.dish * ITEM_BATCH.dishLargeMultiplier, Math.round((1 - ITEM_BATCH.dishLargeDiscount) * 100))}
+        </button>
+      </div>
     </div>
-  );
+    );
+  };
   const drinkRow = (r: DrinkRow) => (
     <div key={r.ingredientId} className="nxs-buy-row" data-testid={`buy-row-${r.ingredientId}`}>
       <div style={{ minWidth: 0 }}>
@@ -184,6 +219,13 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
             <NxLabel>{T.potential}</NxLabel>
             <div className="nx-num" style={{ fontSize: u(30), marginTop: u(6) }}>{T.potentialIn(formatSek(cov.potentialSek))}</div>
             <div className="nxs-row-sub" style={{ marginTop: u(6) }}>{T.potentialNote}</div>
+          </div>
+          {/* ORDER 360K §3 — satsningarna flyttade hit från morgonens rullflik. */}
+          <div className="nxs-buy-block" data-testid="buy-activities">
+            <NxLabel>{strings.morning.activitiesHeading}</NxLabel>
+            <div style={{ maxHeight: u(200), overflowY: 'auto', marginTop: u(8) }}>
+              <MorningActivityPanel />
+            </div>
           </div>
           <div className="nxs-buy-actions" data-testid="buy-actions">
             {notice && <p className="nx-small nx-accent-text" style={{ fontWeight: 700 }} role="status" data-testid="buy-notice">{notice}</p>}

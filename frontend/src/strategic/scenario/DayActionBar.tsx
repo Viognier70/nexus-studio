@@ -39,7 +39,7 @@ import { stockForecast } from '../../sim/stockForecast';
 import { eventsSince } from '../../sim/serviceEvents';
 import { numberWord } from '../simulation/eveningAccount';
 import { activityById, activityName } from '../simulation/activities';
-import { MorningActivityPanel } from '../business/MorningActivityPanel';
+import { DinVag } from '../ui/DinVag';
 import { MorningMenuPanel } from '../business/MorningMenuPanel';
 import { morningRows } from '../simulation/morningBuy';
 import { packagesFor } from '../simulation/packages';
@@ -49,6 +49,7 @@ import { NxButton, NxLabel } from '../ui/system/components';
 import { NxIcon, ACTIVITY_ICON, PAVILION_ICON } from '../ui/screens/icons';
 import { useMentor } from '../ui/screens/mentor';
 import { TruckSpotPicker } from '../business/TruckSpotPicker';
+import { TruckInventoryPrep } from '../business/TruckInventoryPrep';
 import { PremisesMove } from '../business/PremisesMove';
 import '../ui/screens/screens.css';
 import { useOpenGuard } from '../ui/OpenGuard';
@@ -214,6 +215,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
           <NxLabel>
             <span className="nx-accent-text">
               {s.label(strings.calendar.weekdays[cal.weekday], cal.week, SEASON.weeks)}
+              {/* ORDER 360C §5 — tiden syns alltid: dagens service står med. */}
+              <span data-testid="morning-label-service">{s.labelService(cal.isServiceDay)}</span>
               {/* ORDER 315b del 2 — Designs D7 (venueTier.ts morningLine): krogens namn, steget och nivån.
                   ORDER 334 D — namnet är det spelaren gav banken när lokalen var vald. */}
               {business && bizName && <> · <span data-testid="morning-business-name">{bizName}</span></>}
@@ -242,6 +245,12 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
               ? strings.economy.noBusinessBody
               : cal.isServiceDay ? strings.morning.serviceDayBody : strings.morning.sundayBody}
           </p>
+          {/* ORDER 360C §1 — morgonen som orientering: en mening var om Måltidens hus och verksamheten. */}
+          <div className="nxs-dark-box nxs-mt-16" data-testid="morning-orientation" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+            <div className="nx-label nx-accent-text">{s.orientationHeading}</div>
+            <p className="nx-small" data-testid="morning-orientation-house"><strong>{strings.knowledge.houseButton}:</strong> {s.orientationHouse}</p>
+            <p className="nx-small" data-testid="morning-orientation-business"><strong>{business ? (stepName ?? strings.economy.classes[business]) : strings.economy.classes.foodtruck}:</strong> {s.orientationBusiness}</p>
+          </div>
           {morningEvents.length > 0 && (
             <p className="nx-small nxs-mt-8" data-testid="morning-events">
               <strong>{strings.service.morningEvents}:</strong> {morningEvents.map((e) => e.text).join(' ')}
@@ -275,10 +284,12 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
 
           <div className="nxs-two-col">
             {/* ORDER 300 §1/§3 — listorna scrollar i sin egen panel om de
-                inte ryms; skärmen scrollar inte. */}
+                inte ryms; skärmen scrollar inte.
+                ORDER 360K §3 — satsningarna flyttade till förberedelsen (MorningBuyScreen).
+                Här står bara en liten påminnelse och Din väg. */}
             <div>
-              <div className="nxs-list-head"><NxLabel>{s.activities}</NxLabel></div>
-              <div className="nxs-list-scroll" data-testid="morning-activities-scroll"><MorningActivityPanel /></div>
+              <div className="nxs-list-head"><NxLabel>{s.pathTitle}</NxLabel></div>
+              <div className="nxs-list-scroll" data-testid="morning-path-scroll"><DinVag sim={sim} /></div>
             </div>
             <div>
               <div className="nxs-list-head"><NxLabel>{s.pavilions}</NxLabel></div>
@@ -344,6 +355,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
                       {truckOf(sim).weather === 'rain' ? ` ${tt(lang, 'truck.forecastRain')}` : ''}
                     </p>
                   )}
+                  {/* ORDER 360R — storpack/småpack för luckan, med lagret i dag. */}
+                  <TruckInventoryPrep />
                 </div>
               ) : <MorningMenuPanel />}
               {/* ORDER 341 C — flytta krogen till en annan lokal (samma lokalval som vid övertagandet). */}
