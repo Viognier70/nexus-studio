@@ -1944,7 +1944,12 @@ export const SITTING = {
 export const VILLAGE_EVENING = {
   section: 'Tiden',
   fromMinute: SITTING.serviceStartHour * 60,
-  toMinute: SITTING.serviceEndHour * 60 + CLOCK.pickupAfterCloseMinutes
+  toMinute: SITTING.serviceEndHour * 60 + CLOCK.pickupAfterCloseMinutes,
+  // ORDER 376 (Anders 2026-12-09) — när DEV-URL:ens `#period=dinner` tvingar
+  // kvällsljuset men sim-tillståndet inte är i middag (visual regression), används
+  // detta e-värde (0.5 = mitt i kvällen) i stället för klocktidens linjära värde.
+  // Hamnar efter LIGHTS.homes.on-tändning och innan bed-släckning (0.84–1.0).
+  forcedDinnerMidpoint: 0.5
 } as const;
 
 // ORDER 300 §6 (Anders 2026-10-04): "Förberedelsetiden mellan 18.00 och
