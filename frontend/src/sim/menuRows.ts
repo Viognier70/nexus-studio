@@ -5,7 +5,15 @@
 
 import type { SimulationState } from '../strategic/types';
 import { MEDAL_LEVELS, MENU_ROWS } from './balance';
-import { tillSek } from '../strategic/simulation/eveningEconomy';
+
+// Lokal kopia av tillSek-formeln (strategic/simulation/eveningEconomy.ts) för att
+// undvika cirkelberoende: sim/menuRows.ts → eveningEconomy.ts → sim/*.ts. Samma
+// semantik: kvällskassan = state.revenue sedan servicen började, annars day.tillAtClose.
+function tonightRevenueSek(state: SimulationState): number {
+  const start = state.day.revenueAtServiceStart;
+  if (start === null || start === undefined) return state.day.tillAtClose ?? 0;
+  return state.revenue - start;
+}
 
 type MenuRow = typeof MENU_ROWS.vagnen[number] | typeof MENU_ROWS.vinbaren[number];
 
@@ -66,9 +74,9 @@ export function menuRowBreakdown(state: SimulationState, kind: 'vagnen' | 'vinba
   const rows = effectiveMenuRows(state, kind);
   const bills = state.day.billsTonight ?? 0;
   if (bills <= 0 || rows.length === 0) return [];
-  // Kvällens totala intäkt i kronor (tillSek läser kvällskassan direkt i SEK, så
-  // vi slipper kSEK→SEK-konverteringen och balance.ts-testet).
-  const revSek = tillSek(state);
+  // Kvällens totala intäkt i kronor — samma formel som tillSek, inline för att
+  // undvika cirkelberoende.
+  const revSek = tonightRevenueSek(state);
   const avgBill = bills > 0 ? revSek / bills : 0;
   return rows.map((r) => ({
     id: r.id,
