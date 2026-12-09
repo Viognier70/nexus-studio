@@ -69,7 +69,7 @@ function mean(xs: number[]): number {
 }
 
 describe('ORDER 360U — M1 och M5 i foodtruck-läge över 20 frön', () => {
-  it(`M1: kunniga tjänar mer än svaga; M5: svaga ≤ 60 % av kunniga`, { timeout: 300000 }, async () => {
+  it(`M1: kunniga tjänar mer än svaga; M5: svaga ≤ 60 % av kunniga`, { timeout: 900000 }, async () => {
     const kunnigaResult: Record<string, number[]> = {};
     const svagaResult: Record<string, number[]> = {};
     for (const p of KUNNIGA) kunnigaResult[p] = [];

@@ -7,6 +7,7 @@ import { GAME_MINUTES_PER_SIM_SECOND, INCIDENTS, SITTING, VILLAGE_EVENING } from
 import { strings } from '../content/strings';
 import { OPENING_DURATION_SEC, PREP_DURATION_SEC } from '../strategic/simulation/constants';
 import { businessHasMiseEnPlace } from '../strategic/business/businessClass';
+import { harnessParams } from '../strategic/testHarness/urlParams';
 
 const MINUTES_PER_HOUR = INCIDENTS.minutesPerHour;
 
@@ -46,9 +47,24 @@ export function formatClock(minutes: number): string {
 // ORDER 297 — kvällens gång e (0–1) för byns kvällsljus: från att servicen
 // börjar till att den sista krogen har stängt och de sista gått
 // (balance.ts VILLAGE_EVENING). Efter servicen är det natt (1); på dagen null.
+// ORDER 376 (Anders 2026-12-09, provspelet av visual regression) — DEV-URL:ens
+// `#period=dinner`/`#period=evening` tvingar igång kvällsljuset också när
+// sim-tillståndet inte har hunnit till kvällen. Utan den kopplingen renderar
+// `VillageWindows` ingenting under visual-regression-körningen (poserna
+// `lit-window-dinner` och `village-strategic-dinner` har `period=dinner` i
+// URL:en men sim-tillståndet är `morning`), vilket gav R=49 G=68 B=66 i
+// lit-window-rutan (byggnadens fasad, inte fönstret) och R=27 G=28 B=22 i
+// village-strategic-dinner-rutan (mörk fasad utan tänd huset). I prod är
+// `harnessParams.period === null` och funktionen beter sig som förut.
 export function eveningProgress(state: SimulationState): number | null {
-  if (state.day.period === 'evening') return 1;
-  if (state.day.period !== 'dinner') return null;
+  const forced = import.meta.env.DEV ? harnessParams.period : null;
+  const effective = forced ?? state.day.period;
+  if (effective === 'evening') return 1;
+  if (effective !== 'dinner') return null;
+  // När URL:en tvingar dinner men sim-tillståndet är någon annanstans,
+  // returnera VILLAGE_EVENING.forcedDinnerMidpoint (mitt i kvällen) så att de
+  // flesta fönster tänds (LIGHTS.homes.on = [0.0, 0.1] och bed = [0.84, 1.0]).
+  if (state.day.period !== 'dinner') return VILLAGE_EVENING.forcedDinnerMidpoint;
   const span = VILLAGE_EVENING.toMinute - VILLAGE_EVENING.fromMinute;
   return Math.max(0, Math.min(1, (clockMinutes(state) - VILLAGE_EVENING.fromMinute) / span));
 }

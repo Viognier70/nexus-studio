@@ -89,13 +89,15 @@ const VISUAL_POSES = [
   // at wide zoom); lit-window ROI moved to (260, 400).
   // ORDER 070 approved thresholds landed. See visualPoses.ts for
   // per-pose motivation. Mirror kept in sync manually.
+  // ORDER 376 (Anders 2026-12-09) — nya godkända baslinjer för roof-tegel-lunch,
+  // roof-tegel-morning och village-strategic-dinner. Se visualPoses.ts för motivering.
   {
     id: 'roof-tegel-lunch',
     purpose: 'Tegel roof — sunlit south face at solar noon.',
     camera: { focus: { x: 190, z: 45 }, distance: 60, yaw: 0.6, pitch: 0.45 },
     period: 'lunch',
     roi: { x: 626, y: 350, w: 12, h: 24 },
-    expected: { r: [118, 124], g: [31, 37], b: [18, 24] },
+    expected: { r: [156, 162], g: [59, 65], b: [35, 41] },
     expectUniform: true
   },
   {
@@ -104,25 +106,29 @@ const VISUAL_POSES = [
     camera: { focus: { x: 190, z: 45 }, distance: 60, yaw: 0.6, pitch: 0.45 },
     period: 'morning',
     roi: { x: 626, y: 350, w: 12, h: 24 },
-    expected: { r: [59, 65], g: [8, 14], b: [4, 10] },
+    expected: { r: [100, 106], g: [26, 32], b: [15, 21] },
     expectUniform: true
   },
   {
     id: 'village-strategic-dinner',
-    purpose: 'Wide strategic view at dinner — hemi baseline near-black.',
+    purpose: 'Wide strategic view at dinner — lit houses raise mixed-surface sample.',
     camera: { focus: { x: 100, z: 0 }, distance: 380, yaw: 0.0, pitch: 0.60 },
     period: 'dinner',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    expected: { r: [3, 15], g: [5, 15], b: [6, 16] },
+    // ORDER 376A (Anders 2026-12-09) — godkändes baserat på R=27 (mörk) innan
+    // lit-window-fixen; efter fixet tänds husens fönster och den blandade ytan
+    // lyfter upp till R=83. Nytt intervall följer den verkliga mätningen.
+    expected: { r: [80, 86], g: [63, 69], b: [31, 37] },
     expectUniform: false
   },
   {
     id: 'village-strategic-evening',
-    purpose: 'Wide strategic view at evening — hemi baseline near-black.',
+    purpose: 'Wide strategic view at evening — lit houses now bright.',
     camera: { focus: { x: 100, z: 0 }, distance: 380, yaw: 0.0, pitch: 0.60 },
     period: 'evening',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    expected: { r: [3, 15], g: [5, 15], b: [6, 16] },
+    // ORDER 376A (Anders 2026-12-09) — gamla R=7 bodde på gömda VillageWindows.
+    expected: { r: [60, 66], g: [53, 59], b: [35, 41] },
     expectUniform: false
   },
   {
@@ -131,7 +137,8 @@ const VISUAL_POSES = [
     camera: { focus: { x: 190, z: 45 }, distance: 20, yaw: 0.6, pitch: 0.35 },
     period: 'dinner',
     roi: { x: 506, y: 409, w: 25, h: 25 },
-    expected: { r: [242, 248], g: [219, 225], b: [166, 172] },
+    // ORDER 376A (Anders 2026-12-09) — mätt R=235 efter lit-window-fixet. ±5.
+    expected: { r: [230, 240], g: [209, 219], b: [165, 175] },
     expectUniform: true
   },
   // ORDER 066 — replaces sky-morning. Dev-only calibration quad

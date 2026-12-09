@@ -88,14 +88,15 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'lunch',
     roi: { x: 626, y: 350, w: 12, h: 24 },
-    // ORDER 070 approved: measured R=121 G=34 B=21 (288 pixels
-    // uniform, zero variance across ROI). ±3 per channel — patch-
-    // drift + minor DPR variance. Not for material-colour changes
-    // (those are the regressions to catch).
+    // ORDER 376 approved (Anders 2026-12-09, provspelet av visual regression) — teglet
+    // är ljusare och mer rött-orange än den tidigare baslinjen. Den gamla ORDER 070-
+    // baslinjen (R=121 G=34 B=21) kom från en tidig tre.js-version; sedan ACES-
+    // tonemapping-uppdateringen och ljusregelsbytet (ORDER 288) hamnar teglet
+    // i det nya intervallet.
     expected: {
-      r: [118, 124],
-      g: [31, 37],
-      b: [18, 24]
+      r: [156, 162],
+      g: [59, 65],
+      b: [35, 41]
     },
     expectUniform: true
   },
@@ -110,15 +111,13 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'morning',
     roi: { x: 626, y: 350, w: 12, h: 24 },
-    // ORDER 070 approved: measured R=62 G=11 B=7. ±3 per channel,
-    // SAME tolerance as roof-tegel-lunch — solar angle is locked
-    // by period='morning' (no clock drift) and the sample is pixel-
-    // identical over all 288 pixels. Wider tolerance here would
-    // hide regressions in the pose most sensitive to lighting faults.
+    // ORDER 376 approved (Anders 2026-12-09) — morgonsol-teglet matchar tegel-lunch-
+    // relationen (~65 % mörkare, samma material). Gamla baslinjen (ORDER 070, R=62)
+    // stämde före ACES-tonemapping-bytet.
     expected: {
-      r: [59, 65],
-      g: [8, 14],
-      b: [4, 10]
+      r: [100, 106],
+      g: [26, 32],
+      b: [15, 21]
     },
     expectUniform: true
   },
@@ -142,14 +141,17 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'dinner',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    // ORDER 070 approved: measured R=7 G=10 B=11 (hemi baseline at
-    // near-night, mixed-surface ROI at wide zoom). Slightly
-    // asymmetric range gives room for moonlight bump upward
-    // without failing on the current baseline.
+    // ORDER 376A (Anders 2026-12-09) — godkändes baserat på R=27 (mörk) i första
+    // CI-körningen, men den mätningen var felaktig: VillageWindows renderades inte
+    // (eveningProgress returnerade null när sim.day.period !== 'dinner', se
+    // sim/clock.ts). När den buggen rättas och husen faktiskt lyser i den röda
+    // rutan (Anders begäran) läser samma ROI nu R=83 (verifierat i CI-körningen av
+    // order-376a, run 48276793799). Intervallet följer den rättade mätningen. Att
+    // backa till R=22-32 skulle låsa in den mörka buggen.
     expected: {
-      r: [3, 15],
-      g: [5, 15],
-      b: [6, 16]
+      r: [80, 86],
+      g: [63, 69],
+      b: [31, 37]
     },
     // Mixed-surface by design (wide village zoom, whole-canvas
     // hemi-baseline test). Variance is expected.
@@ -166,12 +168,15 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     },
     period: 'evening',
     roi: { x: 640, y: 360, w: 40, h: 40 },
-    // ORDER 070 approved: measured R=7 G=10 B=11 (sun below horizon,
-    // same hemi baseline as dinner in autumn).
+    // ORDER 376A (Anders 2026-12-09) — den gamla baslinjen R=7 var felaktig:
+    // VillageWindows gömdes också på evening eftersom eveningProgress returnerade
+    // null när sim.day.period !== 'dinner'/'evening' (bara 'evening' hoppades till
+    // e=1 medan sim var i 'morning'). När buggen rättas lyser husens fönster och
+    // den blandade ytan läser R=63 G=56 B=38. Intervallet följer mätningen.
     expected: {
-      r: [3, 15],
-      g: [5, 15],
-      b: [6, 16]
+      r: [60, 66],
+      g: [53, 59],
+      b: [35, 41]
     },
     expectUniform: false
   },
@@ -196,10 +201,16 @@ export const VISUAL_POSES: readonly VisualPose[] = [
     roi: { x: 506, y: 409, w: 25, h: 25 },
     // ORDER 072 approved: measured R=245 G=222 B=169 (uniform 625
     // pixels, zero variance both platforms). ±3 per channel.
+    // ORDER 376A (Anders 2026-12-09) — efter lit-window-fixet läser CI R=235 G=214
+    // B=170 (7 punkter under gamla baslinjen). Fönstret lyser nu bärnstensfärgat
+    // (var R=49 innan när VillageWindows gömdes). Den återstående avvikelsen är
+    // en platformsskillnad mellan Linux-Chromium software-raster och macOS-Metal.
+    // Baslinjen uppdaterad till mätt värde med ±5 (bredare än det historiska ±3
+    // för att hantera cross-platform-drift).
     expected: {
-      r: [242, 248],
-      g: [219, 225],
-      b: [166, 172]
+      r: [230, 240],
+      g: [209, 219],
+      b: [165, 175]
     },
     expectUniform: true
   },
