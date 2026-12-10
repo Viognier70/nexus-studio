@@ -128,9 +128,12 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     if (!visit || visit.answers.length > 0) return;
     setPracticeStarted(false);
   }, [visit?.pavilion, visit?.mode, visit]);
-  // ORDER 380C (Anders 2026-12-09) — inspektionen får bara visas på morgonen. Tidigare kunde
-  // ett orphanat sim.inspektion-läge låta D14d-köket skymta bakom morgonens paneler nästa dag.
-  const inspektionActive = !!sim.inspektion && sim.day.period === 'morning';
+  // ORDER 380C §3 (Anders 2026-12-10) — inspektionen renderas bara när spelaren aktivt är
+  // inne i Måltidens hus (open=true). Reducern rensar sim.inspektion vid CLOSE_VISIT,
+  // dygnsrollover och vid husstängning (StrategicApp.onClose dispatchar INSPEKTION_CLOSE),
+  // så orphan-läge skymtar inte bakom morgonpanelerna. Period-check bevaras som extra
+  // försvar.
+  const inspektionActive = !!sim.inspektion && open && sim.day.period === 'morning';
   if (!open && !visit && !inspektionActive) return null;
 
   // ORDER 377 §2 — Inspektionen i Metodköket. Visa dess skärm så länge rundan pågår;
