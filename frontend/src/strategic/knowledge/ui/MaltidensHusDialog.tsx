@@ -128,11 +128,14 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     if (!visit || visit.answers.length > 0) return;
     setPracticeStarted(false);
   }, [visit?.pavilion, visit?.mode, visit]);
-  if (!open && !visit && !sim.inspektion) return null;
+  // ORDER 380C (Anders 2026-12-09) — inspektionen får bara visas på morgonen. Tidigare kunde
+  // ett orphanat sim.inspektion-läge låta D14d-köket skymta bakom morgonens paneler nästa dag.
+  const inspektionActive = !!sim.inspektion && sim.day.period === 'morning';
+  if (!open && !visit && !inspektionActive) return null;
 
   // ORDER 377 §2 — Inspektionen i Metodköket. Visa dess skärm så länge rundan pågår;
   // post-runda kör InspektionScreen själv facitet och ropar onClose när spelaren stänger.
-  if (sim.inspektion) {
+  if (inspektionActive) {
     return <InspektionScreen onClose={onClose} />;
   }
 

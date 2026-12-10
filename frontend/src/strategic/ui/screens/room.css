@@ -21,7 +21,16 @@
   padding: calc(28 * var(--nx-u)) calc(28 * var(--nx-u)) calc(20 * var(--nx-u));
   overflow-y: auto; min-height: 0; pointer-events: auto;
   font-size: max(13px, calc(24 * var(--nx-u)));
+  /* ORDER 380C (Anders 2026-12-09, provspelet) — panelerna klipptes utan synlig
+     rullningsindikation ("Kock · 1 400 kr/kväll", "Korta menyn"). Lite bredare
+     scrollbar med mässingston så spelaren ser att det finns mer. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215, 162, 76, 0.55) rgba(42, 28, 19, 0.2);
 }
+.nxr-panel::-webkit-scrollbar { width: max(8px, calc(10 * var(--nx-u))); }
+.nxr-panel::-webkit-scrollbar-track { background: rgba(42, 28, 19, 0.2); }
+.nxr-panel::-webkit-scrollbar-thumb { background: rgba(215, 162, 76, 0.55); border-radius: 4px; }
+.nxr-panel::-webkit-scrollbar-thumb:hover { background: rgba(215, 162, 76, 0.85); }
 .nxr-aside > .nxr-panel, .nxr-stack > .nxr-panel { max-height: 100%; }
 .nxr-stack > .nxr-panel { flex: 0 1 auto; }
 .nxr-body { margin: calc(10 * var(--nx-u)) 0 calc(14 * var(--nx-u)); }
