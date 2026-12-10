@@ -127,12 +127,34 @@ try {
   step(`04 intro stage.t ≈ ${asaT.toFixed(1)} (Åsa borde synas)`);
   await probe('asa-at-35', () => {
     const r = window.__nxOpeningMentor;
-    return r ? {
+    if (!r) return null;
+    r.updateMatrixWorld(true);
+    // Räkna synliga mesher inom camera-frustum.
+    let meshes = 0, visibleMeshes = 0;
+    r.traverse((o) => { if (o.isMesh) { meshes++; if (o.visible) visibleMeshes++; } });
+    // Hämta bbox i världskoord.
+    let minX=Infinity, minY=Infinity, minZ=Infinity, maxX=-Infinity, maxY=-Infinity, maxZ=-Infinity;
+    r.traverse((o) => {
+      if (o.geometry && !o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      if (o.geometry && o.geometry.boundingBox) {
+        const bb = o.geometry.boundingBox.clone();
+        bb.applyMatrix4(o.matrixWorld);
+        minX = Math.min(minX, bb.min.x); minY = Math.min(minY, bb.min.y); minZ = Math.min(minZ, bb.min.z);
+        maxX = Math.max(maxX, bb.max.x); maxY = Math.max(maxY, bb.max.y); maxZ = Math.max(maxZ, bb.max.z);
+      }
+    });
+    return {
       visible: r.visible,
       position: { x: r.position.x.toFixed(1), y: r.position.y.toFixed(1), z: r.position.z.toFixed(1) },
       scale: r.scale.x.toFixed(2),
-      inScene: !!r.parent
-    } : null;
+      inScene: !!r.parent,
+      meshes, visibleMeshes,
+      worldBbox: isFinite(minX) ? { min: [minX.toFixed(1), minY.toFixed(1), minZ.toFixed(1)], max: [maxX.toFixed(1), maxY.toFixed(1), maxZ.toFixed(1)] } : null,
+      camFocus: document.body.dataset.camFocus,
+      camDist: document.body.dataset.camDist,
+      camYaw: document.body.dataset.camYaw,
+      camPitch: document.body.dataset.camPitch
+    };
   });
   await shot('04-intro-asa-moment');
 
@@ -163,15 +185,54 @@ try {
   }
   await shot('06-morning');
 
-  // Byn-vy: tryck V (byn).
+  // Byn-vy: fäll först morgonpanelen till mini-bar (knappen "aside"), tryck sen V.
+  const aside = await page.$('[data-testid=morning-aside]');
+  if (aside) { await aside.click(); step('07 morning-aside'); await delay(800); }
   await page.keyboard.press('v');
-  await delay(2500);
+  await delay(3500);
   step('07 village view');
+
+  // Göm panelerna med visibility:hidden för att få en ren byn-screenshot.
+  await page.evaluate(() => {
+    for (const sel of ['[data-testid=day-action-bar]', '.gb-topright', '.gb-topleft', '[data-testid=mentor]', '.nx-asa-bubble', '.nxr-aside']) {
+      document.querySelectorAll(sel).forEach((el) => { el.style.visibility = 'hidden'; });
+    }
+  });
+  await delay(500);
+  await shot('07a-village-clean');
+  // Återställ panelerna.
+  await page.evaluate(() => {
+    for (const sel of ['[data-testid=day-action-bar]', '.gb-topright', '.gb-topleft', '[data-testid=mentor]', '.nx-asa-bubble', '.nxr-aside']) {
+      document.querySelectorAll(sel).forEach((el) => { el.style.visibility = ''; });
+    }
+  });
 
   // Mät fps och räkna byggnader i scenen.
   const fps = await measureFps(4);
   report.fps.push({ view: 'village', ...fps });
   step(`07 village fps=${fps.fps.toFixed(1)}`);
+
+  // Räkna byggnader + jämför mot WORLD_RAW_BUILDINGS.
+  await probe('village-buildings', () => {
+    // Försök hitta Three.js-scenen via R3F:s internal.
+    let counts = null;
+    try {
+      const canvases = document.querySelectorAll('canvas');
+      // Fallback: läs ds.
+      counts = { canvasCount: canvases.length };
+    } catch (e) { counts = { err: String(e) }; }
+    return {
+      bodyDataset: {
+        level: document.body.dataset.level,
+        camDistance: document.body.dataset.camDistance,
+        villageWindows: document.body.dataset.villageWindows,
+        villageWindowsLit: document.body.dataset.villageWindowsLit,
+        streetLamps: document.body.dataset.streetLamps,
+        villageWalkers: document.body.dataset.villageWalkers
+      },
+      ...counts
+    };
+  });
 
   await probe('village-stats', () => {
     const scene = window.__nxScene || null;
@@ -299,10 +360,39 @@ try {
   if (toMedals2) { await toMedals2.click().catch(() => {}); await delay(1000); }
   step('10b back at MD1');
   const inspBtn = await page.$('[data-testid=metodkoket-inspektion]');
+  await probe('before-insp-click', () => {
+    const btn = document.querySelector('[data-testid=metodkoket-inspektion]');
+    const md1 = document.querySelector('[data-testid=screen-MD1]');
+    const house = document.querySelector('[data-testid=maltidens-hus]');
+    const insp = document.querySelector('[data-testid=inspektion-screen]');
+    return {
+      btnPresent: !!btn,
+      btnDisabled: btn ? btn.disabled : null,
+      btnText: btn ? (btn.textContent || '').trim().slice(0, 40) : null,
+      md1Present: !!md1,
+      houseDialogPresent: !!house,
+      inspScreenPresent: !!insp
+    };
+  });
   if (inspBtn) {
     await inspBtn.click();
     step('11 metodkoket-inspektion');
     await delay(2500);
+    await probe('after-insp-click', () => {
+      const btn = document.querySelector('[data-testid=metodkoket-inspektion]');
+      const md1 = document.querySelector('[data-testid=screen-MD1]');
+      const house = document.querySelector('[data-testid=maltidens-hus]');
+      const insp = document.querySelector('[data-testid=inspektion-screen]');
+      const svg = document.querySelector('[data-testid=inspektion-svg]');
+      return {
+        btnPresent: !!btn,
+        md1Present: !!md1,
+        houseDialogPresent: !!house,
+        inspScreenPresent: !!insp,
+        svgPresent: !!svg,
+        bodyDatasetOpening: document.body.dataset.opening ?? null
+      };
+    });
     await shot('11-inspektion');
     await probe('inspektion', () => {
       const svg = document.querySelector('[data-testid=inspektion-svg]');
