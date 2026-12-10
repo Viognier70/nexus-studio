@@ -7,13 +7,13 @@
 
 ## Delorder-sammanfattning
 
-| Delorder | Commit | Status |
+| Delorder | Commit(s) | Status |
 |---|---|---|
-| 380A — Lockup efter Måltidens hus | — (dokumenterad i denna rapport, inget kodfix) | Reproducerade inte en hård låsning; se §380A |
+| 380A — Lockup efter Måltidens hus | — (dokumenterad; inget kodfix) | Reproducerade inte en hård låsning; se §380A |
 | 380B — Kontrast i provfrågan | `36bed8b5` | Klart |
-| 380C — Morgonvyn | `05fedef3` | Klart |
+| 380C — Morgonvyn | `05fedef3` + `0642f228` (§3-uppföljning) | Klart |
 | 380D — Dag-1-regler | `205581af` | Klart |
-| 380E — Introfilmen | `d6f040fc` | Delvis klart (se §380E) |
+| 380E — Introfilmen | `d6f040fc` + Åsa-fix (§380E) | Delvis klart |
 | 380F — Kunskapsgrunden-modalen | `42bde295` | Klart |
 
 ---
@@ -92,6 +92,26 @@ genomskinligt rum. Efter rättelsen renderar frågekortet med opakt papper och m
 reproduceras i aktuella `InvestmentPanel` eller `room.css`. Behöver ny skärmdump från
 provspelaren för att lokalisera.
 
+### §3-uppföljning (commit `0642f228`)
+
+Provspelet 2026-12-10: inspektionsköket syntes trots förra försöket. Period-checken dolde
+skärmen bara efter dagsrollover — orphan-läget låg kvar hela morgonen.
+
+**Rotorsak:** `INSPEKTION_END` satte `inspektion.result` men lämnade staten kvar. Om
+spelaren stängde huset utan att klicka "Stäng"-knappen i facitet (reducern förutsatte
+dispatch av `INSPEKTION_CLOSE`) låg staten kvar till nästa gång huset öppnades, då
+`InspektionScreen` renderades istället för MD1.
+
+**Rättelse:**
+- `reducer.ts` `CLOSE_VISIT`: rensar `state.inspektion` innan `afterVisitClosed`.
+- `reducer.ts` END_EVENING-dygnsrollover: `inspektion: null` i nya dagens state.
+- `StrategicApp.tsx`: husets `onClose` dispatchar `INSPEKTION_CLOSE` före `setHouseOpen(false)`.
+- `MaltidensHusDialog.tsx`: `inspektionActive` kräver `open=true` (inte bara `period=morning`).
+
+**Test:** `order380C3InspektionGuard.test.tsx` (5 st) — "ny kampanj → morgon → ingen
+InspektionScreen", open=false även med inspektion aktiv, INSPEKTION_START + open=true
+renderar, CLOSE_VISIT och INSPEKTION_CLOSE rensar.
+
 ---
 
 ## §380D — Dag-1-regler
@@ -125,13 +145,51 @@ minuskväll, pluskväll räknas inte, Investment alltid synlig. Alla 5 gröna.
 
 **Delvis klart.** Tre punkter i ordern:
 
-**1. Åsa syns inte**
-- `createAsa()` är rena three.js-mesh (ingen glb-laddning), så det är osannolikt ett
-  laddningsfel.
-- Lagt in `console.warn('[OpeningMentor] createAsa gav en tom rigg')` i
-  `OpeningMentor.tsx` som fyrar om riggen saknar barn efter mount.
-- **Behöver provspelare med öppna devtools** för att bekräfta om varningen fyrar och vad
-  orsaken är. Fram tills dess står detta som "diagnostik på plats, väntar observation".
+**1. Åsa syns inte — Playwright-diagnos (2026-12-10) + rättelse**
+
+**Repro:** `frontend/scripts/order380e-asa.mjs` kör introt, läser `window.__nxOpeningMentor`
+och `window.__nxOpeningStage` vid `stage.t ≈ 30, 35, 37, 40 s` och tar skärmbilder.
+
+**Diagnos:**
+- `createAsa()` fungerar: riggens root har 54 Object3D-barn, 31 synliga mesher.
+- Position vid `stage.t=30+`: `(560.3, 0, -100.6)` — korrekt dörrposition.
+- Scale: `1.45` (MENTOR.scale) — korrekt.
+- bbox: `(559.78, 0, -101.17) → (560.82, 2.58, -100.13)` — 2,58 m hög figur.
+- Kameran är på henne: focus `(560.3, -100.6)`, distans `37 m`.
+- `parentScale` är `(1,1,1)` — ingen scale-0-parent döljer henne.
+
+**Men screenshoten vid t≈35 visar ingen tydlig figur mot väggen.** Problemet är inte
+laddnings- eller riggfel. Hon placeras korrekt men blir visuellt oläsbar av två skäl:
+
+1. **Evening-ljuset är dämpat vid dist 36–40 m.** `OPENING_LIGHT_GAIN` hade `light: 1,5
+   exposure: 1,05` vid 38 m (kalibrerat för tomma barens 24 m-close-up). Åsas dark-blue
+   klänning (#24477a) försvann i det dimmade kvällsljuset.
+2. **Mycket litet kontrastband mot väggen.** Hennes klänning skiftar mot väggens brunare
+   evening-ton; silhuetten är nästan osynlig utan särskilt rim-ljus.
+
+**Rättelser (`openingLight.ts`, `OpeningMentor.tsx`):**
+- `OPENING_LIGHT_GAIN` dist 38 höjd från `light:1,5 exposure:1,05` till `2,8/1,4`.
+  Dist 24 höjd från `1,5/1,05` till `2,4/1,25`. Tomma barens scen rör sig inte — den har
+  egen `BAR_EXPOSURE_GAIN` på separat duk (`BAR_EXPOSURE_GAIN = 1,6`).
+- `OpeningMentor` ljusnar Åsas dressfärg en aning (`#24477a → #2d568f`, +~20 % L) och
+  dressShade (`#1b3760 → #264878`) så silhuetten står emot kvällspaletten. **Ingen
+  emissive** — ingen "självlysande"-känsla.
+- `OpeningMentor` lägger ett mjukt **kantljus** (DirectionalLight, intensity 0,9, färg
+  `#ffe0b0`) från ovan-bakom henne (3,5 m upp, 1,5 m in i huset) mot gatan. Ger
+  konturlinje utan att lysa upp fronten.
+
+**Före/efter:**
+- `reports/order380e/04-t35s-FORE-fix.png` (före) + `04-t35s-EFTER-fix.png` (efter).
+- Samma för `05-t37s-*`.
+- Side-by-side-sammansättning: `reports/order380e/00-fore-efter-04.png`.
+
+**Fortfarande oklart:** Playwright-headlessen renderar scenen vid ~25 % real-tid (CPU-
+bundna raycasts + heavy scene) och scenen i den körningen tycks ha kamera-framing där en
+närliggande byggnadsvägg delvis skymmer Åsa — syns som en stor brun yta i center av
+vyn. På en riktig spelare-maskin med 60 FPS kan framingen vara annorlunda (animationer
+ease:as olika); det är inte entydigt att samma vägg-skymning sker i spelet. Flaggat som
+Design-uppgift om det kvarstår i verkligt provspel: justera `VILLAGE_CAM mentor:
+{side}` i `oppningManus.js` så kameran står mer åt gatansidan.
 
 **2. Introt visar bara vinbaren**
 - Lagt till en namn-rotation under glimpse-fasen (t 17–33 s) som visar v1:s sju

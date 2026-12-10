@@ -1,0 +1,364 @@
+{
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 4,
+      "shot": "01-start.png"
+    },
+    {
+      "name": "registered",
+      "t": 51
+    },
+    {
+      "name": "opening-started",
+      "t": 81,
+      "shot": "02-opening-start.png"
+    },
+    {
+      "name": "stage.t ≈ 30.1s (target 30, MENTOR_FROM_S)",
+      "t": 237,
+      "shot": "03-t30s-mentor-from.png"
+    },
+    {
+      "name": "stage.t ≈ 35.2s (target 35, glance/greet)",
+      "t": 264,
+      "shot": "04-t35s-glance-greet.png"
+    },
+    {
+      "name": "stage.t ≈ 37.2s (target 37, post-greet)",
+      "t": 274,
+      "shot": "05-t37s-post-greet.png"
+    },
+    {
+      "name": "stage.t ≈ 40.1s (target 40, opening ends)",
+      "t": 288,
+      "shot": "06-t40s-ends.png"
+    }
+  ],
+  "errors": [],
+  "asaSnapshots": [
+    {
+      "label": "03-t30s-mentor-from",
+      "asa": {
+        "present": true,
+        "visible": true,
+        "position": {
+          "x": 560.3004834088933,
+          "y": 0,
+          "z": -100.64914573764122
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        },
+        "inScene": true,
+        "parentName": "part:OpeningMentor",
+        "parentScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bbox": {
+          "min": {
+            "x": 559.7818279780347,
+            "y": -0.014127846732266643,
+            "z": -101.16780116849989
+          },
+          "max": {
+            "x": 560.8206627980227,
+            "y": 2.5793580387839876,
+            "z": -100.13049030678255
+          }
+        }
+      },
+      "stage": {
+        "active": true,
+        "t": 30.193000000000154,
+        "e": 0.285,
+        "light": 0.9
+      },
+      "bodyDataset": {
+        "focus": "",
+        "focusUnfold": "",
+        "villageWalkers": "254",
+        "streetLamps": "187",
+        "villageWindows": "3098",
+        "streetLampsLit": "187",
+        "camDistance": "40",
+        "camTarget": "40",
+        "camFov": "34.7",
+        "camFocus": "560.3,-100.6",
+        "level": "street",
+        "roomEquipment": "",
+        "villageOnWay": "0",
+        "villageGroups": "0",
+        "villageTurnedAway": "0",
+        "villageOutHomes": "0",
+        "villageStreet": "{\"groups\":{\"student\":0,\"villager\":0,\"tourist\":0,\"gourmet\":0,\"business\":0},\"screen\":[],\"sizes\":[0,0,0,0],\"left\":0,\"right\":0,\"pausing\":0,\"gathering\":0,\"wordAway\":0}",
+        "roomGrade": "morning",
+        "opening": "1",
+        "villageWindowsLit": "2346",
+        "simSeated": "0",
+        "roomSeated": "0",
+        "roomGuests": "0",
+        "camDist": "40.00",
+        "camPitch": "0.500",
+        "camYaw": "-0.921",
+        "speedNow": "2",
+        "moment": "",
+        "reactions": "",
+        "djShown": "0",
+        "wellbeingPlates": "",
+        "orkRings": "",
+        "guestGroups": "",
+        "faceDist": "{\"n\":0}",
+        "streetGaits": "{}",
+        "figuresDown": "{\"n\":7,\"faults\":[{\"kind\":\"staff\",\"id\":\"server\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"server2\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"bartender\",\"fault\":\"lying\",\"pose\":\"pour\",\"clip\":\"bar.pour\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"sommelier\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"cook\",\"fault\":\"lying\",\"pose\":\"cook\",\"clip\":\"cook.station\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"dish\",\"fault\":\"lying\",\"pose\":\"dish\",\"clip\":\"dish.wash\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"host\",\"fault\":\"lying\",\"pose\":\"checkBook\",\"clip\":\"host.checkBook\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74}]}"
+      }
+    },
+    {
+      "label": "04-t35s-glance-greet",
+      "asa": {
+        "present": true,
+        "visible": true,
+        "position": {
+          "x": 560.3004834088933,
+          "y": 0,
+          "z": -100.64914573764122
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        },
+        "inScene": true,
+        "parentName": "part:OpeningMentor",
+        "parentScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bbox": {
+          "min": {
+            "x": 559.7701473344401,
+            "y": -0.016630551803796675,
+            "z": -101.21877448438482
+          },
+          "max": {
+            "x": 560.8915087611045,
+            "y": 2.5802577682797807,
+            "z": -100.09742326642848
+          }
+        }
+      },
+      "stage": {
+        "active": true,
+        "t": 35.29300000000023,
+        "e": 0.31,
+        "light": 0.9
+      },
+      "bodyDataset": {
+        "focus": "",
+        "focusUnfold": "",
+        "villageWalkers": "254",
+        "streetLamps": "187",
+        "villageWindows": "3098",
+        "streetLampsLit": "187",
+        "camDistance": "37",
+        "camTarget": "37",
+        "camFov": "35.7",
+        "camFocus": "560.3,-100.6",
+        "level": "street",
+        "roomEquipment": "",
+        "villageOnWay": "0",
+        "villageGroups": "0",
+        "villageTurnedAway": "0",
+        "villageOutHomes": "0",
+        "villageStreet": "{\"groups\":{\"student\":0,\"villager\":0,\"tourist\":0,\"gourmet\":0,\"business\":0},\"screen\":[],\"sizes\":[0,0,0,0],\"left\":0,\"right\":0,\"pausing\":0,\"gathering\":0,\"wordAway\":0}",
+        "roomGrade": "morning",
+        "opening": "1",
+        "villageWindowsLit": "2341",
+        "simSeated": "0",
+        "roomSeated": "0",
+        "roomGuests": "0",
+        "camDist": "37.38",
+        "camPitch": "0.487",
+        "camYaw": "-1.017",
+        "speedNow": "2",
+        "moment": "",
+        "reactions": "",
+        "djShown": "0",
+        "wellbeingPlates": "",
+        "orkRings": "",
+        "guestGroups": "",
+        "faceDist": "{\"n\":0}",
+        "streetGaits": "{}",
+        "figuresDown": "{\"n\":7,\"faults\":[{\"kind\":\"staff\",\"id\":\"server\",\"fault\":\"lying\",\"pose\":\"fillWork\",\"clip\":null,\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"server2\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"bartender\",\"fault\":\"lying\",\"pose\":\"pour\",\"clip\":\"bar.pour\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"sommelier\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"cook\",\"fault\":\"lying\",\"pose\":\"cook\",\"clip\":\"cook.station\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"dish\",\"fault\":\"lying\",\"pose\":\"dish\",\"clip\":\"dish.wash\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"host\",\"fault\":\"lying\",\"pose\":\"checkBook\",\"clip\":\"host.checkBook\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74}]}"
+      }
+    },
+    {
+      "label": "05-t37s-post-greet",
+      "asa": {
+        "present": true,
+        "visible": true,
+        "position": {
+          "x": 560.3004834088933,
+          "y": 0,
+          "z": -100.64914573764122
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        },
+        "inScene": true,
+        "parentName": "part:OpeningMentor",
+        "parentScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bbox": {
+          "min": {
+            "x": 559.7818279780347,
+            "y": -0.0012293391691490518,
+            "z": -101.27789496236369
+          },
+          "max": {
+            "x": 561.1232754838733,
+            "y": 2.6221492485361813,
+            "z": -99.9121058295762
+          }
+        }
+      },
+      "stage": {
+        "active": true,
+        "t": 37.293000000000255,
+        "e": 0.32,
+        "light": 0.9
+      },
+      "bodyDataset": {
+        "focus": "",
+        "focusUnfold": "",
+        "villageWalkers": "254",
+        "streetLamps": "187",
+        "villageWindows": "3098",
+        "streetLampsLit": "187",
+        "camDistance": "42",
+        "camTarget": "42",
+        "camFov": "34.0",
+        "camFocus": "548.1,-99.0",
+        "level": "street",
+        "roomEquipment": "",
+        "villageOnWay": "0",
+        "villageGroups": "0",
+        "villageTurnedAway": "0",
+        "villageOutHomes": "0",
+        "villageStreet": "{\"groups\":{\"student\":0,\"villager\":0,\"tourist\":0,\"gourmet\":0,\"business\":0},\"screen\":[],\"sizes\":[0,0,0,0],\"left\":0,\"right\":0,\"pausing\":0,\"gathering\":0,\"wordAway\":0}",
+        "roomGrade": "morning",
+        "opening": "1",
+        "villageWindowsLit": "2340",
+        "simSeated": "0",
+        "roomSeated": "0",
+        "roomGuests": "0",
+        "camDist": "42.16",
+        "camPitch": "0.486",
+        "camYaw": "-1.096",
+        "speedNow": "2",
+        "moment": "",
+        "reactions": "",
+        "djShown": "0",
+        "wellbeingPlates": "",
+        "orkRings": "",
+        "guestGroups": "",
+        "faceDist": "{\"n\":0}",
+        "streetGaits": "{}",
+        "figuresDown": "{\"n\":7,\"faults\":[{\"kind\":\"staff\",\"id\":\"server\",\"fault\":\"lying\",\"pose\":\"fillWork\",\"clip\":null,\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"server2\",\"fault\":\"lying\",\"pose\":\"fillWork\",\"clip\":null,\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"bartender\",\"fault\":\"lying\",\"pose\":\"pour\",\"clip\":\"bar.pour\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"sommelier\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"cook\",\"fault\":\"lying\",\"pose\":\"cook\",\"clip\":\"cook.station\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"dish\",\"fault\":\"lying\",\"pose\":\"dish\",\"clip\":\"dish.wash\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"host\",\"fault\":\"lying\",\"pose\":\"checkBook\",\"clip\":\"host.checkBook\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74}]}"
+      }
+    },
+    {
+      "label": "06-t40s-ends",
+      "asa": {
+        "present": true,
+        "visible": true,
+        "position": {
+          "x": 560.3004834088933,
+          "y": 0,
+          "z": -100.64914573764122
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        },
+        "inScene": true,
+        "parentName": "part:OpeningMentor",
+        "parentScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bbox": {
+          "min": {
+            "x": 559.7818279780347,
+            "y": -0.014450744781075518,
+            "z": -101.16780116849989
+          },
+          "max": {
+            "x": 560.8206627980227,
+            "y": 2.57903514073518,
+            "z": -100.13049030678255
+          }
+        }
+      },
+      "stage": {
+        "active": true,
+        "t": 40.193000000000296,
+        "e": 0.335,
+        "light": 0.9
+      },
+      "bodyDataset": {
+        "focus": "",
+        "focusUnfold": "",
+        "villageWalkers": "254",
+        "streetLamps": "187",
+        "villageWindows": "3098",
+        "streetLampsLit": "187",
+        "camDistance": "303",
+        "camTarget": "303",
+        "camFov": "34.0",
+        "camFocus": "396.1,-78.7",
+        "level": "village",
+        "roomEquipment": "",
+        "villageOnWay": "0",
+        "villageGroups": "0",
+        "villageTurnedAway": "0",
+        "villageOutHomes": "0",
+        "villageStreet": "{\"groups\":{\"student\":0,\"villager\":0,\"tourist\":0,\"gourmet\":0,\"business\":0},\"screen\":[],\"sizes\":[0,0,0,0],\"left\":0,\"right\":0,\"pausing\":0,\"gathering\":0,\"wordAway\":0}",
+        "roomGrade": "morning",
+        "opening": "1",
+        "villageWindowsLit": "2338",
+        "simSeated": "0",
+        "roomSeated": "0",
+        "roomGuests": "0",
+        "camDist": "70.27",
+        "camPitch": "0.504",
+        "camYaw": "-1.178",
+        "speedNow": "2",
+        "moment": "",
+        "reactions": "",
+        "djShown": "0",
+        "wellbeingPlates": "",
+        "orkRings": "",
+        "guestGroups": "",
+        "faceDist": "{\"n\":0}",
+        "streetGaits": "{}",
+        "figuresDown": "{\"n\":7,\"faults\":[{\"kind\":\"staff\",\"id\":\"server\",\"fault\":\"lying\",\"pose\":\"checkTable\",\"clip\":\"staff.checkTable\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"server2\",\"fault\":\"lying\",\"pose\":\"fillWork\",\"clip\":null,\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"bartender\",\"fault\":\"lying\",\"pose\":\"pour\",\"clip\":\"bar.pour\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"sommelier\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"cook\",\"fault\":\"lying\",\"pose\":\"cook\",\"clip\":\"cook.station\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"dish\",\"fault\":\"lying\",\"pose\":\"dish\",\"clip\":\"dish.wash\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"host\",\"fault\":\"lying\",\"pose\":\"checkBook\",\"clip\":\"host.checkBook\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74}]}"
+      }
+    }
+  ],
+  "ok": true
+}

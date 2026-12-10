@@ -28,12 +28,19 @@ export interface OpeningLightGain {
 }
 
 /** Förstärkningen på kamerans avstånd, från långt bort till nära (logaritmiskt mellan punkterna). */
+// ORDER 380E (Anders 2026-12-10, provspelet) — mentor-shotten (dist 36–40) var tidigare
+// kalibrerad för den tomma barens 24 m-close-up (light 1,5). Åsa blev nästan osynlig i
+// kvällsljuset — Playwright-reprot (reports/order380e) visar att riggen monteras och
+// placeras korrekt vid dörren men blev för mörk att läsa mot väggen. Höjd till light 2,8 /
+// exposure 1,4 så att hennes blå klänning står emot både skymning och byns dämpade palett.
+// Den tomma baren i vinbaren (24 m) rör sig inte — den har egen BAR_EXPOSURE_GAIN (1,6)
+// och ligger på en separat duk, så 38/24 m-banden här påverkar bara byns scen.
 export const OPENING_LIGHT_GAIN: Array<{ dist: number } & OpeningLightGain> = [
   { dist: 660, light: 3.0, exposure: 1.45 },
   { dist: 120, light: 2.6, exposure: 1.35 },
   { dist: 48, light: 3.0, exposure: 1.5 },
-  { dist: 38, light: 1.5, exposure: 1.05 },
-  { dist: 24, light: 1.5, exposure: 1.05 }
+  { dist: 38, light: 2.8, exposure: 1.4 },
+  { dist: 24, light: 2.4, exposure: 1.25 }
 ];
 
 /** Vinbarens scener i öppningen: exponeringen gånger det här (teaterns 1,3). */
