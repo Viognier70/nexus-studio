@@ -240,7 +240,13 @@ export function mentorDoor(): MentorDoor {
     if (d < bd) { bd = d; best = b; }
   }
   const e = doorOf(renderedPoly(best!.id, best!.poly));
-  const out = M.MENTOR.outM;
+  // ORDER 381A (Anders 2026-12-10, provspelet i riktig Chrome) — Design-manuset har
+  // outM = 1,2 m (Åsa precis vid dörren). Det räckte när kameran hade fri sikt, men i
+  // nuvarande scen-geometri står en byggnadsvägg mellan Åsa och den mentor-vinkel
+  // oppningManus.js väljer (yaw D.yaw + side = NE-sidan). Flytta ut henne till 5 m
+  // från dörrens kant mot gatan, så hon hamnar fri från vägglinjen. Hon står fortfarande
+  // "vid Måltidens hus" visuellt men syns i bild.
+  const out = Math.max(M.MENTOR.outM, 5);
   const al = M.MENTOR.along || 0;
   const tl: Vec2 = [e.n[1], -e.n[0]];
   const x = e.mid[0] + e.n[0] * out + tl[0] * al;
