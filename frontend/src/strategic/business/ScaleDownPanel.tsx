@@ -15,12 +15,19 @@
 import { strings } from '../../content/strings';
 import '../ui/screens/room.css';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { day1Visibility } from './day1Rules';
 
 export function ScaleDownPanel() {
   const sim = useSimState();
   const dispatch = useSimDispatch();
 
   if (sim.day.period !== 'morning') return null;
+
+  // ORDER 380D (Anders 2026-12-09) — dag 1 döljs panelen helt (inget att skala ner från);
+  // dag 2+ visas den; valbar först när en kväll gått minus.
+  const vis = day1Visibility(sim);
+  if (vis.scaleDownPanel === 'hidden') return null;
+  const panelDisabled = vis.scaleDownPanel === 'disabled';
 
   const menuShortened = sim.scaleDown.menuShortenedFrom !== null;
   const wineReduced = sim.scaleDown.wineListReduced;
@@ -30,17 +37,17 @@ export function ScaleDownPanel() {
   const L = strings.legacy.scaleDown;
 
   return (
-    <div className="nx nxr-panel">
+    <div className="nx nxr-panel" data-testid="scale-down-panel" data-disabled={panelDisabled}>
       <div className="nx-label">{L.heading}</div>
       <div className="nx-small nx-muted nxr-body">
-        {L.body}
+        {panelDisabled ? strings.legacy.scaleDown.lockedBody : L.body}
       </div>
 
       <button
         type="button"
         className="nxs-list-row nxr-option" aria-pressed={menuShortened}
         onClick={() => dispatch({ type: 'SHORTEN_MENU' })}
-        disabled={!menuShortened && sim.policies.ingredientTier === 'grund'}
+        disabled={panelDisabled || (!menuShortened && sim.policies.ingredientTier === 'grund')}
       >
         <div>{menuShortened ? L.restoreMenu : L.shortenMenu}</div>
         <div className="nxs-row-sub">
@@ -52,6 +59,7 @@ export function ScaleDownPanel() {
         type="button"
         className="nxs-list-row nxr-option" aria-pressed={wineReduced}
         onClick={() => dispatch({ type: 'THIN_WINE_LIST' })}
+        disabled={panelDisabled}
       >
         <div>{wineReduced ? L.restoreWine : L.thinWine}</div>
         <div className="nxs-row-sub">
@@ -63,6 +71,7 @@ export function ScaleDownPanel() {
         type="button"
         className="nxs-list-row nxr-option" aria-pressed={lunchClosed}
         onClick={() => dispatch({ type: 'CLOSE_SERVICE', service: 'lunch' })}
+        disabled={panelDisabled}
       >
         <div>{lunchClosed ? L.openLunch : L.closeLunch}</div>
         <div className="nxs-row-sub">
@@ -74,6 +83,7 @@ export function ScaleDownPanel() {
         type="button"
         className="nxs-list-row nxr-option" aria-pressed={dinnerClosed}
         onClick={() => dispatch({ type: 'CLOSE_SERVICE', service: 'dinner' })}
+        disabled={panelDisabled}
       >
         <div>{dinnerClosed ? L.openDinner : L.closeDinner}</div>
         <div className="nxs-row-sub">

@@ -620,6 +620,10 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
           next = { ...state, introduction: { ...state.introduction, bestExamCorrect: v.result.correct } };
         }
       }
+      // ORDER 380C §3 (Anders 2026-12-10) — rensa orphan inspektion-läge när spelaren
+      // lämnar paviljongen. Måltidens hus kan stängas direkt efteråt, och inspektionen
+      // ska inte överleva.
+      if (next.inspektion) next = { ...next, inspektion: null };
       const closed = afterVisitClosed(next, closeVisit(next));
       // ORDER 270 (provspel 2026-09-27) — utan verksamhet är Måltidens hus
       // den enda vägen vidare. När dagens schemaplatser är använda slutar
@@ -2793,6 +2797,10 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         // previousEvening: samma situation kommer inte två kvällar i rad om det finns andra).
         ...(state.incidents ? { incidents: { ...state.incidents, previousEvening: state.incidents.serviceEndsAt !== null ? state.incidents.log.map((r) => r.id) : state.incidents.previousEvening ?? [], serviceEndsAt: null, lesson: null, log: [], lastOutcome: null, turnedTonight: false } } : {}),
         pavilionVisit: state.pavilionVisit?.result ? null : state.pavilionVisit,
+        // ORDER 380C §3 (Anders 2026-12-10) — orphanat inspektion-läge rensas vid
+        // dygnsrollover. Tidigare kunde ett avbrutet inspektionsflöde ligga kvar så att
+        // morgonpanelerna fick D14d-köket som bakgrund.
+        inspektion: null,
         morale: regressed,
         // Per-service tallies reset with the day.
         streamThemeCounts: { economic: 0, social: 0, ecological: 0 },

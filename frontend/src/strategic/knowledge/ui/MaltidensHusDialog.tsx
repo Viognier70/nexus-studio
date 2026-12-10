@@ -128,11 +128,17 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     if (!visit || visit.answers.length > 0) return;
     setPracticeStarted(false);
   }, [visit?.pavilion, visit?.mode, visit]);
-  if (!open && !visit && !sim.inspektion) return null;
+  // ORDER 380C §3 (Anders 2026-12-10) — inspektionen renderas bara när spelaren aktivt är
+  // inne i Måltidens hus (open=true). Reducern rensar sim.inspektion vid CLOSE_VISIT,
+  // dygnsrollover och vid husstängning (StrategicApp.onClose dispatchar INSPEKTION_CLOSE),
+  // så orphan-läge skymtar inte bakom morgonpanelerna. Period-check bevaras som extra
+  // försvar.
+  const inspektionActive = !!sim.inspektion && open && sim.day.period === 'morning';
+  if (!open && !visit && !inspektionActive) return null;
 
   // ORDER 377 §2 — Inspektionen i Metodköket. Visa dess skärm så länge rundan pågår;
   // post-runda kör InspektionScreen själv facitet och ropar onClose när spelaren stänger.
-  if (sim.inspektion) {
+  if (inspektionActive) {
     return <InspektionScreen onClose={onClose} />;
   }
 

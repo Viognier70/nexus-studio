@@ -404,6 +404,11 @@
 /* ORDER 290 — serviceläget: knappen under klockan som öppnar panelerna. */
 .nx-hud-tools { position: fixed; bottom: max(calc(60 * var(--nx-u)), 88px); left: calc(72 * var(--nx-u)); display: flex; gap: calc(10 * var(--nx-u)); z-index: 45; }
 body:has(.nx-screen) .nx-hud-tools { display: none; }
+/* ORDER 380C (Anders 2026-12-09, provspelet) — DayActionBar:s minibar på morgonen
+   ("Tillbaka till dagens val", "Banken") ligger ovanpå kamerakontrollerna och nivåraden.
+   Göm hud-tools så länge day-action-bar är monterad — inte bara när full nx-screen är
+   öppen. Panelens knappar får på så sätt sin egen rad. */
+body:has([data-testid=day-action-bar]) .nx-hud-tools { display: none; }
 .nx-drawer-btn, .nx-village-btn { background: rgba(38, 25, 17, 0.9); border: 1px solid rgba(216, 184, 119, 0.5); color: var(--w-cream, #f4e6cc); border-radius: 999px; font-size: max(12px, calc(18 * var(--nx-u))); padding: calc(8 * var(--nx-u)) calc(18 * var(--nx-u)); width: auto; }
 .nx-drawer-btn[aria-expanded='true'], .nx-village-btn[aria-pressed='true'] { background: var(--w-gold, #e8b93a); color: var(--w-ink, #2a1c13); }
 /* Ihopfällt står bara Back your knowledge kvar, nere till höger och lågt. */

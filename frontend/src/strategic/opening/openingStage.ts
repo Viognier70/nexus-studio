@@ -35,6 +35,11 @@ export function setOpeningStage(next: { active: boolean; t: number; e: number })
   const e = Math.round(next.e * 200) / 200;
   const changed = next.active !== state.active || e !== state.e;
   state = { ...state, active: next.active, t: next.t, e };
+  // ORDER 380E (Anders 2026-12-10) — debug-hook så Playwright kan läsa läget utan att
+  // importera modulen in i sidan. Bara i dev-bygget.
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
+    (window as unknown as { __nxOpeningStage?: unknown }).__nxOpeningStage = state;
+  }
   if (changed) listeners.forEach((f) => f());
 }
 

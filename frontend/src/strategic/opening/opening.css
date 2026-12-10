@@ -71,3 +71,25 @@ body[data-opening='1'] .gb-canvas-host div:not(:has(canvas)) { visibility: hidde
   cursor: pointer; opacity: .85;
 }
 .nx-opening-skip:hover { opacity: 1; background: rgba(44, 30, 21, .94); }
+
+/* ORDER 380E (Anders 2026-12-09, provspelet) — v1:s sju verksamheter som namn-rotation
+   under glimpse-fasen. Hela raden står centrerat under titeln; den aktiva får mässingskant
+   och kräm-text, de övriga en dämpad ton. Platshållar-noten står längst bort till höger. */
+.nx-opening-venues {
+  position: absolute; left: 7cqw; right: 7cqw; bottom: 8cqh; pointer-events: none;
+  display: flex; flex-wrap: wrap; gap: 1cqh; justify-content: flex-start; align-items: center;
+}
+.nx-opening-venue {
+  font-family: var(--w-font-body, 'Figtree', system-ui, sans-serif);
+  font-size: max(12px, 2cqh); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(244, 230, 204, .5);
+  padding: 0.5cqh 1.2cqh; border: 1px solid transparent; border-radius: 999px;
+  transition: color .3s ease, border-color .3s ease, background .3s ease;
+}
+.nx-opening-venue[data-active='true'] {
+  color: var(--w-cream, #f4e6cc);
+  border-color: var(--w-brass, #b98a3c);
+  background: rgba(44, 30, 21, .72);
+}
+.nx-opening-venue[data-placeholder='true']::after { content: '*'; margin-left: 0.4cqh; opacity: .7; }
+.nx-opening-venue-note { margin-left: auto; opacity: .7; }

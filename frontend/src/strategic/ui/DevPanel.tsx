@@ -67,6 +67,11 @@ export function DevPanel({ lastKey }: Props) {
   // ORDER 350E2 (Anders 2026-12-03, PROVSPEL fynd 24) — DEV-panelen och siktet dolda i #playtest=1.
   // Tidigare gömdes bara siktet + pixel-rad (ORDER 081); hela panelen täckte datum/kassa i spelarflödet.
   if (harnessParams.playtest) return null;
+  // ORDER 380C (Anders 2026-12-09, provspelet) — DEV-panelen döljs också i vanliga `npm run dev`
+  // utan `#dev=1`. Tidigare slog `import.meta.env.DEV` + ingen playtest-flagga på panelen för alla
+  // utvecklarkörningar och täckte datum/kassa i spelarflödet. Nu krävs ett uttryckligt val
+  // (`#dev=1` i URL:en) för att slå på den, så provspelare slipper diagnostikraden.
+  if (!harnessParams.dev) return null;
   const sim = useSimState();
   // Vision Owner 2026-08-15 — seat-diagnos next to the waiting
   // readout. Same reason the camera distance got its own suffix in

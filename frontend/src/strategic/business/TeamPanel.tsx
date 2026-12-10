@@ -20,6 +20,7 @@ import type { StaffRole } from '../types';
 import { ROLE_DEFAULTS } from '../simulation/team';
 import { wageFactor } from '../../sim/economy';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { day1Visibility } from './day1Rules';
 
 const HIRE_ROLES: readonly StaffRole[] = ['värd', 'servitör', 'kock', 'lärling'];
 
@@ -52,7 +53,9 @@ export function TeamPanel() {
               <div>{strings.team.row(label, krTonight(m.dailyCost), strings.team.gives[m.role])}</div>
               <div className="nxs-row-sub">{strings.team.contractUntil(m.contractEndsDay)}</div>
             </div>
-            {m.isAgency ? null : (
+            {/* ORDER 380D (Anders 2026-12-09) — Säg upp visas inte dag 1. Spelaren har inte
+                sett laget arbeta och har inget att bedöma på. day1Rules.teamFireButton. */}
+            {m.isAgency || !day1Visibility(sim).teamFireButton ? null : (
               <button
                 type="button"
                 className="nxr-fire"

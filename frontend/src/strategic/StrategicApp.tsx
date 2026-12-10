@@ -456,7 +456,9 @@ function StrategicShell() {
       <RoomNotices />
       <RoomCameraBounds />
       <HudBottom />
-      <MaltidensHusDialog open={houseOpen} onClose={() => setHouseOpen(false)} />
+      {/* ORDER 380C §3 (Anders 2026-12-10) — stängning av Måltidens hus rensar också
+          en kvarglömd inspektion så D14d-köket inte skymtar bakom morgonpanelerna. */}
+      <MaltidensHusDialog open={houseOpen} onClose={() => { simDispatch({ type: 'INSPEKTION_CLOSE' }); setHouseOpen(false); }} />
       {/* ORDER 271 — mentorn (M1/M2) inne i .gb-root, så att banken, huset och tidningen ligger över den. */}
       <MentorPanel />
       {/*

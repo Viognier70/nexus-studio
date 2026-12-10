@@ -131,6 +131,11 @@ interface ParsedParams {
   // ORDER 293 — provspel av händelserna som teater: `#playtest=1&rocket=vb32-fodelsedagen`
   // köar raketen till kvällens nästa plats (QUEUE_INCIDENT). Kräver playtest=1.
   rocket: string | null;
+  // ORDER 380C (Anders 2026-12-09, provspelet) — DEV-panelen visas bara när `#dev` eller
+  // `#dev=1` finns i URL:en. Tidigare syntes den i varje `npm run dev`-körning och täckte
+  // datum/kassa. Separerad från playtest=1 så Vision Owner kan köra med playtest utan att
+  // panelen smyger fram, och så en vanlig provspelare inte får den av misstag.
+  dev: boolean;
 }
 
 function parseHash(): ParsedParams {
@@ -150,14 +155,16 @@ function parseHash(): ParsedParams {
       start: null,
       light: null,
       tempo: null,
-      rocket: null
+      rocket: null,
+      dev: false
     };
   }
   const hash = window.location.hash.replace('#', '');
   const params = new Map<string, string>();
   for (const pair of hash.split('&')) {
     const [k, v] = pair.split('=');
-    if (k && v !== undefined) params.set(k, v);
+    // ORDER 380C — valfria flaggor utan värde (`#dev`, `#dev=1`) tolkas som "1".
+    if (k) params.set(k, v ?? '1');
   }
   const period = parsePeriod(params.get('period') ?? null);
   const camera = parseCamera(
@@ -183,7 +190,9 @@ function parseHash(): ParsedParams {
   const tempo = playtest ? parseTempo(params.get('tempo') ?? null) : null;
   const rocketRaw = playtest ? params.get('rocket') ?? null : null;
   const rocket = rocketRaw && /^[a-z0-9-]+$/.test(rocketRaw) ? rocketRaw : null;
-  return { period, camera, roi, poseId, calibrationQuad, playtest, dollhouse, business, foodtruckSeed, uteplats, seed, start, light, tempo, rocket };
+  // ORDER 380C — #dev eller #dev=1 slår på DEV-panelen. Oberoende av playtest=1.
+  const dev = params.get('dev') === '1';
+  return { period, camera, roi, poseId, calibrationQuad, playtest, dollhouse, business, foodtruckSeed, uteplats, seed, start, light, tempo, rocket, dev };
 }
 
 function parseTempo(s: string | null): '251' | null {
