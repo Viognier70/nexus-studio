@@ -2999,6 +2999,12 @@ export const TABLE = {
       en: 'The theses from 2004 and 2011 were published under the name Herdenstam. ORCID: 0000-0003-3762-483X.'
     },
     more: { sv: 'Mer om modellen: gusto.science/foundation', en: 'More about the model: gusto.science/foundation' },
+    // ORDER 380F (Anders 2026-12-09, provspelet) — härkomstraden överst i modalen så spelaren
+    // vet var hen är ("Måltidens hus → Måltidsbiblioteket → Kunskapsgrunden").
+    breadcrumb: { sv: 'Måltidens hus → Måltidsbiblioteket → Kunskapsgrunden', en: 'The House of the Meal → Måltidsbiblioteket → The knowledge foundation' },
+    // ORDER 380F — den externa länken (gusto.science/foundation) med egen etikett.
+    moreLinkLabel: { sv: 'Mer om modellen', en: 'More about the model' },
+    moreLinkUrl: { sv: 'https://gusto.science/foundation', en: 'https://gusto.science/foundation' },
     close: { sv: 'Stäng', en: 'Close' }
   },
   credits: {
