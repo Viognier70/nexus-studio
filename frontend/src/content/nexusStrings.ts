@@ -3565,6 +3565,9 @@ export const TABLE = {
     scaleDown: {
       heading: { sv: 'Skala ner', en: 'Scale down' },
       body: { sv: 'En aktiv reträtt när passet blöder. Går att ångra — öppna igen när kassan tål det.', en: 'An active retreat when service is losing money. Reversible — reopen when the cash can take it.' },
+      // ORDER 380D (Anders 2026-12-09) — texten när kontrollerna är gråa: dag 2+ men ingen
+      // kväll har gått minus än, så det finns inget att skala ner från.
+      lockedBody: { sv: 'Skala ner öppnar när kassan har gått minus en kväll. Ingen kväll har gått minus än.', en: 'Scale down unlocks once the cash has gone negative for an evening. No evening has gone negative yet.' },
       shortenMenu: { sv: 'Korta menyn', en: 'Shorten the menu' },
       restoreMenu: { sv: 'Återställ menyn', en: 'Restore the menu' },
       shortenMenuDesc: { sv: 'Sänk råvarunivån ett steg. Sparar per gäst, sänker matens kvalitet över tid.', en: 'Lower the ingredient level one step. Saves per guest, dampens food quality over time.' },
