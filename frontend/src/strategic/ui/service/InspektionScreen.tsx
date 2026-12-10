@@ -129,8 +129,13 @@ export function InspektionScreen({ onClose }: Props) {
       })();
 
   return (
+    // ORDER 381D (Anders 2026-12-10, provspelet i riktig Chrome) — `nx-screen` krävs för att
+    // `.nx-screen.nxs-over` ska fira (position:fixed, z-index:150). Utan det renderas
+    // komponenten som ett vanligt block och morgonpanelerna (DayActionBar, MedalShelf, Åsa)
+    // syntes i stället för inspektionsköket. Före fixet gav DOM-probe inspektion-screen:true
+    // men skärmbilden visade morgonen. Tysta fixet: lägg till `nx-screen`.
     <div
-      className="nx nxs-over"
+      className="nx nx-screen nxs-over"
       role="dialog"
       aria-modal="true"
       aria-label={t.heading}
