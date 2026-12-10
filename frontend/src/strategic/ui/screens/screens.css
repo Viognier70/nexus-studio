@@ -214,10 +214,19 @@
    ORDER 380B (Anders 2026-12-09, provspelet) — frågekortet (högerpanelen) måste vara
    ogenomskinligt och använda mörk papperston, inte den ljusa krämen på ljus beige
    som gjorde texten oläslig. Rummet syns bara i vänsterspalten. WCAG AA: mörk text
-   (#2a1c13) på ljus papper (#f5ead5) ≥ 4,5:1. */
+   (#2a1c13) på ljus papper (#f5ead5) ≥ 4,5:1.
+   ORDER 381B (Anders 2026-12-10, provspel i riktig Chrome) — rum-canvasen (position
+   absolute, zIndex:0 i MaltidensHusRoom) lägger sig i stacking-layer 7 (zIndex>=0), medan
+   högerpanelen var position:static (layer 3). Det gjorde att rummet rendrades OVER
+   frågekortet och både prompt och svarsalternativ var osynliga trots att DOM:n var intakt
+   (DOM-probe gav promptPresent:true, optionCount:4; screenshoten visade bara rummet).
+   Fix: höger- och vänsterpanelen får position:relative + z-index:1 så de sitter över
+   canvasen. */
 .nxs-q-with-room { background: transparent; }
-.nxs-q-with-room .nxs-q-left { background: transparent; }
+.nxs-q-with-room .nxs-q-left { background: transparent; position: relative; z-index: 1; }
 .nxs-q-with-room .nxs-q-right {
+  position: relative;
+  z-index: 1;
   background: #f5ead5;
   --nx-ink: #2a1c13;
   --nx-ink-2: #5a4834;
@@ -226,7 +235,7 @@
   --nx-accent-700: #6b4414;
   color: var(--nx-ink);
 }
-.nxs-q-with-room .nxs-q-name { background: rgba(26, 20, 20, 0.95); }
+.nxs-q-with-room .nxs-q-name { background: rgba(26, 20, 20, 0.95); position: relative; z-index: 1; }
 .nxs-progress { display: flex; gap: calc(8 * var(--nx-u)); }
 .nxs-progress span { width: calc(56 * var(--nx-u)); height: calc(8 * var(--nx-u)); background: #d9d6d5; }
 .nxs-progress span[data-state='done'] { background: var(--nx-ink); }
