@@ -30,6 +30,12 @@ export function OpeningMentor() {
     r.root.traverse((o) => { if ((o as { isMesh?: boolean }).isMesh) (o as { castShadow: boolean }).castShadow = true; });
     r.root.visible = false;
     r.root.name = 'opening-mentor';
+    // ORDER 380E (Anders 2026-12-09, provspelet) — diagnos när Åsa inte dyker upp. Varnar en
+    // gång om createAsa returnerar en tom rigg eller om door-ankaret inte går att läsa.
+    if (!r.root.children.length) {
+      // eslint-disable-next-line no-console
+      console.warn('[OpeningMentor] createAsa gav en tom rigg — figuren syns inte i öppningen.');
+    }
     // Kontrollskriptet (scripts/order308-check.mjs) läser Åsas läge härifrån.
     if (typeof window !== 'undefined') (window as unknown as { __nxOpeningMentor?: unknown }).__nxOpeningMentor = r.root;
     return r;

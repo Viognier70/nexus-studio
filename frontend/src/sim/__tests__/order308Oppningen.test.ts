@@ -178,8 +178,8 @@ describe('ORDER 308 — 5. byn', () => {
 
 describe('ORDER 308 — 6. strängarna', () => {
   it('varje rad och nål i manuset har sv och en, ordagrant ur Designs fil', () => {
-    const sv = stringsFor('sv').prologue as Record<string, string>;
-    const en = stringsFor('en').prologue as Record<string, string>;
+    const sv = stringsFor('sv').prologue as unknown as Record<string, string>;
+    const en = stringsFor('en').prologue as unknown as Record<string, string>;
     expect(OPENING_KEYS.length).toBe(8);
     for (const key of new Set([...OPENING_KEYS, 'opening.place', 'opening.yours', 'opening.empty', 'opening.fill', 'opening.mentor', 'opening.goal'])) {
       const k = key.replace('opening.', '');

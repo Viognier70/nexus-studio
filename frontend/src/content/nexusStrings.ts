@@ -4570,6 +4570,18 @@ export const TABLE = {
     place: { sv: 'Grythyttan', en: 'Grythyttan' },
     line1: { sv: 'En säsong. Åtta veckor.', en: 'One season. Eight weeks.' },
     line2: { sv: 'Från midsommar till kräftskiva.', en: 'From midsummer to the crayfish party.' },
+    // ORDER 380E (Anders 2026-12-09, provspelet) — introt visade bara vinbaren. v1:s sju verksamheter
+    // visas nu i en namn-rotation under glimtarna. Scen-bilderna (Design D14a) saknas för de övriga sex;
+    // texten gör namnen synliga mot vinbaren som platshållare tills bilderna levereras.
+    venuesHeading: { sv: 'Verksamheterna i v1', en: 'Businesses in v1' },
+    venues: {
+      sv: ['Vagnen', 'Torget', 'Källaren', 'Källaren-AW', 'Salongen', 'Glashörnet', 'Vinbaren'] as readonly string[],
+      en: ['The cart', 'The square', 'The cellar', 'The cellar-AW', 'The salon', 'The glass corner', 'The wine bar'] as readonly string[]
+    },
+    venuePlaceholder: {
+      sv: 'Platshållare — Design D14a levererar scenerna',
+      en: 'Placeholder — scene delivered by Design D14a'
+    },
     // ORDER 308b (Anders 2026-10-05): nålen säger vinbar redan innan banken har
     // öppnat verksamheten, så den lovar inte mer än så. Designs förslag var Din vinbar / Your wine bar.
     yours: { sv: 'Vinbaren som kan bli din', en: 'The wine bar that could be yours' },

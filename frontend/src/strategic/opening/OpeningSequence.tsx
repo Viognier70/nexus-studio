@@ -251,6 +251,32 @@ export function OpeningSequence({ onDone }: Props) {
         <span className="nx-opening-line1" style={lift(title('opening.line1'))}>{strings.prologue.line1}</span>
         <span className="nx-opening-line2" style={lift(title('opening.line2'))}>{strings.prologue.line2}</span>
       </div>
+      {/* ORDER 380E (Anders 2026-12-09, provspelet) — v1:s sju verksamheter visas som en
+          namn-rotation under glimpse-fasen (t 17–33 s). Scen-bilderna för de övriga sex
+          levereras i Design D14a; tills dess står vinbaren som platshållare. En aktiv
+          raden fäller texten till kräm med mässingskant. */}
+      {frame.t >= 17 && frame.t <= 33 && (
+        <div className="nx-opening-venues" data-testid="opening-venues" aria-label={strings.prologue.venuesHeading}>
+          {strings.prologue.venues.map((name, i) => {
+            const slot = (frame.t - 17) / (33 - 17) * strings.prologue.venues.length;
+            const active = Math.floor(slot) === i;
+            // Sista verksamheten (Vinbaren) är den enda som har en riktig scen i v1.
+            const placeholder = name !== strings.prologue.venues[strings.prologue.venues.length - 1];
+            return (
+              <span
+                key={name}
+                className="nx-opening-venue"
+                data-active={active}
+                data-placeholder={placeholder}
+                data-testid={`opening-venue-${i}`}
+              >
+                {name}
+              </span>
+            );
+          })}
+          <span className="nx-opening-venue-note nx-small nx-muted">{strings.prologue.venuePlaceholder}</span>
+        </div>
+      )}
       <div className="nx-opening-layer nx-opening-black" style={{ opacity: frame.black }} />
       {showSkip && (
         <button
