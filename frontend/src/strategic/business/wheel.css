@@ -14,7 +14,7 @@
   to { opacity: 1; }
 }
 .nx-wheel-card {
-  max-width: 500px;
+  max-width: 820px;
   width: 92%;
   padding: 28px 32px 24px;
   background: var(--w-paper, #f5ead5);
@@ -27,6 +27,14 @@
   gap: 14px;
   text-align: center;
 }
+/* ORDER 384A §10 (Anders 2026-12-11) — tills D15 kommer listar vi köken bredvid
+ * hjulet så spelaren ser fullständiga namn (etiketterna i sektorerna trunkerades
+ * med … och dolde skillnader). Spelbara (v1: svensk-grill) framhävda. */
+.nx-wheel-body { display: flex; align-items: flex-start; gap: 20px; width: 100%; justify-content: center; flex-wrap: wrap; }
+.nx-wheel-list { list-style: none; margin: 0; padding: 10px 12px; background: rgba(42,28,19,0.06); border-radius: 10px; text-align: left; max-height: 320px; overflow-y: auto; min-width: 200px; }
+.nx-wheel-list li { font-size: 13px; padding: 2px 0; opacity: 0.68; }
+.nx-wheel-list li[data-playable='true'] { opacity: 1; font-weight: 700; color: var(--w-accent, #c9a24a); }
+.nx-wheel-list li[data-landed='true'] { background: rgba(201, 162, 74, 0.2); padding-left: 6px; margin-left: -6px; border-left: 3px solid var(--w-accent, #c9a24a); }
 .nx-wheel-card h2 {
   margin: 0;
   font-family: var(--w-font-heading, Georgia, serif);

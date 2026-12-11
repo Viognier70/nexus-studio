@@ -90,6 +90,8 @@ export const STRINGS = {
   'wheel.landedOn': { sv: 'Hjulet landade på', en: 'The wheel landed on' },
   'wheel.accept': { sv: 'Ta det köket', en: 'Take this cuisine' },
   'wheel.pickFree': { sv: 'Välj det du vill ha:', en: 'Pick what you want:' },
+  // ORDER 384A §10 (Anders 2026-12-11) — fulltextlistan bredvid hjulet tills D15 kommer.
+  'wheel.listLabel': { sv: 'Alla kök', en: 'All cuisines' },
   'asa.name': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
   'asa.from': { sv: 'Campus', en: 'Campus' },
   'asa.next': { sv: 'Vidare', en: 'Continue' },

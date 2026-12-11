@@ -272,10 +272,12 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
             <p className="nx-body nxs-measure">{ps.intro(pavilionName)}</p>
             <div>
               <div className="nx-label nx-accent-text">{ps.axesHeading}</div>
+              {/* ORDER 384A §10 / 384C (Anders 2026-12-11, A6) — spelets kortform först
+                  (Veta/Göra/Bedöma), de grekiska orden som underetikett. */}
               <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
-                <li style={{ padding: '6px 0' }}><strong>{k.axes.episteme}</strong> — {ps.axisBodies.episteme}</li>
-                <li style={{ padding: '6px 0' }}><strong>{k.axes.techne}</strong> — {ps.axisBodies.techne}</li>
-                <li style={{ padding: '6px 0' }}><strong>{k.axes.phronesis}</strong> — {ps.axisBodies.phronesis}</li>
+                <li style={{ padding: '6px 0' }}><strong>{k.axesShort.episteme}</strong> <span className="nx-small nx-muted">({k.axes.episteme})</span> — {ps.axisBodies.episteme}</li>
+                <li style={{ padding: '6px 0' }}><strong>{k.axesShort.techne}</strong> <span className="nx-small nx-muted">({k.axes.techne})</span> — {ps.axisBodies.techne}</li>
+                <li style={{ padding: '6px 0' }}><strong>{k.axesShort.phronesis}</strong> <span className="nx-small nx-muted">({k.axes.phronesis})</span> — {ps.axisBodies.phronesis}</li>
               </ul>
             </div>
           </div>

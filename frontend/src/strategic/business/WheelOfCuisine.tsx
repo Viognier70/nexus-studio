@@ -71,34 +71,49 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
         <p className="nx-small nx-wheel-choices" data-testid="wheel-choices" data-choices={choices}>
           {choices === 1 ? tt(lang, 'wheel.choicesOne') : choices === 2 ? tt(lang, 'wheel.choicesTwo') : tt(lang, 'wheel.choicesFree')}
         </p>
-        <div className="nx-wheel-stage" style={{ position: 'relative' }}>
-          {/* Pekaren längst upp */}
-          <div className="nx-wheel-pointer" aria-hidden>▼</div>
-          <svg viewBox="-100 -100 200 200" width="320" height="320" style={{ transform: `rotate(${angle}deg)`, transition: spinning ? 'none' : 'transform 220ms ease-out' }} data-testid="wheel-svg">
-            {list.map((c, i) => {
-              const a0 = (i * sliceAngle - sliceAngle / 2) * Math.PI / 180;
-              const a1 = (i * sliceAngle + sliceAngle / 2) * Math.PI / 180;
-              const r = 95;
-              const x0 = Math.sin(a0) * r, y0 = -Math.cos(a0) * r;
-              const x1 = Math.sin(a1) * r, y1 = -Math.cos(a1) * r;
-              const large = sliceAngle > 180 ? 1 : 0;
-              const d = `M 0 0 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
-              const fill = c.playable ? '#c9a24a' : '#3a352e';
-              const stroke = '#1e1915';
-              const labelAngle = i * sliceAngle;
-              const lx = Math.sin((labelAngle) * Math.PI / 180) * (r * 0.65);
-              const ly = -Math.cos((labelAngle) * Math.PI / 180) * (r * 0.65);
-              return (
-                <g key={c.id} data-testid={`wheel-slice-${c.id}`} data-playable={c.playable}>
-                  <path d={d} fill={fill} stroke={stroke} strokeWidth={0.4} />
-                  <text x={lx} y={ly} fontSize={4.2} textAnchor="middle" fill={c.playable ? '#1a120a' : '#8a7f6e'} transform={`rotate(${labelAngle} ${lx} ${ly})`}>
-                    {c.name[lang].length > 14 ? c.name[lang].slice(0, 12) + '…' : c.name[lang]}
-                  </text>
-                </g>
-              );
-            })}
-            <circle cx="0" cy="0" r="10" fill="#1e1915" stroke="#c9a24a" strokeWidth={0.6} />
-          </svg>
+        <div className="nx-wheel-body">
+          <div className="nx-wheel-stage" style={{ position: 'relative' }}>
+            {/* Pekaren längst upp */}
+            <div className="nx-wheel-pointer" aria-hidden>▼</div>
+            <svg viewBox="-100 -100 200 200" width="320" height="320" style={{ transform: `rotate(${angle}deg)`, transition: spinning ? 'none' : 'transform 220ms ease-out' }} data-testid="wheel-svg">
+              {list.map((c, i) => {
+                const a0 = (i * sliceAngle - sliceAngle / 2) * Math.PI / 180;
+                const a1 = (i * sliceAngle + sliceAngle / 2) * Math.PI / 180;
+                const r = 95;
+                const x0 = Math.sin(a0) * r, y0 = -Math.cos(a0) * r;
+                const x1 = Math.sin(a1) * r, y1 = -Math.cos(a1) * r;
+                const large = sliceAngle > 180 ? 1 : 0;
+                const d = `M 0 0 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+                const fill = c.playable ? '#c9a24a' : '#3a352e';
+                const stroke = '#1e1915';
+                const labelAngle = i * sliceAngle;
+                const lx = Math.sin((labelAngle) * Math.PI / 180) * (r * 0.65);
+                const ly = -Math.cos((labelAngle) * Math.PI / 180) * (r * 0.65);
+                return (
+                  <g key={c.id} data-testid={`wheel-slice-${c.id}`} data-playable={c.playable}>
+                    <path d={d} fill={fill} stroke={stroke} strokeWidth={0.4} />
+                    <text x={lx} y={ly} fontSize={4.2} textAnchor="middle" fill={c.playable ? '#1a120a' : '#8a7f6e'} transform={`rotate(${labelAngle} ${lx} ${ly})`}>
+                      {c.name[lang].length > 14 ? c.name[lang].slice(0, 12) + '…' : c.name[lang]}
+                    </text>
+                  </g>
+                );
+              })}
+              <circle cx="0" cy="0" r="10" fill="#1e1915" stroke="#c9a24a" strokeWidth={0.6} />
+            </svg>
+          </div>
+          {/* ORDER 384A §10 (Anders 2026-12-11) — fulltextlista bredvid tills D15 kommer. */}
+          <ul className="nx-wheel-list" data-testid="wheel-list" aria-label={tt(lang, 'wheel.listLabel')}>
+            {list.map((c) => (
+              <li
+                key={c.id}
+                data-testid={`wheel-list-${c.id}`}
+                data-playable={c.playable}
+                data-landed={!spinning && landedId === c.id}
+              >
+                {c.name[lang]}
+              </li>
+            ))}
+          </ul>
         </div>
         {!spinning && landedId && (
           <div className="nx-wheel-result" data-testid="wheel-result" data-cuisine={landedId}>
