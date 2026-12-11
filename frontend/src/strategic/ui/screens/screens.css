@@ -458,6 +458,24 @@
 
 /* ORDER 301 — Kunskapsgrunden i två spalter, så att sidan ryms i fönstret (ORDER 300 §1). */
 .nxs-kf-panel { width: min(calc(1640 * var(--nx-u)), 100%); padding-top: calc(28 * var(--nx-u)); padding-bottom: calc(28 * var(--nx-u)); }
+
+/* ORDER 384A §9 (Anders 2026-12-11) — Kunskapsstegen var full skärm och täckte
+ * både byn och klockan. Nu en centrerad panel som läser ovanpå spelet, inte
+ * döljer det. Provspelet 2026-12-11 visade att spelaren tappar orienteringen
+ * när hela vyn byts; en panel av samma slag som regelkortet (nxs-rules) räcker. */
+.nxs-stegen-backdrop {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 13, 9, 0.6); pointer-events: auto; padding: 16px; box-sizing: border-box;
+}
+.nxs-stegen-panel {
+  background: var(--w-walnut-900); color: var(--nx-ink);
+  width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box;
+  padding: calc(28 * var(--nx-u)) calc(36 * var(--nx-u));
+  border-top: calc(8 * var(--nx-u)) solid var(--nx-accent);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.nxs-stegen-axis { display: inline-block; margin-left: 10px; font-size: max(11px, calc(18 * var(--nx-u))); opacity: 0.75; font-weight: 500; }
 .nxs-kf-panel .nxs-rules-tagline { margin-top: calc(6 * var(--nx-u)); }
 .nxs-kf-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: calc(48 * var(--nx-u)); }
 @media (max-width: 900px) { .nxs-kf-cols { grid-template-columns: minmax(0, 1fr); } }

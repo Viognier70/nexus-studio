@@ -1156,6 +1156,15 @@ export const TABLE = {
       techne: { sv: 'techne', en: 'techne' },
       phronesis: { sv: 'phronesis', en: 'phronesis' }
     },
+    // ORDER 384A §9 + 384C (Anders 2026-12-11, A6) — spelets kortform av de tre
+    // kunskapsformerna står först, de grekiska orden som underetikett. Spelaren
+    // möter "Veta/Göra/Bedöma" i kunskapsstegen, provet och portföljen; hela
+    // teorin flyttar till Om spelets kunskapsgrund.
+    axesShort: {
+      episteme: { sv: 'Veta', en: 'Know' },
+      techne: { sv: 'Göra', en: 'Do' },
+      phronesis: { sv: 'Bedöma', en: 'Judge' }
+    },
     medals: {
       brons: { sv: 'brons', en: 'bronze' },
       silver: { sv: 'silver', en: 'silver' },

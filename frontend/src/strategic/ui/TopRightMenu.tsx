@@ -55,11 +55,16 @@ interface Props {
   onOpenReviews: () => void;
 }
 
+// ORDER 384A §6 (Anders 2026-12-11) — i 1024×600 blev dropdownen för hög och
+// de nedersta raderna klipptes. maxHeight + overflowY håller allt nåbart;
+// spelaren rullar i menyn utan att den smiter över kanten.
 const DROPDOWN_STYLE: React.CSSProperties = {
   position: 'absolute',
   top: '2.6rem',
   right: 0,
   minWidth: 220,
+  maxHeight: 'calc(100vh - 3.4rem)',
+  overflowY: 'auto',
   padding: 4,
   background: 'var(--w-hud)',
   border: 'var(--w-hud-border)',

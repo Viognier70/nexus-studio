@@ -17,6 +17,7 @@ import { strings } from '../../content/strings';
 import '../ui/screens/room.css';
 import type { IngredientTier, PricingTier } from '../types';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { progression } from './progressionRules';
 
 const TRAINING_LEVELS: readonly (1 | 2 | 3)[] = [1, 2, 3];
 const PRICING_LEVELS: readonly PricingTier[] = ['låg', 'medel', 'hög'];
@@ -27,6 +28,9 @@ export function InvestmentPanel() {
   const dispatch = useSimDispatch();
 
   if (sim.day.period !== 'morning') return null;
+  // ORDER 384A §9 / 384B A1 (Anders 2026-12-11) — satsningarna hör ihop med
+  // en verksamhet. Före provet visas inget av dessa på morgonen.
+  if (!progression(sim).investmentPanel) return null;
 
   const { policies } = sim;
   const s = strings.invest;

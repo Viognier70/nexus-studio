@@ -20,7 +20,7 @@ import type { StaffRole } from '../types';
 import { ROLE_DEFAULTS } from '../simulation/team';
 import { wageFactor } from '../../sim/economy';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
-import { day1Visibility } from './progressionRules';
+import { day1Visibility, progression } from './progressionRules';
 
 const HIRE_ROLES_FULL: readonly StaffRole[] = ['värd', 'servitör', 'kock', 'lärling'];
 // ORDER 384A §4 (Anders 2026-12-11, A1) — foodtrucken har bara spelaren och en
@@ -36,6 +36,10 @@ export function TeamPanel() {
   // can hire before opening lunch or after skipping it (skip goes to
   // afternoon, so this closes then).
   if (sim.day.period !== 'morning') return null;
+  // ORDER 384A §9 / 384B A1 (Anders 2026-12-11) — före provet (ingen verksamhet)
+  // finns inget lag att visa. Panelen gör sig osynlig i stället för att visa en
+  // tom ruta.
+  if (!progression(sim).showTeam) return null;
   const hireRoles = sim.economy.businessClass === 'foodtruck' ? HIRE_ROLES_FOODTRUCK : HIRE_ROLES_FULL;
 
   const today = sim.day.dayNumber;
