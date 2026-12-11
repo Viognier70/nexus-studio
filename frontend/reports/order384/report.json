@@ -1,0 +1,38 @@
+{
+  "url": "http://localhost:5175",
+  "viewport": "1440×900",
+  "headless": false,
+  "startedAt": "2026-12-11T17:07:49.684Z",
+  "steps": [
+    {
+      "name": "§6 — TopRightMenu-dropdown i 1024×600",
+      "t": 0,
+      "shot": "04-dropdown-1024x600.png"
+    },
+    {
+      "name": "§11c + 384C — Kunskapsgrunden öppen",
+      "t": 25,
+      "shot": "13-kf-link-color.png"
+    },
+    {
+      "name": "§384F — UTKAST-markör på registrering",
+      "t": 49
+    },
+    {
+      "name": "§384F — UTKAST-markören inte i DOM vid första försök (behöver intro-flöde)",
+      "t": 71
+    },
+    {
+      "name": "§384B — beforeExam-lägets huvudvy (måste navigeras till)",
+      "t": 71,
+      "shot": "15-beforeExam.png"
+    },
+    {
+      "name": "klart",
+      "t": 72
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "finishedAt": "2026-12-11T17:09:02.059Z"
+}

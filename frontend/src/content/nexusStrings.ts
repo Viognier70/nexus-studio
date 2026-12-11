@@ -941,9 +941,11 @@ export const TABLE = {
         en: 'A season in Grythyttan. You learn, you test and you run a kitchen in a digital twin of the village. Knowledge is your capital.'
       },
       whatHeading: { sv: 'Vad spelet är', en: 'What the game is' },
+      // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först; de grekiska
+      // orden som underetikett.
       whatBody: {
-        sv: 'Ett spel om kunskapen som krävs för att bli professionell inom gastronomi och måltid — episteme (att veta), techne (att kunna) och phronesis (att välja rätt när det gäller). Kunskapen används i din verksamhet och syns i din portfölj.',
-        en: 'A game about the knowledge needed to become a professional in gastronomy and the meal — episteme (to know), techne (to be able), and phronesis (to choose well when it matters). The knowledge shows up in your business and in your portfolio.'
+        sv: 'Ett spel om kunskapen som krävs för att bli professionell inom gastronomi och måltid — Veta (episteme), Göra (techne) och Bedöma (phronesis) i stunden som gäller. Kunskapen används i din verksamhet och syns i din portfölj.',
+        en: 'A game about the knowledge needed to become a professional in gastronomy and the meal — Know (episteme), Do (techne), and Judge (phronesis) in the moment that matters. The knowledge shows up in your business and in your portfolio.'
       },
       whyHeading: { sv: 'Vad du lär dig', en: 'What you learn' },
       whyBody: {
