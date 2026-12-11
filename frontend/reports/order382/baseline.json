@@ -1,0 +1,66 @@
+{
+  "label": "baseline",
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "startedAt": "2026-12-11T14:48:13.157Z",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 6
+    },
+    {
+      "name": "registered",
+      "t": 27
+    },
+    {
+      "name": "opening skipped",
+      "t": 38
+    },
+    {
+      "name": "day-action-bar",
+      "t": 38
+    },
+    {
+      "name": "morning aside",
+      "t": 42
+    },
+    {
+      "name": "village view",
+      "t": 46
+    },
+    {
+      "name": "fps#1 22.2",
+      "t": 52
+    },
+    {
+      "name": "fps#2 21.9",
+      "t": 59
+    },
+    {
+      "name": "fps#3 22.6",
+      "t": 66
+    },
+    {
+      "name": "mean fps = 22.2",
+      "t": 67
+    }
+  ],
+  "fpsSamples": [
+    {
+      "frames": 133,
+      "secs": 6.004500000000276,
+      "fps": 22.150054126071094
+    },
+    {
+      "frames": 132,
+      "secs": 6.026600000000188,
+      "fps": 21.902897155941307
+    },
+    {
+      "frames": 136,
+      "secs": 6.008300000000279,
+      "fps": 22.635354426375795
+    }
+  ],
+  "meanFps": 22.2
+}

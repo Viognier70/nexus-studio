@@ -167,8 +167,19 @@ export function VillageWindows() {
   const cut = useWallCutIds();
   const { actualRef } = useCamera();
   const hiddenKey = useRef('');
+  // ORDER 382A (Anders 2026-12-10, provspelet 23 fps) — periodisk per-fönster-uppdatering
+  // är dyr (3098 instanser). CPU-kostnaden syns direkt i mätningen. Begränsa till en
+  // strypt takt när inget rör sig; strypningen följer avståndet:
+  //   • village-vy (dist > 450): max 6 Hz, för rampning + stable state.
+  //   • district (150–450): max 15 Hz.
+  //   • street/room (< 150): full fart.
+  // Dessutom hoppas iteration helt över när inget behöver uppdateras (ingen fönster-
+  // meta är mitt i en ramp och e har inte flyttats nog för att trigga nya targets).
+  const lastUpdateAt = useRef(0);
+  const lastE = useRef(-1);
+  const prevInEvening = useRef(false);
 
-  useFrame((_, delta) => {
+  useFrame((state) => {
     built.group.visible = e !== null;
     if (e === null) return;
     const hide = roofAt(actualRef.current.distance) < CUT_BELOW && cut.size > 0;
@@ -188,7 +199,30 @@ export function VillageWindows() {
         im.instanceMatrix.needsUpdate = true;
       }
     }
-    const dt = Math.min(delta, 0.1);
+    // Strypning per avstånd.
+    const dist = actualRef.current.distance;
+    const interval = dist > 450 ? 1 / 6 : dist > 150 ? 1 / 15 : 0;
+    const now = state.clock.elapsedTime;
+    if (interval > 0 && now - lastUpdateAt.current < interval) return;
+    const dt = Math.max(0.016, now - lastUpdateAt.current);
+    lastUpdateAt.current = now;
+    // Kort-circuit: om e knappt rört sig och inga fönster är mitt i ramp → hoppa över.
+    const eChanged = Math.abs(e - lastE.current) > 0.0005;
+    const inEveningNow = sim.day.period === 'dinner';
+    const periodChanged = inEveningNow !== prevInEvening.current;
+    if (!eChanged && !periodChanged) {
+      // Snabb check: finns någon ramp som pågår?
+      let anyRamping = false;
+      for (const { meta } of built.inst) {
+        for (const m of meta) {
+          if (m.c > 0.001 && m.c < 0.999) { anyRamping = true; break; }
+        }
+        if (anyRamping) break;
+      }
+      if (!anyRamping) return;
+    }
+    lastE.current = e;
+    prevInEvening.current = inEveningNow;
     const out = new Set(villageLive().outHomes);
     const light: Record<string, { open: number; busy: number }> = {};
     const c = new THREE.Color();

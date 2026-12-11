@@ -831,9 +831,17 @@ export function VillageLife() {
     }
   }
 
+  // ORDER 382C (Anders 2026-12-10, provspelet 22 fps) — walkers' per-frame draw-loop
+  // (254 walkers × gait-advance + walkerPoint + markers/cores/patches) körde vid full
+  // takt även när figurerna inte syns. På byn (dist > 500) stryp till ~10 Hz; på kvarteret
+  // (dist 150–500) ~30 Hz; nära (< 150) full fart.
+  const lastDrawAt = { t: -1 };
   function draw(_s: SimulationState, now: number, dt: number): void {
     const L = live.current;
     const dist = actualRef.current.distance;
+    const interval = dist > 500 ? 1 / 10 : dist > 150 ? 1 / 30 : 0;
+    if (interval > 0 && lastDrawAt.t >= 0 && now - lastDrawAt.t < interval) return;
+    lastDrawAt.t = now;
     // ORDER 297 — sätten att rita på nivåerna (Designs byKvall.js frameAt och
     // createGuests): figurerna i nivåns förstoring närmare än figuresUntil,
     // lyktorna längre ut (BLEND.lantern) och fläcken i kvarteret (BLEND.patch).

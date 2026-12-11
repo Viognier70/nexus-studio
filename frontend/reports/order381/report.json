@@ -1,0 +1,407 @@
+{
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "headless": false,
+  "startedAt": "2026-12-10T16:59:42.112Z",
+  "steps": [
+    {
+      "name": "01 start-screen",
+      "t": 4
+    },
+    {
+      "name": "02 registered",
+      "t": 25
+    },
+    {
+      "name": "03 opening started",
+      "t": 32,
+      "shot": "03-opening-start.png"
+    },
+    {
+      "name": "04 intro stage.t ≈ 35.0 (Åsa borde synas)",
+      "t": 63,
+      "shot": "04-intro-asa-moment.png"
+    },
+    {
+      "name": "05 opening done",
+      "t": 125,
+      "shot": "05-opening-ended.png"
+    },
+    {
+      "name": "06 morning day-action-bar",
+      "t": 126
+    },
+    {
+      "name": "06 rules-close-0",
+      "t": 127
+    },
+    {
+      "name": "06 mentor-dismiss-0",
+      "t": 128,
+      "shot": "06-morning.png"
+    },
+    {
+      "name": "07 morning-aside",
+      "t": 130
+    },
+    {
+      "name": "07 village view",
+      "t": 134,
+      "shot": "07a-village-clean.png"
+    },
+    {
+      "name": "07 village fps=23.5",
+      "t": 139,
+      "shot": "07-village.png"
+    },
+    {
+      "name": "08 open-house",
+      "t": 172,
+      "shot": "08-house-md1.png"
+    },
+    {
+      "name": "09 exam-stensota NOT FOUND",
+      "t": 174,
+      "shot": "09-stensota-NOTFOUND.png"
+    },
+    {
+      "name": "09b back at MD1",
+      "t": 174
+    },
+    {
+      "name": "10b back at MD1",
+      "t": 174
+    },
+    {
+      "name": "11 inspektion-btn NOT FOUND",
+      "t": 174,
+      "shot": "11-inspektion-NOTFOUND.png"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    },
+    {
+      "kind": "console-warning",
+      "msg": "THREE.Material: parameter 'emissive' has value of undefined."
+    }
+  ],
+  "fps": [
+    {
+      "view": "village",
+      "frames": 94,
+      "secs": 4,
+      "fps": 23.5
+    }
+  ],
+  "buildings": null,
+  "probes": {
+    "asa-at-35": {
+      "visible": true,
+      "position": {
+        "x": "556.5",
+        "y": "0.0",
+        "z": "-100.8"
+      },
+      "scale": "1.45",
+      "inScene": true,
+      "meshes": 31,
+      "visibleMeshes": 31,
+      "worldBbox": {
+        "min": [
+          "555.9",
+          "-0.0",
+          "-101.5"
+        ],
+        "max": [
+          "557.2",
+          "2.6",
+          "-100.2"
+        ]
+      },
+      "camFocus": "556.5,-100.8",
+      "camDist": "37.85",
+      "camYaw": "-1.000",
+      "camPitch": "0.490"
+    },
+    "village-buildings": {
+      "bodyDataset": {
+        "level": "village",
+        "camDistance": "660",
+        "villageWindows": "3098",
+        "villageWindowsLit": "2338",
+        "streetLamps": "187",
+        "villageWalkers": "254"
+      },
+      "canvasCount": 3
+    },
+    "village-stats": {
+      "bodyDataset": {
+        "focus": "",
+        "focusUnfold": "",
+        "villageWalkers": "254",
+        "streetLamps": "187",
+        "villageWindows": "3098",
+        "streetLampsLit": "0",
+        "camDistance": "660",
+        "camTarget": "660",
+        "camFov": "34.0",
+        "camFocus": "250.0,130.0",
+        "level": "village",
+        "roomEquipment": "",
+        "villageOnWay": "0",
+        "villageGroups": "0",
+        "villageTurnedAway": "0",
+        "villageOutHomes": "0",
+        "villageStreet": "{\"groups\":{\"student\":0,\"villager\":0,\"tourist\":0,\"gourmet\":0,\"business\":0},\"screen\":[],\"sizes\":[0,0,0,0],\"left\":0,\"right\":0,\"pausing\":0,\"gathering\":0,\"wordAway\":0}",
+        "roomGrade": "morning",
+        "villageWindowsLit": "2338",
+        "simSeated": "0",
+        "roomSeated": "0",
+        "roomGuests": "0",
+        "camDist": "68.83",
+        "camPitch": "0.504",
+        "camYaw": "-1.175",
+        "speedNow": "2",
+        "moment": "",
+        "reactions": "",
+        "djShown": "0",
+        "wellbeingPlates": "",
+        "orkRings": "",
+        "guestGroups": "",
+        "faceDist": "{\"n\":0}",
+        "streetGaits": "{}",
+        "figuresDown": "{\"n\":7,\"faults\":[{\"kind\":\"staff\",\"id\":\"server\",\"fault\":\"lying\",\"pose\":\"wipeTable\",\"clip\":\"waiter.wipeTable\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"server2\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"bartender\",\"fault\":\"lying\",\"pose\":\"pour\",\"clip\":\"bar.pour\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"sommelier\",\"fault\":\"lying\",\"pose\":\"walk\",\"clip\":\"staff.walk\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"cook\",\"fault\":\"lying\",\"pose\":\"cook\",\"clip\":\"cook.station\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"dish\",\"fault\":\"lying\",\"pose\":\"dish\",\"clip\":\"dish.wash\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74},{\"kind\":\"staff\",\"id\":\"host\",\"fault\":\"lying\",\"pose\":\"checkBook\",\"clip\":\"host.checkBook\",\"headY\":0,\"pelvisY\":0,\"seated\":false,\"hasSeat\":false,\"x\":31.6,\"z\":-16.74}]}"
+      },
+      "buildings": null
+    },
+    "before-insp-click": {
+      "btnPresent": false,
+      "btnDisabled": null,
+      "btnText": null,
+      "md1Present": false,
+      "houseDialogPresent": false,
+      "inspScreenPresent": false
+    }
+  },
+  "ok": true
+}

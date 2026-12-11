@@ -1,0 +1,13 @@
+{
+  "label": "prod-after-AB",
+  "url": "http://localhost:5174",
+  "viewport": "1440×900",
+  "startedAt": "2026-12-11T14:57:37.184Z",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 4
+    }
+  ],
+  "fpsSamples": []
+}

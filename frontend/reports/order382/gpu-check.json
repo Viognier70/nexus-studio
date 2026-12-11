@@ -1,0 +1,95 @@
+{
+  "label": "gpu-check",
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "startedAt": "2026-12-11T14:55:47.556Z",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 4
+    },
+    {
+      "name": "registered",
+      "t": 25
+    },
+    {
+      "name": "opening skipped",
+      "t": 34
+    },
+    {
+      "name": "day-action-bar",
+      "t": 34
+    },
+    {
+      "name": "morning aside",
+      "t": 38
+    },
+    {
+      "name": "village view",
+      "t": 42
+    },
+    {
+      "name": "fps#1 22.0",
+      "t": 48
+    },
+    {
+      "name": "fps#2 22.2",
+      "t": 55
+    },
+    {
+      "name": "fps#3 22.1",
+      "t": 62
+    },
+    {
+      "name": "mean fps = 22.1",
+      "t": 63
+    }
+  ],
+  "fpsSamples": [
+    {
+      "frames": 132,
+      "secs": 6.000299999999814,
+      "fps": 21.998900054997932
+    },
+    {
+      "frames": 134,
+      "secs": 6.033299999999719,
+      "fps": 22.21006745893727
+    },
+    {
+      "frames": 133,
+      "secs": 6.006,
+      "fps": 22.144522144522142
+    }
+  ],
+  "rendererInfo": {
+    "canvasCount": 3,
+    "canvases": [
+      {
+        "idx": 0,
+        "w": 1440,
+        "h": 900,
+        "hasWebgl": true,
+        "unmaskedVendor": "Google Inc. (Apple)",
+        "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)"
+      },
+      {
+        "idx": 1,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      },
+      {
+        "idx": 2,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      }
+    ]
+  },
+  "meanFps": 22.1
+}

@@ -1,0 +1,275 @@
+{
+  "label": "isolate",
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "startedAt": "2026-12-11T15:01:38.154Z",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 4
+    },
+    {
+      "name": "registered",
+      "t": 26
+    },
+    {
+      "name": "opening skipped",
+      "t": 34
+    },
+    {
+      "name": "day-action-bar",
+      "t": 34
+    },
+    {
+      "name": "morning aside",
+      "t": 39
+    },
+    {
+      "name": "village view",
+      "t": 43
+    },
+    {
+      "name": "fps#1 21.7",
+      "t": 49
+    },
+    {
+      "name": "fps#2 21.9",
+      "t": 56
+    },
+    {
+      "name": "fps#3 21.7",
+      "t": 63
+    },
+    {
+      "name": "drawCalls=2056 triangles=1925081",
+      "t": 63
+    },
+    {
+      "name": "isolate-hide OsmBuildings → 25.2 fps, calls=1498, tris=1883109",
+      "t": 67
+    },
+    {
+      "name": "isolate-hide ProceduralFacades → 23.4 fps, calls=1852, tris=1921083",
+      "t": 70
+    },
+    {
+      "name": "isolate-hide StreetLamps → 22.3 fps, calls=2052, tris=1905253",
+      "t": 75
+    },
+    {
+      "name": "isolate-hide VillageWindows → 21.8 fps, calls=2056, tris=1925075",
+      "t": 78
+    },
+    {
+      "name": "isolate-hide VillageLife → 22.5 fps, calls=2056, tris=1925075",
+      "t": 82
+    },
+    {
+      "name": "isolate-hide StreetTrees → 21.9 fps, calls=2052, tris=1618987",
+      "t": 85
+    },
+    {
+      "name": "isolate-hide OsmForest → 21.6 fps, calls=2049, tris=1800651",
+      "t": 89
+    },
+    {
+      "name": "isolate-hide OsmFences → 20.6 fps, calls=2044, tris=1910447",
+      "t": 92
+    },
+    {
+      "name": "isolate-hide OsmMeadowVegetation → 24.2 fps, calls=2048, tris=725975",
+      "t": 96
+    },
+    {
+      "name": "isolate-hide OsmYards → 22.1 fps, calls=2051, tris=1920115",
+      "t": 100
+    },
+    {
+      "name": "isolate-hide OsmPropertyDetail → 22.0 fps, calls=2050, tris=1922639",
+      "t": 103
+    },
+    {
+      "name": "isolate-hide OsmParcelBoundaries → 20.2 fps, calls=2045, tris=1921439",
+      "t": 107
+    },
+    {
+      "name": "isolate-hide OsmRoads → 22.6 fps, calls=1826, tris=1919467",
+      "t": 110
+    },
+    {
+      "name": "isolate-hide OsmWater → 21.3 fps, calls=2044, tris=1915263",
+      "t": 114
+    },
+    {
+      "name": "isolate-hide OsmTerrain → 20.9 fps, calls=2049, tris=1896203",
+      "t": 117
+    },
+    {
+      "name": "isolate-hide CraftedLandmarks → 22.5 fps, calls=1415, tris=1909453",
+      "t": 121
+    },
+    {
+      "name": "isolate-hide HorizonForest → 20.6 fps, calls=2052, tris=1897677",
+      "t": 124
+    },
+    {
+      "name": "mean fps = 21.8",
+      "t": 125
+    }
+  ],
+  "fpsSamples": [
+    {
+      "frames": 131,
+      "secs": 6.0251000000001875,
+      "fps": 21.742377719871193
+    },
+    {
+      "frames": 132,
+      "secs": 6.01889999999963,
+      "fps": 21.930917609531328
+    },
+    {
+      "frames": 131,
+      "secs": 6.0368999999994415,
+      "fps": 21.69987907701173
+    }
+  ],
+  "drawStats": {
+    "calls": 2056,
+    "triangles": 1925081
+  },
+  "isolation": [
+    {
+      "hidden": "OsmBuildings",
+      "fps": 25.2,
+      "calls": 1498,
+      "tris": 1883109
+    },
+    {
+      "hidden": "ProceduralFacades",
+      "fps": 23.4,
+      "calls": 1852,
+      "tris": 1921083
+    },
+    {
+      "hidden": "StreetLamps",
+      "fps": 22.3,
+      "calls": 2052,
+      "tris": 1905253
+    },
+    {
+      "hidden": "VillageWindows",
+      "fps": 21.8,
+      "calls": 2056,
+      "tris": 1925075
+    },
+    {
+      "hidden": "VillageLife",
+      "fps": 22.5,
+      "calls": 2056,
+      "tris": 1925075
+    },
+    {
+      "hidden": "StreetTrees",
+      "fps": 21.9,
+      "calls": 2052,
+      "tris": 1618987
+    },
+    {
+      "hidden": "OsmForest",
+      "fps": 21.6,
+      "calls": 2049,
+      "tris": 1800651
+    },
+    {
+      "hidden": "OsmFences",
+      "fps": 20.6,
+      "calls": 2044,
+      "tris": 1910447
+    },
+    {
+      "hidden": "OsmMeadowVegetation",
+      "fps": 24.2,
+      "calls": 2048,
+      "tris": 725975
+    },
+    {
+      "hidden": "OsmYards",
+      "fps": 22.1,
+      "calls": 2051,
+      "tris": 1920115
+    },
+    {
+      "hidden": "OsmPropertyDetail",
+      "fps": 22,
+      "calls": 2050,
+      "tris": 1922639
+    },
+    {
+      "hidden": "OsmParcelBoundaries",
+      "fps": 20.2,
+      "calls": 2045,
+      "tris": 1921439
+    },
+    {
+      "hidden": "OsmRoads",
+      "fps": 22.6,
+      "calls": 1826,
+      "tris": 1919467
+    },
+    {
+      "hidden": "OsmWater",
+      "fps": 21.3,
+      "calls": 2044,
+      "tris": 1915263
+    },
+    {
+      "hidden": "OsmTerrain",
+      "fps": 20.9,
+      "calls": 2049,
+      "tris": 1896203
+    },
+    {
+      "hidden": "CraftedLandmarks",
+      "fps": 22.5,
+      "calls": 1415,
+      "tris": 1909453
+    },
+    {
+      "hidden": "HorizonForest",
+      "fps": 20.6,
+      "calls": 2052,
+      "tris": 1897677
+    }
+  ],
+  "rendererInfo": {
+    "canvasCount": 3,
+    "canvases": [
+      {
+        "idx": 0,
+        "w": 1440,
+        "h": 900,
+        "hasWebgl": true,
+        "unmaskedVendor": "Google Inc. (Apple)",
+        "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)"
+      },
+      {
+        "idx": 1,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      },
+      {
+        "idx": 2,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      }
+    ]
+  },
+  "meanFps": 21.8
+}

@@ -16,7 +16,7 @@
 //   - de sex lyktorna närmast vår dörr har en riktig ljuskälla.
 
 import { useFrame } from '@react-three/fiber';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { WORLD } from '../../content/world';
 import { useSimState } from '../../simulation/SimulationProvider';
@@ -162,10 +162,33 @@ export function StreetLamps() {
     };
   }, [built]);
 
-  useFrame((state, delta) => {
+  // ORDER 382B (Anders 2026-12-10, provspelet 23 fps) — lyktornas per-frame-loop iterar 187
+  // instanser och sätter färg varje bildruta. När alla är stabilt tända eller släckta
+  // ändras ingen färg — hoppa över jobbet. När något ramp:ar, kör på strypt takt efter
+  // avstånd (byn 6 Hz, kvarter 15 Hz, gata/rum full).
+  const lastUpdateAt = useRef(0);
+  const lastEvForStability = useRef(-999);
+
+  useFrame((state) => {
     const ev = e ?? 0;
-    const dt = Math.min(delta, 0.1);
-    const lantern = smooth(BLEND.lantern[0], BLEND.lantern[1], actualRef.current.distance);
+    const dist = actualRef.current.distance;
+    const interval = dist > 450 ? 1 / 6 : dist > 150 ? 1 / 15 : 0;
+    const now = state.clock.elapsedTime;
+    if (interval > 0 && now - lastUpdateAt.current < interval) return;
+    const effDelta = Math.max(0.016, now - lastUpdateAt.current);
+    const dt = Math.min(effDelta, 0.1);
+    lastUpdateAt.current = now;
+    // Kort-circuit: om e knappt rört sig och ingen lampa ramp:ar → hoppa över.
+    const eChanged = Math.abs(ev - lastEvForStability.current) > 0.0005;
+    if (!eChanged) {
+      let anyRamping = false;
+      for (let i = 0; i < built.n; i++) {
+        if (built.k[i] > 0.001 && built.k[i] < 0.999) { anyRamping = true; break; }
+      }
+      if (!anyRamping) return;
+    }
+    lastEvForStability.current = ev;
+    const lantern = smooth(BLEND.lantern[0], BLEND.lantern[1], dist);
     const colours = built.glows.geometry.getAttribute('color') as THREE.BufferAttribute;
     const c = new THREE.Color();
     const t = state.clock.elapsedTime;

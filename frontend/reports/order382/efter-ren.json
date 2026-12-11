@@ -1,0 +1,103 @@
+{
+  "label": "efter-ren",
+  "url": "http://localhost:5173",
+  "viewport": "1440×900",
+  "startedAt": "2026-12-11T15:06:22.616Z",
+  "steps": [
+    {
+      "name": "start-screen",
+      "t": 5
+    },
+    {
+      "name": "registered",
+      "t": 26
+    },
+    {
+      "name": "opening skipped",
+      "t": 34
+    },
+    {
+      "name": "day-action-bar",
+      "t": 35
+    },
+    {
+      "name": "morning aside",
+      "t": 38
+    },
+    {
+      "name": "village view",
+      "t": 43
+    },
+    {
+      "name": "fps#1 25.2",
+      "t": 49
+    },
+    {
+      "name": "fps#2 24.6",
+      "t": 56
+    },
+    {
+      "name": "fps#3 24.8",
+      "t": 62
+    },
+    {
+      "name": "drawCalls=0 triangles=0",
+      "t": 63
+    },
+    {
+      "name": "mean fps = 24.9",
+      "t": 63
+    }
+  ],
+  "fpsSamples": [
+    {
+      "frames": 151,
+      "secs": 6.002099999999438,
+      "fps": 25.157861415173713
+    },
+    {
+      "frames": 148,
+      "secs": 6.0095,
+      "fps": 24.627672851318746
+    },
+    {
+      "frames": 149,
+      "secs": 6.015699999999444,
+      "fps": 24.76852236647668
+    }
+  ],
+  "drawStats": {
+    "calls": 0,
+    "triangles": 0
+  },
+  "rendererInfo": {
+    "canvasCount": 3,
+    "canvases": [
+      {
+        "idx": 0,
+        "w": 1440,
+        "h": 900,
+        "hasWebgl": true,
+        "unmaskedVendor": "Google Inc. (Apple)",
+        "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)"
+      },
+      {
+        "idx": 1,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      },
+      {
+        "idx": 2,
+        "w": 300,
+        "h": 150,
+        "hasWebgl": false,
+        "unmaskedVendor": null,
+        "unmaskedRenderer": null
+      }
+    ]
+  },
+  "meanFps": 24.9
+}
