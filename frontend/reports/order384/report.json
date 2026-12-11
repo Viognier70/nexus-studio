@@ -2,7 +2,7 @@
   "url": "http://localhost:5175",
   "viewport": "1440×900",
   "headless": false,
-  "startedAt": "2026-12-11T17:07:49.684Z",
+  "startedAt": "2026-12-11T17:10:14.287Z",
   "steps": [
     {
       "name": "§6 — TopRightMenu-dropdown i 1024×600",
@@ -11,12 +11,12 @@
     },
     {
       "name": "§11c + 384C — Kunskapsgrunden öppen",
-      "t": 25,
+      "t": 24,
       "shot": "13-kf-link-color.png"
     },
     {
       "name": "§384F — UTKAST-markör på registrering",
-      "t": 49
+      "t": 48
     },
     {
       "name": "§384F — UTKAST-markören inte i DOM vid första försök (behöver intro-flöde)",
@@ -29,10 +29,10 @@
     },
     {
       "name": "klart",
-      "t": 72
+      "t": 71
     }
   ],
   "errors": [],
   "warnings": [],
-  "finishedAt": "2026-12-11T17:09:02.059Z"
+  "finishedAt": "2026-12-11T17:11:25.741Z"
 }
