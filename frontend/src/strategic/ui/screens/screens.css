@@ -477,6 +477,11 @@
 }
 .nxs-stegen-axis { display: inline-block; margin-left: 10px; font-size: max(11px, calc(18 * var(--nx-u))); opacity: 0.75; font-weight: 500; }
 .nxs-kf-panel .nxs-rules-tagline { margin-top: calc(6 * var(--nx-u)); }
+/* ORDER 384A §11 (Anders 2026-12-11) — externa länkar i Kunskapsgrunden följer
+ * spelets färger (accent-guld + understrykning), inte webbläsarens blå default.
+ * Provspelet 2026-12-11 pekade på färgbrottet. */
+.nxs-rules a, .nxs-rules a:visited { color: var(--nx-accent-700, #b98a3c); text-decoration: underline; text-underline-offset: 2px; }
+.nxs-rules a:hover, .nxs-rules a:focus-visible { color: var(--nx-accent, #e8b93a); outline: 0; }
 .nxs-kf-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: calc(48 * var(--nx-u)); }
 @media (max-width: 900px) { .nxs-kf-cols { grid-template-columns: minmax(0, 1fr); } }
 /* ORDER 301 — Måltidens hus (MD1) ryms i 1280 × 720: bottenraden tunnare. */

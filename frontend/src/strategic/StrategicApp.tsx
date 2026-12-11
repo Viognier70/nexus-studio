@@ -158,6 +158,30 @@ function StrategicShell() {
   const [bankOpen, setBankOpen] = useState(false);
   // ORDER 267 — söndagstidningen.
   const newspaper = useNewspaper();
+  // ORDER 384A §7 (Anders 2026-12-11) — en panel i taget. Provspelet 2026-12-11
+  // visade meny-på-meny (recensioner öppnades ovanpå tidningen, Åsa pratade genom
+  // bankfönstret). openOnly stänger alla andra overlays innan en ny öppnas; menyns
+  // val, tidnings-länkarna och andra vägar som tidigare kunde öppna två saker
+  // samtidigt går nu alla via samma funktion.
+  const closeAllOverlays = useCallback(() => {
+    setAboutOpen(false);
+    setRulesOpen(false);
+    setPortfolioOpen(false);
+    setDagensVinOpen(false);
+    setKunskapsstegenOpen(false);
+    setMenuPickerOpen(false);
+    setHistoryOpen(false);
+    setVillageMemoryOpen(false);
+    setReviewsOpen(false);
+    setHouseOpen(false);
+    setBuyOpen(false);
+    setBankOpen(false);
+    newspaper.close();
+  }, [newspaper]);
+  const openOnly = useCallback((open: () => void) => () => {
+    closeAllOverlays();
+    open();
+  }, [closeAllOverlays]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // ORDER 043 B.1 dev readout — the last key the shortcut handler
   // processed. Renders in DevPanel (dev-only) so the Vision Owner can
@@ -426,7 +450,7 @@ function StrategicShell() {
       <div className="gb-topright">
         <CashCounter />
         <SpeedToggle />
-        <TopRightMenu onOpenAbout={() => setAboutOpen(true)} onOpenRules={() => setRulesOpen(true)} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={() => setPortfolioOpen(true)} onOpenDagensVin={() => setDagensVinOpen(true)} onOpenKunskapsstegen={() => setKunskapsstegenOpen(true)} onOpenMenuPicker={() => setMenuPickerOpen(true)} onOpenHistory={() => setHistoryOpen(true)} onOpenVillageMemory={() => setVillageMemoryOpen(true)} onOpenReviews={() => setReviewsOpen(true)} />
+        <TopRightMenu onOpenAbout={openOnly(() => setAboutOpen(true))} onOpenRules={openOnly(() => setRulesOpen(true))} onOpenCredits={openCredits} onOpenSave={save.openMenu} onOpenPortfolio={openOnly(() => setPortfolioOpen(true))} onOpenDagensVin={openOnly(() => setDagensVinOpen(true))} onOpenKunskapsstegen={openOnly(() => setKunskapsstegenOpen(true))} onOpenMenuPicker={openOnly(() => setMenuPickerOpen(true))} onOpenHistory={openOnly(() => setHistoryOpen(true))} onOpenVillageMemory={openOnly(() => setVillageMemoryOpen(true))} onOpenReviews={openOnly(() => setReviewsOpen(true))} />
       </div>
       {/* ORDER 300 §6 — den separata knappen Tillbaka är borttagen; nivåraden och Esc (Krogen) räcker. */}
       <ControlsHint />
@@ -438,10 +462,10 @@ function StrategicShell() {
       {/* ORDER 280 — händelserna i högerkanten (Designs H1), med Back your knowledge. */}
       {/* ORDER 314 — Stå för ditt svar är borttagen (inga egna raketer). */}
       <DayActionBar
-        onOpenHouse={() => setHouseOpen(true)}
-        onOpenBank={() => setBankOpen(true)}
-        onOpenNewspaper={newspaper.available ? newspaper.openAgain : undefined}
-        onOpenBuy={() => setBuyOpen(true)}
+        onOpenHouse={openOnly(() => setHouseOpen(true))}
+        onOpenBank={openOnly(() => setBankOpen(true))}
+        onOpenNewspaper={newspaper.available ? openOnly(newspaper.openAgain) : undefined}
+        onOpenBuy={openOnly(() => setBuyOpen(true))}
         hidden={buyOpen}
         // ORDER 289 — morgonen visas först när krogen har ett namn (utanför
         // introduktionen, där namnet frågas efteråt).
@@ -450,20 +474,17 @@ function StrategicShell() {
       {/* ORDER 280 — morgonens inköp (Designs M1). */}
       <MorningBuyScreen open={buyOpen} onClose={() => setBuyOpen(false)} />
       {/* ORDER 309 — Recensioner i morse som tidningens kort (Designs D5), före inköpen. */}
-      {!buyOpen && <MorningReviewCard onOpenBuy={() => setBuyOpen(true)} />}
+      {!buyOpen && <MorningReviewCard onOpenBuy={openOnly(() => setBuyOpen(true))} />}
       {/* ORDER 315a — Åsas erbjudande om nästa steg, efter recensionerna. */}
       <LadderOfferCard hidden={buyOpen || bankOpen || houseOpen || mentorView.showScreen} />
-      <NoBusinessBox hidden={houseOpen || bankOpen} onOpenHouse={() => setHouseOpen(true)} onOpenBank={() => setBankOpen(true)} />
+      <NoBusinessBox hidden={houseOpen || bankOpen} onOpenHouse={openOnly(() => setHouseOpen(true))} onOpenBank={openOnly(() => setBankOpen(true))} />
       <BankDialog open={bankOpen} onClose={() => setBankOpen(false)} />
       {/* ORDER 296 — krogen har stängt: säsongen är slut. */}
       <ClosedBox />
       <NewspaperDialog
         open={newspaper.open}
         onClose={newspaper.close}
-        onOpenBank={() => {
-          newspaper.close();
-          setBankOpen(true);
-        }}
+        onOpenBank={openOnly(() => setBankOpen(true))}
       />
       <EveningBar />
       {/* ORDER 290 — ljudet (Web Audio), efter vad som händer i simuleringen. */}
