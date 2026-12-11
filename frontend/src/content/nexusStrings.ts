@@ -1877,9 +1877,10 @@ export const TABLE = {
         en: 'If you answer wrong or not at all, the staff take over the rest.'
       },
       // ORDER 270 (Vision Owner 2026-09-27) — raketens tre steg.
+      // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först.
       stepName: {
-        sv: { episteme: 'Episteme', techne: 'Techne', phronesis: 'Phronesis' } as Record<string, string>,
-        en: { episteme: 'Episteme', techne: 'Techne', phronesis: 'Phronesis' } as Record<string, string>
+        sv: { episteme: 'Veta', techne: 'Göra', phronesis: 'Bedöma' } as Record<string, string>,
+        en: { episteme: 'Know', techne: 'Do', phronesis: 'Judge' } as Record<string, string>
       },
       stepAsks: {
         sv: { episteme: 'vad', techne: 'hur', phronesis: 'när och varför' } as Record<string, string>,
@@ -2920,16 +2921,17 @@ export const TABLE = {
       sv: 'På Nexus Grythyttan, Campus, går du kurser i Måltidens hus. Kunskapen du tränar och prövas i bygger på en modern tolkning av Aristoteles kunskapsbegrepp:',
       en: 'At Nexus Grythyttan, Campus, you take courses in the House of the Meal. The knowledge you train and are tested in builds on a modern reading of Aristotle’s concepts of knowledge:'
     },
+    // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först.
     forms: {
       sv: [
-        { name: 'Episteme', title: 'att veta' },
-        { name: 'Techne', title: 'att kunna göra' },
-        { name: 'Phronesis', title: 'att kunna bedöma' }
+        { name: 'Veta', title: 'episteme' },
+        { name: 'Göra', title: 'techne' },
+        { name: 'Bedöma', title: 'phronesis' }
       ] as { name: string; title: string }[],
       en: [
-        { name: 'Episteme', title: 'to know' },
-        { name: 'Techne', title: 'to be able to do' },
-        { name: 'Phronesis', title: 'to be able to judge' }
+        { name: 'Know', title: 'episteme' },
+        { name: 'Do', title: 'techne' },
+        { name: 'Judge', title: 'phronesis' }
       ] as { name: string; title: string }[]
     },
     closing: {
@@ -2956,16 +2958,19 @@ export const TABLE = {
     },
     formsHeading: { sv: 'Tre kunskapsformer', en: 'Three forms of knowledge' },
     // ORDER 350M (fynd 23) — ordningen E-T-P överallt i spelet. Tidigare hade Kunskapsgrunden E-P-T.
+    // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först (Veta/Göra/Bedöma), de
+    // grekiska orden som underetikett. Spelaren möter "Veta" överallt (kunskapsstegen,
+    // provet, kunskapsgrunden); den fulla teorin ligger nu på en separat sida.
     forms: {
       sv: [
-        { name: 'Episteme · Att veta', register: 'Analytiskt: avgränsar, standardiserar, jämför.', inference: 'Deduktion: från regel till fall.', question: 'Vad finns i glaset?' },
-        { name: 'Techne · Att göra', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' },
-        { name: 'Phronesis · Att bedöma', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' }
+        { name: 'Veta (episteme)', register: 'Analytiskt: avgränsar, standardiserar, jämför.', inference: 'Deduktion: från regel till fall.', question: 'Vad finns i glaset?' },
+        { name: 'Göra (techne)', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' },
+        { name: 'Bedöma (phronesis)', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' }
       ] as { name: string; register: string; inference: string; question: string }[],
       en: [
-        { name: 'Episteme · To know', register: 'Analytical: delimits, standardises, compares.', inference: 'Deduction: from rule to case.', question: 'What is in the glass?' },
-        { name: 'Techne · To do', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' },
-        { name: 'Phronesis · To judge', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' }
+        { name: 'Know (episteme)', register: 'Analytical: delimits, standardises, compares.', inference: 'Deduction: from rule to case.', question: 'What is in the glass?' },
+        { name: 'Do (techne)', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' },
+        { name: 'Judge (phronesis)', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' }
       ] as { name: string; register: string; inference: string; question: string }[]
     },
     gripHeading: { sv: 'Det dubbla greppet', en: 'The double grip' },
