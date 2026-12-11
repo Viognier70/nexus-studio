@@ -6,7 +6,7 @@
 //   3. Dag 2 efter minuskväll: Skala ner blir valbar (enabled).
 
 import { describe, expect, it } from 'vitest';
-import { day1Visibility, hadNegativeEvening } from '../day1Rules';
+import { day1Visibility, hadNegativeEvening } from '../progressionRules';
 import { makeInitialState } from '../../simulation/model';
 import type { SimulationState } from '../../types';
 

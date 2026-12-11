@@ -15,7 +15,7 @@
 import { strings } from '../../content/strings';
 import '../ui/screens/room.css';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
-import { day1Visibility } from './day1Rules';
+import { day1Visibility } from './progressionRules';
 
 export function ScaleDownPanel() {
   const sim = useSimState();

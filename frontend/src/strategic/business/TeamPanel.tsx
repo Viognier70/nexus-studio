@@ -20,9 +20,13 @@ import type { StaffRole } from '../types';
 import { ROLE_DEFAULTS } from '../simulation/team';
 import { wageFactor } from '../../sim/economy';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
-import { day1Visibility } from './day1Rules';
+import { day1Visibility } from './progressionRules';
 
-const HIRE_ROLES: readonly StaffRole[] = ['värd', 'servitör', 'kock', 'lärling'];
+const HIRE_ROLES_FULL: readonly StaffRole[] = ['värd', 'servitör', 'kock', 'lärling'];
+// ORDER 384A §4 (Anders 2026-12-11, A1) — foodtrucken har bara spelaren och en
+// medhjälpare. Värd, servitör och sommelier hör hemma först i vinbaren och bistron.
+// Provspel 2026-12-11: anställ-rutan vid foodtrucken erbjöd fyra roller.
+const HIRE_ROLES_FOODTRUCK: readonly StaffRole[] = ['lärling'];
 
 export function TeamPanel() {
   const sim = useSimState();
@@ -32,6 +36,7 @@ export function TeamPanel() {
   // can hire before opening lunch or after skipping it (skip goes to
   // afternoon, so this closes then).
   if (sim.day.period !== 'morning') return null;
+  const hireRoles = sim.economy.businessClass === 'foodtruck' ? HIRE_ROLES_FOODTRUCK : HIRE_ROLES_FULL;
 
   const today = sim.day.dayNumber;
   // ORDER 313 §5 — kostnaden per kväll som ekonomin drar den (sim/economy.ts
@@ -79,7 +84,7 @@ export function TeamPanel() {
       })}
 
       <div className="nx-label nxr-group">{strings.team.hireHeading}</div>
-      {HIRE_ROLES.map((role) => {
+      {hireRoles.map((role) => {
         const defaults = ROLE_DEFAULTS[role];
         return (
           <button
