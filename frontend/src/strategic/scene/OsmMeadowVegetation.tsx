@@ -1,5 +1,8 @@
 import { Instance, Instances } from '@react-three/drei';
-import { useMemo } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { useCamera } from '../camera/CameraContext';
 import { WORLD, WORLD_BOUNDS } from '../content/world';
 import type { Vec2Tuple } from '../content/world';
 import { STATIC_INSTANCE_FRAMES } from './staticInstances';
@@ -167,7 +170,25 @@ function nearAnyBuilding(x: number, z: number): boolean {
   return false;
 }
 
+// ORDER 383 (Anders 2026-12-11) — LOD: ängsvegetationen är 1,2 M trianglar men ligger
+// utspritt över hela byn (isolerade träd + buskar vid gatorna). Vid kameraavstånd 660 m
+// (byns nivå) är varje träd mindre än en pixel. Mätning (reports/order383/toggles.json):
+// att dölja hela gruppen gav +4,8 fps (20,0 → 24,8). Gömmas helt när kameran står längre
+// än VEGETATION_LOD_HIDE m, med en liten hysteresis-marginal så gruppen inte blinkar
+// vid gränsen.
+const VEGETATION_LOD_HIDE = 300;  // > detta: dolt
+const VEGETATION_LOD_SHOW = 260;  // < detta: synligt igen
+
 export function OsmMeadowVegetation() {
+  const groupRef = useRef<THREE.Group>(null!);
+  const { actualRef } = useCamera();
+  useFrame(() => {
+    if (!groupRef.current) return;
+    const d = actualRef.current.distance;
+    const curr = groupRef.current.visible;
+    if (curr && d > VEGETATION_LOD_HIDE) groupRef.current.visible = false;
+    else if (!curr && d < VEGETATION_LOD_SHOW) groupRef.current.visible = true;
+  });
   const { pastureTrees, bushes } = useMemo(() => {
     // Grid extent centred on WORLD_BOUNDS + margin.
     const minX = WORLD_BOUNDS.minX - PASTURE_MARGIN;
@@ -279,7 +300,7 @@ export function OsmMeadowVegetation() {
   const decs = pastureTrees.filter((t) => t.deciduous);
 
   return (
-    <group>
+    <group ref={groupRef}>
       {/* Isolated pasture conifers — a single trunk + cone. */}
       {conifers.length > 0 && (
         <>

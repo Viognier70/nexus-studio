@@ -11,6 +11,7 @@ import { ProceduralFacades } from './ProceduralFacades';
 import { ScaleReference } from '../../scene/ScaleReference';
 import { FpsProbe } from '../../lib/FpsProbe';
 import { RenderProfileProbe } from '../../lib/RenderProfileProbe';
+import { AdaptiveResolution } from './AdaptiveResolution';
 import { PixelSampleProbe } from '../../lib/PixelSampleProbe';
 import { WallSurfaceAuditProbe } from '../../lib/WallSurfaceAuditProbe';
 import { CalibrationQuad } from './CalibrationQuad';
@@ -180,6 +181,8 @@ export const StrategicScene = memo(function StrategicScene({ onSelect, selectedI
         {/* ORDER 308 — Ingrid i dörren till Måltidens hus, bara under öppningen. */}
         <group name="part:OpeningMentor"><OpeningMentor /></group>
         <RenderProfileProbe />
+        {/* ORDER 383 — adaptiv upplösning: sänker dpr när fps dyker, höjer igen när fps håller. */}
+        <AdaptiveResolution />
         <ScaleReference enabled={showScaleRef} halfSize={80} groundY={0.02} />
         {import.meta.env.DEV && <FpsProbe />}
         {import.meta.env.DEV && <PixelSampleProbe />}

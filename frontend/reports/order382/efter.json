@@ -2,7 +2,7 @@
   "label": "efter",
   "url": "http://localhost:5173",
   "viewport": "1440×900",
-  "startedAt": "2026-12-11T15:14:47.735Z",
+  "startedAt": "2026-12-11T16:15:44.165Z",
   "steps": [
     {
       "name": "start-screen",
@@ -10,60 +10,60 @@
     },
     {
       "name": "registered",
-      "t": 25
+      "t": 26
     },
     {
       "name": "opening skipped",
-      "t": 34
+      "t": 35
     },
     {
       "name": "day-action-bar",
-      "t": 34
+      "t": 35
     },
     {
       "name": "morning aside",
-      "t": 38
+      "t": 39
     },
     {
       "name": "village view",
-      "t": 42
+      "t": 43
     },
     {
-      "name": "fps#1 21.5",
-      "t": 48
+      "name": "fps#1 21.7",
+      "t": 49
     },
     {
-      "name": "fps#2 21.9",
-      "t": 55
+      "name": "fps#2 22.0",
+      "t": 56
     },
     {
-      "name": "fps#3 21.6",
-      "t": 62
+      "name": "fps#3 21.9",
+      "t": 63
     },
     {
       "name": "drawCalls=0 triangles=0",
-      "t": 63
+      "t": 64
     },
     {
-      "name": "mean fps = 21.7",
-      "t": 63
+      "name": "mean fps = 21.9",
+      "t": 64
     }
   ],
   "fpsSamples": [
     {
-      "frames": 129,
-      "secs": 6.000899999999812,
-      "fps": 21.49677548367812
+      "frames": 131,
+      "secs": 6.02350000000112,
+      "fps": 21.7481530671496
     },
     {
       "frames": 132,
-      "secs": 6.029,
-      "fps": 21.89417813899486
+      "secs": 6.004700000001118,
+      "fps": 21.98278015554073
     },
     {
-      "frames": 130,
-      "secs": 6.020700000000186,
-      "fps": 21.592173667513077
+      "frames": 132,
+      "secs": 6.02939999999963,
+      "fps": 21.89272564434406
     }
   ],
   "drawStats": {
@@ -99,5 +99,5 @@
       }
     ]
   },
-  "meanFps": 21.7
+  "meanFps": 21.9
 }
