@@ -78,7 +78,10 @@ export function NameEntryOverlay({ onNewGame }: Props) {
           <p>{reg.consentBody}</p>
           {/* ORDER 300b — andra stycket, om forskningen. Preliminär text i
               väntan på etikprövning (nexusStrings.ts researchBody). Svaret
-              sparas lokalt i speltillståndet; ingen data skickas. */}
+              sparas lokalt i speltillståndet; ingen data skickas.
+              ORDER 384F (Anders 2026-12-11, A7) — texten är inte juridiskt granskad,
+              märkt UTKAST så spelaren och Vision Owner ser statusen i klartext. */}
+          <p className="nx-small nx-accent-text" data-testid="register-research-draft" style={{ letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 4 }}>{reg.draftMarker}</p>
           <p data-testid="register-research">{reg.researchBody}</p>
           <div className="business-name-actions" role="group" aria-label={reg.researchMenu}>
             <button type="button" className={research === true ? undefined : 'is-quiet'} aria-pressed={research === true} data-testid="register-research-yes" onClick={() => setResearch(true)}>{reg.researchYes}</button>

@@ -983,9 +983,13 @@ export const TABLE = {
         sv: 'Det du lär dig här skrivs in i boken och följer med dig. Skriv under, så vet huset att det är ditt.',
         en: "What you learn here goes into the book and stays with you. Sign, so the house knows it's yours."
       },
-      // ORDER 300b (Anders 2026-10-05) — forskningen. PRELIMINÄR TEXT, i
-      // väntan på etikprövning: får inte användas för att samla in data
-      // förrän prövningen är klar. Svaret sparas lokalt; inget skickas.
+      // ORDER 300b (Anders 2026-10-05) — forskningen. ORDER 384F (Anders 2026-12-11, A7) —
+      // UTKAST – ej juridiskt granskad. Texten ska tas fram av Örebro universitets
+      // dataskyddsombud/jurist och vid forskning prövas enligt etikprövningslagen.
+      // Code bygger bara strukturen: inga förkryssade rutor, separata val för "spela"
+      // och "bidra med anonymiserade data till forskning", kan återkallas från menyn,
+      // ingen data skickas någonstans innan samtycke finns.
+      draftMarker: { sv: 'UTKAST – ej juridiskt granskad', en: 'DRAFT – not legally reviewed' },
       researchBody: {
         sv: 'Nexus kan spara dina val anonymt för forskning om hur professionell kompetens utvecklas, vid Campus Grythyttan, Örebro universitet. Det är frivilligt, och du kan spela fullt ut utan att delta. Du kan ändra dig när som helst i menyn.',
         en: 'Nexus can save your choices anonymously for research on how professional competence develops, at Campus Grythyttan, Örebro University. It is voluntary, and you can play fully without taking part. You can change your mind at any time in the menu.'
@@ -1145,9 +1149,12 @@ export const TABLE = {
       gastronomiskateatern: { sv: 'Gastronomiska Teatern', en: 'Gastronomiska Teatern' }
     },
     axes: {
+      // ORDER 384A §11 (Anders 2026-12-11) — stavningen ska vara densamma överallt;
+      // "phronesis" är den vedertagna svensk-internationella stavningen. Provspelet
+      // 2026-12-11 fann "fronesis" här men "phronesis" på andra ställen.
       episteme: { sv: 'episteme', en: 'episteme' },
       techne: { sv: 'techne', en: 'techne' },
-      phronesis: { sv: 'fronesis', en: 'phronesis' }
+      phronesis: { sv: 'phronesis', en: 'phronesis' }
     },
     medals: {
       brons: { sv: 'brons', en: 'bronze' },
@@ -3781,7 +3788,10 @@ export const TABLE = {
         en: 'Greets and runs the room — high cultural competence.'
       },
       'servitör': {
-        sv: 'Bär order och håller flöde — balanserad rustning.',
+        // ORDER 384A §11 (Anders 2026-12-11) — "balanserad rustning" (rollspelsord) ersatt
+        // med en beskrivning som hör hemma på en krog. Provspel 2026-12-11 bekräftade att
+        // det stod kvar (381 B-tabellen nämnde det som "ej hittat" men det fanns kvar).
+        sv: 'Bär order och håller flöde — jämn och allsidig.',
         en: 'Carries orders and keeps the flow — balanced all-rounder.'
       },
       'kock': {
@@ -4457,6 +4467,15 @@ export const TABLE = {
       sv: (n: number, titles: string) => `${n === 1 ? 'ett bord' : `${n} bord`} fick rätt hela vägen (${titles})`,
       en: (n: number, titles: string) => `${n === 1 ? 'one table' : `${n} tables`} got it right all the way (${titles})`
     },
+    // ORDER 384A §3 (Anders 2026-12-11) — foodtruckens recension (sällskap vid luckan).
+    truckWrong: {
+      sv: (n: number, titles: string) => `${n === 1 ? 'ett sällskap' : `${n} sällskap`} vid luckan fick fel svar (${titles})`,
+      en: (n: number, titles: string) => `${n === 1 ? 'one group' : `${n} groups`} at the hatch got a wrong answer (${titles})`
+    },
+    truckRight: {
+      sv: (n: number, titles: string) => `${n === 1 ? 'ett sällskap' : `${n} sällskap`} vid luckan fick rätt hela vägen (${titles})`,
+      en: (n: number, titles: string) => `${n === 1 ? 'one group' : `${n} groups`} at the hatch got it right all the way (${titles})`
+    },
     guests: {
       sv: (n: number) => `gästernas kväll i övrigt ${n > 0 ? '+' : '−'}${Math.abs(n)}`,
       en: (n: number) => `the guests' evening otherwise ${n > 0 ? '+' : '−'}${Math.abs(n)}`
@@ -4705,6 +4724,21 @@ export const TABLE = {
         cleared: {
           sv: (n: number, titles: string) => `Rätt hela vägen vid ${n === 1 ? 'ett bord' : `${n} bord`} (${titles}).`,
           en: (n: number, titles: string) => `Right all the way at ${n === 1 ? 'one table' : `${n} tables`} (${titles}).`
+        },
+        // ORDER 384A §3 (Anders 2026-12-11) — foodtruckens recension får inte tala om "bord".
+        // Vid vagnen är gästerna i kön eller vid stående disk. reviewReason() väljer
+        // "truck"-varianten när businessClass === 'foodtruck'.
+        truckWrong: {
+          sv: (n: number, titles: string) => `${n === 1 ? 'ett sällskap' : `${n} sällskap`} vid luckan fick fel svar (${titles}).`,
+          en: (n: number, titles: string) => `${n === 1 ? 'one group' : `${n} groups`} at the hatch got a wrong answer (${titles}).`
+        },
+        truckGrave: {
+          sv: (n: number, titles: string) => `${n === 1 ? 'ett sällskap' : `${n} sällskap`} lämnade kön innan de hann beställa (${titles}).`,
+          en: (n: number, titles: string) => `${n === 1 ? 'one group' : `${n} groups`} left the queue before ordering (${titles}).`
+        },
+        truckCleared: {
+          sv: (n: number, titles: string) => `Rätt svar till ${n === 1 ? 'ett sällskap' : `${n} sällskap`} vid luckan (${titles}).`,
+          en: (n: number, titles: string) => `Right answers to ${n === 1 ? 'one group' : `${n} groups`} at the hatch (${titles}).`
         },
         rest: { sv: 'Gästernas kväll i övrigt.', en: 'The rest of the guests’ evening.' },
         staff: {

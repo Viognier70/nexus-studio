@@ -17,6 +17,9 @@ export const SERVICE_MODE_STRINGS = {
   "cost.food.sub": { sv: "Morgonens inköp", en: "This morning's order" },
   "cost.staff": { sv: "Personal", en: "Staff" },
   "cost.staff.sub": { sv: "{n} i tjänst i kväll", en: "{n} on shift tonight" },
+  // ORDER 384A §1 (Anders 2026-12-11) — extrapersonal (inringd medhjälpare) på egen rad.
+  "cost.agency": { sv: "Extrapersonal", en: "Extra staff" },
+  "cost.agency.sub": { sv: "Inringd medhjälpare", en: "Called in for the evening" },
   "cost.dj": { sv: "DJ", en: "DJ" },
   "cost.dj.sub": { sv: "Helgens kvällar", en: "Weekend evenings" },
   "cost.skills": { sv: "Kompetens", en: "Training" },

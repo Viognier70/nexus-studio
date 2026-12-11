@@ -101,6 +101,13 @@ export function incidentCashToday(state: SimulationState): number {
   return state.ledger.filter((l) => l.day === day && l.category === 'scenario').reduce((a, l) => a + l.amount, 0);
 }
 
+// ORDER 384A §1 — extrapersonalens kostnad i kväll (kassabokens 'agency').
+// Spelaren ska se exakt vad en inringd medhjälpare kostade, på egen rad.
+export function agencyCashToday(state: SimulationState): number {
+  const day = state.day.dayNumber;
+  return -state.ledger.filter((l) => l.day === day && l.category === 'agency').reduce((a, l) => a + l.amount, 0);
+}
+
 // Satsningarnas följd som dras eller läggs till vid dygnsskiftet.
 function pendingActivityEffects(state: SimulationState): number {
   return state.day.pickedActivityIds.reduce((a, id) => a + (activityById(id)?.effect.economic ?? 0), 0);
@@ -148,7 +155,12 @@ export function eveningTransfer(state: SimulationState): EveningTransfer {
     contributionSek,
     contributionRatio: revenueSek > 0 ? contributionSek / revenueSek : 0,
     fixedSek,
-    rest: { staff: fixedSek - dj - investments - incidents - wasteFeeSek, dj, investments, incidents, waste: wasteFeeSek },
+    // ORDER 384A §1 — agency (extrapersonal) bryts ut från staff-raden så spelaren ser vad
+    // den inringda medhjälparen kostade.
+    rest: (() => {
+      const agency = agencyCashToday(state);
+      return { staff: fixedSek - dj - investments - incidents - wasteFeeSek - agency, agency, dj, investments, incidents, waste: wasteFeeSek };
+    })(),
     coursesSek,
     staffOnShift: state.team.members.filter((m) => !m.isAgency).length,
     resultSek,

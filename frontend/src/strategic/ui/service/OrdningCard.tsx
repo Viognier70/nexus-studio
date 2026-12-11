@@ -111,8 +111,13 @@ export function OrdningCard({ question, onSubmit }: Props) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                padding: 8,
-                marginBottom: 4,
+                // ORDER 384A §8 (Anders 2026-12-11) — större dragyta. Provspelet
+                // 2026-12-11: ostvagnen gick inte att dra på pekskärm. Minst 48 px (≈ 44 px
+                // är WCAG-minimum för touch); padding 14 ger ~54 px höjd. Pilknapparna
+                // ger ett alternativ som fungerar både på touch och tangentbord.
+                minHeight: 54,
+                padding: '14px 8px',
+                marginBottom: 6,
                 background: isCritical
                   ? 'rgba(201,162,74,.28)'
                   : lifted ? 'rgba(201,162,74,.22)' : landing ? 'rgba(201,162,74,.08)' : 'rgba(255,255,255,.05)',
@@ -123,8 +128,6 @@ export function OrdningCard({ question, onSubmit }: Props) {
                 borderRadius: 4,
                 cursor: submitted ? 'default' : 'grab',
                 outline: 'none',
-                // D13b §1: det lyfta kortet lutar 1,2° och kastar en skugga; landningsplatsen är
-                // streckad så spelaren ser vart kortet hamnar.
                 transform: lifted ? 'rotate(1.2deg)' : undefined,
                 boxShadow: lifted ? '0 6px 14px rgba(0,0,0,.35)' : undefined,
                 opacity: landing ? 0.65 : 1,
@@ -141,7 +144,40 @@ export function OrdningCard({ question, onSubmit }: Props) {
                   {t.criticalBadge}
                 </span>
               )}
-              {!submitted && <span style={{ opacity: 0.5, fontSize: 14 }} aria-hidden>⋮⋮</span>}
+              {/* ORDER 384A §8 — pilknappar: alternativ som fungerar både på touch och tangentbord. */}
+              {!submitted && (
+                <>
+                  <button
+                    type="button"
+                    data-testid={`ordning-up-${pos}`}
+                    aria-label={t.moveUp}
+                    disabled={pos === 0}
+                    onClick={(e) => { e.stopPropagation(); move(pos, pos - 1); }}
+                    style={{
+                      minWidth: 44, minHeight: 44, marginLeft: 4,
+                      border: '1px solid rgba(201,162,74,.35)',
+                      background: 'transparent', color: '#c9a24a',
+                      borderRadius: 4, cursor: pos === 0 ? 'default' : 'pointer',
+                      opacity: pos === 0 ? 0.4 : 1, fontSize: 16, lineHeight: 1
+                    }}
+                  >↑</button>
+                  <button
+                    type="button"
+                    data-testid={`ordning-down-${pos}`}
+                    aria-label={t.moveDown}
+                    disabled={pos === ordering.length - 1}
+                    onClick={(e) => { e.stopPropagation(); move(pos, pos + 1); }}
+                    style={{
+                      minWidth: 44, minHeight: 44, marginLeft: 4,
+                      border: '1px solid rgba(201,162,74,.35)',
+                      background: 'transparent', color: '#c9a24a',
+                      borderRadius: 4, cursor: pos === ordering.length - 1 ? 'default' : 'pointer',
+                      opacity: pos === ordering.length - 1 ? 0.4 : 1, fontSize: 16, lineHeight: 1
+                    }}
+                  >↓</button>
+                </>
+              )}
+              {!submitted && <span style={{ opacity: 0.5, fontSize: 14, marginLeft: 8 }} aria-hidden>⋮⋮</span>}
             </li>
           );
         })}

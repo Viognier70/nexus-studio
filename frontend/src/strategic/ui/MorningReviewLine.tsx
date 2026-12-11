@@ -34,11 +34,12 @@ import type { SimulationState, StaffRole } from '../types';
 import { packagesFor } from '../simulation/packages';
 import { SenderTag } from './SenderTag';
 
-export function morningReviewText(r: MorningReview): string {
+export function morningReviewText(r: MorningReview, isFoodtruck = false): string {
   const t = strings.reviews;
   const parts: string[] = [];
-  if (r.wrongTables > 0) parts.push(t.wrong(r.wrongTables, r.wrongTitles.join(', ')));
-  if (r.rightTables > 0) parts.push(t.right(r.rightTables, r.rightTitles.join(', ')));
+  // ORDER 384A §3 (Anders 2026-12-11) — foodtrucken får "sällskap" i stället för "bord".
+  if (r.wrongTables > 0) parts.push(isFoodtruck ? t.truckWrong(r.wrongTables, r.wrongTitles.join(', ')) : t.wrong(r.wrongTables, r.wrongTitles.join(', ')));
+  if (r.rightTables > 0) parts.push(isFoodtruck ? t.truckRight(r.rightTables, r.rightTitles.join(', ')) : t.right(r.rightTables, r.rightTitles.join(', ')));
   const rest = r.change - r.fromAnswers;
   if (rest !== 0) parts.push(t.guests(rest));
   if (parts.length === 0) parts.push(t.quiet);
@@ -71,14 +72,15 @@ export function reviewQuote(e: ReviewEntry): string {
   return list[e.seed % list.length];
 }
 
-/** Skälet för raden. */
-export function reviewReason(e: ReviewEntry, staffName: (role: string) => string): string {
+/** Skälet för raden. ORDER 384A §3 (Anders 2026-12-11) — foodtrucken får sin egen
+ *  version (sällskap vid luckan / i kön), inte "bord". */
+export function reviewReason(e: ReviewEntry, staffName: (role: string) => string, isFoodtruck = false): string {
   const r = strings.foljder.review.reason;
   const titles = e.titles.join(', ');
   switch (e.kind) {
-    case 'wrong': return r.wrong(e.tables, titles);
-    case 'grave': return r.grave(e.tables, titles);
-    case 'cleared': return r.cleared(e.tables, titles);
+    case 'wrong': return isFoodtruck ? r.truckWrong(e.tables, titles) : r.wrong(e.tables, titles);
+    case 'grave': return isFoodtruck ? r.truckGrave(e.tables, titles) : r.grave(e.tables, titles);
+    case 'cleared': return isFoodtruck ? r.truckCleared(e.tables, titles) : r.cleared(e.tables, titles);
     case 'staff': {
       const names = (e.staff ?? []).map(staffName);
       const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${strings.foljder.review.and} ${names[names.length - 1]}` : names[0] ?? '';
@@ -222,7 +224,7 @@ export function MorningReviewCard({ onOpenBuy }: { onOpenBuy?: () => void }) {
               <Delta n={l.delta} />
               <div>
                 <p className="nx-review-quote">{reviewQuote(l)}</p>
-                <p className="nx-review-who" style={{ color: REVIEW_CARD.muted }}><strong style={{ color: REVIEW_CARD.ink }}>{r.voice[l.voice]}</strong> · {reviewReason(l, staffName)}</p>
+                <p className="nx-review-who" style={{ color: REVIEW_CARD.muted }}><strong style={{ color: REVIEW_CARD.ink }}>{r.voice[l.voice]}</strong> · {reviewReason(l, staffName, sim.economy.businessClass === 'foodtruck')}</p>
               </div>
             </li>
           ))}

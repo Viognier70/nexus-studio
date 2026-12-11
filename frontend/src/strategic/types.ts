@@ -1101,7 +1101,10 @@ export interface EveningTransfer {
   // Resten av insatsen: personal (med köksdriften och räntan), DJ, kompetens
   // och satsningar; och hur många som var i tjänst.
   fixedSek: number;
-  rest: { staff: number; dj: number; investments: number; incidents: number; waste: number };
+  // ORDER 384A §1 (Anders 2026-12-11) — `agency` visas som egen rad i kvällens kassa
+  // (TransferScreen). Förut låg extrapersonalens kostnad gömd i `staff`, och spelaren
+  // såg "Personal 2 i tjänst · 770 kr" även när hon ringt in en extra medarbetare.
+  rest: { staff: number; agency: number; dj: number; investments: number; incidents: number; waste: number };
   // ORDER 291 — kurserna (satsningarna som är kompetens) är investeringar,
   // inte kvällskostnader (Vision Owner 2026-09-30). De står under resultatet.
   coursesSek: number;

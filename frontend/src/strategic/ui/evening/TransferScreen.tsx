@@ -66,8 +66,11 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
   };
   const fill = tr.breakEvenSek > 0 ? Math.min(1, tr.revenueSek / (tr.breakEvenSek * OVERSHOOT)) : 0;
   const over = tr.breakEvenSek > 0 && tr.revenueSek >= tr.breakEvenSek;
+  // ORDER 384A §1 (Anders 2026-12-11) — extrapersonalen (agency) på egen rad under
+  // Personal, så spelaren ser vad en inringd medhjälpare kostade. Visas bara när rost > 0.
   const restRows: { key: string; label: string; sub: string; sek: number }[] = [
     { key: 'staff', label: tt(lang, 'cost.staff'), sub: tt(lang, 'cost.staff.sub', { n: tr.staffOnShift }), sek: tr.rest.staff },
+    { key: 'agency', label: tt(lang, 'cost.agency'), sub: tt(lang, 'cost.agency.sub'), sek: tr.rest.agency },
     { key: 'dj', label: tt(lang, 'cost.dj'), sub: tt(lang, 'cost.dj.sub'), sek: tr.rest.dj },
     { key: 'investments', label: strings.stake.lines.investments, sub: '', sek: tr.rest.investments },
     { key: 'incidents', label: strings.transfer.incidents, sub: '', sek: tr.rest.incidents },

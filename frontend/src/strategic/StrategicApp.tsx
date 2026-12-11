@@ -188,6 +188,27 @@ function StrategicShell() {
   }, [simForRocket.day.doorsOpenedThisService, simForRocket.day.dayNumber, simForRocket.prov, simDispatch]);
   const save = useSave();
 
+  // ORDER 384A §9 (Anders 2026-12-11) — när en läs-panel öppnas mitt i servicen
+  // ska klockan pausas. Provspel 2026-12-11: lokaltidningen och situationsfrågan
+  // låg samtidigt på skärmen, och klockan tickade i bakgrunden. Pausa farten och
+  // återställ när panelen stängs. Gäller bara under service (period 'dinner' eller
+  // 'lunch'); utanför service står klockan i sim redan still.
+  const prePauseSpeedRef = useRef<number | null>(null);
+  const overlayOpen = reviewsOpen || newspaper.open || portfolioOpen || historyOpen || villageMemoryOpen || kunskapsstegenOpen || dagensVinOpen;
+  const inService = simForRocket.day.period === 'dinner' || simForRocket.day.period === 'lunch';
+  useEffect(() => {
+    if (overlayOpen && inService) {
+      if (prePauseSpeedRef.current === null) {
+        const current = (simForRocket.speed ?? 1) as 0 | 1 | 2 | 4;
+        prePauseSpeedRef.current = current;
+        simDispatch({ type: 'SET_SPEED', speed: 0 });
+      }
+    } else if (prePauseSpeedRef.current !== null) {
+      simDispatch({ type: 'SET_SPEED', speed: prePauseSpeedRef.current as 0 | 1 | 2 | 4 });
+      prePauseSpeedRef.current = null;
+    }
+  }, [overlayOpen, inService, simForRocket.speed, simDispatch]);
+
   const getHost = useCallback(() => hostRef.current, []);
   useDesktopControls({
     enabled: true,
