@@ -144,7 +144,7 @@ function shown(o: THREE.Object3D | null | undefined): boolean {
 export function PlayerTruckCrew() {
   const sim = useSimState();
   const dispatch = useSimDispatch();
-  const { actualRef } = useCamera();
+  const { actualRef, jumpToPreset: cameraJumpToPreset, atLevel4 } = useCamera();
   const { scene, camera } = useThree();
   // ORDER 332 G — vagnen på kvällens plats (sim/districts.ts); besättningen, gästerna och kameran följer med.
   const truckSpot = playerTruckSpotOf(sim);
@@ -208,6 +208,19 @@ export function PlayerTruckCrew() {
     setMyBusinessOverride(truckCameraState(at));
     return () => setMyBusinessOverride(null);
   }, [isTruck, at]);
+
+  // ORDER 384 §2 (Anders 2026-12-12) — när spelaren byter plats på morgonen och
+  // är i nivå 4 (vagnens nära kamera) ska kameran följa med till den nya platsen.
+  // Utan det här stod kameran kvar vid Torget även efter byte till Magasinsgatan,
+  // och spelaren såg bara "ingenting" tills hon zoomade ut och tillbaka.
+  const prevAtRef = useRef<{ x: number; z: number } | null>(null);
+  useEffect(() => {
+    if (!isTruck) { prevAtRef.current = null; return; }
+    const prev = prevAtRef.current;
+    const moved = !prev || Math.hypot(prev.x - at.x, prev.z - at.z) > 1;
+    prevAtRef.current = { x: at.x, z: at.z };
+    if (moved && atLevel4) cameraJumpToPreset('myBusiness');
+  }, [isTruck, at, atLevel4, cameraJumpToPreset]);
 
   const served = useRef({ count: -1, at: -Infinity });
   // ORDER 319c — medhjälparens runda (följer simuleringens errand), maten i händerna och paraplyerna.
