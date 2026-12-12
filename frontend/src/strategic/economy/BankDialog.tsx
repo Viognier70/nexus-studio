@@ -289,6 +289,20 @@ export function BankDialog({ open, onClose }: Props) {
             <div className="nxs-card" data-kind="current" data-testid={`class-${current}`}>
               <div className="nx-label nx-muted">{e.current}</div>
               <ClassTitle id={current} />
+              {/* ORDER 384D del 2 (Anders 2026-12-12, A2) — Sälj verksamheten tillbaka
+                  till banken. canChange styr samma gate som byte av klass (söndagen). */}
+              {canChange && (
+                <div className="nxs-mt-16 nxs-btn-secondary-w">
+                  <NxButton
+                    kind="secondary"
+                    testId="sell-business"
+                    onClick={() => { dispatch({ type: 'SELL_BUSINESS' }); onClose(); }}
+                    arrow={false}
+                  >
+                    {strings.economy.sellBusiness}
+                  </NxButton>
+                </div>
+              )}
             </div>
           )}
           {availableIds.map((id) => (

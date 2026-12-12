@@ -1682,6 +1682,8 @@ export const TABLE = {
     // raden alltid när spelaren har en verksamhet; målraden visar veckans
     // mål så spelaren ser både nu-värde och vad säsongen går mot.
     kr: { sv: 'kr', en: 'SEK' },
+    // ORDER 384D del 2 (Anders 2026-12-12, A2) — bankens "Sälj verksamheten".
+    sellBusiness: { sv: 'Sälj verksamheten', en: 'Sell the business' },
     value: {
       heading: { sv: 'Verksamhetens värde', en: 'Value of the business' },
       assets: { sv: 'Tillgångar (kassa − skuld)', en: 'Assets (cash − debt)' },

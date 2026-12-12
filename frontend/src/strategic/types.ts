@@ -2109,6 +2109,9 @@ export type SimAction =
   | { type: 'END_EVENING' }
   // ORDER 265 — byt verksamhet vid veckoavräkningen (banken).
   | { type: 'CHOOSE_CLASS'; to: import('../sim/balance').BusinessClassId }
+  // ORDER 384D del 2 (Anders 2026-12-12, A2) — sälja verksamheten tillbaka till
+  // banken; proceeds in i kassan, businessClass → null, lånet nollställs.
+  | { type: 'SELL_BUSINESS' }
   | { type: 'BEGIN_INTRODUCTION' }
   // ORDER 300b — spelaren ändrar svaret om forskningen i menyn.
   | { type: 'SET_RESEARCH_CONSENT'; on: boolean }

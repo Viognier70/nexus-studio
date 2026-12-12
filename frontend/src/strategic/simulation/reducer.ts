@@ -752,6 +752,12 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return { ...state, player: { ...state.player, research: action.on } };
     case 'CHOOSE_CLASS':
       return chooseClass(state, action.to);
+    case 'SELL_BUSINESS':
+      // ORDER 384D del 2 (Anders 2026-12-12, A2) — sälja tillbaka till banken.
+      // Samma gater som CHOOSE_CLASS (canChangeClassToday + inte i introt);
+      // changeClass(state, null, true) ger proceeds och nollställer lånet.
+      if (!canChangeClassToday(state) || state.introduction || state.economy.businessClass === null) return state;
+      return changeClass(state, null, true);
     case 'END_EVENING':
       if (state.day.period !== 'evening') return state;
       return { ...state, day: { ...state.day, eveningEndRequested: true } };
