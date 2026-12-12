@@ -1677,6 +1677,21 @@ export const TABLE = {
   },
   // ORDER 265 (Nexus v1 etapp 3) — ekonomin och banken.
   economy: {
+    // ORDER 384D (Anders 2026-12-11, A2) — "Verksamhetens värde = tillgångar
+    // + affärens värde (7-dagars snitt × 2–6 multiplikator)". Banken visar
+    // raden alltid när spelaren har en verksamhet; målraden visar veckans
+    // mål så spelaren ser både nu-värde och vad säsongen går mot.
+    kr: { sv: 'kr', en: 'SEK' },
+    value: {
+      heading: { sv: 'Verksamhetens värde', en: 'Value of the business' },
+      assets: { sv: 'Tillgångar (kassa − skuld)', en: 'Assets (cash − debt)' },
+      goodwill: {
+        sv: (mult: string) => `Affärens värde (7-dagars snitt × ${mult})`,
+        en: (mult: string) => `Going-concern value (7-day avg × ${mult})`
+      },
+      total: { sv: 'Verksamhetens värde', en: 'Value of the business' },
+      target: { sv: 'Veckans mål', en: 'This week’s target' }
+    },
     ledger: {
       interest: { sv: 'Ränta på lånet', en: 'Interest on the loan' },
       floor: { sv: 'Golvet fyllde på veckan', en: 'The income floor topped up the week' },

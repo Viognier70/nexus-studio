@@ -15,6 +15,7 @@
 import { strings } from '../../content/strings';
 import { BUSINESS_CLASSES, MEDAL_LEVELS, RENT, RISK, type BusinessClassId, type MedalRequirement } from '../../sim/balance';
 import { ALL_PAVILIONS, canChangeClassToday, classOptions, classSpec, isIntroRentWeek, meetsRequirement, requirementsFor, weeklyRentSek, weeklyTargetSek, type ClassOption } from '../../sim/economy';
+import { businessValue } from './businessValue';
 import { t as tt } from '../../content/nexusStrings';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import type { PavilionKey, SimulationState } from '../types';
@@ -172,6 +173,44 @@ function Header({ label, heading }: { label: string; heading: string }) {
   );
 }
 
+// ORDER 384D (Anders 2026-12-11, A2) — "Verksamhetens värde = tillgångar
+// + affärens värde (7-dagars snitt × 2–6 multiplikator, speglar rykte,
+// kunskap, stämning och hållbarhet)." Samma rad visar också veckans mål
+// så spelaren ser både nu-värdet och vad säsongen går mot.
+function BusinessValueBlock() {
+  const sim = useSimState();
+  const v = businessValue(sim);
+  const current = sim.economy.businessClass;
+  const target = current ? weeklyTargetSek(current) : 0;
+  const kr = (n: number) => `${Math.round(n).toLocaleString(numberLocale())} ${strings.economy.kr ?? 'kr'}`;
+  const vl = strings.economy.value;
+  return (
+    <div className="nxs-card" data-testid="bank-business-value">
+      <div className="nx-label nx-accent-text">{vl.heading}</div>
+      <div className="nxs-value-rows">
+        <div className="nxs-value-row">
+          <span className="nx-small nx-muted">{vl.assets}</span>
+          <strong data-testid="bv-assets">{kr(v.assetsSek)}</strong>
+        </div>
+        <div className="nxs-value-row">
+          <span className="nx-small nx-muted">{vl.goodwill(v.multiplier.toLocaleString(numberLocale()))}</span>
+          <strong data-testid="bv-goodwill">{kr(v.goodwillSek)}</strong>
+        </div>
+        <div className="nxs-value-row" data-kind="total">
+          <span className="nx-label">{vl.total}</span>
+          <strong data-testid="bv-total" className="nx-accent-text">{kr(v.totalSek)}</strong>
+        </div>
+        {target > 0 && (
+          <div className="nxs-value-row" data-kind="target">
+            <span className="nx-small nx-muted">{vl.target}</span>
+            <strong data-testid="bv-target">{kr(target)}</strong>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function BankDialog({ open, onClose }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
@@ -245,6 +284,7 @@ export function BankDialog({ open, onClose }: Props) {
         </div>
         <div>
           {diagnosis}
+          {current && <BusinessValueBlock />}
           {current && (
             <div className="nxs-card" data-kind="current" data-testid={`class-${current}`}>
               <div className="nx-label nx-muted">{e.current}</div>
