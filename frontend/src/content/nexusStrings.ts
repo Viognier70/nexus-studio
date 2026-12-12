@@ -1879,6 +1879,12 @@ export const TABLE = {
   // ORDER 266 (Nexus v1 etapp 4) — servicen: action-knappen, ryktet,
   // lagret och händelserna.
   service: {
+    // ORDER 384E (Anders 2026-12-11, A3) — Kvällens prov: ett avgörande ögonblick
+    // per kväll. Märket över den första planerade situationen gör det tydligt
+    // vilken som är kvällens egentliga prov.
+    kvallensProv: {
+      badge: { sv: 'Kvällens prov', en: "This evening's test" }
+    },
     // ORDER 270 — händelserna i servicen och de tre mätarna.
     incident: {
       countdown: { sv: (sec: string) => `${sec} s`, en: (sec: string) => `${sec} s` },

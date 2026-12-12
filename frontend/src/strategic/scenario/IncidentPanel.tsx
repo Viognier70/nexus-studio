@@ -68,6 +68,7 @@ import { shake } from '../ui/juice/juice';
 import { fallFrom, flyTo } from '../ui/juice/fx';
 import type { StringKey } from '../../content/nexusStrings';
 import { OrderCards, type RowGrade } from '../ui/service/OrderCards';
+import { isDecisiveMoment } from '../../sim/kvallensProv';
 
 const EVENT_ROLE_KEY: Record<string, StringKey> = {
   'vb32-fodelsedagen': 'event.bday.role', 'vb33-vasen': 'event.vase.role', 'vb34-vinglar': 'event.drunk.role',
@@ -450,12 +451,18 @@ export function IncidentCard() {
     band = { ...band, label: `${band.label} · ${pot.taken ? t.kvitt.potTaken(pot.credits) : t.kvitt.potLost(pot.credits)}` };
   }
 
+  // ORDER 384E (Anders 2026-12-11, A3) — kvällens prov. Första planerade
+  // situationen för kvällen bär märket "Kvällens prov" så spelaren förstår att
+  // det är kvällens avgörande beslut (resten är arbete, inte prov).
+  const decisive = isDecisiveMoment(sim, active);
+
   return (
     <section
       ref={cardRef}
       className="nx nx-rocket"
       data-testid="incident-card"
       data-backed={backed}
+      data-decisive={decisive || undefined}
       data-incident-id={incident.id}
       data-step={view.mode === 'done' || view.mode === 'wrong' || view.mode === 'stopped' ? 'closed' : view.shown}
       data-step-axis={step.axis}
@@ -464,6 +471,11 @@ export function IncidentCard() {
       data-locked={lockPhase ?? undefined}
       aria-label={f(incident.text.title)}
     >
+      {decisive && (
+        <div className="nx-rocket-decisive-badge" data-testid="kvallens-prov-badge">
+          {strings.service.kvallensProv.badge}
+        </div>
+      )}
       <div className="nx-rocket-head">
         <div className="nx-label" data-testid={backed ? 'incident-back-kicker' : undefined}>{backed ? strings.back.kicker(view.context.staff, where) : eventRole ?? `${view.context.staff} · ${where}`}</div>
         <div className="nx-rocket-count" data-testid="rocket-count">{active?.backed ? t.backOf(sim.incidents?.betsTonight ?? 1, BACK.maxPerEvening) : active?.chained ? t.followUp : t.rocketN(String(Math.max(1, n)))}</div>

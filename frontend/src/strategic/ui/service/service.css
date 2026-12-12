@@ -31,6 +31,23 @@
   z-index: 42;
 }
 .nx-rocket > .nx-rocket-head { flex: none; }
+/* ORDER 384E (Anders 2026-12-11, A3) — kvällens prov-märket står överst i
+ * accent-guld. En rad, mindre än rubriken; markerar att det här är kvällens
+ * enda avgörande ögonblick. */
+.nx-rocket[data-decisive='true'] { border-top-color: var(--nx-accent); border-top-width: calc(12 * var(--nx-u)); }
+.nx-rocket-decisive-badge {
+  display: inline-block;
+  background: var(--nx-accent);
+  color: var(--w-ink, #2a1c13);
+  padding: calc(4 * var(--nx-u)) calc(12 * var(--nx-u));
+  border-radius: calc(999 * var(--nx-u));
+  font-size: max(10px, calc(16 * var(--nx-u)));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: calc(8 * var(--nx-u));
+  align-self: flex-start;
+}
 .nx-rocket-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; margin: 0 calc(-8 * var(--nx-u)); padding: 0 calc(8 * var(--nx-u)) calc(12 * var(--nx-u)); }
 .nx-rocket > .nx-rocket-foot, .nx-rocket > .nx-rocket-band, .nx-rocket > .nx-rocket-locked { flex: none; }
 .nx-rocket-head { display: flex; justify-content: space-between; align-items: baseline; gap: calc(16 * var(--nx-u)); }
