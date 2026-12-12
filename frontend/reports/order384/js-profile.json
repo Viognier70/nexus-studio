@@ -1,0 +1,455 @@
+{
+  "startedAt": "2026-12-12T08:35:18.514Z",
+  "viewport": "1440×900",
+  "url": "http://localhost:5173",
+  "levels": [
+    {
+      "level": "byn (660 m)",
+      "key": "v",
+      "fps": 25.5,
+      "samples": 11623,
+      "totalSelfMs": 3538,
+      "top": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "line": -1,
+          "selfMs": 567,
+          "selfPct": 16
+        },
+        {
+          "fn": "updateHostComponent",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 8063,
+          "selfMs": 231,
+          "selfPct": 6.5
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 167,
+          "selfPct": 4.7
+        },
+        {
+          "fn": "propagateContextChange_eager",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 3215,
+          "selfMs": 141,
+          "selfPct": 4
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 135,
+          "selfPct": 3.8
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 113,
+          "selfPct": 3.2
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 107,
+          "selfPct": 3
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 99,
+          "selfPct": 2.8
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 78,
+          "selfPct": 2.2
+        },
+        {
+          "fn": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "selfMs": 66,
+          "selfPct": 1.9
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 64,
+          "selfPct": 1.8
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 64,
+          "selfPct": 1.8
+        },
+        {
+          "fn": "WebGLRenderer.renderBufferDirect",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 17791,
+          "selfMs": 58,
+          "selfPct": 1.6
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 57,
+          "selfPct": 1.6
+        },
+        {
+          "fn": "now",
+          "url": "",
+          "line": -1,
+          "selfMs": 55,
+          "selfPct": 1.5
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 51,
+          "selfPct": 1.4
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 46,
+          "selfPct": 1.3
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 42,
+          "selfPct": 1.2
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 39,
+          "selfPct": 1.1
+        },
+        {
+          "fn": "(anonymous)",
+          "url": "deps/@react-three_drei.js?v=bfd1e0df",
+          "line": 99784,
+          "selfMs": 37,
+          "selfPct": 1.1
+        }
+      ]
+    },
+    {
+      "level": "kvarteret (210 m)",
+      "key": "c",
+      "fps": 29.6,
+      "samples": 9856,
+      "totalSelfMs": 3798,
+      "top": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "line": -1,
+          "selfMs": 808,
+          "selfPct": 21.3
+        },
+        {
+          "fn": "updateHostComponent",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 8063,
+          "selfMs": 239,
+          "selfPct": 6.3
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 201,
+          "selfPct": 5.3
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 175,
+          "selfPct": 4.6
+        },
+        {
+          "fn": "propagateContextChange_eager",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 3215,
+          "selfMs": 142,
+          "selfPct": 3.7
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 127,
+          "selfPct": 3.3
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 118,
+          "selfPct": 3.1
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 114,
+          "selfPct": 3
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 96,
+          "selfPct": 2.5
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 83,
+          "selfPct": 2.2
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 74,
+          "selfPct": 1.9
+        },
+        {
+          "fn": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "selfMs": 73,
+          "selfPct": 1.9
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 66,
+          "selfPct": 1.7
+        },
+        {
+          "fn": "now",
+          "url": "",
+          "line": -1,
+          "selfMs": 58,
+          "selfPct": 1.5
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 55,
+          "selfPct": 1.4
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 53,
+          "selfPct": 1.4
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 52,
+          "selfPct": 1.4
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 47,
+          "selfPct": 1.2
+        },
+        {
+          "fn": "(anonymous)",
+          "url": "deps/@react-three_drei.js?v=bfd1e0df",
+          "line": 99784,
+          "selfMs": 43,
+          "selfPct": 1.1
+        },
+        {
+          "fn": "createElement",
+          "url": "deps/chunk-RLJ2RCJQ.js?v=bfd1e0df",
+          "line": 489,
+          "selfMs": 43,
+          "selfPct": 1.1
+        }
+      ]
+    },
+    {
+      "level": "gatan (95 m)",
+      "key": "x",
+      "fps": 28.7,
+      "samples": 9790,
+      "totalSelfMs": 3404,
+      "top": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "line": -1,
+          "selfMs": 431,
+          "selfPct": 12.7
+        },
+        {
+          "fn": "updateHostComponent",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 8063,
+          "selfMs": 220,
+          "selfPct": 6.4
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 188,
+          "selfPct": 5.5
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 163,
+          "selfPct": 4.8
+        },
+        {
+          "fn": "propagateContextChange_eager",
+          "url": "deps/chunk-PWGZE4B4.js?v=bfd1e0df",
+          "line": 3215,
+          "selfMs": 142,
+          "selfPct": 4.2
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 121,
+          "selfPct": 3.6
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 119,
+          "selfPct": 3.5
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 111,
+          "selfPct": 3.3
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 91,
+          "selfPct": 2.7
+        },
+        {
+          "fn": "projectObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 18070,
+          "selfMs": 83,
+          "selfPct": 2.4
+        },
+        {
+          "fn": "multiplyMatrices",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 4162,
+          "selfMs": 78,
+          "selfPct": 2.3
+        },
+        {
+          "fn": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "selfMs": 66,
+          "selfPct": 1.9
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 62,
+          "selfPct": 1.8
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 53,
+          "selfPct": 1.6
+        },
+        {
+          "fn": "renderObject",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 13996,
+          "selfMs": 52,
+          "selfPct": 1.5
+        },
+        {
+          "fn": "now",
+          "url": "",
+          "line": -1,
+          "selfMs": 52,
+          "selfPct": 1.5
+        },
+        {
+          "fn": "updateMatrixWorld",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5160,
+          "selfMs": 50,
+          "selfPct": 1.5
+        },
+        {
+          "fn": "getObjectByProperty",
+          "url": "deps/chunk-FD2NSRRT.js?v=bfd1e0df",
+          "line": 5094,
+          "selfMs": 47,
+          "selfPct": 1.4
+        },
+        {
+          "fn": "(anonymous)",
+          "url": "deps/@react-three_drei.js?v=bfd1e0df",
+          "line": 99784,
+          "selfMs": 44,
+          "selfPct": 1.3
+        },
+        {
+          "fn": "createElement",
+          "url": "deps/chunk-RLJ2RCJQ.js?v=bfd1e0df",
+          "line": 489,
+          "selfMs": 41,
+          "selfPct": 1.2
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-12T08:36:08.049Z"
+}
