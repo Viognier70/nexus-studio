@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-12T14:34:31.289Z",
+  "viewport": "1440×900",
+  "url": "http://localhost:5180",
+  "shots": [
+    {
+      "name": "04-dropdown-1024x600",
+      "ok": true
+    },
+    {
+      "name": "15-beforeExam",
+      "ok": false,
+      "err": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS anim"
+    },
+    {
+      "name": "17-consent-draft",
+      "ok": true
+    },
+    {
+      "name": "03-team-panel-foodtruck",
+      "ok": true
+    },
+    {
+      "name": "13-kf-link-color",
+      "ok": true
+    },
+    {
+      "name": "16-kunskapsgrunden-a6",
+      "ok": true
+    },
+    {
+      "name": "10-wheel-with-list-fallback",
+      "ok": true
+    },
+    {
+      "name": "07-kunskapsstegen-overlay",
+      "ok": true
+    },
+    {
+      "name": "08-din-vag-narrow-fallback",
+      "ok": true
+    },
+    {
+      "name": "05-single-panel",
+      "ok": true
+    },
+    {
+      "name": "14-rules-then-asa-fallback",
+      "ok": true
+    },
+    {
+      "name": "01-evening-cash-agency-row-placeholder",
+      "ok": true
+    },
+    {
+      "name": "02-newspaper-truck-placeholder",
+      "ok": true
+    },
+    {
+      "name": "06-ordning-card-arrows-fallback",
+      "ok": true
+    },
+    {
+      "name": "09-paused-clock-placeholder",
+      "ok": true
+    },
+    {
+      "name": "11-practice-axes-fallback",
+      "ok": true
+    },
+    {
+      "name": "12-text-fixes-placeholder",
+      "ok": true
+    },
+    {
+      "name": "18-intro-no-overlap-placeholder",
+      "ok": true
+    }
+  ],
+  "errors": [
+    {
+      "msg": "Warning: Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://reactjs.org/link/setstate-in-render%s ScenarioOverlay SimulationProvider SimulationProvider \n    at SimulationProvider (http://localhost:5180/src/strategic/simulation/SimulationProvider.tsx:145:38)\n    at CameraProvider (http://localhost:5180/src/strategic/camera/CameraContext.tsx:59:34)\n    at BusinessProvider (http://localhost:5180/src/strategic/business/BusinessContext.tsx:31:36)\n    at StrategicApp (http://localhost:5180/src/strategic/StrategicApp.tsx:105:21)\n    at Root (http://localhost:5180/src/main.tsx:36:29)"
+    },
+    {
+      "msg": "Warning: Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://reactjs.org/link/setstate-in-render%s ScenarioOverlay SimulationProvider SimulationProvider \n    at SimulationProvider (http://localhost:5180/src/strategic/simulation/SimulationProvider.tsx:145:38)\n    at CameraProvider (http://localhost:5180/src/strategic/camera/CameraContext.tsx:59:34)\n    at BusinessProvider (http://localhost:5180/src/strategic/business/BusinessContext.tsx:31:36)\n    at StrategicApp (http://localhost:5180/src/strategic/StrategicApp.tsx:105:21)\n    at Root (http://localhost:5180/src/main.tsx:36:29)"
+    },
+    {
+      "msg": "Warning: Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://reactjs.org/link/setstate-in-render%s ScenarioOverlay SimulationProvider SimulationProvider \n    at SimulationProvider (http://localhost:5180/src/strategic/simulation/SimulationProvider.tsx:145:38)\n    at CameraProvider (http://localhost:5180/src/strategic/camera/CameraContext.tsx:59:34)\n    at BusinessProvider (http://localhost:5180/src/strategic/business/BusinessContext.tsx:31:36)\n    at StrategicApp (http://localhost:5180/src/strategic/StrategicApp.tsx:105:21)\n    at Root (http://localhost:5180/src/main.tsx:36:29)"
+    }
+  ],
+  "finishedAt": "2026-12-12T14:37:19.004Z"
+}
