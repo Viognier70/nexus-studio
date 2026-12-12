@@ -8,7 +8,7 @@
 import { strings } from '../../content/strings';
 import { calendarFor, type DayPhase } from '../../sim/calendar';
 import { SEASON } from '../../sim/balance';
-import { useSimState } from '../simulation/SimulationProvider';
+import { useSimSelector } from '../simulation/SimulationProvider';
 import type { DayPeriod } from '../types';
 
 export function phaseOf(period: DayPeriod): DayPhase {
@@ -46,9 +46,12 @@ const HOLIDAY_STYLE: React.CSSProperties = {
 };
 
 export function DayBadge() {
-  const sim = useSimState();
-  const cal = calendarFor(sim.day.dayNumber);
-  const dayPhase = phaseOf(sim.day.period);
+  // ORDER 384 prestanda — bara (dayNumber, period) läses; märket re-rendrar
+  // bara när dag eller fas byts, inte på varje sim-tick.
+  const dayNumber = useSimSelector((s) => s.day.dayNumber);
+  const period = useSimSelector((s) => s.day.period);
+  const cal = calendarFor(dayNumber);
+  const dayPhase = phaseOf(period);
   // Stängd dag: morgonen visas som "Stängt", kvällen som vanligt.
   const phase = !cal.isServiceDay && dayPhase === 'morning'
     ? strings.calendar.closed

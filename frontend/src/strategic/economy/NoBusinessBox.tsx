@@ -21,14 +21,18 @@ import { NEW_START } from '../../sim/balance';
 import { bankReadyAfterNoBusiness, isStrandedWithoutBusiness } from '../../sim/economy';
 import { NxButton, NxLabel } from '../ui/system/components';
 import '../ui/service/service.css';
-import { useSimState } from '../simulation/SimulationProvider';
+import { useSimSelector, useSimState } from '../simulation/SimulationProvider';
 
 // Rummet bakom rutan: svartvitt och dämpat.
 const ROOM_FILTER = 'canvas { filter: grayscale(1) brightness(0.55); }';
 
 export function useStrandedWithoutBusiness(): boolean {
-  const sim = useSimState();
-  return isStrandedWithoutBusiness(sim) && (sim.day.period === 'morning' || sim.day.period === 'afternoon');
+  // ORDER 384 prestanda — bara det isStrandedWithoutBusiness läser + period triggar om.
+  // isStrandedWithoutBusiness läser economy.businessClass, economy.withoutBusiness, introduction, cash;
+  // vi selektar dessa fem fält direkt för att slippa re-rendra vid alla sim-tick.
+  const stranded = useSimSelector((s) => isStrandedWithoutBusiness(s));
+  const period = useSimSelector((s) => s.day.period);
+  return stranded && (period === 'morning' || period === 'afternoon');
 }
 
 function MedalIcon() {

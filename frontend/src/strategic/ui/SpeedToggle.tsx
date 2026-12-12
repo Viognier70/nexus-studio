@@ -10,7 +10,7 @@
 // No new state is added; this is a thin UI surface over the existing
 // action.
 
-import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { useSimDispatch, useSimSelector } from '../simulation/SimulationProvider';
 import { strings } from '../../content/strings';
 
 const OPTIONS: readonly (1 | 2 | 4)[] = [1, 2, 4];
@@ -46,13 +46,15 @@ const BUTTON_ACTIVE: React.CSSProperties = {
 };
 
 export function SpeedToggle() {
-  const sim = useSimState();
+  // ORDER 384 prestanda — useSimSelector hämtar bara farten; andra sim-tick:ar
+  // (guests, incidents, simTime) triggar inte om SpeedToggle.
+  const current = useSimSelector((s) => s.speed);
   const dispatch = useSimDispatch();
 
   return (
     <div style={CONTAINER_STYLE} className="nx" role="group" aria-label={strings.hud.speed} data-testid="speed-toggle">
       {OPTIONS.map((speed) => {
-        const active = sim.speed === speed;
+        const active = current === speed;
         return (
           <button
             key={speed}

@@ -8,13 +8,13 @@
 
 import { strings } from '../../content/strings';
 import { useCamera } from '../camera/CameraContext';
-import { useSimState } from '../simulation/SimulationProvider';
+import { useSimSelector } from '../simulation/SimulationProvider';
 
 export function BackToDay() {
-  const sim = useSimState();
+  // ORDER 384 prestanda — bara period läses; andra sim-tick:ar triggar inte om.
+  const period = useSimSelector((s) => s.day.period);
   const { jumpToPreset } = useCamera();
-  // Visas på morgonen.
-  if (sim.day.period !== 'morning') return null;
+  if (period !== 'morning') return null;
   return (
     <button
       type="button"

@@ -27,7 +27,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { useSimState } from '../simulation/SimulationProvider';
+import { useSimSelector } from '../simulation/SimulationProvider';
 import { playStreamArrivalCue } from './streamArrivalCue';
 
 // Show at most this many recent entries. Anything older is still in
@@ -102,21 +102,19 @@ const ARRIVAL_BORDER_COLOUR = '#ec3013';
 const SETTLED_BORDER_COLOUR = '#cfcccb';
 
 export function EventStreamPanel() {
-  const sim = useSimState();
+  // ORDER 384 prestanda — bara eventStream och period behövs; andra sim-tick:ar
+  // (guests, incidents) triggar inte om listan.
+  const eventStream = useSimSelector((s) => s.eventStream);
+  const period = useSimSelector((s) => s.day.period);
   const reduceMotion = usePrefersReducedMotion();
 
-  // Track the last stream length so we can detect a fresh arrival and
-  // trigger the sound + animation exactly once per new entry.
-  const lastLenRef = useRef<number>(sim.eventStream.length);
-  // Key of the newest entry being animated in. Cleared after the
-  // animation window elapses so subsequent renders don't re-animate
-  // the same line.
+  const lastLenRef = useRef<number>(eventStream.length);
   const [animatingKey, setAnimatingKey] = useState<string | null>(null);
 
   useEffect(() => {
-    const currLen = sim.eventStream.length;
+    const currLen = eventStream.length;
     if (currLen > lastLenRef.current) {
-      const newest = sim.eventStream[currLen - 1];
+      const newest = eventStream[currLen - 1];
       const key = `${newest.at.toFixed(3)}-${newest.kind}`;
       setAnimatingKey(key);
       playStreamArrivalCue();
@@ -124,22 +122,12 @@ export function EventStreamPanel() {
       lastLenRef.current = currLen;
       return () => window.clearTimeout(t);
     }
-    // Handle ring-buffer wrap: STREAM_KEEP caps at 40 so length is
-    // stable once full. Track by newest.at so a same-length transition
-    // still catches the arrival.
-    if (currLen === lastLenRef.current && currLen > 0) {
-      // No new entry — nothing to do.
-    }
     lastLenRef.current = currLen;
-  }, [sim.eventStream]);
+  }, [eventStream]);
 
-  const period = sim.day.period;
   if (period !== 'lunch' && period !== 'dinner') return null;
 
-  // ORDER 052 §5 (2026-08-10): newest-at-top. sim.eventStream is
-  // oldest→newest; slice the tail, then reverse so index 0 is the
-  // newest arrival and older entries appear below it.
-  const entries = sim.eventStream.slice(-VISIBLE_ENTRIES).reverse();
+  const entries = eventStream.slice(-VISIBLE_ENTRIES).reverse();
   if (entries.length === 0) return null;
 
   return (

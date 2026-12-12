@@ -12,7 +12,7 @@
 
 import { strings } from '../../content/strings';
 import { ASKER_PREFIX, SENDER_PREFIX, scenarioById } from '../simulation/scenarios';
-import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { useSimDispatch, useSimSelector } from '../simulation/SimulationProvider';
 
 const OVERLAY_STYLE: React.CSSProperties = {
   position: 'absolute',
@@ -69,13 +69,16 @@ const SUBJECT_CTA_STYLE: React.CSSProperties = {
 };
 
 export function ScenarioOverlay() {
-  const sim = useSimState();
+  // ORDER 384 prestanda — bara scenario + period; rutan uppdaterar inte på andra
+  // sim-tick:ar.
+  const scenario = useSimSelector((s) => s.scenario);
+  const period = useSimSelector((s) => s.day.period);
   const dispatch = useSimDispatch();
-  const { phase, scenarioId, senderRole, pendingQuestion } = sim.scenario;
+  const { phase, scenarioId, senderRole, pendingQuestion } = scenario;
 
   if (phase === 'idle' || phase === 'resolving' || phase === 'settled') return null;
   // ORDER 291 punkt 10 — rutan hör till servicen.
-  if (sim.day.period !== 'lunch' && sim.day.period !== 'dinner') return null;
+  if (period !== 'lunch' && period !== 'dinner') return null;
 
   // Prefer the spec (post-ORDER 043 v3 §10 step 5). Falls back to the
   // legacy strings.scenario keys for pre-refactor tests / manual

@@ -50,8 +50,12 @@ const PANEL_SOURCE = readFileSync(resolve(THIS_DIR, '..', 'EventStreamPanel.tsx'
 // Mock the sim state hook so we control the eventStream contents
 // without spinning up a whole SimulationProvider tree.
 const mockState = vi.hoisted(() => ({ current: null as SimulationState | null }));
+// ORDER 384 prestanda — EventStreamPanel använder useSimSelector (per 384-
+// mätningen) istället för useSimState. Mocken applicerar selektorn direkt mot
+// mockState så testerna inte behöver en Provider-ring.
 vi.mock('../../simulation/SimulationProvider', () => ({
-  useSimState: () => mockState.current
+  useSimState: () => mockState.current,
+  useSimSelector: <T,>(sel: (s: SimulationState) => T) => sel(mockState.current!)
 }));
 
 // Silence the arrival-cue audio side effect during render.

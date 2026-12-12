@@ -6,6 +6,7 @@ import {
   useMemo,
   useReducer,
   useRef,
+  useSyncExternalStore,
   type ReactNode,
   type Dispatch
 } from 'react';
@@ -154,6 +155,33 @@ function applyDevStartOverride(state: SimulationState): SimulationState {
 export const SimStateCtx = createContext<SimulationState | null>(null);
 export const SimDispatchCtx = createContext<Dispatch<SimAction> | null>(null);
 
+// ORDER 384 prestanda (Anders 2026-12-12) — en liten extern store som låter
+// komponenter prenumerera på DELAR av simtillståndet (useSimSelector) istället
+// för att re-rendera vid varje tick via React Context. propagateContextChange_eager
+// dominerade profilen (~4 % CPU dev); komponenter som bara läser t.ex. sim.day.period
+// behöver inte märka av sim.guests-ticks. Kontext-väggen står kvar för bakåt-
+// kompatibilitet; nya komponenter använder useSimSelector för hot paths.
+interface SimStore {
+  get: () => SimulationState;
+  subscribe: (fn: () => void) => () => void;
+  set: (next: SimulationState) => void;
+}
+const SimStoreCtx = createContext<SimStore | null>(null);
+
+function createSimStore(initial: SimulationState): SimStore {
+  let state = initial;
+  const subs = new Set<() => void>();
+  return {
+    get: () => state,
+    subscribe: (fn) => { subs.add(fn); return () => { subs.delete(fn); }; },
+    set: (next) => {
+      if (next === state) return;
+      state = next;
+      subs.forEach((f) => f());
+    }
+  };
+}
+
 interface Props {
   children: ReactNode;
   seed?: number;
@@ -218,10 +246,18 @@ export function SimulationProvider({ children, seed = DEFAULT_SEED, startIntrodu
 
   const value = useMemo(() => state, [state]);
 
+  // ORDER 384 prestanda — en gemensam store per providerinstans; set() kallas
+  // varje gång reducern returnerar ett nytt state-objekt.
+  const storeRef = useRef<SimStore | null>(null);
+  if (!storeRef.current) storeRef.current = createSimStore(state);
+  storeRef.current.set(state);
+
   return (
-    <SimStateCtx.Provider value={value}>
-      <SimDispatchCtx.Provider value={dispatch}>{children}</SimDispatchCtx.Provider>
-    </SimStateCtx.Provider>
+    <SimStoreCtx.Provider value={storeRef.current}>
+      <SimStateCtx.Provider value={value}>
+        <SimDispatchCtx.Provider value={dispatch}>{children}</SimDispatchCtx.Provider>
+      </SimStateCtx.Provider>
+    </SimStoreCtx.Provider>
   );
 }
 
@@ -235,4 +271,38 @@ export function useSimDispatch(): Dispatch<SimAction> {
   const d = useContext(SimDispatchCtx);
   if (!d) throw new Error('useSimDispatch called outside SimulationProvider');
   return d;
+}
+
+/**
+ * ORDER 384 prestanda — välj ut en del av simtillståndet och re-rendera bara
+ * när den delen ändras (Object.is-jämförelse). Tunga paneler använder detta
+ * istället för useSimState() för att slippa re-renderas vid varje sim-tick.
+ *
+ * Exempel: `const period = useSimSelector((s) => s.day.period);`
+ *
+ * För stabilitet: returnera primitiver eller samma objektreferens; annars
+ * tappar Object.is och komponenten re-renderas i onödan. För objekt-slices
+ * skicka med en egen likhetsfunktion.
+ */
+export function useSimSelector<T>(
+  selector: (s: SimulationState) => T,
+  isEqual: (a: T, b: T) => boolean = Object.is
+): T {
+  const store = useContext(SimStoreCtx);
+  if (!store) throw new Error('useSimSelector called outside SimulationProvider');
+  // useSyncExternalStore kallar getSnapshot varje render; vi cacheer senaste
+  // slice:n så referensen är stabil mellan equal snapshots.
+  const cached = useRef<{ value: T; state: SimulationState } | null>(null);
+  const getSnapshot = () => {
+    const s = store.get();
+    if (cached.current && cached.current.state === s) return cached.current.value;
+    const next = selector(s);
+    if (cached.current && isEqual(cached.current.value, next)) {
+      cached.current = { value: cached.current.value, state: s };
+      return cached.current.value;
+    }
+    cached.current = { value: next, state: s };
+    return next;
+  };
+  return useSyncExternalStore(store.subscribe, getSnapshot, getSnapshot);
 }

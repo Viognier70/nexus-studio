@@ -15,7 +15,7 @@
 import { strings } from '../../content/strings';
 import { calendarFor } from '../../sim/calendar';
 import { SEASON } from '../../sim/balance';
-import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
+import { useSimDispatch, useSimSelector } from '../simulation/SimulationProvider';
 import { NxButton } from './system/components';
 import { MENTOR_STEPS, useMentor } from './screens/mentor';
 import { AsaBubble, AsaPortrait } from './AsaBubble';
@@ -35,7 +35,10 @@ export function splitLine(line: string): { head: string; body: string } {
 }
 
 export function MentorPanel() {
-  const sim = useSimState();
+  // ORDER 384 prestanda — selektor för de två fält MentorPanel läser (period
+  // räknas inte, mentor-kontexten styr själv).
+  const rulesDue = useSimSelector((s) => rulesCardDue(s));
+  const dayNumber = useSimSelector((s) => s.day.dayNumber);
   const dispatch = useSimDispatch();
   const mentor = useMentor();
   const lang = useLanguage();
@@ -43,8 +46,7 @@ export function MentorPanel() {
   // ORDER 384A §12 (Anders 2026-12-11) — reglerna och Åsa ska inte visas samtidigt.
   // Regelkortet dag 1 (rulesCardDue) står ovanpå Åsas välkomsttext i startflödet.
   // Provspel 2026-12-11: två rutor syns samtidigt — svårt att veta vilken man ska stänga.
-  // Vänta tills reglerna har stängts (sim.rulesSeen sätts av RULES_SEEN) innan Åsa visas.
-  if (rulesCardDue(sim)) return null;
+  if (rulesDue) return null;
 
   // ORDER 313 §2 — Åsa när satsningarna öppnas (efter första provet).
   // ORDER 317 — i Designs pratbubbla (D6, AsaBubble).
@@ -61,7 +63,7 @@ export function MentorPanel() {
     );
   }
 
-  const cal = calendarFor(sim.day.dayNumber);
+  const cal = calendarFor(dayNumber);
   const { head, body } = splitLine(mentor.line);
   const farewell = mentor.step === 'farewell';
   return (
