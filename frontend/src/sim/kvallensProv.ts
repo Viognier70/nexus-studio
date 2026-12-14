@@ -128,3 +128,21 @@ function firstPlannedFired(inc: IncidentsState): string | null {
   }
   return null;
 }
+
+/**
+ * ORDER 386 (D15 §C8) — orsaken till att det här är kvällens prov, läst som en
+ * nyckel i strings.d15.test.why* (whyHygiene, whyRep, whyStaff, whyLate). Null
+ * om ingen signal matchar — då visas inget band.
+ */
+export type DecisiveReasonKey = 'whyHygiene' | 'whyRep' | 'whyStaff' | 'whyLate' | null;
+
+export function decisiveReason(state: SimulationState, active: ActiveIncident | null): DecisiveReasonKey {
+  if (!active || !isDecisiveMoment(state, active)) return null;
+  const signals = readSignals(state);
+  // Prioritet: starkaste signal först.
+  if (signals.hygieneIssue) return 'whyHygiene';
+  if (signals.reputationLow || signals.reputationTop) return 'whyRep';
+  if (signals.staffWeak) return 'whyStaff';
+  if (signals.lateSeason) return 'whyLate';
+  return 'whyRep';
+}

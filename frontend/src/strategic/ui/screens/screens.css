@@ -149,6 +149,89 @@
 .nx-roadmap-steps li[data-state='star'] .nx-roadmap-dot { background: linear-gradient(135deg, #e8b93a, #fff4c4); border-color: #e8b93a; color: #241f1d; font-size: max(18px, calc(26 * var(--nx-u))); }
 .nx-roadmap-tag { font-size: max(10px, calc(12 * var(--nx-u))); opacity: 0.8; margin-top: 2px; }
 .nx-roadmap-foot { display: flex; justify-content: flex-end; margin-top: calc(16 * var(--nx-u)); }
+/* ORDER 386 (Anders 2026-12-14, D15 §C1) — Menyraden. Lodrätt vänster vid
+ * 1280×720+ och vågrätt nederst vid smalare skärmar. Aktiv knapp lyser i guld.
+ * Döljs under service (nx-stake) och i intro. */
+.nx-menu-rail {
+  position: fixed; z-index: 48; display: flex; gap: calc(6 * var(--nx-u));
+  background: rgba(20, 13, 9, 0.85); border: 1px solid rgba(201, 162, 74, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  padding: calc(8 * var(--nx-u));
+}
+/* Lodrätt längs vänstra kanten på bredare skärmar */
+@media (min-width: 1200px) {
+  .nx-menu-rail { left: calc(12 * var(--nx-u)); top: 50%; transform: translateY(-50%); flex-direction: column; border-radius: calc(20 * var(--nx-u)); }
+}
+/* Vågrätt längs nederkanten på smalare */
+@media (max-width: 1199px) {
+  .nx-menu-rail { left: 50%; bottom: calc(12 * var(--nx-u)); transform: translateX(-50%); flex-direction: row; border-radius: 999px; }
+}
+.nx-menu-rail-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(2 * var(--nx-u)); padding: calc(8 * var(--nx-u)) calc(12 * var(--nx-u));
+  background: transparent; color: var(--w-cream, #f3e9d6); border: 0; border-radius: calc(12 * var(--nx-u));
+  font-size: max(10px, calc(13 * var(--nx-u))); font-family: inherit; cursor: pointer;
+  min-width: calc(60 * var(--nx-u)); min-height: 44px;
+}
+.nx-menu-rail-btn:hover { background: rgba(232, 185, 58, 0.1); color: var(--nx-accent, #e8b93a); }
+.nx-menu-rail-btn[data-active='true'] { background: rgba(232, 185, 58, 0.18); color: var(--nx-accent, #e8b93a); font-weight: 700; }
+.nx-menu-rail-label { white-space: nowrap; }
+body:has(.nx-stake) .nx-menu-rail { display: none; }
+
+/* ORDER 386 (Anders 2026-12-14, D15 §C7) — Kunskapsformerna och Om-sidan. */
+.nx-forms-backdrop { position: fixed; inset: 0; z-index: 72; display: flex; align-items: center; justify-content: center; background: rgba(20, 13, 9, 0.75); padding: 16px; box-sizing: border-box; }
+.nx-forms-panel { background: var(--w-walnut-900, #241f1d); color: var(--nx-ink, #ebe9e8); width: min(1100px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; padding: calc(28 * var(--nx-u)) calc(40 * var(--nx-u)); border-top: calc(8 * var(--nx-u)) solid var(--nx-accent, #e8b93a); border-radius: 6px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+.nx-forms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(20 * var(--nx-u)); }
+.nx-forms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(20 * var(--nx-u)); }
+@media (max-width: 900px) { .nx-forms-grid { grid-template-columns: 1fr; } }
+.nx-form-card { padding: calc(24 * var(--nx-u)); background: rgba(232, 185, 58, 0.05); border: 1px solid rgba(232, 185, 58, 0.25); border-radius: 8px; display: flex; flex-direction: column; gap: calc(10 * var(--nx-u)); }
+.nx-form-icon { color: var(--nx-accent, #e8b93a); }
+.nx-form-card h2 { margin: 0; font-size: max(24px, calc(32 * var(--nx-u))); }
+.nx-form-greek { opacity: 0.6; margin: 0; font-style: italic; }
+.nx-form-example { color: var(--nx-accent-700, #c9a24a); font-style: italic; margin-top: auto; padding-top: calc(8 * var(--nx-u)); border-top: 1px solid rgba(232, 185, 58, 0.2); }
+.nx-forms-foot { display: flex; justify-content: center; margin-top: calc(20 * var(--nx-u)); }
+
+.nx-about-backdrop { position: fixed; inset: 0; z-index: 72; display: flex; align-items: flex-start; justify-content: center; background: rgba(20, 13, 9, 0.85); padding: 16px; box-sizing: border-box; overflow-y: auto; }
+.nx-about-panel { background: var(--w-walnut-900, #241f1d); color: var(--nx-ink, #ebe9e8); width: min(820px, 100%); box-sizing: border-box; padding: calc(28 * var(--nx-u)) calc(40 * var(--nx-u)); border-top: calc(8 * var(--nx-u)) solid var(--nx-accent, #e8b93a); border-radius: 6px; }
+.nx-about-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(12 * var(--nx-u)); }
+.nx-about-toc { display: flex; flex-wrap: wrap; gap: calc(10 * var(--nx-u)); margin: calc(16 * var(--nx-u)) 0 calc(24 * var(--nx-u)); padding-bottom: calc(16 * var(--nx-u)); border-bottom: 1px solid var(--nx-rule, rgba(255,255,255,0.1)); }
+.nx-about-toc a { color: var(--nx-accent, #e8b93a); text-decoration: none; padding: calc(4 * var(--nx-u)) calc(10 * var(--nx-u)); border: 1px solid rgba(232, 185, 58, 0.3); border-radius: 999px; font-size: max(11px, calc(14 * var(--nx-u))); }
+.nx-about-toc a:hover { background: rgba(232, 185, 58, 0.1); }
+.nx-about-panel section { margin-bottom: calc(24 * var(--nx-u)); }
+.nx-about-panel h2 { color: var(--nx-accent, #e8b93a); margin: 0 0 calc(10 * var(--nx-u)); }
+.nx-about-refs { list-style: disc; padding-left: calc(20 * var(--nx-u)); display: grid; gap: calc(8 * var(--nx-u)); }
+
+/* ORDER 386 (Anders 2026-12-14, D15 §C6) — Byn i kväll-panelen. Uppe till höger
+ * under service. En rad per krog. */
+.nx-byn-backdrop { position: fixed; top: calc(80 * var(--nx-u)); right: calc(12 * var(--nx-u)); z-index: 55; }
+.nx-byn-panel { background: rgba(20, 13, 9, 0.9); color: var(--nx-ink, #ebe9e8); border: 1px solid rgba(201, 162, 74, 0.4); border-radius: calc(8 * var(--nx-u)); width: min(440px, calc(100vw - 32px)); padding: calc(16 * var(--nx-u)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.nx-byn-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: calc(12 * var(--nx-u)); gap: calc(12 * var(--nx-u)); }
+.nx-byn-live { color: #4ade80; font-size: 10px; margin-right: calc(4 * var(--nx-u)); animation: nx-pulse 2s ease-in-out infinite; }
+@keyframes nx-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.nx-byn-cols { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr 1fr; gap: calc(6 * var(--nx-u)); margin-bottom: calc(6 * var(--nx-u)); padding-bottom: calc(6 * var(--nx-u)); border-bottom: 1px solid var(--nx-rule, rgba(255,255,255,0.1)); font-size: max(10px, calc(12 * var(--nx-u))); color: var(--nx-ink-2, #9a9694); text-transform: uppercase; letter-spacing: 0.06em; }
+.nx-byn-col-head:first-child { grid-column-start: 2; }
+.nx-byn-row { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr 1fr; gap: calc(6 * var(--nx-u)); align-items: center; padding: calc(6 * var(--nx-u)) 0; font-size: max(11px, calc(14 * var(--nx-u))); }
+.nx-byn-row[data-player='true'] { background: rgba(232, 185, 58, 0.08); border-left: 3px solid var(--nx-accent, #e8b93a); padding-left: calc(8 * var(--nx-u)); margin: 0 calc(-8 * var(--nx-u)); border-radius: calc(4 * var(--nx-u)); font-weight: 700; }
+.nx-byn-name { display: flex; align-items: center; gap: calc(6 * var(--nx-u)); }
+.nx-byn-rank { background: var(--nx-accent, #e8b93a); color: #241f1d; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+.nx-byn-guests { position: relative; display: flex; align-items: center; gap: calc(6 * var(--nx-u)); }
+.nx-byn-count { min-width: 20px; }
+.nx-byn-bar { height: 4px; background: var(--nx-accent, #e8b93a); border-radius: 2px; max-width: calc(60 * var(--nx-u)); }
+.nx-byn-row[data-player='true'] .nx-byn-bar { background: #fffaf0; }
+.nx-byn-take, .nx-byn-tips { font-variant-numeric: tabular-nums; }
+.nx-byn-rating { display: flex; gap: 2px; }
+.nx-byn-dot { color: rgba(232, 185, 58, 0.2); font-size: 10px; }
+.nx-byn-dot[data-filled='true'] { color: var(--nx-accent, #e8b93a); }
+.nx-byn-note { margin-top: calc(10 * var(--nx-u)); padding-top: calc(8 * var(--nx-u)); border-top: 1px solid var(--nx-rule, rgba(255,255,255,0.1)); font-size: max(10px, calc(12 * var(--nx-u))); }
+
+/* ORDER 386 (Anders 2026-12-14, D15 §C3) — Bankens tre val efter veckan. */
+.nxs-bank-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--nx-u)); margin-top: calc(12 * var(--nx-u)); }
+@media (max-width: 900px) { .nxs-bank-choices { grid-template-columns: 1fr; } }
+.nxs-bank-choice { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: calc(6 * var(--nx-u)); padding: calc(14 * var(--nx-u)) calc(16 * var(--nx-u)); background: rgba(232, 185, 58, 0.06); border: 1px solid rgba(232, 185, 58, 0.3); border-radius: calc(6 * var(--nx-u)); color: var(--nx-ink, #ebe9e8); font-family: inherit; font-size: max(13px, calc(16 * var(--nx-u))); cursor: pointer; }
+.nxs-bank-choice:hover:not(:disabled) { background: rgba(232, 185, 58, 0.12); border-color: var(--nx-accent, #e8b93a); }
+.nxs-bank-choice:disabled { opacity: 0.5; cursor: not-allowed; }
+.nxs-bank-choice strong { color: var(--nx-accent, #e8b93a); }
+
 /* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service. */
 .nx-roadmap-btn {
   position: fixed; top: max(80px, calc(90 * var(--nx-u))); left: calc(16 * var(--nx-u));

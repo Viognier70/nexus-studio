@@ -211,6 +211,55 @@ function BusinessValueBlock() {
   );
 }
 
+// ORDER 386 (Anders 2026-12-14, D15 §C3) — Bankens tre val efter veckan:
+// Sälj och ta steget (CHOOSE_CLASS till nästa om det går), Låna (visar
+// lånetaket) och Vänta en vecka (stäng utan åtgärd).
+function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onClose: () => void }) {
+  const sim = useSimState();
+  const dispatch = useSimDispatch();
+  const t = strings.d15.bank;
+  // Nästa klass i LADDER.playable som spelaren har krav för.
+  const nextIdx = BUSINESS_CLASSES.list.findIndex((c) => c.id === current) + 1;
+  const nextClass = BUSINESS_CLASSES.list[nextIdx]?.id as BusinessClassId | undefined;
+  const canStepUp = nextClass !== undefined && classOptions(sim).find((o) => o.id === nextClass)?.status === 'available';
+  const loanCeiling = nextClass ? Math.round(weeklyRentSek(nextClass) * 20) : 0;
+  const kr = (n: number) => `${Math.round(n).toLocaleString(numberLocale())} kr`;
+  return (
+    <div className="nxs-card" data-testid="bank-three-choices">
+      <div className="nx-label nx-accent-text">{t.title}</div>
+      <div className="nxs-bank-choices">
+        <button
+          type="button"
+          className="nxs-bank-choice"
+          data-testid="bank-sell-step"
+          disabled={!canStepUp}
+          onClick={() => {
+            if (!canStepUp || !nextClass) return;
+            dispatch({ type: 'CHOOSE_CLASS', to: nextClass });
+            onClose();
+          }}
+        >
+          <strong>{t.sell}</strong>
+          <span className="nx-small nx-muted">{t.sellSub}</span>
+        </button>
+        <button type="button" className="nxs-bank-choice" data-testid="bank-loan">
+          <strong>{t.loan}</strong>
+          <span className="nx-small nx-muted">{t.loanSub(kr(loanCeiling))}</span>
+        </button>
+        <button
+          type="button"
+          className="nxs-bank-choice"
+          data-testid="bank-wait"
+          onClick={onClose}
+        >
+          <strong>{t.wait}</strong>
+          <span className="nx-small nx-muted">{t.waitSub}</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function BankDialog({ open, onClose }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
@@ -305,6 +354,10 @@ export function BankDialog({ open, onClose }: Props) {
               )}
             </div>
           )}
+          {/* ORDER 386 (Anders 2026-12-14, D15 §C3) — Bankens tre val efter veckan.
+              Sälj-och-stig är CHOOSE_CLASS till nästa; Låna visar nuvarande lånetak;
+              Vänta en vecka stänger. Visas bara på söndag (canChange) med egen verksamhet. */}
+          {current && canChange && <BankThreeChoices current={current} onClose={onClose} />}
           {availableIds.map((id) => (
             <div key={id} className="nxs-card" data-testid={`class-${id}`}>
               <div className="nx-label nx-accent-text">{sb.canChange}</div>

@@ -1,0 +1,34 @@
+{
+  "startedAt": "2026-12-14T11:43:27.362Z",
+  "shots": [
+    {
+      "name": "c1-menyraden",
+      "ok": true
+    },
+    {
+      "name": "c2-kartan",
+      "ok": true
+    },
+    {
+      "name": "c6-byn-i-kvall",
+      "ok": true
+    },
+    {
+      "name": "c7-kunskapsformerna",
+      "ok": true
+    },
+    {
+      "name": "c7b-om-kunskapsgrunden",
+      "ok": true
+    },
+    {
+      "name": "c3-bank-tre-val",
+      "ok": true
+    },
+    {
+      "name": "c8-kvallens-prov-placeholder",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-14T11:44:10.251Z"
+}

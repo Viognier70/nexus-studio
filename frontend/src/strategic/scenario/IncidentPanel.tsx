@@ -68,7 +68,7 @@ import { shake } from '../ui/juice/juice';
 import { fallFrom, flyTo } from '../ui/juice/fx';
 import type { StringKey } from '../../content/nexusStrings';
 import { OrderCards, type RowGrade } from '../ui/service/OrderCards';
-import { isDecisiveMoment } from '../../sim/kvallensProv';
+import { isDecisiveMoment, decisiveReason } from '../../sim/kvallensProv';
 
 const EVENT_ROLE_KEY: Record<string, StringKey> = {
   'vb32-fodelsedagen': 'event.bday.role', 'vb33-vasen': 'event.vase.role', 'vb34-vinglar': 'event.drunk.role',
@@ -455,6 +455,7 @@ export function IncidentCard() {
   // situationen för kvällen bär märket "Kvällens prov" så spelaren förstår att
   // det är kvällens avgörande beslut (resten är arbete, inte prov).
   const decisive = isDecisiveMoment(sim, active);
+  const reasonKey = decisive ? decisiveReason(sim, active) : null;
 
   return (
     <section
@@ -472,8 +473,15 @@ export function IncidentCard() {
       aria-label={f(incident.text.title)}
     >
       {decisive && (
-        <div className="nx-rocket-decisive-badge" data-testid="kvallens-prov-badge">
-          {strings.service.kvallensProv.badge}
+        <div className="nx-rocket-decisive-band" data-testid="kvallens-prov-band">
+          <span className="nx-rocket-decisive-badge" data-testid="kvallens-prov-badge">
+            {strings.service.kvallensProv.badge}
+          </span>
+          {reasonKey && (
+            <span className="nx-rocket-decisive-reason" data-testid="kvallens-prov-reason" data-reason={reasonKey}>
+              · {strings.d15.test[reasonKey]}
+            </span>
+          )}
         </div>
       )}
       <div className="nx-rocket-head">

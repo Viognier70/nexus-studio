@@ -45,9 +45,28 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: calc(8 * var(--nx-u));
   align-self: flex-start;
 }
+/* ORDER 386 (Anders 2026-12-14, D15 §C8) — bandet överst med kvällens prov
+ * och orsaken från simuleringens läge. Pulserar svagt tills spelaren har
+ * svarat. Orsaken står i strings.d15.test.why* och väljs av decisiveReason(). */
+.nx-rocket-decisive-band {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: calc(8 * var(--nx-u)); margin-bottom: calc(10 * var(--nx-u));
+  padding: calc(4 * var(--nx-u)) 0;
+  animation: nx-decisive-pulse 2.4s ease-in-out infinite;
+}
+@keyframes nx-decisive-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.15); } }
+.nx-rocket-decisive-reason {
+  font-size: max(11px, calc(16 * var(--nx-u)));
+  color: var(--nx-accent-700, #c9a24a);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+/* Strålkastaren: resten av rummet mörknar lite när kvällens prov är aktivt,
+ * så ögat dras till raketkortet. */
+.nx-rocket[data-decisive='true'] { box-shadow: 0 0 60px rgba(232, 185, 58, 0.35), 0 8px 24px rgba(0, 0, 0, 0.5); }
+body:has(.nx-rocket[data-decisive='true'][data-mode='ask']) canvas { filter: brightness(0.75) saturate(0.9); transition: filter 400ms ease-out; }
 .nx-rocket-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; margin: 0 calc(-8 * var(--nx-u)); padding: 0 calc(8 * var(--nx-u)) calc(12 * var(--nx-u)); }
 .nx-rocket > .nx-rocket-foot, .nx-rocket > .nx-rocket-band, .nx-rocket > .nx-rocket-locked { flex: none; }
 .nx-rocket-head { display: flex; justify-content: space-between; align-items: baseline; gap: calc(16 * var(--nx-u)); }

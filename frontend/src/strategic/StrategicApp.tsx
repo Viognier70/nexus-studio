@@ -5,6 +5,9 @@ import { SoundDirector } from './ui/sound/SoundDirector';
 import { LevelBar } from './ui/LevelBar';
 import { GoalRow } from './ui/GoalRow';
 import { RoadMap } from './ui/RoadMap';
+import { MenuRail } from './ui/MenuRail';
+import { ByniKvall } from './ui/ByniKvall';
+import { KnowledgeFormsPanel, KnowledgeAboutPage } from './ui/KnowledgeForms';
 import { strings } from '../content/strings';
 import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
@@ -154,6 +157,15 @@ function StrategicShell() {
   const [villageMemoryOpen, setVillageMemoryOpen] = useState(false);
   // ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen.
   const [roadMapOpen, setRoadMapOpen] = useState(false);
+  // ORDER 386 (Anders 2026-12-14, D15 §C6, §C7) — Byn i kväll, Kunskapsformer, Om-sida.
+  const [byniKvallOpen, setByniKvallOpen] = useState(false);
+  const [formsOpen, setFormsOpen] = useState(false);
+  const [aboutOpen2, setAboutOpen2] = useState(false);
+  // Dev-hook: __nxOpenForms(bool) för Playwright-skripten.
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
+    (window as unknown as { __nxOpenForms?: (b: boolean) => void }).__nxOpenForms = setFormsOpen;
+    (window as unknown as { __nxOpenAbout?: (b: boolean) => void }).__nxOpenAbout = setAboutOpen2;
+  }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
@@ -178,6 +190,9 @@ function StrategicShell() {
     setHistoryOpen(false);
     setVillageMemoryOpen(false);
     setRoadMapOpen(false);
+    setByniKvallOpen(false);
+    setFormsOpen(false);
+    setAboutOpen2(false);
     setReviewsOpen(false);
     setHouseOpen(false);
     setBuyOpen(false);
@@ -469,6 +484,15 @@ function StrategicShell() {
       {/* ORDER 314 — Stå för ditt svar är borttagen (inga egna raketer). */}
       {/* ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val. */}
       <GoalRow />
+      {/* ORDER 386 (Anders 2026-12-14, D15 §C1) — Menyraden, fem fasta knappar. */}
+      <MenuRail
+        currentOpen={roadMapOpen ? 'karta' : houseOpen ? 'hus' : portfolioOpen ? 'verk' : byniKvallOpen ? 'byn' : null}
+        onOpenKarta={openOnly(() => setRoadMapOpen(true))}
+        onOpenHus={openOnly(() => setHouseOpen(true))}
+        onOpenVerk={openOnly(() => setPortfolioOpen(true))}
+        onOpenByn={openOnly(() => setByniKvallOpen(true))}
+        onOpenPort={openOnly(() => setPortfolioOpen(true))}
+      />
       <DayActionBar
         onOpenHouse={openOnly(() => setHouseOpen(true))}
         onOpenBank={openOnly(() => setBankOpen(true))}
@@ -550,6 +574,11 @@ function StrategicShell() {
       {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
       {/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. */}
       <RoadMap open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
+      {/* ORDER 386 (Anders 2026-12-14, D15 §C6) — Byn i kväll-panelen. */}
+      <ByniKvall open={byniKvallOpen} onClose={() => setByniKvallOpen(false)} />
+      {/* ORDER 386 (Anders 2026-12-14, D15 §C7) — Kunskapsformer + Om-sidan. */}
+      {formsOpen && <KnowledgeFormsPanel onOpenAbout={() => { setFormsOpen(false); setAboutOpen2(true); }} onClose={() => setFormsOpen(false)} />}
+      {aboutOpen2 && <KnowledgeAboutPage onClose={() => setAboutOpen2(false)} />}
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button

@@ -1135,6 +1135,114 @@ export const TABLE = {
       body: { sv: 'Du kan skala ner kvällen för att hålla kostnaderna nere medan du hämtar dig.', en: 'You can scale down tonight to keep costs down while you recover.' }
     }
   },
+  // ORDER 386 (Anders 2026-12-14, D15) — resan uppåt. C1 menyraden, C2 kartan,
+  // C3 målraden och verksamhetskorten med bankens tre val, C4 lyckohjulet,
+  // C6 Byn i kväll, C7 kunskapsformerna + Om kunskapsgrunden, C8 kvällens prov.
+  // Alla belopp kommer från balance.ts/businessValue — inga {cost}-platshållare
+  // syns för spelaren.
+  d15: {
+    // C1 menyraden — fasta raden med fem knappar
+    rail: {
+      karta: { sv: 'Kartan', en: 'Map' },
+      hus: { sv: 'Måltidens hus', en: 'Måltidens Hus' },
+      verk: { sv: 'Din verksamhet', en: 'Your business' },
+      byn: { sv: 'Byn', en: 'Village' },
+      port: { sv: 'Portfolion', en: 'Portfolio' },
+      close: { sv: 'Stäng', en: 'Close' },
+      hint: { sv: 'En panel i taget. Ett nytt val ersätter den öppna, och Stäng tar dig tillbaka till kvällen.', en: 'One panel at a time. A new choice replaces the open one, and Close takes you back to the evening.' }
+    },
+    // C3 korten (Monopol-stil per verksamhetsklass)
+    card: {
+      price: { sv: 'Pris', en: 'Price' },
+      fixed: { sv: 'Fasta kostnader per vecka', en: 'Fixed costs per week' },
+      seats: { sv: 'Platser', en: 'Seats' },
+      income: { sv: 'Möjlig intäkt per kväll', en: 'Possible takings per evening' },
+      req: { sv: 'Kräver', en: 'Requires' },
+      owned: { sv: 'Din', en: 'Yours' },
+      next: { sv: 'Nästa steg', en: 'Next step' },
+      hidden: { sv: 'Syns när vinbaren är din', en: 'Revealed once the wine bar is yours' },
+      valueRule: {
+        sv: (mult: string) => `Värdet = utrustning och lager + snittvinsten de sju senaste kvällarna × ${mult}`,
+        en: (mult: string) => `Value = equipment and stock + average profit over the last seven evenings × ${mult}`
+      },
+      mult: {
+        sv: (min: string, max: string) => `Multipeln (${min}–${max}) följer rykte, kunskapsmognad, lagets trivsel och hållbarhet.`,
+        en: (min: string, max: string) => `The multiple (${min}–${max}) follows reputation, knowledge maturity, team wellbeing and sustainability.`
+      }
+    },
+    // C3 bankens tre val
+    bank: {
+      title: { sv: 'Banken efter veckan', en: 'The bank after the week' },
+      sell: { sv: 'Sälj och ta steget', en: 'Sell and step up' },
+      sellSub: { sv: 'Värdet och kassan räcker', en: 'Value and cash are enough' },
+      loan: { sv: 'Låna', en: 'Borrow' },
+      loanSub: {
+        sv: (loan: string) => `Lån upp till ${loan} kr`,
+        en: (loan: string) => `Loan up to SEK ${loan}`
+      },
+      wait: { sv: 'Vänta en vecka', en: 'Wait a week' },
+      waitSub: { sv: 'Bygg värdet en vecka till', en: 'Build value one more week' }
+    },
+    // C4 lyckohjulet
+    wheel: {
+      title: { sv: 'Lyckohjulet', en: 'The wheel' },
+      landed: { sv: 'Hjulet stannade på', en: 'The wheel stopped at' },
+      soon: { sv: 'kommer', en: 'coming' },
+      take: { sv: 'Ta köket', en: 'Take the cuisine' },
+      again: { sv: 'Snurra igen', en: 'Spin again' },
+      modeDecide: { sv: 'Hjulet avgör', en: 'The wheel decides' },
+      modeTwo: { sv: 'Snurra igen eller välj mellan två', en: 'Spin again or choose between two' },
+      modeFree: { sv: 'Välj fritt', en: 'Choose freely' },
+      modeNote: { sv: 'Valfriheten följer medaljerna och provresultatet.', en: 'The freedom follows your medals and exam result.' }
+    },
+    // C6 Byn i kväll — panelen uppe till höger med gäst/intäkt/dricks/betyg per krog
+    byn: {
+      title: { sv: 'Byn i kväll', en: 'The village tonight' },
+      live: { sv: 'uppdateras under kvällen', en: 'updates during the evening' },
+      guests: { sv: 'Gäster', en: 'Guests' },
+      take: { sv: 'Intäkt ≈', en: 'Takings ≈' },
+      tips: { sv: 'Dricks', en: 'Tips' },
+      rating: { sv: 'Betyg', en: 'Rating' },
+      you: { sv: 'Du', en: 'You' },
+      note: { sv: 'Dricksen följer servicens kvalitet, hos dig och hos de andra.', en: 'Tips follow the quality of service, yours and theirs.' }
+    },
+    // C7 kunskapsformerna — tre kort med ikon + mening + exempel
+    forms: {
+      title: { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },
+      vetaLine: { sv: 'Det du kan förklara: varför något är som det är.', en: 'What you can explain: why something is the way it is.' },
+      goraLine: { sv: 'Det dina händer kan: att göra det rätt, i rätt ordning, när det gäller.', en: 'What your hands can do: getting it right, in the right order, when it counts.' },
+      bedomaLine: { sv: 'Det du väljer när reglerna inte räcker: vad som är klokt just här och nu.', en: 'What you choose when rules are not enough: what is wise here and now.' },
+      vetaEx: { sv: 'I spelet: du vet att Barolo behöver ett stort glas och varför.', en: 'In the game: you know Barolo needs a large glass, and why.' },
+      goraEx: { sv: 'I spelet: du dekanterar och slutar hälla när fällningen når halsen.', en: 'In the game: you decant and stop pouring when the sediment reaches the neck.' },
+      bedomaEx: { sv: 'I spelet: gästen vill ha bord fast det är fullt, och du hittar en väg.', en: 'In the game: the guest wants a table though you are full, and you find a way.' },
+      more: { sv: 'Om spelets kunskapsgrund', en: 'About the knowledge behind the game' }
+    },
+    // C7 "Om kunskapsgrunden" — fyra avsnitt
+    about: {
+      title: { sv: 'Om spelets kunskapsgrund', en: 'About the knowledge behind the game' },
+      draft: { sv: 'Utkast · texten väntar på godkännande', en: 'Draft · the text awaits approval' },
+      back: { sv: 'Tillbaka till spelet', en: 'Back to the game' },
+      h1: { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },
+      p1: { sv: 'Spelet bygger på Aristoteles tre kunskapsformer: episteme, den teoretiska kunskapen, techne, kunnandet i hantverket, och phronesis, det praktiska omdömet. I spelet heter de Veta, Göra och Bedöma.', en: 'The game builds on Aristotle\'s three forms of knowledge: episteme, theoretical knowledge; techne, craft skill; and phronesis, practical judgement. In the game they are called Know, Do and Judge.' },
+      h2: { sv: 'Det dubbla greppet', en: 'The double grip' },
+      p2: { sv: 'En situation är klarad med helt grepp när både analysen och upplevelsen håller: du förstår vad som händer och gästen får det hon behöver. Håller bara det ena är greppet halvt.', en: 'A situation is handled with a full grip when both the analysis and the experience hold: you understand what is happening and the guest gets what she needs. If only one holds, the grip is half.' },
+      h3: { sv: 'Hur spelet använder modellen', en: 'How the game uses the model' },
+      p3: { sv: 'Proven i Måltidens hus prövar framför allt Veta och Göra. Kvällen prövar Bedöma, och varje svar i portfolion visar vilken form det byggde på.', en: 'The exams in Måltidens Hus mainly test Know and Do. The evening tests Judge, and every answer in the portfolio shows which form it built on.' },
+      h4: { sv: 'Referenser', en: 'References' },
+      r1: { sv: 'Aristoteles, Nikomachiska etiken, bok VI.', en: 'Aristotle, Nicomachean Ethics, Book VI.' },
+      r2: { sv: 'Gustafsson, I.-B. m.fl. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).', en: 'Gustafsson, I.-B. et al. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).' },
+      r3: { sv: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.', en: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.' }
+    },
+    // C8 kvällens prov — bandet överst med orsaken och strålkastaren
+    test: {
+      kicker: { sv: 'Kvällens prov', en: 'Tonight\'s test' },
+      // orsak-nycklar: läses från sim-signaler (hygien/rykte/väder/personal)
+      whyRep: { sv: 'Ryktet har stigit i veckan', en: 'Your reputation rose this week' },
+      whyHygiene: { sv: 'Sophöjningen igår', en: 'Yesterday\'s waste fee' },
+      whyStaff: { sv: 'Laget är inte fullt tränat', en: 'The team is not fully trained' },
+      whyLate: { sv: 'Säsongens sista veckor', en: 'The season\'s last weeks' }
+    }
+  },
   day: {
     // ORDER 043 v3 §2 — day-period player-facing text. Cycle-1 scope:
     // morning + afternoon are the two picker phases; lunch/dinner/
