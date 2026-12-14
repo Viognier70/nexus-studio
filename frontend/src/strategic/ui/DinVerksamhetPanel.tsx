@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { BUSINESS_CLASSES, ECONOMY, type BusinessClassId } from '../../sim/balance';
-import { startLoanSek, upgradeDepositSek, weeklyRentSek } from '../../sim/economy';
+import { classSpec, startLoanSek, upgradeDepositSek, weeklyRentSek } from '../../sim/economy';
 import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
 import { LADDER } from '../../sim/balance';
 import { businessValue } from '../economy/businessValue';
@@ -44,6 +44,8 @@ interface CardData {
   weeklyFixedSek: number;
   seats: number | null;
   possibleTakeSek: number;
+  // Krav som text: "2 silvermedaljer" / "1 brons" osv. — från classSpec(id).requirements.
+  reqText: string;
 }
 
 /** Fliken "Värde och nästa steg" — målraden + de tre korten (din + nästa + dolt). */
@@ -56,7 +58,10 @@ function ValueTab() {
   const currentStep = useSimSelector((s) => ladderStep(s));
   const medals = useSimSelector((s) => s.medals);
 
-  const kr = (n: number) => `${Math.round(n).toLocaleString(numberLocale())} kr`;
+  // Format utan "kr"-suffix så t.row/t.left/t.final som redan har "kr" i strängen
+  // inte producerar "kr kr". Kort-raderna använder krWithUnit nedan.
+  const n = (x: number) => Math.round(x).toLocaleString(numberLocale());
+  const kr = (x: number) => `${n(x)} kr`;
   const t = strings.d15.card;
   const vt = strings.d14a.goal;
   const m = strings.d14a.map;
@@ -67,23 +72,44 @@ function ValueTab() {
   const list = BUSINESS_CLASSES.list;
   const next = nextStep(currentStep);
   const nextClass = next ? stepSpec(next)?.businessClass : null;
+  const pavilionNames = strings.knowledge.pavilions as Record<string, string>;
+  const medalLevelNames = strings.knowledge.medals as Record<string, string>;
+
+  const reqAsText = (id: BusinessClassId): string => {
+    const spec = classSpec(id);
+    const reqs = spec.requirements ?? [];
+    if (reqs.length === 0) return '—';
+    const r = reqs[0];
+    const level = medalLevelNames[r.level] ?? r.level;
+    const plural = r.count > 1 ? 'medaljer' : 'medalj';
+    const where = r.including && r.including.length > 0
+      ? ' i ' + r.including.map((p: string) => pavilionNames[p] ?? p).join(', ')
+      : '';
+    return `${r.count} ${level}${plural}${where}`;
+  };
+
   const buildCard = (id: BusinessClassId, state: CardData['state']): CardData => {
     const spec = list.find((c) => c.id === id)!;
     return {
       id,
       state,
-      priceSek: state === 'owned' ? 0 : upgradeDepositSek(id, medals) || startLoanSek(id),
+      // ORDER 386 forts. (Anders 2026-12-14) — pris = startLoanSek + ev.
+      // upgradeDepositSek. För foodtruck visas startLoanSek direkt; för nästa
+      // steg visas upgradeDepositSek (det spelaren betalar för att ta steget).
+      priceSek: state === 'owned' ? startLoanSek(id) : (upgradeDepositSek(id, medals) || startLoanSek(id)),
       weeklyFixedSek: weeklyRentSek(id),
       seats: spec.seats,
-      possibleTakeSek: Math.round(ECONOMY.normalWeeklyRevenueSek[id] / 6)
+      possibleTakeSek: Math.round(ECONOMY.normalWeeklyRevenueSek[id] / 6),
+      reqText: reqAsText(id)
     };
   };
 
   const cards: CardData[] = [];
   if (current) cards.push(buildCard(current, 'owned'));
   if (nextClass && nextClass !== current) cards.push(buildCard(nextClass, 'next'));
-  // Det dolda kortet: ett "?"-kort placeras efter nästa (A1).
-  cards.push({ id: 'hidden' as never, state: 'hidden', priceSek: 0, weeklyFixedSek: 0, seats: null, possibleTakeSek: 0 });
+  // Det dolda kortet: ett "?"-kort placeras EFTER nästa (A1-regeln:
+  // bara steget efter nästa visas som "?").
+  cards.push({ id: 'hidden' as never, state: 'hidden', priceSek: 0, weeklyFixedSek: 0, seats: null, possibleTakeSek: 0, reqText: '' });
 
   // Målraden i panelen. Inline — fångar samma logik som GoalRow men ritar
   // det tydligare och större här.
@@ -92,11 +118,11 @@ function ValueTab() {
   if (phase !== 'beforeExam' && next && LADDER.playable.includes(next)) {
     const depositSek = nextClass ? upgradeDepositSek(nextClass, medals) : 0;
     const nextName = (m as Record<string, unknown>)[next] as string ?? next;
-    goalLine = vt.row(nextName, kr(depositSek), kr(cash), kr(value));
+    goalLine = vt.row(nextName, n(depositSek), n(cash), n(value));
     const left = depositSek - cash - value;
-    leftLine = left <= 0 ? vt.done : vt.left(kr(left));
+    leftLine = left <= 0 ? vt.done : vt.left(n(left));
   } else if (phase !== 'beforeExam') {
-    goalLine = vt.final(kr(cash), kr(value));
+    goalLine = vt.final(n(cash), n(value));
   }
 
   return (
@@ -123,12 +149,24 @@ function ValueTab() {
               <div className="nx-biz-card-back" aria-label="?">?</div>
             ) : (
               <>
-                <div
-                  className="nx-biz-card-image"
-                  style={{ backgroundImage: `url(${CLASS_IMAGE[c.id] ?? '/intro/bg-torget.jpg'})` }}
-                  role="img"
-                  aria-label={classNames[c.id] ?? c.id}
-                />
+                {/* Nästa steg visas som MÖRK SILUETT (A1: det låsta syns som
+                    mörk siluett med sitt krav). Spelarens egen verksamhet är i
+                    full färg med intro-bild. */}
+                {c.state === 'owned' ? (
+                  <div
+                    className="nx-biz-card-image"
+                    style={{ backgroundImage: `url(${CLASS_IMAGE[c.id] ?? '/intro/bg-torget.jpg'})` }}
+                    role="img"
+                    aria-label={classNames[c.id] ?? c.id}
+                  />
+                ) : (
+                  <div
+                    className="nx-biz-card-image nx-biz-card-silhouette"
+                    style={{ backgroundImage: `url(${CLASS_IMAGE[c.id] ?? '/intro/bg-torget.jpg'})` }}
+                    role="img"
+                    aria-label={classNames[c.id] ?? c.id}
+                  />
+                )}
                 <div className="nx-biz-card-band" data-class={c.id}>
                   <h3>{classNames[c.id] ?? c.id}</h3>
                   {c.state === 'owned' && <span className="nx-biz-tag">{t.owned}</span>}
@@ -141,6 +179,7 @@ function ValueTab() {
                   <div className="nx-biz-row"><dt>{t.fixed}</dt><dd>{kr(c.weeklyFixedSek)}</dd></div>
                   <div className="nx-biz-row"><dt>{t.seats}</dt><dd>{c.seats === null ? '—' : c.seats}</dd></div>
                   <div className="nx-biz-row"><dt>{t.income}</dt><dd>{kr(c.possibleTakeSek)}</dd></div>
+                  <div className="nx-biz-row"><dt>{t.req}</dt><dd>{c.reqText}</dd></div>
                 </dl>
               </>
             )}
@@ -205,7 +244,7 @@ export function DinVerksamhetPanel({ open, onClose, initialTab = 'value' }: Prop
           <div>
             <div className="nx-label nx-accent-text">{vk.title}</div>
           </div>
-          <button type="button" className="nx-btn" data-testid="verk-close" onClick={onClose}>{strings.d15.rail.close}</button>
+          <button type="button" className="nx-btn-ghost-game" data-testid="verk-close" onClick={onClose}>✕ {strings.d15.rail.close}</button>
         </header>
 
         <nav className="nx-verk-tabs" role="tablist">

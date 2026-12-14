@@ -95,8 +95,14 @@ export function businessValue(state: SimulationState): BusinessValue {
   const average = (reputation + knowledge + mood + sustainability) / 4;
   const multiplier = MULTIPLIER_MIN + average * (MULTIPLIER_MAX - MULTIPLIER_MIN);
 
-  const goodwillSek = Math.round(avg7DayProfitSek * AVG_WINDOW_DAYS * multiplier);
-  const totalSek = assetsSek + goodwillSek;
+  // Goodwill är icke-negativ: en verksamhet med 0 avg7 har inget "going-concern"-
+  // värde men det drar heller inte värdet nedåt.
+  const goodwillSek = Math.max(0, Math.round(avg7DayProfitSek * AVG_WINDOW_DAYS * multiplier));
+  // ORDER 386 forts. (Anders 2026-12-14) — verksamhetens värde är aldrig lägre
+  // än tillgångarna. En skuld som tynger assets ger inte ett "negativt värde";
+  // värdet är det du kan få ut vid försäljning plus going-concern. Vid djupt
+  // negativa assets (skuld > kassa + lager) visar vi minst kassan (ej negativ).
+  const totalSek = Math.max(Math.max(0, state.cash), assetsSek + goodwillSek);
 
   return {
     assetsSek,

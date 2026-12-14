@@ -1,77 +1,86 @@
-/* ORDER 360L §3 — lyckohjulets overlay och kort. */
+/* ORDER 386 forts. (Anders 2026-12-14, D15 §C4) — Lyckohjulet med Designs
+ * faktiska SVG och Designs layout. Spelknappar i varmt papper med guldkant;
+ * inga grå standardknappar. */
+
 .nx-wheel-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200; /* Måste ligga över NameEntryOverlay (z-60) och business-name-overlay */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 6, 3, 0.85);
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 13, 9, 0.85);
   animation: nx-wheel-fade 220ms ease-out;
 }
-@keyframes nx-wheel-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@keyframes nx-wheel-fade { from { opacity: 0; } to { opacity: 1; } }
+
 .nx-wheel-card {
-  max-width: 820px;
-  width: 92%;
-  padding: 28px 32px 24px;
-  background: var(--w-paper, #f5ead5);
-  color: var(--w-ink, #2a1c13);
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
+  width: min(1200px, 100%); max-height: calc(100vh - 32px); margin: 16px;
+  display: flex; flex-direction: column; gap: 14px; padding: 20px 24px;
+  background: #f5ead5; color: #2a1c13;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  font-family: 'Figtree', inherit;
+  overflow: hidden;
 }
-/* ORDER 386 (Anders 2026-12-14, D15 §C4) — Lyckohjulet med symbol per fält,
- * lista bredvid med samma struktur som Designs kontrollbild, och tre
- * valfrihetslägen ovanför listan. */
-.nx-wheel-body { display: flex; align-items: flex-start; gap: 20px; width: 100%; justify-content: center; flex-wrap: wrap; }
-.nx-wheel-side { display: flex; flex-direction: column; gap: 10px; min-width: 240px; flex: 1; max-width: 320px; }
-.nx-wheel-modes { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: rgba(42,28,19,0.1); border-radius: 10px; }
-.nx-wheel-mode { font-size: 13px; padding: 4px 8px; border-radius: 4px; color: rgba(42,28,19,0.5); font-weight: 600; }
-.nx-wheel-mode[data-active='true'] { background: var(--w-accent, #c9a24a); color: var(--w-ink, #2a1c13); }
-.nx-wheel-mode-note { font-size: 11px; opacity: 0.7; margin: 0 4px; }
-.nx-wheel-list { list-style: none; margin: 0; padding: 10px 12px; background: rgba(42,28,19,0.06); border-radius: 10px; text-align: left; max-height: 300px; overflow-y: auto; }
-.nx-wheel-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 6px; opacity: 0.6; border-radius: 4px; margin-bottom: 2px; }
+
+.nx-wheel-topbar { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 2px solid rgba(138, 98, 36, 0.3); }
+.nx-wheel-kicker { color: var(--w-brass, #b98a3c); font-size: max(11px, 1.5cqh); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-family: 'Figtree', inherit; }
+.nx-wheel-headline { margin: 0; font-family: 'Young Serif', Georgia, serif; font-size: max(20px, 3.4cqh); color: #2a1c13; }
+
+.nx-wheel-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 1fr); gap: 20px; flex: 1 1 auto; min-height: 0; align-items: start; }
+@media (max-width: 900px) { .nx-wheel-body { grid-template-columns: 1fr; } }
+
+.nx-wheel-stage { position: relative; aspect-ratio: 1 / 1; max-height: calc(100vh - 220px); display: flex; align-items: center; justify-content: center; }
+.nx-wheel-svg { width: 100%; height: 100%; display: block; animation: nx-wheel-spin-in 400ms ease-out; }
+.nx-wheel-stage[data-spinning='true'] .nx-wheel-svg { animation: nx-wheel-spin 400ms linear; }
+@keyframes nx-wheel-spin-in { from { transform: rotate(-12deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
+@keyframes nx-wheel-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.nx-wheel-side { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+.nx-wheel-landed {
+  padding: 14px 18px; background: #fffaf0; border: 2px solid #d7a24c; border-radius: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.nx-wheel-landed-kicker { font-size: max(10px, 1.3cqh); color: var(--w-brass, #b98a3c); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+.nx-wheel-landed-name { font-family: 'Young Serif', Georgia, serif; font-size: max(22px, 4.2cqh); line-height: 1; color: #2a1c13; }
+.nx-wheel-landed-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Primär knapp i spelets stil — varmt gyllene fält med mörkt bläck. */
+.nx-btn-primary-game {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 6px 18px;
+  background: #efc75e; color: #2a1c13;
+  border: 2px solid #b98a3c; border-radius: 14px;
+  font-family: 'Figtree', inherit; font-weight: 800; font-size: max(13px, 1.7cqh);
+  cursor: pointer; letter-spacing: 0.02em;
+}
+.nx-btn-primary-game:hover { background: #e8b93a; border-color: #8a6224; }
+.nx-btn-primary-game:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Sekundär "ghost"-knapp — papper med guldkant. */
+.nx-btn-ghost-game {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 6px 18px;
+  background: #fffaf0; color: #2a1c13;
+  border: 2px solid #b98a3c; border-radius: 14px;
+  font-family: 'Figtree', inherit; font-weight: 800; font-size: max(13px, 1.7cqh);
+  cursor: pointer;
+}
+.nx-btn-ghost-game:hover { background: #fff6dd; border-color: #8a6224; }
+
+/* Tre lägen staplade. Aktivt läge i guld. */
+.nx-wheel-modes { display: flex; flex-direction: column; gap: 4px; padding: 10px; background: rgba(42,28,19,.08); border-radius: 10px; }
+.nx-wheel-mode { padding: 6px 10px; border-radius: 6px; color: rgba(42,28,19,.5); font-weight: 700; font-size: max(11px, 1.35cqh); font-family: 'Figtree', inherit; }
+.nx-wheel-mode[data-active='true'] { background: #efc75e; color: #2a1c13; }
+
+.nx-wheel-mode-note { font-size: max(10px, 1.2cqh); opacity: 0.7; margin: 0 4px; }
+
+.nx-wheel-list { list-style: none; margin: 0; padding: 8px 10px; background: rgba(42,28,19,.06); border-radius: 10px; max-height: 240px; overflow-y: auto; font-family: 'Figtree', inherit; }
+.nx-wheel-list li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; opacity: 0.5; border-radius: 4px; margin-bottom: 2px; font-size: max(11px, 1.35cqh); }
 .nx-wheel-list li[data-playable='true'] { opacity: 1; font-weight: 600; }
-.nx-wheel-list li[data-landed='true'] { background: rgba(201, 162, 74, 0.25); border: 1px solid var(--w-accent, #c9a24a); padding: 4px 6px; }
-.nx-wheel-list-sym { font-size: 14px; width: 18px; text-align: center; color: var(--w-accent, #c9a24a); }
+.nx-wheel-list li[data-landed='true'] { background: #efc75e; color: #2a1c13; }
+.nx-wheel-list-sym { color: #b98a3c; font-weight: 800; width: 14px; text-align: center; }
 .nx-wheel-list-name { flex: 1; }
-.nx-wheel-list-soon { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(42,28,19,0.4); }
-.nx-wheel-card h2 {
-  margin: 0;
-  font-family: var(--w-font-heading, Georgia, serif);
-}
-.nx-wheel-choices {
-  margin: 0;
-  opacity: 0.85;
-}
-.nx-wheel-stage {
-  margin: 10px 0;
-}
-.nx-wheel-pointer {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 28px;
-  color: var(--w-accent, #c9a24a);
-  z-index: 2;
-}
-.nx-wheel-result {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-.nx-wheel-pick {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+.nx-wheel-list-soon { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(42,28,19,.4); }
+.nx-wheel-list-btn { display: flex; align-items: center; gap: 8px; width: 100%; background: transparent; border: 1px solid transparent; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.nx-wheel-list-btn:hover { background: rgba(232, 185, 58, 0.15); border-color: rgba(185, 138, 60, 0.4); }
+
+/* ta bort gamla Pointer-stilarna */
+.nx-wheel-pointer { display: none; }

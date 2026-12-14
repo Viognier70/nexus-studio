@@ -54,7 +54,7 @@ import { PremisesMove } from '../business/PremisesMove';
 import '../ui/screens/screens.css';
 import { useOpenGuard } from '../ui/OpenGuard';
 import { SenderTag, SpeakerLine } from '../ui/SenderTag';
-import { DinVagButton } from '../ui/LadderOfferCard';
+// ORDER 386 forts. — DinVagButton är borttagen från rubrikraden för att inte dubbleras.
 import { ladderStep } from '../../sim/ladderStep';
 import { refitProgress } from '../../sim/ladder';
 import { PATH_KEY } from '../ui/DinVag';
@@ -229,8 +229,9 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
         </div>
         <div className="nxs-head-side">
           {/* ORDER 300 §3 — Måltidens hus i rubrikraden, så att listan får höjden. */}
-          {/* ORDER 315b del 2 — Din väg i rubrikraden (Designs D7). */}
-          <DinVagButton />
+          {/* ORDER 386 forts. (Anders 2026-12-14) — Din väg syns redan i rummet
+              (DinVag-komponenten); knappen är borttagen från rubrikraden så den
+              inte dubbleras. */}
           {period === 'morning' && (
             <NxButton kind="quiet" testId="open-house" onClick={onOpenHouse}>{strings.knowledge.houseButton}</NxButton>
           )}
@@ -416,9 +417,9 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
           )}
         </div>
         <div className="nxs-foot-buttons">
-          {period === 'morning' && (
-            <NxButton kind="quiet" testId="morning-aside" onClick={() => setAside(true)}>{s.aside}</NxButton>
-          )}
+          {/* ORDER 386 forts. (Anders 2026-12-14) — "Rummet och personalen"-
+              knappen är borttagen från D14a-morgonen. Verksamhetens flikar nås
+              nu via menyraden-knappen "Din verksamhet" (D15 §C3). */}
           {bankButton && <div className="nxs-btn-secondary-w">{bankButton}</div>}
           {primary && <div className="nxs-btn-primary-w">{primary}</div>}
         </div>

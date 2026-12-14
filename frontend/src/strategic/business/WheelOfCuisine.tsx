@@ -1,193 +1,180 @@
-// ORDER 360L §3 (Anders 2026-12-08) — lyckohjulet som avgör foodtruckens kök.
-//
-// 23 kök (TRUCK_CUISINES.list) renderade som sektorer runt en cirkel. Hjulet snurrar
-// och stannar på en spelbar id (playable: true). I v1 finns bara svensk-grill som
-// spelbar, så hjulet landar deterministiskt på den — men visuellt snurrar den förbi
-// alla fält en gång innan.
-//
-// Vinst-logik enligt ORDER 360E §3:
-//   1 medalj eller 6/8: hjulet avgör (inga val)
-//   2 medaljer eller 7/8: ett nytt snurr eller val mellan två
-//   3 medaljer eller 8/8: fritt val
+// ORDER 386 forts. (Anders 2026-12-14, D15 §C4) — Lyckohjulet med Designs
+// faktiska SVG (strategic/ui/wheelSvg.ts) som bakgrund och Designs layout för
+// sidopanelen. Tre lägen enligt choices: Hjulet avgör (1) / Snurra igen eller
+// välj mellan två (2) / Välj fritt (3). Knapparna i spelets stil.
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../../content/language';
 import { TRUCK_CUISINES, playableTruckCuisines, type TruckCuisineId } from '../../sim/balance';
-import { useSimState } from '../simulation/SimulationProvider';
-import { t as tt } from '../../content/nexusStrings';
 import { strings } from '../../content/strings';
+import { CZ, PLAYABLE, wheelSvgString } from '../ui/wheelSvg';
 import './wheel.css';
 
-// ORDER 386 (Anders 2026-12-14, D15 §C4) — en enkel symbol per kök (en bokstav
-// eller glyph). Designs leverans säger "egna, enkla symboler" per kök;
-// tills riktiga SVG-ikoner levereras använder vi en första bokstav.
-const CUISINE_SYMBOL: Record<string, string> = {
-  'svensk-grill': '🔥',
-  balkan: 'ⱯⱭ',
-  'nord-afrika': '⌘',
-  mexiko: '✦',
-  brasilien: '🥩',
-  thai: '🌶',
-  smorrebrod: '✶',
-  pinchos: '🍢',
-  libanon: '◉',
-  indisk: '◉',
-  vietnam: '◇',
-  japan: '●',
-  korea: '✺',
-  grekland: '◆',
-  turkiet: '✵',
-  etiopien: '●',
-  peru: '◈',
-  karibien: '✦',
-  italien: '◎',
-  bbq: '🔥',
-  dumplings: '◉',
-  georgien: '◇',
-  norden: '◆'
+// Bron mellan Designs CZ-id och spelets TruckCuisineId.
+const CZ_TO_GAME: Record<string, TruckCuisineId> = {
+  grill: 'svensk-grill',
+  mexiko: 'mexikanskt',
+  libanon: 'libanesiskt',
+  italien: 'italienskt'
 };
 
 interface Props {
-  // Antal val spelaren får (1 = bara snurra, 2 = två val, 3 = fritt val).
+  // Antal val spelaren får (1 = hjulet avgör, 2 = välj mellan två, 3 = fritt val).
   choices: number;
   onDone: (cuisineId: TruckCuisineId) => void;
 }
 
+// Designs D15 cz-nycklar till kort- och fullnamn, från d15Strings.js.
+// Hämtar namn med fallback till TRUCK_CUISINES.list.
+const CZ_NAMES: Record<string, { sv: [string, string]; en: [string, string] }> = {
+  grill: { sv: ['Svensk grill', 'Svensk grill'], en: ['Swedish grill', 'Swedish grill'] },
+  balkan: { sv: ['Balkan', 'Balkan'], en: ['Balkan', 'Balkan'] },
+  nordafrika: { sv: ['Nordafrika', 'Nordafrikanskt'], en: ['N. Africa', 'North African'] },
+  mexiko: { sv: ['Mexiko', 'Mexikanskt'], en: ['Mexico', 'Mexican'] },
+  brasilien: { sv: ['Brasilien', 'Brasilianskt'], en: ['Brazil', 'Brazilian'] },
+  thai: { sv: ['Thai', 'Thailändskt'], en: ['Thai', 'Thai'] },
+  smorrebrod: { sv: ['Smørrebrød', 'Dansk smørrebrød'], en: ['Smørrebrød', 'Danish smørrebrød'] },
+  pinchos: { sv: ['Pinchos', 'Pinchos och tapas'], en: ['Pinchos', 'Pinchos and tapas'] },
+  libanon: { sv: ['Libanon', 'Libanesiskt'], en: ['Lebanon', 'Lebanese'] },
+  indisk: { sv: ['Indisk', 'Indisk gatumat'], en: ['Indian', 'Indian street food'] },
+  vietnam: { sv: ['Vietnam', 'Vietnamesiskt'], en: ['Vietnam', 'Vietnamese'] },
+  japan: { sv: ['Japan', 'Japanskt'], en: ['Japan', 'Japanese'] },
+  korea: { sv: ['Korea', 'Koreanskt'], en: ['Korea', 'Korean'] },
+  grekland: { sv: ['Grekland', 'Grekiskt'], en: ['Greece', 'Greek'] },
+  turkiet: { sv: ['Turkiet', 'Turkiskt'], en: ['Turkey', 'Turkish'] },
+  etiopien: { sv: ['Etiopien', 'Etiopiskt'], en: ['Ethiopia', 'Ethiopian'] },
+  peru: { sv: ['Peru', 'Peruanskt'], en: ['Peru', 'Peruvian'] },
+  karibien: { sv: ['Karibien', 'Karibiskt'], en: ['Caribbean', 'Caribbean'] },
+  italien: { sv: ['Italien', 'Italienskt'], en: ['Italy', 'Italian'] },
+  bbq: { sv: ['BBQ', 'Amerikansk barbecue'], en: ['BBQ', 'American barbecue'] },
+  dumplings: { sv: ['Dumplings', 'Kinesiska dumplings'], en: ['Dumplings', 'Chinese dumplings'] },
+  georgien: { sv: ['Georgien', 'Georgiskt'], en: ['Georgia', 'Georgian'] },
+  norden: { sv: ['Finskt/samiskt', 'Finskt och samiskt'], en: ['Finnish/Sámi', 'Finnish and Sámi'] }
+};
+
+function nameFor(id: string, lang: 'sv' | 'en'): [string, string] {
+  const entry = CZ_NAMES[id];
+  if (entry) return entry[lang];
+  // Fallback till TRUCK_CUISINES.list
+  const spec = TRUCK_CUISINES.list.find((c) => c.id === CZ_TO_GAME[id]);
+  const n = spec?.name[lang] ?? id;
+  return [n, n];
+}
+
 export function WheelOfCuisine({ choices, onDone }: Props) {
   const lang = useLanguage();
-  const sim = useSimState();
-  const [spinning, setSpinning] = useState(true);
-  const [landedId, setLandedId] = useState<TruckCuisineId | null>(null);
-  const [angle, setAngle] = useState(0);
-  const rafRef = useRef<number | null>(null);
-  void sim;
+  const w = strings.d15.wheel;
+  // Index på hjulet; defaultar till första spelbara (grill = svensk-grill).
+  const defaultIdx = CZ.findIndex(([id]) => id === 'grill');
+  const [sel, setSel] = useState<number>(defaultIdx);
+  const [spinning, setSpinning] = useState<boolean>(false);
+  const playableIndexes = CZ.map((_, i) => i).filter((i) => PLAYABLE.includes(CZ[i][0]));
+  const [, longName] = nameFor(CZ[sel][0], lang);
 
-  // Snurr-animationen: 3 varv + landa på svensk-grill.
-  const playable = playableTruckCuisines();
-  const list = TRUCK_CUISINES.list;
-  const sliceAngle = 360 / list.length;
-  const targetIndex = list.findIndex((c) => c.id === 'svensk-grill');
-  const targetAngle = 360 * 3 + (list.length - targetIndex) * sliceAngle; // 3 varv + landa med pekaren på target
+  const svg = wheelSvgString(sel, (id) => nameFor(id, lang)[0]);
+  const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
-  useEffect(() => {
-    if (!spinning) return;
-    const start = performance.now();
-    const duration = 3500;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      // Ease-out cubic.
-      const eased = 1 - Math.pow(1 - t, 3);
-      setAngle(eased * targetAngle);
-      if (t < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setSpinning(false);
-        setLandedId('svensk-grill');
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, [spinning, targetAngle]);
+  const takePick = (idx: number) => {
+    const id = CZ[idx][0];
+    const gameId = CZ_TO_GAME[id];
+    if (!gameId) return;
+    onDone(gameId);
+  };
 
-  const commit = (id: TruckCuisineId) => onDone(id);
+  const spinAgain = () => {
+    setSpinning(true);
+    setTimeout(() => {
+      const next = playableIndexes[(playableIndexes.indexOf(sel) + 1) % playableIndexes.length];
+      setSel(next);
+      setSpinning(false);
+    }, 500);
+  };
+
+  // Vilket läge är aktivt?
+  const modeKey: 'decide' | 'two' | 'free' = choices <= 1 ? 'decide' : choices === 2 ? 'two' : 'free';
+  const modes: Array<{ key: 'decide' | 'two' | 'free'; label: string }> = [
+    { key: 'decide', label: w.modeDecide },
+    { key: 'two', label: w.modeTwo },
+    { key: 'free', label: w.modeFree }
+  ];
 
   return (
     <div className="nx nx-wheel-overlay" role="dialog" aria-modal="true" data-testid="wheel-of-cuisine">
       <div className="nx-wheel-card">
-        <div className="nx-label nx-accent-text">{tt(lang, 'wheel.kicker')}</div>
-        <h2 className="nx-heading">{tt(lang, 'wheel.title')}</h2>
-        <p className="nx-small nx-wheel-choices" data-testid="wheel-choices" data-choices={choices}>
-          {choices === 1 ? tt(lang, 'wheel.choicesOne') : choices === 2 ? tt(lang, 'wheel.choicesTwo') : tt(lang, 'wheel.choicesFree')}
-        </p>
+        <div className="nx-wheel-topbar">
+          <div className="nx-wheel-kicker">{strings.d14a.map.truck}</div>
+          <h2 className="nx-wheel-headline">
+            {modeKey === 'decide' ? w.modeDecide : modeKey === 'two' ? w.modeTwo : w.modeFree}
+          </h2>
+        </div>
         <div className="nx-wheel-body">
-          <div className="nx-wheel-stage" style={{ position: 'relative' }}>
-            {/* Pekaren längst upp */}
-            <div className="nx-wheel-pointer" aria-hidden>▼</div>
-            <svg viewBox="-100 -100 200 200" width="320" height="320" style={{ transform: `rotate(${angle}deg)`, transition: spinning ? 'none' : 'transform 220ms ease-out' }} data-testid="wheel-svg">
-              {list.map((c, i) => {
-                const a0 = (i * sliceAngle - sliceAngle / 2) * Math.PI / 180;
-                const a1 = (i * sliceAngle + sliceAngle / 2) * Math.PI / 180;
-                const r = 95;
-                const x0 = Math.sin(a0) * r, y0 = -Math.cos(a0) * r;
-                const x1 = Math.sin(a1) * r, y1 = -Math.cos(a1) * r;
-                const large = sliceAngle > 180 ? 1 : 0;
-                const d = `M 0 0 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
-                // ORDER 386 (D15 §C4) — spelbara i brun-accent, icke-spelbara gråbeige.
-                const isLanded = !spinning && landedId === c.id;
-                const fill = isLanded ? '#a84a2a' : c.playable ? '#c9a24a' : '#b8a888';
-                const stroke = '#1e1915';
-                // Position för symbol (ytterst) och namn (längs radien)
-                const labelAngle = i * sliceAngle;
-                const symRad = r * 0.82, textRad = r * 0.52;
-                const symX = Math.sin(labelAngle * Math.PI / 180) * symRad;
-                const symY = -Math.cos(labelAngle * Math.PI / 180) * symRad;
-                const txX = Math.sin(labelAngle * Math.PI / 180) * textRad;
-                const txY = -Math.cos(labelAngle * Math.PI / 180) * textRad;
-                // Vänd texten så den aldrig står upp och ned: över 180° vänd 180.
-                const flip = labelAngle > 90 && labelAngle < 270 ? 180 : 0;
+          {/* Vänster: hjulet */}
+          <div className="nx-wheel-stage" data-testid="wheel-stage" data-spinning={spinning}>
+            <img src={dataUrl} alt={w.title} className="nx-wheel-svg" />
+          </div>
+          {/* Höger: info-ruta + modes + lista */}
+          <div className="nx-wheel-side">
+            <div className="nx-wheel-landed" data-testid="wheel-landed">
+              <div className="nx-wheel-landed-kicker">{w.landed}</div>
+              <div className="nx-wheel-landed-name">{longName}</div>
+              <div className="nx-wheel-landed-actions">
+                {modeKey === 'decide' && (
+                  <button type="button" className="nx-btn-primary-game" data-testid="wheel-accept" onClick={() => takePick(sel)}>{w.take}</button>
+                )}
+                {modeKey === 'two' && (
+                  <>
+                    <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>{w.take}</button>
+                    <button type="button" className="nx-btn-ghost-game" data-testid="wheel-again" onClick={spinAgain}>{w.again}</button>
+                  </>
+                )}
+                {modeKey === 'free' && (
+                  <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>
+                    {`${w.take}: ${longName}`}
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className="nx-wheel-modes">
+              {modes.map((mm) => (
+                <span key={mm.key} className="nx-wheel-mode" data-active={mm.key === modeKey}>{mm.label}</span>
+              ))}
+            </div>
+            <p className="nx-wheel-mode-note">{w.modeNote}</p>
+            <ul className="nx-wheel-list" data-testid="wheel-list" aria-label={w.title}>
+              {CZ.map(([id], i) => {
+                const play = PLAYABLE.includes(id);
+                const [, long] = nameFor(id, lang);
+                const landed = i === sel;
+                const canChooseFree = modeKey === 'free' && play;
                 return (
-                  <g key={c.id} data-testid={`wheel-slice-${c.id}`} data-playable={c.playable} data-landed={isLanded || undefined}>
-                    <path d={d} fill={fill} stroke={stroke} strokeWidth={0.4} />
-                    <text x={symX} y={symY} fontSize={6} textAnchor="middle" dominantBaseline="middle" fill={c.playable ? '#1a120a' : '#5a4a2a'}>
-                      {CUISINE_SYMBOL[c.id] ?? '◦'}
-                    </text>
-                    <text x={txX} y={txY} fontSize={3.5} textAnchor="middle" dominantBaseline="middle" fill={isLanded ? '#fdf7e9' : c.playable ? '#1a120a' : '#5a4a2a'} transform={`rotate(${labelAngle + flip} ${txX} ${txY})`}>
-                      {c.name[lang].length > 10 ? c.name[lang].slice(0, 9) + '…' : c.name[lang]}
-                    </text>
-                  </g>
+                  <li
+                    key={id}
+                    data-testid={`wheel-list-${id}`}
+                    data-playable={play}
+                    data-landed={landed}
+                  >
+                    {canChooseFree ? (
+                      <button type="button" className="nx-wheel-list-btn" onClick={() => setSel(i)}>
+                        <span className="nx-wheel-list-sym" aria-hidden>▸</span>
+                        <span className="nx-wheel-list-name">{long}</span>
+                      </button>
+                    ) : (
+                      <>
+                        <span className="nx-wheel-list-sym" aria-hidden>▸</span>
+                        <span className="nx-wheel-list-name">{long}</span>
+                      </>
+                    )}
+                    {!play && <span className="nx-wheel-list-soon">{w.soon}</span>}
+                  </li>
                 );
               })}
-              <circle cx="0" cy="0" r="10" fill="#1e1915" stroke="#c9a24a" strokeWidth={0.6} />
-            </svg>
-          </div>
-          {/* ORDER 386 (Anders 2026-12-14, D15 §C4) — lista bredvid med
-              tre valfrihetslägen ovanför. Ikonerna till vänster, valda köket
-              med ring, icke-spelbara märkta "kommer". */}
-          <div className="nx-wheel-side" data-testid="wheel-side">
-            <div className="nx-wheel-modes" role="group" aria-label={strings.d15.wheel.modeNote}>
-              <span className="nx-wheel-mode" data-active={choices === 1}>{strings.d15.wheel.modeDecide}</span>
-              <span className="nx-wheel-mode" data-active={choices === 2}>{strings.d15.wheel.modeTwo}</span>
-              <span className="nx-wheel-mode" data-active={choices >= 3}>{strings.d15.wheel.modeFree}</span>
-            </div>
-            <p className="nx-small nx-wheel-mode-note">{strings.d15.wheel.modeNote}</p>
-            <ul className="nx-wheel-list" data-testid="wheel-list" aria-label={tt(lang, 'wheel.listLabel')}>
-              {list.map((c) => (
-                <li
-                  key={c.id}
-                  data-testid={`wheel-list-${c.id}`}
-                  data-playable={c.playable}
-                  data-landed={!spinning && landedId === c.id}
-                >
-                  <span className="nx-wheel-list-sym" aria-hidden>{CUISINE_SYMBOL[c.id] ?? '◦'}</span>
-                  <span className="nx-wheel-list-name">{c.name[lang]}</span>
-                  {!c.playable && <span className="nx-wheel-list-soon">{strings.d15.wheel.soon}</span>}
-                </li>
-              ))}
             </ul>
           </div>
         </div>
-        {!spinning && landedId && (
-          <div className="nx-wheel-result" data-testid="wheel-result" data-cuisine={landedId}>
-            <p className="nx-body"><strong>{tt(lang, 'wheel.landedOn')}:</strong> {TRUCK_CUISINES.list.find((c) => c.id === landedId)?.name[lang]}</p>
-            {choices >= 3 && playable.length > 1 ? (
-              <div className="nx-wheel-pick">
-                <p className="nx-small">{tt(lang, 'wheel.pickFree')}</p>
-                {playable.map((id) => (
-                  <button key={id} type="button" className="nx-btn nx-btn-quiet" data-testid={`wheel-pick-${id}`} onClick={() => commit(id)}>
-                    {TRUCK_CUISINES.list.find((c) => c.id === id)?.name[lang]}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <button type="button" className="nx-btn nx-btn-primary" data-testid="wheel-accept" onClick={() => commit(landedId)}>
-                {tt(lang, 'wheel.accept')}
-              </button>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );
 }
+
+// playableTruckCuisines används av WheelGate-sidan; exporten behövs inte här.
+void playableTruckCuisines;

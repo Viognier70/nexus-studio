@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-14T16:57:20.431Z",
+  "shots": [
+    {
+      "name": "v3-c2-kartan-1280x720",
+      "ok": true
+    },
+    {
+      "name": "v3-c2-kartan-1024x600",
+      "ok": true
+    },
+    {
+      "name": "v3-c3-verk-value-tab",
+      "ok": true
+    },
+    {
+      "name": "v3-c3-verk-1024x600",
+      "ok": true
+    },
+    {
+      "name": "v3-c4-hjulet-avgor",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-14T16:58:00.967Z"
+}
