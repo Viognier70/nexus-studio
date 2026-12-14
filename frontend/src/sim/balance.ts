@@ -1758,6 +1758,30 @@ export const SITUATIONS = {
   effectShare: 0.45
 } as const;
 
+// ORDER 384E v2 (Anders 2026-12-12, A3) — kvällens prov: vilken raket väljs
+// utifrån simuleringens läge. Tröskelvärden och viktningar som scoreIncident
+// läser (sim/kvallensProv.ts).
+export const KVALLENS_PROV = {
+  section: 'Servicen > Händelserna i servicen',
+  // Minsta score som krävs för att en rakets signal-matchning ska göra den till
+  // kvällens prov; under tröskeln faller vi tillbaka till "första planerade".
+  decisiveThreshold: 1,
+  // Rykte under denna gräns räknas som "lågt" (kris-raketer vinner).
+  reputationLowAt: 0.5,
+  // Rykte över denna gräns räknas som "toppen" (closing-raketer vinner).
+  reputationTopAt: 0.8,
+  // Dagnummer från och med (vecka 5 av 8) räknas som "sen säsong".
+  lateSeasonFromDay: 28,
+  // Viktning per signal-match.
+  scoreInspectionMatchesHygiene: 3,
+  scoreCrisisMatchesLowRep: 2,
+  scoreClosingMatchesTopRep: 2,
+  scoreCraftMatchesWeakStaff: 1,
+  scoreCrisisInLateSeason: 1,
+  // Baslinjen när ingen signal träffar men raketen ändå är crisis-arc.
+  scoreCrisisFallback: 1
+} as const;
+
 export const INCIDENTS = {
   section: 'Servicen > Händelserna i servicen',
   // ORDER 293 — gästen som vinglar (Designs manus 3); nekas han i kväll blir

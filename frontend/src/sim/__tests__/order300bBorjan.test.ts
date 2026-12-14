@@ -22,12 +22,16 @@ describe('ORDER 300b — början', () => {
     expect([sv.researchYes, sv.researchNo]).toEqual(['Jag vill delta', 'Nej tack']);
     expect(en.researchBody).toMatch(/anonymously for research/);
     expect([en.researchYes, en.researchNo]).toEqual(['I want to take part', 'No thanks']);
-    expect(read('content/nexusStrings.ts')).toMatch(/PRELIMINÄR TEXT, i\s*\n?\s*\/\/ väntan på etikprövning/);
+    // ORDER 384F (Anders 2026-12-11, A7) — "PRELIMINÄR TEXT, i väntan på etikprövning"
+    // byttes till "UTKAST – ej juridiskt granskad". Texten ska tas fram av Örebro
+    // universitets dataskyddsombud/jurist och prövas enligt etikprövningslagen.
+    expect(read('content/nexusStrings.ts')).toMatch(/UTKAST – ej juridiskt granskad/);
+    expect(read('content/nexusStrings.ts')).toMatch(/etikprövningslagen/);
     const card = read('strategic/business/NameEntryOverlay.tsx');
     expect(card).toMatch(/reg\.researchBody/);
     expect(card).toMatch(/data-testid="register-research-yes"/);
     expect(card).toMatch(/data-testid="register-research-no"/);
-    expect(card).toMatch(/etikprövning/);
+    expect(card).toMatch(/register-research-draft/);
   });
 
   it('svaret sparas i speltillståndet, skilt från underskriften, och kan ändras i menyn', () => {

@@ -21,8 +21,9 @@
 import type { SimulationState } from '../strategic/types';
 import type { ActiveIncident, IncidentsState } from './incidents';
 import { incidentById, type Incident } from './incidentBank';
+import { KVALLENS_PROV } from './balance';
 
-export const DECISIVE_THRESHOLD = 1;
+export const DECISIVE_THRESHOLD = KVALLENS_PROV.decisiveThreshold;
 
 interface Signals {
   hygieneIssue: boolean;
@@ -37,12 +38,12 @@ export function readSignals(state: SimulationState): Signals {
   const todayWaste = waste && waste.dayNumber === state.day.dayNumber;
   const hygieneIssue = !!todayWaste && (waste!.feeSek ?? 0) > 0;
   const rep = state.reputation;
-  const reputationLow = rep < 0.5;
-  const reputationTop = rep > 0.8;
+  const reputationLow = rep < KVALLENS_PROV.reputationLowAt;
+  const reputationTop = rep > KVALLENS_PROV.reputationTopAt;
   const trainingLevel = state.policies?.trainingLevel ?? 1;
   const staffWeak = trainingLevel <= 1;
-  // Sen säsong = vecka 5+. Mäter via day.dayNumber (söndag varje vecka).
-  const lateSeason = state.day.dayNumber > 28;
+  // Sen säsong — tröskeln står i balance.ts KVALLENS_PROV.lateSeasonFromDay.
+  const lateSeason = state.day.dayNumber > KVALLENS_PROV.lateSeasonFromDay;
   return { hygieneIssue, reputationLow, reputationTop, staffWeak, lateSeason };
 }
 
@@ -50,18 +51,18 @@ export function scoreIncident(meta: Incident | undefined, signals: Signals): num
   if (!meta) return 0;
   let score = 0;
   // Hygien → inspektioner vinner när sopfakturan var hög igår.
-  if (meta.family === 'event-inspection' && signals.hygieneIssue) score += 3;
+  if (meta.family === 'event-inspection' && signals.hygieneIssue) score += KVALLENS_PROV.scoreInspectionMatchesHygiene;
   // Rykte lågt → kris-arcen (gäster klagar) vinner.
-  if (meta.arc === 'crisis' && signals.reputationLow) score += 2;
+  if (meta.arc === 'crisis' && signals.reputationLow) score += KVALLENS_PROV.scoreCrisisMatchesLowRep;
   // Rykte på toppen → closing-arcen (eftermäle, nöjda gäster) vinner.
-  if (meta.arc === 'closing' && signals.reputationTop) score += 2;
+  if (meta.arc === 'closing' && signals.reputationTop) score += KVALLENS_PROV.scoreClosingMatchesTopRep;
   // Personal svag → kök- eller sommellerie-raketer där medhjälparens kompetens
   // inte räcker hamnar hos spelaren.
-  if ((meta.track === 'kok' || meta.track === 'sommellerie') && signals.staffWeak) score += 1;
+  if ((meta.track === 'kok' || meta.track === 'sommellerie') && signals.staffWeak) score += KVALLENS_PROV.scoreCraftMatchesWeakStaff;
   // Sen säsong + kris-arc → avgörande i veckorna som avgör säsongen.
-  if (meta.arc === 'crisis' && signals.lateSeason) score += 1;
+  if (meta.arc === 'crisis' && signals.lateSeason) score += KVALLENS_PROV.scoreCrisisInLateSeason;
   // Baslinjen: en planerad crisis-raket är alltid lite "decisive" oavsett signal.
-  if (score === 0 && meta.arc === 'crisis') score = 1;
+  if (score === 0 && meta.arc === 'crisis') score = KVALLENS_PROV.scoreCrisisFallback;
   return score;
 }
 
