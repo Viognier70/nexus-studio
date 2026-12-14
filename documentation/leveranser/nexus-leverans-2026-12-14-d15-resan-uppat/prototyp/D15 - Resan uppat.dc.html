@@ -233,7 +233,7 @@
         <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
           <div style="position: absolute; inset: 2.6cqh; display: grid; grid-template-columns: 38cqh minmax(0, 1fr); border-radius: 2.2cqh; background: #fbf4e6; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); overflow: hidden;">
             <div style="display: flex; flex-direction: column; gap: 1.4cqh; padding: 3cqh 2.6cqh; background: #eadcbf;">
-              <span style="display: flex; align-items: center; gap: 0.8cqh; min-height: 4.6cqh; padding: 0 1.4cqh; border-radius: 1.2cqh; border: 2px solid #b98a3c; background: #fffaf0; font-weight: 800; font-size: max(11px, 1.55cqh); align-self: flex-start;">← {{ s.aboutBack }}</span>
+              <span style="display: flex; align-items: center; gap: 0.8cqh; min-height: 4.6cqh; padding: 0 1.4cqh; border-radius: 1.2cqh; border: 2px solid #b98a3c; background: #fffaf0; font-weight: 800; font-size: max(11px, 1.55cqh); align-self: flex-start; white-space: nowrap;">← {{ s.aboutBack }}</span>
               <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.4cqh; line-height: 1.1; padding-top: 1cqh;">{{ s.aboutTitle }}</span>
               <span style="font-size: max(9px, 1.3cqh); font-weight: 800; color: #8a6224;">{{ s.aboutDraft }}</span>
               <div style="display: flex; flex-direction: column; gap: 0.8cqh; padding-top: 1.4cqh; border-top: 2px solid rgba(138,98,36,.3);">
@@ -243,11 +243,11 @@
                 <sc-for list="{{ forms }}" as="f" hint-placeholder-count="3"><span style="flex: 1; padding: 0.8cqh; border-radius: 1cqh; background: {{ f.col }}; color: #fbf4e6; font-family: 'Young Serif', Georgia, serif; font-size: 1.7cqh; text-align: center;">{{ f.name }}</span></sc-for>
               </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 2cqh; padding: 3.4cqh 4cqh; overflow: hidden;">
+            <div style="display: flex; flex-direction: column; gap: 1.6cqh; padding: 2.8cqh 4cqh; overflow: hidden;">
               <sc-for list="{{ about }}" as="a" hint-placeholder-count="4">
                 <div style="display: flex; flex-direction: column; gap: 0.8cqh; max-width: 96cqh;">
                   <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.5cqh;">{{ a.h }}</span>
-                  <sc-for list="{{ a.ps }}" as="p" hint-placeholder-count="1"><span style="font-size: max(11px, 1.7cqh); line-height: 1.5; color: #2a1c13; text-wrap: pretty;">{{ p }}</span></sc-for>
+                  <sc-for list="{{ a.ps }}" as="p" hint-placeholder-count="1"><span style="font-size: max(10px, {{ a.fs }}); line-height: {{ a.lh }}; color: #2a1c13; text-wrap: pretty; padding-left: {{ a.ind }}; text-indent: {{ a.neg }};">{{ p }}</span></sc-for>
                 </div>
               </sc-for>
             </div>
@@ -441,7 +441,7 @@ ${w}<g filter="url(#sh)">${wedge(sel, R * 1.1)}</g>
       bg: 'url(d14a/bg-' + bgK + '.jpg)', bgFilter: ['cards', 'wheel', 'forms', 'about', 'opp', 'consent'].includes(sc) ? 'blur(5px) brightness(.45)' : sc === 'map' ? 'brightness(.35)' : 'none', shade: 'transparent',
       ui: { kicker: S('ui.kicker'), title: S('ui.title') } };
     ['rail', 'map', 'cards', 'wheel', 'staff', 'byn', 'forms', 'about', 'test', 'opp', 'consent'].forEach((k) => { v['is' + k[0].toUpperCase() + k.slice(1)] = sc === k; });
-    v.s = { close: S('rail.close'), railHint: S('rail.hint'), mapTitle: S('map.title'), bankTitle: S('bank.title'), valueRule: S('card.valueRule', { mult: '{mult}' }), wheelTitle: S('wheel.title'), landed: S('wheel.landed'), take: S('wheel.take'), again: S('wheel.again'), soon: S('wheel.soon'),
+    v.s = { close: S('rail.close'), railHint: S('rail.hint'), mapTitle: S('map.title'), bankTitle: S('bank.title'), valueRule: S('card.valueRule', { mult: st.lang === 'sv' ? '3,2' : '3.2' }), wheelTitle: S('wheel.title'), landed: S('wheel.landed'), take: S('wheel.take'), again: S('wheel.again'), soon: S('wheel.soon'),
       bynTitle: S('byn.title'), bynLive: S('byn.live'), guests: S('byn.guests'), take2: S('byn.take'), tips: S('byn.tips'), rating: S('byn.rating'), bynNote: S('byn.note'), formsTitle: S('forms.title'), more: S('f.more'),
       aboutTitle: S('about.title'), aboutDraft: S('about.draft'), aboutBack: S('about.back'), testKicker: S('test.kicker'), testTitle: S('test.title'), testLine: S('test.line'), testWeight: S('test.weight'), testWhy: S('test.why'), testQ: S('test.q'), bedoma: S('f.bedoma'), bedomaGr: S('f.bedoma.gr'),
       oppKicker: S('opp.kicker'), oppSkip: S('opp.skip'), cDraft: S('c.draft'), cTitle: S('c.title'), cPlay: S('c.play'), cPlaySub: S('c.play.sub'), cData: S('c.data'), cPh: S('c.ph'), cWithdraw: S('c.withdraw'), cContinue: S('c.continue'), cSkip: S('c.skip') };
@@ -467,14 +467,14 @@ ${w}<g filter="url(#sh)">${wedge(sel, R * 1.1)}</g>
     // C3
     const cash = 41300, val = 18000, tgt = 60000;
     v.goal = { label: S('goal.label', { next: S('map.vinbar') }), line: (st.lang === 'sv' ? '{cost} kr · du har {have} kr · värdet {value} kr' : 'SEK {cost} · you have SEK {have} · value SEK {value}').replace('{cost}', '60 000').replace('{have}', '41 300').replace('{value}', '18 000'),
-      cashW: (cash / tgt * 100).toFixed(1) + '%', valW: (Math.min(val, tgt - cash) / tgt * 100).toFixed(1) + '%', cashL: S('goal.cash'), valL: S('goal.value'), left: S('goal.left', { left: st.lang === 'sv' ? '0 med värdet' : '0 with the value' }) };
+      cashW: (cash / tgt * 100).toFixed(1) + '%', valW: (Math.min(val, tgt - cash) / tgt * 100).toFixed(1) + '%', cashL: S('goal.cash'), valL: S('goal.value'), left: S('goal.left', { left: (tgt - cash - val).toLocaleString('sv-SE').replace(/\u00a0/g, ' ') }) };
     const row = (k, val2) => ({ k: S('card.' + k), v: val2 });
     v.bizCards = [
       { kicker: S('card.owned'), name: S('map.truck'), icon: IC.truck, band: '#2f4b6e', bandFg: '#fbf4e6', frame: '#2f4b6e', paper: '#fbf4e6', tf: 'rotate(-1.2deg)', op: 1, hidden: false, hiddenLine: '', rows: [row('price', '20 000 kr'), row('fixed', '1 500 kr'), row('seats', st.lang === 'sv' ? '2 ståbord' : '2 tables'), row('income', '4 000–9 000 kr'), row('req', st.lang === 'sv' ? '1 brons' : '1 bronze')] },
       { kicker: S('card.next'), name: S('map.vinbar'), icon: IC.wine, band: '#5b2226', bandFg: '#fbf4e6', frame: '#d7a24c', paper: '#fbf4e6', tf: 'translateY(-1.4cqh) scale(1.03)', op: 1, hidden: false, hiddenLine: '', rows: [row('price', '60 000 kr'), row('fixed', '6 500 kr'), row('seats', '20'), row('income', '12 000–24 000 kr'), row('req', st.lang === 'sv' ? '2 silvermedaljer' : '2 silver medals')] },
       { kicker: '', name: '', icon: '', band: '#3a2a1f', bandFg: '#cdb898', frame: '#6b4a32', paper: '#3a2a1f', tf: 'rotate(1.4deg)', op: 1, hidden: true, hiddenLine: S('card.hidden'), rows: [] }
     ];
-    v.bank = [{ name: S('bank.sell'), sub: S('bank.sell.sub'), bd: '0', bg: '#efc75e' }, { name: S('bank.loan'), sub: S('bank.loan.sub', { loan: '{loan}' }), bd: '2px solid #b98a3c', bg: '#f5ead5' }, { name: S('bank.wait'), sub: S('bank.wait.sub'), bd: '2px solid #b98a3c', bg: '#f5ead5' }];
+    v.bank = [{ name: S('bank.sell'), sub: S('bank.sell.sub'), bd: '0', bg: '#efc75e' }, { name: S('bank.loan'), sub: S('bank.loan.sub', { loan: '40 000' }), bd: '2px solid #b98a3c', bg: '#f5ead5' }, { name: S('bank.wait'), sub: S('bank.wait.sub'), bd: '2px solid #b98a3c', bg: '#f5ead5' }];
     // C4
     const sel = st.landed, cz = this.CZ[sel];
     v.wheelBg = 'url("' + this.wheelSvg(sel) + '")';
@@ -490,7 +490,7 @@ ${w}<g filter="url(#sh)">${wedge(sel, R * 1.1)}</g>
     v.byn = B.map(([name, kind, icon, g, take, tips, r, you]) => ({ name, kind, icon, g: String(g), gw: (g / 62 * 100).toFixed(0) + '%', take, tips, stars: [0, 1, 2, 3, 4].map((i) => (i < r ? '#d7a24c' : 'transparent')), bg: you ? '#fff6dd' : '#fffaf0', bd: you ? '2px solid #d7a24c' : '1px solid rgba(185,138,60,.35)', barCol: you ? '#e8b93a' : '#b98a3c' }));
     // C7
     v.forms = [['veta', '#2f4b6e', 'eye'], ['gora', '#7a4e1a', 'hands'], ['bedoma', '#4f6b45', 'scales']].map(([k, col, ic]) => ({ name: S('f.' + k), gr: S('f.' + k + '.gr'), line: S('f.' + k + '.line'), ex: S('f.' + k + '.ex'), col, icon: IC[ic] }));
-    v.about = [1, 2, 3, 4].map((i) => ({ n: String(i), h: S('about.h' + i), ps: i === 4 ? [S('about.r1'), S('about.r2'), S('about.r3')] : [S('about.p' + i)] }));
+    v.about = [1, 2, 3, 4].map((i) => ({ n: String(i), h: S('about.h' + i), fs: i === 4 ? '1.42cqh' : '1.62cqh', lh: i === 4 ? '1.38' : '1.45', ind: i === 4 ? '2.4cqh' : '0', neg: i === 4 ? '-2.4cqh' : '0', ps: i === 4 ? [S('about.r1'), S('about.r2'), S('about.r3'), S('about.r4'), S('about.r5', { orcid: '0000-0003-3762-483X' })] : [S('about.p' + i)] }));
     // C8
     v.testAns = ['a', 'b', 'c'].map((k) => ({ k: k.toUpperCase(), t: S('test.' + k) }));
     // A4

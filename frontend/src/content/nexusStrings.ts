@@ -1092,7 +1092,14 @@ export const TABLE = {
       final: {
         sv: (have: string, value: string) => `Du är vid stjärnan · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
         en: (have: string, value: string) => `You are at the star · you have SEK ${have} · your business is worth SEK ${value}`
-      }
+      },
+      // ORDER 386 v12 (Anders 2026-12-14) — "Kvar"-raden under målraden:
+      // cost − have − value = det som saknas för att nå nästa steg.
+      left: {
+        sv: (left: string) => `Kvar: ${left} kr`,
+        en: (left: string) => `Left: SEK ${left}`
+      },
+      done: { sv: 'Du kan ta steget', en: 'You can step up' }
     },
     // Kartan över vägen: nycklar för Kunskapsvägen (med medalj) och Genvägen
     // (utan). Reglerna ligger i progressionRules.ts.
@@ -1175,6 +1182,12 @@ export const TABLE = {
       title: { sv: 'Banken efter veckan', en: 'The bank after the week' },
       sell: { sv: 'Sälj och ta steget', en: 'Sell and step up' },
       sellSub: { sv: 'Värdet och kassan räcker', en: 'Value and cash are enough' },
+      // ORDER 386 v12 (Anders 2026-12-14) — när kassa + värde inte räcker:
+      // visa vad som saknas.
+      sellMissing: {
+        sv: (missing: string) => `${missing} kr kvar innan steget räcker`,
+        en: (missing: string) => `SEK ${missing} short of taking the step`
+      },
       loan: { sv: 'Låna', en: 'Borrow' },
       loanSub: {
         sv: (loan: string) => `Lån upp till ${loan} kr`,
@@ -1229,9 +1242,15 @@ export const TABLE = {
       h3: { sv: 'Hur spelet använder modellen', en: 'How the game uses the model' },
       p3: { sv: 'Proven i Måltidens hus prövar framför allt Veta och Göra. Kvällen prövar Bedöma, och varje svar i portfolion visar vilken form det byggde på.', en: 'The exams in Måltidens Hus mainly test Know and Do. The evening tests Judge, and every answer in the portfolio shows which form it built on.' },
       h4: { sv: 'Referenser', en: 'References' },
+      // ORDER 386 v12 (Anders 2026-12-14) — Gustafsson (FAMM) och Flyvbjerg bytta
+      // mot Herdenstam 2004/2011 (avhandlingar) och Crichton-Fock & Spence 2024,
+      // plus en rad om att avhandlingarna publicerades under namnet Herdenstam
+      // med ORCID och gusto.science/foundation.
       r1: { sv: 'Aristoteles, Nikomachiska etiken, bok VI.', en: 'Aristotle, Nicomachean Ethics, Book VI.' },
-      r2: { sv: 'Gustafsson, I.-B. m.fl. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).', en: 'Gustafsson, I.-B. et al. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).' },
-      r3: { sv: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.', en: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.' }
+      r2: { sv: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiatavhandling, KTH.', en: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiate thesis, KTH.' },
+      r3: { sv: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster\'s double grip, from analysis to experience]. Doktorsavhandling, KTH.', en: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster\'s double grip, from analysis to experience]. Doctoral thesis, KTH.' },
+      r4: { sv: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.', en: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.' },
+      r5: { sv: 'Avhandlingarna publicerades under namnet Herdenstam. ORCID: 0000-0003-3762-483X · gusto.science/foundation', en: 'The theses were published under the name Herdenstam. ORCID: 0000-0003-3762-483X · gusto.science/foundation' }
     },
     // C8 kvällens prov — bandet överst med orsaken och strålkastaren
     test: {

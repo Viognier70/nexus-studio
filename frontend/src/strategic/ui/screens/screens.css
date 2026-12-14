@@ -106,6 +106,11 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 .nx-goal-row[data-kind='star'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }
+/* ORDER 386 v12 (Anders 2026-12-14) — "Kvar"-raden under målraden. */
+.nx-goal-row-wrap { position: fixed; top: max(90px, calc(130 * var(--nx-u))); left: 50%; transform: translateX(-50%); z-index: 48; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--nx-u)); pointer-events: none; }
+.nx-goal-row-wrap .nx-goal-row { position: static; transform: none; left: auto; top: auto; }
+.nx-goal-row-left { font-size: max(10px, calc(13 * var(--nx-u))); color: rgba(243, 233, 214, 0.75); padding: calc(2 * var(--nx-u)) calc(10 * var(--nx-u)); letter-spacing: 0.04em; }
+.nx-goal-row-left[data-done='true'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }
 
 /* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. Centrerad panel. */
 .nx-roadmap-backdrop {
@@ -231,6 +236,33 @@ body:has(.nx-stake) .nx-menu-rail { display: none; }
 .nxs-bank-choice:hover:not(:disabled) { background: rgba(232, 185, 58, 0.12); border-color: var(--nx-accent, #e8b93a); }
 .nxs-bank-choice:disabled { opacity: 0.5; cursor: not-allowed; }
 .nxs-bank-choice strong { color: var(--nx-accent, #e8b93a); }
+
+/* ORDER 386 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten (Monopol-stil).
+ * Bilden överst, färgat band med namnet, och raderna under. */
+.nx-cards-backdrop { position: fixed; inset: 0; z-index: 72; display: flex; align-items: flex-start; justify-content: center; background: rgba(20, 13, 9, 0.75); padding: 16px; box-sizing: border-box; overflow-y: auto; }
+.nx-cards-panel { background: var(--w-walnut-900, #241f1d); color: var(--nx-ink, #ebe9e8); width: min(1200px, 100%); box-sizing: border-box; padding: calc(28 * var(--nx-u)) calc(40 * var(--nx-u)); border-top: calc(8 * var(--nx-u)) solid var(--nx-accent, #e8b93a); border-radius: 6px; }
+.nx-cards-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(20 * var(--nx-u)); }
+.nx-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: calc(16 * var(--nx-u)); }
+.nx-biz-card { background: #fdf7e9; color: #241f1d; border: 1px solid #c9a24a; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: relative; }
+.nx-biz-card[data-state='owned'] { border: 2px solid var(--nx-accent, #e8b93a); }
+.nx-biz-card[data-state='next'] { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(232,185,58,0.3); }
+.nx-biz-card[data-state='later'] { opacity: 0.6; }
+.nx-biz-card-image { aspect-ratio: 4 / 3; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #1a1510; }
+.nx-biz-card-band { padding: calc(10 * var(--nx-u)) calc(14 * var(--nx-u)); background: #c9a24a; color: #241f1d; display: flex; justify-content: space-between; align-items: center; gap: calc(8 * var(--nx-u)); }
+.nx-biz-card-band[data-class='foodtruck'] { background: #d4a84a; }
+.nx-biz-card-band[data-class='vinbar'] { background: #a85858; color: #fdf7e9; }
+.nx-biz-card-band[data-class='restaurang'] { background: #5a7a4a; color: #fdf7e9; }
+.nx-biz-card-band[data-class='olkrog'] { background: #8a5a3a; color: #fdf7e9; }
+.nx-biz-card-band[data-class='gastgiveri'] { background: #4a5a8a; color: #fdf7e9; }
+.nx-biz-card-band[data-class='nattklubb'] { background: #3a3a5a; color: #fdf7e9; }
+.nx-biz-card-band h3 { margin: 0; font-size: max(13px, calc(18 * var(--nx-u))); }
+.nx-biz-tag { background: rgba(255,255,255,0.3); padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.nx-biz-tag[data-next='true'] { background: var(--nx-accent, #e8b93a); color: #241f1d; }
+.nx-biz-card-rows { padding: calc(12 * var(--nx-u)) calc(14 * var(--nx-u)); margin: 0; display: flex; flex-direction: column; gap: calc(4 * var(--nx-u)); }
+.nx-biz-row { display: flex; justify-content: space-between; align-items: baseline; gap: calc(6 * var(--nx-u)); font-size: max(10px, calc(12 * var(--nx-u))); }
+.nx-biz-row dt { color: #5a4a3a; }
+.nx-biz-row dd { margin: 0; font-weight: 700; }
+.nx-biz-card-back { aspect-ratio: 3 / 4; display: grid; place-items: center; font-size: 80px; color: var(--nx-accent, #c9a24a); background: #2a1c13; border: 2px dashed rgba(201, 162, 74, 0.4); border-radius: 6px; }
 
 /* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service. */
 .nx-roadmap-btn {

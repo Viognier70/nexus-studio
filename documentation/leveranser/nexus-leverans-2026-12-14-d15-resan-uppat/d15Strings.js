@@ -24,6 +24,7 @@ window.D15_STR = {
   'card.price': { sv: 'Pris', en: 'Price' }, 'card.fixed': { sv: 'Fasta kostnader per vecka', en: 'Fixed costs per week' }, 'card.seats': { sv: 'Platser', en: 'Seats' },
   'card.income': { sv: 'Möjlig intäkt per kväll', en: 'Possible takings per evening' }, 'card.req': { sv: 'Kräver', en: 'Requires' },
   'card.owned': { sv: 'Din', en: 'Yours' }, 'card.next': { sv: 'Nästa steg', en: 'Next step' }, 'card.hidden': { sv: 'Syns när vinbaren är din', en: 'Revealed once the wine bar is yours' },
+  // {mult} = multipeln (2–6) och {loan} = bankens lånetak: värden ur balance.ts (ORDER 384D). Prototypen visar 3,2 och 40 000 kr som exempel.
   'card.valueRule': { sv: 'Värdet = utrustning och lager + snittvinsten de sju senaste kvällarna × {mult}', en: 'Value = equipment and stock + average profit over the last seven evenings × {mult}' },
   'card.mult': { sv: 'Multipeln ({min}–{max}) följer rykte, kunskapsmognad, lagets trivsel och hållbarhet.', en: 'The multiple ({min}–{max}) follows reputation, knowledge maturity, team wellbeing and sustainability.' },
   'bank.title': { sv: 'Banken efter veckan', en: 'The bank after the week' },
@@ -83,8 +84,10 @@ window.D15_STR = {
   'about.p3': { sv: 'Proven i Måltidens hus prövar framför allt Veta och Göra. Kvällen prövar Bedöma, och varje svar i portfolion visar vilken form det byggde på.', en: 'The exams in Måltidens Hus mainly test Know and Do. The evening tests Judge, and every answer in the portfolio shows which form it built on.' },
   'about.h4': { sv: 'Referenser', en: 'References' },
   'about.r1': { sv: 'Aristoteles, Nikomachiska etiken, bok VI.', en: 'Aristotle, Nicomachean Ethics, Book VI.' },
-  'about.r2': { sv: 'Gustafsson, I.-B. m.fl. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).', en: 'Gustafsson, I.-B. et al. (2006). The Five Aspects Meal Model. Journal of Foodservice 17(2).' },
-  'about.r3': { sv: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.', en: 'Flyvbjerg, B. (2001). Making Social Science Matter. Cambridge University Press.' },
+  'about.r2': { sv: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiatavhandling, KTH.', en: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiate thesis, KTH.' },
+  'about.r3': { sv: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster’s double grip, from analysis to experience]. Doktorsavhandling, KTH.', en: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster’s double grip, from analysis to experience]. Doctoral thesis, KTH.' },
+  'about.r4': { sv: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.', en: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.' },
+  'about.r5': { sv: 'Avhandlingarna publicerades under namnet Herdenstam. ORCID: {orcid} · gusto.science/foundation', en: 'The theses were published under the name Herdenstam. ORCID: {orcid} · gusto.science/foundation' },
   // C8 kvällens prov
   'test.kicker': { sv: 'Kvällens prov', en: 'Tonight’s test' }, 'test.title': { sv: 'Recensenten har kommit', en: 'The critic has arrived' },
   'test.line': { sv: 'Hon står ensam vid ståbord A och antecknar mellan tuggorna.', en: 'She stands alone at table A, taking notes between bites.' },

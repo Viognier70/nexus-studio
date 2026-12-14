@@ -14,7 +14,7 @@
 
 import { strings } from '../../content/strings';
 import { BUSINESS_CLASSES, MEDAL_LEVELS, RENT, RISK, type BusinessClassId, type MedalRequirement } from '../../sim/balance';
-import { ALL_PAVILIONS, canChangeClassToday, classOptions, classSpec, isIntroRentWeek, meetsRequirement, requirementsFor, weeklyRentSek, weeklyTargetSek, type ClassOption } from '../../sim/economy';
+import { ALL_PAVILIONS, canChangeClassToday, classOptions, classSpec, isIntroRentWeek, meetsRequirement, requirementsFor, upgradeDepositSek, weeklyRentSek, weeklyTargetSek, type ClassOption } from '../../sim/economy';
 import { businessValue } from './businessValue';
 import { t as tt } from '../../content/nexusStrings';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
@@ -214,6 +214,10 @@ function BusinessValueBlock() {
 // ORDER 386 (Anders 2026-12-14, D15 §C3) — Bankens tre val efter veckan:
 // Sälj och ta steget (CHOOSE_CLASS till nästa om det går), Låna (visar
 // lånetaket) och Vänta en vecka (stäng utan åtgärd).
+//
+// ORDER 386 v12 (Anders 2026-12-14) — "Sälj och ta steget" är valbar bara
+// när kassan OCH värdet räcker; annars visar knappen hur mycket som saknas.
+// kravet för att ta steget: cash + businessValue(sim).totalSek >= upgradeDepositSek(next, medals).
 function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onClose: () => void }) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
@@ -221,7 +225,14 @@ function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onCl
   // Nästa klass i LADDER.playable som spelaren har krav för.
   const nextIdx = BUSINESS_CLASSES.list.findIndex((c) => c.id === current) + 1;
   const nextClass = BUSINESS_CLASSES.list[nextIdx]?.id as BusinessClassId | undefined;
-  const canStepUp = nextClass !== undefined && classOptions(sim).find((o) => o.id === nextClass)?.status === 'available';
+  const option = nextClass !== undefined ? classOptions(sim).find((o) => o.id === nextClass) : undefined;
+  const medalsMet = option?.status === 'available' || option?.status === 'cash';
+  const depositSek = nextClass ? upgradeDepositSek(nextClass, sim.medals) : 0;
+  const value = businessValue(sim).totalSek;
+  const totalResources = sim.cash + value;
+  const cashMet = depositSek === 0 || totalResources >= depositSek;
+  const canStepUp = nextClass !== undefined && medalsMet && cashMet;
+  const missing = Math.max(0, depositSek - totalResources);
   const loanCeiling = nextClass ? Math.round(weeklyRentSek(nextClass) * 20) : 0;
   const kr = (n: number) => `${Math.round(n).toLocaleString(numberLocale())} kr`;
   return (
@@ -232,6 +243,8 @@ function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onCl
           type="button"
           className="nxs-bank-choice"
           data-testid="bank-sell-step"
+          data-cash-met={cashMet}
+          data-medals-met={medalsMet}
           disabled={!canStepUp}
           onClick={() => {
             if (!canStepUp || !nextClass) return;
@@ -240,7 +253,9 @@ function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onCl
           }}
         >
           <strong>{t.sell}</strong>
-          <span className="nx-small nx-muted">{t.sellSub}</span>
+          <span className="nx-small nx-muted" data-testid="bank-sell-sub">
+            {canStepUp ? t.sellSub : missing > 0 ? t.sellMissing(kr(missing)) : (option ? optionLine(option, sim) : t.sellSub)}
+          </span>
         </button>
         <button type="button" className="nxs-bank-choice" data-testid="bank-loan">
           <strong>{t.loan}</strong>

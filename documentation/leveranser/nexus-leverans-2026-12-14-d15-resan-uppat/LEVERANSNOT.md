@@ -1,5 +1,20 @@
 # Leverans 2026-12-14 · D15 – resan uppåt
 
+## 0. Godkänd 2026-12-14 (Anders), med tre rättelser
+1. **`{mult}` och `{loan}`** är märkta i `d15Strings.js` som värden ur `balance.ts` (ORDER 384D). Prototypen visar exempeltalen 3,2 och 40 000 kr.
+2. **Målraden** räknar nu det som återstår: 60 000 − 41 300 − 18 000 ger *Kvar: 700 kr*.
+3. **Referenserna** på *Om spelets kunskapsgrund* är nu:
+   - Aristoteles;
+   - Herdenstam 2004 (licentiatavhandling, KTH);
+   - Herdenstam 2011 (*Den arbetande gommen*, doktorsavhandling, KTH);
+   - Crichton-Fock & Spence 2024 (*Journal of Wine Research* 35(2), 139–159);
+   - en rad om att avhandlingarna publicerades under namnet Herdenstam, med ORCID och gusto.science/foundation.
+
+   Gustafsson (FAMM) och Flyvbjerg är borttagna. De svenska titlarna står med engelsk översättning inom hakparentes, och ORCID är 0000-0003-3762-483X. Kontrollbilderna 03 och 08 är tagna om.
+
+Spelbara kök och konkurrenter är godkända som exempel, och Code hämtar dem ur spelets data.
+
+
 Provspelet 2026-12-11 (`PROVSPEL_2026-12-11_ORDER_384_D15.md`): del C (D15 till Design) ritad, med besluten i del A som regler, och A4 och A7 ritade eftersom ORDER 384 väntar på D15 för dem. Kärnan: spelet ska kännas som en resa uppåt, där spelaren ser vart den är på väg och vad nästa steg kostar.
 
 **Namnet:** D15 användes redan för *Lokalerna och platserna* (2026-10-12). Mappen heter därför `d15-resan-uppat`.

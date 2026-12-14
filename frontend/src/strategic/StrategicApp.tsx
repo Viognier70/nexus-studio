@@ -8,6 +8,7 @@ import { RoadMap } from './ui/RoadMap';
 import { MenuRail } from './ui/MenuRail';
 import { ByniKvall } from './ui/ByniKvall';
 import { KnowledgeFormsPanel, KnowledgeAboutPage } from './ui/KnowledgeForms';
+import { BusinessCards } from './ui/BusinessCards';
 import { strings } from '../content/strings';
 import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
@@ -161,10 +162,13 @@ function StrategicShell() {
   const [byniKvallOpen, setByniKvallOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
   const [aboutOpen2, setAboutOpen2] = useState(false);
-  // Dev-hook: __nxOpenForms(bool) för Playwright-skripten.
+  // ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten.
+  const [businessCardsOpen, setBusinessCardsOpen] = useState(false);
+  // Dev-hook: __nxOpenForms/__nxOpenAbout/__nxOpenCards för Playwright-skripten.
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __nxOpenForms?: (b: boolean) => void }).__nxOpenForms = setFormsOpen;
     (window as unknown as { __nxOpenAbout?: (b: boolean) => void }).__nxOpenAbout = setAboutOpen2;
+    (window as unknown as { __nxOpenCards?: (b: boolean) => void }).__nxOpenCards = setBusinessCardsOpen;
   }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
@@ -193,6 +197,7 @@ function StrategicShell() {
     setByniKvallOpen(false);
     setFormsOpen(false);
     setAboutOpen2(false);
+    setBusinessCardsOpen(false);
     setReviewsOpen(false);
     setHouseOpen(false);
     setBuyOpen(false);
@@ -579,6 +584,8 @@ function StrategicShell() {
       {/* ORDER 386 (Anders 2026-12-14, D15 §C7) — Kunskapsformer + Om-sidan. */}
       {formsOpen && <KnowledgeFormsPanel onOpenAbout={() => { setFormsOpen(false); setAboutOpen2(true); }} onClose={() => setFormsOpen(false)} />}
       {aboutOpen2 && <KnowledgeAboutPage onClose={() => setAboutOpen2(false)} />}
+      {/* ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten. */}
+      <BusinessCards open={businessCardsOpen} onClose={() => setBusinessCardsOpen(false)} />
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button

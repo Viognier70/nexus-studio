@@ -46,10 +46,18 @@ export function GoalRow() {
   const nextSpec = stepSpec(next);
   const depositSek = nextSpec?.businessClass ? upgradeDepositSek(nextSpec.businessClass, medals) : 0;
   const nextName = (m as Record<string, unknown>)[next] as string ?? next;
+  // ORDER 386 v12 (Anders 2026-12-14) — Kvar = cost − cash − value. Negativt
+  // belopp betyder att spelaren kan ta steget redan nu, då står "Du kan ta steget".
+  const left = depositSek - cash - value;
 
   return (
-    <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
-      {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
+    <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
+      <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
+        {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
+      </div>
+      <div className="nx nx-goal-row-left" data-testid="goal-row-left" data-done={left <= 0}>
+        {left <= 0 ? t.done : t.left(kr(left))}
+      </div>
     </div>
   );
 }

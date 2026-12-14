@@ -114,7 +114,9 @@ export function KnowledgeAboutPage({ onClose }: { onClose: () => void }) {
             <li className="nx-body">{a.r1}</li>
             <li className="nx-body">{a.r2}</li>
             <li className="nx-body">{a.r3}</li>
+            <li className="nx-body">{a.r4}</li>
           </ul>
+          <p className="nx-small nx-muted nx-about-orcid">{a.r5}</p>
         </section>
       </div>
     </div>
