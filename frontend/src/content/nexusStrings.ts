@@ -1158,6 +1158,35 @@ export const TABLE = {
       close: { sv: 'Stäng', en: 'Close' },
       hint: { sv: 'En panel i taget. Ett nytt val ersätter den öppna, och Stäng tar dig tillbaka till kvällen.', en: 'One panel at a time. A new choice replaces the open one, and Close takes you back to the evening.' }
     },
+    // ORDER 386 (Anders 2026-12-14, D15 §C2) — Kartan i tecknad form.
+    // Måltidens hus vid sjön, Kunskapsvägen (guld), Genvägen (prickad),
+    // foodtrucken, vinbaren och stjärnan bakom bergen.
+    map: {
+      title: { sv: 'Vägen mot stjärnan', en: 'The road to the star' },
+      hus: { sv: 'Måltidens hus', en: 'Måltidens Hus' },
+      star: { sv: 'Stjärnkrogen', en: 'The starred restaurant' },
+      know: { sv: 'Kunskapsvägen', en: 'The knowledge road' },
+      knowLine: { sv: 'Bronsprovet · större lån · fler val på hjulet · bättre plats', en: 'Bronze exam · bigger loan · more choices on the wheel · better pitch' },
+      shortcut: { sv: 'Genvägen', en: 'The shortcut' },
+      shortcutLine: { sv: 'Utan medalj · litet lån · hjulet avgör · sämre plats', en: 'No medal · small loan · the wheel decides · worse pitch' },
+      youHere: { sv: 'Du är här', en: 'You are here' }
+    },
+    // ORDER 386 (Anders 2026-12-14, D15 §C3 forts.) — Din verksamhet-panelen
+    // med fyra flikar: Värde och nästa steg, Laget, Platsen, Utrustningen.
+    verk: {
+      title: { sv: 'Din verksamhet', en: 'Your business' },
+      tabValue: { sv: 'Värde och nästa steg', en: 'Value and the next step' },
+      tabTeam: { sv: 'Laget', en: 'The team' },
+      tabPlace: { sv: 'Platsen', en: 'The pitch' },
+      tabEquip: { sv: 'Utrustningen', en: 'Equipment' },
+      valueHeading: { sv: 'Din verksamhet, nästa steg och det som ligger efter', en: 'Your business, the next step and what lies beyond' },
+      teamHeading: { sv: 'Laget', en: 'The team' },
+      teamLine: { sv: 'Besättningen vid luckan, och de som ringats in. Hela panelen finns under morgonens rum.', en: 'The crew at the hatch and those called in. The full panel is under the morning room.' },
+      placeHeading: { sv: 'Platsen', en: 'The pitch' },
+      placeLine: { sv: 'Spelarens plats i byn och de övriga valen. Platserna visas i Byn-panelen.', en: 'Your pitch in the village and the other choices. The pitches are shown in the Village panel.' },
+      equipHeading: { sv: 'Utrustningen', en: 'Equipment' },
+      equipLine: { sv: 'Inredning och tillägg som spelet skaffar fram när de köps.', en: 'Fittings and add-ons that appear when bought.' }
+    },
     // C3 korten (Monopol-stil per verksamhetsklass)
     card: {
       price: { sv: 'Pris', en: 'Price' },

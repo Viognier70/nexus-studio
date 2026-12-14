@@ -5,10 +5,13 @@ import { SoundDirector } from './ui/sound/SoundDirector';
 import { LevelBar } from './ui/LevelBar';
 import { GoalRow } from './ui/GoalRow';
 import { RoadMap } from './ui/RoadMap';
+import { RoadMapSvg } from './ui/RoadMapSvg';
 import { MenuRail } from './ui/MenuRail';
 import { ByniKvall } from './ui/ByniKvall';
 import { KnowledgeFormsPanel, KnowledgeAboutPage } from './ui/KnowledgeForms';
 import { BusinessCards } from './ui/BusinessCards';
+import { DinVerksamhetPanel } from './ui/DinVerksamhetPanel';
+import { WheelOfCuisine } from './business/WheelOfCuisine';
 import { strings } from '../content/strings';
 import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
@@ -162,13 +165,19 @@ function StrategicShell() {
   const [byniKvallOpen, setByniKvallOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
   const [aboutOpen2, setAboutOpen2] = useState(false);
-  // ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten.
+  // ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten (gamla panel).
   const [businessCardsOpen, setBusinessCardsOpen] = useState(false);
+  // ORDER 386 forts. — Din verksamhet-panelen med fyra flikar.
+  const [verkOpen, setVerkOpen] = useState(false);
+  // Dev-only: visa lyckohjulet direkt för skärmbild.
+  const [wheelDemo, setWheelDemo] = useState(false);
   // Dev-hook: __nxOpenForms/__nxOpenAbout/__nxOpenCards för Playwright-skripten.
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __nxOpenForms?: (b: boolean) => void }).__nxOpenForms = setFormsOpen;
     (window as unknown as { __nxOpenAbout?: (b: boolean) => void }).__nxOpenAbout = setAboutOpen2;
     (window as unknown as { __nxOpenCards?: (b: boolean) => void }).__nxOpenCards = setBusinessCardsOpen;
+    (window as unknown as { __nxOpenVerk?: (b: boolean) => void }).__nxOpenVerk = setVerkOpen;
+    (window as unknown as { __nxShowWheel?: (b: boolean) => void }).__nxShowWheel = setWheelDemo;
   }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
@@ -198,6 +207,7 @@ function StrategicShell() {
     setFormsOpen(false);
     setAboutOpen2(false);
     setBusinessCardsOpen(false);
+    setVerkOpen(false);
     setReviewsOpen(false);
     setHouseOpen(false);
     setBuyOpen(false);
@@ -487,14 +497,15 @@ function StrategicShell() {
       <ScenarioOverlay />
       {/* ORDER 280 — händelserna i högerkanten (Designs H1), med Back your knowledge. */}
       {/* ORDER 314 — Stå för ditt svar är borttagen (inga egna raketer). */}
-      {/* ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val. */}
-      <GoalRow />
+      {/* ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val.
+          ORDER 386 forts. — klick öppnar Din verksamhet på Värde-fliken. */}
+      <GoalRow onClick={openOnly(() => setVerkOpen(true))} />
       {/* ORDER 386 (Anders 2026-12-14, D15 §C1) — Menyraden, fem fasta knappar. */}
       <MenuRail
-        currentOpen={roadMapOpen ? 'karta' : houseOpen ? 'hus' : portfolioOpen ? 'verk' : byniKvallOpen ? 'byn' : null}
+        currentOpen={roadMapOpen ? 'karta' : houseOpen ? 'hus' : verkOpen ? 'verk' : byniKvallOpen ? 'byn' : portfolioOpen ? 'port' : null}
         onOpenKarta={openOnly(() => setRoadMapOpen(true))}
         onOpenHus={openOnly(() => setHouseOpen(true))}
-        onOpenVerk={openOnly(() => setPortfolioOpen(true))}
+        onOpenVerk={openOnly(() => setVerkOpen(true))}
         onOpenByn={openOnly(() => setByniKvallOpen(true))}
         onOpenPort={openOnly(() => setPortfolioOpen(true))}
       />
@@ -577,15 +588,21 @@ function StrategicShell() {
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
       {/* ORDER 360O §3 — historiken från menyn. */}
       {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
-      {/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. */}
-      <RoadMap open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
+      {/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen (gamla text-formen). */}
+      <RoadMap open={false} onClose={() => setRoadMapOpen(false)} />
+      {/* ORDER 386 (Anders 2026-12-14, D15 §C2) — Kartan i tecknad SVG-form. */}
+      <RoadMapSvg open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
       {/* ORDER 386 (Anders 2026-12-14, D15 §C6) — Byn i kväll-panelen. */}
       <ByniKvall open={byniKvallOpen} onClose={() => setByniKvallOpen(false)} />
       {/* ORDER 386 (Anders 2026-12-14, D15 §C7) — Kunskapsformer + Om-sidan. */}
       {formsOpen && <KnowledgeFormsPanel onOpenAbout={() => { setFormsOpen(false); setAboutOpen2(true); }} onClose={() => setFormsOpen(false)} />}
       {aboutOpen2 && <KnowledgeAboutPage onClose={() => setAboutOpen2(false)} />}
-      {/* ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten. */}
+      {/* ORDER 386 v12 (Anders 2026-12-14, D15 §C3) — Verksamhetskorten (gamla separata panel). */}
       <BusinessCards open={businessCardsOpen} onClose={() => setBusinessCardsOpen(false)} />
+      {/* ORDER 386 forts. (Anders 2026-12-14, D15 §C3) — Din verksamhet-panel med fyra flikar. */}
+      <DinVerksamhetPanel open={verkOpen} onClose={() => setVerkOpen(false)} />
+      {/* Dev-only: lyckohjulet som overlay för skärmbild. */}
+      {wheelDemo && <WheelOfCuisine choices={3} onDone={() => setWheelDemo(false)} />}
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button

@@ -27,14 +27,22 @@
   gap: 14px;
   text-align: center;
 }
-/* ORDER 384A §10 (Anders 2026-12-11) — tills D15 kommer listar vi köken bredvid
- * hjulet så spelaren ser fullständiga namn (etiketterna i sektorerna trunkerades
- * med … och dolde skillnader). Spelbara (v1: svensk-grill) framhävda. */
+/* ORDER 386 (Anders 2026-12-14, D15 §C4) — Lyckohjulet med symbol per fält,
+ * lista bredvid med samma struktur som Designs kontrollbild, och tre
+ * valfrihetslägen ovanför listan. */
 .nx-wheel-body { display: flex; align-items: flex-start; gap: 20px; width: 100%; justify-content: center; flex-wrap: wrap; }
-.nx-wheel-list { list-style: none; margin: 0; padding: 10px 12px; background: rgba(42,28,19,0.06); border-radius: 10px; text-align: left; max-height: 320px; overflow-y: auto; min-width: 200px; }
-.nx-wheel-list li { font-size: 13px; padding: 2px 0; opacity: 0.68; }
-.nx-wheel-list li[data-playable='true'] { opacity: 1; font-weight: 700; color: var(--w-accent, #c9a24a); }
-.nx-wheel-list li[data-landed='true'] { background: rgba(201, 162, 74, 0.2); padding-left: 6px; margin-left: -6px; border-left: 3px solid var(--w-accent, #c9a24a); }
+.nx-wheel-side { display: flex; flex-direction: column; gap: 10px; min-width: 240px; flex: 1; max-width: 320px; }
+.nx-wheel-modes { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: rgba(42,28,19,0.1); border-radius: 10px; }
+.nx-wheel-mode { font-size: 13px; padding: 4px 8px; border-radius: 4px; color: rgba(42,28,19,0.5); font-weight: 600; }
+.nx-wheel-mode[data-active='true'] { background: var(--w-accent, #c9a24a); color: var(--w-ink, #2a1c13); }
+.nx-wheel-mode-note { font-size: 11px; opacity: 0.7; margin: 0 4px; }
+.nx-wheel-list { list-style: none; margin: 0; padding: 10px 12px; background: rgba(42,28,19,0.06); border-radius: 10px; text-align: left; max-height: 300px; overflow-y: auto; }
+.nx-wheel-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 6px; opacity: 0.6; border-radius: 4px; margin-bottom: 2px; }
+.nx-wheel-list li[data-playable='true'] { opacity: 1; font-weight: 600; }
+.nx-wheel-list li[data-landed='true'] { background: rgba(201, 162, 74, 0.25); border: 1px solid var(--w-accent, #c9a24a); padding: 4px 6px; }
+.nx-wheel-list-sym { font-size: 14px; width: 18px; text-align: center; color: var(--w-accent, #c9a24a); }
+.nx-wheel-list-name { flex: 1; }
+.nx-wheel-list-soon { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(42,28,19,0.4); }
 .nx-wheel-card h2 {
   margin: 0;
   font-family: var(--w-font-heading, Georgia, serif);

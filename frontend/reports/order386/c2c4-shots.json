@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-14T16:41:56.889Z",
+  "shots": [
+    {
+      "name": "c2v2-kartan-svg",
+      "ok": true
+    },
+    {
+      "name": "c2v2-kartan-1024x600",
+      "ok": true
+    },
+    {
+      "name": "c4-lyckohjulet",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-14T16:42:36.184Z"
+}

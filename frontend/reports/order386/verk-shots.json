@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-14T16:32:33.570Z",
+  "shots": [
+    {
+      "name": "verk-01-value-tab",
+      "ok": true
+    },
+    {
+      "name": "verk-02-team-tab",
+      "ok": true
+    },
+    {
+      "name": "verk-03-opened-via-goal-row",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-14T16:33:06.781Z"
+}

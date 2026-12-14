@@ -21,7 +21,11 @@ import { businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
 import { useSimSelector } from '../simulation/SimulationProvider';
 
-export function GoalRow() {
+interface Props {
+  onClick?: () => void;
+}
+
+export function GoalRow({ onClick }: Props = {}) {
   // ORDER 384 prestanda — bara det target-raden läser.
   const phase = useSimSelector((s) => progression(s).phase);
   const cash = useSimSelector((s) => s.cash);
@@ -37,8 +41,12 @@ export function GoalRow() {
 
   if (!next || !LADDER.playable.includes(next)) {
     return (
-      <div className="nx nx-goal-row" data-testid="goal-row" data-kind="star">
-        {t.final(kr(cash), kr(value))}
+      <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
+        <ClickableRow onClick={onClick}>
+          <div className="nx nx-goal-row" data-testid="goal-row" data-kind="star">
+            {t.final(kr(cash), kr(value))}
+          </div>
+        </ClickableRow>
       </div>
     );
   }
@@ -52,12 +60,23 @@ export function GoalRow() {
 
   return (
     <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
-      <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
-        {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
-      </div>
+      <ClickableRow onClick={onClick}>
+        <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
+          {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
+        </div>
+      </ClickableRow>
       <div className="nx nx-goal-row-left" data-testid="goal-row-left" data-done={left <= 0}>
         {left <= 0 ? t.done : t.left(kr(left))}
       </div>
     </div>
+  );
+}
+
+function ClickableRow({ onClick, children }: { onClick?: () => void; children: React.ReactNode }) {
+  if (!onClick) return <>{children}</>;
+  return (
+    <button type="button" className="nx-goal-row-btn" onClick={onClick} data-testid="goal-row-btn" aria-label="Din verksamhet">
+      {children}
+    </button>
   );
 }

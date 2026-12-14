@@ -15,7 +15,37 @@ import { useLanguage } from '../../content/language';
 import { TRUCK_CUISINES, playableTruckCuisines, type TruckCuisineId } from '../../sim/balance';
 import { useSimState } from '../simulation/SimulationProvider';
 import { t as tt } from '../../content/nexusStrings';
+import { strings } from '../../content/strings';
 import './wheel.css';
+
+// ORDER 386 (Anders 2026-12-14, D15 §C4) — en enkel symbol per kök (en bokstav
+// eller glyph). Designs leverans säger "egna, enkla symboler" per kök;
+// tills riktiga SVG-ikoner levereras använder vi en första bokstav.
+const CUISINE_SYMBOL: Record<string, string> = {
+  'svensk-grill': '🔥',
+  balkan: 'ⱯⱭ',
+  'nord-afrika': '⌘',
+  mexiko: '✦',
+  brasilien: '🥩',
+  thai: '🌶',
+  smorrebrod: '✶',
+  pinchos: '🍢',
+  libanon: '◉',
+  indisk: '◉',
+  vietnam: '◇',
+  japan: '●',
+  korea: '✺',
+  grekland: '◆',
+  turkiet: '✵',
+  etiopien: '●',
+  peru: '◈',
+  karibien: '✦',
+  italien: '◎',
+  bbq: '🔥',
+  dumplings: '◉',
+  georgien: '◇',
+  norden: '◆'
+};
 
 interface Props {
   // Antal val spelaren får (1 = bara snurra, 2 = två val, 3 = fritt val).
@@ -84,16 +114,27 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
                 const x1 = Math.sin(a1) * r, y1 = -Math.cos(a1) * r;
                 const large = sliceAngle > 180 ? 1 : 0;
                 const d = `M 0 0 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
-                const fill = c.playable ? '#c9a24a' : '#3a352e';
+                // ORDER 386 (D15 §C4) — spelbara i brun-accent, icke-spelbara gråbeige.
+                const isLanded = !spinning && landedId === c.id;
+                const fill = isLanded ? '#a84a2a' : c.playable ? '#c9a24a' : '#b8a888';
                 const stroke = '#1e1915';
+                // Position för symbol (ytterst) och namn (längs radien)
                 const labelAngle = i * sliceAngle;
-                const lx = Math.sin((labelAngle) * Math.PI / 180) * (r * 0.65);
-                const ly = -Math.cos((labelAngle) * Math.PI / 180) * (r * 0.65);
+                const symRad = r * 0.82, textRad = r * 0.52;
+                const symX = Math.sin(labelAngle * Math.PI / 180) * symRad;
+                const symY = -Math.cos(labelAngle * Math.PI / 180) * symRad;
+                const txX = Math.sin(labelAngle * Math.PI / 180) * textRad;
+                const txY = -Math.cos(labelAngle * Math.PI / 180) * textRad;
+                // Vänd texten så den aldrig står upp och ned: över 180° vänd 180.
+                const flip = labelAngle > 90 && labelAngle < 270 ? 180 : 0;
                 return (
-                  <g key={c.id} data-testid={`wheel-slice-${c.id}`} data-playable={c.playable}>
+                  <g key={c.id} data-testid={`wheel-slice-${c.id}`} data-playable={c.playable} data-landed={isLanded || undefined}>
                     <path d={d} fill={fill} stroke={stroke} strokeWidth={0.4} />
-                    <text x={lx} y={ly} fontSize={4.2} textAnchor="middle" fill={c.playable ? '#1a120a' : '#8a7f6e'} transform={`rotate(${labelAngle} ${lx} ${ly})`}>
-                      {c.name[lang].length > 14 ? c.name[lang].slice(0, 12) + '…' : c.name[lang]}
+                    <text x={symX} y={symY} fontSize={6} textAnchor="middle" dominantBaseline="middle" fill={c.playable ? '#1a120a' : '#5a4a2a'}>
+                      {CUISINE_SYMBOL[c.id] ?? '◦'}
+                    </text>
+                    <text x={txX} y={txY} fontSize={3.5} textAnchor="middle" dominantBaseline="middle" fill={isLanded ? '#fdf7e9' : c.playable ? '#1a120a' : '#5a4a2a'} transform={`rotate(${labelAngle + flip} ${txX} ${txY})`}>
+                      {c.name[lang].length > 10 ? c.name[lang].slice(0, 9) + '…' : c.name[lang]}
                     </text>
                   </g>
                 );
@@ -101,19 +142,31 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
               <circle cx="0" cy="0" r="10" fill="#1e1915" stroke="#c9a24a" strokeWidth={0.6} />
             </svg>
           </div>
-          {/* ORDER 384A §10 (Anders 2026-12-11) — fulltextlista bredvid tills D15 kommer. */}
-          <ul className="nx-wheel-list" data-testid="wheel-list" aria-label={tt(lang, 'wheel.listLabel')}>
-            {list.map((c) => (
-              <li
-                key={c.id}
-                data-testid={`wheel-list-${c.id}`}
-                data-playable={c.playable}
-                data-landed={!spinning && landedId === c.id}
-              >
-                {c.name[lang]}
-              </li>
-            ))}
-          </ul>
+          {/* ORDER 386 (Anders 2026-12-14, D15 §C4) — lista bredvid med
+              tre valfrihetslägen ovanför. Ikonerna till vänster, valda köket
+              med ring, icke-spelbara märkta "kommer". */}
+          <div className="nx-wheel-side" data-testid="wheel-side">
+            <div className="nx-wheel-modes" role="group" aria-label={strings.d15.wheel.modeNote}>
+              <span className="nx-wheel-mode" data-active={choices === 1}>{strings.d15.wheel.modeDecide}</span>
+              <span className="nx-wheel-mode" data-active={choices === 2}>{strings.d15.wheel.modeTwo}</span>
+              <span className="nx-wheel-mode" data-active={choices >= 3}>{strings.d15.wheel.modeFree}</span>
+            </div>
+            <p className="nx-small nx-wheel-mode-note">{strings.d15.wheel.modeNote}</p>
+            <ul className="nx-wheel-list" data-testid="wheel-list" aria-label={tt(lang, 'wheel.listLabel')}>
+              {list.map((c) => (
+                <li
+                  key={c.id}
+                  data-testid={`wheel-list-${c.id}`}
+                  data-playable={c.playable}
+                  data-landed={!spinning && landedId === c.id}
+                >
+                  <span className="nx-wheel-list-sym" aria-hidden>{CUISINE_SYMBOL[c.id] ?? '◦'}</span>
+                  <span className="nx-wheel-list-name">{c.name[lang]}</span>
+                  {!c.playable && <span className="nx-wheel-list-soon">{strings.d15.wheel.soon}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         {!spinning && landedId && (
           <div className="nx-wheel-result" data-testid="wheel-result" data-cuisine={landedId}>
