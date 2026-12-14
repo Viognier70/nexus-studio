@@ -3,6 +3,9 @@ import { useBusiness } from './business/BusinessContext';
 import { ServiceCamera } from './camera/ServiceCamera';
 import { SoundDirector } from './ui/sound/SoundDirector';
 import { LevelBar } from './ui/LevelBar';
+import { GoalRow } from './ui/GoalRow';
+import { RoadMap } from './ui/RoadMap';
+import { strings } from '../content/strings';
 import { VillageNotice } from './ui/VillageNotice';
 import { QueuePanel } from './ui/service/QueuePanel';
 import { ServiceTabs } from './ui/service/ServiceTabs';
@@ -149,6 +152,8 @@ function StrategicShell() {
   const [historyOpen, setHistoryOpen] = useState(false);
   // ORDER 360Q — byn minns från menyn.
   const [villageMemoryOpen, setVillageMemoryOpen] = useState(false);
+  // ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen.
+  const [roadMapOpen, setRoadMapOpen] = useState(false);
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
   const [houseOpen, setHouseOpen] = useState(false);
@@ -172,6 +177,7 @@ function StrategicShell() {
     setMenuPickerOpen(false);
     setHistoryOpen(false);
     setVillageMemoryOpen(false);
+    setRoadMapOpen(false);
     setReviewsOpen(false);
     setHouseOpen(false);
     setBuyOpen(false);
@@ -461,6 +467,8 @@ function StrategicShell() {
       <ScenarioOverlay />
       {/* ORDER 280 — händelserna i högerkanten (Designs H1), med Back your knowledge. */}
       {/* ORDER 314 — Stå för ditt svar är borttagen (inga egna raketer). */}
+      {/* ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val. */}
+      <GoalRow />
       <DayActionBar
         onOpenHouse={openOnly(() => setHouseOpen(true))}
         onOpenBank={openOnly(() => setBankOpen(true))}
@@ -540,6 +548,20 @@ function StrategicShell() {
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
       {/* ORDER 360O §3 — historiken från menyn. */}
       {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
+      {/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. */}
+      <RoadMap open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
+      {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
+      {!roadMapOpen && (
+        <button
+          type="button"
+          className="nx nx-roadmap-btn"
+          data-testid="road-map-button"
+          onClick={openOnly(() => setRoadMapOpen(true))}
+          aria-label={strings.d14a.map.title}
+        >
+          {strings.d14a.map.title}
+        </button>
+      )}
       {/* ORDER 360Q — byn minns från menyn. */}
       {villageMemoryOpen && <VillageMemoryScreen onClose={() => setVillageMemoryOpen(false)} />}
       {/* ORDER 360S — lokaltidningen (inkorgen med recensioner). */}

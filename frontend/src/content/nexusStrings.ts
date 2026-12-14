@@ -1055,6 +1055,86 @@ export const TABLE = {
     namePlaceholder: { sv: 'Verksamhetens namn', en: 'Name of the business' },
     endContinue: { sv: 'Fortsätt', en: 'Continue' }
   },
+  // ORDER 385 (Anders 2026-12-14, D14a) — startsida, morgonen och kartan över vägen.
+  // Alla belopp fyller spelet ur balance.ts/businessValue; {cost}, {have}, {value},
+  // {loss}, {medals} får aldrig synas som platshållare för spelaren.
+  d14a: {
+    start: {
+      kicker: { sv: 'Grythyttan · en säsong', en: 'Grythyttan · one season' },
+      enter: { sv: 'Börja säsongen', en: 'Start the season' },
+      continueLabel: { sv: 'Fortsätt', en: 'Continue' },
+      about: { sv: 'Om spelets kunskapsgrund', en: 'About the knowledge behind the game' },
+      draft: { sv: 'Utkast · texten väntar på godkännande', en: 'Draft · the text awaits approval' },
+      modesHeading: { sv: 'Spellägen', en: 'Game modes' },
+      modeByn: { sv: 'Spela mot byn', en: 'Play against the village' },
+      modeKampanj: { sv: 'Kampanj', en: 'Campaign' },
+      modeOnline: { sv: 'Online', en: 'Online' },
+      modeOpen: { sv: 'Öppet', en: 'Open' },
+      modeSoon: { sv: 'Kommer', en: 'Coming' }
+    },
+    forms: {
+      heading: { sv: 'Vad spelet är', en: 'What the game is' },
+      intro: { sv: 'Tre sätt att kunna, som en krögare behöver varje kväll:', en: 'Three ways of knowing that a restaurateur needs every evening:' },
+      vetaLine: { sv: 'Vilket vin passar, och varför.', en: 'Which wine fits, and why.' },
+      goraLine: { sv: 'Att öppna flaskan rätt när gästen tittar.', en: 'Opening the bottle properly while the guest watches.' },
+      bedomaLine: { sv: 'Vad du gör när gästen vill något annat.', en: 'What you do when the guest wants something else.' }
+    },
+    // Morgonen: målraden ovanför dagens val. Belopp fylls från sim/economy.ts
+    // (upgradeDepositSek, weeklyTargetSek, sim.cash) och businessValue(state).
+    goal: {
+      row: {
+        sv: (next: string, cost: string, have: string, value: string) =>
+          `Nästa: ${next} · ${cost} kr · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
+        en: (next: string, cost: string, have: string, value: string) =>
+          `Next: ${next} · SEK ${cost} · you have SEK ${have} · your business is worth SEK ${value}`
+      },
+      // Samma rad utan {cost}-värde när spelaren är på stjärnans sista steg.
+      final: {
+        sv: (have: string, value: string) => `Du är vid stjärnan · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
+        en: (have: string, value: string) => `You are at the star · you have SEK ${have} · your business is worth SEK ${value}`
+      }
+    },
+    // Kartan över vägen: nycklar för Kunskapsvägen (med medalj) och Genvägen
+    // (utan). Reglerna ligger i progressionRules.ts.
+    map: {
+      title: { sv: 'Vägen mot stjärnan', en: 'The road to the star' },
+      sub: { sv: 'Det du kan nu syns fullt ut. Nästa steg står i skuggan med sitt krav. Längre fram vet ingen än.', en: 'What you can do now is shown in full. The next step stands in shadow with its requirement. Beyond that, nobody knows yet.' },
+      knowledge: { sv: 'Kunskapsvägen', en: 'The knowledge road' },
+      knowledgeLine: { sv: 'Klara bronsprovet: större lån, fler val på hjulet och en bättre plats.', en: 'Pass the bronze exam: a bigger loan, more choices on the wheel and a better pitch.' },
+      shortcut: { sv: 'Genvägen', en: 'The shortcut' },
+      shortcutLine: { sv: 'Starta utan medalj: ett litet lån, hjulet avgör köket och platsen blir sämre.', en: 'Start without a medal: a small loan, the wheel decides the cuisine and the pitch is worse.' },
+      here: { sv: 'Du är här', en: 'You are here' },
+      truck: { sv: 'Foodtruck', en: 'Food truck' },
+      vinbar: { sv: 'Vinbar', en: 'Wine bar' },
+      bistro: { sv: 'Bistro', en: 'Bistro' },
+      unknown: { sv: '?', en: '?' },
+      unknownLine: { sv: 'Okänt än', en: 'Unknown yet' },
+      yours: { sv: 'Din verksamhet', en: 'Your business' },
+      nextStep: { sv: 'Nästa steg', en: 'Next step' },
+      close: { sv: 'Tillbaka till dagens val', en: 'Back to today\'s choices' },
+      toolsHeading: { sv: 'Längs vägen', en: 'Along the way' },
+      // "Kräver {medals} och {cost} kr" — sim fyller båda; vid saknad data står strängen "snart"
+      req: {
+        sv: (medals: string, cost: string) => `Kräver ${medals} och ${cost} kr`,
+        en: (medals: string, cost: string) => `Requires ${medals} and SEK ${cost}`
+      },
+      starTarget: { sv: 'Stjärnan', en: 'The star' }
+    },
+    // Morgonen: strängar för "Före provet"-läget (A1).
+    beforeExam: {
+      title: { sv: 'Före inträdesprovet', en: 'Before the entrance exam' },
+      line: { sv: 'Du har ingen verksamhet än. Öva i Måltidens hus, gör inträdesprovet, eller ta genvägen och starta utan medalj.', en: 'You have no business yet. Practise in Måltidens Hus, sit the entrance exam, or take the shortcut and start without a medal.' },
+      bankBefore: { sv: 'Banken lånar ut när du har klarat inträdesprovet. Utan medalj blir lånet mindre.', en: 'The bank lends once you have passed the entrance exam. Without a medal the loan is smaller.' }
+    },
+    // Morgonen: förlustkväll.
+    loss: {
+      line: {
+        sv: (loss: string) => `Gårdagen gick med förlust: ${loss} kr`,
+        en: (loss: string) => `Yesterday ran at a loss: SEK ${loss}`
+      },
+      body: { sv: 'Du kan skala ner kvällen för att hålla kostnaderna nere medan du hämtar dig.', en: 'You can scale down tonight to keep costs down while you recover.' }
+    }
+  },
   day: {
     // ORDER 043 v3 §2 — day-period player-facing text. Cycle-1 scope:
     // morning + afternoon are the two picker phases; lunch/dinner/

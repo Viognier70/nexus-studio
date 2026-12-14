@@ -79,6 +79,87 @@
 
 /* Rubriken på en skärm */
 .nxs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(24 * var(--nx-u)); padding-bottom: calc(24 * var(--nx-u)); border-bottom: 1px solid var(--nx-rule); }
+
+/* ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val.
+ * "Nästa: Vinbar · 60 000 kr · du har 15 000 kr · värdet 15 000 kr". Står i
+ * mitten överst, över allt annat; bakgrunden en tunn tonad band så raden
+ * läses mot vilken scen som helst. Döljs med display:none när GoalRow
+ * returnerar null (före provet). */
+.nx-goal-row {
+  position: fixed;
+  top: max(90px, calc(130 * var(--nx-u)));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  padding: calc(8 * var(--nx-u)) calc(18 * var(--nx-u));
+  background: rgba(20, 13, 9, 0.85);
+  color: var(--nx-paper, #f3e9d6);
+  border: 1px solid var(--nx-accent, #c9a24a);
+  border-radius: 999px;
+  font-size: max(11px, calc(16 * var(--nx-u)));
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.nx-goal-row[data-kind='star'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }
+
+/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. Centrerad panel. */
+.nx-roadmap-backdrop {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 13, 9, 0.72); pointer-events: auto; padding: 16px; box-sizing: border-box;
+}
+.nx-roadmap-panel {
+  background: var(--w-walnut-900, #241f1d); color: var(--nx-ink, #ebe9e8);
+  width: min(900px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box;
+  padding: calc(28 * var(--nx-u)) calc(40 * var(--nx-u));
+  border-top: calc(8 * var(--nx-u)) solid var(--nx-accent, #e8b93a);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.nx-roadmap-head { margin-bottom: calc(20 * var(--nx-u)); }
+.nx-roadmap-routes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(16 * var(--nx-u));
+  margin-bottom: calc(24 * var(--nx-u)); padding: calc(16 * var(--nx-u)); background: rgba(232, 185, 58, 0.05); border-radius: 6px;
+}
+@media (max-width: 760px) { .nx-roadmap-routes { grid-template-columns: 1fr; } }
+.nx-roadmap-route[data-route='knowledge'] { border-left: 3px solid var(--nx-accent, #e8b93a); padding-left: calc(12 * var(--nx-u)); }
+.nx-roadmap-route[data-route='shortcut'] { border-left: 3px dashed rgba(232, 185, 58, 0.5); padding-left: calc(12 * var(--nx-u)); }
+.nx-roadmap-steps {
+  list-style: none; margin: 0 0 calc(24 * var(--nx-u)); padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(8 * var(--nx-u)); position: relative;
+}
+@media (max-width: 1100px) { .nx-roadmap-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .nx-roadmap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nx-roadmap-steps li { position: relative; display: grid; justify-items: center; text-align: center; gap: calc(4 * var(--nx-u)); font-size: max(11px, calc(14 * var(--nx-u))); }
+.nx-roadmap-dot {
+  width: calc(32 * var(--nx-u)); height: calc(32 * var(--nx-u)); min-width: 28px; min-height: 28px;
+  border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+  background: #241f1d; border: 2px solid rgba(232, 185, 58, 0.3); color: #ebe9e8;
+  font-size: max(14px, calc(18 * var(--nx-u)));
+}
+.nx-roadmap-steps li[data-state='done'] .nx-roadmap-dot { background: var(--nx-accent, #e8b93a); border-color: var(--nx-accent, #e8b93a); color: #241f1d; }
+.nx-roadmap-steps li[data-state='here'] .nx-roadmap-dot { background: #fffaf0; border-color: var(--nx-accent, #e8b93a); color: #241f1d; box-shadow: 0 0 0 4px rgba(232, 185, 58, 0.25), 0 0 16px rgba(255, 213, 143, 0.8); }
+.nx-roadmap-steps li[data-state='next'] .nx-roadmap-dot { border: 3px solid var(--nx-accent, #e8b93a); }
+.nx-roadmap-steps li[data-state='later'] .nx-roadmap-dot { border-style: dashed; background: transparent; }
+.nx-roadmap-steps li[data-state='later'] { opacity: 0.5; }
+.nx-roadmap-steps li[data-state='star'] .nx-roadmap-dot { background: linear-gradient(135deg, #e8b93a, #fff4c4); border-color: #e8b93a; color: #241f1d; font-size: max(18px, calc(26 * var(--nx-u))); }
+.nx-roadmap-tag { font-size: max(10px, calc(12 * var(--nx-u))); opacity: 0.8; margin-top: 2px; }
+.nx-roadmap-foot { display: flex; justify-content: flex-end; margin-top: calc(16 * var(--nx-u)); }
+/* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service. */
+.nx-roadmap-btn {
+  position: fixed; top: max(80px, calc(90 * var(--nx-u))); left: calc(16 * var(--nx-u));
+  z-index: 44; padding: calc(6 * var(--nx-u)) calc(14 * var(--nx-u));
+  background: var(--w-hud, rgba(20, 13, 9, 0.85)); color: var(--w-cream, #f3e9d6);
+  border: var(--w-hud-border, 1px solid rgba(201, 162, 74, 0.5)); border-radius: 999px;
+  font-size: max(11px, calc(16 * var(--nx-u))); cursor: pointer;
+  box-shadow: var(--w-shadow-hud, 0 2px 6px rgba(0,0,0,0.3));
+}
+.nx-roadmap-btn:hover { border-color: var(--nx-accent, #e8b93a); color: var(--nx-accent, #e8b93a); }
+body:has(.nx-stake) .nx-roadmap-btn { display: none; }
 .nxs-head .nx-label { margin-bottom: calc(10 * var(--nx-u)); }
 .nxs-foot {
   display: flex; justify-content: space-between; align-items: center; gap: calc(24 * var(--nx-u)); flex-wrap: wrap;

@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-14T10:49:11.142Z",
+  "shots": [
+    {
+      "name": "01-goal-row-foodtruck",
+      "ok": true
+    },
+    {
+      "name": "02-road-map",
+      "ok": true
+    },
+    {
+      "name": "03-start-page",
+      "ok": false
+    }
+  ],
+  "finishedAt": "2026-12-14T10:49:59.531Z"
+}

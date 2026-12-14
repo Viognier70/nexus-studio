@@ -1,0 +1,55 @@
+// ORDER 385 (Anders 2026-12-14, D14a §4 + A2) — målraden ovanför dagens val.
+//
+// Visar "Nästa: {next} · {cost} kr · du har {have} kr · värdet på din
+// verksamhet är {value} kr" så spelaren ser både nästa steg, sin kassa och
+// hela verksamhetens värde i en blick. Alla belopp läses ur simuleringen:
+//   next  — nextStep(ladder) ger föredra steg; namnet ur strings.d14a.map.*
+//   cost  — upgradeDepositSek(next) för uppgraderingen
+//   have  — sim.cash
+//   value — businessValue(state).totalSek (ORDER 384D A2)
+//
+// Gömd före första verksamheten (progression.phase === 'beforeExam') eftersom
+// det då inte finns något värde att visa. {cost} som platshållare får aldrig
+// synas: saknas nästa steg eller insatsen visas "Du är vid stjärnan"-raden.
+
+import { strings } from '../../content/strings';
+import { numberLocale } from '../../content/language';
+import { upgradeDepositSek } from '../../sim/economy';
+import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
+import { LADDER } from '../../sim/balance';
+import { businessValue } from '../economy/businessValue';
+import { progression } from '../business/progressionRules';
+import { useSimSelector } from '../simulation/SimulationProvider';
+
+export function GoalRow() {
+  // ORDER 384 prestanda — bara det target-raden läser.
+  const phase = useSimSelector((s) => progression(s).phase);
+  const cash = useSimSelector((s) => s.cash);
+  const value = useSimSelector((s) => businessValue(s).totalSek);
+  const currentStep = useSimSelector((s) => ladderStep(s));
+  const medals = useSimSelector((s) => s.medals);
+
+  if (phase === 'beforeExam') return null;
+  const t = strings.d14a.goal;
+  const m = strings.d14a.map;
+  const kr = (n: number) => Math.round(n).toLocaleString(numberLocale());
+  const next = nextStep(currentStep);
+
+  if (!next || !LADDER.playable.includes(next)) {
+    return (
+      <div className="nx nx-goal-row" data-testid="goal-row" data-kind="star">
+        {t.final(kr(cash), kr(value))}
+      </div>
+    );
+  }
+
+  const nextSpec = stepSpec(next);
+  const depositSek = nextSpec?.businessClass ? upgradeDepositSek(nextSpec.businessClass, medals) : 0;
+  const nextName = (m as Record<string, unknown>)[next] as string ?? next;
+
+  return (
+    <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
+      {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
+    </div>
+  );
+}

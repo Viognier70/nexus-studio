@@ -1,0 +1,18 @@
+import { setTimeout as delay } from 'node:timers/promises';
+import { resolve } from 'node:path';
+const { chromium } = await import('playwright');
+const browser = await chromium.launch({ headless: false, args: ['--enable-webgl','--use-gl=angle','--window-size=1440,900'] }).catch(() => chromium.launch({ headless: false, channel: 'chrome' }));
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await ctx.addInitScript(() => { try { localStorage.setItem('nexus.lang', 'sv'); localStorage.removeItem('nexus.openingSeen'); } catch { } });
+const page = await ctx.newPage();
+await page.goto('http://localhost:5180/#playtest=1&business=foodtruck');
+await delay(2500);
+await page.evaluate(() => { const w = window; if (w.__nxSetBusinessName) w.__nxSetBusinessName('Grillstugan'); });
+await delay(1000);
+const goalRowVisible = await page.getByTestId('goal-row').isVisible().catch(() => false);
+const goalRowText = goalRowVisible ? await page.getByTestId('goal-row').textContent().catch(() => '') : '';
+console.log('goal-row visible:', goalRowVisible);
+console.log('goal-row text:', goalRowText);
+await page.screenshot({ path: 'reports/order385/01-goal-row-foodtruck.png', timeout: 15000 }).catch((e) => console.error('shot fail:', e.message));
+console.log('done');
+await browser.close();
