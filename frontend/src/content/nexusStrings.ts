@@ -202,7 +202,7 @@ export const STRINGS = {
   'plan.open': { sv: 'Öppna för kvällen', en: 'Open for the evening' },
 
   // ── Newspaper ────────────────────────────────────────────────
-  'paper.name': { sv: 'Lokaltidningen i Grythyttan', en: 'The Grythyttan Local' },
+  'paper.name': { sv: 'Grythyttans Dagblad', en: 'Grythyttan Daily' },
   'paper.date': { sv: 'Söndag 5 oktober · vecka 40', en: 'Sunday 5 October · week 40' },
   'paper.review': { sv: 'Recension', en: 'Review' },
   'paper.market': { sv: 'Marknaden', en: 'The market' },
@@ -840,7 +840,7 @@ export const TABLE = {
   newspaper: {
     // ORDER 285 — bildtexten till tidningens foto (spelets egen rendering).
     photoCaption: { sv: 'Vår krog, fotograferad på söndagsmorgonen.', en: 'Our place, photographed on Sunday morning.' },
-    masthead: { sv: 'Lokaltidningen i Grythyttan', en: 'The Grythyttan Local' },
+    masthead: { sv: 'Grythyttans Dagblad', en: 'Grythyttan Daily' },
     subhead: { sv: (week: number) => `Söndag · vecka ${week}`, en: (week: number) => `Sunday · week ${week}` },
     open: { sv: 'Söndagsnumret', en: 'The Sunday Edition' },
     close: { sv: 'Lägg ifrån dig tidningen', en: 'Put the paper down' },
@@ -1334,7 +1334,7 @@ export const TABLE = {
       ideas: { sv: 'Förslag', en: 'Ideas' },
       sign: { sv: 'Så här ser skylten ut', en: 'This is how the sign looks' },
       ok: { sv: 'Det blir namnet', en: 'That\'s the name' },
-      note: { sv: 'Namnet står på skylten, i Byn i kväll och i lokaltidningen.', en: 'The name appears on the sign, in The village tonight and in the local paper.' }
+      note: { sv: 'Namnet står på skylten, i Byn i kväll och i Grythyttans Dagblad.', en: 'The name appears on the sign, in The village tonight and in Grythyttan Daily.' }
     },
     prep: {
       title: { sv: 'Förbered kvällen', en: 'Prepare the evening' },
@@ -1979,10 +1979,10 @@ export const TABLE = {
     // ORDER 360S — lokaltidningen (inkorgen): gamla recensioner samlas, spelaren
     // öppnar själv; knappen "lyser" tills inkorgen öppnas.
     reviews: {
-      kicker: { sv: 'Lokaltidningen', en: 'The local paper' },
+      kicker: { sv: 'Dagbladet', en: 'The Daily' },
       heading: { sv: 'Vad byn säger', en: 'What the village is saying' },
-      menuItem: { sv: 'Lokaltidningen', en: 'The local paper' },
-      buttonLabel: { sv: 'Öppna lokaltidningen', en: 'Open the local paper' },
+      menuItem: { sv: 'Dagbladet', en: 'The Daily' },
+      buttonLabel: { sv: 'Öppna Dagbladet', en: 'Open The Daily' },
       newBadge: {
         sv: (n: number) => n === 1 ? 'Nytt' : `${n} nya`,
         en: (n: number) => n === 1 ? 'New' : `${n} new`

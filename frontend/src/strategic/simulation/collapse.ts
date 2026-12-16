@@ -41,6 +41,7 @@ import { dayEnd, dayEndHeadroom, recordEvening } from '../../sim/economy';
 import { COLLAPSE } from '../../sim/balance';
 import { collapseRiskFactor } from '../../sim/knowledgeInService';
 import { onServiceClose } from '../../sim/serviceEvents';
+import { calendarFor } from '../../sim/calendar';
 import type {
   ConsequenceEvent,
   EventStreamEntry,
@@ -315,6 +316,19 @@ export function fireCollapse(draft: SimulationState, closeBills?: (d: Simulation
   const truck = Boolean(draft.lastWaste && draft.lastWaste.dayNumber === draft.day.dayNumber && draft.lastWaste.fractions);
   draft.day = { ...draft.day, transfer: eveningTransfer(draft), eveningStep: truck ? 'waste' : 'transfer' };
   draft.economy = { ...draft.economy, eveningResults: [...(draft.economy.eveningResults ?? []), { dayNumber: draft.day.dayNumber, resultSek: draft.day.transfer!.resultSek }].slice(-EVENING_ECONOMY.forecastEvenings) };
+  // ORDER 391 beslut 2 — per-kväll-historik (även vid kollaps).
+  {
+    const seated = draft.day.seatedTonight ?? 0;
+    const walked = draft.day.walkedCount ?? 0;
+    const weekday = calendarFor(draft.day.dayNumber).weekday;
+    draft.economy = {
+      ...draft.economy,
+      eveningHistory: [
+        ...(draft.economy.eveningHistory ?? []),
+        { dayNumber: draft.day.dayNumber, weekday, demanded: seated + walked, served: seated, walked }
+      ].slice(-28)
+    };
+  }
   // ORDER 291 — nivåerna efter överföringen (samma resultat).
   draft.sustainabilityLevels = {
     dayNumber: draft.day.dayNumber,

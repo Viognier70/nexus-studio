@@ -2951,6 +2951,21 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       else planFika(next);
       next.day = { ...next.day, transfer: eveningTransfer(next), eveningStep: next.lastWaste && next.lastWaste.dayNumber === next.day.dayNumber && next.lastWaste.fractions ? 'waste' : 'transfer' };
       next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), { dayNumber: day.dayNumber, resultSek: next.day.transfer!.resultSek }].slice(-EVENING_ECONOMY.forecastEvenings) };
+      // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
+      // "samma dag förra veckan"-raden i förberedelsen. seatedTonight = servade,
+      // walkedCount = gäster som blev utan. demanded = served + walked.
+      {
+        const seated = next.day.seatedTonight ?? 0;
+        const walked = next.day.walkedCount ?? 0;
+        const weekday = calendarFor(day.dayNumber).weekday;
+        next.economy = {
+          ...next.economy,
+          eveningHistory: [
+            ...(next.economy.eveningHistory ?? []),
+            { dayNumber: day.dayNumber, weekday, demanded: seated + walked, served: seated, walked }
+          ].slice(-28) // håll 4 veckor tillbaka
+        };
+      }
       if (next.eveningAccount?.metrics) {
         next.eveningAccount = {
           ...next.eveningAccount,

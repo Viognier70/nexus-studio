@@ -1,19 +1,21 @@
 // ORDER 387 (Anders 2026-12-14, D14b §4) — Förbered kvällen (fem flikar).
 // Layouten ordagrant från Designs prototyp (isPrep-grenen, rad 148–273).
 // Lagret, Inköp, Priset, Meny och satsningar, Platsen. Vänster spalt alltid
-// synlig: Kassan, kvällens kostnad, portioner, väntade gäster. Längst ned
-// Öppna för kvällen med luckans tid.
+// synlig: Kassan, kvällens kostnad, portioner, samma-dag-förra-veckan.
+// Längst ned Öppna för kvällen med luckans tid.
 //
-// Väntade gäster i kväll beräknas ur sim-efterfrågan (dailyGuestCap) ±20 %.
-// Konkurrenterna och övriga värden kommer ur spelets data och balance.ts.
+// ORDER 391 beslut 2 (Anders 2026-12-16) — "Väntade gäster i kväll 55-70" är
+// borttagen (BESLUT_SPELET_VARNAR_INTE). I stället: fakta från förra veckans
+// samma veckodag (seated + walked), ur eveningHistory. Första veckan saknar
+// jämförelse → raden visar "—" och blir meningsfull först vecka 2.
 
 import { useState } from 'react';
 import { useLanguage } from '../../content/language';
 import { strings } from '../../content/strings';
 import { useSimState } from '../simulation/SimulationProvider';
-import { dailyGuestCap } from '../../sim/economy';
 import { truckWeatherForecast } from '../../sim/truckLife';
 import { FOODTRUCK, ITEM_BATCH } from '../../sim/balance';
+import { calendarFor } from '../../sim/calendar';
 import './forbered.css';
 
 type TabKey = 'lager' | 'inkop' | 'pris' | 'meny' | 'plats';
@@ -34,12 +36,18 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
 
   const n = (x: number) => Math.round(x).toLocaleString(sv ? 'sv-SE' : 'en-GB').replace(/,/g, ' ');
 
-  // Väntade gäster = sim-efterfrågan ±20%.
-  const cap = dailyGuestCap(sim);
-  const capN = isFinite(cap) && cap > 0 ? cap : 55; // fallback: första kvällen innan tillstånd finns
-  const expectedLo = Math.round(capN * 0.8);
-  const expectedHi = Math.round(capN * 1.2);
-  const expectedRange = `${expectedLo}–${expectedHi}`;
+  // ORDER 391 beslut 2 — samma dag förra veckan (fakta, inte prognos).
+  // Letar i eveningHistory efter senaste kväll på samma veckodag.
+  const todayWeekday = calendarFor(sim.day.dayNumber).weekday;
+  const lastWeekSameDay = (sim.economy.eveningHistory ?? [])
+    .filter((e) => e.weekday === todayWeekday && e.dayNumber < sim.day.dayNumber)
+    .sort((a, b) => b.dayNumber - a.dayNumber)[0];
+  const sameDayLabel = sv ? 'Samma dag förra veckan' : 'Same day last week';
+  const sameDayValue = lastWeekSameDay
+    ? (sv
+        ? `${lastWeekSameDay.demanded} ville äta · ${lastWeekSameDay.walked} blev utan`
+        : `${lastWeekSameDay.demanded} wanted to eat · ${lastWeekSameDay.walked} turned away`)
+    : (sv ? '—' : '—');
 
   // Konkurrenter: andra foodtruck-aktörer från spelets data.
   // Grillvagnen är den kanoniska konkurrenten (byns NPC). En andra platshållare "Stuga 7".
@@ -180,8 +188,8 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
               <span className="nx-prep-sum-v">{d14b.prep.portionsN(portions)}</span>
             </div>
             <div className="nx-prep-sum-row">
-              <span className="nx-prep-sum-k">{d14b.prep.expected}</span>
-              <span className="nx-prep-sum-v">{expectedRange}</span>
+              <span className="nx-prep-sum-k">{sameDayLabel}</span>
+              <span className="nx-prep-sum-v" data-testid="prep-samedayhistory">{sameDayValue}</span>
             </div>
             {/* ORDER 389F.2 — väderprognosen för kvällen (stämmer 7/10). */}
             <div className="nx-prep-sum-row" data-testid="prep-forecast">

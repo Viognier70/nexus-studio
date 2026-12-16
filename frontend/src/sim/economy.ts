@@ -241,6 +241,10 @@ export interface EconomyState {
   // ORDER 290 — kvällarnas resultat över veckorna, till prognosen
   // (strategic/simulation/eveningEconomy.ts forecastWeeks).
   eveningResults?: { dayNumber: number; resultSek: number }[];
+  // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
+  // "samma dag förra veckan"-raden i förberedelsen. Ersätter prognosen
+  // (BESLUT_SPELET_VARNAR_INTE): spelet visar fakta, inte en uppskattning.
+  eveningHistory?: { dayNumber: number; weekday: string; demanded: number; served: number; walked: number }[];
   consecutiveNegativeDayEnds: number;
   downgradePending: boolean;
   lastSettlement: SettlementRecord | null;
