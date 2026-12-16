@@ -202,13 +202,16 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     }
     return x;
   });
-  // ORDER 389F k2.4 — svinn mäts som portioner KVAR vid stängning
-  // (startPortions - sålt). Det är en övre gräns per dag; shelfEvenings=2
-  // gör att en del kan återanvändas nästa kväll, men för harness-syftet
-  // är det ett ärligt mått på "för-mycket-inköpt". Fristående-sim-körning
-  // utan state carry.
+  // ORDER 389F k4 §1b (Anders 2026-12-16) — svinn mäts som settleTruckWaste
+  // faktiskt slängde (lastTruckWaste.wastedPortions), inklusive bröd som gick
+  // ut över natten (shelf 1). Tidigare mätte vi leftover-at-close, som efter
+  // ingrediens-uppdelningen blev missvisande (bröd hade redan gått till
+  // sopkärlet, kvar räknades som carry men i fristående-sim-körningen fanns
+  // ingen nästa dag att ta den till).
   const leftAtClose = totalTruckPortions(result.day.truckInventory);
-  const wasted = Math.max(0, leftAtClose);
+  const wasted = result.lastTruckWaste?.dayNumber === dayNumber
+    ? result.lastTruckWaste.wastedPortions
+    : Math.max(0, leftAtClose);
   const moves = result.tensionMovesLog ?? [];
   const todaysMoves = moves.filter((m) => m.day === dayNumber);
   const seatedTonight = result.day.seatedTonight ?? 0;

@@ -1718,9 +1718,13 @@ export const TENSION = {
   // i service/arrivals (uppföljning av 389F.1 — nu bara en referenskonstant).
   servePerCell: 8,
   servePerCellExtra: 3,
-  // 389F.2 (Anders 2026-12-16): slumpen per kväll — efterfrågan varierar ±15 %,
+  // 389F.2 (Anders 2026-12-16): slumpen per kväll — efterfrågan varierar ±N %,
   // dragen med fröet efter att spelaren har köpt in. Startvärde 0.15.
-  demandNoise: 0.15,
+  // ORDER 389F kalibreringsbeslut 4 §7 (Anders 2026-12-16): sänkt 0.15 → 0.10
+  // eftersom den kunniga spelaren låg på Slut 42 % (målet är 10-30 %). Spec
+  // tillåter bara den här ändringen när punkt 2-6 inte räckte; andra parametrar
+  // (truckDemandK, servePerCell, lånen, multipeln) är oförändrade.
+  demandNoise: 0.10,
   // 389F.2: vädret för kvällen har en prognos på morgonen som stämmer i 7 fall
   // av 10. Annars blir vädret ett steg bättre eller sämre än prognosen sade.
   weatherForecastHit: 0.7,

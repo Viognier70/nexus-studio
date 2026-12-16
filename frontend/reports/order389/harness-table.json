@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T17:20:19.224Z",
+  "asOf": "2026-12-16T20:25:15.643Z",
   "note": "ORDER 389E v3 — 4-veckors harness (§F kalibrering 16 december). 20 frön × 4 typer × servicedagar v1-v4.",
   "seeds": [
     100,
@@ -71,166 +71,176 @@
   },
   "guestsPerWeekday": {
     "mon": {
-      "min": 25,
-      "avg": 48,
-      "max": 73,
+      "min": 24,
+      "avg": 47,
+      "max": 70,
       "n": 80
     },
     "tue": {
       "min": 23,
       "avg": 49,
-      "max": 72,
+      "max": 69,
       "n": 80
     },
     "wed": {
       "min": 25,
       "avg": 48,
-      "max": 73,
+      "max": 70,
       "n": 80
     },
     "thu": {
-      "min": 26,
+      "min": 25,
       "avg": 47,
-      "max": 73,
+      "max": 70,
       "n": 60
     },
     "fri": {
-      "min": 29,
+      "min": 31,
       "avg": 61,
-      "max": 117,
+      "max": 112,
       "n": 60
     },
     "sat": {
-      "min": 30,
-      "avg": 65,
-      "max": 116,
+      "min": 31,
+      "avg": 64,
+      "max": 111,
       "n": 60
     }
   },
   "ignoreTargets": {
     "100": 40,
-    "101": 43,
-    "102": 39,
-    "103": 41,
-    "104": 49,
-    "105": 43,
-    "106": 42,
+    "101": 42,
+    "102": 41,
+    "103": 40,
+    "104": 48,
+    "105": 45,
+    "106": 43,
     "107": 47,
-    "108": 49,
-    "109": 51,
-    "110": 42,
+    "108": 48,
+    "109": 49,
+    "110": 43,
     "111": 46,
-    "112": 44,
-    "113": 48,
-    "114": 46,
-    "115": 46,
-    "116": 47,
-    "117": 44,
-    "118": 46,
+    "112": 45,
+    "113": 46,
+    "114": 44,
+    "115": 45,
+    "116": 46,
+    "117": 42,
+    "118": 45,
     "119": 45
   },
   "rows": [
     {
       "label": "kunnig",
       "n": 420,
-      "lowPct": "35%",
-      "outPct": "40%",
+      "lowPct": "34%",
+      "outPct": "43%",
       "wasteOver10Pct": "30%",
-      "avgWastedPortions": 6.7,
-      "avgWalkedCount": 3.8,
-      "totalResultSek": 1379574,
+      "avgWastedPortions": 6.9,
+      "avgWalkedCount": 4.1,
+      "totalResultSek": 1314208,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 395817,
-          "avgPerEveningSek": 3298,
+          "sumSek": 373916,
+          "avgPerEveningSek": 3116,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 395300,
-          "avgPerEveningSek": 3294,
+          "sumSek": 381020,
+          "avgPerEveningSek": 3175,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 393942,
-          "avgPerEveningSek": 3283,
+          "sumSek": 373810,
+          "avgPerEveningSek": 3115,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 194515,
-          "avgPerEveningSek": 3242,
+          "sumSek": 185462,
+          "avgPerEveningSek": 3091,
           "evenings": 60
         }
       ],
       "rushBuy": {
         "used": 420,
         "usedPct": "100%",
-        "good": 89
+        "good": 85
       },
       "tellQueue": {
-        "used": 146,
-        "usedPct": "35%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "halfPortion": {
-        "used": 136,
-        "usedPct": "32%",
-        "good": 126
-      }
+        "used": 156,
+        "usedPct": "37%",
+        "good": 0
+      },
+      "avgKitchenPercent": "34.3%",
+      "avgEcologicalEnd": 0.432,
+      "avgWasteFeeSek": 104,
+      "avgHalfPortionServed": 0,
+      "avgPurchaseCostSek": 484
     },
     {
       "label": "ignorerande",
       "n": 420,
-      "lowPct": "28%",
-      "outPct": "67%",
+      "lowPct": "22%",
+      "outPct": "74%",
       "wasteOver10Pct": "5%",
-      "avgWastedPortions": 1.8,
-      "avgWalkedCount": 4.4,
-      "totalResultSek": 1237463,
+      "avgWastedPortions": 1.5,
+      "avgWalkedCount": 5.1,
+      "totalResultSek": 1295975,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 352431,
-          "avgPerEveningSek": 2937,
+          "sumSek": 370096,
+          "avgPerEveningSek": 3084,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 358649,
-          "avgPerEveningSek": 2989,
+          "sumSek": 374350,
+          "avgPerEveningSek": 3120,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 351282,
-          "avgPerEveningSek": 2927,
+          "sumSek": 368209,
+          "avgPerEveningSek": 3068,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 175101,
-          "avgPerEveningSek": 2918,
+          "sumSek": 183320,
+          "avgPerEveningSek": 3055,
           "evenings": 60
         }
       ],
       "rushBuy": {
-        "used": 420,
-        "usedPct": "100%",
-        "good": 26
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       },
       "tellQueue": {
-        "used": 250,
-        "usedPct": "60%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "halfPortion": {
-        "used": 238,
-        "usedPct": "57%",
-        "good": 228
-      }
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      },
+      "avgKitchenPercent": "26.7%",
+      "avgEcologicalEnd": 0.571,
+      "avgWasteFeeSek": 29,
+      "avgHalfPortionServed": 0,
+      "avgPurchaseCostSek": 362
     },
     {
       "label": "alltid-max",
@@ -238,39 +248,39 @@
       "lowPct": "1%",
       "outPct": "0%",
       "wasteOver10Pct": "99%",
-      "avgWastedPortions": 30.1,
+      "avgWastedPortions": 30.2,
       "avgWalkedCount": 0,
-      "totalResultSek": 1611215,
+      "totalResultSek": 1625616,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 392773,
-          "avgPerEveningSek": 3273,
+          "sumSek": 396430,
+          "avgPerEveningSek": 3304,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 493834,
-          "avgPerEveningSek": 4115,
+          "sumSek": 495904,
+          "avgPerEveningSek": 4133,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 503971,
-          "avgPerEveningSek": 4200,
+          "sumSek": 510184,
+          "avgPerEveningSek": 4252,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 220637,
-          "avgPerEveningSek": 3677,
+          "sumSek": 223098,
+          "avgPerEveningSek": 3718,
           "evenings": 60
         }
       ],
       "rushBuy": {
-        "used": 420,
-        "usedPct": "100%",
-        "good": 383
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       },
       "tellQueue": {
         "used": 0,
@@ -281,7 +291,12 @@
         "used": 0,
         "usedPct": "0%",
         "good": 0
-      }
+      },
+      "avgKitchenPercent": "39.7%",
+      "avgEcologicalEnd": 0.058,
+      "avgWasteFeeSek": 208,
+      "avgHalfPortionServed": 0,
+      "avgPurchaseCostSek": 1005
     },
     {
       "label": "alltid-minst",
@@ -290,49 +305,54 @@
       "outPct": "100%",
       "wasteOver10Pct": "0%",
       "avgWastedPortions": 0,
-      "avgWalkedCount": 43.7,
-      "totalResultSek": -305177,
+      "avgWalkedCount": 44.4,
+      "totalResultSek": -200230,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": -86849,
-          "avgPerEveningSek": -724,
+          "sumSek": -56874,
+          "avgPerEveningSek": -474,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": -87437,
-          "avgPerEveningSek": -729,
+          "sumSek": -57425,
+          "avgPerEveningSek": -479,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": -87302,
-          "avgPerEveningSek": -728,
+          "sumSek": -57398,
+          "avgPerEveningSek": -478,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": -43589,
-          "avgPerEveningSek": -726,
+          "sumSek": -28533,
+          "avgPerEveningSek": -476,
           "evenings": 60
         }
       ],
       "rushBuy": {
-        "used": 420,
-        "usedPct": "100%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "tellQueue": {
-        "used": 420,
-        "usedPct": "100%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "halfPortion": {
-        "used": 420,
-        "usedPct": "100%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
-      }
+      },
+      "avgKitchenPercent": "36.2%",
+      "avgEcologicalEnd": 0.596,
+      "avgWasteFeeSek": 0,
+      "avgHalfPortionServed": 0,
+      "avgPurchaseCostSek": 2744
     }
   ]
 }
