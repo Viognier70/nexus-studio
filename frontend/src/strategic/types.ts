@@ -1049,6 +1049,8 @@ export interface DayState {
   // leverantören. Dras per morgon med sannolikhet SHORT_DATE.offerChance.
   // Spelaren kan köpa via BUY_SHORT_DATE-actionen. Nollställs vid dagsrollover.
   shortDateOffer?: { pack: 'small' | 'large'; discount: number } | null;
+  // Portioner köpta som kort datum i dag (sätts vid BUY_SHORT_DATE).
+  shortDatePurchasedPortions?: number;
   // Kort-datum-portioner sålda och slängda i kväll (för bokslut och harness).
   shortDateSoldPortions?: number;
   shortDateWastedPortions?: number;

@@ -1222,7 +1222,13 @@ function buyShortDate(state: SimulationState): SimulationState {
   const nextInv = addTruckLot(inv, offer.pack, state.day.dayNumber, { shortDate: true, discount: offer.discount });
   const next: SimulationState = {
     ...state,
-    day: { ...state.day, truckInventory: nextInv, stockBoughtToday: true, shortDateOffer: null }
+    day: {
+      ...state.day,
+      truckInventory: nextInv,
+      stockBoughtToday: true,
+      shortDateOffer: null,
+      shortDatePurchasedPortions: (state.day.shortDatePurchasedPortions ?? 0) + details.portions
+    }
   };
   applyCashDelta(next, -costSek);
   postLedger(next, {
@@ -2883,25 +2889,15 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // har passerat går till sopbilen (värdet skrivs i kassaboken och eventet i
       // strömmen), resten står kvar till nästa dag.
       if (next.economy.businessClass === 'foodtruck' && next.day.truckInventory) {
-        // ORDER 390C (Anders 2026-12-16) — räkna sålda kort-datum-portioner INNAN
-        // settleTruckWaste (som rensar expired lots). Portioner sålda = inköp −
-        // kvarvarande − kommer-att-slängas (allt shortDate går ut i kväll).
-        const shortDateInInventoryBefore = next.day.truckInventory.lots
-          .filter((l) => l.shortDate && (l.item === 'korv' || !l.item))
-          .reduce((a, l) => a + l.portions, 0);
-        const shortDatePurchasedToday = next.day.truckInventory.lots
-          .filter((l) => l.shortDate && l.boughtOn === next.day.dayNumber && l.item === 'korv')
-          .reduce((a, l) => a + l.portions, 0);
-        const shortDateSold = Math.max(0, shortDatePurchasedToday - shortDateInInventoryBefore);
-        void shortDateInInventoryBefore;
+        // ORDER 390C (Anders 2026-12-16) — kort-datum: shortDatePurchasedPortions
+        // sattes vid BUY_SHORT_DATE. Sålt = inköpt − slängt (allt kort datum
+        // har shelf 1, så kvarvarande blir slängt vid settleTruckWaste).
+        const shortDatePurchasedToday = next.day.shortDatePurchasedPortions ?? 0;
         const settled = settleTruckWaste(next.day.truckInventory, next.day.dayNumber);
         next.day = { ...next.day, truckInventory: settled.inv };
         next.lastTruckWaste = settled.waste;
-        // ORDER 390C — räkna sålda och slängda kort-datum-portioner, applicera
-        // ekologisk bonus för räddad mat (+0,02/portion).
         const shortDateWasted = settled.waste.shortDateWastedPortions;
         const shortDateSoldFinal = Math.max(0, shortDatePurchasedToday - shortDateWasted);
-        void shortDateSold;
         next.day = { ...next.day, shortDateSoldPortions: shortDateSoldFinal, shortDateWastedPortions: shortDateWasted };
         if (shortDateSoldFinal > 0) {
           const rescuedLift = shortDateSoldFinal * SHORT_DATE.rescuedEcoPerPortion;
@@ -2912,6 +2908,10 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
             category: 'ambient', causeTag: null, causeChainId: null,
             sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
           }];
+        }
+        // Nollställ för nästa kväll (inköpet bokförs bara en gång).
+        if (shortDatePurchasedToday > 0) {
+          next.day = { ...next.day, shortDatePurchasedPortions: 0 };
         }
         // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — varukostnaden för
         // det som slängs (wastedGoodsSek) räknas redan som dagens kostnad eftersom
