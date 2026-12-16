@@ -1,0 +1,130 @@
+// d17Strings.js — D17 (2026-12-16): satsningar, marknadsföring, gästspel och menyer.
+// ORDER D17 (BRIEF_DESIGN_D17_SATSNINGAR.md), på D14b, D14c, D16 och radarn i ORDER 389F.
+// Nycklar { sv, en } (brittisk engelska). Platshållare i {klamrar} är värden ur balance.ts
+// eller ur tillståndet. Talen i prototypen är exempel; se LEVERANSNOT, avsnittet Flaggat.
+// Spelet varnar inte (Anders 2026-12-16): inga strängar pekar ut vad spelaren borde göra.
+window.D17_STR = {
+  // Panelen
+  'ui.kicker': { sv: 'Design · D17', en: 'Design · D17' }, 'ui.title': { sv: 'Satsningar', en: 'Initiatives' },
+  'ui.screen': { sv: 'Skärm', en: 'Screen' }, 'ui.size': { sv: 'Storlek och språk', en: 'Size and language' },
+  'ui.calc': { sv: 'Räkna', en: 'Calculate' }, 'ui.calc.off': { sv: 'Stängd', en: 'Closed' }, 'ui.calc.on': { sv: 'Öppnad', en: 'Open' },
+  'ui.outcome': { sv: 'Gästspelet', en: 'The guest night' }, 'ui.out.ok': { sv: 'Lyckat', en: 'Went well' }, 'ui.out.fail': { sv: 'Misslyckat', en: 'Went badly' },
+  'scr.sats': { sv: 'Satsningar', en: 'Initiatives' }, 'scr.mark': { sv: 'Marknadsföring', en: 'Marketing' }, 'scr.book': { sv: 'Boka gästspel', en: 'Book a guest night' },
+  'scr.morning': { sv: 'Två morgnar före', en: 'Two mornings before' }, 'scr.kvall': { sv: 'Kvällen med gästkock', en: 'The guest-chef evening' },
+  'scr.bokslut': { sv: 'Bokslutet', en: 'The accounts' }, 'scr.meny': { sv: 'Menyerna', en: 'The menus' },
+
+  // Förberedelsen (ramen från D14b)
+  'prep.title': { sv: 'Förbered kvällen', en: 'Prepare the evening' },
+  'prep.tab.lager': { sv: 'Lagret', en: 'Stock' }, 'prep.tab.inkop': { sv: 'Inköp', en: 'Buying' }, 'prep.tab.pris': { sv: 'Priset', en: 'Price' },
+  'prep.tab.meny': { sv: 'Menyn', en: 'Menu' }, 'prep.tab.sats': { sv: 'Satsningar', en: 'Initiatives' }, 'prep.tab.plats': { sv: 'Platsen', en: 'The pitch' },
+  'prep.cash': { sv: 'Kassan', en: 'Cash' }, 'prep.spend': { sv: 'Kvällens kostnad hittills', en: "Tonight's costs so far" },
+  'prep.portions': { sv: 'Räcker till', en: 'Enough for' }, 'prep.portionsN': { sv: '≈ {n} portioner', en: '≈ {n} portions' },
+  'prep.expected': { sv: 'Väntade gäster i kväll', en: 'Expected guests tonight' },
+  'prep.booked': { sv: 'Bokat', en: 'Booked' }, 'prep.booked.v': { sv: 'Gästspel om 2 kvällar', en: 'Guest night in 2 evenings' },
+  'prep.open': { sv: 'Öppna för kvällen', en: 'Open for the evening' }, 'prep.openSub': { sv: 'Luckan öppnar 17.00', en: 'The hatch opens at 17.00' },
+
+  // 1 Satsningar i tre nivåer
+  'sats.head': { sv: 'Satsningar', en: 'Initiatives' },
+  'sats.headSub': { sv: 'En aktivitet per kväll · marknadsföring och gästspel kommer till', en: 'One activity per evening · marketing and guest nights come on top' },
+  'lvl.small': { sv: 'Små', en: 'Small' }, 'lvl.small.sub': { sv: 'marknadsföring och provsmakning', en: 'marketing and tastings' },
+  'lvl.mid': { sv: 'Medelstora', en: 'Medium' }, 'lvl.mid.sub': { sv: 'temakvällar, pop-up och menyer', en: 'theme nights, pop-ups and menus' },
+  'lvl.big': { sv: 'Stora', en: 'Large' }, 'lvl.big.sub': { sv: 'gästspel', en: 'guest nights' },
+  'g.student': { sv: 'Student', en: 'Student' }, 'g.middle': { sv: 'Medel', en: 'Middle' }, 'g.high': { sv: 'Hög', en: 'High' },
+  'f.veta': { sv: 'Veta', en: 'Know' }, 'f.gora': { sv: 'Göra', en: 'Do' }, 'f.bedoma': { sv: 'Bedöma', en: 'Judge' },
+  'f.veta.gr': { sv: 'episteme', en: 'episteme' }, 'f.gora.gr': { sv: 'techne', en: 'techne' }, 'f.bedoma.gr': { sv: 'phronesis', en: 'phronesis' },
+  'btn.calc': { sv: 'Räkna', en: 'Calculate' }, 'btn.pick': { sv: 'Välj', en: 'Choose' }, 'btn.picked': { sv: 'Vald', en: 'Chosen' },
+  'btn.channels': { sv: 'Välj kanaler', en: 'Choose channels' }, 'btn.book': { sv: 'Boka', en: 'Book' },
+  'one.per.evening': { sv: 'En aktivitet per kväll', en: 'One activity per evening' },
+  'req': { sv: 'Kräver {req}', en: 'Requires {req}' }, 'opens': { sv: 'Öppnas i {where}', en: 'Opens in {where}' },
+  'to.menus': { sv: 'Helgmeny och paket finns under fliken Menyn ›', en: 'Weekend menu and bundles are under the Menu tab ›' },
+  'a.mark': { sv: 'Marknadsföring', en: 'Marketing' }, 'a.mark.d': { sv: 'Affischer, videor, bildflödet och tidningen', en: 'Posters, videos, the photo feed and the paper' },
+  'a.taste': { sv: 'Provsmakning på torget', en: 'A tasting on the square' }, 'a.taste.d': { sv: 'Eftermiddagen före luckan öppnar', en: 'In the afternoon before the hatch opens' },
+  'a.card': { sv: 'Stamgästkort', en: 'Regulars’ card' }, 'a.card.d': { sv: 'Var tionde korv bjuder vagnen på', en: 'Every tenth sausage is on the truck' },
+  'a.music': { sv: 'Musik vid vagnen', en: 'Music by the truck' }, 'a.music.d': { sv: 'En trubadur från byn spelar 19–21', en: 'A singer from the village plays 19–21' },
+  'a.theme': { sv: 'Temakväll: Bergslagen', en: 'Theme night: Bergslagen' }, 'a.theme.d': { sv: 'Korv och tillbehör från bygden, skylt och berättelse', en: 'Sausages and sides from the area, a sign and a story' },
+  'a.student': { sv: 'Studentkväll', en: 'Student night' }, 'a.student.d': { sv: 'Studentpris efter 21.00', en: 'Student price after 21.00' },
+  'a.producer': { sv: 'Samarbete med producent', en: 'Working with a producer' }, 'a.producer.d': { sv: 'Rökeriet Granlunda står vid vagnen och berättar', en: 'The Granlunda smokehouse stands at the truck and tells its story' },
+  'a.popup': { sv: 'Pop-up på Kalastorget', en: 'Pop-up at Kalastorget' }, 'a.popup.d': { sv: 'Vagnen står vid Kalastorget en kväll', en: 'The truck stands at Kalastorget for one evening' },
+  'a.wine': { sv: 'Vinprovning', en: 'Wine tasting' }, 'a.guest': { sv: 'Gästspel', en: 'Guest night' }, 'a.guest.d': { sv: 'En gästkock lagar sin rätt vid vagnen en kväll', en: 'A guest chef cooks a dish at the truck for one evening' },
+  'a.star': { sv: 'Stjärnkock', en: 'Star chef' },
+  't.today': { sv: 'i kväll', en: 'tonight' }, 't.afternoon': { sv: 'i eftermiddag', en: 'this afternoon' }, 't.4w': { sv: '4 veckor', en: '4 weeks' },
+  't.week': { sv: 'en vecka', en: 'one week' }, 't.days': { sv: '1–3 dagar', en: '1–3 days' }, 't.book3': { sv: 'en kväll · bokas 3 kvällar före', en: 'one evening · booked 3 evenings ahead' },
+  'from': { sv: 'från {p}', en: 'from {p}' },
+
+  // Räkna (break-even)
+  'calc.title': { sv: 'Räkna · {name}', en: 'Calculate · {name}' }, 'calc.cost': { sv: 'Kostnad', en: 'Cost' },
+  'calc.cover': { sv: 'delat med täckning per gäst', en: 'divided by margin per guest' }, 'calc.cover.sub': { sv: 'snittnotan {bill} kr minus varorna {goods} kr, förra veckan', en: 'average bill {bill} kr less goods {goods} kr, last week' },
+  'calc.result': { sv: 'ungefär {n} gäster till för att gå jämnt', en: 'about {n} more guests to break even' },
+  'calc.close': { sv: 'Stäng', en: 'Close' },
+
+  // 2 Marknadsföringen
+  'mk.back': { sv: 'Satsningar', en: 'Initiatives' }, 'mk.head': { sv: 'Marknadsföring', en: 'Marketing' }, 'mk.headSub': { sv: 'Välj belopp per kanal', en: 'Choose an amount per channel' },
+  'mk.poster': { sv: 'Affischer i byn', en: 'Posters in the village' }, 'mk.poster.d': { sv: 'Anslagstavlorna vid affären, skolan och busshållplatsen', en: 'The noticeboards at the shop, the school and the bus stop' },
+  'mk.video': { sv: 'Korta videor', en: 'Short videos' }, 'mk.video.d': { sv: 'Klipp från grillen i telefonernas videoflöde', en: 'Clips from the grill in the phones’ video feed' },
+  'mk.feed': { sv: 'Bildflödet', en: 'The photo feed' }, 'mk.feed.d': { sv: 'Bilder på dagens korv och var vagnen står', en: 'Photos of today’s sausage and where the truck stands' },
+  'mk.paper': { sv: 'Lokaltidningen', en: 'The local paper' }, 'mk.paper.d': { sv: 'En annons i morgondagens nummer', en: 'An advert in tomorrow’s issue' },
+  'mk.t.poster': { sv: 'i kväll och i morgon', en: 'tonight and tomorrow' }, 'mk.t.now': { sv: 'i kväll', en: 'tonight' },
+  'mk.t.paper': { sv: 'börjar verka i morgon bitti', en: 'starts working tomorrow morning' },
+  'mk.total': { sv: 'Marknadsföring i dag', en: 'Marketing today' }, 'mk.none': { sv: 'Ingen', en: 'None' },
+
+  // 3 Gästspel
+  'bk.kicker': { sv: 'Gästspel · bokning', en: 'Guest night · booking' }, 'bk.chef': { sv: 'Gästkock', en: 'Guest chef' },
+  'bk.dish': { sv: 'Rätten', en: 'The dish' }, 'bk.dish.v': { sv: 'Rökt röding på tunnbröd med pepparrot', en: 'Smoked char on flatbread with horseradish' },
+  'bk.fee': { sv: 'Arvode', en: 'Fee' }, 'bk.guests': { sv: 'Gästgrupp', en: 'Guest group' }, 'bk.form': { sv: 'Kunskapsform', en: 'Form of knowledge' },
+  'bk.evening': { sv: 'Kvällen', en: 'The evening' }, 'bk.earliest': { sv: 'Tidigast om 3 kvällar', en: 'At the earliest in 3 evenings' },
+  'bk.skip': { sv: 'Avstå', en: 'Decline' }, 'bk.book': { sv: 'Boka gästspelet · {fee} kr', en: 'Book the guest night · {fee} kr' },
+  'bk.stays': { sv: 'Kortet står kvar tills du har valt.', en: 'The card stays until you choose.' },
+  'dow.fri': { sv: 'fre', en: 'Fri' }, 'dow.sat': { sv: 'lör', en: 'Sat' }, 'dow.sun': { sv: 'sön', en: 'Sun' }, 'dow.mon': { sv: 'mån', en: 'Mon' }, 'dow.tue': { sv: 'tis', en: 'Tue' }, 'dow.wed': { sv: 'ons', en: 'Wed' },
+
+  // Morgonen och kvällen
+  'day.thu': { sv: 'torsdag 11 juni', en: 'Thursday 11 June' }, 'day.fri': { sv: 'fredag 12 juni', en: 'Friday 12 June' }, 'day.sun': { sv: 'söndag 14 juni', en: 'Sunday 14 June' },
+  'lager.head': { sv: 'Lagret', en: 'Stock' }, 'lager.left': { sv: 'Kvar', en: 'Left' }, 'lager.keeps': { sv: 'Håller', en: 'Keeps' },
+  'v.korv': { sv: 'Grillkorv', en: 'Sausages' }, 'v.brod': { sv: 'Bröd', en: 'Bread rolls' }, 'v.till': { sv: 'Senap och ketchup', en: 'Mustard and ketchup' },
+  'enough': { sv: 'räcker till {n}', en: 'enough for {n}' }, 'keeps.n': { sv: '{n} kvällar', en: '{n} evenings' }, 'keeps.1': { sv: '1 kväll', en: '1 evening' },
+  'hud.place': { sv: 'Torget · {day}', en: 'Torget · {day}' }, 'hud.stock': { sv: 'Lagret', en: 'Stock' }, 'hud.portions': { sv: '{n} av {max} portioner', en: '{n} of {max} portions' },
+  'hud.cash': { sv: 'Kassan', en: 'Cash' }, 'hud.guests': { sv: 'Gäster', en: 'Guests' }, 'hud.rush': { sv: 'rusning', en: 'rush' },
+  'gn.kicker': { sv: 'Gästspel i kväll', en: 'Guest night tonight' },
+  'radar.title': { sv: 'Byns flöde', en: 'The village flow' }, 'radar.line': { sv: 'Många på väg hitåt', en: 'Many heading this way' },
+  'radar.toward': { sv: 'fylld: mot vagnen', en: 'filled: toward the truck' }, 'radar.away': { sv: 'ihålig: mot en konkurrent', en: 'hollow: toward a rival' },
+  'sign.guest': { sv: 'GÄSTSPEL', en: 'GUEST CHEF' },
+
+  // 5 Bokslutet
+  'bs.title': { sv: 'Kvällens bokslut', en: "The evening's accounts" }, 'bs.date': { sv: 'Söndag 14 juni · vecka 2', en: 'Sunday 14 June · week 2' },
+  'bs.cause': { sv: 'Kvällens största orsak', en: 'The main cause tonight' },
+  'bs.cause.ok': { sv: 'Gästspelet drog – lagret räckte hela kvällen', en: 'The guest night drew a crowd – the stock lasted all evening' },
+  'bs.cause.ok.sub': { sv: '96 gäster, mot 58 en vanlig söndag. Sista portionen gick 22.40.', en: '96 guests, against 58 on an ordinary Sunday. The last portion went at 22.40.' },
+  'bs.cause.fail': { sv: 'Gästspelet – brödet tog slut 20.10', en: 'The guest night – the bread ran out at 20.10' },
+  'bs.cause.fail.sub': { sv: '41 gäster blev utan. Lagret var köpt för en vanlig söndag.', en: '41 guests went without. The stock was bought for an ordinary Sunday.' },
+  'bs.paper': { sv: 'Lokaltidningen', en: 'The local paper' }, 'bs.paperNew': { sv: 'Ny artikel', en: 'New article' }, 'bs.history': { sv: 'Historiken', en: 'History' },
+  'bs.eko': { sv: 'Ekonomin', en: 'The economy' }, 'bs.gaster': { sv: 'Gästerna', en: 'The guests' }, 'bs.hall': { sv: 'Hållbarheten', en: 'Sustainability' }, 'bs.sit': { sv: 'Situationerna', en: 'Situations' },
+  'bs.income': { sv: 'Intäkt', en: 'Income' }, 'bs.tips': { sv: 'Dricks', en: 'Tips' }, 'bs.goods': { sv: 'Varor', en: 'Goods' }, 'bs.guestfee': { sv: 'Gästspelet, arvode', en: 'The guest night, fee' },
+  'bs.permit': { sv: 'Tillståndet, en kväll', en: 'The permit, one evening' }, 'bs.extra': { sv: 'Extra personal', en: 'Extra staff' }, 'bs.wage': { sv: 'Lön · Jonas', en: 'Wage · Jonas' },
+  'bs.result': { sv: 'Kvällens resultat', en: "Tonight's result" },
+  'bs.served': { sv: 'Serverade', en: 'Served' }, 'bs.without': { sv: 'Blev utan', en: 'Went without' }, 'bs.happy': { sv: 'Gick nöjda', en: 'Left happy' }, 'bs.regulars': { sv: 'Stamgäster', en: 'Regulars' },
+  'bs.h.eko': { sv: 'Ekonomisk', en: 'Economic' }, 'bs.h.soc': { sv: 'Social · laget', en: 'Social · the team' }, 'bs.h.ekol': { sv: 'Ekologisk · svinn och ursprung', en: 'Ecological · waste and origin' },
+  'bs.h.eko.ok': { sv: 'Arvodet betalade sig', en: 'The fee paid for itself' }, 'bs.h.eko.fail': { sv: 'Förlust efter arvodet', en: 'A loss after the fee' },
+  'bs.h.soc.ok': { sv: 'Lång kväll för laget', en: 'A long evening for the team' }, 'bs.h.soc.fail': { sv: 'Stökigt vid luckan', en: 'Chaos at the hatch' },
+  'bs.h.ekol.line': { sv: 'Rödingen från Granlunda · inget svinn', en: 'The char from Granlunda · no waste' },
+  'bs.sit.line': { sv: '{a} av {b} klarade', en: '{a} of {b} handled' }, 'bs.credits': { sv: 'Krediter i kväll', en: 'Credits tonight' },
+  'st.label': { sv: 'Satsningen', en: 'The initiative' }, 'st.name': { sv: 'Gästspel · Saga Lindvret', en: 'Guest night · Saga Lindvret' },
+  'st.cost': { sv: 'Kostnad', en: 'Cost' }, 'st.gave': { sv: 'Gäster den gav', en: 'Guests it brought' }, 'st.more': { sv: 'Merintäkt', en: 'Extra income' }, 'st.paid': { sv: 'Lönade sig', en: 'Paid off' },
+  'st.yes': { sv: 'ja · {n} kr', en: 'yes · {n} kr' }, 'st.no': { sv: 'nej · {n} kr', en: 'no · {n} kr' },
+  'st.news': { sv: 'Nyhetsvärde: {n} gäster i kväll · förra gången {m}', en: 'News value: {n} guests tonight · last time {m}' },
+  'st.expect.ok': { sv: 'Förväntan: gästerna fick det de kom för · 84 % gick nöjda', en: 'Expectation: the guests got what they came for · 84 % left happy' },
+  'st.expect.fail': { sv: 'Förväntan: de som kom för gästspelet blev utan · ryktet −3', en: 'Expectation: those who came for the guest night went without · reputation −3' },
+  'bs.time': { sv: 'Kvällen i tid', en: 'The evening in time' },
+  'bs.ev.start': { sv: 'gästspelet börjar', en: 'the guest night starts' }, 'bs.ev.rush': { sv: 'rusningen', en: 'the rush' }, 'bs.ev.last': { sv: 'sista portionen', en: 'last portion' },
+  'bs.ev.bread': { sv: 'brödet slut', en: 'bread gone' }, 'bs.ev.closed': { sv: 'luckan stängd', en: 'hatch closed' },
+  'bs.stays': { sv: 'Bokslutet står kvar tills du går vidare.', en: 'The accounts stay until you move on.' }, 'bs.next': { sv: 'Gå vidare till måndagen', en: 'Go on to Monday' },
+
+  // 4 Menyerna
+  'mn.head': { sv: 'Menyn', en: 'The menu' }, 'mn.slots': { sv: 'Menyn i vagnen · 3 platser · 3/3', en: 'The truck menu · 3 slots · 3/3' },
+  'mn.menus': { sv: 'Menyer', en: 'Menus' },
+  'mn.weekend': { sv: 'Helgmeny', en: 'Weekend menu' }, 'mn.weekend.when': { sv: 'fredag och lördag', en: 'Friday and Saturday' },
+  'mn.weekend.d': { sv: 'Rökt korv med potatissallad och grov senap', en: 'Smoked sausage with potato salad and coarse mustard' },
+  'mn.bundle': { sv: 'Paket mat och dryck', en: 'Food and drink bundle' }, 'mn.bundle.d': { sv: 'Grillkorv med bröd och äppelmust från bygden', en: 'Sausage in a roll with local apple juice' },
+  'mn.bundle.free': { sv: 'Alkoholfritt vid foodtrucken', en: 'Alcohol-free at the food truck' },
+  'mn.licence': { sv: 'Alkohol kräver serveringstillstånd', en: 'Alcohol requires a licence to serve' },
+  'mn.tasting': { sv: 'Avsmakningsmeny', en: 'Tasting menu' },
+  'mn.draws': { sv: 'lockar {g}', en: 'draws {g}' }, 'mn.opened': { sv: 'öppnad av {m}', en: 'opened by {m}' }, 'mn.on': { sv: 'På', en: 'On' }
+};
