@@ -205,6 +205,15 @@ Anders granskade `389f-almost-enough-5x5.png` och `389f-radar-mid-rush.png`. Lag
    - Åsas pratbubbla (*Nu har du visat vad du kan …*) visas aldrig medan kvällen pågår. Den hör till morgonen eller förberedelsen.
    - För foodtrucken heter rubrikerna *Kön vid luckan* och *Stämningen vid vagnen* (som ORDER 384A punkt 3).
    - Klockpanelen får inte skymma *Vägen mot stjärnan*.
+8. **Byns flöde ägs av simuleringen (beslut 16 december, efter commit d6407f5d).** Prickarna, figurerna och gästerna är nu samma personer, och det är rätt. Men ankomsten sker i grafiken (`VillageLife` och rAF-loopen via `ADMIT_TRUCK_WALKERS`). Det bryter mot *Vision kvarteren* §5: simuleringen ska kunna köras utan bildskärm, på en server.
+   - **Personerna och deras väg ligger i simuleringens tillstånd:** position, mål, grupp och omval enligt del 2 punkt 11–12. De uppdateras per tick i simuleringen, styrda av fröet, oberoende av bildfrekvens och av om fliken syns.
+   - **`VillageLife` och radarn ritar bara det tillståndet.** De lägger aldrig till gäster.
+   - **Harnessen använder samma väg** som spelet. Det ska inte finnas två sätt att skapa gäster för foodtrucken.
+   - **Tester:**
+     - samma frö ger samma kväll med och utan grafik;
+     - en kväll ger samma utfall i 1×, 2× och 4×;
+     - en flik i bakgrunden ändrar inte utfallet.
+   - **Efteråt:** kör harnessen igen, eftersom efterfrågan nu kommer från personerna, och rapportera tabellen enligt kalibreringsbeslut 3.
 7. **Nya skärmbilder:**
    - radarn mitt i rusningen, mellan 19.30 och 21.00, med prickar i minst två färger och på väg både mot vagnen och mot en konkurrent;
    - *nästan räcker* i båda storlekarna;
