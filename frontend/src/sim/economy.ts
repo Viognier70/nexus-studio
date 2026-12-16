@@ -407,8 +407,13 @@ export function dailyGuestCap(state: SimulationState): number {
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
   const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;
-  // ORDER 350B B3 — vagnens tak per kväll (balance.ts FOODTRUCK.capPerEvening). En grill och en lucka.
-  return atTruck ? Math.min(total, FOODTRUCK.capPerEvening) : total;
+  // ORDER 389F.1 (Anders 2026-12-16) — capPerEvening slutar vara ett tak för
+  // efterfrågan. Det är nu bara en kapacitets-referens. Efterfrågan läggs upp
+  // efter konkurrensen (playerShareTonight redan multiplicerad in i market).
+  // Serve-kapaciteten per halvtimmesruta hanteras separat (TENSION.servePerCell,
+  // enforced i service/arrivals som en följdorder).
+  void FOODTRUCK;
+  return total;
 }
 
 // ORDER 360J §2 — pris-löftet: gästernas reaktion på spelarens priser.

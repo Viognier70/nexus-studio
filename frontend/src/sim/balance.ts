@@ -1699,7 +1699,12 @@ export const TENSION = {
   // vända först efter en fördröjning (spelminuter).
   rumourDelayMin: 10,
   // 389F.13: radarns räckvidd i spelminuter (en kvarts gångväg).
-  radarHorizonMin: 15
+  radarHorizonMin: 15,
+  // 389F.1: hur många vagnen hinner servera per halvtimmesruta. Startvärde 8
+  // med spelaren och medhjälparen; +3 med extra personal. Enforce:as per cell
+  // i service/arrivals (uppföljning av 389F.1 — nu bara en referenskonstant).
+  servePerCell: 8,
+  servePerCellExtra: 3
 } as const;
 
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar

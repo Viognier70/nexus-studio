@@ -12,15 +12,18 @@ import { startInFoodtruck } from '../../strategic/testHarness/weekHarness';
 import { reducer } from '../../strategic/simulation/reducer';
 
 describe('ORDER 389F.9 — kvällens efterfrågan är de personer som faktiskt väljer spelaren', () => {
-  it('plannedPlayerDemand är positiv och lägre än cap-taket när konkurrenter finns', () => {
+  it('plannedPlayerDemand är positiv och = dailyGuestCap (efter §F.1 är cap uncapped)', () => {
     const s = reducer(startInFoodtruck(42), { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
     const demand = plannedPlayerDemand(s);
     const cap = dailyGuestCap(s);
     expect(demand).toBeGreaterThan(0);
-    expect(demand).toBeLessThanOrEqual(cap);
-    // Med konkurrenterna i spelet ska spelaren inte få 100 % av kvällens gäster.
-    expect(demand).toBeLessThan(cap);
+    expect(demand).toBe(cap);
   });
+
+  // Not: playerShareTonight = min(marketShareCap, playerChoiceShare). Med
+  // bronze-medalj är marketShareCap 0,23 — så dailyGuestCap följer bara ner
+  // när playerChoiceShare understiger 0,23. Ren choiceShare-test ligger i
+  // §F.11-blocket nedan.
 });
 
 describe('ORDER 389F.11 — personerna väljer krog (viktat efter smak, pris, rykte)', () => {

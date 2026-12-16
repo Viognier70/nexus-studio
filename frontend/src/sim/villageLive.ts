@@ -25,16 +25,17 @@ export function plannedVillage(state: SimulationState): VenueEvening[] {
 }
 
 // ORDER 389F.9 (Anders 2026-12-16) — kvällens efterfrågan hos spelaren är de
-// personer som faktiskt kommer fram. Räkneord: pool-dagens-gäster × andelen
-// som väljer spelaren (playerChoiceShare) över konkurrenterna, efter smak,
-// pris, rykte och kvarter. Det här är "sanna" efterfrågan som 389F-kalibreringen
-// mäter — inte cap-taket.
+// personer som faktiskt kommer fram. dailyGuestCap multiplicerar redan in
+// playerShareTonight (min av marketShareCap och playerChoiceShare), så här
+// returnerar vi bara dailyGuestCap (som efter §F.1 är den uncapped-demand).
+// playerChoiceShare importeras kvar för tester som läser den direkt.
 export function plannedPlayerDemand(state: SimulationState): number {
   const capRaw = dailyGuestCap(state);
-  const cap = Number.isFinite(capRaw) ? capRaw : 0;
-  const share = playerChoiceShare(state);
-  return Math.round(cap * share);
+  return Number.isFinite(capRaw) ? Math.round(capRaw) : 0;
 }
+
+// Behåll playerChoiceShare-import åtkomlig så 389F-testerna kan kolla den direkt.
+export { playerChoiceShare };
 
 // Andelen av kvällens gäster som har kommit vid klockslaget
 // (triangelfördelningens fördelningsfunktion, toppen VILLAGE.arrivePeakShare).

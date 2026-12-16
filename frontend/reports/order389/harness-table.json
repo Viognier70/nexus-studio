@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T11:06:47.459Z",
+  "asOf": "2026-12-16T11:32:35.781Z",
   "note": "ORDER 389E v2 — mäter spelet, inte testspelarnas inköp. 20 frön × 4 typer × servicedagar i vecka 1–2.",
   "seeds": [
     100,
@@ -37,12 +37,24 @@
     12
   ],
   "firstEveningForecast": {
-    "kunnig": 30,
-    "cap": 27,
+    "kunnig": 74,
+    "cap": 67,
     "proposal": [
       {
         "type": "BUY_TRUCK_PACK",
         "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "small"
       },
       {
         "type": "BUY_TRUCK_PACK",
@@ -56,39 +68,39 @@
   },
   "guestsPerWeekday": {
     "mon": {
-      "min": 27,
-      "avg": 29,
-      "max": 31,
+      "min": 67,
+      "avg": 82,
+      "max": 98,
       "n": 40
     },
     "tue": {
-      "min": 26,
-      "avg": 26,
-      "max": 26,
+      "min": 85,
+      "avg": 100,
+      "max": 111,
       "n": 40
     },
     "wed": {
-      "min": 21,
-      "avg": 21,
-      "max": 21,
+      "min": 87,
+      "avg": 109,
+      "max": 125,
       "n": 40
     },
     "thu": {
-      "min": 21,
-      "avg": 21,
-      "max": 21,
+      "min": 97,
+      "avg": 121,
+      "max": 139,
       "n": 40
     },
     "fri": {
-      "min": 21,
-      "avg": 21,
-      "max": 21,
+      "min": 180,
+      "avg": 185,
+      "max": 190,
       "n": 40
     },
     "sat": {
-      "min": 21,
-      "avg": 21,
-      "max": 21,
+      "min": 203,
+      "avg": 204,
+      "max": 204,
       "n": 20
     }
   },
@@ -96,23 +108,23 @@
     {
       "label": "kunnig",
       "n": 220,
-      "lowPct": "5%",
-      "outPct": "95%",
+      "lowPct": "0%",
+      "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
         "usedPct": "9%",
-        "good": 0
+        "good": 19
       },
       "tellQueue": {
-        "used": 19,
-        "usedPct": "9%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "halfPortion": {
-        "used": 19,
-        "usedPct": "9%",
-        "good": 17
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       }
     },
     {
