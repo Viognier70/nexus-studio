@@ -46,6 +46,19 @@ export interface VillageLiveState {
 }
 
 let state: VillageLiveState = { arrived: {}, onWay: [], groupsWalking: 0, inside: {}, outHomes: [], turnedAway: 0, radarDots: [] };
+
+// ORDER 389G follow-up (Anders 2026-12-16) — kön av walker-ankomster till vagnen
+// som ännu inte materialiserats som sim.guests. VillageLife push:ar hit när en
+// walker kommit fram; reducer.ts dränerar och skapar sim.guests med samma id.
+// Flödet: byns gäster (VillageLife-walkers) ↔ sim-gäster delar id (walker.key).
+const pendingTruckArrivals: Array<{ id: string; type: 'student' | 'middle' | 'high' | 'other'; n: number }> = [];
+export function pushTruckArrival(id: string, type: 'student' | 'middle' | 'high' | 'other', n = 1): void {
+  pendingTruckArrivals.push({ id, type, n });
+}
+export function drainTruckArrivals(): Array<{ id: string; type: 'student' | 'middle' | 'high' | 'other'; n: number }> {
+  const out = pendingTruckArrivals.splice(0, pendingTruckArrivals.length);
+  return out;
+}
 const listeners = new Set<() => void>();
 
 export function villageLive(): VillageLiveState {
@@ -59,6 +72,10 @@ export function publishVillageLive(next: VillageLiveState): void {
     document.body.dataset.villageGroups = String(next.groupsWalking);
     document.body.dataset.villageTurnedAway = String(next.turnedAway);
     document.body.dataset.villageOutHomes = String(next.outHomes.length);
+    // ORDER 389G follow-up (Anders 2026-12-16) — exponera byns ankomster till
+    // spelarens venue så screenshot-skriptet kan vänta på att walkers
+    // faktiskt når luckan, inte bara är på väg.
+    document.body.dataset.villageArrivedPlayer = String(next.arrived['player'] ?? 0);
     if (next.street) document.body.dataset.villageStreet = JSON.stringify(next.street);
   }
   for (const l of listeners) l();

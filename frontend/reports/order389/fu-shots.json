@@ -1,0 +1,61 @@
+{
+  "startedAt": "2026-12-16T15:47:45.860Z",
+  "shots": [
+    {
+      "name": "389g-fu-radar-rush-1280x720",
+      "ok": true
+    },
+    {
+      "name": "389g-fu-gatan-nivan",
+      "ok": true
+    },
+    {
+      "name": "389g-fu-krog-nivan",
+      "ok": true
+    },
+    {
+      "name": "389g-fu-kon-vanligt-spel",
+      "ok": true
+    }
+  ],
+  "info": [
+    {
+      "period": "dinner",
+      "clock": "19:54",
+      "simTime": 271,
+      "dots": 4,
+      "groups": [
+        "middle",
+        "high"
+      ],
+      "toward": 3,
+      "away": 1,
+      "guests": 8,
+      "waiting": 0,
+      "truckByVillageLife": false,
+      "villageOnWay": 8,
+      "villageGroups": 6,
+      "villageArrivedPlayer": 0
+    },
+    {
+      "period": "dinner",
+      "clock": "20:17",
+      "simTime": 317,
+      "dots": 4,
+      "groups": [
+        "high",
+        "student",
+        "middle"
+      ],
+      "toward": 3,
+      "away": 1,
+      "guests": 13,
+      "waiting": 0,
+      "truckByVillageLife": true,
+      "villageOnWay": 5,
+      "villageGroups": 9,
+      "villageArrivedPlayer": 8
+    }
+  ],
+  "finishedAt": "2026-12-16T15:50:31.058Z"
+}

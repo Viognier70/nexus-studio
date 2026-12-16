@@ -310,6 +310,38 @@ function withIdCounters(next: SimulationState): SimulationState {
 
 function reduce(state: SimulationState, action: SimAction): SimulationState {
   switch (action.type) {
+    case 'ADMIT_TRUCK_WALKERS': {
+      // ORDER 389G follow-up (Anders 2026-12-16) — byns walkers som har nått
+      // vagnen materialiseras som sim.guests med samma id som walker.key i
+      // scenen. Dispatchas från rAF-loopen så drain-sidoeffekten (pending-array
+      // mut) händer utanför reducern (annars dubbel-kör StrictMode och flaggan
+      // slås aldrig på). Flaggan truckByVillageLife skippar maybeSpawnGuest för
+      // foodtruck så byn-flödet är ensam källa.
+      if (state.economy.businessClass !== 'foodtruck') return state;
+      if (action.arrivals.length === 0) return state;
+      const draft: SimulationState = { ...state, day: { ...state.day }, guests: [...state.guests], waitingIds: [...state.waitingIds] };
+      if (!draft.day.truckByVillageLife) draft.day = { ...draft.day, truckByVillageLife: true };
+      const admit: Guest[] = [];
+      for (const a of action.arrivals) {
+        for (let i = 0; i < a.n; i++) {
+          const walkerGuest = makeGuest(draft.simTime, false, false);
+          walkerGuest.id = a.n > 1 ? `${a.id}-${i}` : a.id;
+          admit.push(walkerGuest);
+        }
+      }
+      const walkerArrival = admitToQueue(draft, admit);
+      for (const g of walkerArrival.admitted) draft.guests.push(g);
+      if (walkerArrival.all > 0) {
+        draft.day = { ...draft.day, arrivalsToday: (draft.day.arrivalsToday ?? 0) + walkerArrival.all };
+        const cellMin = CLOCK.cellMinutes;
+        const startMin = SITTING.serviceStartHour * INCIDENTS.minutesPerHour;
+        const cellIdx = Math.max(0, Math.floor((clockMinutes(draft) - startMin) / cellMin));
+        const cells = { ...(draft.day.truckCellArrivals ?? {}) };
+        cells[cellIdx] = (cells[cellIdx] ?? 0) + walkerArrival.all;
+        draft.day = { ...draft.day, truckCellArrivals: cells };
+      }
+      return draft;
+    }
     case 'TICK': {
       // ORDER 270 (provspel 2026-09-27) — rummet står inte still: servicen
       // fortsätter medan nedräkningen går. När den är slut beslutar

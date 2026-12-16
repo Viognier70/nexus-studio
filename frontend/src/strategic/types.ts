@@ -1040,6 +1040,11 @@ export interface DayState {
   // ORDER 389F.1 (Anders 2026-12-16) — kapaciteten per halvtimmesruta: antal
   // gäster som anlänt till vagnen i varje cell (index 0..CLOCK.cells-1).
   truckCellArrivals?: Record<number, number>;
+  // ORDER 389G follow-up (Anders 2026-12-16) — sätts när VillageLife har pushat
+  // minst en truckarrival denna kväll. Då skippar maybeSpawnGuest sin egen
+  // spawn för foodtruck, så byn-flödet är ensam källa (pricken, figuren och
+  // gästen är samma person; 389F §9-10).
+  truckByVillageLife?: boolean;
   // ORDER 389 (Anders 2026-12-16) — spelarens drag mitt i kvällen (389C).
   // Varje drag kan göras en gång per kväll och har en kostnad/följd (balance.ts TENSION).
   tensionMoves?: {
@@ -2013,6 +2018,12 @@ export interface EventLogEntry {
 
 export type SimAction =
   | { type: 'TICK'; dt: number }
+  // ORDER 389G follow-up (Anders 2026-12-16) — byns walkers som har nått vagnen.
+  // Dispatchas från rAF-loopen (SimulationProvider) som dränerar pendingTruckArrivals
+  // utanför reducern — annars dubbel-kör StrictMode reducern och sidoeffekten (drain
+  // mutar modulens pending-array) ger två olika utdata; React behåller den andra
+  // (tom drain → ingen effekt) och flaggan truckByVillageLife slås aldrig på.
+  | { type: 'ADMIT_TRUCK_WALKERS'; arrivals: Array<{ id: string; type: 'student' | 'middle' | 'high' | 'other'; n: number }> }
   // ORDER 292 — spelaren ger ett sällskap i kön bord först (null tar bort valet).
   | { type: 'SEAT_FIRST'; key: string | null }
   // ORDER 288 — rivalen som gränssnitt: vem som styr en rival, och en

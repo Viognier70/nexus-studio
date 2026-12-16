@@ -18,6 +18,7 @@ import { harnessParams } from '../testHarness/urlParams';
 import { capacityForBusiness } from '../business/businessClass';
 import { TASK_BASE_TICKS } from './economics';
 import { effectiveSpeed } from './consequence';
+import { drainTruckArrivals } from '../scene/village/villageLive';
 
 // ORDER 260 — dev-only tempo-övergång. Skriv om greet/order/serve till
 // förr-ORDER-253-värden (ORDER 251-tempot) när `#playtest=1&tempo=251`.
@@ -229,6 +230,13 @@ export function SimulationProvider({ children, seed = DEFAULT_SEED, startIntrodu
       if (mult > 0) {
         acc += elapsed * mult;
         while (acc >= TICK_MS) {
+          // ORDER 389G follow-up (Anders 2026-12-16) — dränera byns walker-
+          // ankomster UTANFÖR reducern och dispatcha en ren action. Drain
+          // har sidoeffekt (muterar pending-array) och React.StrictMode
+          // dubbel-kör reducern → sidoeffekten åker två gånger och flaggan
+          // slås aldrig på. Här är drain en förberedelse, inte en reducer.
+          const arrivals = drainTruckArrivals();
+          if (arrivals.length > 0) dispatch({ type: 'ADMIT_TRUCK_WALKERS', arrivals });
           dispatch({ type: 'TICK', dt: 1 / TICK_HZ });
           acc -= TICK_MS;
         }

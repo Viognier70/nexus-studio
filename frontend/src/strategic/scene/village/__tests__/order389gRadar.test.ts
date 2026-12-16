@@ -11,8 +11,10 @@ describe('ORDER 389G.1 — radarns räckvidd matchar WALK_M_PER_GAME_MIN × rada
   it('räckvidden är positiv och under en rimlig gångväg', () => {
     const horizonM = TENSION.radarHorizonMin * WALK_M_PER_GAME_MIN;
     expect(horizonM).toBeGreaterThan(0);
-    // 15 min × 60 m/min = 900 m — ett rimligt kvartersavstånd i Grythyttan.
-    expect(horizonM).toBeLessThan(2000);
-    expect(horizonM).toBeGreaterThan(500);
+    // 15 spelmin × 12 m/spelmin = 180 m — ett rimligt kvartersavstånd i
+    // Grythyttan. Walker-hastigheten är VillageLife-privat (WALK_M_PER_GAME_MIN
+    // = 12 m per spelminut), så radarn ser fem minuter av gångväg åt var håll.
+    expect(horizonM).toBeLessThan(600);
+    expect(horizonM).toBeGreaterThan(100);
   });
 });

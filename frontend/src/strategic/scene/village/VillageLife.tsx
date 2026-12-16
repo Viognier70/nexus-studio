@@ -41,7 +41,7 @@ import { hashKey } from '../../util/hash';
 import { CAMPUS_POINT, truckSpotPlace, venuePlaces, villageSources } from '../../content/villagePlaces';
 import { createRng } from '../../util/rng';
 import { readabilityScale } from '../../util/readability';
-import { publishVillageLive, type OnWayGroup, type RadarDot } from './villageLive';
+import { publishVillageLive, pushTruckArrival, type OnWayGroup, type RadarDot } from './villageLive';
 import type { SimulationState } from '../../types';
 import { BLEND, LEVELS } from '../../village/villageEvening';
 import { conceptTonight } from '../../simulation/guestTypes';
@@ -669,7 +669,18 @@ export function VillageLife() {
       if (w.s >= w.length) {
         L.arrived[w.venueId] = (L.arrived[w.venueId] ?? 0) + w.n;
         const v = venues.find((x) => x.id === w.venueId);
-        if (v?.kind === 'truck') {
+        // ORDER 389G follow-up (Anders 2026-12-16) — truck-grenen gäller också
+        // spelarens vagn (PLAYER_VENUE med v.spot = 'torget' när businessClass
+        // = 'foodtruck'); tidigare bara v.kind === 'truck' som är rivalerna.
+        const isTruck = v?.kind === 'truck' || !!v?.spot;
+        if (isTruck) {
+          // När walkern når spelarens vagn materialiseras den som sim.guest med
+          // samma id. Så prickarna i radarn, figurerna i scenen och gästerna i
+          // simuleringen är samma personer (389F §9-10).
+          if (w.venueId === PLAYER_VENUE) {
+            const groupId = w.type === 'student' || w.type === 'middle' || w.type === 'high' ? w.type : 'other';
+            pushTruckArrival(w.key, groupId, w.n);
+          }
           // Ställer sig i kön vid luckan och äter stående en stund.
           const k = L.walkers.filter((o) => o.venueId === w.venueId && o.eatUntil !== null && !o.arrived).length;
           const end = w.route[w.route.length - 1];
@@ -745,7 +756,10 @@ export function VillageLife() {
     // Etiketterna och HUD:en några gånger i sekunden.
     if (t - L.lastPublish > 0.4 || t < L.lastPublish) {
       L.lastPublish = t;
-      const door = venuePlaces()[PLAYER_VENUE].doorPoint;
+      // ORDER 389G follow-up — foodtruck står vid torget, inte vid kvarterskrogens
+      // hus. Radarn och onWay måste räkna avstånd mot vagnens spot, annars kan en
+      // walker som är framme vid luckan ligga utanför horizonM mot husets dörr.
+      const door = doorPointOf(PLAYER_VENUE, venues);
       const onWay: OnWayGroup[] = L.walkers
         .filter((w) => w.venueId === PLAYER_VENUE && w.eatUntil === null && !w.homeward)
         .map((w) => {

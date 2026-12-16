@@ -247,6 +247,11 @@ export function maybeSpawnGuest(state: SimulationState, rng: Rng): Guest[] {
   if (state.businessClass === 'foodtrucken') {
     if (state.waitingIds.length >= state.policies.capacity) return [];
   }
+  // ORDER 389G follow-up (Anders 2026-12-16) — när VillageLife driver byns
+  // walkers in till vagnen är pricken, figuren och sim.guest samma person
+  // (389F §9-10). maybeSpawnGuest ska inte spawna parallellt då, bara i rena
+  // sim-tester där ingen scen kör.
+  if (state.economy.businessClass === 'foodtruck' && state.day.truckByVillageLife) return [];
   // ORDER 389F.1 (Anders 2026-12-16) — kapaciteten per halvtimmesruta vid
   // vagnen. Nya ankomster över servePerCell per cell väntar till nästa cell
   // (det är därför kön växer i rusningen). Startvärde 8; +3 med extra personal.
