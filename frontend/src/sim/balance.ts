@@ -406,7 +406,10 @@ export const DISTRICTS = {
       // ORDER 350B B1 (Anders 2026-12-03): Torget läser kvaliteten lågt. Förut 0 — spelaren märkte inget av sin
       // kunskap här, vilket bröt grundregeln om synliga val. 0,6 är ett startvärde som kalibreras mot målen i § 3.
       pool: 1, doorMix: null, walletPriceK: 1, walletComfortK: 1, pickiness: 0.6, starK: 1, quality: 'whole',
-      weekday: null, outOfTermK: 1, termK: 1, seasonByWeek: null, marketK: 1, conferenceK: 1, weatherK: null, openWeeks: null
+      // ORDER 389F kalibreringsbeslut 2 (Anders 2026-12-16): vädret ska
+      // påverka Torget. Sol drar folk ut; regn stannar hemma. Siffror från
+      // §F.2 i ordern.
+      weekday: null, outOfTermK: 1, termK: 1, seasonByWeek: null, marketK: 1, conferenceK: 1, weatherK: { sun: 1.15, rain: 0.6, wind: 0.85, cool: 0.9 }, openWeeks: null
     },
     student: {
       // Studenter och unga: liten plånbok, låg till medel kräsenhet, terminstid, vardagar och AW.

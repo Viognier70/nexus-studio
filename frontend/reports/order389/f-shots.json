@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-12-16T12:22:00.028Z",
+  "startedAt": "2026-12-16T13:02:17.901Z",
   "shots": [
     {
       "name": "389f-radar-mid-rush",
       "ok": true
     },
     {
-      "name": "389f-radar-with-waiters",
+      "name": "389f-almost-enough-5x5",
       "ok": true
     },
     {
@@ -14,5 +14,5 @@
       "ok": true
     }
   ],
-  "finishedAt": "2026-12-16T12:23:02.665Z"
+  "finishedAt": "2026-12-16T13:03:08.717Z"
 }

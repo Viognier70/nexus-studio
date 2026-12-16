@@ -2189,6 +2189,9 @@ export type SimAction =
   // "kön > lager"-läget (TensionRow orange + TensionMovesCard) utan att vänta
   // på organisk kö.
   | { type: 'DEV_INJECT_WAITERS'; count: number }
+  // ORDER 389F k2.7 dev-only — sätt truckInventory till ett exakt antal
+  // portioner för skärmbilder av "nästan räcker"-läget.
+  | { type: 'DEV_SET_TRUCK_PORTIONS'; portions: number }
   // ORDER 048 §5 — answer to the professional question currently
   // held in state.scenario.pendingQuestion. `index` picks one of
   // the pending options; the reducer looks up correctness against

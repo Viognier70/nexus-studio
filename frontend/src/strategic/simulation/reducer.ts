@@ -852,6 +852,15 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         waitingIds: [...state.waitingIds, ...fakeGuests.map((g) => g.id)]
       };
     }
+    case 'DEV_SET_TRUCK_PORTIONS': {
+      // ORDER 389F k2.7 dev-only — sätt lagret direkt för skärmbilder.
+      const portions = Math.max(0, action.portions);
+      const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+      const newInv = portions === 0
+        ? { ...inv, lots: [] }
+        : { ...inv, lots: [{ portions, boughtOn: state.day.dayNumber, lastEvening: state.day.dayNumber + 1, perPortionSek: 10 }] };
+      return { ...state, day: { ...state.day, truckInventory: newInv } };
+    }
     case 'DEV_SEED_EXAM_RESULT': {
       // ORDER 387 dev-only — seed bestExamCorrect OCH en bronsmedalj i stensota,
       // så introductionStep(s) returnerar 'bank' och LadderOfferCard öppnar
@@ -1286,20 +1295,22 @@ function tensionHalfPortion(state: SimulationState): SimulationState {
 }
 
 // ORDER 389C — vid dagens slut: bedöm utfallen för dagens tension-moves.
+// ORDER 389F kalibreringsbeslut 2 (2026-12-16): rushBuy är 'good' bara om
+// INGEN blev utan efter leveransen (walkedCount === 0). Detta gör dragets
+// goda-utfall mer selektivt så Kunnig/Ignorerande kan skilja sig åt.
 // Heuristik:
-//  - rushBuy: 'good' om spelaren slapp walkedCount > 0 eller fick in extra intäkter.
+//  - rushBuy: 'good' om walkedCount === 0 (ingen gick utan efter leveransen).
 //  - tellQueue: 'good' om walkedCount <= 3 (lugnare uppbrott begränsade följden).
 //  - halfPortion: 'good' om seatedTonight > walkedCount (fler blev serverade än gick).
 export function scoreTensionMoves(draft: SimulationState): void {
   if (!draft.tensionMovesLog || draft.tensionMovesLog.length === 0) return;
   const walked = draft.day.walkedCount ?? 0;
   const seated = draft.day.seatedTonight ?? 0;
-  const soldOut = Boolean(draft.day.truckSoldOutAt);
   const today = draft.day.dayNumber;
   draft.tensionMovesLog = draft.tensionMovesLog.map((e) => {
     if (e.day !== today || e.outcome !== 'unknown') return e;
     let good = false;
-    if (e.move === 'rushBuy') good = !soldOut;
+    if (e.move === 'rushBuy') good = walked === 0;
     else if (e.move === 'tellQueue') good = walked <= 3;
     else if (e.move === 'halfPortion') good = seated > walked;
     return { ...e, outcome: good ? 'good' : 'bad' };

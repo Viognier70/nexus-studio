@@ -30,7 +30,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startInFoodtruck, tickUntil } from '../weekHarness';
 import { reducer } from '../../simulation/reducer';
-import { SAUSAGE, SITTING, CLOCK, WEEK, INCIDENTS } from '../../../sim/balance';
+import { DISTRICTS, SAUSAGE, SITTING, CLOCK, WEEK, INCIDENTS } from '../../../sim/balance';
+import { truckWeatherForecast } from '../../../sim/truckLife';
 import { totalTruckPortions } from '../../../sim/truckInventory';
 import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { calendarFor } from '../../../sim/calendar';
@@ -45,12 +46,15 @@ interface EveningResult {
   seed: number;
   dayNumber: number;
   weekday: string;
+  weekNumber: number;
   startPortions: number;
   guestsWanted: number;       // plannedPlayerDemand (389F.9 — efterfrågan efter konkurrens)
-  seatedTonight: number;      // sålda portioner
+  seatedTonight: number;      // sålda portioner (betalade gäster)
+  walkedCount: number;        // gäster som blev utan (389F.5 — efterfrågan = seated + walked)
   reachedLow: boolean;
   soldOut: boolean;
   wastedPortions: number;
+  resultSek: number;          // kvällens resultat (intäkt - kostnad)
   rushBuyUsed: boolean;
   tellQueueUsed: boolean;
   halfPortionUsed: boolean;
@@ -77,28 +81,43 @@ function buyFor(state: SimulationState, type: PlayerType, history: EveningResult
   if (type === 'alltid-minst') return [smallPack()];
   if (type === 'ignorerande') return fillToTarget(ignoreTarget);
   // Kunnig — prognos (behåller 10 % marginal per §F-kalibrering).
+  // ORDER 389F kalibreringsbeslut 2 (2026-12-16): räknar på efterfrågan
+  // (seatedTonight + walkedCount), inte sålda portioner. Multiplicera med
+  // väderprognosens faktor (truckWeatherForecast + weatherK på Torget).
   const cal = calendarFor(state.day.dayNumber);
-  const lastWeekSame = history.filter((h) => calendarFor(h.dayNumber).weekday === cal.weekday).pop();
+  const sameWeekday = history.filter((h) => calendarFor(h.dayNumber).weekday === cal.weekday);
+  const demandOf = (r: EveningResult) => r.seatedTonight + r.walkedCount;
   const yesterday = history[history.length - 1];
-  let forecast: number;
-  if (lastWeekSame) {
-    forecast = lastWeekSame.seatedTonight;
+  let baseForecast: number;
+  if (sameWeekday.length > 0) {
+    // Snittet av tidigare samma veckodag (efterfrågan).
+    baseForecast = sameWeekday.reduce((s, h) => s + demandOf(h), 0) / sameWeekday.length;
   } else if (yesterday) {
     const dayFactor = (WEEK.guestFactor[cal.weekday] ?? 1) / (WEEK.guestFactor[calendarFor(yesterday.dayNumber).weekday] ?? 1);
-    forecast = yesterday.seatedTonight * dayFactor;
+    baseForecast = demandOf(yesterday) * dayFactor;
   } else {
-    // Första kvällen: använd spelets riktiga efterfrågan efter konkurrens (389F.9).
-    forecast = plannedPlayerDemand(state);
+    // Första kvällen: använd spelets sanna efterfrågan (389F.9).
+    baseForecast = plannedPlayerDemand(state);
   }
-  const target = Math.ceil(forecast * 1.1); // 10 % marginal
+  // Väderprognosens multiplikator: Kunnig läser prognosen på morgonen och
+  // justerar inköpet (men prognosen stämmer bara 7/10).
+  const weatherKey = truckWeatherForecast(state.seed ?? 0, state.day.dayNumber);
+  const weatherKMap = DISTRICTS.list.torget.weatherK;
+  const weatherFactor = weatherKMap ? weatherKMap[weatherKey] : 1;
+  const target = Math.ceil(baseForecast * weatherFactor * 1.1); // 10 % marginal
   return fillToTarget(target);
 }
 
-function runOneEvening(seed: number, type: PlayerType, dayNumber: number, history: EveningResult[], initState?: SimulationState, ignoreTarget = 40): { result: EveningResult; next: SimulationState } {
-  let s = initState ?? startInFoodtruck(seed, dayNumber);
-  if (s.day.dayNumber !== dayNumber) {
-    s = { ...s, day: { ...s.day, dayNumber } };
-  }
+function runOneEvening(seed: number, type: PlayerType, dayNumber: number, history: EveningResult[], _unused?: SimulationState, ignoreTarget = 40): { result: EveningResult; next: SimulationState } {
+  // ORDER 389F k2.4 (måttet på svinn): tidigare försök att bära state mellan
+  // dagar hängde i tickUntil (dinner-service tog > 60s per dag × många dagar).
+  // Här är varje kväll en fristående sim med startInFoodtruck(seed, day). Svinnet
+  // räknas som portioner KVAR vid stängning (startPortions - serverat); det ger
+  // en övre gräns på svinn den dagen (shelfEvenings=2 innebär att en del kan
+  // överleva nästa kväll, men för harness-syftet är den här siffran ett ärligt
+  // mått på "för-mycket-inköpt".
+  let s = startInFoodtruck(seed, dayNumber);
+  void _unused;
   // Köket satt
   if (!s.economy.foodtruckCuisine) {
     s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
@@ -154,20 +173,34 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     }
     return x;
   });
-  const wasted = (result.lastTruckWaste?.wastedPortions ?? 0);
+  // ORDER 389F k2.4 — svinn mäts som portioner KVAR vid stängning
+  // (startPortions - sålt). Det är en övre gräns per dag; shelfEvenings=2
+  // gör att en del kan återanvändas nästa kväll, men för harness-syftet
+  // är det ett ärligt mått på "för-mycket-inköpt". Fristående-sim-körning
+  // utan state carry.
+  const leftAtClose = totalTruckPortions(result.day.truckInventory);
+  const wasted = Math.max(0, leftAtClose);
   const moves = result.tensionMovesLog ?? [];
   const todaysMoves = moves.filter((m) => m.day === dayNumber);
   const seatedTonight = result.day.seatedTonight ?? 0;
+  const walkedCount = result.day.walkedCount ?? 0;
+  // ORDER 389F k2.1 — kvällens resultat i kronor: intäkt minus kvällens kostnad.
+  // Slim: economy.eveningResults.last-matching-day.resultSek. Om inte där: 0.
+  const er = (result.economy.eveningResults ?? []).find((e) => e.dayNumber === dayNumber);
+  const resultSek = er?.resultSek ?? 0;
   const ev: EveningResult = {
     seed,
     dayNumber,
     weekday: calendarFor(dayNumber).weekday,
+    weekNumber: calendarFor(dayNumber).week,
     startPortions,
     guestsWanted: Math.round(guestsWanted),
     seatedTonight,
+    walkedCount,
     reachedLow,
     soldOut: !!result.day.truckSoldOutAt,
     wastedPortions: wasted,
+    resultSek,
     rushBuyUsed: todaysMoves.some((m) => m.move === 'rushBuy'),
     tellQueueUsed: todaysMoves.some((m) => m.move === 'tellQueue'),
     halfPortionUsed: todaysMoves.some((m) => m.move === 'halfPortion'),
@@ -189,12 +222,33 @@ function summarize(results: EveningResult[], label: string) {
   const rushGood = allMoves.filter((m) => m.move === 'rushBuy' && m.outcome === 'good').length;
   const tellGood = allMoves.filter((m) => m.move === 'tellQueue' && m.outcome === 'good').length;
   const halfGood = allMoves.filter((m) => m.move === 'halfPortion' && m.outcome === 'good').length;
+  // ORDER 389F k2 — vecko-resultat per spelartyp: snitt av resultSek grupperad per weekNumber.
+  const byWeek: Record<number, { sum: number; n: number }> = {};
+  for (const r of results) {
+    const w = r.weekNumber;
+    if (!byWeek[w]) byWeek[w] = { sum: 0, n: 0 };
+    byWeek[w].sum += r.resultSek;
+    byWeek[w].n += 1;
+  }
+  const weekResults = Object.entries(byWeek).map(([w, v]) => ({
+    week: Number(w),
+    sumSek: Math.round(v.sum),
+    avgPerEveningSek: v.n > 0 ? Math.round(v.sum / v.n) : 0,
+    evenings: v.n
+  })).sort((a, b) => a.week - b.week);
+  const totalSek = results.reduce((a, r) => a + r.resultSek, 0);
+  const avgWasted = n === 0 ? 0 : results.reduce((a, r) => a + r.wastedPortions, 0) / n;
+  const avgWalked = n === 0 ? 0 : results.reduce((a, r) => a + r.walkedCount, 0) / n;
   return {
     label,
     n,
     lowPct: pct(low),
     outPct: pct(out),
     wasteOver10Pct: pct(wasteHi),
+    avgWastedPortions: Math.round(avgWasted * 10) / 10,
+    avgWalkedCount: Math.round(avgWalked * 10) / 10,
+    totalResultSek: Math.round(totalSek),
+    weekResults,
     rushBuy: { used: rushUse, usedPct: pct(rushUse), good: rushGood },
     tellQueue: { used: tellUse, usedPct: pct(tellUse), good: tellGood },
     halfPortion: { used: halfUse, usedPct: pct(halfUse), good: halfGood }
@@ -298,9 +352,16 @@ describe('ORDER 389E v3 — harness 20 frön × 4 spelartyper × 4 veckor', () =
     }
     console.log('\nTabellen (per spelartyp):');
     for (const row of summary) {
-      console.log(`${row.label.padEnd(13)} Få kvar ${row.lowPct.padStart(4)} · Slut ${row.outPct.padStart(4)} · svinn>10 ${row.wasteOver10Pct.padStart(4)}`);
+      console.log(`${row.label.padEnd(13)} Få kvar ${row.lowPct.padStart(4)} · Slut ${row.outPct.padStart(4)} · svinn>10 ${row.wasteOver10Pct.padStart(4)} · ⌀svinn ${String(row.avgWastedPortions).padStart(5)} · ⌀walked ${String(row.avgWalkedCount).padStart(5)}`);
       console.log(`                rushBuy=${row.rushBuy.used}/${row.n} (${row.rushBuy.good} goda), tellQueue=${row.tellQueue.used} (${row.tellQueue.good} goda), halfPortion=${row.halfPortion.used} (${row.halfPortion.good} goda)`);
+      console.log(`                Vecka: ${row.weekResults.map((w) => `v${w.week}=${w.sumSek}kr`).join(', ')} · totalt ${row.totalResultSek} kr`);
     }
+
+    // Kunnig vs Ignorerande sida vid sida
+    const kunnigRow = summary.find((r) => r.label === 'kunnig')!;
+    const ignRow = summary.find((r) => r.label === 'ignorerande')!;
+    const lift = ignRow.totalResultSek > 0 ? ((kunnigRow.totalResultSek - ignRow.totalResultSek) / Math.abs(ignRow.totalResultSek)) * 100 : 0;
+    console.log(`\nKunnig vs Ignorerande: total ${kunnigRow.totalResultSek} vs ${ignRow.totalResultSek} kr — Kunnig är ${lift.toFixed(1)} % ${lift >= 0 ? 'högre' : 'lägre'}.`);
 
     // Grundregel: ignorerande ska ha mer Slut än kunnig; alltid-max ska ha mer svinn än kunnig.
     const kOut = allResults['kunnig'].filter((r) => r.soldOut).length;
