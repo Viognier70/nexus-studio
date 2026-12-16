@@ -1304,19 +1304,21 @@ function tensionHalfPortion(state: SimulationState): SimulationState {
 // goda-utfall mer selektivt så Kunnig/Ignorerande kan skilja sig åt.
 // Heuristik:
 //  - rushBuy: 'good' om walkedCount === 0 (ingen gick utan efter leveransen).
-//  - tellQueue: 'good' om walkedCount <= 3 (lugnare uppbrott begränsade följden).
-//  - halfPortion: 'good' om seatedTonight > walkedCount (fler blev serverade än gick).
+//  - tellQueue: 'good' om minst 3 gäster blev utan (ryktesförlusten halverades
+//    och gjorde faktiskt skillnad) — ORDER 389F k4 §3.
+//  - halfPortion: 'good' om minst 2 gäster fått halv portion (draget nådde
+//    gästerna) — ORDER 389F k4 §3.
 export function scoreTensionMoves(draft: SimulationState): void {
   if (!draft.tensionMovesLog || draft.tensionMovesLog.length === 0) return;
   const walked = draft.day.walkedCount ?? 0;
-  const seated = draft.day.seatedTonight ?? 0;
+  const halfServed = draft.day.tensionMoves?.halfPortionServed ?? 0;
   const today = draft.day.dayNumber;
   draft.tensionMovesLog = draft.tensionMovesLog.map((e) => {
     if (e.day !== today || e.outcome !== 'unknown') return e;
     let good = false;
     if (e.move === 'rushBuy') good = walked === 0;
-    else if (e.move === 'tellQueue') good = walked <= 3;
-    else if (e.move === 'halfPortion') good = seated > walked;
+    else if (e.move === 'tellQueue') good = walked >= 3;
+    else if (e.move === 'halfPortion') good = halfServed >= 2;
     return { ...e, outcome: good ? 'good' : 'bad' };
   });
 }
@@ -2543,9 +2545,22 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
       // ORDER 389C — "Dela de sista": halva portioner ger halvt pris och
       // nöjdheten per gäst sjunker med TENSION.halfPortionSatisfactionK (0,7).
+      // ORDER 389F k4 §2 (Anders 2026-12-16) — bara de sista portionerna
+      // (`halfPortionMax`, startvärde 5) blir 2 × halfPortionMax halva. Räknas
+      // bara när lagret är nere på halfPortionMax eller mindre, och max så
+      // många halva gäster får halv portion (day.halfPortionServed).
       if (truck && draft.day.tensionMoves?.halfPortionAt != null) {
-        rev *= 0.5;
-        guest.satisfaction = Math.max(0, guest.satisfaction * TENSION.halfPortionSatisfactionK);
+        const servedSoFar = draft.day.tensionMoves?.halfPortionServed ?? 0;
+        const cap = TENSION.halfPortionMax * 2;
+        const leftNow = draft.day.truckInventory ? draft.day.truckInventory.lots.reduce((a, l) => a + (l.item === 'korv' || l.item === 'bread' || !l.item ? l.portions : 0), 0) / 2 : 0;
+        if (servedSoFar < cap && leftNow <= TENSION.halfPortionMax * 2) {
+          rev *= 0.5;
+          guest.satisfaction = Math.max(0, guest.satisfaction * TENSION.halfPortionSatisfactionK);
+          draft.day = {
+            ...draft.day,
+            tensionMoves: { ...(draft.day.tensionMoves ?? {}), halfPortionServed: servedSoFar + 1 }
+          };
+        }
       }
       // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
       if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');

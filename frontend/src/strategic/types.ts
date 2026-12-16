@@ -1063,6 +1063,9 @@ export interface DayState {
     rushBuyArrivesAt?: number | null;   // simTime då småpacket kommer (delay i halvtimmesrutor)
     tellQueueAt?: number | null;        // simTime när Säg till kön dispatchades
     halfPortionAt?: number | null;      // simTime när Dela de sista dispatchades
+    // ORDER 389F k4 §2 — antal gäster som fått halv portion sedan halfPortionAt.
+    // Max 2 × TENSION.halfPortionMax (10). När taket nås slutar halveringen.
+    halfPortionServed?: number;
   };
   // ORDER 318 — dagens inköp per vara: portioner per rätt, glas per dryck
   // (morgonens Inköp i dag; det som står i lager sedan förut räknas inte).

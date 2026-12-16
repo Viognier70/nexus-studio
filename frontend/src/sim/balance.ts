@@ -1702,6 +1702,12 @@ export const TENSION = {
   toldQueueLeaveShare: 0.15,
   // 389C "Dela de sista": halva portioner ger en lägre nöjdhet per gäst.
   halfPortionSatisfactionK: 0.7,
+  // 389F k4 §2 (Anders 2026-12-16): Dela de sista gäller bara de sista
+  // portionerna — högst `halfPortionMax` fulla portioner (startvärde 5) som
+  // blir 2 × halfPortionMax halva (10). Draget kan alltså inte rädda en stor
+  // brist. Räknas bara när lagret har gått ned till halfPortionMax eller
+  // mindre.
+  halfPortionMax: 5,
   // 389F.12: ett gott svar eller recension höjer ryktet, men personerna börjar
   // vända först efter en fördröjning (spelminuter).
   rumourDelayMin: 10,

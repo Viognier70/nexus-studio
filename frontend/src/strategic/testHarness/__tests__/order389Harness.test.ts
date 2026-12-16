@@ -59,6 +59,14 @@ interface EveningResult {
   tellQueueUsed: boolean;
   halfPortionUsed: boolean;
   tensionLog: Array<{ move: string; outcome: string }>;
+  // ORDER 389F k4 §1b/§6 (Anders 2026-12-16) — nya mätvärden.
+  wasteFeeSek: number;         // miljöavgift för svinn
+  wasteGoodsSek: number;       // varukostnaden för det som slängdes
+  variableSek: number;         // inköpets varukost under dagen
+  revenueSek: number;          // kvällens intäkt
+  kitchenPercent: number;      // (variable + wasteGoods + wasteFee) / revenue
+  ecologicalEnd: number;       // ekologiska poäng vid kvällens slut
+  halfPortionServed: number;   // antal gäster som fick halv portion
 }
 
 function largePack(): { type: 'BUY_TRUCK_PACK'; pack: 'large' } { return { type: 'BUY_TRUCK_PACK', pack: 'large' }; }
@@ -144,12 +152,14 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     return x.day.period === 'evening' || x.day.period === 'morning';
   }, 'best', false, undefined, (x) => {
     if (x.day.period !== 'dinner') return x;
+    // ORDER 389F k4 §5 (Anders 2026-12-16) — alltid-max och alltid-minst
+    // använder INGA val under kvällen. De är rena inköpsstrategier.
+    if (type === 'alltid-max' || type === 'alltid-minst') return x;
     const left = totalTruckPortions(x.day.truckInventory);
     const queue = x.guests.filter((g) => g.state === 'waiting').length;
     const short = Math.max(0, queue - left);
     const moves = x.day.tensionMoves ?? {};
 
-    // Beräkna "slut runt"-uppskattning på takten sedan servicestart.
     const nowMin = Math.floor((x.simTime - (x.day.periodStartAt ?? 0)) / 60) + serviceStartMin;
     const startPort = x.day.truckInventory?.startPortions ?? 0;
     const sold = Math.max(0, startPort - left);
@@ -158,18 +168,37 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     const outAtMin = ratePerMin > 0.01 ? nowMin + left / ratePerMin : serviceEndMin + 60;
     const minsLeftOfService = serviceEndMin - nowMin;
     const slotsLeft = Math.floor(minsLeftOfService / CLOCK.cellMinutes);
+    const expectedShortfall = Math.max(0, Math.round((outAtMin - serviceEndMin) * ratePerMin));
+    void expectedShortfall;
+    const twentyOClock = 20 * INCIDENTS.minutesPerHour;
+    // Radarns inflöde: antal walkers mot spelaren inom radarHorizonMin.
+    const inflow = x.day.villageWalkers?.filter((w) => w.venueId === 'player' && !w.materializedGuest).length ?? 0;
 
-    // Rush buy: estimate före 21.00 och ≥ 2 rutor kvar.
-    if (moves.rushBuyAt == null && left > 0 && outAtMin < twentyOneHundredMin && slotsLeft >= 2) {
-      return reducer(x, { type: 'TENSION_RUSH_BUY' });
+    if (type === 'kunnig') {
+      // ORDER 389F k4 §4 — Kunnig använder valen med omdöme.
+      // Rush buy: väntad brist ≥ 3 portioner, före 20:00, inflöde på radarn.
+      const projectedShort = ratePerMin > 0.01 ? Math.max(0, Math.round((serviceEndMin - nowMin) * ratePerMin - left)) : 0;
+      if (moves.rushBuyAt == null && left > 0 && nowMin < twentyOClock && projectedShort >= 3 && inflow >= 1) {
+        return reducer(x, { type: 'TENSION_RUSH_BUY' });
+      }
+      // Säg till kön: bristen väntas bli större än 5.
+      if (moves.tellQueueAt == null && short > 5) {
+        return reducer(x, { type: 'TENSION_TELL_QUEUE' });
+      }
+      // Dela de sista: bristen väntas bli 5 eller mindre.
+      if (moves.halfPortionAt == null && short > 0 && short <= 5) {
+        return reducer(x, { type: 'TENSION_HALF_PORTION' });
+      }
+      void slotsLeft; void twentyOneHundredMin;
+      return x;
     }
-    // Säg till kön: när portioner fattas.
-    if (moves.tellQueueAt == null && short > 0) {
-      return reducer(x, { type: 'TENSION_TELL_QUEUE' });
-    }
-    // Dela de sista: när portioner fattas.
-    if (moves.halfPortionAt == null && short > 0) {
-      return reducer(x, { type: 'TENSION_HALF_PORTION' });
+    if (type === 'ignorerande') {
+      // ORDER 389F k4 §3 (beslut 3 oförändrad för ignorerande) — använder
+      // *Skicka efter mer* först när lagret redan är slut, inga andra val.
+      if (moves.rushBuyAt == null && left === 0) {
+        return reducer(x, { type: 'TENSION_RUSH_BUY' });
+      }
+      return x;
     }
     return x;
   });
@@ -188,6 +217,14 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
   // Slim: economy.eveningResults.last-matching-day.resultSek. Om inte där: 0.
   const er = (result.economy.eveningResults ?? []).find((e) => e.dayNumber === dayNumber);
   const resultSek = er?.resultSek ?? 0;
+  // ORDER 389F k4 §1b/§6 — rapportera svinn-avgift, köksprocent, ekologiska
+  // poäng och halva portioner per kväll.
+  const transfer = result.day.transfer;
+  const wasteFeeSek = transfer?.wasteFeeSek ?? 0;
+  const wasteGoodsSek = result.lastTruckWaste?.dayNumber === dayNumber ? result.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
+  const variableSek = transfer?.variableSek ?? 0;
+  const revenueSek = transfer?.revenueSek ?? 0;
+  const kitchenP = revenueSek > 0 ? (variableSek + wasteGoodsSek + wasteFeeSek) / revenueSek : 0;
   const ev: EveningResult = {
     seed,
     dayNumber,
@@ -204,7 +241,14 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     rushBuyUsed: todaysMoves.some((m) => m.move === 'rushBuy'),
     tellQueueUsed: todaysMoves.some((m) => m.move === 'tellQueue'),
     halfPortionUsed: todaysMoves.some((m) => m.move === 'halfPortion'),
-    tensionLog: todaysMoves
+    tensionLog: todaysMoves,
+    wasteFeeSek,
+    wasteGoodsSek,
+    variableSek,
+    revenueSek,
+    kitchenPercent: kitchenP,
+    ecologicalEnd: result.capitals.values.ecological,
+    halfPortionServed: result.day.tensionMoves?.halfPortionServed ?? 0
   };
   return { result: ev, next: result };
 }
@@ -239,6 +283,18 @@ function summarize(results: EveningResult[], label: string) {
   const totalSek = results.reduce((a, r) => a + r.resultSek, 0);
   const avgWasted = n === 0 ? 0 : results.reduce((a, r) => a + r.wastedPortions, 0) / n;
   const avgWalked = n === 0 ? 0 : results.reduce((a, r) => a + r.walkedCount, 0) / n;
+  // ORDER 389F k4 §1b/§6 (Anders 2026-12-16) — nya kolumner.
+  const avgKitchenP = n === 0 ? 0 : results.reduce((a, r) => a + r.kitchenPercent, 0) / n;
+  const avgEcologicalEnd = n === 0 ? 0 : results.reduce((a, r) => a + r.ecologicalEnd, 0) / n;
+  const avgWasteFee = n === 0 ? 0 : results.reduce((a, r) => a + r.wasteFeeSek, 0) / n;
+  const avgHalfServed = n === 0 ? 0 : results.reduce((a, r) => a + r.halfPortionServed, 0) / n;
+  // Inköpets kostnad (§6): blev utan × marginal + svinn × varukostnad + halva portioner × halvt pris.
+  // Marginal per gäst ≈ FOODTRUCK.billSek × (1 − goodsShare) ≈ 95 × 0,65 ≈ 62.
+  const MARGIN_PER_GUEST = 95 * 0.65;
+  const GOODS_PER_PORTION = 95 * 0.35;
+  const HALF_PRICE_LOST = 95 / 2;
+  const avgPurchaseCost = n === 0 ? 0
+    : results.reduce((a, r) => a + r.walkedCount * MARGIN_PER_GUEST + r.wastedPortions * GOODS_PER_PORTION + r.halfPortionServed * HALF_PRICE_LOST, 0) / n;
   return {
     label,
     n,
@@ -251,7 +307,12 @@ function summarize(results: EveningResult[], label: string) {
     weekResults,
     rushBuy: { used: rushUse, usedPct: pct(rushUse), good: rushGood },
     tellQueue: { used: tellUse, usedPct: pct(tellUse), good: tellGood },
-    halfPortion: { used: halfUse, usedPct: pct(halfUse), good: halfGood }
+    halfPortion: { used: halfUse, usedPct: pct(halfUse), good: halfGood },
+    avgKitchenPercent: Math.round(avgKitchenP * 1000) / 10 + '%',
+    avgEcologicalEnd: Math.round(avgEcologicalEnd * 1000) / 1000,
+    avgWasteFeeSek: Math.round(avgWasteFee),
+    avgHalfPortionServed: Math.round(avgHalfServed * 10) / 10,
+    avgPurchaseCostSek: Math.round(avgPurchaseCost)
   };
 }
 
