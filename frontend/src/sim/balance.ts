@@ -2512,12 +2512,34 @@ export const ITEM_BATCH = {
 
 // ORDER 360R (Anders 2026-12-09) — foodtruckens lager: storpack/småpack vid luckan,
 // två kvällars hållbarhet och svinnet vid stängning. Siffrorna styr sim/truckInventory.ts.
+//
+// ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — lagret delas upp i
+// korv, bröd och tillbehör med egen hållbarhet (bröd 1 kväll, korv 3, tillbehör 7).
+// En portion = 1 korv + 1 bröd + andel tillbehör. Startvärdet `shelfEvenings`
+// nedan är bakåtkompatibelt tak för single-item-lot (används av gamla tester som
+// inte har brytit upp lagret än); de nya `shelfEveningsByItem` gäller från 389G.
 export const TRUCK_INVENTORY = {
   section: 'Verksamhetsklasserna',
   openQuestion: 'F53',
-  // Färsk mat håller så här många kvällar, inköpskvällen medräknad: en portion köpt
-  // måndag säljs måndag och tisdag och blir svinn efter tisdagens service.
-  shelfEvenings: 2
+  shelfEvenings: 2,
+  shelfEveningsByItem: { korv: 3, bread: 1, extras: 7 } as Record<string, number>,
+  // Varje portion kräver en korv och ett bröd, plus en andel tillbehör. Tillbehör
+  // (senap, ketchup) räcker till ett antal portioner.
+  extrasPerPortion: 1 / 20
+} as const;
+
+// ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — miljöavgiften för
+// foodtruckens svinn. Avgiften dras från kvällens kassa när något slängs, på
+// egen rad i bokslutet (Miljöavgift för svinn). Köksprocenten är (varukostnad
+// + svinn + miljöavgift) / intäkt — riktvärde 0,35. Ekologiska poäng faller
+// med svinn (−0,1 per 5 slängda portioner) och stiger utan svinn (+0,05/kväll).
+export const TRUCK_WASTE = {
+  section: 'Verksamhetsklasserna',
+  feeShareOfGoods: 0.5,
+  pickupFeeSek: 100,
+  kitchenPercentTarget: 0.35,
+  ecologicalDropPer5Portions: 0.1,
+  ecologicalLiftPerCleanEvening: 0.05
 } as const;
 
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,

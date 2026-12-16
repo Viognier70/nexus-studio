@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SITTING, TENSION, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SITTING, TENSION, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -2840,17 +2840,29 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         const settled = settleTruckWaste(next.day.truckInventory, next.day.dayNumber);
         next.day = { ...next.day, truckInventory: settled.inv };
         next.lastTruckWaste = settled.waste;
-        if (settled.waste.wastedSek > 0) {
-          applyCashCost(next, settled.waste.wastedSek);
-          postLedger(next, { category: 'waste', amount: -settled.waste.wastedSek, cause: strings.waste.ledger, causeId: 'truck-waste' });
+        // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — varukostnaden för
+        // det som slängs (wastedGoodsSek) räknas redan som dagens kostnad eftersom
+        // inköpet drogs vid BUY_TRUCK_PACK. Här läggs miljöavgiften (TRUCK_WASTE)
+        // ovanpå — pickup-avgift + andel av varukostnaden — och svinnet sänker
+        // de ekologiska poängen (-0,1 per 5 slängda portioner).
+        if (settled.waste.wasteFeeSek > 0) {
+          applyCashCost(next, settled.waste.wasteFeeSek);
+          postLedger(next, { category: 'waste', amount: -settled.waste.wasteFeeSek, cause: strings.waste.ledger, causeId: 'truck-waste-fee' });
           const m = next.eveningAccount?.metrics;
-          if (m) next.eveningAccount = { ...next.eveningAccount!, metrics: { ...m, cost: m.cost + settled.waste.wastedSek, result: m.result - settled.waste.wastedSek } };
+          if (m) next.eveningAccount = { ...next.eveningAccount!, metrics: { ...m, cost: m.cost + settled.waste.wasteFeeSek, result: m.result - settled.waste.wasteFeeSek } };
           next.eventStream = [...next.eventStream, {
             at: next.simTime,
-            text: strings.truckStock.wasteLine(settled.waste.wastedPortions, strings.service.meters.sek(settled.waste.wastedSek.toLocaleString(numberLocale()))),
+            text: strings.truckStock.wasteLine(settled.waste.wastedPortions, strings.service.meters.sek(settled.waste.wasteFeeSek.toLocaleString(numberLocale()))),
             category: 'ambient', causeTag: 'stock_out', causeChainId: null,
             sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
           }];
+        }
+        // Ekologiska poäng: faller med svinn, stiger långsamt utan svinn.
+        if (settled.waste.wastedPortions > 0) {
+          const drop = (settled.waste.wastedPortions / 5) * TRUCK_WASTE.ecologicalDropPer5Portions;
+          next.capitals.values.ecological = Math.max(0, next.capitals.values.ecological - drop);
+        } else {
+          next.capitals.values.ecological = Math.min(1, next.capitals.values.ecological + TRUCK_WASTE.ecologicalLiftPerCleanEvening);
         }
       }
       // ORDER 289 — kvällens första skärm: sopbilen när den kom, annars

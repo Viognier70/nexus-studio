@@ -6,26 +6,38 @@
 //
 // Foodtrucken har bara en vara (kvällens portioner, oavsett kök). Inköpet görs i storpack
 // (ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish = 20 portioner, 15 % rabatt per portion)
-// eller småpack (ITEM_BATCH.dish = 5 portioner, fullt pris). Portionerna står i partier med
-// inköpsdag och sista kväll (TRUCK_SHELF_EVENINGS = 2): en portion köpt måndag säljs
-// måndag och tisdag, och blir svinn efter tisdagens service.
+// eller småpack (ITEM_BATCH.dish = 5 portioner, fullt pris).
 //
-// Det här är en egen modul — foodtrucken sparas inte i state.dishPortions/dishLots (som
-// bygger på menyn). Lagret läggs direkt på day.truckInventory och räknas ned i service.ts
-// när en gäst betalar vid luckan.
+// ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — lagret delas upp i korv, bröd
+// och tillbehör med egen hållbarhet. En portion = 1 korv + 1 bröd + andel tillbehör. Bröd
+// håller 1 kväll, korv 3, tillbehör 7 (TRUCK_INVENTORY.shelfEveningsByItem). Det som går ut
+// blir svinn med miljöavgift (TRUCK_WASTE). Köksprocenten i bokslutet räknar varukost + svinn
+// + miljöavgift mot intäkt.
+//
+// Lagret läggs direkt på day.truckInventory och räknas ned i service.ts när en gäst betalar.
 
-import { FOODTRUCK, ITEM_BATCH, TRUCK_INVENTORY } from './balance';
+import { FOODTRUCK, ITEM_BATCH, TRUCK_INVENTORY, TRUCK_WASTE } from './balance';
 
-/** Antal kvällar en foodtruck-portion håller (inköpskvällen medräknad). */
+export type TruckItem = 'korv' | 'bread' | 'extras';
+
+/** Hur många kvällar ett livsmedel håller (inköpskvällen medräknad). */
+export function truckShelfEvenings(item: TruckItem): number {
+  return TRUCK_INVENTORY.shelfEveningsByItem[item] ?? TRUCK_INVENTORY.shelfEvenings;
+}
+
+/** Bakåtkompatibelt: single-shelf-tak (används av gamla tester). */
 export const TRUCK_SHELF_EVENINGS = TRUCK_INVENTORY.shelfEvenings;
 
 export interface TruckPortionLot {
+  /** Vilket livsmedel — undefined för bakåtkompatibla single-item-lots. */
+  item?: TruckItem;
+  /** Antal enheter (portioner för korv/bread; andelar × extrasPerPortion för extras). */
   portions: number;
-  /** Spelets dag då portionerna köptes. */
+  /** Spelets dag då partiet köptes. */
   boughtOn: number;
-  /** Den sista kvällen de går att sälja. */
+  /** Den sista kvällen partiet går att använda. */
   lastEvening: number;
-  /** Vad en portion kostade vid inköpet (storpack ger lägre tal). */
+  /** Vad en enhet kostade vid inköpet (storpack ger lägre tal). */
   perPortionSek: number;
 }
 
@@ -33,7 +45,7 @@ export interface TruckInventory {
   lots: TruckPortionLot[];
   /** Portioner vid servicens start (för UI och bokslut). */
   startPortions: number;
-  /** Portioner som gick åt att servera i kvällen (räknas upp när gäster betalar). */
+  /** Portioner som gick åt under kvällen (räknas upp när gäster betalar). */
   servedTonight: number;
 }
 
@@ -41,9 +53,25 @@ export function emptyTruckInventory(): TruckInventory {
   return { lots: [], startPortions: 0, servedTonight: 0 };
 }
 
+function sumItem(inv: TruckInventory, item: TruckItem): number {
+  let s = 0;
+  for (const l of inv.lots) if (l.item === item) s += l.portions;
+  return s;
+}
+
+/**
+ * Antal färdiga portioner i lagret: minsta antalet av korv och bröd (tillbehör
+ * räcker nästan alltid). Bakåtkompatibelt: single-item-lots (utan `item`-fält)
+ * räknas som färdiga portioner.
+ */
 export function totalTruckPortions(inv: TruckInventory | undefined | null): number {
   if (!inv) return 0;
-  return inv.lots.reduce((a, l) => a + l.portions, 0);
+  const legacy = inv.lots.filter((l) => !l.item).reduce((a, l) => a + l.portions, 0);
+  if (legacy > 0 && inv.lots.every((l) => !l.item)) return legacy;
+  const korv = sumItem(inv, 'korv');
+  const bread = sumItem(inv, 'bread');
+  const extrasPortions = Math.floor(sumItem(inv, 'extras') / TRUCK_INVENTORY.extrasPerPortion);
+  return Math.min(korv, bread, extrasPortions) + legacy;
 }
 
 /** Kostnaden per portion i kronor: grundpriset (FOODTRUCK.billSek × FOODTRUCK.goodsShare). */
@@ -51,9 +79,13 @@ export function truckPerPortionCostSek(): number {
   return FOODTRUCK.billSek * FOODTRUCK.goodsShare;
 }
 
+// ORDER 389F k4 §1b — varukostnaden för en portion delas på korv, bröd och tillbehör.
+// Startandelar (kalibreras senare): korv 0,55, bröd 0,30, tillbehör 0,15.
+const ITEM_COST_SHARE: Record<TruckItem, number> = { korv: 0.55, bread: 0.30, extras: 0.15 };
+
 export type TruckPack = 'small' | 'large';
 
-/** Portioner och kostnad för ett paket. */
+/** Portioner och kostnad för ett paket (summa över alla livsmedel). */
 export function truckPackDetails(pack: TruckPack): { portions: number; costSek: number; perPortionSek: number } {
   const portions = pack === 'large' ? ITEM_BATCH.dish * ITEM_BATCH.dishLargeMultiplier : ITEM_BATCH.dish;
   const base = truckPerPortionCostSek();
@@ -62,32 +94,70 @@ export function truckPackDetails(pack: TruckPack): { portions: number; costSek: 
   return { portions, costSek, perPortionSek };
 }
 
-/** Lägg till ett parti (slås ihop med samma inköpsdag och pris). */
+/** Lägg till ett parti: tre lots (korv/bröd/tillbehör) med egen hållbarhet. */
 export function addTruckLot(inv: TruckInventory, pack: TruckPack, day: number): TruckInventory {
   const { portions, perPortionSek } = truckPackDetails(pack);
   if (portions <= 0) return inv;
-  const lastEvening = day + TRUCK_SHELF_EVENINGS - 1;
   const lots = inv.lots.map((l) => ({ ...l }));
-  const same = lots.find((l) => l.boughtOn === day && l.lastEvening === lastEvening && l.perPortionSek === perPortionSek);
-  if (same) same.portions += portions;
-  else lots.push({ portions, boughtOn: day, lastEvening, perPortionSek });
+  for (const item of ['korv', 'bread', 'extras'] as const) {
+    const share = ITEM_COST_SHARE[item];
+    // Korv och bröd: 1 enhet per portion. Tillbehör: TRUCK_INVENTORY.extrasPerPortion
+    // enheter per portion (1/20 = 0,05 enheter per portion; 1 enhet räcker 20 portioner).
+    const itemPortions = item === 'extras' ? portions * TRUCK_INVENTORY.extrasPerPortion : portions;
+    // Per-enhets-pris: total varukost för paketet × andel / antal enheter.
+    const totalItemCost = portions * perPortionSek * share;
+    const itemPerSek = itemPortions > 0 ? totalItemCost / itemPortions : 0;
+    const lastEvening = day + truckShelfEvenings(item) - 1;
+    const same = lots.find((l) => l.item === item && l.boughtOn === day && l.lastEvening === lastEvening && Math.abs(l.perPortionSek - itemPerSek) < 0.001);
+    if (same) same.portions += itemPortions;
+    else lots.push({ item, portions: itemPortions, boughtOn: day, lastEvening, perPortionSek: itemPerSek });
+  }
   lots.sort((a, b) => a.lastEvening - b.lastEvening || a.boughtOn - b.boughtOn);
   return { ...inv, lots };
 }
 
-/** Ta en portion ur det partiet som går ut först. Returnerar null när lagret är tomt. */
+/**
+ * Ta en portion ur lagret: en korv, ett bröd, en andel tillbehör. Äldst används
+ * först (FIFO per livsmedel). Returnerar null när ett av livsmedlen saknas.
+ */
 export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory; taken: boolean } {
-  if (totalTruckPortions(inv) <= 0) return { inv, taken: false };
-  const lots: TruckPortionLot[] = [];
-  let taken = false;
-  for (const l of inv.lots) {
-    if (!taken && l.portions > 0) {
-      const next = l.portions - 1;
-      if (next > 0) lots.push({ ...l, portions: next });
-      taken = true;
-    } else lots.push({ ...l });
+  // Bakåtkompatibelt för single-item-lots (gamla tester som skrev inventory direkt).
+  const hasLegacy = inv.lots.some((l) => !l.item);
+  if (hasLegacy) {
+    const lots: TruckPortionLot[] = [];
+    let taken = false;
+    for (const l of inv.lots) {
+      if (!taken && !l.item && l.portions > 0) {
+        const next = l.portions - 1;
+        if (next > 0) lots.push({ ...l, portions: next });
+        taken = true;
+      } else lots.push({ ...l });
+    }
+    if (!taken) return { inv, taken: false };
+    return { inv: { ...inv, lots, servedTonight: inv.servedTonight + 1 }, taken };
   }
-  return { inv: { ...inv, lots, servedTonight: inv.servedTonight + (taken ? 1 : 0) }, taken };
+  const korv = sumItem(inv, 'korv');
+  const bread = sumItem(inv, 'bread');
+  const extrasPortions = sumItem(inv, 'extras') / TRUCK_INVENTORY.extrasPerPortion;
+  if (korv <= 0 || bread <= 0 || extrasPortions < 1) return { inv, taken: false };
+
+  function drawOne(lots: TruckPortionLot[], item: TruckItem, amount: number): TruckPortionLot[] {
+    const out = lots.map((l) => ({ ...l }));
+    let remaining = amount;
+    for (const l of out) {
+      if (l.item !== item || l.portions <= 0) continue;
+      const take = Math.min(l.portions, remaining);
+      l.portions -= take;
+      remaining -= take;
+      if (remaining <= 1e-9) break;
+    }
+    // Filtrera bort nära-noll flyttalsrester.
+    return out.filter((l) => l.portions > 1e-9);
+  }
+  let lots = drawOne(inv.lots, 'korv', 1);
+  lots = drawOne(lots, 'bread', 1);
+  lots = drawOne(lots, 'extras', TRUCK_INVENTORY.extrasPerPortion);
+  return { inv: { ...inv, lots, servedTonight: inv.servedTonight + 1 }, taken: true };
 }
 
 /** Sätter startPortions och nollställer servedTonight (när servicen öppnar). */
@@ -98,33 +168,58 @@ export function recordTruckStockAtOpen(inv: TruckInventory): TruckInventory {
 export interface TruckWasteSettlement {
   dayNumber: number;
   wastedPortions: number;
+  /** Varukostnad på det som slängs (för bokslut och köksprocent). */
+  wastedGoodsSek: number;
+  /** Miljöavgiften (TRUCK_WASTE.feeShareOfGoods × wastedGoodsSek + pickupFeeSek). */
+  wasteFeeSek: number;
+  /** Bakåtkompatibelt: wastedGoodsSek + wasteFeeSek (hela draget från kassan). */
   wastedSek: number;
   carriedPortions: number;
 }
 
 /**
  * Avräkning vid dagens slut: partier vars sista kväll har passerat (lastEvening <= day)
- * blir svinn (värdet räknas från partiets perPortionSek). Resten står kvar till nästa dag.
+ * blir svinn (värdet räknas från partiets perPortionSek + miljöavgift).
+ * "wastedPortions" räknas som antalet portioner som faktiskt försvinner (den
+ * ingrediens som har störst slängd mängd: brödet rasar då andra följer efter).
  */
 export function settleTruckWaste(inv: TruckInventory, day: number): { inv: TruckInventory; waste: TruckWasteSettlement } {
-  let wastedPortions = 0;
-  let wastedSek = 0;
+  let wastedGoodsSek = 0;
+  const wastedByItem: Record<string, number> = { korv: 0, bread: 0, extras: 0, '': 0 };
   const kept: TruckPortionLot[] = [];
   for (const l of inv.lots) {
     if (l.portions <= 0) continue;
     if (l.lastEvening <= day) {
-      wastedPortions += l.portions;
-      wastedSek += l.portions * l.perPortionSek;
+      const key = l.item ?? '';
+      wastedByItem[key] = (wastedByItem[key] ?? 0) + l.portions;
+      wastedGoodsSek += l.portions * l.perPortionSek;
     } else {
       kept.push({ ...l });
     }
   }
-  const carriedPortions = kept.reduce((a, l) => a + l.portions, 0);
+  // Portioner som fattas = max(korv svinn, bröd svinn) + extras svinn skalat till portioner.
+  const portionEquivalent = Math.max(
+    wastedByItem.korv ?? 0,
+    wastedByItem.bread ?? 0,
+    (wastedByItem.extras ?? 0) * TRUCK_INVENTORY.extrasPerPortion
+  ) + (wastedByItem[''] ?? 0);
+  const wasteFeeSek = portionEquivalent > 0 || wastedGoodsSek > 0
+    ? Math.round(wastedGoodsSek * TRUCK_WASTE.feeShareOfGoods + TRUCK_WASTE.pickupFeeSek)
+    : 0;
+  const carriedPortions = Math.round(kept.reduce((a, l) => a + l.portions, 0) * 100) / 100;
   const waste: TruckWasteSettlement = {
     dayNumber: day,
-    wastedPortions,
-    wastedSek: Math.round(wastedSek),
+    wastedPortions: Math.round(portionEquivalent),
+    wastedGoodsSek: Math.round(wastedGoodsSek),
+    wasteFeeSek,
+    wastedSek: Math.round(wastedGoodsSek) + wasteFeeSek,
     carriedPortions
   };
   return { inv: { lots: kept, startPortions: 0, servedTonight: 0 }, waste };
+}
+
+/** ORDER 389F k4 §1b — köksprocenten: (varukost + svinn + miljöavgift) / intäkt. */
+export function kitchenPercent(variableSek: number, wasteFeeSek: number, wasteGoodsSek: number, revenueSek: number): number {
+  if (revenueSek <= 0) return 0;
+  return (variableSek + wasteFeeSek + wasteGoodsSek) / revenueSek;
 }

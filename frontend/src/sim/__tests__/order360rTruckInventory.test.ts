@@ -67,28 +67,41 @@ describe('ORDER 360R — lagret byggs upp av partier och räknas ned i tur', () 
 });
 
 describe('ORDER 360R — svinn: partier vars sista kväll har passerat kastas', () => {
-  it('partier bygger lastEvening = boughtOn + TRUCK_SHELF_EVENINGS − 1', () => {
+  // ORDER 389F k4 §1b (Anders 2026-12-16) — lagret är uppdelat i korv, bröd
+  // och tillbehör med egen hållbarhet (3 / 1 / 7 kvällar). TRUCK_SHELF_EVENINGS
+  // är bakåtkompatibel default (2), inte längre den gällande per-item-shelf.
+  it('addTruckLot delar upp paketet i korv, bröd och tillbehör med egen hållbarhet', () => {
     const inv = addTruckLot(emptyTruckInventory(), 'small', 3);
-    expect(inv.lots[0].lastEvening).toBe(3 + TRUCK_SHELF_EVENINGS - 1);
+    const items = new Set(inv.lots.map((l) => l.item));
+    expect(items.has('korv')).toBe(true);
+    expect(items.has('bread')).toBe(true);
+    expect(items.has('extras')).toBe(true);
+    const bread = inv.lots.find((l) => l.item === 'bread');
+    expect(bread?.lastEvening).toBe(3); // shelf 1: bara inköpskvällen
+    const korv = inv.lots.find((l) => l.item === 'korv');
+    expect(korv?.lastEvening).toBe(3 + 3 - 1);
   });
 
-  it('settleTruckWaste kastar partier vars sista kväll har passerat; resten står kvar', () => {
+  it('settleTruckWaste kastar bröd som gått ut även om korv står kvar', () => {
     let inv = emptyTruckInventory();
-    inv = addTruckLot(inv, 'small', 1); // håller t.o.m. dag 2
-    inv = addTruckLot(inv, 'small', 2); // håller t.o.m. dag 3
-    const res = settleTruckWaste(inv, 2);
-    expect(res.waste.wastedPortions).toBe(ITEM_BATCH.dish);
-    expect(res.waste.wastedSek).toBeGreaterThan(0);
-    expect(res.waste.carriedPortions).toBe(ITEM_BATCH.dish);
-    expect(totalTruckPortions(res.inv)).toBe(ITEM_BATCH.dish);
+    inv = addTruckLot(inv, 'small', 1); // bröd håller t.o.m. dag 1, korv t.o.m. dag 3
+    const res = settleTruckWaste(inv, 1);
+    // Brödet (5 enheter) går till svinn; korv och tillbehör står kvar.
+    expect(res.waste.wastedPortions).toBeGreaterThan(0);
+    expect(res.waste.wastedGoodsSek).toBeGreaterThan(0);
+    // TRUCK_WASTE: miljöavgift = andel av varukostnad + pickup-avgift.
+    expect(res.waste.wasteFeeSek).toBeGreaterThan(0);
+    // Korv och tillbehör ligger kvar.
+    expect(res.waste.carriedPortions).toBeGreaterThan(0);
+    void ITEM_BATCH; void TRUCK_SHELF_EVENINGS; void totalTruckPortions;
   });
 
-  it('inget svinn när allt sålts', () => {
+  it('inget svinn och ingen avgift när allt sålts', () => {
     let inv = addTruckLot(emptyTruckInventory(), 'small', 1);
     for (let i = 0; i < ITEM_BATCH.dish; i++) inv = takeOneTruckPortion(inv).inv;
     const res = settleTruckWaste(inv, 1);
     expect(res.waste.wastedPortions).toBe(0);
-    expect(res.waste.wastedSek).toBe(0);
+    expect(res.waste.wasteFeeSek).toBe(0);
     expect(res.waste.carriedPortions).toBe(0);
   });
 });

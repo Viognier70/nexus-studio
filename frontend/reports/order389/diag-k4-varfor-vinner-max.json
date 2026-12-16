@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-16T19:51:11.312Z",
+  "asOf": "2026-12-16T20:07:27.691Z",
   "breakdown": {
     "kunnig": {
       "n": 72,
-      "totalRevenue": 369889,
+      "totalRevenue": 365785,
       "totalVariable": 97366,
-      "totalWasteFeeSek_perTransfer": 0,
-      "totalWastedPortions": 0,
-      "totalResult": 216590,
-      "avgServedTonight": 42.3,
-      "avgWalked": 8.5,
+      "totalWasteFeeSek_perTransfer": 8859,
+      "totalWastedPortions": 297,
+      "totalResult": 206403,
+      "avgServedTonight": 41.9,
+      "avgWalked": 8.8,
       "avgArrivalsToday": 83.7,
       "avgReputationStart": 0.6,
       "avgReputationEnd": 0.606,
@@ -19,16 +19,16 @@
         "3": 0.614,
         "4": 0.615
       },
-      "contribution": 272523,
-      "wasteCostEstimate": 0
+      "contribution": 268419,
+      "wasteCostEstimate": 9875
     },
     "alltid-max": {
       "n": 72,
       "totalRevenue": 517542,
       "totalVariable": 203472,
-      "totalWasteFeeSek_perTransfer": 0,
-      "totalWastedPortions": 0,
-      "totalResult": 258101,
+      "totalWasteFeeSek_perTransfer": 52285,
+      "totalWastedPortions": 3545,
+      "totalResult": 235878,
       "avgServedTonight": 50.8,
       "avgWalked": 0,
       "avgArrivalsToday": 83.7,
@@ -41,15 +41,15 @@
         "4": 0.615
       },
       "contribution": 314070,
-      "wasteCostEstimate": 0
+      "wasteCostEstimate": 117871
     }
   },
   "delta": {
-    "resultDiff": 41511,
-    "revenueDiff": 147653,
+    "resultDiff": 29475,
+    "revenueDiff": 151757,
     "variableDiff": 106106,
-    "walkedDiff": -609,
-    "servedDiff": 609,
-    "contributionDiff": 41547
+    "walkedDiff": -637,
+    "servedDiff": 637,
+    "contributionDiff": 45651
   }
 }

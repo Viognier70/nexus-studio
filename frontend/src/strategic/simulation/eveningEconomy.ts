@@ -131,7 +131,11 @@ export function accountAfterEvening(state: SimulationState): number {
 export function eveningTransfer(state: SimulationState): EveningTransfer {
   const d = state.day;
   const revenueSek = Math.round(tillSek(state));
-  const wasteFeeSek = Math.round(state.lastWaste && state.lastWaste.dayNumber === d.dayNumber ? state.lastWaste.feeSek ?? 0 : 0);
+  // ORDER 389F k4 §1b (Anders 2026-12-16) — miljöavgiften för foodtruckens svinn
+  // (TRUCK_WASTE) står också som egen rad. ORDER 278 WASTE är för krogen.
+  const restaurantWasteFee = Math.round(state.lastWaste && state.lastWaste.dayNumber === d.dayNumber ? state.lastWaste.feeSek ?? 0 : 0);
+  const truckWasteFee = Math.round(state.lastTruckWaste && state.lastTruckWaste.dayNumber === d.dayNumber ? state.lastTruckWaste.wasteFeeSek ?? 0 : 0);
+  const wasteFeeSek = restaurantWasteFee + truckWasteFee;
   const variableSek = Math.round(stockSpentToday(state));
   const contributionSek = revenueSek - variableSek;
   const morning = Math.round(d.cashAtDayStart ?? state.cash);
