@@ -2615,6 +2615,61 @@ export const MOLD = {
   guestSatisfaction: 0.3
 } as const;
 
+// ORDER 391B (Anders 2026-12-16) — marknadsföringskampanjer. Fyra kanaler
+// som når olika gästgrupper, med avtagande effekt per belopp och förväntan
+// som höjer missnöjet när servicen brister. Spelet varnar inte: korten visar
+// bara kostnaden, följderna syns efteråt i bokslutet och historiken.
+export const CAMPAIGNS = {
+  section: 'Verksamhetsklasserna > Satsningar',
+  // Avtagande-effekt-faktorn (CAMPAIGNS.expectationK): gäster som kommit via
+  // en annons är mer besvikna om servicen brister (missnöjet × 1,3).
+  expectationK: 1.3,
+  // Startvärden per kanal (channel: { targets, verkansKvällar, costSek, scale, maxLyft }):
+  // - targets: vilken gästgrupp kanalen når
+  // - verkansKvällar: hur många kvällar effekten håller
+  // - costSek: startkostnad
+  // - scale: avtagande-skala (effekt = maxLyft × (1 − e^(−belopp/scale)))
+  // - maxLyft: max andel extra gäster som kanalen kan dra
+  channels: {
+    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.05, deliveryDaysAfter: 0 },
+    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.15, deliveryDaysAfter: 0 },
+    imageFeed: { targets: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.12, deliveryDaysAfter: 0 },
+    dagbladet: { targets: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.18, deliveryDaysAfter: 1 }
+  }
+} as const;
+
+// ORDER 391A (Anders 2026-12-16) — spelarens satsningar (aktiviteter).
+// Samlas i D14b-panelen Satsningar. Nyhetsvärdet avgör hur effektiv samma
+// aktivitet är över flera kvällar: upprepning ger `noveltyDecay` av förra
+// gången, återhämtar sig efter en vecka.
+export const EVENTS_PLAYER = {
+  section: 'Verksamhetsklasserna > Satsningar',
+  // Nyhetsvärdet: samma aktivitet flera kvällar i rad drar 70 % av förra gången.
+  noveltyDecay: 0.7,
+  // Återhämtning: full effekt efter N kvällar utan aktiviteten.
+  noveltyRecoveryEvenings: 7
+} as const;
+
+// ORDER 391D (Anders 2026-12-16) — gästspel (gästkock, stjärnkock). Bokas i
+// förväg mot ett arvode; drar fler gäster i gruppen hög; gör de inflytelserika
+// gästerna vanligare (A3). Utfallet slår åt båda håll.
+export const GUEST_CHEF = {
+  section: 'Verksamhetsklasserna > Satsningar',
+  // Campus/Måltidens hus-kock vid foodtrucken: 3 kvällar förväg, 3 000 kr.
+  campusFeeSek: 3000,
+  // Stjärnkock vid vinbaren: 15 000 kr, kräver rykte + silver Metodköket.
+  starFeeSek: 15000,
+  // Bokningstid: tidigast om N kvällar.
+  bookLeadEvenings: 3,
+  // Inflytelserika gäster blir N gånger vanligare under gästspelskvällen.
+  influentialBoost: 3,
+  // Avbokning fram till N kvällar före kvällen, mot halva arvodet.
+  cancelUntilEveningsBefore: 2,
+  cancelFeeShare: 0.5,
+  // Föreslagen rykteströskel för stjärnkocken (justeras efter harness).
+  starReputationThreshold: 0.75
+} as const;
+
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,
 // andra provspelet): "Gästerna får kost (till exempel vegetarian, vegan,
 // allergi) och plånbok. Saknas ett alternativ tappar man försäljning och
