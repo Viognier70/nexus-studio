@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T11:32:35.781Z",
+  "asOf": "2026-12-16T11:38:47.638Z",
   "note": "ORDER 389E v2 — mäter spelet, inte testspelarnas inköp. 20 frön × 4 typer × servicedagar i vecka 1–2.",
   "seeds": [
     100,
@@ -37,8 +37,8 @@
     12
   ],
   "firstEveningForecast": {
-    "kunnig": 74,
-    "cap": 67,
+    "kunnig": 42,
+    "cap": 38,
     "proposal": [
       {
         "type": "BUY_TRUCK_PACK",
@@ -50,57 +50,45 @@
       },
       {
         "type": "BUY_TRUCK_PACK",
-        "pack": "large"
-      },
-      {
-        "type": "BUY_TRUCK_PACK",
-        "pack": "small"
-      },
-      {
-        "type": "BUY_TRUCK_PACK",
-        "pack": "small"
-      },
-      {
-        "type": "BUY_TRUCK_PACK",
         "pack": "small"
       }
     ]
   },
   "guestsPerWeekday": {
     "mon": {
-      "min": 67,
-      "avg": 82,
-      "max": 98,
+      "min": 34,
+      "avg": 49,
+      "max": 64,
       "n": 40
     },
     "tue": {
-      "min": 85,
-      "avg": 100,
-      "max": 111,
+      "min": 38,
+      "avg": 52,
+      "max": 63,
       "n": 40
     },
     "wed": {
-      "min": 87,
-      "avg": 109,
-      "max": 125,
+      "min": 34,
+      "avg": 49,
+      "max": 64,
       "n": 40
     },
     "thu": {
-      "min": 97,
-      "avg": 121,
-      "max": 139,
+      "min": 34,
+      "avg": 49,
+      "max": 64,
       "n": 40
     },
     "fri": {
-      "min": 180,
-      "avg": 185,
-      "max": 190,
+      "min": 47,
+      "avg": 58,
+      "max": 67,
       "n": 40
     },
     "sat": {
-      "min": 203,
-      "avg": 204,
-      "max": 204,
+      "min": 51,
+      "avg": 60,
+      "max": 66,
       "n": 20
     }
   },
@@ -108,7 +96,7 @@
     {
       "label": "kunnig",
       "n": 220,
-      "lowPct": "0%",
+      "lowPct": "85%",
       "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
@@ -130,23 +118,23 @@
     {
       "label": "ignorerande",
       "n": 220,
-      "lowPct": "0%",
-      "outPct": "95%",
+      "lowPct": "55%",
+      "outPct": "40%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
         "usedPct": "9%",
-        "good": 0
+        "good": 11
       },
       "tellQueue": {
-        "used": 13,
-        "usedPct": "6%",
+        "used": 0,
+        "usedPct": "0%",
         "good": 0
       },
       "halfPortion": {
-        "used": 11,
-        "usedPct": "5%",
-        "good": 11
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       }
     },
     {

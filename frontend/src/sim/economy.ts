@@ -45,7 +45,8 @@ import {
   LADDER,
   PREMISES_MOVE,
   QUALITY_REGULARS,
-  SEASON
+  SEASON,
+  TENSION
 } from './balance';
 import { calendarFor } from './calendar';
 import { findDish } from '../strategic/simulation/m4Catalogue';
@@ -53,6 +54,7 @@ import type { GuestType, PavilionKey, SimulationState } from '../strategic/types
 import { applyCashCost, applyCashDelta, postLedger } from '../strategic/simulation/cashReading';
 import { answerBookingsFor } from './nextDay';
 import { playerChoiceShare, villageEvening, type VenueEvening } from './village';
+import { signedKey } from '../strategic/util/hash';
 import { teamForClass } from '../strategic/simulation/team';
 import { strings } from '../content/strings';
 import { incidentById } from './incidentBank';
@@ -413,6 +415,21 @@ export function dailyGuestCap(state: SimulationState): number {
   // Serve-kapaciteten per halvtimmesruta hanteras separat (TENSION.servePerCell,
   // enforced i service/arrivals som en följdorder).
   void FOODTRUCK;
+  // ORDER 389F.3 — skala ned foodtruckens efterfrågan så att veckodagsnittet
+  // landar 45–75 på Torget. WEEK.guestFactor varierar 0,7 (mån) till 1,4 (lör);
+  // §F.3 säger "med de veckodagsfaktorer som finns i DISTRICTS" och DISTRICTS
+  // torget har weekday null (= platt). Vi ersätter WEEK-faktorns variation för
+  // truck med det platta (division med WEEK.guestFactor) och skalar sedan ned
+  // med TENSION.truckDemandK för att landa snittet 45–75.
+  // ORDER 389F.2 — slumpen ±15 % per kväll, dragen med fröet + dagnummer.
+  if (atTruck) {
+    const weekK = WEEK.guestFactor[calendarFor(state.day.dayNumber).weekday] || 1;
+    const flattened = total / weekK;
+    const scaled = flattened * TENSION.truckDemandK;
+    const seed = state.seed ?? 0;
+    const noise = signedKey(seed, `tension|demand|${state.day.dayNumber}`) * TENSION.demandNoise;
+    return Math.round(scaled * (1 + noise));
+  }
   return total;
 }
 

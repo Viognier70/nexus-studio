@@ -1704,7 +1704,16 @@ export const TENSION = {
   // med spelaren och medhjälparen; +3 med extra personal. Enforce:as per cell
   // i service/arrivals (uppföljning av 389F.1 — nu bara en referenskonstant).
   servePerCell: 8,
-  servePerCellExtra: 3
+  servePerCellExtra: 3,
+  // 389F.2 (Anders 2026-12-16): slumpen per kväll — efterfrågan varierar ±15 %,
+  // dragen med fröet efter att spelaren har köpt in.
+  demandNoise: 0.15,
+  // 389F.2: vädret för kvällen har en prognos på morgonen som stämmer i 7 fall
+  // av 10. Annars blir vädret ett steg bättre eller sämre än prognosen sade.
+  weatherForecastHit: 0.7,
+  // 389F.3: skalning av foodtruckens efterfrågan så att snittet per veckodag
+  // landar 45–75 på Torget. Startvärde — kalibreras mot målen i §F.7.
+  truckDemandK: 0.4
 } as const;
 
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar
