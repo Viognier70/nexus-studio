@@ -102,6 +102,23 @@ Bakgrund: harness v2 (commit 96928c18) visade att efterfrågan är 75 gäster va
    - **Bevaka:** M1–M9 ska vara gröna, och kvällarna får inte bli så snåla att ekonomin kraschar.
 8. **Rapportera** tabellen per spelartyp, efterfrågan per veckodag och de valda startvärdena med motivering.
 
+### 389F kalibreringsbeslut (16 december, efter commit cfe2de60)
+
+Harnessen visade efterfrågan 33–84 med snitt 55–70 per veckodag, vilket är bra. Den kunniga spelaren fick *Få kvar* 60 % och *Slut* 0 %, eftersom *Skicka efter mer* räddade 19 kvällar av 20. Beslut:
+
+- **Höj inte efterfrågan** (`truckDemandK`). Snitten ska stanna inom 45–75.
+- **Skicka efter mer blir osäkert:**
+  - leverantören stänger kl. 20.00 (`TENSION.rushBuyLastClock`);
+  - leveransen tar 1–3 halvtimmesrutor, slumpad med fröet (`TENSION.rushBuyDelayCells: [1, 3]`);
+  - spelaren ser *kommer om 30–90 min*, inte exakt tid.
+- **Kapaciteten** `servePerCell` ska gälla i servicen och ankomsterna nu, enligt punkt 1. Den är ingen följdorder.
+- **Väderprognosen** syns på morgonen i förberedelsen, enligt punkt 2.
+- **Testspelarna:**
+  - den kunniga behåller sin marginal på 10 %;
+  - den ignorerande köper varje kväll samma mängd, lika med snittet av efterfrågan i vecka 1, och struntar i veckodag och väder.
+- **Harnessen** körs i 4 veckor, och svinnet mäts som det som blir över och går ut (punkt 6).
+- **Målen står kvar** (punkt 7). *Skicka efter mer* får vara gott i högst 90 % av fallen.
+
 ### 389F del 2: flödet i byn och radarn (Anders, 16 december)
 
 Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela tiden ett flöde: folk som promenerar, går till en krog, äter och går därifrån. Spelarens verksamhet drar till sig eller stöter bort det flödet, och spelaren ska kunna *se* det och planera efter det, till exempel köpa in mer.
