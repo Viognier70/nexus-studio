@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-16T09:50:50.047Z",
+  "shots": [
+    {
+      "name": "389a-00-prep-overlay",
+      "ok": true
+    },
+    {
+      "name": "389a-01-service-1",
+      "ok": true
+    },
+    {
+      "name": "389a-02-service-2",
+      "ok": true
+    },
+    {
+      "name": "389a-03-service-3",
+      "ok": true
+    },
+    {
+      "name": "389a-04-service-4",
+      "ok": true
+    },
+    {
+      "name": "389a-05-service-5",
+      "ok": true
+    },
+    {
+      "name": "389a-06-service-6",
+      "ok": true
+    },
+    {
+      "name": "389a-07-service-7",
+      "ok": true
+    },
+    {
+      "name": "389a-08-service-8",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T09:52:04.575Z"
+}

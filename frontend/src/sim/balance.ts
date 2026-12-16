@@ -1673,6 +1673,27 @@ export const SAUSAGE = {
   boxPlaces: 20
 } as const;
 
+// ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen: lagret och kön.
+// Startvärden som kalibreras i harnessen (389E). Kommentarer per nyckel.
+export const TENSION = {
+  section: 'Servicen > Spänningen',
+  // 389B: från så här många portioner kvar räknas lagret ned portion för portion,
+  // siffran blir större och stapeln pulserar svagt. Startvärde 10.
+  countdownFrom: 10,
+  // 389B: uppskattningens "slut runt HH.MM" räknas på takten de senaste N minuterna.
+  rateWindowMinutes: 30,
+  // 389C "Skicka efter mer": småpacket (SMALL_PACK) kostar 1,5 × vanligt pris.
+  rushBuyPriceK: 1.5,
+  // 389C "Skicka efter mer": småpacket kommer efter 2 halvtimmesrutor (CLOCK.cellMinutes × 2).
+  rushBuyDelayCells: 2,
+  // 389C "Säg till kön": ryktesförlusten för gäster som blir utan halveras.
+  toldQueueRepK: 0.5,
+  // 389C "Säg till kön": andel i kön som går direkt (ur lugnet att veta tidigt).
+  toldQueueLeaveShare: 0.15,
+  // 389C "Dela de sista": halva portioner ger en lägre nöjdhet per gäst.
+  halfPortionSatisfactionK: 0.7
+} as const;
+
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar
 // när kvällens gång passerar fromE och kön är kortare än queueMax, men senast vid latestE. Den tar
 // roundSimSeconds (Designs väg, 35,6 m i 1,3 m/s, och sex tändningar à 2,4 s); så länge står luckan tom.

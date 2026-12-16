@@ -3805,6 +3805,58 @@ export const TABLE = {
     hudLabel: { sv: 'Lagret', en: 'Stock' },
     hudOut: { sv: 'Vagnen stängd', en: 'Cart closed' }
   },
+  // ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen: lagret och kön.
+  tension: {
+    stateLow: { sv: 'Få kvar', en: 'Low' },
+    stateOut: { sv: 'Slut', en: 'Out' },
+    stateNormal: { sv: 'Normal', en: 'Normal' },
+    queueCount: {
+      sv: (q: number, left: number) => `I kön: ${q} · räcker till ${left}`,
+      en: (q: number, left: number) => `In queue: ${q} · enough for ${left}`
+    },
+    queueOut: {
+      sv: (short: number) => `${short} i kön blir utan`,
+      en: (short: number) => `${short} in queue won't be served`
+    },
+    countdownLabel: { sv: 'De sista', en: 'Final portions' },
+    outAround: {
+      sv: (hhmm: string) => `Slut runt ${hhmm}`,
+      en: (hhmm: string) => `Out around ${hhmm}`
+    },
+    outAroundUpdating: { sv: 'ungefär — uppdateras', en: 'approximate — updating' },
+    // 389C — spelarens drag
+    moves: {
+      heading: { sv: 'Du kan göra något nu', en: 'You can do something now' },
+      rushBuy: { sv: 'Skicka efter mer', en: 'Send for more' },
+      rushBuySub: {
+        sv: (pack: number, kr: string, cells: number) => `Småpack (${pack} portioner), ${kr} kr · kommer efter ${cells} rutor`,
+        en: (pack: number, kr: string, cells: number) => `Small pack (${pack} portions), SEK ${kr} · arrives in ${cells} slots`
+      },
+      tellQueue: { sv: 'Säg till kön', en: 'Tell the queue' },
+      tellQueueSub: {
+        sv: 'Lugnare uppbrott för de som blir utan · några går direkt',
+        en: 'Calmer leave for those who won\'t be served · a few leave at once'
+      },
+      halfPortion: { sv: 'Dela de sista', en: 'Halve the last' },
+      halfPortionSub: {
+        sv: 'Halva portioner till halvt pris · fler får något',
+        en: 'Half portions at half price · more get something'
+      },
+      used: { sv: 'Gjort', en: 'Done' }
+    },
+    // 389D — bokslutets största orsak + historiken
+    closing: {
+      outAt: {
+        sv: (hhmm: string, missed: number) => `Varorna tog slut ${hhmm} – ${missed} ${missed === 1 ? 'gäst blev' : 'gäster blev'} utan.`,
+        en: (hhmm: string, missed: number) => `Sold out at ${hhmm} – ${missed} ${missed === 1 ? 'guest' : 'guests'} turned away.`
+      },
+      onePackMore: { sv: 'Ett storpack till hade räckt.', en: 'One more large pack would have been enough.' },
+      almost: {
+        sv: (left: number, hhmm: string) => `Det räckte – ${left} ${pl(left, 'portion', 'portioner')} kvar när luckan stängdes ${hhmm}.`,
+        en: (left: number, hhmm: string) => `Enough – ${left} ${pl(left, 'portion', 'portions')} left when the hatch closed at ${hhmm}.`
+      }
+    }
+  },
   stockL1: {
     kitchen: { sv: 'Lagret · kök', en: 'Stock · kitchen' },
     bar: { sv: 'Lagret · bar', en: 'Stock · bar' },
