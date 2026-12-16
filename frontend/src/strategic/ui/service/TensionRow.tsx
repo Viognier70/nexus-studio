@@ -65,13 +65,16 @@ export function TensionRow() {
       data-short={short}
       data-status={status}
       style={{
+        // ORDER 389G.3 — top-anchored högst upp. TensionMovesCard (när aktiv)
+        // och radarn ligger under, så inga paneler överlappar varandra i
+        // 1280×720 eller 1024×600.
         position: 'fixed',
-        top: '80px',
+        top: '20px',
         right: '24px',
         minWidth: 260,
-        padding: '10px 14px',
+        padding: '8px 12px',
         display: 'grid',
-        gap: '6px',
+        gap: '4px',
         zIndex: 60,
         pointerEvents: 'none'
       }}

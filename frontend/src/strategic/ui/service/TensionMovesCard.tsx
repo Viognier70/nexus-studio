@@ -33,10 +33,13 @@ export function TensionMovesCard() {
       className="nx nx-tension-moves"
       data-testid="tension-moves"
       style={{
+        // ORDER 389G.3 (Anders 2026-12-16) — top-anchored under TensionRow
+        // (top=20, h~250). Smalare bredd (260) så radarn (w=150, right=24)
+        // kan ligga bredvid utan visuell överlapp. Testat i 1280×720.
         position: 'fixed',
-        top: '300px',
+        top: '280px',
         right: '24px',
-        width: 320,
+        width: 260,
         padding: '12px 14px',
         display: 'flex',
         flexDirection: 'column',

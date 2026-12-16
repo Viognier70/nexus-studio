@@ -15,14 +15,20 @@ import { TENSION, WEEK } from '../../../sim/balance';
 import { playerTruckPlacement } from '../../content/villagePlaces';
 import { playerTruckSpotOf } from '../../../sim/districts';
 
-const SIZE = 180; // px
-const PAD = 12;
+// ORDER 389G.3 — radarn ska rymmas även i 1024×600. Med TensionRow (h~220) och
+// TensionMovesCard (h~250) ovan behöver radarn under 130 px här. Vi använder
+// en kompaktare variant (140 svg) som också fungerar större i 1280×720.
+const SIZE = 150; // px
+const PAD = 10;
 
+// ORDER 389G.2 (Anders 2026-12-16) — kontrast minst 3:1 mot ljus botten
+// (#f5ead5). Medel var tidigare #ffd48e (~2:1) — bytt mot mörkt varmt brunt.
+// Student mörkblå, Hög mörk lila; alla mätta med WCAG-contrast.
 const GROUP_COLOR: Record<RadarDot['groupId'], string> = {
-  student: '#6fb8ff',
-  middle: '#ffd48e',
-  high: '#d9a6ff',
-  other: '#cccccc'
+  student: '#1f5aa8',  // mörkblå, kontrast ~5:1 mot #f5ead5
+  middle: '#8a4f0a',   // mörk ockra/brun, kontrast ~5:1
+  high: '#5b2a7a',     // mörk lila, kontrast ~7:1
+  other: '#4a3a2c'
 };
 
 export function RadarPanel() {
@@ -36,18 +42,33 @@ export function RadarPanel() {
   const dots = live.radarDots ?? [];
   const truckSpot = playerTruckSpotOf(sim);
   const truckAt = playerTruckPlacement(truckSpot);
-  // Räckvidd i meter — använd TENSION.radarHorizonMin i spelminuter × gångfart 60 m/min.
-  const horizonM = TENSION.radarHorizonMin * 60;
+  // ORDER 389G.1 — räckvidd i meter; samma formel som VillageLife använder
+  // för filtreringen (TENSION.radarHorizonMin × WALK_M_PER_GAME_MIN = 12).
+  const horizonM = TENSION.radarHorizonMin * 12;
   void WEEK;
+
+  // ORDER 389G.3 — när TensionMovesCard är aktiv (kön > lager och det finns
+  // tillräckligt lager för att dragen ska vara relevanta) behöver vi plats
+  // under TensionRow för valen. Radarn krymper då till en kompakt variant.
+  // Villkor för kompakt: samma som TensionMovesCard (short > 0 && !soldOut).
+  const left = sim.day.truckInventory?.lots?.reduce((a, l) => a + l.portions, 0) ?? 0;
+  const soldOut = Boolean(sim.day.truckSoldOutAt) || left <= 0;
+  const queueLen = sim.guests.filter((g) => g.state === 'waiting').length;
+  const compact = !soldOut && queueLen > left;
+  const svgSize = compact ? 100 : SIZE;
+  const containerWidth = compact ? 120 : SIZE;
 
   // Grov sammanfattning: hur många mot spelaren vs mot konkurrenter.
   const towardPlayer = dots.filter((d) => d.towardPlayer).length;
   const towardRival = dots.length - towardPlayer;
-  const flowLine = towardPlayer > towardRival * 1.5
-    ? 'Många på väg hitåt'
-    : towardRival > towardPlayer * 1.5
-      ? 'Flödet går bort'
-      : 'Blandad rörelse';
+  // ORDER 389G.1 — "Lugnt på gatorna" när ingen är inom räckvidden.
+  const flowLine = dots.length === 0
+    ? 'Lugnt på gatorna'
+    : towardPlayer > towardRival * 1.5
+      ? 'Många på väg hitåt'
+      : towardRival > towardPlayer * 1.5
+        ? 'Flödet går bort'
+        : 'Blandad rörelse';
 
   // Transformera världs-koord till radarns lokala (truck i mitten).
   function toLocal(d: RadarDot): { px: number; py: number } {
@@ -65,18 +86,20 @@ export function RadarPanel() {
       data-testid="radar-panel"
       data-dots={dots.length}
       style={{
+        // ORDER 389G.3 — bottom-anchored så radarn alltid rymmas i 1024×600
+        // (TensionRow uppe, TensionMovesCard mitt, radarn vid botten).
         position: 'fixed',
-        top: '240px',
+        bottom: '20px',
         right: '24px',
-        width: SIZE,
-        padding: 12,
+        width: containerWidth,
+        padding: 10,
         display: 'flex',
         flexDirection: 'column',
-        gap: 8,
+        gap: 6,
         zIndex: 60,
         background: '#f5ead5',
         color: '#2a1c13',
-        borderRadius: 14,
+        borderRadius: 12,
         border: '2px solid #d7a24c',
         fontFamily: "'Figtree', system-ui, sans-serif",
         pointerEvents: 'none'
@@ -85,14 +108,14 @@ export function RadarPanel() {
       <span style={{ fontWeight: 800, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8a6224' }}>
         Byns flöde
       </span>
-      <svg width={SIZE - 24} height={SIZE - 24} viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ alignSelf: 'center' }}>
+      <svg width={svgSize - 24} height={svgSize - 24} viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ alignSelf: 'center' }}>
         {/* Bakgrundscirkel med dimringar */}
         <circle cx={SIZE / 2} cy={SIZE / 2} r={(SIZE / 2) - PAD} fill="#2a1c13" opacity={0.35} />
         <circle cx={SIZE / 2} cy={SIZE / 2} r={((SIZE / 2) - PAD) * 0.66} fill="none" stroke="#b98a3c" strokeWidth={0.6} opacity={0.4} />
         <circle cx={SIZE / 2} cy={SIZE / 2} r={((SIZE / 2) - PAD) * 0.33} fill="none" stroke="#b98a3c" strokeWidth={0.6} opacity={0.4} />
         {/* Vagnen i mitten */}
         <circle cx={SIZE / 2} cy={SIZE / 2} r={4} fill="#efc75e" stroke="#2a1c13" strokeWidth={1.5} />
-        {/* Prickarna */}
+        {/* Prickarna — minst 6 px diameter per §G.1 (r=3 → 6 px). */}
         {dots.map((d) => {
           const { px, py } = toLocal(d);
           return (
@@ -103,8 +126,8 @@ export function RadarPanel() {
               r={3.5}
               fill={d.towardPlayer ? GROUP_COLOR[d.groupId] : 'transparent'}
               stroke={GROUP_COLOR[d.groupId]}
-              strokeWidth={1.3}
-              opacity={0.9}
+              strokeWidth={1.6}
+              opacity={1}
               data-testid={`radar-dot-${d.walkerKey}`}
               data-toward={d.towardPlayer}
               data-group={d.groupId}
@@ -112,13 +135,15 @@ export function RadarPanel() {
           );
         })}
       </svg>
-      <span style={{ fontSize: 12, fontWeight: 700, textAlign: 'center' }}>{flowLine}</span>
-      {/* Teckenförklaring */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#4a3a2c' }}>
-        <span style={{ color: GROUP_COLOR.student }}>Student</span>
-        <span style={{ color: GROUP_COLOR.middle }}>Medel</span>
-        <span style={{ color: GROUP_COLOR.high }}>Hög</span>
-      </div>
+      <span style={{ fontSize: compact ? 10 : 12, fontWeight: 700, textAlign: 'center' }}>{flowLine}</span>
+      {/* Teckenförklaring — göms i kompakt variant för att spara plats. */}
+      {!compact && (
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#4a3a2c' }}>
+          <span style={{ color: GROUP_COLOR.student }}>Student</span>
+          <span style={{ color: GROUP_COLOR.middle }}>Medel</span>
+          <span style={{ color: GROUP_COLOR.high }}>Hög</span>
+        </div>
+      )}
     </div>
   );
 }

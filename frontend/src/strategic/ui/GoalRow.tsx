@@ -19,6 +19,7 @@ import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
 import { LADDER } from '../../sim/balance';
 import { businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
+import { missingFor } from '../../sim/ladder';
 import { useSimSelector } from '../simulation/SimulationProvider';
 
 interface Props {
@@ -32,6 +33,11 @@ export function GoalRow({ onClick }: Props = {}) {
   const value = useSimSelector((s) => businessValue(s).totalSek);
   const currentStep = useSimSelector((s) => ladderStep(s));
   const medals = useSimSelector((s) => s.medals);
+  // ORDER 389G.5 — missingFor säger vad som saknas för nästa steg (medaljer, kassa, osv).
+  const missing = useSimSelector((s) => {
+    const n = nextStep(ladderStep(s));
+    return n ? missingFor(s, n) : [];
+  });
 
   if (phase === 'beforeExam') return null;
   const t = strings.d14a.goal;
@@ -65,8 +71,11 @@ export function GoalRow({ onClick }: Props = {}) {
           {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
         </div>
       </ClickableRow>
-      <div className="nx nx-goal-row-left" data-testid="goal-row-left" data-done={left <= 0}>
-        {left <= 0 ? t.done : t.left(kr(left))}
+      {/* ORDER 389G.5 (Anders 2026-12-16) — "Du kan ta steget" bara när BÅDE
+          kapitalet räcker OCH inga medaljkrav saknas. missingFor returnerar
+          t.ex. ['medals'] eller ['cash']; tomt = allt uppfyllt. */}
+      <div className="nx nx-goal-row-left" data-testid="goal-row-left" data-done={left <= 0 && missing.length === 0}>
+        {left <= 0 && missing.length === 0 ? t.done : t.left(kr(left))}
       </div>
     </div>
   );

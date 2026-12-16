@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-16T14:11:08.758Z",
+  "shots": [
+    {
+      "name": "389g-almost-1280x720",
+      "ok": true
+    },
+    {
+      "name": "389g-almost-1024x600",
+      "ok": true
+    },
+    {
+      "name": "389g-radar-rush",
+      "ok": true
+    },
+    {
+      "name": "389g-gatan-nivan",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T14:12:07.814Z"
+}

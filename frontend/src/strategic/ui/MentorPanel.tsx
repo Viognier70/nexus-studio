@@ -39,10 +39,15 @@ export function MentorPanel() {
   // räknas inte, mentor-kontexten styr själv).
   const rulesDue = useSimSelector((s) => rulesCardDue(s));
   const dayNumber = useSimSelector((s) => s.day.dayNumber);
+  // ORDER 389G.6 (Anders 2026-12-16) — ingen Åsa-pratbubbla under kvällen
+  // (servicen). Åsas text ska bara stå i morgon/eftermiddag; under kvällen
+  // täckte bubblan 'Du kan ta steget' och lämnar ingen plats för kön.
+  const periodNow = useSimSelector((s) => s.day.period);
   const dispatch = useSimDispatch();
   const mentor = useMentor();
   const lang = useLanguage();
   if (!mentor.showScreen || mentor.step === null || mentor.line === null) return null;
+  if (periodNow === 'lunch' || periodNow === 'dinner') return null;
   // ORDER 384A §12 (Anders 2026-12-11) — reglerna och Åsa ska inte visas samtidigt.
   // Regelkortet dag 1 (rulesCardDue) står ovanpå Åsas välkomsttext i startflödet.
   // Provspel 2026-12-11: två rutor syns samtidigt — svårt att veta vilken man ska stänga.

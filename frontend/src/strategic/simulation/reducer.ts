@@ -829,6 +829,9 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return forceCollapseAction(state);
     case 'DEV_INJECT_WAITERS': {
       // ORDER 389 dev-only — lägger till N fake waiting-gäster vid luckan.
+      // ORDER 389G.4 — sprid position längs kön (väst om vagnen) så
+      // TruckGuestFlow kan ge dem queue-platser och alla syns som figurer i
+      // scenen (spawn vid (0,0) gjorde att de samlades i vagnens mitt).
       const now = state.simTime;
       const fakeGuests = Array.from({ length: action.count }, (_, i) => ({
         id: `gst-tens-${now.toFixed(0)}-${i + 1}`,
@@ -838,8 +841,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         arrivalTime: now,
         stateTime: now,
         scenarioSource: false,
-        position: { x: 0, z: 0 },
-        targetPosition: { x: 0, z: 0 },
+        position: { x: -1 - i * 0.6, z: 2 },
+        targetPosition: { x: -1 - i * 0.6, z: 2 },
         moveProgress: 1,
         hadWelcomeDrink: false,
         lastCheckbackAt: null,
