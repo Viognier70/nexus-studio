@@ -73,6 +73,35 @@ try {
   const openBtn = await page.$('[data-testid="prep-open"]');
   if (openBtn) { await openBtn.click(); await delay(1500); }
 
+  // 389C: injicera 8 fake väntande gäster så kön > lager och TensionMovesCard öppnas.
+  await page.evaluate(() => {
+    const w = window;
+    if (w.__nxSimDispatch) w.__nxSimDispatch({ type: 'DEV_INJECT_WAITERS', count: 8 });
+  });
+  await delay(500);
+  try { await page.screenshot({ path: '/Users/ashm/nexus-provspel/frontend/reports/order389/389c-01-moves-card.png', fullPage: false, timeout: 15000 }); console.log('  ✓ 389c-01-moves-card.png'); } catch {}
+  await delay(200);
+
+  // 389D: tvinga stängning så EveningAccount med "nästan" dyker upp.
+  console.log('\n== 389D — EveningAccount med "nästan" ==');
+  await page.evaluate(() => { const w = window; if (w.__nxSimDispatch) w.__nxSimDispatch({ type: 'SET_SIM_SPEED', speed: 'fast' }); });
+  await delay(10000);
+  // Dispatch CLOSE_SERVICE + CLOSE_DAY direkt om servicen inte hunnit sluta.
+  await page.evaluate(() => {
+    const w = window;
+    if (w.__nxSimDispatch) {
+      w.__nxSimDispatch({ type: 'CLOSE_SERVICE', service: 'dinner' });
+      w.__nxSimDispatch({ type: 'CLOSE_DAY' });
+    }
+  });
+  await delay(1500);
+  const dstate = await page.evaluate(() => {
+    const w = window;
+    const s = w.__nxSimState;
+    return s ? `period=${s.day?.period} soldOutAt=${s.day?.truckSoldOutAt} walked=${s.day?.walkedCount} evening=${!!s.eveningAccount}` : 'none';
+  });
+  console.log('   D-state:', dstate);
+  try { await page.screenshot({ path: '/Users/ashm/nexus-provspel/frontend/reports/order389/389d-01-closing-reason.png', fullPage: false, timeout: 15000 }); console.log('  ✓ 389d-01-closing-reason.png'); } catch {}
   // Snapshots under servicen. Period loggas för diagnos.
   for (let i = 1; i <= 8; i++) {
     const info = await page.evaluate(() => {

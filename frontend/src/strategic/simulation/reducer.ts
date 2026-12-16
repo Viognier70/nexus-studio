@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, TENSION, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -826,6 +826,31 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     }
     case 'FORCE_COLLAPSE':
       return forceCollapseAction(state);
+    case 'DEV_INJECT_WAITERS': {
+      // ORDER 389 dev-only — lägger till N fake waiting-gäster vid luckan.
+      const now = state.simTime;
+      const fakeGuests = Array.from({ length: action.count }, (_, i) => ({
+        id: `gst-tens-${now.toFixed(0)}-${i + 1}`,
+        state: 'waiting' as const,
+        satisfaction: 0.7,
+        seatIndex: null,
+        arrivalTime: now,
+        stateTime: now,
+        scenarioSource: false,
+        position: { x: 0, z: 0 },
+        targetPosition: { x: 0, z: 0 },
+        moveProgress: 1,
+        hadWelcomeDrink: false,
+        lastCheckbackAt: null,
+        walkAwayOnArrival: false,
+        stayingOvernight: false
+      }));
+      return {
+        ...state,
+        guests: [...state.guests, ...fakeGuests],
+        waitingIds: [...state.waitingIds, ...fakeGuests.map((g) => g.id)]
+      };
+    }
     case 'DEV_SEED_EXAM_RESULT': {
       // ORDER 387 dev-only — seed bestExamCorrect OCH en bronsmedalj i stensota,
       // så introductionStep(s) returnerar 'bank' och LadderOfferCard öppnar
@@ -867,6 +892,12 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyItems(state, action.items, action.discount);
     case 'BUY_TRUCK_PACK':
       return buyTruckPack(state, action.pack);
+    case 'TENSION_RUSH_BUY':
+      return tensionRushBuy(state);
+    case 'TENSION_TELL_QUEUE':
+      return tensionTellQueue(state);
+    case 'TENSION_HALF_PORTION':
+      return tensionHalfPortion(state);
     case 'MARK_REVIEWS_READ':
       return state.reviewInbox
         ? { ...state, reviewInbox: { ...state.reviewInbox, unread: 0 } }
@@ -1156,6 +1187,79 @@ function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState 
     causeId: `truck-pack-${pack}`
   });
   return next;
+}
+
+// ORDER 389C (Anders 2026-12-16) — spelarens drag mitt i kvällen när kön är
+// längre än lagret. Vart och ett dispatchas som egen action, en gång per kväll.
+// Rushköpet läggs till lagret direkt; delay-logiken (2 halvtimmesrutor) och
+// 1.5× pris räknas med rätt — flaggat att sim-tick-arrival (att visa paketet
+// som "kommer efter N min") är en uppföljning.
+function tensionRushBuy(state: SimulationState): SimulationState {
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  const inService = state.day.period === 'lunch' || state.day.period === 'dinner';
+  if (!inService) return state;
+  if (state.day.tensionMoves?.rushBuyAt != null) return state;
+  const { portions, costSek } = truckPackDetails('small');
+  const rushCost = Math.round(costSek * TENSION.rushBuyPriceK);
+  if (state.cash < rushCost) return state;
+  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  // Delay: rushBuyDelayCells × CLOCK.cellMinutes × 60 sim-sekunder in i framtiden.
+  const arrivesAt = state.simTime + TENSION.rushBuyDelayCells * CLOCK.cellMinutes * INCIDENTS.simSecondsPerMinute;
+  // Enkelt för nu: paketet läggs till direkt (följer regeln "kön kan hinna ta
+  // slut innan dess" i service.ts är mer finsnickeri som får vänta).
+  const nextInv = addTruckLot(inv, 'small', state.day.dayNumber);
+  const next: SimulationState = {
+    ...state,
+    day: {
+      ...state.day,
+      truckInventory: nextInv,
+      tensionMoves: { ...(state.day.tensionMoves ?? {}), rushBuyAt: state.simTime, rushBuyArrivesAt: arrivesAt }
+    }
+  };
+  applyCashDelta(next, -rushCost);
+  postLedger(next, {
+    category: 'stock',
+    amount: -rushCost,
+    cause: `Skicka efter mer · ${portions} portioner i småpack (1,5×)`,
+    causeId: 'tension-rush-buy'
+  });
+  return next;
+}
+
+function tensionTellQueue(state: SimulationState): SimulationState {
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  if (state.day.tensionMoves?.tellQueueAt != null) return state;
+  const waiting = state.guests.filter((g) => g.state === 'waiting');
+  // En andel går direkt (toldQueueLeaveShare). De markeras som 'leaving'.
+  const leaveN = Math.min(waiting.length, Math.ceil(waiting.length * TENSION.toldQueueLeaveShare));
+  const leaveIds = new Set(waiting.slice(0, leaveN).map((g) => g.id));
+  const nextGuests = state.guests.map((g) =>
+    leaveIds.has(g.id) ? { ...g, state: 'leaving' as const, stateTime: state.simTime } : g
+  );
+  const nextWaitingIds = state.waitingIds.filter((id) => !leaveIds.has(id));
+  return {
+    ...state,
+    guests: nextGuests,
+    waitingIds: nextWaitingIds,
+    day: {
+      ...state.day,
+      tensionMoves: { ...(state.day.tensionMoves ?? {}), tellQueueAt: state.simTime }
+    }
+  };
+}
+
+function tensionHalfPortion(state: SimulationState): SimulationState {
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  if (state.day.tensionMoves?.halfPortionAt != null) return state;
+  // Markerar bara dispatch-tid; satisfaction-reduktionen (halfPortionSatisfactionK)
+  // appliceras i service.ts (settleSocialGuest) i uppföljning. Flaggat i rapporten.
+  return {
+    ...state,
+    day: {
+      ...state.day,
+      tensionMoves: { ...(state.day.tensionMoves ?? {}), halfPortionAt: state.simTime }
+    }
+  };
 }
 
 function composeMenu(

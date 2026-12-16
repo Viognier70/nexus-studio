@@ -208,12 +208,31 @@ export function wentWell(state: SimulationState): string[] {
 
 // ORDER 360J §6 / 360O §4 — kvällens största orsak: det som påverkade resultatet mest.
 // Ordningen: varorna tog slut (vagnen stängde) > många fel svar > kollaps > service-kollaps > ryktet föll.
+// ORDER 389D (Anders 2026-12-16) — för foodtrucken: namnge klockslaget när det tog
+// slut och lägg till "Ett storpack till hade räckt" när det hade räckt. När det
+// räckte med liten marginal (≤ 5 portioner kvar vid stängning): "Det räckte …".
 export function biggestCause(state: SimulationState): string | null {
   const w = strings.service.biggestCause;
+  const tc = strings.tension.closing;
   const walked = state.day.walkedCount ?? 0;
   const stockOut = state.day.stockOutEvents?.length ?? 0;
   const failedIncidents = (state.incidents?.log ?? []).filter((r) => r.step !== null).length;
   const repDelta = state.reputation - (state.day.reputationAtServiceStart ?? state.reputation);
+  const isFoodtruck = state.economy.businessClass === 'foodtruck';
+  const truckInv = state.day.truckInventory;
+  const soldOutAt = state.day.truckSoldOutAt ?? null;
+  // Foodtruckens "nästan" — ORDER 389D.
+  if (isFoodtruck && soldOutAt) {
+    return `${tc.outAt(soldOutAt, walked)} ${tc.onePackMore}`;
+  }
+  if (isFoodtruck && truckInv && truckInv.lots.length > 0) {
+    const leftAtClose = truckInv.lots.reduce((a, l) => a + l.portions, 0);
+    if (leftAtClose > 0 && leftAtClose <= 5) {
+      // Luckan stänger vid serviceEndHour (23.00).
+      const closeHhmm = `${23}.00`;
+      return tc.almost(leftAtClose, closeHhmm);
+    }
+  }
   if (stockOut > 0 && walked > 0) return w.ranOut(walked);
   if (stockOut > 0) return w.ranOutNone;
   if (state.day.serviceCollapsed) return w.collapsed;

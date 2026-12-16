@@ -18,6 +18,7 @@ import { QueuePanel } from './ui/service/QueuePanel';
 import { ServiceTabs } from './ui/service/ServiceTabs';
 import { TillBar } from './ui/service/TillBar';
 import { TensionRow } from './ui/service/TensionRow';
+import { TensionMovesCard } from './ui/service/TensionMovesCard';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BusinessProvider } from './business/BusinessContext';
 import { NameEntryOverlay } from './business/NameEntryOverlay';
@@ -626,6 +627,8 @@ function StrategicShell() {
       <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
       {/* ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen (lagret och kön). */}
       <TensionRow />
+      {/* ORDER 389C — spelarens drag när kön är längre än lagret. */}
+      <TensionMovesCard />
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button

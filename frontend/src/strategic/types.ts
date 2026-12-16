@@ -1037,6 +1037,14 @@ export interface DayState {
   truckInventory?: import('../sim/truckInventory').TruckInventory;
   // ORDER 360R — klockslaget när vagnens lager tog slut och ryktet föll (till bokslutet).
   truckSoldOutAt?: string | null;
+  // ORDER 389 (Anders 2026-12-16) — spelarens drag mitt i kvällen (389C).
+  // Varje drag kan göras en gång per kväll och har en kostnad/följd (balance.ts TENSION).
+  tensionMoves?: {
+    rushBuyAt?: number | null;          // simTime när Skicka efter mer dispatchades
+    rushBuyArrivesAt?: number | null;   // simTime då småpacket kommer (delay i halvtimmesrutor)
+    tellQueueAt?: number | null;        // simTime när Säg till kön dispatchades
+    halfPortionAt?: number | null;      // simTime när Dela de sista dispatchades
+  };
   // ORDER 318 — dagens inköp per vara: portioner per rätt, glas per dryck
   // (morgonens Inköp i dag; det som står i lager sedan förut räknas inte).
   boughtToday?: Record<string, number>;
@@ -2160,6 +2168,15 @@ export type SimAction =
   // att spelaren tar hela provet. Används i scripts/order387-real-flow.mjs för
   // att dokumentera flödesbytet.
   | { type: 'DEV_SEED_EXAM_RESULT'; correct: 6 | 7 | 8 }
+  // ORDER 389C (Anders 2026-12-16) — spelarens drag mitt i kvällen när kön
+  // är längre än lagret. Var och en en gång per kväll.
+  | { type: 'TENSION_RUSH_BUY' }
+  | { type: 'TENSION_TELL_QUEUE' }
+  | { type: 'TENSION_HALF_PORTION' }
+  // ORDER 389 dev-only — injicera N fake waiting-gäster för att verifiera
+  // "kön > lager"-läget (TensionRow orange + TensionMovesCard) utan att vänta
+  // på organisk kö.
+  | { type: 'DEV_INJECT_WAITERS'; count: number }
   // ORDER 048 §5 — answer to the professional question currently
   // held in state.scenario.pendingQuestion. `index` picks one of
   // the pending options; the reducer looks up correctness against
