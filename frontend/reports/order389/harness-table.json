@@ -1,5 +1,6 @@
 {
-  "asOf": "2026-12-16T10:34:33.356Z",
+  "asOf": "2026-12-16T10:51:53.366Z",
+  "note": "ORDER 389E v2 — mäter spelet, inte testspelarnas inköp. 20 frön × 4 typer × servicedagar i vecka 1–2.",
   "seeds": [
     100,
     101,
@@ -22,17 +23,98 @@
     118,
     119
   ],
+  "serviceDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "firstEveningForecast": {
+    "kunnig": 74,
+    "cap": 67,
+    "proposal": [
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "large"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "small"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "small"
+      },
+      {
+        "type": "BUY_TRUCK_PACK",
+        "pack": "small"
+      }
+    ]
+  },
+  "guestsPerWeekday": {
+    "mon": {
+      "min": 67,
+      "avg": 71,
+      "max": 75,
+      "n": 40
+    },
+    "tue": {
+      "min": 75,
+      "avg": 75,
+      "max": 75,
+      "n": 40
+    },
+    "wed": {
+      "min": 75,
+      "avg": 75,
+      "max": 75,
+      "n": 40
+    },
+    "thu": {
+      "min": 75,
+      "avg": 75,
+      "max": 75,
+      "n": 40
+    },
+    "fri": {
+      "min": 75,
+      "avg": 75,
+      "max": 75,
+      "n": 40
+    },
+    "sat": {
+      "min": 75,
+      "avg": 75,
+      "max": 75,
+      "n": 20
+    }
+  },
   "rows": [
     {
       "label": "kunnig",
-      "n": 20,
-      "lowPct": "5%",
-      "outPct": "95%",
+      "n": 220,
+      "lowPct": "0%",
+      "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
-        "used": 0,
-        "usedPct": "0%",
-        "good": 0
+        "used": 20,
+        "usedPct": "9%",
+        "good": 19
       },
       "tellQueue": {
         "used": 0,
@@ -47,14 +129,36 @@
     },
     {
       "label": "ignorerande",
-      "n": 20,
+      "n": 220,
       "lowPct": "0%",
-      "outPct": "100%",
+      "outPct": "95%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
-        "used": 0,
-        "usedPct": "0%",
+        "used": 20,
+        "usedPct": "9%",
         "good": 0
+      },
+      "tellQueue": {
+        "used": 13,
+        "usedPct": "6%",
+        "good": 0
+      },
+      "halfPortion": {
+        "used": 11,
+        "usedPct": "5%",
+        "good": 11
+      }
+    },
+    {
+      "label": "alltid-max",
+      "n": 220,
+      "lowPct": "0%",
+      "outPct": "0%",
+      "wasteOver10Pct": "0%",
+      "rushBuy": {
+        "used": 20,
+        "usedPct": "9%",
+        "good": 19
       },
       "tellQueue": {
         "used": 0,
@@ -64,6 +168,28 @@
       "halfPortion": {
         "used": 0,
         "usedPct": "0%",
+        "good": 0
+      }
+    },
+    {
+      "label": "alltid-minst",
+      "n": 220,
+      "lowPct": "0%",
+      "outPct": "100%",
+      "wasteOver10Pct": "0%",
+      "rushBuy": {
+        "used": 20,
+        "usedPct": "9%",
+        "good": 0
+      },
+      "tellQueue": {
+        "used": 20,
+        "usedPct": "9%",
+        "good": 0
+      },
+      "halfPortion": {
+        "used": 20,
+        "usedPct": "9%",
         "good": 0
       }
     }

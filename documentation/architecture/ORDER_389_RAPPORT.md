@@ -102,19 +102,55 @@ Flaggor som **inte** byggdes (per specen):
 - **389B ljud:** inget ljudsystem byggs. Spelet har `SoundDirector` men inga kanaler för service-nedräkning. Flaggat kvar.
 - **389D bokslut som skärm i spelet** — enligt order "kan vänta". Strängen testas i testet; live-skärmen återstår.
 
-## Harness (389E) — 20 frön per spelartyp
+## Harness (389E v2) — 20 frön × 4 spelartyper × servicedagar vecka 1–2
 
-Nytt test: `src/strategic/testHarness/__tests__/order389Harness.test.ts`. Kör 20 frön × två spelartyper och sparar `frontend/reports/order389/harness-table.json`.
+`src/strategic/testHarness/__tests__/order389Harness.test.ts`. Mäter spelet,
+inte testspelarnas inköp. Resultat i `frontend/reports/order389/harness-table.json`.
+
+### Gäster som vill äta per veckodag (`dailyGuestCap` vid dagens start)
+
+| Veckodag | Min | Medel | Max | n |
+|---|---|---|---|---|
+| Mån | 67 | 71 | 75 | 40 |
+| Tis | 75 | 75 | 75 | 40 |
+| Ons | 75 | 75 | 75 | 40 |
+| Tor | 75 | 75 | 75 | 40 |
+| Fre | 75 | 75 | 75 | 40 |
+| Lör | 75 | 75 | 75 | 20 |
+
+Spelet kapar vid `FOODTRUCK.capPerEvening = 75` oavsett veckodag. Måndag vecka 1
+dämpas av `INTRODUCTION.firstWeekGuestFactor` → 67. Söndagarna är stängda (faller ur).
+
+### Första kvällens förberedelse — Kunnig (seed 100, måndag v1)
+
+- `dailyGuestCap` = **67 gäster**
+- Kunnigs förslag = **74 portioner** (67 × 1.1)
+- Inköp: **3 × storpack + 3 × småpack** = 75 portioner
+
+### Spelartyperna över 220 kvällar (20 frön × 11 servicedagar)
 
 | Spelartyp | Lager | Få kvar | Slut | Svinn > 10 | rushBuy / goda | tellQueue / goda | halfPortion / goda |
 |---|---|---|---|---|---|---|---|
-| Kunnig | 1 storpack + 1 småpack (25 portioner) | 5 % | 95 % | 0 % | 0 / 0 | 0 / 0 | 0 / 0 |
-| Ignorerande | 1 småpack (5 portioner) | 0 % | 100 % | 0 % | 0 / 0 | 0 / 0 | 0 / 0 |
+| **Kunnig** (forecast + 10 %) | ~75 portioner | 0 % | **0 %** | 0 % | 20 / 19 | 0 / 0 | 0 / 0 |
+| **Ignorerande** (2 storpack = 40) | 40 portioner | 0 % | **95 %** | 0 % | 20 / 0 | 13 / 0 | 11 / 11 |
+| **Alltid max** (4 storpack = 80) | 80 portioner | 0 % | **0 %** | 0 % | 20 / 19 | 0 / 0 | 0 / 0 |
+| **Alltid minst** (1 småpack = 5) | 5 portioner | 0 % | **100 %** | 0 % | 20 / 0 | 20 / 0 | 20 / 20 |
 
-**Läsning av tabellen:**
-- Ignorerande har fler *Slut*-kvällar än Kunnig (100 % vs 95 %), vilket ordningen ska ha.
-- Kunnigs 95 % *Slut* är högt — vagnens servicefart (`FOODTRUCK.capPerEvening = 75`) räknas mot 25 portioner. Dessa två tal ska Vision Owner-kalibrera för att nå 10–30 %-målet för Kunnig. Jag har **inte** ändrat dem (vänta med balance-ändringar till en kalibreringsorder).
-- Automatisk-drag-logiken "Kunnig använder rushBuy när queue > left" triggade inte i något fön; harness-agenten ligger nära servicens slut när villkoret inträffar. Agenten behöver justeras (en tidigare tröskel, t.ex. `left <= TENSION.countdownFrom`) för att testa dragets effekt. Flaggat.
+**Observationer för Vision Owner att kalibrera:**
+
+- Ordningen stämmer: *Alltid minst* (100 %) > *Ignorerande* (95 %) > *Kunnig/Alltid max* (0 %) för Slut.
+- Kunnig når 0 % *Slut* — lite för bra, kan höjas mot målet 10–30 %.
+- *Alltid max* når 0 % *Svinn > 10* — svinnet räknas vid partiets `lastEvening`-pass, och 2-veckors-fönstret når inte dit ordentligt i det här passet. En längre harness (3+ veckor) eller mätning av dagsrest skulle visa svinnmönstret bättre.
+- *Få kvar* är 0 % för alla typer. Tröskelbanet (`SAUSAGE.lowAt = 12`) träffas inte för Kunnig/Max (för mycket lager) och passeras i en enda tick för Ignorerande/Minst (flyger förbi 12 innan nästa tick). Målet 30–60 % *Få kvar* kräver antingen en högre `lowAt` eller finare mätning (t.ex. "nådde Få kvar någon gång under kvällen", vilket mitt harness redan mäter — så siffran blir noll pga tick-granulariteten).
+
+**Drag-användning:**
+- Rush buy triggar en gång tidigt för alla typer (ticken innan tillräckligt sålt för pålitlig takt — estimate < 21.00 blir sant då). För Kunnig/Max är det "gott utfall" eftersom Slut uteblir (19/20 goda). För Ignorerande/Minst är det "ont utfall" (0 goda) eftersom slut ändå sker.
+- Tell queue och Half portion triggar när `short > 0` — Minst använder båda varje kväll (20/20).
+- Half portion räknas som "gott" när `seated > walked` (sann nästan alltid för Minst som serverar 5 innan slut).
+
+### M1–M9 regression
+
+`order360uM1M5.test.ts`, `order360jM8M9.test.ts`: 2 filer, 3 tester, gröna. Ingen regression mot `main`.
 
 ### M1–M9 regression
 
