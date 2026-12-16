@@ -1,0 +1,244 @@
+/* ORDER 387 (Anders 2026-12-14, D14b §3) — namnsidan.
+   Layout och mått från Designs prototyp isName-grenen. */
+
+.nx-namn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  color: #2a1c13;
+  font-family: 'Figtree', system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.nx-namn-bg {
+  position: absolute;
+  inset: 0;
+  background: #140d09 url(/intro/bg-vagnen.jpg) center/cover no-repeat;
+  z-index: -1;
+}
+
+.nx-namn-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  container-type: size;
+  overflow: hidden;
+}
+
+.nx-namn-card {
+  position: absolute;
+  left: 3cqh;
+  bottom: 3cqh;
+  width: 82cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  padding: 2.6cqh 3cqh;
+  border-radius: 2.4cqh;
+  background: #f5ead5;
+  border: 0.3cqh solid #d7a24c;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .5);
+  box-sizing: border-box;
+}
+
+.nx-namn-card-row {
+  display: grid;
+  grid-template-columns: 9cqh minmax(0, 1fr);
+  gap: 1.6cqh;
+  align-items: center;
+}
+
+.nx-namn-cuisine-badge {
+  width: 9cqh;
+  height: 9cqh;
+  border-radius: 50%;
+  background: #9e3b2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 0.4cqh #fbf4e6, 0 0 0 0.7cqh #9e3b2c;
+}
+
+.nx-namn-cuisine-badge svg {
+  width: 5cqh;
+  height: 5cqh;
+}
+
+.nx-namn-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqh;
+}
+
+.nx-namn-line1 {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 3.2cqh;
+  line-height: 1.15;
+}
+
+.nx-namn-line2 {
+  font-size: max(12px, 1.9cqh);
+  font-weight: 700;
+  color: #4a3a2c;
+}
+
+.nx-namn-q {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 4.2cqh;
+  line-height: 1;
+}
+
+.nx-namn-input {
+  height: 7.6cqh;
+  padding: 0 2cqh;
+  border-radius: 1.6cqh;
+  border: 0.3cqh solid #b98a3c;
+  background: #fffaf0;
+  color: #2a1c13;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 3.4cqh;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.nx-namn-ideas-row {
+  display: flex;
+  align-items: center;
+  gap: 1cqh;
+  flex-wrap: wrap;
+}
+
+.nx-namn-ideas-label {
+  font-size: max(10px, 1.45cqh);
+  font-weight: 800;
+  color: #8a6224;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nx-namn-idea-btn {
+  height: 4.2cqh;
+  padding: 0 1.4cqh;
+  border-radius: 999px;
+  border: 1px solid #b98a3c;
+  background: #fffaf0;
+  color: #2a1c13;
+  font-family: inherit;
+  font-weight: 750;
+  font-size: max(11px, 1.6cqh);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nx-namn-idea-btn[data-active="true"] {
+  background: #efc75e;
+}
+
+.nx-namn-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqh;
+}
+
+.nx-namn-cta-row .nx-btn-primary-game {
+  min-height: max(44px, 6.4cqh);
+  padding: 0 2.4cqh;
+  border-radius: 1.6cqh;
+  border: 0;
+  background: #efc75e;
+  color: #2a1c13;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: max(13px, 2.1cqh);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nx-namn-cta-row .nx-btn-primary-game:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nx-namn-note {
+  font-size: max(10px, 1.45cqh);
+  line-height: 1.35;
+  color: #4a3a2c;
+  text-wrap: pretty;
+}
+
+/* Skylten till höger */
+.nx-namn-sign-wrap {
+  position: absolute;
+  right: 3cqh;
+  top: 3cqh;
+  width: 60cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1cqh;
+}
+
+.nx-namn-sign-kicker {
+  padding: 0.7cqh 1.4cqh;
+  border-radius: 999px;
+  background: rgba(44, 30, 21, .92);
+  color: #f0cd82;
+  font-size: max(10px, 1.4cqh);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nx-namn-sign {
+  width: 100%;
+  padding: 2.4cqh 2cqh;
+  box-sizing: border-box;
+  border-radius: 1cqh;
+  background: linear-gradient(180deg, #2f4b6e, #26405e);
+  border: 0.6cqh solid #efe1bf;
+  box-shadow: 0 0 0 0.3cqh #2a2421, 0 1.6cqh 4cqh rgba(0, 0, 0, .5), 0 0 6cqh rgba(255, 194, 122, .35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqh;
+}
+
+.nx-namn-sign-name {
+  font-family: 'Young Serif', Georgia, serif;
+  line-height: 1.05;
+  color: #fbf4e6;
+  text-align: center;
+  text-shadow: 0 0 2cqh rgba(255, 210, 138, .5);
+  white-space: nowrap;
+}
+
+.nx-namn-sign-cuisine {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqh;
+  font-size: max(10px, 1.5cqh);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f0cd82;
+}
+
+.nx-namn-sign-cuisine svg {
+  width: 2.2cqh;
+  height: 2.2cqh;
+}
+
+.nx-namn-sign-posts {
+  display: flex;
+  justify-content: space-between;
+  width: 70%;
+}
+
+.nx-namn-sign-posts span {
+  width: 0.8cqh;
+  height: 4cqh;
+  background: #2a2421;
+}

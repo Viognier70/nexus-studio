@@ -1,0 +1,331 @@
+/* ORDER 387 (Anders 2026-12-14, D14b §1) — medaljsidan.
+   Mått och färger ordagrant från Designs prototyp (isMedal-grenen).
+   Alla cqh-värden är i förhållande till stage-höjden (container-queries). */
+
+.nx-medalj-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  color: #2a1c13;
+  font-family: 'Figtree', system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.nx-medalj-bg {
+  position: absolute;
+  inset: 0;
+  background: #140d09 url(/intro/bg-start.jpg) center/cover no-repeat;
+  filter: blur(4px) brightness(.5);
+  z-index: -1;
+}
+
+.nx-medalj-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  container-type: size;
+  overflow: hidden;
+}
+
+/* Vänster kortet — medaljen och områdena */
+.nx-medalj-left {
+  position: absolute;
+  left: 3cqh;
+  top: 3cqh;
+  bottom: 3cqh;
+  width: 74cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  padding: 2.6cqh 3cqh;
+  box-sizing: border-box;
+  border-radius: 2.4cqh;
+  background: #f5ead5;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .5);
+}
+
+.nx-medalj-kicker {
+  font-size: max(10px, 1.45cqh);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a6224;
+}
+
+.nx-medalj-headrow {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqh;
+}
+
+.nx-medalj-bronze {
+  flex-shrink: 0;
+  width: 17cqh;
+  height: 17cqh;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0c08a, #b07a46 45%, #7a4e2a 100%);
+  box-shadow: 0 0 0 0.8cqh #e9d5b2, 0 0 0 1.1cqh #b07a46, 0 1.4cqh 3cqh rgba(0, 0, 0, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-medalj-bronze-text {
+  width: 12cqh;
+  height: 12cqh;
+  border-radius: 50%;
+  border: 0.4cqh solid rgba(255, 236, 205, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 2.3cqh;
+  color: #fff3df;
+}
+
+.nx-medalj-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqh;
+}
+
+.nx-medalj-score {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 6.4cqh;
+  line-height: 1;
+}
+
+.nx-medalj-areas-label {
+  font-size: max(11px, 1.7cqh);
+  font-weight: 700;
+  color: #4a3a2c;
+}
+
+.nx-medalj-areas {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqh;
+}
+
+.nx-medalj-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15cqh 22cqh 7cqh;
+  gap: 1.2cqh;
+  align-items: center;
+  padding: 0.9cqh 1.2cqh;
+  border-radius: 1.2cqh;
+  background: #fffaf0;
+  border: 1px solid rgba(185, 138, 60, .35);
+}
+
+.nx-medalj-area[data-ok="false"] {
+  background: #fbf1dc;
+}
+
+.nx-medalj-area-name {
+  font-size: max(11px, 1.7cqh);
+  font-weight: 800;
+}
+
+.nx-medalj-area-form {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5cqh;
+  font-size: max(10px, 1.45cqh);
+  font-weight: 800;
+}
+
+.nx-medalj-area-gr {
+  font-size: max(9px, 1.2cqh);
+  font-style: italic;
+  color: #8a6224;
+  font-weight: 400;
+}
+
+.nx-medalj-area-dots {
+  display: flex;
+  gap: 0.5cqh;
+}
+
+.nx-medalj-dot {
+  width: 2.4cqh;
+  height: 2.4cqh;
+  border-radius: 50%;
+  background: transparent;
+  border: 0.3cqh solid #b98a3c;
+  box-sizing: border-box;
+}
+
+.nx-medalj-dot[data-filled="true"] {
+  background: #d7a24c;
+  border: 0;
+}
+
+.nx-medalj-area-tag {
+  font-size: max(10px, 1.4cqh);
+  font-weight: 800;
+  color: #2f6b3a;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nx-medalj-area-tag[data-weak="true"] {
+  color: #8a6224;
+}
+
+/* Höger övre: Det här ger resultatet */
+.nx-medalj-gives {
+  position: absolute;
+  left: 80cqh;
+  top: 3cqh;
+  right: 3cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
+  padding: 2.2cqh 2.6cqh;
+  border-radius: 2.4cqh;
+  background: rgba(44, 30, 21, .96);
+  border: 0.25cqh solid rgba(215, 162, 76, .6);
+  color: #f5ead5;
+}
+
+.nx-medalj-gives-title {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 2.6cqh;
+  color: #f0cd82;
+}
+
+.nx-medalj-gives-row {
+  display: grid;
+  grid-template-columns: 4.4cqh minmax(0, 1fr);
+  gap: 1.2cqh;
+  align-items: center;
+}
+
+.nx-medalj-gives-icon {
+  width: 4.4cqh;
+  height: 4.4cqh;
+  border-radius: 50%;
+  background: #f0cd82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-medalj-gives-icon svg {
+  width: 2.4cqh;
+  height: 2.4cqh;
+}
+
+.nx-medalj-gives-text {
+  font-size: max(12px, 1.95cqh);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+/* Höger nedre: Åsa + knappar + nästa steg */
+.nx-medalj-asa {
+  position: absolute;
+  left: 80cqh;
+  right: 3cqh;
+  bottom: 3cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  padding: 2.4cqh 2.6cqh;
+  border-radius: 2.4cqh;
+  background: #f5ead5;
+  border: 0.3cqh solid #d7a24c;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .5);
+}
+
+.nx-medalj-asa-row {
+  display: grid;
+  grid-template-columns: 10cqh minmax(0, 1fr);
+  gap: 1.8cqh;
+  align-items: center;
+}
+
+.nx-medalj-asa-portrait {
+  width: 10cqh;
+  height: 10cqh;
+  border-radius: 50%;
+  background: url(/intro/asa-portratt-256.png) center/cover no-repeat, #c98a68;
+  box-shadow: 0 0 0 0.35cqh #f0cd82;
+}
+
+.nx-medalj-asa-text {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 2.8cqh;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.nx-medalj-asa-actions {
+  display: flex;
+  gap: 1.2cqh;
+}
+
+.nx-medalj-asa-actions .nx-btn-primary-game {
+  flex: 1;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  gap: 1cqh;
+  min-height: max(44px, 6.4cqh);
+  padding: 0 2.2cqh;
+  border-radius: 1.6cqh;
+  border: 0;
+  background: #efc75e;
+  color: #2a1c13;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: max(13px, 2.1cqh);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.nx-medalj-asa-actions .nx-btn-ghost-game {
+  min-height: max(44px, 6.4cqh);
+  padding: 0 2cqh;
+  border-radius: 1.6cqh;
+  border: 2px solid #b98a3c;
+  background: #fffaf0;
+  color: #2a1c13;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: max(12px, 1.8cqh);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.nx-arrow-icon {
+  width: 2.6cqh;
+  height: 2.6cqh;
+}
+
+.nx-medalj-nextstep {
+  display: flex;
+  align-items: center;
+  gap: 1cqh;
+  padding: 1cqh 1.4cqh;
+  border-radius: 1.2cqh;
+  background: #3a332d;
+  color: #cdb898;
+  font-size: max(10px, 1.5cqh);
+  font-weight: 700;
+}
+
+.nx-medalj-nextstep-icon {
+  width: 2.6cqh;
+  height: 2.6cqh;
+  flex-shrink: 0;
+}

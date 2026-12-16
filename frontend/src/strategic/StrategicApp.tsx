@@ -22,6 +22,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BusinessProvider } from './business/BusinessContext';
 import { NameEntryOverlay } from './business/NameEntryOverlay';
 import { WheelGate } from './business/WheelGate';
+import { MedaljOverlay } from './business/MedaljOverlay';
+import { NamnOverlay } from './business/NamnOverlay';
+import { ForberedKvallen } from './business/ForberedKvallen';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
 import { useDesktopControls } from './camera/useDesktopControls';
@@ -171,6 +174,12 @@ function StrategicShell() {
   const [verkOpen, setVerkOpen] = useState(false);
   // Dev-only: visa lyckohjulet direkt för skärmbild.
   const [wheelDemo, setWheelDemo] = useState(false);
+  // ORDER 387 — hjulet i tre lägen (1/2/3 val) för skärmbild.
+  const [wheelChoices, setWheelChoices] = useState<1 | 2 | 3>(3);
+  // ORDER 387 — dev-demo av D14b-flödena.
+  const [medalDemo, setMedalDemo] = useState<6 | 7 | 8 | null>(null);
+  const [namnDemo, setNamnDemo] = useState(false);
+  const [prepDemo, setPrepDemo] = useState<null | 'lager' | 'inkop' | 'pris' | 'meny' | 'plats'>(null);
   // Dev-hook: __nxOpenForms/__nxOpenAbout/__nxOpenCards för Playwright-skripten.
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __nxOpenForms?: (b: boolean) => void }).__nxOpenForms = setFormsOpen;
@@ -178,6 +187,10 @@ function StrategicShell() {
     (window as unknown as { __nxOpenCards?: (b: boolean) => void }).__nxOpenCards = setBusinessCardsOpen;
     (window as unknown as { __nxOpenVerk?: (b: boolean) => void }).__nxOpenVerk = setVerkOpen;
     (window as unknown as { __nxShowWheel?: (b: boolean) => void }).__nxShowWheel = setWheelDemo;
+    (window as unknown as { __nxWheelChoices?: (n: 1 | 2 | 3) => void }).__nxWheelChoices = setWheelChoices;
+    (window as unknown as { __nxShowMedal?: (s: 6 | 7 | 8 | null) => void }).__nxShowMedal = setMedalDemo;
+    (window as unknown as { __nxShowNamn?: (b: boolean) => void }).__nxShowNamn = setNamnDemo;
+    (window as unknown as { __nxShowPrep?: (t: null | 'lager' | 'inkop' | 'pris' | 'meny' | 'plats') => void }).__nxShowPrep = setPrepDemo;
   }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
@@ -602,7 +615,11 @@ function StrategicShell() {
       {/* ORDER 386 forts. (Anders 2026-12-14, D15 §C3) — Din verksamhet-panel med fyra flikar. */}
       <DinVerksamhetPanel open={verkOpen} onClose={() => setVerkOpen(false)} />
       {/* Dev-only: lyckohjulet som overlay för skärmbild. */}
-      {wheelDemo && <WheelOfCuisine choices={3} onDone={() => setWheelDemo(false)} />}
+      {wheelDemo && <WheelOfCuisine choices={wheelChoices} onDone={() => setWheelDemo(false)} />}
+      {/* ORDER 387 — dev-demo av D14b-flödena (medalj, namn, förbered kvällen). */}
+      {medalDemo && <MedaljOverlay forceScore={medalDemo} onTake={() => setMedalDemo(null)} onPractice={() => setMedalDemo(null)} />}
+      {namnDemo && <NamnOverlay onDone={() => setNamnDemo(false)} />}
+      {prepDemo && <ForberedKvallen initialTab={prepDemo} onClose={() => setPrepDemo(null)} />}
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button

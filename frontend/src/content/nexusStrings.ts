@@ -1291,6 +1291,95 @@ export const TABLE = {
       whyLate: { sv: 'Säsongens sista veckor', en: 'The season\'s last weeks' }
     }
   },
+  // ORDER 387 (Anders 2026-12-14, D14b) — från medalj till foodtruck och förberedelsen
+  // av kvällen (ORDER D14 avsnitt 3–4). Strängarna från Designs d14bStrings.js,
+  // förbundna med spelets data (balance.ts, sim) för löften om platshållare.
+  d14b: {
+    medal: {
+      kicker: { sv: 'Inträdesprovet · Måltidens hus', en: 'Entrance exam · Måltidens Hus' },
+      bronze: { sv: 'Brons', en: 'Bronze' },
+      score: { sv: (n: number, m: number) => `${n} av ${m} rätt`, en: (n: number, m: number) => `${n} of ${m} correct` },
+      areas: { sv: 'Så gick det per område', en: 'How it went, area by area' },
+      good: { sv: 'Gick bra', en: 'Went well' },
+      weak: { sv: 'Öva mer', en: 'Practise more' },
+      gives: { sv: 'Det här ger resultatet', en: 'What the result gives you' },
+      loan: { sv: (loan: string) => `Banken lånar ut ${loan} kr`, en: (loan: string) => `The bank lends you SEK ${loan}` },
+      wheel: { sv: (mode: string) => `Lyckohjulet: ${mode}`, en: (mode: string) => `The wheel: ${mode}` },
+      pitch: { sv: 'Platsen: Torget', en: 'The pitch: Torget' },
+      next: { sv: 'Du har klarat inträdet. En foodtruck står ledig vid Torget.', en: 'You have passed the entrance exam. A food truck stands free at Torget.' },
+      take: { sv: 'Ta foodtrucken', en: 'Take the food truck' },
+      practise: { sv: 'Öva mer i Måltidens hus', en: 'Practise more at Måltidens Hus' },
+      nextStep: { sv: (medals: string, cost: string) => `Nästa steg: Vinbar · kräver ${medals} och ${cost} kr`, en: (medals: string, cost: string) => `Next step: wine bar · requires ${medals} and SEK ${cost}` }
+    },
+    area: {
+      servering: { sv: 'Servering', en: 'Service' },
+      vin: { sv: 'Vinkunskap', en: 'Wine knowledge' },
+      temp: { sv: 'Temperatur', en: 'Temperature' },
+      hygien: { sv: 'Hygien', en: 'Hygiene' },
+      gast: { sv: 'Bemötande', en: 'Hospitality' }
+    },
+    form: {
+      veta: { sv: 'Veta', en: 'Know' },
+      gora: { sv: 'Göra', en: 'Do' },
+      bedoma: { sv: 'Bedöma', en: 'Judge' },
+      vetaGr: { sv: '(episteme)', en: '(episteme)' },
+      goraGr: { sv: '(techne)', en: '(techne)' },
+      bedomaGr: { sv: '(phronesis)', en: '(phronesis)' }
+    },
+    name: {
+      line1: { sv: (cuisine: string) => `Din foodtruck: ${cuisine}.`, en: (cuisine: string) => `Your food truck: ${cuisine}.` },
+      line2: { sv: 'Den står vid Torget.', en: 'It stands at Torget.' },
+      q: { sv: 'Vad ska den heta?', en: 'What shall it be called?' },
+      placeholder: { sv: 'Skriv ett namn', en: 'Type a name' },
+      ideas: { sv: 'Förslag', en: 'Ideas' },
+      sign: { sv: 'Så här ser skylten ut', en: 'This is how the sign looks' },
+      ok: { sv: 'Det blir namnet', en: 'That\'s the name' },
+      note: { sv: 'Namnet står på skylten, i Byn i kväll och i lokaltidningen.', en: 'The name appears on the sign, in The village tonight and in the local paper.' }
+    },
+    prep: {
+      title: { sv: 'Förbered kvällen', en: 'Prepare the evening' },
+      tabLager: { sv: 'Lagret', en: 'Stock' },
+      tabInkop: { sv: 'Inköp', en: 'Buying in' },
+      tabPris: { sv: 'Priset', en: 'Prices' },
+      tabMeny: { sv: 'Meny och satsningar', en: 'Menu and ventures' },
+      tabPlats: { sv: 'Platsen', en: 'The pitch' },
+      cash: { sv: 'Kassan', en: 'Cash' },
+      spend: { sv: 'Kvällens kostnad hittills', en: 'Tonight\'s costs so far' },
+      portions: { sv: 'Räcker till', en: 'Enough for' },
+      portionsN: { sv: (n: number) => `≈ ${n} portioner`, en: (n: number) => `≈ ${n} portions` },
+      expected: { sv: 'Väntade gäster i kväll', en: 'Guests expected tonight' },
+      open: { sv: 'Öppna för kvällen', en: 'Open for the evening' },
+      openSub: { sv: (time: string) => `Luckan öppnar ${time}`, en: (time: string) => `The hatch opens at ${time}` },
+      stockLeft: { sv: 'Kvar', en: 'Left' },
+      stockKeeps: { sv: 'Håller', en: 'Keeps' },
+      stockDays: { sv: (n: number) => `${n} dagar`, en: (n: number) => `${n} days` },
+      stockDay1: { sv: 'i dag', en: 'today' },
+      stockEnough: { sv: (n: number) => `räcker till ${n}`, en: (n: number) => `enough for ${n}` },
+      stockShort: { sv: 'Det som tar slut först sätter gränsen för kvällen.', en: 'Whatever runs out first sets the limit for the evening.' },
+      stockLimit: { sv: (item: string, n: number) => `${item} sätter gränsen: ≈ ${n} portioner`, en: (item: string, n: number) => `${item} sets the limit: ≈ ${n} portions` },
+      buyBig: { sv: 'Storpack', en: 'Bulk pack' },
+      buySmall: { sv: 'Småpack', en: 'Small pack' },
+      buyEach: { sv: (p: string) => `${p} kr/st`, en: (p: string) => `SEK ${p} each` },
+      buyBigSub: { sv: 'Billigare per styck, för flera dagar', en: 'Cheaper each, for several days' },
+      buySmallSub: { sv: 'Dyrare per styck, bara för i kväll', en: 'Dearer each, just for tonight' },
+      buyTotal: { sv: 'Inköpet i dag', en: 'Today\'s purchase' },
+      buyWaste: { sv: 'Det som inte säljs innan det blir för gammalt blir svinn.', en: 'Whatever isn\'t sold before it gets too old becomes waste.' },
+      priceRange: { sv: (lo: string, hi: string) => `Spann ${lo}–${hi} kr`, en: (lo: string, hi: string) => `Range SEK ${lo}–${hi}` },
+      priceRaw: { sv: 'Råvara', en: 'Ingredients' },
+      priceMargin: { sv: 'Marginal', en: 'Margin' },
+      priceRivals: { sv: 'Konkurrenterna i kväll', en: 'Competitors tonight' },
+      priceYou: { sv: 'Du', en: 'You' },
+      menuSlots: { sv: (n: number) => `Menyn i vagnen · ${n} platser`, en: (n: number) => `Menu in the van · ${n} places` },
+      menuOpened: { sv: (medal: string) => `öppnad av ${medal}`, en: (medal: string) => `opened by ${medal}` },
+      menuDraws: { sv: (group: string) => `lockar ${group}`, en: (group: string) => `draws ${group}` },
+      venTitle: { sv: 'Satsningar i kväll', en: 'Ventures tonight' },
+      venReq: { sv: (req: string) => `Kräver ${req}`, en: (req: string) => `Requires ${req}` },
+      pitchPermit: { sv: (fee: string) => `Tillståndet ${fee} kr i veckan omfattar Torget`, en: (fee: string) => `The permit, SEK ${fee} a week, covers Torget` },
+      pitchFee: { sv: (fee: string) => `${fee} kr för kvällen`, en: (fee: string) => `SEK ${fee} for the evening` },
+      pitchIncluded: { sv: 'Ingår', en: 'Included' },
+      pitchTonight: { sv: 'I kväll', en: 'Tonight' }
+    }
+  },
   day: {
     // ORDER 043 v3 §2 — day-period player-facing text. Cycle-1 scope:
     // morning + afternoon are the two picker phases; lunch/dinner/

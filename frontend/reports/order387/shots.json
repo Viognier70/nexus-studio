@@ -1,0 +1,102 @@
+{
+  "startedAt": "2026-12-16T08:14:04.562Z",
+  "shots": [
+    {
+      "name": "01-medalj-6-ratt-1280x720",
+      "ok": true
+    },
+    {
+      "name": "02-medalj-7-ratt-1280x720",
+      "ok": true
+    },
+    {
+      "name": "03-medalj-8-ratt-1280x720",
+      "ok": true
+    },
+    {
+      "name": "04-hjulet-avgor-1280x720",
+      "ok": true
+    },
+    {
+      "name": "05-hjulet-tva-1280x720",
+      "ok": true
+    },
+    {
+      "name": "06-hjulet-fritt-1280x720",
+      "ok": true
+    },
+    {
+      "name": "07-namnsidan-1280x720",
+      "ok": true
+    },
+    {
+      "name": "08-forbered-lagret-1280x720",
+      "ok": true
+    },
+    {
+      "name": "09-forbered-inkop-1280x720",
+      "ok": true
+    },
+    {
+      "name": "10-forbered-priset-1280x720",
+      "ok": true
+    },
+    {
+      "name": "11-forbered-meny-och-satsningar-1280x720",
+      "ok": true
+    },
+    {
+      "name": "12-forbered-platsen-1280x720",
+      "ok": true
+    },
+    {
+      "name": "01-medalj-6-ratt-1024x600",
+      "ok": true
+    },
+    {
+      "name": "02-medalj-7-ratt-1024x600",
+      "ok": true
+    },
+    {
+      "name": "03-medalj-8-ratt-1024x600",
+      "ok": true
+    },
+    {
+      "name": "04-hjulet-avgor-1024x600",
+      "ok": true
+    },
+    {
+      "name": "05-hjulet-tva-1024x600",
+      "ok": true
+    },
+    {
+      "name": "06-hjulet-fritt-1024x600",
+      "ok": true
+    },
+    {
+      "name": "07-namnsidan-1024x600",
+      "ok": true
+    },
+    {
+      "name": "08-forbered-lagret-1024x600",
+      "ok": true
+    },
+    {
+      "name": "09-forbered-inkop-1024x600",
+      "ok": true
+    },
+    {
+      "name": "10-forbered-priset-1024x600",
+      "ok": true
+    },
+    {
+      "name": "11-forbered-meny-och-satsningar-1024x600",
+      "ok": true
+    },
+    {
+      "name": "12-forbered-platsen-1024x600",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T08:15:08.849Z"
+}
