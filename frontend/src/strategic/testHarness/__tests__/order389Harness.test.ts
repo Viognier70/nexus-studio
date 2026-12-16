@@ -32,7 +32,7 @@ import { startInFoodtruck, tickUntil } from '../weekHarness';
 import { reducer } from '../../simulation/reducer';
 import { SAUSAGE, SITTING, CLOCK, WEEK, INCIDENTS } from '../../../sim/balance';
 import { totalTruckPortions } from '../../../sim/truckInventory';
-import { dailyGuestCap } from '../../../sim/economy';
+import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { calendarFor } from '../../../sim/calendar';
 import type { SimulationState } from '../../types';
 
@@ -46,7 +46,7 @@ interface EveningResult {
   dayNumber: number;
   weekday: string;
   startPortions: number;
-  guestsWanted: number;       // dailyGuestCap vid dagens start (vagnens efterfrågan)
+  guestsWanted: number;       // plannedPlayerDemand (389F.9 — efterfrågan efter konkurrens)
   seatedTonight: number;      // sålda portioner
   reachedLow: boolean;
   soldOut: boolean;
@@ -76,8 +76,8 @@ function buyFor(state: SimulationState, type: PlayerType, history: EveningResult
     const dayFactor = (WEEK.guestFactor[cal.weekday] ?? 1) / (WEEK.guestFactor[calendarFor(yesterday.dayNumber).weekday] ?? 1);
     forecast = yesterday.seatedTonight * dayFactor;
   } else {
-    // Första kvällen: använd spelets egna dailyGuestCap som prognos.
-    forecast = dailyGuestCap(state);
+    // Första kvällen: använd spelets riktiga efterfrågan efter konkurrens (389F.9).
+    forecast = plannedPlayerDemand(state);
   }
   const target = Math.ceil(forecast * 1.1); // 10 % marginal
   // Fyll med storpack (20 portioner) först, sedan småpack (5) för finjustering.
@@ -98,7 +98,8 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
     s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
   }
   // Köp enligt strategin
-  const guestsWanted = dailyGuestCap(s);
+  // ORDER 389F.9 — mät den sanna efterfrågan (efter konkurrens), inte dailyGuestCap-taket.
+  const guestsWanted = plannedPlayerDemand(s);
   const actions = buyFor(s, type, history);
   for (const a of actions) s = reducer(s, a);
   const startPortions = totalTruckPortions(s.day.truckInventory);
@@ -236,15 +237,16 @@ describe('ORDER 389E v2 — harness 20 frön × 4 spelartyper × 2 veckor', () =
         if (type === 'kunnig' && seed === SEEDS[0] && !firstEveningForecast) {
           const s0 = startInFoodtruck(seed, SERVICE_DAYS[0]);
           const s1 = reducer(s0, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
-          const cap = dailyGuestCap(s1);
+          // 389F.9 — den sanna efterfrågan efter konkurrens (inte cap-taket).
+          const demand = plannedPlayerDemand(s1);
           const proposal = buyFor(s1, 'kunnig', []);
-          firstEveningForecast = { kunnig: Math.ceil(cap * 1.1), cap: Math.round(cap), proposal };
+          firstEveningForecast = { kunnig: Math.ceil(demand * 1.1), cap: Math.round(demand), proposal };
         }
       }
     }
 
     const summary = TYPES.map((t) => summarize(allResults[t], t));
-    // Gäster per veckodag ur ignorerande (alla inkluderar samma dailyGuestCap-beräkning).
+    // Gäster per veckodag ur ignorerande (alla inkluderar samma plannedPlayerDemand).
     const guestsByWeekday = guestsPerWeekday(allResults['ignorerande']);
 
     const table = {
@@ -261,13 +263,13 @@ describe('ORDER 389E v2 — harness 20 frön × 4 spelartyper × 2 veckor', () =
 
     // Print till console för snabb inspektion.
     console.log('\n=== ORDER 389E v2 — harness ===');
-    console.log('Gäster som vill äta per veckodag (dailyGuestCap vid dagens start):');
+    console.log('Gäster som vill äta per veckodag (plannedPlayerDemand = cap × playerChoiceShare):');
     for (const [day, v] of Object.entries(guestsByWeekday)) {
       console.log(`  ${day.padEnd(4)} min ${String((v as { min: number }).min).padStart(3)} · medel ${String((v as { avg: number }).avg).padStart(3)} · max ${String((v as { max: number }).max).padStart(3)} · n=${(v as { n: number }).n}`);
     }
     if (firstEveningForecast) {
       console.log(`\nFörsta kvällen (Kunnig, seed ${SEEDS[0]}):`);
-      console.log(`  dailyGuestCap = ${firstEveningForecast.cap} gäster`);
+      console.log(`  plannedPlayerDemand = ${firstEveningForecast.cap} gäster`);
       console.log(`  Kunnigs förslag = ${firstEveningForecast.kunnig} portioner, köp = ${firstEveningForecast.proposal.map((a) => a.pack).join(' + ')}`);
     }
     console.log('\nTabellen (per spelartyp):');

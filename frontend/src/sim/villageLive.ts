@@ -13,7 +13,7 @@ import type { SimulationState } from '../strategic/types';
 import { GUEST_TYPES, VILLAGE } from './balance';
 import { dailyGuestCap } from './economy';
 import { clockMinutes } from './clock';
-import { PLAYER_VENUE, rivalContentShare, venuesTonight, villageEvening, type VenueEvening } from './village';
+import { PLAYER_VENUE, playerChoiceShare, rivalContentShare, venuesTonight, villageEvening, type VenueEvening } from './village';
 
 // Kvällens plan för byn, med spelarens tak som spelarens rad.
 export function plannedVillage(state: SimulationState): VenueEvening[] {
@@ -22,6 +22,18 @@ export function plannedVillage(state: SimulationState): VenueEvening[] {
   const shares = GUEST_TYPES.share[state.businessClass] ?? GUEST_TYPES.share.default;
   const playerTypes = { student: cap * shares.student, middle: cap * shares.middle, high: cap * shares.high };
   return villageEvening(state, { guests: cap, revenueSek: 0, typeGuests: playerTypes });
+}
+
+// ORDER 389F.9 (Anders 2026-12-16) — kvällens efterfrågan hos spelaren är de
+// personer som faktiskt kommer fram. Räkneord: pool-dagens-gäster × andelen
+// som väljer spelaren (playerChoiceShare) över konkurrenterna, efter smak,
+// pris, rykte och kvarter. Det här är "sanna" efterfrågan som 389F-kalibreringen
+// mäter — inte cap-taket.
+export function plannedPlayerDemand(state: SimulationState): number {
+  const capRaw = dailyGuestCap(state);
+  const cap = Number.isFinite(capRaw) ? capRaw : 0;
+  const share = playerChoiceShare(state);
+  return Math.round(cap * share);
 }
 
 // Andelen av kvällens gäster som har kommit vid klockslaget

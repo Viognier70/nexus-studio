@@ -1682,6 +1682,9 @@ export const TENSION = {
   countdownFrom: 10,
   // 389B: uppskattningens "slut runt HH.MM" räknas på takten de senaste N minuterna.
   rateWindowMinutes: 30,
+  // 389F.5: uppskattningen gäller först när minst så här många portioner har sålts
+  // den kvällen. Före det visas ingen uppskattning, och testspelaren skickar inte efter mer.
+  estimateMinSold: 8,
   // 389C "Skicka efter mer": småpacket (SMALL_PACK) kostar 1,5 × vanligt pris.
   rushBuyPriceK: 1.5,
   // 389C "Skicka efter mer": småpacket kommer efter 2 halvtimmesrutor (CLOCK.cellMinutes × 2).
@@ -1691,7 +1694,12 @@ export const TENSION = {
   // 389C "Säg till kön": andel i kön som går direkt (ur lugnet att veta tidigt).
   toldQueueLeaveShare: 0.15,
   // 389C "Dela de sista": halva portioner ger en lägre nöjdhet per gäst.
-  halfPortionSatisfactionK: 0.7
+  halfPortionSatisfactionK: 0.7,
+  // 389F.12: ett gott svar eller recension höjer ryktet, men personerna börjar
+  // vända först efter en fördröjning (spelminuter).
+  rumourDelayMin: 10,
+  // 389F.13: radarns räckvidd i spelminuter (en kvarts gångväg).
+  radarHorizonMin: 15
 } as const;
 
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar

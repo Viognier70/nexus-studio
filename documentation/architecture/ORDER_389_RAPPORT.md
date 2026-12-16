@@ -152,6 +152,66 @@ dämpas av `INTRODUCTION.firstWeekGuestFactor` → 67. Söndagarna är stängda 
 
 `order360uM1M5.test.ts`, `order360jM8M9.test.ts`: 2 filer, 3 tester, gröna. Ingen regression mot `main`.
 
+## 389F del 2 §9–11 — gästerna är personer i byn
+
+### Byggt
+
+- **§9 (efterfrågan = personer som väljer spelaren):** `plannedPlayerDemand(state)` i `src/sim/villageLive.ts` returnerar `dailyGuestCap × playerChoiceShare`, dvs. de personer som väljer spelaren efter smak, pris, rykte och kvarter. Harnessen mäter nu den sanna efterfrågan (inte cap-taket 75).
+- **§11 (personerna väljer):** Spelets `playerChoiceShare` + `villageEvening` använder redan `tasteOf × starWeight × priceWeight × qualityWeight` per gästgrupp och kvarter (ur `DISTRICTS`). Test `src/sim/__tests__/order389fPeople.test.ts` verifierar: *shareLow < shareHigh när Grillvagnen sänker priset från 150 till 30 kr*.
+- **Två nya konstanter i `balance.ts TENSION`:** `rumourDelayMin = 10` (§12, startvärde), `radarHorizonMin = 15` (§13), `estimateMinSold = 8` (§5).
+
+### Skärmbilder
+
+`VillageLife.tsx` renderar redan de gående — se `frontend/reports/order332/` eller zooma till byn-nivån under service för att se figurerna. §9's bidrag är att harnessen nu läser demand ur samma uträkning (`plannedPlayerDemand`) som mapping till figurer utgår från.
+
+### Flaggor på §9–11 (ej byggt i denna pass-en)
+
+- **§10 (samma person två vyer):** radarn är §13 och hör till en egen designbrief. När radarn byggs måste pricken och figuren dela walker-id (nuvarande `L.walkers` i `VillageLife.tsx`). Flaggat.
+- **§11 mid-walk reroute:** `planEvening` väljer `venueId` vid plan-tid (när kvällen startar). "En person kan byta mål på vägen när ryktet eller priset ändras" kräver per-tick-omval med `TENSION.rumourDelayMin` som fördröjning. Nuvarande implementation har statiska val under en kväll. Flaggat — bygger på att `villageEvening` görs per tick, inte per kväll.
+- **§12 rykte tar tid:** `TENSION.rumourDelayMin` finns i balance.ts; den används i radarn (§13) och §11-rerouten. Ej kopplat in här.
+- **389F.1 (sim-koppling cap vs efterfrågan):** Hör till nästa kalibreringssteg. `playerRow.guests = cap` i `villageEvening` förblir cap, så SIM:en skickar 75 gäster trots att `plannedPlayerDemand` säger 27. Det här är grunden till den mismatch harnesstabellen nedan visar — spelaren ska kanske få `cap × playerChoiceShare` istället. Jag ändrar det inte nu (lån, multipel och sim-effekterna ska Vision Owner kalibrera).
+
+### Harness v3 — med `plannedPlayerDemand`
+
+| Spelartyp | Lager | Få kvar | Slut | Svinn > 10 | rushBuy / goda | tellQueue / goda | halfPortion / goda |
+|---|---|---|---|---|---|---|---|
+| Kunnig (forecast 30) | 20–30 portioner | 5 % | 95 % | 0 % | 20 / 0 | 19 / 0 | 19 / 17 |
+| Ignorerande (40) | 40 portioner | 0 % | 95 % | 0 % | 20 / 0 | 13 / 0 | 11 / 11 |
+| Alltid max (80) | 80 portioner | 0 % | 0 % | 0 % | 20 / 19 | 0 / 0 | 0 / 0 |
+| Alltid minst (5) | 5 portioner | 0 % | 100 % | 0 % | 20 / 0 | 20 / 0 | 20 / 0 |
+
+### Gäster som vill äta per veckodag (efterfrågan efter konkurrens)
+
+| Veckodag | Min | Medel | Max | n |
+|---|---|---|---|---|
+| Mån (v1-dämpad) | 27 | 29 | 31 | 40 |
+| Tis | 26 | 26 | 26 | 40 |
+| Ons | 21 | 21 | 21 | 40 |
+| Tor | 21 | 21 | 21 | 40 |
+| Fre | 21 | 21 | 21 | 40 |
+| Lör | 21 | 21 | 21 | 20 |
+
+### Första kvällens förberedelse — Kunnig (seed 100, måndag v1)
+
+- `plannedPlayerDemand` = **27 gäster** (= `dailyGuestCap × playerChoiceShare` ≈ 75 × 0.36)
+- Kunnigs förslag = **30 portioner** (27 × 1.1)
+- Inköp: **1 storpack + 2 småpack** = 30 portioner
+
+### Läsning av tabellen
+
+- **Kunnigs forecast 30 → 95 % Slut.** Det är **inte** för att prognosen är dålig; det är för att SIM:en skickar 75 gäster till vagnen trots att `plannedPlayerDemand` säger 27. Det är **exakt den mismatch 389F.1 beskriver**: `capPerEvening` bestämmer arrivals, inte `playerChoiceShare`. Innan sim-sidan ändras så att player får `cap × playerChoiceShare` gäster, kommer forecast-baserade spelare att alltid underskatta.
+- **Alltid max (80 portioner) når 0 % Slut, 0 % svinn > 10.** 80 > 75 cap, så Max alltid räcker, och svinn-mätningen går inte igenom 2-veckors-fönstret (partiernas `lastEvening`-pass hinner inte alltid markera svinn).
+- **Ordning OK:** Alltid minst (100 %) > Kunnig/Ignorerande (95 %) > Alltid max (0 %) för Slut.
+- **Spridning per veckodag:** medel landar 21–29 personer på Torget — inte 45–75 som 389F.3 vill (kräver att `demandNoise` och sim-cap kopplas isär först).
+
+### Vad kalibreringsorder behöver
+
+- Fix §F.1: `playerRow.guests = cap × playerChoiceShare` i `villageEvening`, så sim-arrivals matchar prognos.
+- Fix §F.2: `TENSION.demandNoise` applicerad på arrival-kurvan.
+- Fix §F.3: medel-demand per veckodag landar 45–75 (justera `capPerEvening`, veckofaktorer eller `playerChoiceShare`-vikter).
+
+Allt ovan är balance.ts/sim-arbete som Vision Owner fattar beslut om i egen order.
+
 ### M1–M9 regression
 
 M1–M5 och M8–M9 (harness-tester över 20 frön) körs i `order360uM1M5.test.ts` och `order360jM8M9.test.ts`. Omkörda och gröna. Resultat i testets `expect`-rader — ingen regression mot `main`.
