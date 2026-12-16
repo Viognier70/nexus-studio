@@ -119,6 +119,22 @@ Harnessen visade efterfrågan 33–84 med snitt 55–70 per veckodag, vilket är
 - **Harnessen** körs i 4 veckor, och svinnet mäts som det som blir över och går ut (punkt 6).
 - **Målen står kvar** (punkt 7). *Skicka efter mer* får vara gott i högst 90 % av fallen.
 
+### 389F kalibreringsbeslut 2 (16 december, efter commit 7850383b)
+
+Harnessen visade att den kunniga och den ignorerande spelaren får nästan samma resultat: *Få kvar* 90 % och 85 %, *Slut* 0 % och 0 %. Kunskapen gör alltså ingen skillnad. Det är huvudfelet och ska rättas före allt annat. Beslut:
+
+1. **Nytt huvudmål:** den kunniga spelaren ska klara sig tydligt bättre än den ignorerande. Det betyder färre *Slut*, mindre svinn och ett resultat per vecka som är minst 15 % högre. Målen i punkt 7 står kvar.
+2. **Vädret påverkar Torget.** `DISTRICTS.list.torget.weatherK` får startvärdena sol 1,15, regn 0,6, blåst 0,85 och svalt 0,9. Prognosen på morgonen (`weatherForecastHit` 0,7) blir då värd att läsa.
+3. **Skicka efter mer ger ett småpack, 5 portioner,** en gång per kväll. Valet räknas som *gott* bara om ingen gäst blev utan efter leveransen.
+4. **Mätningen i harnessen:**
+   - val och utfall räknas per kväll, inte per frö;
+   - svinnet ska mätas så att *alltid max* (80 portioner när snittet är 52–69) syns. 0 % svinn där är ett mätfel. Rätta det och förklara orsaken;
+   - *Få kvar* mäts som tidigare.
+5. **Den kunniga testspelaren** räknar på *efterfrågan*, alltså alla som ville äta inklusive de som blev utan, aldrig på sålda portioner. Prognosen är samma veckodag de tidigare veckorna gånger väderprognosen, plus 10 %. Spelaren ser samma tal i bokslutet (*blev utan*), så en verklig spelare kan göra samma sak.
+6. **Den ignorerande testspelaren** köper som förut: snittet för vecka 1 varje kväll.
+7. **Skärmbilden** *nästan räcker* ska visa lagret på 5 eller mindre och kön på 5 eller mer.
+8. **Om målen fortfarande inte nås:** rapportera tabellen och stanna. Ändra inte `truckDemandK`, `servePerCell`, lånen eller multipeln utan beslut.
+
 ### 389F del 2: flödet i byn och radarn (Anders, 16 december)
 
 Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela tiden ett flöde: folk som promenerar, går till en krog, äter och går därifrån. Spelarens verksamhet drar till sig eller stöter bort det flödet, och spelaren ska kunna *se* det och planera efter det, till exempel köpa in mer.
