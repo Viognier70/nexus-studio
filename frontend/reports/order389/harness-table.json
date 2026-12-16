@@ -1,0 +1,71 @@
+{
+  "asOf": "2026-12-16T10:34:33.356Z",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "rows": [
+    {
+      "label": "kunnig",
+      "n": 20,
+      "lowPct": "5%",
+      "outPct": "95%",
+      "wasteOver10Pct": "0%",
+      "rushBuy": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      },
+      "tellQueue": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      },
+      "halfPortion": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      }
+    },
+    {
+      "label": "ignorerande",
+      "n": 20,
+      "lowPct": "0%",
+      "outPct": "100%",
+      "wasteOver10Pct": "0%",
+      "rushBuy": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      },
+      "tellQueue": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      },
+      "halfPortion": {
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
+      }
+    }
+  ]
+}

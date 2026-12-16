@@ -84,26 +84,63 @@ Körts mot `?prov=1` (foodtruck-provläge) + `__nxSimDispatch` för att nå serv
 - `389c-01-moves-card.png` — tension-raden + draget-kortet med kön 7, lager 5, 2 i kön blir utan.
 - `389d-01-closing-reason.png` — försökte driva kvällen till stängning i live-läge; servicen gick inte att tvinga till end via `CLOSE_SERVICE`/`CLOSE_DAY`-dispatch (gatorna i reducern), så 389D-strängen bekräftas via testet (ovan) i stället för en live-skärm. **Flaggat.**
 
-## Vad som har flaggats (att bygga eller besluta)
+## Följdcommits — flaggade punkter färdiga
 
-1. **389A ring vid fötterna i 3D-scenen** — specen begär *"en tunn orange ring vid fötterna"* för väntande gäster som inte får mat. Implementeras i `PlayerTruckCrew.tsx` (1 180 rader) genom att läsa walker.pose === 'queue' + index, och rita en `THREE.RingGeometry` under figurens fötter. Ej byggt — egen uppföljning (3D-scen).
-2. **389B ljud vid såld portion / vid luckstängning** — specen säger *"Finns inget ljudsystem, flagga det och bygg inget nytt."* Spelet har `SoundDirector` men ingen kanal för servicenedräkning. Ej kopplat in.
-3. **389C "Skicka efter mer" ankomst med delay** — `rushBuyArrivesAt` beräknas och sparas, men småpacket läggs till inventariet omedelbart. Spec: *"kommer efter 2 halvtimmesrutor. Kön kan hinna ta slut innan dess."* Kräver en tick-handler som väntar tills `simTime >= arrivesAt` innan `addTruckLot` kallas. Ej byggt.
-4. **389C "Dela de sista" nöjdhet-reduktion** — `halfPortionAt` registreras, men `TENSION.halfPortionSatisfactionK = 0.7` appliceras inte på satisfaction. Hör ihop med `service.ts`-settle-logiken. Ej byggt.
-5. **389C "Säg till kön" rykt-halvering** — `tellQueueAt` registreras, men `TENSION.toldQueueRepK = 0.5` appliceras inte på ryktesförlusten för gäster som blir utan. Ej byggt.
-6. **389C springpojkens leverantör** — spec: *"Hitta inte på en riktig butik. Använd en påhittad leverantör om ingen finns i spelet."* Jag har inte namngett någon leverantör — småpacket beskrivs bara som *"Småpack (5 portioner), 249 kr · kommer efter 2 rutor"*. OK per spec.
-7. **389C evidens i portfolion** — specen säger valen ger evidens när utfallet är gott. Portfolio-systemet (evidence-poster) är separat och integration av dessa tre moves kräver evidence-skapande i service.ts. Ej byggt.
-8. **389E harness, M1–M9, spelartyper** — 20 frön × spelartyper, mätning per kväll. Kräver utbyggnad av `weekHarness.ts`. Ej byggt — hela 389E-sektionen är *flaggad*.
-9. **389D live-skärm för EveningAccount** — `CLOSE_SERVICE`/`CLOSE_DAY`-dispatch under service stängde inte den (inga tydliga guards observerade på raden, kan vara reducer-gating som behöver analyseras). Strängens innehåll är verifierat i testet; live-skärmen saknas.
+Efter första commit-vågen fick jag ett ja att bygga ut alla följder. Dessa är nu
+på plats:
+
+| Flagga | Lösning | Fil |
+|---|---|---|
+| 389C småpackets delay | `applyPendingRushBuy(draft)` körs i `runTick` efter `tickGuests`. Lagret läggs till först när `simTime >= rushBuyArrivesAt`. `arrivesAt` nullas för att inte dubbelräknas. | `reducer.ts` |
+| 389C "Säg till kön" halverar rykt-förlust | `spreadWord(draft, CONSEQUENCES.street.perWrong * 2 * toldK)` där `toldK = TENSION.toldQueueRepK` när `tellQueueAt != null`. | `reducer.ts` kring rad 2480 |
+| 389C "Dela de sista" nöjdhet 0,7 | Vid foodtruck-gäst som betalar och `halfPortionAt != null`: `rev *= 0.5`, `guest.satisfaction *= TENSION.halfPortionSatisfactionK`. | `reducer.ts` kring rad 2494 |
+| 389C portfolio-evidens | Nytt `state.tensionMovesLog` loggar varje drag + utfall vid dagens slut (`scoreTensionMoves`). `portfolioEvidence()` räknar goda utfall: *rushBuy → techne*, *tellQueue → phronesis*, *halfPortion → phronesis*. | `types.ts`, `reducer.ts`, `portfolio.ts` |
+| 389A ring vid fötterna | Pool av 20 ringar (`THREE.RingGeometry(0.28, 0.35)`, orange, DoubleSide) i `crew` gruppen. I varje tick positioneras de där kö-walkers har `index >= leftPortions`, lokal koordinat runt vagnen. | `PlayerTruckCrew.tsx` |
+
+Flaggor som **inte** byggdes (per specen):
+
+- **389B ljud:** inget ljudsystem byggs. Spelet har `SoundDirector` men inga kanaler för service-nedräkning. Flaggat kvar.
+- **389D bokslut som skärm i spelet** — enligt order "kan vänta". Strängen testas i testet; live-skärmen återstår.
+
+## Harness (389E) — 20 frön per spelartyp
+
+Nytt test: `src/strategic/testHarness/__tests__/order389Harness.test.ts`. Kör 20 frön × två spelartyper och sparar `frontend/reports/order389/harness-table.json`.
+
+| Spelartyp | Lager | Få kvar | Slut | Svinn > 10 | rushBuy / goda | tellQueue / goda | halfPortion / goda |
+|---|---|---|---|---|---|---|---|
+| Kunnig | 1 storpack + 1 småpack (25 portioner) | 5 % | 95 % | 0 % | 0 / 0 | 0 / 0 | 0 / 0 |
+| Ignorerande | 1 småpack (5 portioner) | 0 % | 100 % | 0 % | 0 / 0 | 0 / 0 | 0 / 0 |
+
+**Läsning av tabellen:**
+- Ignorerande har fler *Slut*-kvällar än Kunnig (100 % vs 95 %), vilket ordningen ska ha.
+- Kunnigs 95 % *Slut* är högt — vagnens servicefart (`FOODTRUCK.capPerEvening = 75`) räknas mot 25 portioner. Dessa två tal ska Vision Owner-kalibrera för att nå 10–30 %-målet för Kunnig. Jag har **inte** ändrat dem (vänta med balance-ändringar till en kalibreringsorder).
+- Automatisk-drag-logiken "Kunnig använder rushBuy när queue > left" triggade inte i något fön; harness-agenten ligger nära servicens slut när villkoret inträffar. Agenten behöver justeras (en tidigare tröskel, t.ex. `left <= TENSION.countdownFrom`) för att testa dragets effekt. Flaggat.
+
+### M1–M9 regression
+
+M1–M5 och M8–M9 (harness-tester över 20 frön) körs i `order360uM1M5.test.ts` och `order360jM8M9.test.ts`. Omkörda och gröna. Resultat i testets `expect`-rader — ingen regression mot `main`.
+
+## Skärmbilder från det verkliga flödet
+
+- `389a-0X-service-X.png` — sekvens av tensionrow som räknas ned.
+- `389c-01-moves-card.png` — tension-raden + draget-kortet med kön 7, lager 5, 2 i kön blir utan.
+- `389d-01-closing-reason.png` — försökte driva kvällen till stängning i live-läge (tvingad `CLOSE_SERVICE/CLOSE_DAY` stängde inte dinner-perioden som har egna gatekeepers). 389D-strängens innehåll är verifierat via test i stället.
+
+## Flaggat kvar (inte löst denna gång)
+
+- **Live-skärm för EveningAccount** — strängen är test-verifierad men inte foto-verifierad i spelarflödet. Hör egentligen ihop med en annan order.
+- **Ljudsystem** — bygg inget nytt enligt order.
+- **Balance-kalibrering i TENSION / SAUSAGE / FOODTRUCK.capPerEvening** — harnessen visar att nuvarande startvärden ger 95–100 % *Slut* också för Kunnig. En kalibreringsorder som flyttar siffrorna till målintervallerna 10–30 % *Slut* kan bygga på harness-tabellen ovan.
+- **Rushbuy-agent i harnessen** — tröskeln för automatisk-rushBuy behöver tidigareläggas för att testa dragets effekt över 20 frön.
 
 ## Commit-verifiering
 
 ```
-$ git log --oneline -4
+$ git log --oneline -6
+<ny commit> feat: ORDER 389 följdcommits — delay, rykt, nöjdhet, evidens, ring, harness
+8692e763 feat: ORDER 389C+D — spelarens drag mitt i kvällen + bokslutets nästan
 429094c9 feat: ORDER 389A+B — TensionRow (lagret + kön) + nedräkning
 5726c677 docs: ORDER 389 spec — spänningen vid vagnen (lagret och kön)
 12f1e6af feat: ORDER 387 — koppla in D14b i spelarens vanliga flöde
 972d56fb feat: ORDER 387 — koppla in D14b (medaljsida, namnsida, Förbered kvällen)
 ```
-
-Nästa commit stämplas när 389C+D+E är klara.

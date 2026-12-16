@@ -186,7 +186,21 @@ export function PlayerTruckCrew() {
     if (typeof window !== 'undefined') (window as unknown as { __nxTruckCrew?: unknown }).__nxTruckCrew = { g, grill: grill.root, hatch: hatch.root, jonas: jonas.root, guests: guestsGroup };
     // ORDER 325 — besättningens ansikten (alltid nöjda, FACE.staffMood).
     const crewFaces = [attachFace(grill, FACE.staffMood), attachFace(hatch, FACE.staffMood), attachFace(jonas, FACE.staffMood)];
-    return { g, grill, hatch, jonas, guestsGroup, lighterProp, breaths, regular, regularGroup, crewFaces };
+    // ORDER 389A (Anders 2026-12-16) — tunn orange ring vid fötterna för
+    // gästerna i kön som inte kommer att få mat (queue-index ≥ left portions).
+    // Pool av 20 ringar; positioneras i useFrame nedan.
+    const SHORTFALL_RING_MAT = new THREE.MeshBasicMaterial({
+      color: '#f28c32', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide
+    });
+    const shortfallRings: THREE.Mesh[] = [];
+    for (let i = 0; i < 20; i++) {
+      const geo = new THREE.RingGeometry(0.28, 0.35, 32).rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(geo, SHORTFALL_RING_MAT);
+      m.visible = false;
+      g.add(m);
+      shortfallRings.push(m);
+    }
+    return { g, grill, hatch, jonas, guestsGroup, lighterProp, breaths, regular, regularGroup, crewFaces, shortfallRings };
   }, [at]);
   // En figur per gäst, med gästens kläder; figurerna återanvänds per klädindex.
   const rigs = useRef({ live: new Map<string, FigureRig>(), free: new Map<number, FigureRig[]>(), children: new Map<string, FigureRig>(), freeChildren: [] as FigureRig[] });
@@ -643,6 +657,31 @@ export function PlayerTruckCrew() {
     faceProbe.flush();
     for (let i = 0; i < crew.crewFaces.length; i++) lifeKeep.add(`crew:${i}`);
     lives.current.keepOnly(lifeKeep);
+    // ORDER 389A — tunn orange ring vid fötterna för gästerna i kön som inte
+    // kommer att få mat (queue-index ≥ left portions). Position är flow.shown
+    // för gäst-id; ringarna står i vagnens lokala ram (crew.g).
+    {
+      const invLots = sim.day.truckInventory?.lots ?? [];
+      const left = invLots.reduce((a, l) => a + l.portions, 0);
+      let ringIdx = 0;
+      if (left >= 0 && !sim.day.truckSoldOutAt) {
+        const queued = [...flow.walkers.values()]
+          .filter((w) => w.settled && w.spot?.pose === 'queue' && w.spot?.index != null)
+          .sort((a, b) => (a.spot!.index ?? 0) - (b.spot!.index ?? 0));
+        for (let i = 0; i < queued.length && ringIdx < crew.shortfallRings.length; i++) {
+          if (i < left) continue; // får mat
+          const w = queued[i];
+          const p = flow.shown.get(w.id) ?? [w.x, w.z];
+          const ring = crew.shortfallRings[ringIdx++];
+          // Lokal ram runt vagnen: subtrahera at.x/at.z och rotera -at.rotationY
+          const dx = p[0] - at.x, dz = p[1] - at.z;
+          const cosY = Math.cos(-at.rotationY), sinY = Math.sin(-at.rotationY);
+          ring.position.set(dx * cosY + dz * sinY, 0.02, -dx * sinY + dz * cosY);
+          ring.visible = true;
+        }
+      }
+      for (let i = ringIdx; i < crew.shortfallRings.length; i++) crew.shortfallRings[i].visible = false;
+    }
     for (const id of passNods.current.keys()) if (!flow.walkers.has(id)) passNods.current.delete(id);
     if (cq?.last?.outcome !== 'join' || !flow.walkers.has(cq.last.guestId ?? '')) m.settledGuest = null;
     const b = beckon.current;

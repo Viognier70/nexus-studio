@@ -3,7 +3,7 @@
 // och att bokslutets största orsak byter ord enligt D14c.
 
 import { describe, expect, it } from 'vitest';
-import { reducer } from '../reducer';
+import { reducer, applyPendingRushBuy } from '../reducer';
 import { biggestCause } from '../eveningAccount';
 import { makeNewGameState } from '../model';
 import { TENSION, CLOCK } from '../../../sim/balance';
@@ -39,20 +39,21 @@ describe('ORDER 389 — TENSION-konstanterna finns i balance.ts', () => {
 });
 
 describe('ORDER 389C — de tre dragen kan göras en gång per kväll', () => {
-  it('TENSION_RUSH_BUY: lägger till småpack och drar kassan 1.5×, andra gången ingen effekt', () => {
+  it('TENSION_RUSH_BUY: drar kassan 1.5× direkt men lagret kommer vid arrivesAt, andra gången ingen effekt', () => {
     const s1 = openFoodtruckInService();
     const cash0 = s1.cash;
     const inv0 = s1.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0);
     const s2 = reducer(s1, { type: 'TENSION_RUSH_BUY' });
     const cash1 = s2.cash;
-    const inv1 = s2.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0);
+    const invAtDispatch = s2.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0);
+    // Kassan dras direkt. Lagret är orört (väntar på arrivesAt).
     expect(cash1).toBeLessThan(cash0);
-    expect(inv1).toBeGreaterThan(inv0);
+    expect(invAtDispatch).toBe(inv0);
     expect(s2.day.tensionMoves?.rushBuyAt).not.toBeNull();
+    expect(s2.day.tensionMoves?.rushBuyArrivesAt).toBeGreaterThan(s1.simTime);
     // Andra dispatch har ingen effekt.
     const s3 = reducer(s2, { type: 'TENSION_RUSH_BUY' });
     expect(s3.cash).toBe(s2.cash);
-    expect(s3.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0)).toBe(inv1);
   });
 
   it('TENSION_RUSH_BUY: arrivesAt ligger rushBuyDelayCells × CLOCK.cellMinutes × 60 fram i tiden', () => {
@@ -60,6 +61,18 @@ describe('ORDER 389C — de tre dragen kan göras en gång per kväll', () => {
     const s2 = reducer(s1, { type: 'TENSION_RUSH_BUY' });
     const arrivesAt = s2.day.tensionMoves?.rushBuyArrivesAt;
     expect(arrivesAt).toBe(s1.simTime + TENSION.rushBuyDelayCells * CLOCK.cellMinutes * 60);
+  });
+
+  it('TENSION_RUSH_BUY: lagret växer när applyPendingRushBuy körs efter arrivesAt', () => {
+    const s1 = openFoodtruckInService();
+    const inv0 = s1.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0);
+    const s2 = reducer(s1, { type: 'TENSION_RUSH_BUY' });
+    const draft: SimulationState = { ...s2, simTime: (s2.day.tensionMoves?.rushBuyArrivesAt ?? 0) + 1, day: { ...s2.day } };
+    applyPendingRushBuy(draft);
+    const inv1 = draft.day.truckInventory!.lots.reduce((a, l) => a + l.portions, 0);
+    expect(inv1).toBeGreaterThan(inv0);
+    // arrivesAt är nullat så det inte tillkommer igen.
+    expect(draft.day.tensionMoves?.rushBuyArrivesAt).toBeNull();
   });
 
   it('TENSION_TELL_QUEUE: registrerar dispatchtid, idempotent', () => {

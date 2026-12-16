@@ -49,6 +49,16 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
   const curiousRight = (state.curiousLog ?? []).filter((x) => x.grade === 'right').length;
   if (curiousRight > 0) out.push({ axis: 'phronesis', text: e.curiousRight(curiousRight), value: curiousRight });
 
+  // ORDER 389C — spelarens drag mitt i kvällen när kön var längre än lagret.
+  // Portfolio räknar bara dragen som fick ett gott utfall (scoreTensionMoves).
+  const tLog = state.tensionMovesLog ?? [];
+  const rushBuyGood = tLog.filter((x) => x.move === 'rushBuy' && x.outcome === 'good').length;
+  if (rushBuyGood > 0) out.push({ axis: 'techne', text: e.tensionRushBuy(rushBuyGood), value: rushBuyGood });
+  const tellQueueGood = tLog.filter((x) => x.move === 'tellQueue' && x.outcome === 'good').length;
+  if (tellQueueGood > 0) out.push({ axis: 'phronesis', text: e.tensionTellQueue(tellQueueGood), value: tellQueueGood });
+  const halfPortionGood = tLog.filter((x) => x.move === 'halfPortion' && x.outcome === 'good').length;
+  if (halfPortionGood > 0) out.push({ axis: 'phronesis', text: e.tensionHalfPortion(halfPortionGood), value: halfPortionGood });
+
   // Correctly answered questions (ORDER 350D §4) → episteme.
   const correctAnswers = Object.values(state.correctlyAnsweredIds ?? {}).reduce((s, arr) => s + (arr?.length ?? 0), 0);
   if (correctAnswers > 0) out.push({ axis: 'episteme', text: e.correctAnswers(correctAnswers), value: correctAnswers });

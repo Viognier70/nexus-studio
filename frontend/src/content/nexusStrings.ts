@@ -3560,6 +3560,19 @@ export const TABLE = {
         sv: (n: number) => `Rätt svar vid luckan: ${n}`,
         en: (n: number) => `Right answers at the hatch: ${n}`
       },
+      // ORDER 389C — spelarens drag mitt i kvällen när kön var längre än lagret.
+      tensionRushBuy: {
+        sv: (n: number) => `Skickade efter mer i kvällen ${n === 1 ? '1 gång' : `${n} gånger`} och klarade kön.`,
+        en: (n: number) => `Sent for more mid-evening ${n === 1 ? 'once' : `${n} times`} and cleared the queue.`
+      },
+      tensionTellQueue: {
+        sv: (n: number) => `Gick ut och sa till kön ${n === 1 ? '1 gång' : `${n} gånger`}, uppbrottet blev lugnt.`,
+        en: (n: number) => `Spoke to the queue ${n === 1 ? 'once' : `${n} times`}, the breakup stayed calm.`
+      },
+      tensionHalfPortion: {
+        sv: (n: number) => `Delade de sista ${n === 1 ? '1 kväll' : `${n} kvällar`} — fler fick något.`,
+        en: (n: number) => `Halved the last portions ${n === 1 ? '1 evening' : `${n} evenings`} — more got something.`
+      },
       correctAnswers: {
         sv: (n: number) => `Rätt svar på frågor: ${n}`,
         en: (n: number) => `Right answers on questions: ${n}`

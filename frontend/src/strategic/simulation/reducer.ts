@@ -1191,9 +1191,9 @@ function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState 
 
 // ORDER 389C (Anders 2026-12-16) — spelarens drag mitt i kvällen när kön är
 // längre än lagret. Vart och ett dispatchas som egen action, en gång per kväll.
-// Rushköpet läggs till lagret direkt; delay-logiken (2 halvtimmesrutor) och
-// 1.5× pris räknas med rätt — flaggat att sim-tick-arrival (att visa paketet
-// som "kommer efter N min") är en uppföljning.
+// Rushköpet dras på kassan nu men lagret läggs till först när simTime når
+// rushBuyArrivesAt (TENSION.rushBuyDelayCells × CLOCK.cellMinutes). Tick-
+// handlern applyPendingRushBuy() i runTick kör tillägget när tiden kommer.
 function tensionRushBuy(state: SimulationState): SimulationState {
   if (state.economy.businessClass !== 'foodtruck') return state;
   const inService = state.day.period === 'lunch' || state.day.period === 'dinner';
@@ -1202,28 +1202,39 @@ function tensionRushBuy(state: SimulationState): SimulationState {
   const { portions, costSek } = truckPackDetails('small');
   const rushCost = Math.round(costSek * TENSION.rushBuyPriceK);
   if (state.cash < rushCost) return state;
-  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
   // Delay: rushBuyDelayCells × CLOCK.cellMinutes × 60 sim-sekunder in i framtiden.
   const arrivesAt = state.simTime + TENSION.rushBuyDelayCells * CLOCK.cellMinutes * INCIDENTS.simSecondsPerMinute;
-  // Enkelt för nu: paketet läggs till direkt (följer regeln "kön kan hinna ta
-  // slut innan dess" i service.ts är mer finsnickeri som får vänta).
-  const nextInv = addTruckLot(inv, 'small', state.day.dayNumber);
   const next: SimulationState = {
     ...state,
     day: {
       ...state.day,
-      truckInventory: nextInv,
       tensionMoves: { ...(state.day.tensionMoves ?? {}), rushBuyAt: state.simTime, rushBuyArrivesAt: arrivesAt }
-    }
+    },
+    tensionMovesLog: [...(state.tensionMovesLog ?? []), { day: state.day.dayNumber, move: 'rushBuy' as const, outcome: 'unknown' as const }]
   };
   applyCashDelta(next, -rushCost);
   postLedger(next, {
     category: 'stock',
     amount: -rushCost,
-    cause: `Skicka efter mer · ${portions} portioner i småpack (1,5×)`,
+    cause: `Skicka efter mer · ${portions} portioner i småpack (1,5×) · kommer ${TENSION.rushBuyDelayCells} halvtimmesrutor`,
     causeId: 'tension-rush-buy'
   });
   return next;
+}
+
+// ORDER 389C — applyPendingRushBuy: kör i varje sim-tick. Lägger till det
+// förkomna småpacketet när simTime passerar rushBuyArrivesAt. Markerar sedan
+// arrivesAt=null så det inte tillkommer två gånger.
+export function applyPendingRushBuy(draft: SimulationState): void {
+  const moves = draft.day.tensionMoves;
+  if (!moves || moves.rushBuyArrivesAt == null) return;
+  if (draft.simTime < moves.rushBuyArrivesAt) return;
+  const inv = draft.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  draft.day = {
+    ...draft.day,
+    truckInventory: addTruckLot(inv, 'small', draft.day.dayNumber),
+    tensionMoves: { ...moves, rushBuyArrivesAt: null }
+  };
 }
 
 function tensionTellQueue(state: SimulationState): SimulationState {
@@ -1244,22 +1255,45 @@ function tensionTellQueue(state: SimulationState): SimulationState {
     day: {
       ...state.day,
       tensionMoves: { ...(state.day.tensionMoves ?? {}), tellQueueAt: state.simTime }
-    }
+    },
+    tensionMovesLog: [...(state.tensionMovesLog ?? []), { day: state.day.dayNumber, move: 'tellQueue' as const, outcome: 'unknown' as const }]
   };
 }
 
 function tensionHalfPortion(state: SimulationState): SimulationState {
   if (state.economy.businessClass !== 'foodtruck') return state;
   if (state.day.tensionMoves?.halfPortionAt != null) return state;
-  // Markerar bara dispatch-tid; satisfaction-reduktionen (halfPortionSatisfactionK)
-  // appliceras i service.ts (settleSocialGuest) i uppföljning. Flaggat i rapporten.
+  // Markerar dispatch-tid och loggar för portfolion. Satisfaction-reduktion
+  // + halvt pris appliceras på gäst-nivå i reducer.ts (truck-raden).
   return {
     ...state,
     day: {
       ...state.day,
       tensionMoves: { ...(state.day.tensionMoves ?? {}), halfPortionAt: state.simTime }
-    }
+    },
+    tensionMovesLog: [...(state.tensionMovesLog ?? []), { day: state.day.dayNumber, move: 'halfPortion' as const, outcome: 'unknown' as const }]
   };
+}
+
+// ORDER 389C — vid dagens slut: bedöm utfallen för dagens tension-moves.
+// Heuristik:
+//  - rushBuy: 'good' om spelaren slapp walkedCount > 0 eller fick in extra intäkter.
+//  - tellQueue: 'good' om walkedCount <= 3 (lugnare uppbrott begränsade följden).
+//  - halfPortion: 'good' om seatedTonight > walkedCount (fler blev serverade än gick).
+export function scoreTensionMoves(draft: SimulationState): void {
+  if (!draft.tensionMovesLog || draft.tensionMovesLog.length === 0) return;
+  const walked = draft.day.walkedCount ?? 0;
+  const seated = draft.day.seatedTonight ?? 0;
+  const soldOut = Boolean(draft.day.truckSoldOutAt);
+  const today = draft.day.dayNumber;
+  draft.tensionMovesLog = draft.tensionMovesLog.map((e) => {
+    if (e.day !== today || e.outcome !== 'unknown') return e;
+    let good = false;
+    if (e.move === 'rushBuy') good = !soldOut;
+    else if (e.move === 'tellQueue') good = walked <= 3;
+    else if (e.move === 'halfPortion') good = seated > walked;
+    return { ...e, outcome: good ? 'good' : 'bad' };
+  });
 }
 
 function composeMenu(
@@ -2466,7 +2500,9 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
             draft.day = { ...draft.day, truckSoldOutAt: clock, foodOutClock: draft.day.foodOutClock ?? clock };
             // ORDER 303 C — ordet på gatan: dubbel dos när vagnen tömts (kvällsstängning,
             // inte bara ett fel svar). Gäster som kommer senare vänder på grund av det.
-            spreadWord(draft, CONSEQUENCES.street.perWrong * 2);
+            // ORDER 389C — "Säg till kön" halverar ryktesförlusten (TENSION.toldQueueRepK).
+            const toldK = draft.day.tensionMoves?.tellQueueAt != null ? TENSION.toldQueueRepK : 1;
+            spreadWord(draft, CONSEQUENCES.street.perWrong * 2 * toldK);
             draft.eventStream = [...draft.eventStream, {
               at: draft.simTime,
               text: strings.truckStock.tonightOut(clock),
@@ -2480,6 +2516,12 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
         }
       }
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
+      // ORDER 389C — "Dela de sista": halva portioner ger halvt pris och
+      // nöjdheten per gäst sjunker med TENSION.halfPortionSatisfactionK (0,7).
+      if (truck && draft.day.tensionMoves?.halfPortionAt != null) {
+        rev *= 0.5;
+        guest.satisfaction = Math.max(0, guest.satisfaction * TENSION.halfPortionSatisfactionK);
+      }
       // ORDER 350C2 — menyraderna vid vagnen höjer notan per gäst (balance.ts MENU_ROWS.vagnen).
       if (truck) rev *= menuRowsBillFactor(draft, 'vagnen');
       // ORDER 360J §1 — spelarens pris per rätt läses också vid vagnen: snittförhållandet
@@ -2692,6 +2734,9 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
     if (simTime >= endsAt) {
       // ORDER 291 — gästerna som sitter kvar betalar när servicen stänger.
       closeOpenBills(state);
+      // ORDER 389C — bedöm utfallet för dagens tension-moves innan loggen
+      // läses av portfolion vid nästa morgon.
+      scoreTensionMoves(state);
       // ORDER 046 §3 — snapshot the evening account BEFORE the day
       // fields are cleared. The account reads day.revenueAtServiceStart
       // and friends; if we cleared them first, every account would
@@ -3441,6 +3486,8 @@ function advanceTick(state: SimulationState): SimulationState {
   // Move / advance guests and staff.
   tickGuests(draft);
   tickStaff(draft);
+  // ORDER 389C — småpacket från "Skicka efter mer" kommer efter sin delay.
+  applyPendingRushBuy(draft);
   // ORDER 278 — i klasser med paket beställer gästen när maten beställs
   // (dining), så att beställningen syns i strömmen i stunden och lagret
   // går ner då. Hittar gästen inget går hen direkt. Utan meny (en service

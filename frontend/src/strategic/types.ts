@@ -1593,6 +1593,15 @@ export interface SimulationState {
   curiousLog?: import('../sim/curious').CuriousEntry[];
   // ORDER 319b del 2 — de som fick ett rätt svar och kommer tillbaka en senare kväll (sim/curious.ts).
   curiousRegulars?: import('../sim/curious').CuriousRegular[];
+  // ORDER 389C (Anders 2026-12-16) — spelarens drag mitt i kvällen. Varje rad är
+  // ett drag spelaren gjorde en kväll, med kvällens utfall ('good' om valet
+  // hjälpte spelaren, 'bad' annars). Läses av portfolion som evidens (phronesis
+  // för Säg till kön och Dela de sista, techne för Skicka efter mer).
+  tensionMovesLog?: Array<{
+    day: number;
+    move: 'rushBuy' | 'tellQueue' | 'halfPortion';
+    outcome: 'good' | 'bad' | 'unknown';
+  }>;
   // ORDER 105 — spårnedbrytning per axel. Läses av readSpar(); används
   // av R4 för att skilja verksamheter med identisk axel-profil (vinbar
   // vs restaurang) utan att växa vektorn ovan. Invariant: för varje axis,
