@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T21:21:08.419Z",
+  "asOf": "2026-12-16T22:16:47.048Z",
   "note": "ORDER 389E v3 — 4-veckors harness (§F kalibrering 16 december). 20 frön × 4 typer × servicedagar v1-v4.",
   "seeds": [
     100,
@@ -180,7 +180,7 @@
         "usedPct": "37%",
         "good": 0
       },
-      "avgKitchenPercent": "31.6%",
+      "avgKitchenPercent": "30.7%",
       "avgEcologicalEnd": 0.596,
       "avgWasteFeeSek": 0,
       "avgHalfPortionServed": 0,
@@ -236,7 +236,7 @@
         "usedPct": "0%",
         "good": 0
       },
-      "avgKitchenPercent": "26%",
+      "avgKitchenPercent": "25.2%",
       "avgEcologicalEnd": 0.596,
       "avgWasteFeeSek": 0,
       "avgHalfPortionServed": 0,
@@ -292,7 +292,7 @@
         "usedPct": "0%",
         "good": 0
       },
-      "avgKitchenPercent": "33.5%",
+      "avgKitchenPercent": "31.3%",
       "avgEcologicalEnd": 0.596,
       "avgWasteFeeSek": 0,
       "avgHalfPortionServed": 0,
