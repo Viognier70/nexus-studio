@@ -1,39 +1,40 @@
 # ORDER 389 till Code – spänningen vid vagnen: lagret och kön
 
-**Från:** Anders (Vision Owner), 16 december 2026.
-**Bakgrund:** Anders, 16 december: *"det absolut viktigaste i det här läget är att det ska vara spännande."*
+Från: Anders (Vision Owner), 16 december 2026.
+Uppdaterad 16 december med 389F (kalibreringen).
+Bakgrund: Anders, 16 december: "det absolut viktigaste i det här läget är att det ska vara spännande."
 
 Spelet har tre ögonblick som bär spänningen:
-
 - kön som växer medan lagret sjunker;
 - kvällens prov (A3);
 - målraden, när nästa steg kommer nära (A2).
 
-Den här ordern gäller det första, eftersom det kommer varje kväll. Målet är känslan av att **nästan hinna, men inte riktigt**, och att spelaren själv kan göra något åt det mitt i kvällen.
+Den här ordern gäller det första, eftersom det kommer varje kväll. Målet är känslan av att *nästan* hinna, men inte riktigt, och att spelaren själv kan göra något åt det mitt i kvällen.
 
-**Underlag:** D14c, Kvällen vid vagnen: tidsraden, lagret, *Slut för i kväll* och bokslutet med största orsak. Dessutom `truckInventory.ts`, `SAUSAGE` och `CLOCK` i `balance.ts`, D15 C5 (När personal kommer) och grundregeln om synliga val.
+Underlag: D14c, *Kvällen vid vagnen*: tidsraden, lagret, *Slut för i kväll* och bokslutet med största orsak. Dessutom `truckInventory.ts`, `SAUSAGE` och `CLOCK` i `balance.ts`, D15 C5 (*När personal kommer*) och grundregeln om synliga val.
 
 **Gren:** `order-389` från `order-388`. Finns den inte än, utgå från `order-387`.
-
 - Varje delorder bekräftas med en skärmbild eller en kort skärminspelning från synlig Chrome. Tester räcker inte som bevis.
-- Slå inte ihop med `main` utan mitt ja.
-- Alla nya tal läggs i `balance.ts` under `TENSION` med en kommentar (`"ORDER 389 … Anders 2026-12-16"`). De är startvärden som kalibreras i harnessen.
+- Slå inte ihop med main utan mitt ja.
+- Alla nya tal läggs i `balance.ts` under `TENSION` med en kommentar ("ORDER 389 … Anders 2026-12-16"). De är startvärden som kalibreras i harnessen.
 - Om något kräver regler eller data som inte finns, flagga det i rapporten i stället för att hitta på.
+
+---
 
 ## 389A. Kön mot lagret, synligt hela kvällen
 
-- Lagret visas i tidsraden enligt D14c, med portioner kvar, stapeln och lägena **normal**, **Få kvar** (`SAUSAGE.lowAt`) och **Slut**.
-- Nytt bredvid lagret: `I kön: 14 · räcker till 11`. Talen kommer ur **kön som den är just nu** och **lagret som det är just nu**.
-- När kön är längre än lagret blir raden **orange** och visar `3 i kön blir utan`.
-- När lagret räcker till hela kön är raden neutral.
-- De gäster i kön som inte kommer att få mat markeras svagt i scenen, med en **tunn orange ring vid fötterna**. Spelaren ser då *vilka* som blir utan, inte bara *hur många*.
-- Ingenting döljs eller byts bort automatiskt (grundregeln). Raden uppdateras i takt med klockan, inte snabbare.
+1. **Lagret** visas i tidsraden enligt D14c, med portioner kvar, stapeln och lägena normal, *Få kvar* (`SAUSAGE.lowAt`) och *Slut*.
+2. **Nytt bredvid lagret:** *I kön: 14 · räcker till 11*. Talen kommer ur kön som den är just nu och lagret som det är just nu.
+   - När kön är längre än lagret blir raden orange och visar *3 i kön blir utan*.
+   - När lagret räcker till hela kön är raden neutral.
+3. **De gäster i kön som inte kommer att få mat** markeras svagt i scenen, med en tunn orange ring vid fötterna. Spelaren ser då *vilka* som blir utan, inte bara hur många.
+4. **Ingenting döljs eller byts bort automatiskt** (grundregeln). Raden uppdateras i takt med klockan, inte snabbare.
 
 ## 389B. Nedräkningen
 
-- **De sista portionerna:** från `TENSION.countdownFrom` (startvärde 10) räknas lagret ned portion för portion. Siffran är större, och stapeln pulserar svagt för varje portion som säljs.
-- **Klockan:** när lagret når *Få kvar* visar tidsraden en uppskattning, `slut runt 21.40`, räknad på takten de senaste 30 minuterna. Uppskattningen märks *ungefär* och uppdateras.
-- **Ljud:** om spelet har ljud, ett kort och lågt ljud vid varje såld portion under nedräkningen och ett tydligare ljud när luckan stängs. Finns inget ljudsystem, flagga det och bygg inget nytt.
+1. **De sista portionerna:** från `TENSION.countdownFrom` (startvärde 10) räknas lagret ned portion för portion. Siffran är större, och stapeln pulserar svagt för varje portion som säljs.
+2. **Klockan:** när lagret når *Få kvar* visar tidsraden en uppskattning, *slut runt 21.40*, räknad på takten de senaste 30 minuterna. Uppskattningen märks *ungefär* och uppdateras.
+3. **Ljud:** om spelet har ljud, ett kort och lågt ljud vid varje såld portion under nedräkningen och ett tydligare ljud när luckan stängs. Finns inget ljudsystem, flagga det och bygg inget nytt.
 
 ## 389C. Spelarens drag mitt i kvällen
 
@@ -41,49 +42,99 @@ Spänning kräver att spelaren kan göra något. När kön är längre än lagre
 
 | Val | Vad som händer | Kostnad och risk (startvärden) | Kunskapsform |
 |---|---|---|---|
-| **Skicka efter mer** | En springpojke hämtar ett småpack hos leverantören i byn | Småpacket kostar **1,5 × vanligt pris** (`TENSION.rushBuyPriceK`) och kommer efter **2 halvtimmesrutor** (`TENSION.rushBuyDelayCells`). Kön kan hinna ta slut innan dess | Göra |
+| **Skicka efter mer** | En springpojke hämtar ett småpack hos leverantören i byn | Småpacket kostar 1,5 × vanligt pris (`TENSION.rushBuyPriceK`) och kommer efter 2 halvtimmesrutor (`TENSION.rushBuyDelayCells`). Kön kan hinna ta slut innan dess | Göra |
 | **Säg till kön** | Spelaren går ut och säger hur många som får mat | De som blir utan går lugnare. Ryktesförlusten för gäster som blir utan halveras (`TENSION.toldQueueRepK` 0,5). Några går direkt | Bedöma |
 | **Dela de sista** | De sista portionerna blir halva portioner till halva priset | Fler gäster får något, men nöjdheten per gäst sjunker (`TENSION.halfPortionSatisfactionK` 0,7) | Bedöma |
 
-- Varje val kan göras **en gång per kväll**.
+- Varje val kan göras en gång per kväll.
 - Valen ger evidens i portfolion när utfallet är gott, i samma format som situationerna.
 - **Flagga:** om springpojken behöver en befintlig leverantör eller butik i byn. Hitta inte på en riktig butik. Använd en påhittad leverantör om ingen finns i spelet.
 
 ## 389D. Efteråt: "nästan"
 
-- Bokslutets största orsak (D14c) visar hur nära det var:
-  - *Varorna tog slut 21.40 – 18 gäster blev utan. Ett storpack till hade räckt.*
-  - När det räckte med liten marginal: *Det räckte – 2 portioner kvar när luckan stängdes 23.00.*
-- Historiken (D14c) får en rad per kväll med när lagret tog slut, eller hur mycket som blev kvar. Spelaren ser då sitt eget mönster över veckan.
-- Svinnet står kvar som motvikt: den som alltid köper för mycket ser det i *Svinn och ursprung*.
+1. **Bokslutets största orsak** (D14c) visar hur nära det var:
+   - *Varorna tog slut 21.40 – 18 gäster blev utan. Ett storpack till hade räckt.*
+   - När det räckte med liten marginal: *Det räckte – 2 portioner kvar när luckan stängdes 23.00.*
+2. **Historiken** (D14c) får en rad per kväll med när lagret tog slut, eller hur mycket som blev kvar. Spelaren ser då sitt eget mönster över veckan.
+3. **Svinnet** står kvar som motvikt: den som alltid köper för mycket ser det i *Svinn och ursprung*.
 
 ## 389E. Kalibrering, tester och harness
 
-**Målen i harnessen, med 20 frön per spelartyp:**
+**Målen i harnessen**, med 20 frön per spelartyp:
 
 | Spelartyp | Kvällar med *Få kvar* | Kvällar med *Slut* | Kvällar med svinn över 10 portioner |
 |---|---|---|---|
 | Kunnig | 30–60 % | 10–30 % | under 15 % |
 | Ignorerande | 40–80 % | 30–60 % | 20–50 % |
 
-- Ingen strategi ska vara bäst: "köp alltid max" ska ge mer svinn än den kunniga spelaren, och "köp alltid minst" fler kvällar med *Slut*.
-- Rapportera hur ofta de tre valen i 389C används och vad de ger. Inget val ska vara rätt varje gång.
+- **Ingen strategi ska vara bäst:** "köp alltid max" ska ge mer svinn än den kunniga spelaren, och "köp alltid minst" fler kvällar med *Slut*.
+- **Rapportera hur ofta de tre valen i 389C används** och vad de ger. Inget val ska vara rätt varje gång.
+- **Tester:**
+  - raden *räcker till* stämmer mot kön och lagret;
+  - nedräkningen startar vid `countdownFrom`;
+  - valen i 389C kan göras en gång och har sina kostnader;
+  - uppskattningen *slut runt* stämmer inom en halvtimme i 8 av 10 fall i harnessen.
+- **Kör M1–M9 igen** och bekräfta att inget mål bryts.
 
-**Tester:**
+## 389F. Kalibrering: kvällarna ska vara olika (beslut 16 december)
 
-- raden *räcker till* stämmer mot kön och lagret;
-- nedräkningen startar vid `countdownFrom`;
-- valen i 389C kan göras en gång och har sina kostnader;
-- uppskattningen *slut runt* stämmer inom en halvtimme i 8 av 10 fall i harnessen.
-- Kör M1–M9 igen och bekräfta att inget mål bryts.
+Bakgrund: harness v2 (commit 96928c18) visade att efterfrågan är 75 gäster varje kväll tisdag–lördag, eftersom `FOODTRUCK.capPerEvening` = 75 kapar den. Prognosen blir då alltid rätt. Den kunniga spelaren får 0 % *Få kvar* och 0 % *Slut*, och spänningen saknas. Målet för en kunnig spelare är *Få kvar* 30–60 % och *Slut* 10–30 %.
+
+1. **Skilj efterfrågan från kapaciteten.**
+   - *Efterfrågan* är hur många som vill äta i kväll: platsens gäster × veckodag × väder × rykte × slump.
+   - *Kapaciteten* är hur många vagnen hinner servera per halvtimmesruta. Använd den om den redan finns. Annars, nytt `TENSION.servePerCell`: startvärde 8 med spelaren och medhjälparen, plus 3 med extra personal.
+   - `capPerEvening` slutar vara ett tak för efterfrågan.
+   - Under rusningen 19.30–21.00 är efterfrågan högre än kapaciteten, så kön växer.
+2. **Slumpen per kväll:** efterfrågan varierar med ±15 % (`TENSION.demandNoise`), dragen med fröet efter att spelaren har köpt in.
+   - Vädret för kvällen syns på morgonen som en prognos.
+   - Prognosen stämmer i 7 fall av 10 (`TENSION.weatherForecastHit`). Annars blir vädret ett steg bättre eller sämre.
+3. **Spridningen mellan veckodagarna** ska märkas. Medel per veckodag ska ligga ungefär mellan 45 och 75 på Torget, med de veckodagsfaktorer som finns i `DISTRICTS`. Rapportera minsta, medel och största efterfrågan per veckodag igen.
+4. **Försäljningen sker gäst för gäst.**
+   - Lagret räknas ned per serverad gäst, inte i hopp per tick, så att nedräkningen (389B) syns i spelet.
+   - *Få kvar* mäts som att lagret någon gång under kvällen låg på `SAUSAGE.lowAt` eller lägre medan kön inte var tom.
+5. **Uppskattningen** *slut runt* gäller först när minst 8 portioner har sålts den kvällen (`TENSION.estimateMinSold`). Före det visas ingen uppskattning, och testspelaren skickar inte efter mer.
+6. **Harnessen** körs över 4 veckor (vecka 1–4), så att svinnet hinner synas. Svinn mäts per kväll som det som blir över och går ut.
+7. **Kalibrera** `demandNoise`, `servePerCell` och vid behov `SAUSAGE.lowAt` tills den kunniga spelaren hamnar i målen.
+   - **Kunnig:** *Få kvar* 30–60 % och *Slut* 10–30 %.
+   - **Alltid max:** mer svinn än den kunniga spelaren.
+   - **Alltid minst:** flest kvällar med *Slut*.
+   - **Valen:** inget av de tre ska vara gott i över 90 % av fallen.
+   - **Bevaka:** M1–M9 ska vara gröna, och kvällarna får inte bli så snåla att ekonomin kraschar.
+8. **Rapportera** tabellen per spelartyp, efterfrågan per veckodag och de valda startvärdena med motivering.
+
+### 389F del 2: flödet i byn och radarn (Anders, 16 december)
+
+Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela tiden ett flöde: folk som promenerar, går till en krog, äter och går därifrån. Spelarens verksamhet drar till sig eller stöter bort det flödet, och spelaren ska kunna *se* det och planera efter det, till exempel köpa in mer.
+
+9. **Gästerna är personer i byn.**
+   - Varje gäst som kan komma i kväll är en gående person med en gästgrupp (student, medel, hög, enligt `doorMix`), en position och ett mål.
+   - Kvällens efterfrågan är de personer som faktiskt kommer fram, inte ett separat tal.
+   - Använd de gående som redan finns i byn (`streetProfiles`, byns simulering). Flagga om de saknas.
+10. **Samma person, två vyer.** Personen är en prick på radarn och en figur på gatan. Zoomar spelaren ut ser hon samma personer gå mot vagnen eller mot en konkurrent. Inga påhittade prickar.
+11. **Personerna väljer.**
+    - Varje person väljer krog med spelets gästval: kvalitet, pris och rykte, vägt efter gästgrupp och kvarter, som i `DISTRICTS`.
+    - En person kan byta mål på vägen när ryktet eller priset ändras.
+    - Konkurrenterna (AI) drar på samma sätt. Sänker Grillvagnen priset glider studenterna dit.
+12. **Ryktet tar tid.** Ett gott svar, en god recension eller kvällens prov höjer ryktet. Personerna börjar vända först efter en fördröjning (`TENSION.rumourDelayMin`, startvärde 10 spelminuter). Ett dåligt utfall verkar på samma sätt, åt andra hållet.
+13. **Radarn.**
+    - En liten rund panel under kvällen, med vagnen i mitten och prickar som rör sig in från gatorna.
+    - **Färg per gästgrupp:** studenter, medel och hög. Teckenförklaringen står vid radarn.
+    - **Riktningen syns:** prickar på väg mot spelaren är fyllda, och prickar på väg mot en konkurrent är ihåliga och glider åt det hållet.
+    - **Räckvidden** är ungefär en kvarts gångväg (`TENSION.radarHorizonMin`, startvärde 15 spelminuter). Bortom den är det dimma.
+    - **Inga exakta antal.** Radarn visar rörelse och riktning, och högst en grov rad som *Många på väg hitåt* eller *Flödet går mot Gästgivaregården*. Annars försvinner spänningen.
+14. **Inköpet blir en läsning av flödet.** Prognosen på morgonen, vädret, ryktet och radarn under kvällen ska tillsammans räcka för att en kunnig spelare ska hinna skicka efter mer (389C) när en våg kommer. De ska inte räcka för att alltid träffa rätt.
+15. **Prestanda.** Om antalet figurer blir för stort får en figur stå för en liten grupp, men då samma grupp både på gatan och på radarn. Flagga det i rapporten.
+16. **Harnessen**:
+    - mäter hur mycket radarn hjälper: den kunniga testspelaren som läser radarn ska få färre *Slut* än en som inte gör det;
+    - testar att radarns prickar är samma personer som figurerna på väg mot vagnen;
+    - testar att fördröjningen gäller.
+17. **Formen:** bygg radarn enkelt i D14c:s stil, med palett och typsnitt därifrån. Design får en egen brief om radarn senare. Inga lån från tv-program eller andra spel.
 
 ## Vänta med
-
 - Hur valen i 389C ska se ut i slutform. Bygg dem i D14c:s stil, med kortets färger och knappar. Design kan få en egen brief senare.
 - Kvällens prov och målraden. De får varsin order efter den här, med samma mål: spänning.
 
 ## Rapporten
-
 - En skärmbild eller kort inspelning per delorder, och en från en kväll där lagret nästan räcker.
 - Harnessens tabell.
 - En lista över allt som har flaggats.
