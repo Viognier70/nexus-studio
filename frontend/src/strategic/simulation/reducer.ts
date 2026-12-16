@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -1215,11 +1215,17 @@ function buyShortDate(state: SimulationState): SimulationState {
   if (state.economy.businessClass !== 'foodtruck') return state;
   const offer = state.day.shortDateOffer;
   if (!offer) return state;
-  const details = truckPackDetails(offer.pack);
-  const costSek = Math.round(details.costSek * (1 - offer.discount));
+  // ORDER 390 k5 §2 — pack 'xlarge' = 2 × large (40 portioner). Vi lägger till
+  // storpackarna separat men med samma shortDate-flagga.
+  const packsToAdd: Array<'small' | 'large'> = offer.pack === 'xlarge' ? ['large', 'large'] : [offer.pack];
+  const totalPortions = packsToAdd.reduce((a, p) => a + truckPackDetails(p).portions, 0);
+  const totalCost = packsToAdd.reduce((a, p) => a + truckPackDetails(p).costSek, 0);
+  const costSek = Math.round(totalCost * (1 - offer.discount));
   if (state.cash < costSek) return state;
-  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
-  const nextInv = addTruckLot(inv, offer.pack, state.day.dayNumber, { shortDate: true, discount: offer.discount });
+  let nextInv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  for (const p of packsToAdd) {
+    nextInv = addTruckLot(nextInv, p, state.day.dayNumber, { shortDate: true, discount: offer.discount });
+  }
   const next: SimulationState = {
     ...state,
     day: {
@@ -1227,14 +1233,14 @@ function buyShortDate(state: SimulationState): SimulationState {
       truckInventory: nextInv,
       stockBoughtToday: true,
       shortDateOffer: null,
-      shortDatePurchasedPortions: (state.day.shortDatePurchasedPortions ?? 0) + details.portions
+      shortDatePurchasedPortions: (state.day.shortDatePurchasedPortions ?? 0) + totalPortions
     }
   };
   applyCashDelta(next, -costSek);
   postLedger(next, {
     category: 'stock',
     amount: -costSek,
-    cause: `Kort datum · ${details.portions} portioner (−${Math.round(offer.discount * 100)} %) · håller 1 kväll`,
+    cause: `Kort datum · ${totalPortions} portioner (−${Math.round(offer.discount * 100)} %) · håller 1 kväll · Hyttängens Chark`,
     causeId: 'short-date-buy'
   });
   return next;
@@ -2556,8 +2562,14 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
       // vagnen: ryktet faller (CONSEQUENCES.street.perWrong × 2), klockslaget skrivs,
       // gästen räknas som walked och går inte att betala.
       if (truck && draft.day.truckInventory) {
-        const result = takeOneTruckPortion(draft.day.truckInventory);
+        const result = takeOneTruckPortion(draft.day.truckInventory, draft.day.dayNumber);
         draft.day = { ...draft.day, truckInventory: result.inv };
+        // ORDER 390 k5 §1 — gårdagens bröd sänker nöjdhet på portionen.
+        // Räkna också i day.staleBreadServed (bokslut: "N portioner med gårdagens bröd").
+        if (result.staleBread) {
+          guest.satisfaction = Math.max(0, guest.satisfaction * TRUCK_INVENTORY.staleBreadSatisfaction);
+          draft.day = { ...draft.day, staleBreadServed: (draft.day.staleBreadServed ?? 0) + 1 };
+        }
         if (!result.taken) {
           if (!draft.day.truckSoldOutAt) {
             const clock = formatClock(clockMinutes(draft));
@@ -3508,15 +3520,23 @@ function advanceTick(state: SimulationState): SimulationState {
   const rng = createRng(draft.rngState);
   const tickSeconds = 0.2;
   draft.simTime += tickSeconds;
-  // ORDER 390C (Anders 2026-12-16) — morgonens erbjudande om kort datum.
-  // Rolla en gång per morgon när businessClass = foodtruck och fältet ännu
-  // inte är satt (initialDay sätter undefined → null efter första rullan).
+  // ORDER 390C + k5 §2 (Anders 2026-12-16) — morgonens erbjudande om kort datum.
+  // Sannolikheten styrs av leverantörens överskott: tabell per veckodag × väder
+  // (SHORT_DATE.offerChance). Storleken 20 eller 40 (packPortions20/40, som
+  // storpack-ekvivalent). Rolla en gång per morgon.
   if (draft.economy.businessClass === 'foodtruck' && draft.day.period === 'morning' && draft.day.shortDateOffer === undefined) {
+    const weekday = calendarFor(draft.day.dayNumber).weekday;
+    const precipitation = draft.day.weather?.precipitation ?? 'clear';
+    const chanceByDay = SHORT_DATE.offerChance[weekday];
+    const chance = chanceByDay?.[precipitation] ?? SHORT_DATE.offerChanceDefault;
     const offerRoll = rng.next();
-    if (offerRoll < SHORT_DATE.offerChance) {
+    if (offerRoll < chance) {
       const packRoll = rng.next();
-      const pack = packRoll < SHORT_DATE.largePackShare ? 'large' : 'small';
-      draft.day = { ...draft.day, shortDateOffer: { pack, discount: SHORT_DATE.discount } };
+      // ORDER 390 k5 §2 — 20 (en storpack) eller 40 (dubbelt, leverantörens
+      // stora överskott). Vi använder "large" (20) / "xlarge" (40 = två large).
+      const bigPack = packRoll < SHORT_DATE.largePackShare;
+      const portions = bigPack ? SHORT_DATE.packPortions40 : SHORT_DATE.packPortions20;
+      draft.day = { ...draft.day, shortDateOffer: { pack: bigPack ? 'xlarge' : 'large', portions, discount: SHORT_DATE.discount } };
     } else {
       draft.day = { ...draft.day, shortDateOffer: null };
     }

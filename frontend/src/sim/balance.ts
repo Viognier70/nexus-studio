@@ -2535,7 +2535,12 @@ export const TRUCK_INVENTORY = {
   shelfEveningsByItem: { korv: 3, bread: 1, extras: 7 } as Record<string, number>,
   // Varje portion kräver en korv och ett bröd, plus en andel tillbehör. Tillbehör
   // (senap, ketchup) räcker till ett antal portioner.
-  extrasPerPortion: 1 / 20
+  extrasPerPortion: 1 / 20,
+  // ORDER 390 kalibreringsbeslut 5 §1 (Anders 2026-12-16) — bröd som säljs
+  // kvällen efter inköpet (`lot.boughtOn < day`) ger lägre nöjdhet. Startvärde
+  // 0,85 (kalibrera inom 0,7-0,9). Korv och tillbehör påverkas inte. Bokslutet
+  // visar "N portioner med gårdagens bröd".
+  staleBreadSatisfaction: 0.85
 } as const;
 
 // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — miljöavgiften för
@@ -2557,15 +2562,32 @@ export const TRUCK_WASTE = {
 // Såld mat ger ekologiska poäng för räddad mat; osåld blir svinn som annat.
 export const SHORT_DATE = {
   section: 'Verksamhetsklasserna',
-  // Sannolikhet per morgon att ett erbjudande kommer.
-  offerChance: 0.3,
+  // ORDER 390 k5 §2 (Anders 2026-12-16) — sannolikheten styrs av leverantörens
+  // överskott: oftare måndag-tisdag (helgens överblivna), efter regn och på
+  // svaga kvällar. Tabell per veckodag × väder-kategori.
+  // offerChance[weekday][precipitation] returnerar sannolikheten.
+  offerChance: {
+    mon: { clear: 0.55, overcast: 0.5, drizzle: 0.65, rain: 0.7, snow: 0.6 },
+    tue: { clear: 0.45, overcast: 0.4, drizzle: 0.55, rain: 0.6, snow: 0.5 },
+    wed: { clear: 0.25, overcast: 0.22, drizzle: 0.35, rain: 0.4, snow: 0.3 },
+    thu: { clear: 0.20, overcast: 0.18, drizzle: 0.30, rain: 0.35, snow: 0.25 },
+    fri: { clear: 0.15, overcast: 0.15, drizzle: 0.25, rain: 0.30, snow: 0.20 },
+    sat: { clear: 0.10, overcast: 0.10, drizzle: 0.20, rain: 0.25, snow: 0.15 },
+    sun: { clear: 0.20, overcast: 0.22, drizzle: 0.30, rain: 0.35, snow: 0.25 }
+  } as Record<string, Record<string, number>>,
+  // Fallback om väder saknas (används vid stängd kväll i utvärderingar).
+  offerChanceDefault: 0.3,
   // Rabatten mot ordinarie pris (0,4 = 40 % av).
   discount: 0.4,
   // Ekologiska poäng per såld kort-datum-portion (räddad mat).
   rescuedEcoPerPortion: 0.02,
-  // Mängden i erbjudandet: små pack (5) eller stor (20), lika sannolikhet.
-  // (Mer avancerat urval kan komma i senare justering; startvärde: 0.5 stor.)
-  largePackShare: 0.5
+  // Mängden i erbjudandet: 20 (ordinarie storpack) eller 40 (dubbelt) per
+  // ORDER 390 k5 §2. Tidigare 5/20 — justerat för att leverantörens överskott
+  // ska vara meningsfullt att avstå/köpa.
+  packPortions20: 20,
+  packPortions40: 40,
+  // Andel av erbjudandena som gäller det stora paketet (40 portioner).
+  largePackShare: 0.3
 } as const;
 
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,

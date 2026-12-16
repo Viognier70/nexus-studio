@@ -1048,12 +1048,18 @@ export interface DayState {
   // ORDER 390C (Anders 2026-12-16) — morgonens kort-datum-erbjudande från
   // leverantören. Dras per morgon med sannolikhet SHORT_DATE.offerChance.
   // Spelaren kan köpa via BUY_SHORT_DATE-actionen. Nollställs vid dagsrollover.
-  shortDateOffer?: { pack: 'small' | 'large'; discount: number } | null;
+  // ORDER 390 k5 §2 — pack 'large' (20) eller 'xlarge' (40). portions är
+  // explicit så vi inte behöver rekonstruera ur truckPackDetails.
+  shortDateOffer?: { pack: 'small' | 'large' | 'xlarge'; portions?: number; discount: number } | null;
   // Portioner köpta som kort datum i dag (sätts vid BUY_SHORT_DATE).
   shortDatePurchasedPortions?: number;
   // Kort-datum-portioner sålda och slängda i kväll (för bokslut och harness).
   shortDateSoldPortions?: number;
   shortDateWastedPortions?: number;
+  // ORDER 390 k5 §1 (Anders 2026-12-16) — portioner serverade med gårdagens bröd
+  // (bread lot bought on an earlier day). Visas i bokslutet som "N portioner
+  // med gårdagens bröd". Satisfaction × TRUCK_INVENTORY.staleBreadSatisfaction.
+  staleBreadServed?: number;
   // ORDER 389G §8 (Anders 2026-12-16) — byns walkers som simuleringens
   // tillstånd. Reducern (tickVillageWalkers i sim/villageWalkers.ts) föder,
   // flyttar, låter omval ske, och materialiserar sim.guests. VillageLife läser

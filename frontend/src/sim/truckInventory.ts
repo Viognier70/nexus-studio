@@ -148,7 +148,7 @@ export function addTruckLot(inv: TruckInventory, pack: TruckPack, day: number, o
  * Ta en portion ur lagret: en korv, ett bröd, en andel tillbehör. Äldst används
  * först (FIFO per livsmedel). Returnerar null när ett av livsmedlen saknas.
  */
-export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory; taken: boolean } {
+export function takeOneTruckPortion(inv: TruckInventory, day?: number): { inv: TruckInventory; taken: boolean; staleBread: boolean } {
   // Bakåtkompatibelt för single-item-lots (gamla tester som skrev inventory direkt).
   const hasLegacy = inv.lots.some((l) => !l.item);
   if (hasLegacy) {
@@ -161,16 +161,19 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
         taken = true;
       } else lots.push({ ...l });
     }
-    if (!taken) return { inv, taken: false };
-    return { inv: { ...inv, lots, servedTonight: inv.servedTonight + 1 }, taken };
+    if (!taken) return { inv, taken: false, staleBread: false };
+    return { inv: { ...inv, lots, servedTonight: inv.servedTonight + 1 }, taken, staleBread: false };
   }
   const korv = sumItem(inv, 'korv');
   const bread = sumItem(inv, 'bread');
   const extrasPortions = sumItem(inv, 'extras') / TRUCK_INVENTORY.extrasPerPortion;
-  if (korv <= 0 || bread <= 0 || extrasPortions < 1) return { inv, taken: false };
+  if (korv <= 0 || bread <= 0 || extrasPortions < 1) return { inv, taken: false, staleBread: false };
 
   // Räkna upp kostnaden för det som dragits (ORDER 390 D16 §3 köksprocent).
   let consumedDelta = 0;
+  // ORDER 390 k5 §1 — stale bread detection: om brödet som dras har
+  // boughtOn < day → gårdagens bröd, ger lägre nöjdhet.
+  let breadStale = false;
   function drawOne(lots: TruckPortionLot[], item: TruckItem, amount: number): TruckPortionLot[] {
     const out = lots.map((l) => ({ ...l }));
     let remaining = amount;
@@ -180,6 +183,9 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
       l.portions -= take;
       remaining -= take;
       consumedDelta += take * l.perPortionSek;
+      if (item === 'bread' && day !== undefined && l.boughtOn < day && take > 0) {
+        breadStale = true;
+      }
       if (remaining <= 1e-9) break;
     }
     // Filtrera bort nära-noll flyttalsrester.
@@ -195,7 +201,8 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
       servedTonight: inv.servedTonight + 1,
       servedCostSek: (inv.servedCostSek ?? 0) + consumedDelta
     },
-    taken: true
+    taken: true,
+    staleBread: breadStale
   };
 }
 

@@ -86,9 +86,13 @@ describe('ORDER 390C — erbjudandet med kort datum', () => {
   });
 
   it('SHORT_DATE-konstanter har rimliga startvärden', () => {
-    expect(SHORT_DATE.offerChance).toBe(0.3);
+    // ORDER 390 k5 §2: offerChance är nu tabell per veckodag × väder.
+    expect(typeof SHORT_DATE.offerChance).toBe('object');
+    expect(SHORT_DATE.offerChanceDefault).toBe(0.3);
     expect(SHORT_DATE.discount).toBe(0.4);
     expect(SHORT_DATE.rescuedEcoPerPortion).toBe(0.02);
+    // Måndag är den mest sannolika dagen för kort datum (helgens överskott).
+    expect(SHORT_DATE.offerChance.mon.clear).toBeGreaterThan(SHORT_DATE.offerChance.sat.clear);
   });
 
   it('morgonens offer-rolling: offer sätts till null eller objekt efter första ticket när businessClass = foodtruck', () => {

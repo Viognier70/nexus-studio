@@ -9,7 +9,6 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startInFoodtruck, tickUntil } from '../weekHarness';
 import { reducer } from '../../simulation/reducer';
-import { truckPackDetails } from '../../../sim/truckInventory';
 import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { calendarFor } from '../../../sim/calendar';
 type SDStrategy = 'klokt' | 'alltid' | 'aldrig';
@@ -40,16 +39,28 @@ function runEvening(seed: number, strategy: SDStrategy, dayNumber: number): SDEv
   s = reducer(s, { type: 'TICK', dt: 0.1 });
   const offered = !!s.day.shortDateOffer;
 
-  // Strategins beslut.
+  // ORDER 390 k5 §3 — den kunniga testspelaren köper kort datum bara när
+  // prognosen för kvällen är STÖRRE än partiet plus det ordinarie lagret som
+  // går ut. Regular bread shelf 1 = allt bröd kommer säljas idag eller imorgon;
+  // för foodtruck ordinarie lager = 40. Erbjudandets storlek är 20 eller 40.
   let bought = false;
   if (offered) {
+    const offerSize = s.day.shortDateOffer?.portions ?? 20;
     if (strategy === 'alltid') {
       s = reducer(s, { type: 'BUY_SHORT_DATE' });
       bought = true;
     } else if (strategy === 'klokt') {
-      // Köp när prognosen är stark: plannedPlayerDemand > 50 (över snittet).
-      const demand = plannedPlayerDemand(s);
-      if (demand > 50) {
+      // k5 §3 — prognos ur history (samma veckodag, inkl walked) eller fallback.
+      const weekday = calendarFor(dayNumber).weekday;
+      const sameWeekday = (s.economy.eveningHistory ?? []).filter((h) => h.weekday === weekday);
+      const forecast = sameWeekday.length > 0
+        ? sameWeekday.reduce((a, h) => a + h.demanded, 0) / sameWeekday.length
+        : plannedPlayerDemand(s);
+      // Ordinarie lager som går ut i kväll = brödet från dag igår som nu är sista kvällen.
+      // Med en-dags-fresh-sim finns inget gammalt; approximera med 0.
+      const expiringToday = 0;
+      // Köp bara om prognos > partiet + ordinarie-utgående.
+      if (forecast > offerSize + expiringToday) {
         s = reducer(s, { type: 'BUY_SHORT_DATE' });
         bought = true;
       } else {
@@ -67,7 +78,9 @@ function runEvening(seed: number, strategy: SDStrategy, dayNumber: number): SDEv
   const transfer = result.day.transfer;
   const shortDateSold = result.day.shortDateSoldPortions ?? 0;
   const shortDateWasted = result.day.shortDateWastedPortions ?? 0;
-  const purchased = bought ? truckPackDetails(s.day.shortDateOffer?.pack ?? 'small').portions : 0;
+  // ORDER 390 k5 §2 — shortDatePurchasedPortions sätts i reducer, använd den.
+  // offer-objektet nollställs vid BUY_SHORT_DATE så pack-läsningen är inte säker.
+  const purchased = s.day.shortDatePurchasedPortions ?? 0;
   return {
     seed,
     dayNumber,
