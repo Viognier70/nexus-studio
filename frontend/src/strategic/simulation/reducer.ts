@@ -109,6 +109,7 @@ import { answerPin, comp, moveHelp, seatPartyNow, tickPins, upsell } from '../..
 import { answerCurious, openCurious, recordCuriousRevenue, tickCurious } from '../../sim/curious';
 import { clearTruckTable, tickTruck, truckVillageWeather, truckWeatherOf } from '../../sim/truckLife';
 import { arrivalAttraction, maybeSpawnGuest, pacedArrivals, scenarioSpawnStep, walkAwayProbability } from './arrivals';
+import { tickVillageWalkers } from '../../sim/villageWalkers';
 import { planScenariosForService, scheduleScenarioTriggerTimes } from './day';
 import { revenuePerGuest } from './economics';
 import { misfitStreakAfterEvening, poolArrivals, settleVillage, villageOf } from '../../sim/village';
@@ -310,38 +311,6 @@ function withIdCounters(next: SimulationState): SimulationState {
 
 function reduce(state: SimulationState, action: SimAction): SimulationState {
   switch (action.type) {
-    case 'ADMIT_TRUCK_WALKERS': {
-      // ORDER 389G follow-up (Anders 2026-12-16) — byns walkers som har nått
-      // vagnen materialiseras som sim.guests med samma id som walker.key i
-      // scenen. Dispatchas från rAF-loopen så drain-sidoeffekten (pending-array
-      // mut) händer utanför reducern (annars dubbel-kör StrictMode och flaggan
-      // slås aldrig på). Flaggan truckByVillageLife skippar maybeSpawnGuest för
-      // foodtruck så byn-flödet är ensam källa.
-      if (state.economy.businessClass !== 'foodtruck') return state;
-      if (action.arrivals.length === 0) return state;
-      const draft: SimulationState = { ...state, day: { ...state.day }, guests: [...state.guests], waitingIds: [...state.waitingIds] };
-      if (!draft.day.truckByVillageLife) draft.day = { ...draft.day, truckByVillageLife: true };
-      const admit: Guest[] = [];
-      for (const a of action.arrivals) {
-        for (let i = 0; i < a.n; i++) {
-          const walkerGuest = makeGuest(draft.simTime, false, false);
-          walkerGuest.id = a.n > 1 ? `${a.id}-${i}` : a.id;
-          admit.push(walkerGuest);
-        }
-      }
-      const walkerArrival = admitToQueue(draft, admit);
-      for (const g of walkerArrival.admitted) draft.guests.push(g);
-      if (walkerArrival.all > 0) {
-        draft.day = { ...draft.day, arrivalsToday: (draft.day.arrivalsToday ?? 0) + walkerArrival.all };
-        const cellMin = CLOCK.cellMinutes;
-        const startMin = SITTING.serviceStartHour * INCIDENTS.minutesPerHour;
-        const cellIdx = Math.max(0, Math.floor((clockMinutes(draft) - startMin) / cellMin));
-        const cells = { ...(draft.day.truckCellArrivals ?? {}) };
-        cells[cellIdx] = (cells[cellIdx] ?? 0) + walkerArrival.all;
-        draft.day = { ...draft.day, truckCellArrivals: cells };
-      }
-      return draft;
-    }
     case 'TICK': {
       // ORDER 270 (provspel 2026-09-27) — rummet står inte still: servicen
       // fortsätter medan nedräkningen går. När den är slut beslutar
@@ -3486,6 +3455,14 @@ function advanceTick(state: SimulationState): SimulationState {
   decayMoodLift(draft, tickSeconds * GAME_MINUTES_PER_SIM_SECOND);
   // ORDER 339 C — ett halvtomt rum sänker stämningen (balance.ts EMPTY_ROOM).
   emptyRoomTick(draft, tickSeconds * GAME_MINUTES_PER_SIM_SECOND);
+
+  // ORDER 389G §8 (Anders 2026-12-16) — byns walkers som simuleringens
+  // tillstånd. Reducern föder, flyttar och materialiserar sim.guests via
+  // tickVillageWalkers; VillageLife (scenen) läser och ritar bara. Harnessen
+  // och spelet går nu samma väg, deterministiskt över bildfrekvens och tab.
+  if (!draft.scenario.awaitingChoice) {
+    tickVillageWalkers(draft, tickSeconds * GAME_MINUTES_PER_SIM_SECOND);
+  }
 
   // Regular arrivals.
   // ORDER 187 — maybeSpawnGuest returnerar en LIST (0-3 gäster) för att

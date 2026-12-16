@@ -41,7 +41,7 @@ import { hashKey } from '../../util/hash';
 import { CAMPUS_POINT, truckSpotPlace, venuePlaces, villageSources } from '../../content/villagePlaces';
 import { createRng } from '../../util/rng';
 import { readabilityScale } from '../../util/readability';
-import { publishVillageLive, pushTruckArrival, type OnWayGroup, type RadarDot } from './villageLive';
+import { publishVillageLive, type OnWayGroup, type RadarDot } from './villageLive';
 import type { SimulationState } from '../../types';
 import { BLEND, LEVELS } from '../../village/villageEvening';
 import { conceptTonight } from '../../simulation/guestTypes';
@@ -674,13 +674,10 @@ export function VillageLife() {
         // = 'foodtruck'); tidigare bara v.kind === 'truck' som är rivalerna.
         const isTruck = v?.kind === 'truck' || !!v?.spot;
         if (isTruck) {
-          // När walkern når spelarens vagn materialiseras den som sim.guest med
-          // samma id. Så prickarna i radarn, figurerna i scenen och gästerna i
-          // simuleringen är samma personer (389F §9-10).
-          if (w.venueId === PLAYER_VENUE) {
-            const groupId = w.type === 'student' || w.type === 'middle' || w.type === 'high' ? w.type : 'other';
-            pushTruckArrival(w.key, groupId, w.n);
-          }
+          // ORDER 389G §8 (Anders 2026-12-16) — sim-walkern i
+          // sim/villageWalkers.ts äger materialiseringen av sim.guest med
+          // walker.key som id. Push-flödet är borta; här ritas bara ringen
+          // vid luckan.
           // Ställer sig i kön vid luckan och äter stående en stund.
           const k = L.walkers.filter((o) => o.venueId === w.venueId && o.eatUntil !== null && !o.arrived).length;
           const end = w.route[w.route.length - 1];

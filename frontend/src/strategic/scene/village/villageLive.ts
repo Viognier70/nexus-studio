@@ -47,18 +47,10 @@ export interface VillageLiveState {
 
 let state: VillageLiveState = { arrived: {}, onWay: [], groupsWalking: 0, inside: {}, outHomes: [], turnedAway: 0, radarDots: [] };
 
-// ORDER 389G follow-up (Anders 2026-12-16) — kön av walker-ankomster till vagnen
-// som ännu inte materialiserats som sim.guests. VillageLife push:ar hit när en
-// walker kommit fram; reducer.ts dränerar och skapar sim.guests med samma id.
-// Flödet: byns gäster (VillageLife-walkers) ↔ sim-gäster delar id (walker.key).
-const pendingTruckArrivals: Array<{ id: string; type: 'student' | 'middle' | 'high' | 'other'; n: number }> = [];
-export function pushTruckArrival(id: string, type: 'student' | 'middle' | 'high' | 'other', n = 1): void {
-  pendingTruckArrivals.push({ id, type, n });
-}
-export function drainTruckArrivals(): Array<{ id: string; type: 'student' | 'middle' | 'high' | 'other'; n: number }> {
-  const out = pendingTruckArrivals.splice(0, pendingTruckArrivals.length);
-  return out;
-}
+// ORDER 389G §8 (Anders 2026-12-16) — byns walkers ägs nu av simuleringen
+// (sim/villageWalkers.ts). Pending-bufferten (pushTruckArrival/drain) togs
+// bort: reducern materialiserar sim.guests direkt när walkern har nått
+// vagnen, deterministiskt och oberoende av bildfrekvens eller tab-visibility.
 const listeners = new Set<() => void>();
 
 export function villageLive(): VillageLiveState {
