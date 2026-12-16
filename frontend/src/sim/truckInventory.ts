@@ -9,18 +9,26 @@
 // eller småpack (ITEM_BATCH.dish = 5 portioner, fullt pris).
 //
 // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — lagret delas upp i korv, bröd
-// och tillbehör med egen hållbarhet. En portion = 1 korv + 1 bröd + andel tillbehör. Bröd
-// håller 1 kväll, korv 3, tillbehör 7 (TRUCK_INVENTORY.shelfEveningsByItem). Det som går ut
-// blir svinn med miljöavgift (TRUCK_WASTE). Köksprocenten i bokslutet räknar varukost + svinn
-// + miljöavgift mot intäkt.
+// och tillbehör med egen hållbarhet.
 //
-// Lagret läggs direkt på day.truckInventory och räknas ned i service.ts när en gäst betalar.
+// ORDER 389F k4 §1b RÄTTELSE (Anders 2026-12-16, meddelande "brödet i 389"):
+// hållbarheten räknas i kvällar *efter* inköpskvällen. Bröd köpt onsdag säljs
+// onsdag OCH torsdag, går ut efter torsdagens service: lastEvening = day + 1.
+// Så `shelfEveningsByItem` är antalet KVÄLLAR EFTER inköpet (brödet 1, korven
+// 3, tillbehören 7). Formeln är `lastEvening = day + shelf` (ingen −1).
+//
+// En portion = 1 korv + 1 bröd + andel tillbehör. Det som går ut blir svinn
+// med miljöavgift (TRUCK_WASTE).
+//
+// Lagret läggs direkt på day.truckInventory och räknas ned i service.ts när
+// en gäst betalar.
 
 import { FOODTRUCK, ITEM_BATCH, TRUCK_INVENTORY, TRUCK_WASTE } from './balance';
 
 export type TruckItem = 'korv' | 'bread' | 'extras';
 
-/** Hur många kvällar ett livsmedel håller (inköpskvällen medräknad). */
+/** Antal kvällar EFTER inköpskvällen ett livsmedel håller. Inköpskvällen ingår
+ *  alltid; shelf = 1 betyder att partiet säljs inköpskvällen + 1 kväll till. */
 export function truckShelfEvenings(item: TruckItem): number {
   return TRUCK_INVENTORY.shelfEveningsByItem[item] ?? TRUCK_INVENTORY.shelfEvenings;
 }
@@ -107,7 +115,8 @@ export function addTruckLot(inv: TruckInventory, pack: TruckPack, day: number): 
     // Per-enhets-pris: total varukost för paketet × andel / antal enheter.
     const totalItemCost = portions * perPortionSek * share;
     const itemPerSek = itemPortions > 0 ? totalItemCost / itemPortions : 0;
-    const lastEvening = day + truckShelfEvenings(item) - 1;
+    // ORDER 389F k4 §1b RÄTTELSE — shelf är EXTRA kvällar efter inköpet.
+    const lastEvening = day + truckShelfEvenings(item);
     const same = lots.find((l) => l.item === item && l.boughtOn === day && l.lastEvening === lastEvening && Math.abs(l.perPortionSek - itemPerSek) < 0.001);
     if (same) same.portions += itemPortions;
     else lots.push({ item, portions: itemPortions, boughtOn: day, lastEvening, perPortionSek: itemPerSek });
