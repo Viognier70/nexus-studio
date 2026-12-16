@@ -6,8 +6,9 @@
 
 import { describe, expect, it } from 'vitest';
 import { plannedPlayerDemand } from '../villageLive';
-import { playerChoiceShare } from '../village';
+import { bestVenueForGuestType, playerChoiceShare } from '../village';
 import { dailyGuestCap } from '../economy';
+import { TENSION } from '../balance';
 import { startInFoodtruck } from '../../strategic/testHarness/weekHarness';
 import { reducer } from '../../strategic/simulation/reducer';
 
@@ -26,7 +27,22 @@ describe('ORDER 389F.9 — kvällens efterfrågan är de personer som faktiskt v
   // §F.11-blocket nedan.
 });
 
-describe('ORDER 389F.11 — personerna väljer krog (viktat efter smak, pris, rykte)', () => {
+describe('ORDER 389F.11 — personerna kan välja om, ryktet fördröjs', () => {
+  it('bestVenueForGuestType returnerar en öppen krog per gästtyp (icke-null när minst en krog öppen)', () => {
+    const s = reducer(startInFoodtruck(42), { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
+    for (const t of ['student', 'middle', 'high'] as const) {
+      const pick = bestVenueForGuestType(s, t);
+      expect(pick).not.toBeNull();
+      expect(typeof pick).toBe('string');
+    }
+  });
+
+  it('TENSION.rumourDelayMin är satt (används i VillageLife för omval på vägen)', () => {
+    expect(TENSION.rumourDelayMin).toBeGreaterThan(0);
+  });
+});
+
+describe('ORDER 389F.11 (bakåt) — personerna väljer krog (viktat efter smak, pris, rykte)', () => {
   it('spelarens andel ändras när en konkurrent "sänker priset" via human plan', () => {
     const s = reducer(startInFoodtruck(42), { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
     // Grillvagnen: ta över som människa och sätt billigt pris.

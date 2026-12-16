@@ -236,6 +236,18 @@ function weightsByType(state: SimulationState, venues: VenueTonight[], d: Distri
   return out;
 }
 
+// ORDER 389F.11 (Anders 2026-12-16) — personerna väljer krog: för en gästtyp
+// returnerar vi den krog som har högst vikt (smak × stjärnor × pris × kvalitet
+// i kvarteret). Används av VillageLife för "omval på vägen när ryktet eller
+// priset ändras" (per rumourDelayMin), och av tester som bevis.
+export function bestVenueForGuestType(state: SimulationState, type: PoolType, district: DistrictId = PLAYER_DISTRICT): string | null {
+  const venues = venuesTonight(state);
+  const w = weightsByType(state, venues, district)[type];
+  let best = -1, bestI = -1;
+  for (let i = 0; i < w.length; i++) if (venues[i].open && w[i] > best) { best = w[i]; bestI = i; }
+  return bestI >= 0 ? venues[bestI].id : null;
+}
+
 // Spelarens andel av byns gäster i kväll efter rykte, pris och smak (före
 // kunskapens tak).
 // ORDER 332 E — gästerna i kvarteret där spelaren står i kväll (vagnens plats, annars Torget).

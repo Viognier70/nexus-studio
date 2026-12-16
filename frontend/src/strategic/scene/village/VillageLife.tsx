@@ -31,7 +31,9 @@ import { useSimState } from '../../simulation/SimulationProvider';
 import { WARM } from '../../../ui/theme/nexusTheme.warm';
 import { GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, VILLAGE, VILLAGE_QUEUE } from '../../../sim/balance';
 import { clockMinutes } from '../../../sim/clock';
-import { busTonight, PLAYER_VENUE, POOL_TYPES, venuesTonight, type PoolType } from '../../../sim/village';
+import { bestVenueForGuestType, busTonight, PLAYER_VENUE, POOL_TYPES, venuesTonight, type PoolType } from '../../../sim/village';
+import { TENSION } from '../../../sim/balance';
+import { nearestNode } from '../../content/villageNetwork';
 import { plannedVillage } from '../../../sim/villageLive';
 import { driveNetwork, pointAlong, routeBetween, routeLength, sidewalkOffsets, walkCrossings, walkerPoint, walkNetwork } from '../../content/villageNetwork';
 import { streetWordNow } from '../../../sim/streetWord';
@@ -143,6 +145,9 @@ interface Walker {
   s: number;
   pace: number;
   eatUntil: number | null;
+  // ORDER 389F.11-12 (Anders 2026-12-16): när walkern senast övervägde
+  // omval (spelminuter). Omval sker högst var TENSION.rumourDelayMin:te minut.
+  lastReconsiderMin?: number;
   standAt: Vec2 | null;
   ring: string | null;
   arrived: boolean;
@@ -595,6 +600,29 @@ export function VillageLife() {
         w.pauseFrom = null;
       }
       if (w.gatherUntil != null && now < w.gatherUntil) continue;
+      // ORDER 389F.11-12 — omval på vägen efter rumourDelayMin. Bara gästgrupper
+      // (student/middle/high), inte turister/social/billionaire. Hemväg hoppas över.
+      if (!w.homeward && (w.type === 'student' || w.type === 'middle' || w.type === 'high')) {
+        if (w.lastReconsiderMin == null) w.lastReconsiderMin = now - TENSION.rumourDelayMin;
+        if (now - w.lastReconsiderMin >= TENSION.rumourDelayMin) {
+          w.lastReconsiderMin = now;
+          const bestVenue = bestVenueForGuestType(s, w.type);
+          if (bestVenue && bestVenue !== w.venueId) {
+            const currentPos = pointAlong(w.route, w.s);
+            const nearestFrom = nearestNode(g, currentPos.x, currentPos.z);
+            const newDoor = doorFor(bestVenue, s, venues);
+            const newRoute = routeBetween(g, nearestFrom, newDoor);
+            if (newRoute.length >= 2) {
+              w.venueId = bestVenue;
+              w.route = newRoute;
+              w.length = routeLength(newRoute);
+              w.s = 0;
+              w.offsets = sidewalkOffsets(newRoute);
+              w.pauses = [];
+            }
+          }
+        }
+      }
       const before = pointAlong(w.route, w.s);
       const nextPause = w.pauses?.[0];
       w.s += dGameMin * WALK_M_PER_GAME_MIN * w.pace * streetGaitSpeed(w.gaitKind ?? 'calm');
