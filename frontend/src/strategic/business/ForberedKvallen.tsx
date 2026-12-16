@@ -16,6 +16,8 @@ import { useSimState } from '../simulation/SimulationProvider';
 import { truckWeatherForecast } from '../../sim/truckLife';
 import { FOODTRUCK, ITEM_BATCH } from '../../sim/balance';
 import { calendarFor } from '../../sim/calendar';
+import { KylForradPanel } from '../ui/foodtruck/KylForradPanel';
+import { ShortDateOfferCard } from '../ui/foodtruck/ShortDateOfferCard';
 import './forbered.css';
 
 type TabKey = 'lager' | 'inkop' | 'pris' | 'meny' | 'plats';
@@ -33,6 +35,8 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
   const d14b = strings.d14b;
   const sv = lang === 'sv';
   const [tab, setTab] = useState<TabKey>(initialTab);
+  // ORDER 390A/B k5 §5 — knappen "Öppna kylen och förrådet" från Lagret-fliken.
+  const [kylOpen, setKylOpen] = useState(false);
 
   const n = (x: number) => Math.round(x).toLocaleString(sv ? 'sv-SE' : 'en-GB').replace(/,/g, ' ');
 
@@ -236,6 +240,21 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
                 </div>
               ))}
               <span className="nx-prep-stock-short">{d14b.prep.stockShort}</span>
+              {/* ORDER 390A/B k5 §5 — knappen för kylen och förrådet (krävs aldrig).
+                  BESLUT_SPELET_VARNAR_INTE: knappen ser likadan ut varje morgon. */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px' }}>
+                <button type="button" className="nx-btn nx-btn-quiet"
+                  data-testid="prep-open-kyl"
+                  onClick={() => setKylOpen(true)}
+                >
+                  {strings.d16.prep.open}
+                </button>
+                <span className="nx-small" style={{ opacity: 0.7 }}>{strings.d16.prep.never}</span>
+              </div>
+              {/* ORDER 390C k5 §5 — morgonens kort-datum-erbjudande, D16 §3. */}
+              <div style={{ marginTop: '12px' }}>
+                <ShortDateOfferCard />
+              </div>
             </>
           )}
 
@@ -364,6 +383,7 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
       {onClose && (
         <button type="button" className="nx-prep-close" data-testid="prep-close" onClick={onClose} aria-label="Close">×</button>
       )}
+      {kylOpen && <KylForradPanel onClose={() => setKylOpen(false)} />}
     </div>
   );
 }

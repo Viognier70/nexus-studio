@@ -117,16 +117,24 @@ export function KylForradPanel({ onClose }: Props) {
 
   const row = (item: TruckItem, label: string) => (
     <div style={{ borderTop: '1px solid #c8b088', padding: '10px 0' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-        <strong>{label}</strong>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <button type="button" className="nx-btn nx-btn-secondary" data-testid={`kyl-buy-small-${item}`}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
+        <strong style={{ fontSize: '1.05em' }}>{label}</strong>
+        <div style={{ display: 'flex', gap: '6px' }}>
+          <button
+            type="button"
+            className="nx-btn nx-btn-quiet"
+            data-testid={`kyl-buy-small-${item}`}
             onClick={() => buyPack('small')}
+            style={{ padding: '4px 10px', fontSize: '0.85em' }}
           >
             + {s.small} · {kr(small.costSek)} kr
           </button>
-          <button type="button" className="nx-btn nx-btn-primary" data-testid={`kyl-buy-large-${item}`}
+          <button
+            type="button"
+            className="nx-btn nx-btn-quiet"
+            data-testid={`kyl-buy-large-${item}`}
             onClick={() => buyPack('large')}
+            style={{ padding: '4px 10px', fontSize: '0.85em' }}
           >
             + {s.big} · {kr(large.costSek)} kr
           </button>
@@ -138,22 +146,49 @@ export function KylForradPanel({ onClose }: Props) {
   );
 
   return (
-    <div className="nx-prep-overlay" role="dialog" aria-modal="true" data-testid="kyl-overlay">
-      <div className="nx-prep-bg" />
-      <div className="nx-prep-stage" style={{ padding: '24px', overflowY: 'auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px', gridColumn: '1 / -1' }}>
+    <div
+      role="dialog"
+      aria-modal="true"
+      data-testid="kyl-overlay"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(28, 20, 14, 0.85)',
+        zIndex: 60,
+        display: 'grid',
+        placeItems: 'center',
+        padding: '24px'
+      }}
+    >
+      <div
+        className="nx-paper"
+        style={{
+          background: '#f5ead5',
+          color: '#2c1e15',
+          maxWidth: '1200px',
+          maxHeight: '92vh',
+          width: '100%',
+          padding: '20px 24px',
+          overflowY: 'auto',
+          display: 'grid',
+          gap: '16px'
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <div>
             <div className="nx-label">{s.kicker}</div>
             <h2 className="nx-heading" style={{ margin: 0 }}>{strings.d16.screens.kyl}</h2>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button type="button" className={showAgain ? 'nx-btn nx-btn-primary' : 'nx-btn nx-btn-quiet'}
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <button
+              type="button"
+              className={showAgain ? 'nx-btn nx-btn-primary' : 'nx-btn nx-btn-quiet'}
               data-testid="kyl-again"
               disabled={!showAgain}
               onClick={() => { if (showAgain) { buyPack('large'); } }}
+              style={{ display: 'grid', gap: '2px', textAlign: 'left' }}
             >
               <span>{s.again}</span>
-              <br />
               <span className="nx-small">{showAgain ? s.againSub(yesterdayBuys, yesterdayBread) : s.againLocked}</span>
             </button>
             <button type="button" className="nx-btn nx-btn-secondary" data-testid="kyl-back" onClick={onClose}>
@@ -162,8 +197,8 @@ export function KylForradPanel({ onClose }: Props) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', gridColumn: '1 / -1' }}>
-          <section className="nx-paper" data-testid="kyl-fridge" style={{ padding: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <section data-testid="kyl-fridge" style={{ padding: '14px', background: '#ece0c3', borderRadius: '6px' }}>
             <div className="nx-label">{s.fridge}</div>
             {row('korv', i.korv)}
             <div style={{ borderTop: '1px solid #c8b088', padding: '10px 0', opacity: 0.4 }}>
@@ -175,14 +210,14 @@ export function KylForradPanel({ onClose }: Props) {
               <div className="nx-small">{s.locked}</div>
             </div>
           </section>
-          <section className="nx-paper" data-testid="kyl-dry" style={{ padding: '14px' }}>
+          <section data-testid="kyl-dry" style={{ padding: '14px', background: '#ecdfbd', borderRadius: '6px' }}>
             <div className="nx-label">{s.dry}</div>
             {row('bread', i.brod)}
             {row('extras', i.till)}
           </section>
         </div>
 
-        <div className="nx-small" style={{ gridColumn: '1 / -1', marginTop: '12px', opacity: 0.8 }}>{s.rule}</div>
+        <div className="nx-small" style={{ opacity: 0.8 }}>{s.rule}</div>
       </div>
     </div>
   );

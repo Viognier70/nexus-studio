@@ -116,5 +116,32 @@ bokförings-ledgern när spelaren köper kort datum.
 
 ## §5 UI — status
 
-Pågår på grenen `order-390`. Skärmbilder (1280×720 och 1024×600) läggs i
-`frontend/reports/order390/` per delorder 390A–E när vyerna är byggda.
+Byggt på grenen `order-390`. Skärmbilder i `frontend/reports/order390/`
+(automatiserad körning via `scripts/order390-shots.mjs` mot headless Chrome):
+
+| D16-bild | 1280×720 | 1024×600 |
+|---|---|---|
+| 01 Förberedelsen (Lagret-fliken + erbjudande synligt) | `390-01-prep-1280x720.png` | `390-01-prep-1024x600.png` |
+| 03 Kylen och förrådet (vecka 2) | `390-03-kyl-1280x720.png` | `390-03-kyl-1024x600.png` |
+| 04 Kylen första veckan (*Fyll på som i går* låst) | `390-04-kyl-first-week-1280x720.png` | `390-04-kyl-first-week-1024x600.png` |
+| 05 Erbjudandet med kort datum | `390-05-offer-1280x720.png` | `390-05-offer-1024x600.png` |
+| 02 Förberedelsen utan utgående | — | — |
+| 06/07 Bokslutet (sålt / svinn) | — | — |
+
+Flaggor för skärmbilderna:
+- **02** (inget går ut i kväll): kräver tomt inventory + ingen shortDateOffer; lika
+  enkelt att manuellt granska när offer-rolleren ger null.
+- **06/07** (bokslut): kräver full service-körning (90+ sekunder per kväll i
+  headless + injektion av shortDate-utfall). Rutorna syns i `TransferScreen`
+  genom `transfer-shortdate`, `transfer-stale-bread` och `transfer-kitchen`
+  (testbara via dataattribut). Manuell granskning i dev-läge:
+  1. `npm run dev` + `?prov=1#playtest=1` + skriv in namn + köp storpack × 2
+  2. `__nxSimDispatch({ type: 'BUY_SHORT_DATE' })` (offer måste rollat ja)
+  3. Öppna luckan, låt kvällen rulla.
+  Bokslut-raderna finns testade med `data-testid="transfer-shortdate"` m.fl.
+
+### Bild 08 (historikens köksprocent)
+
+Inte byggt denna iteration. Historiken (`HistoryScreen`) finns men saknar en
+dedikerad `köksprocent`-flik. Lagt som flagga till 390E (eller en egen
+390G-delorder om Anders vill).

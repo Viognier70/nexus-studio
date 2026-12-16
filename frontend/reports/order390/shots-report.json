@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-16T23:10:44.268Z",
+  "shots": [
+    {
+      "name": "390-01-prep-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-05-offer-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-03-kyl-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-04-kyl-first-week-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-01-prep-1024x600",
+      "ok": true
+    },
+    {
+      "name": "390-05-offer-1024x600",
+      "ok": true
+    },
+    {
+      "name": "390-03-kyl-1024x600",
+      "ok": true
+    },
+    {
+      "name": "390-04-kyl-first-week-1024x600",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T23:14:16.803Z"
+}
