@@ -135,6 +135,28 @@ Harnessen visade att den kunniga och den ignorerande spelaren får nästan samma
 7. **Skärmbilden** *nästan räcker* ska visa lagret på 5 eller mindre och kön på 5 eller mer.
 8. **Om målen fortfarande inte nås:** rapportera tabellen och stanna. Ändra inte `truckDemandK`, `servePerCell`, lånen eller multipeln utan beslut.
 
+### 389F kalibreringsbeslut 3 (16 december, efter commit 012e149f)
+
+Mätningen är nu pålitlig: svinnet syns, och valen räknas per kväll. Det kunniga och det ignorerande testet fick ändå nästan samma resultat (+0,3 %). Två orsaker: huvudmålet mätte fel sak, och testspelarna använde valen likadant. Beslut:
+
+1. **Huvudmålet byts.** Ordern ändrar bara inköpet och valen under kvällen. De kostar ungefär 500 kr per kväll av ett resultat på cirka 2 400 kr, så ett mål på hela resultatet går inte att nå här. Nytt mål: **inköpets kostnad** ska vara minst 25 % lägre för den kunniga spelaren än för den ignorerande.
+   - Inköpets kostnad = blev utan × marginal per gäst + svinn × varukostnad per portion.
+   - Resultatet per vecka redovisas fortfarande, men utan mål.
+   - Kunskapens fördel i hela spelet mäts i M1–M9.
+2. **Den kunniga testspelaren använder valen med omdöme:**
+   - *Skicka efter mer* bara när den väntade bristen är 3 portioner eller fler, klockan är före 20.00 och radarn visar inflöde mot vagnen;
+   - *Säg till kön* när bristen väntas bli större än 5;
+   - *Dela de sista* när bristen väntas bli 5 eller mindre;
+   - inget val när lagret väntas räcka.
+3. **Den ignorerande testspelaren** använder *Skicka efter mer* först när lagret redan är slut, och inga andra val.
+4. **Den kunniga spelaren i vecka 1** saknar historik. Den räknar på gårdagens efterfrågan (inklusive de som blev utan) × veckodagsfaktorn × väderprognosen, + 10 %.
+5. **Alltid minst** går med förlust (cirka −700 kr per kväll). Det är rätt, den ska vara den sämsta strategin. Ingen ändring.
+6. **Målen i punkt 7 gäller fortfarande:**
+   - den kunniga spelaren: *Få kvar* 30–60 % och *Slut* 10–30 %;
+   - inget val gott i över 90 % av fallen;
+   - *Dela de sista* för den ignorerande låg på 100 %. Kontrollera att *gott* för det valet kräver något, till exempel att gästerna gick nöjda.
+7. **Ändra inga parametrar för efterfrågan** (`truckDemandK`, `demandNoise`, `weatherK`, veckodagarna), `servePerCell`, lånen eller multipeln. Når 1–6 inte målen: rapportera och stanna.
+
 ### 389F del 2: flödet i byn och radarn (Anders, 16 december)
 
 Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela tiden ett flöde: folk som promenerar, går till en krog, äter och går därifrån. Spelarens verksamhet drar till sig eller stöter bort det flödet, och spelaren ska kunna *se* det och planera efter det, till exempel köpa in mer.
@@ -162,6 +184,31 @@ Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela t
     - testar att radarns prickar är samma personer som figurerna på väg mot vagnen;
     - testar att fördröjningen gäller.
 17. **Formen:** bygg radarn enkelt i D14c:s stil, med palett och typsnitt därifrån. Design får en egen brief om radarn senare. Inga lån från tv-program eller andra spel.
+
+## 389G. Rättelser efter skärmbilderna (16 december)
+
+Anders granskade `389f-almost-enough-5x5.png` och `389f-radar-mid-rush.png`. Lagerpanelen fungerar: *De sista · 4 · Slut runt 18.27 · 4 i kön blir utan* går att läsa direkt. Följande ska rättas.
+
+1. **Radarn är tom.** Den visar bara vagnen och *Blandad rörelse*, inga prickar.
+   - Varje gående person inom räckvidden (`radarHorizonMin`) ska synas som en prick, minst 6 px i 1024 × 600.
+   - Ringen för räckvidden markeras svagt.
+   - Är gatorna verkligen tomma står det *Lugnt på gatorna*, inte *Blandad rörelse*.
+   - Lägg till ett test som säger att antalet prickar är lika med antalet gående inom räckvidden.
+2. **Färgerna i radarn** ska gå att skilja åt och läsa mot den ljusa botten, kontrast minst 3:1, även i teckenförklaringen. Medel (orange) syns knappt i dag.
+3. **Inga paneler får ligga ovanpå varandra** under kvällen, varken i 1280 × 720 eller i 1024 × 600.
+   - Högerspalten ordnas uppifrån och ned: lagret med kön, sedan valen när de visas, sedan radarn.
+   - Får de inte plats krymper radarn till en kompakt variant. Den klipper aldrig text.
+   - Bevisa det med skärmbilder i båda storlekarna med alla tre panelerna synliga.
+4. **Kön ska synas.** Antalet personer i kön vid vagnen ska vara lika med *I kön: N*. Om en figur står för en liten grupp (del 2, punkt 15), märk det i rapporten.
+5. **Målraden** visar *Du kan ta steget* bara när alla krav är uppfyllda, både medaljerna (A1) och kapitalet. Priset rättas i 388F. Fram till dess står det *Vinbar · kräver 2 silvermedaljer* när medaljerna saknas.
+6. **Under servicen:**
+   - Åsas pratbubbla (*Nu har du visat vad du kan …*) visas aldrig medan kvällen pågår. Den hör till morgonen eller förberedelsen.
+   - För foodtrucken heter rubrikerna *Kön vid luckan* och *Stämningen vid vagnen* (som ORDER 384A punkt 3).
+   - Klockpanelen får inte skymma *Vägen mot stjärnan*.
+7. **Nya skärmbilder:**
+   - radarn mitt i rusningen, mellan 19.30 och 21.00, med prickar i minst två färger och på väg både mot vagnen och mot en konkurrent;
+   - *nästan räcker* i båda storlekarna;
+   - utzoomad vy (nivån Gatan) där samma personer syns på väg mot vagnen.
 
 ## Vänta med
 - Hur valen i 389C ska se ut i slutform. Bygg dem i D14c:s stil, med kortets färger och knappar. Design kan få en egen brief senare.
