@@ -15,6 +15,19 @@ export interface OnWayGroup {
   z: number;
 }
 
+// ORDER 389F.10+13 (Anders 2026-12-16) — radarns prickar är samma personer
+// som figurerna i scenen. walkerKey är walker-id i VillageLife, så pricken och
+// figuren kan matchas. groupId följer gästgruppen (student/middle/high).
+// towardPlayer = true om walker har PLAYER_VENUE som venueId.
+export interface RadarDot {
+  walkerKey: string;
+  x: number;
+  z: number;
+  groupId: 'student' | 'middle' | 'high' | 'other';
+  towardPlayer: boolean;
+  metresToPlayer: number;
+}
+
 export interface VillageLiveState {
   arrived: Record<string, number>;
   onWay: OnWayGroup[];
@@ -28,9 +41,11 @@ export interface VillageLiveState {
   // ORDER 302 — gatans folk just nu: sällskapen per storlek, sidan, pauserna
   // och samlingen vid dörren, och de som vände för ordet på gatan (ORDER 303 C).
   street?: { groups?: Record<string, number>; screen?: string[]; sizes: number[]; left: number; right: number; pausing: number; gathering: number; wordAway: number };
+  // ORDER 389F.13 — radarns prickar, en per aktiv walker inom radarHorizonMin.
+  radarDots?: RadarDot[];
 }
 
-let state: VillageLiveState = { arrived: {}, onWay: [], groupsWalking: 0, inside: {}, outHomes: [], turnedAway: 0 };
+let state: VillageLiveState = { arrived: {}, onWay: [], groupsWalking: 0, inside: {}, outHomes: [], turnedAway: 0, radarDots: [] };
 const listeners = new Set<() => void>();
 
 export function villageLive(): VillageLiveState {

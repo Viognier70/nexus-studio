@@ -41,7 +41,7 @@ import { hashKey } from '../../util/hash';
 import { CAMPUS_POINT, truckSpotPlace, venuePlaces, villageSources } from '../../content/villagePlaces';
 import { createRng } from '../../util/rng';
 import { readabilityScale } from '../../util/readability';
-import { publishVillageLive, type OnWayGroup } from './villageLive';
+import { publishVillageLive, type OnWayGroup, type RadarDot } from './villageLive';
 import type { SimulationState } from '../../types';
 import { BLEND, LEVELS } from '../../village/villageEvening';
 import { conceptTonight } from '../../simulation/guestTypes';
@@ -777,7 +777,18 @@ export function VillageLife() {
         }
       }
       const street = { groups, screen, sizes, left: walking.filter((w) => (w.side ?? 1) < 0).length, right: walking.filter((w) => (w.side ?? 1) > 0).length, pausing: walking.filter((w) => w.pauseUntil != null).length, gathering: walking.filter((w) => w.gatherUntil != null).length, wordAway: L.wordAway ?? 0 };
-      publishVillageLive({ arrived: { ...L.arrived }, onWay, groupsWalking: L.walkers.length, inside: { ...L.inside }, outHomes: [...out], turnedAway: L.turnedAway, street });
+      // ORDER 389F.10+13 — radarns prickar: en per aktiv walker, med walker-id
+      // (= figurens id), position, gästgrupp och riktning (mot spelaren eller
+      // mot konkurrent). Räckvidd TENSION.radarHorizonMin × gångfart.
+      const horizonM = TENSION.radarHorizonMin * WALK_M_PER_GAME_MIN;
+      const radarDots: RadarDot[] = walking.map((w) => {
+        const p = pointAlong(w.route, w.s);
+        const metres = Math.hypot(p.x - door[0], p.z - door[1]);
+        const toPlayer = w.venueId === PLAYER_VENUE && !w.homeward;
+        const g = w.type === 'student' || w.type === 'middle' || w.type === 'high' ? w.type : 'other';
+        return { walkerKey: w.key, x: p.x, z: p.z, groupId: g as RadarDot['groupId'], towardPlayer: toPlayer, metresToPlayer: metres };
+      }).filter((d) => d.metresToPlayer <= horizonM);
+      publishVillageLive({ arrived: { ...L.arrived }, onWay, groupsWalking: L.walkers.length, inside: { ...L.inside }, outHomes: [...out], turnedAway: L.turnedAway, street, radarDots });
     }
   });
 
