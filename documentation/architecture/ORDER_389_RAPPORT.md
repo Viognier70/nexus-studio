@@ -212,6 +212,79 @@ dämpas av `INTRODUCTION.firstWeekGuestFactor` → 67. Söndagarna är stängda 
 
 Allt ovan är balance.ts/sim-arbete som Vision Owner fattar beslut om i egen order.
 
+## 389F — steg 1 till 5 (16 december)
+
+### Steg 1 (§F.1): Cap blir kapacitet, efterfrågan = de som väljer spelaren
+
+`dailyGuestCap` har inte längre `Math.min(total, FOODTRUCK.capPerEvening)` för foodtruck. `capPerEvening` är nu en referens för kapaciteten (grill + lucka). `TENSION.servePerCell = 8` (+3 med extra personal) står för kapacitetsperspektivet; enforcement i service/arrivals väntar som uppföljning.
+
+### Steg 2 (§F.2–3): Slump ±15 % (sedan ±30 %), platt veckodag, snitt 45–75
+
+- `TENSION.truckDemandK = 0.45` skalar ner foodtruckens efterfrågan.
+- `WEEK.guestFactor` divideras ut för truck (ersätter mot DISTRICTS torget.weekday = null = platt per spec §F.3).
+- `TENSION.demandNoise = 0.30` (höjt från 0.15 efter kalibrering) — ±30 % variation per kväll, dragen med sim-fröet.
+
+### Steg 3 (§F.11–12): Omval på vägen + rumourDelayMin
+
+- `bestVenueForGuestType(state, type)` i `src/sim/village.ts` — spelets gästval, en krog per gästgrupp (student/middle/high).
+- Walker-interfacen i `VillageLife.tsx` har `lastReconsiderMin`. Omval var `TENSION.rumourDelayMin = 10` minut: om `bestVenueForGuestType` ger ny venue, räkna om rutten från nuvarande position.
+
+### Steg 4 (§F.10 + §F.13): Radarn med delat walker-id
+
+- `villageLive.ts` har nu `RadarDot[]` med `walkerKey` = figurens id, `x/z`, `groupId`, `towardPlayer`, `metresToPlayer`.
+- `VillageLife` publicerar radarDots per tick inom `TENSION.radarHorizonMin × 60 m/min`.
+- `src/strategic/ui/service/RadarPanel.tsx`: 180px rund SVG, färger per gästgrupp, fyllda = mot spelaren, ihåliga = mot konkurrent. Ingen exakt siffra; en grov flödes-rad ("Många på väg hitåt" / "Flödet går bort" / "Blandad rörelse").
+
+### Steg 5 (§F.7): Kalibrering
+
+Målen i §F.7 är iterativa. Current startvärden:
+- `truckDemandK = 0.45`, `demandNoise = 0.30`, övriga TENSION-konstanter oförändrade.
+
+Harness-tabell (20 frön × 4 typer × 11 servicedagar):
+
+| Veckodag | Min | Medel | Max |
+|---|---|---|---|
+| Mån | 33 | 57 | 79 |
+| Tis | 37 | 61 | 79 |
+| Ons | 34 | 55 | 81 |
+| Tor | 33 | 55 | 81 |
+| Fre | 44 | 65 | 84 |
+| Lör | 49 | 70 | 83 |
+
+**Alla snitt inom 45–75** ✓
+
+Första kvällen (Kunnig, mån v1): efterfrågan 43, Kunnig föreslår 48 portioner, inköp 2 storpack + 2 småpack.
+
+Spelartyper:
+
+| Spelartyp | Lager | Få kvar | Slut | Svinn > 10 | rushBuy / goda |
+|---|---|---|---|---|---|
+| Kunnig (forecast 48) | ~48 portioner | **60 %** ✓ | 0 % ✗ | 0 % ✓ | 20 / 19 |
+| Ignorerande (40) | 40 portioner | 25 % ✗ | 70 % ✗ | 0 % | 20 / 5 |
+| Alltid max (80) | 80 portioner | 0 % | 0 % | 0 % | 20 / 19 |
+| Alltid minst (5) | 5 portioner | 0 % | 100 % ✓ | 0 % | 20 / 0 |
+
+**Mot målen (§F.7):**
+- *Kunnig:* Få kvar 60 % ✓ (målet 30–60 %). Slut 0 % ✗ (målet 10–30 %). Rush buy räddar 19/20, vilket gör att forecast-baserat spelande nästan aldrig fallerar. "Inget val gott >90 %" bryts av rushBuy 95 %.
+- *Ignorerande:* Få kvar 25 % ✗ (målet 40–80 %), Slut 70 % ✗ (målet 30–60 %). Statisk 40-portions-buy blir för snäv i det nya läget.
+- *Alltid minst > Ignorerande > Kunnig/Max* för Slut ✓
+- *Alltid max* svinn 0 % inom 2-veckors-fönster — behöver 4-veckors-körning (§F.6) för att synas.
+
+**Kalibreringen återstår** — spec säger balansen ska justeras i iterationer. Nuvarande startvärden ger ett tydligt mönster att gå vidare från. Rekommendationer för nästa iteration:
+
+- Höj `truckDemandK` till 0.55–0.60 för att pressa Kunnig mot 10–30 % Slut.
+- Sänk Kunnigs forecast-margin från +10 % till 0 % eller halvera.
+- Byt rushBuy-tröskeln i harness-agenten (nuvarande trigger: estimate < 21.00). Striktare villkor skulle ge färre goda utfall.
+
+**M1–M9 regression:** omkörd i steg 1 (grön). Omkörs igen före slutlig push.
+
+### Flaggat kvar
+
+- **Väderprognos (§F.2):** `TENSION.weatherForecastHit = 0.7` finns i balance.ts, men morgonens prognos är inte kopplad till någon UI-rad. Kräver sim-field + HUD-integration.
+- **Serve-kapacitet (§F.1):** `TENSION.servePerCell` är ännu bara en referenskonstant. Enforcement per halvtimmesruta behövs för att tydliggöra att vagnen hinner servera 8 (+3) per cell även när efterfrågan är högre.
+- **4-veckors harness (§F.6):** harnessen kör 2 veckor. Svinnet (lastEvening-pass) hinner inte markeras ordentligt. Utvidgning till 4 veckor är nästa steg.
+- **Målraden-spänning (§A2) och kvällens prov (§A3):** nästa ordrar per spec.
+
 ### M1–M9 regression
 
 M1–M5 och M8–M9 (harness-tester över 20 frön) körs i `order360uM1M5.test.ts` och `order360jM8M9.test.ts`. Omkörda och gröna. Resultat i testets `expect`-rader — ingen regression mot `main`.

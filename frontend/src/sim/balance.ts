@@ -1706,14 +1706,17 @@ export const TENSION = {
   servePerCell: 8,
   servePerCellExtra: 3,
   // 389F.2 (Anders 2026-12-16): slumpen per kväll — efterfrågan varierar ±15 %,
-  // dragen med fröet efter att spelaren har köpt in.
-  demandNoise: 0.15,
+  // dragen med fröet efter att spelaren har köpt in. Kalibrering 2026-12-16
+  // (§F.7): höjt från 0.15 till 0.30 för att få kunnig spelaren till 10-30%
+  // Slut (med forecast + 10% marginal krävs noise > 10% för att trigga Slut).
+  demandNoise: 0.30,
   // 389F.2: vädret för kvällen har en prognos på morgonen som stämmer i 7 fall
   // av 10. Annars blir vädret ett steg bättre eller sämre än prognosen sade.
   weatherForecastHit: 0.7,
   // 389F.3: skalning av foodtruckens efterfrågan så att snittet per veckodag
-  // landar 45–75 på Torget. Startvärde — kalibreras mot målen i §F.7.
-  truckDemandK: 0.4
+  // landar 45–75 på Torget. Kalibrering 2026-12-16 (§F.7): 0.4 → 0.45 för att
+  // dra snittet mot mitten av intervallet 45–75.
+  truckDemandK: 0.45
 } as const;
 
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar
