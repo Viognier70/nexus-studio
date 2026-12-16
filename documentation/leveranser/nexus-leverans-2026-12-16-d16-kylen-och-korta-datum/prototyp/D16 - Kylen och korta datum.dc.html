@@ -16,8 +16,6 @@
   html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
   button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
   @keyframes d16In { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
-  @keyframes d16Nudge { 0%, 100% { box-shadow: 0 0 0 0.3cqh rgba(240,205,130,.9), 0 0 1.6cqh rgba(240,205,130,.35); } 50% { box-shadow: 0 0 0 0.3cqh rgba(240,205,130,.9), 0 0 3.4cqh rgba(240,205,130,.8); } }
-  @keyframes d16Dot { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 </helmet>
@@ -43,25 +41,21 @@
                 <span style="margin-left: auto; display: flex; align-items: baseline; gap: 0.8cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.3cqh;">{{ prep.enough }}</span><span style="font-size: max(11px, 1.6cqh); font-weight: 700; color: #8a6224;">· {{ prep.first }}</span></span>
               </div>
               <sc-for list="{{ prep.rows }}" as="r" hint-placeholder-count="3">
-                <div style="display: grid; grid-template-columns: 4.6cqh 17cqh minmax(0, 1fr) auto auto; gap: 1.4cqh; align-items: center; padding: 1.1cqh 0; border-bottom: {{ r.bb }};">
+                <div style="display: grid; grid-template-columns: 4.6cqh 17cqh minmax(0, 1fr) auto; gap: 1.4cqh; align-items: center; padding: 1.1cqh 0; border-bottom: {{ r.bb }};">
                   <span style="width: 4.6cqh; height: 4.6cqh; border-radius: 1.2cqh; background: #f1e4c8; display: flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh;"><path d="{{ r.icon }}" fill="none" stroke="#6b5443" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
                   <span style="display: flex; flex-direction: column; gap: 0.1cqh;"><span style="font-size: max(11px, 1.6cqh); font-weight: 700; color: #4a3a2c;">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 0.5cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.6cqh; line-height: 1.1;">{{ r.count }}</span><span style="font-size: max(10px, 1.4cqh); font-weight: 600; color: #6b5443;">{{ r.unit }}</span></span></span>
                   <span style="font-size: max(11px, 1.75cqh); font-weight: {{ r.lineW }}; color: {{ r.lineFg }};">{{ r.line }}</span>
-                  <sc-if value="{{ r.mark }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 0.6cqh; padding: 0.45cqh 1.1cqh; border-radius: 1cqh; background: #9e3b2c; color: #fbf4e6; font-size: max(10px, 1.4cqh); font-weight: 800;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.8cqh; height: 1.8cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="#fbf4e6" stroke-width="2.2" stroke-linecap="round"></path></svg>{{ s.prep_mark_tonight }}</span></sc-if>
-                  <sc-if value="{{ r.noMark }}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
                   <button style="min-height: max(32px, 4.4cqh); padding: 0 1.4cqh; border-radius: 1.1cqh; border: 2px solid #b98a3c; background: transparent; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(10px, 1.45cqh); cursor: pointer;">+ {{ s.prep_refill }}</button>
                 </div>
               </sc-for>
             </div>
 
             <div style="display: flex; align-items: center; gap: 1.6cqh;">
-              <button ref="{{ openRef }}" style="flex-shrink: 0; white-space: nowrap; display: flex; align-items: center; gap: 1.2cqh; min-height: max(42px, 6.2cqh); padding: 0 1.4cqh 0 2cqh; border-radius: 1.4cqh; border: 0; background: #2c1e15; color: #f0cd82; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer; animation: {{ prep.nudgeAnim }};">
+              <button ref="{{ openRef }}" style="flex-shrink: 0; white-space: nowrap; display: flex; align-items: center; gap: 1.2cqh; min-height: max(42px, 6.2cqh); padding: 0 1.4cqh 0 2cqh; border-radius: 1.4cqh; border: 0; background: #2c1e15; color: #f0cd82; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer;">
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh;"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM5 9h14M8 5v2M8 12v4" fill="none" stroke="#f0cd82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 {{ s.prep_open }}
-                <sc-if value="{{ prep.nudge }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 0.7cqh; margin-left: 0.6cqh; padding: 0.5cqh 1.1cqh; border-radius: 1cqh; background: #efc75e; color: #2a1c13; font-size: max(10px, 1.4cqh);"><span style="width: 1cqh; height: 1cqh; border-radius: 50%; background: #9e3b2c; animation: d16Dot 1.4s ease-in-out infinite;"></span>{{ s.prep_nudge }}</span></sc-if>
               </button>
               <span style="display: flex; flex-direction: column; gap: 0.3cqh; min-width: 0;">
-                <sc-if value="{{ prep.nudge }}" hint-placeholder-val="{{ true }}"><span style="font-size: max(11px, 1.6cqh); font-weight: 800; color: #9e3b2c;">{{ s.prep_nudge_why }}</span></sc-if>
                 <span style="font-size: max(10px, 1.4cqh); line-height: 1.35; color: #6b5443; text-wrap: pretty;">{{ s.prep_never }}</span>
               </span>
             </div>
@@ -179,11 +173,6 @@
                   <sc-for list="{{ sd.lines }}" as="ln" hint-placeholder-count="2"><span style="font-size: max(11px, 1.75cqh); line-height: 1.35;">{{ ln.t }}</span></sc-for>
                 </div>
               </sc-for>
-            </div>
-            <div style="display: flex; align-items: center; gap: 1.4cqh; padding: 1.2cqh 1.6cqh; border-radius: 1.2cqh; background: #2c1e15; color: #f4e6cc;">
-              <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.4cqh; height: 2.4cqh; flex-shrink: 0;"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8" fill="none" stroke="#f0cd82" stroke-width="1.9" stroke-linejoin="round"></path></svg>
-              <span style="font-size: max(10px, 1.4cqh); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #f0cd82; white-space: nowrap;">{{ s.of_now }}</span>
-              <span style="font-size: max(11px, 1.65cqh); font-weight: 600;">{{ s.of_now_v }}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 1.4cqh;">
               <span style="font-size: max(10px, 1.45cqh); color: #8a7a64;">{{ s.of_stays }}</span>
@@ -379,10 +368,9 @@ class Component extends DCLogic {
 
     // ---- 1 Förbered kvällen ----
     const calm = st.stock === 'calm';
-    const pr = (key, count, line, tonight, last) => ({ icon: IC[key], name: S('v.' + key), count: count.split(' ')[0], unit: count.split(' ').slice(1).join(' '), line, mark: tonight, noMark: !tonight, lineFg: tonight ? '#9e3b2c' : '#4a3a2c', lineW: tonight ? 800 : 600, bb: last ? 'none' : '1px solid rgba(185,138,60,.3)' });
+    const pr = (key, count, line, tonight, last) => ({ icon: IC[key], name: S('v.' + key), count: count.split(' ')[0], unit: count.split(' ').slice(1).join(' '), line, lineFg: '#4a3a2c', lineW: 600, bb: last ? 'none' : '1px solid rgba(185,138,60,.3)' });
     v.prep = {
       enough: S('prep.enough', { n: 46 }), first: S('prep.first', { v: S('v.brod') }),
-      nudge: !calm, nudgeAnim: calm ? 'none' : 'd16Nudge 1.8s ease-in-out infinite',
       rows: calm
         ? [pr('korv', '54 ' + S('u.st'), S('prep.line.tomorrow', { n: 20 }), false), pr('brod', '46 ' + S('u.st'), S('prep.line.tomorrow', { n: 46 }), false), pr('till', '60 ' + S('u.port'), S('prep.line.week'), false, true)]
         : [pr('korv', '54 ' + S('u.st'), S('prep.line.tonight', { n: 8 }), true), pr('brod', '46 ' + S('u.st'), S('prep.line.tonight', { n: 18 }), true), pr('till', '60 ' + S('u.port'), S('prep.line.week'), false, true)],

@@ -2,6 +2,8 @@
 
 ORDER D16 (`BRIEF_DESIGN_D16_KYLEN_OCH_KORT_DATUM.md`), på D14b, D14c och ORDER 389 punkt 1b. Code bygger funktionerna i ORDER 390. Samma palett, typografi och format som D14c: Young Serif och Figtree, papper `#f5ead5`, mörkt `#2c1e15`, guld `#efc75e`/`#d7a24c`, rött `#9e3b2c` och grönt `#2f7a3f`/`#4f6b45`.
 
+**Beslut 2026-12-16 (Anders):** spelet varnar inte. Att lära sig när man behöver titta i kylen, och när ett parti med kort datum lönar sig, är samma hårda läxa som de andra ekonomiska besluten om aktiviteter och satsningar. Lagret visas som fakta i samma ton för alla varor. Uppmaningen *Titta i kylen*, det röda märket *I kväll* och raden *Ditt lager i kväll* på erbjudandet är borttagna. Konsekvensen kommer efteråt, i bokslutet och historiken.
+
 **Stilreferens:** D14c rev 2 (`nexus-leverans-2026-12-14-d14c-kvallen-och-efterat`). D14b-zippen finns inte bland filerna, så förberedelsens övriga delar (meny och pris, satsningar och plats) är ritade som platshållare märkta *Som i D14b*.
 
 ## Innehåll
@@ -13,7 +15,7 @@ ORDER D16 (`BRIEF_DESIGN_D16_KYLEN_OCH_KORT_DATUM.md`), på D14b, D14c och ORDER
   - område i historiken;
   - storlek och språk.
 - **Strängarna:** `d16Strings.js`, med alla nya strängar som `{ sv, en }`. Platshållarna i `{klamrar}` kommer ur `balance.ts` eller ur tillståndet.
-- **Kontrollbilderna:** `kontrollbilder/1280x720/` och `kontrollbilder/1024x600/`, 9 bilder per storlek.
+- **Kontrollbilderna:** `kontrollbilder/1280x720/` och `kontrollbilder/1024x600/`, 8 bilder per storlek.
 
 | Nr | Bild |
 |---|---|
@@ -25,16 +27,15 @@ ORDER D16 (`BRIEF_DESIGN_D16_KYLEN_OCH_KORT_DATUM.md`), på D14b, D14c och ORDER
 | 06 | Bokslutet med kort datum sålt |
 | 07 | Bokslutet med kort datum slängt |
 | 08 | Historiken med köksprocent per kväll och markering för kort datum |
-| 09 | Knappen med uppmaningen *Titta i kylen* (utsnitt) |
 
 ## 1. Lagret som sammanfattning i förberedelsen
 Ersätter lagerraden i D14b.
 - **Tre rader:** korv, bröd och tillbehör, med antal och hållbarhet, till exempel *Bröd 46 st · 18 går ut i kväll*. Tillbehör räknas i portioner.
 - **Raden om vad som räcker** står i rubriken: *Räcker till 46 portioner · Bröd tar slut först*.
-- **Det som går ut i kväll** har röd text och märket *I kväll* med en klocka, så att det inte bara bärs av färgen.
+- **Hållbarheten står som fakta**, i samma ton för alla varor (*8 går ut i kväll*, *håller veckan ut*). Ingenting markeras som en varning (beslut 2026-12-16).
 - **Varje rad har *+ Fyll på*** (se flagga 4).
 - **Knappen *Öppna kylen och förrådet*** krävs aldrig. Raden bredvid säger *Behövs inte för att öppna. Spelet tar alltid det som går ut först.*
-- **Uppmaningen *Titta i kylen*** är en gul etikett med en röd punkt inne i knappen, och knappen lyser svagt. Under knappen står skälet, till exempel *26 varor går ut i kväll*. Det kommer aldrig någon ruta som stoppar spelet. Med *minska rörelse* står ljuset och punkten stilla.
+- **Ingen uppmaning:** knappen ser likadan ut varje morgon. Briefens *Titta i kylen* är borttagen efter beslutet 2026-12-16. Spelaren lär sig själv när hon behöver titta.
 - **Dagens val** ligger på en egen rad nederst: *Till morgonen* och *Öppna luckan i kväll*.
 
 ## 2. Kylen och torrförrådet
@@ -56,7 +57,7 @@ En vy i 2D, ingen 3D-modell.
 - **Två kolumner:**
   - *Om partiet säljs*: högre marginal (6 kr mer per korv), räddad mat och ekologiskt +;
   - *Om det blir över*: svinn, miljöavgift per korv och ekologiskt −.
-- **Ditt lager i kväll:** *Korv 54, varav 8 går ut i kväll · bröd räcker till 46 portioner*. Raden finns där för att omdömet ska gå att öva. Mer korv hjälper inte när brödet räcker till 46 portioner.
+- **Ingen ledtråd om det egna lagret** på kortet (beslut 2026-12-16). Att mer korv inte hjälper när brödet räcker till 46 portioner måste spelaren själv se i förberedelsen eller i kylen.
 - ***Avstå* och *Köp partiet · 180 kr*** har samma vikt, så att kortet inte puttar mot ett köp. Summan följer mängden.
 - **Kortet står kvar** tills spelaren har valt.
 
@@ -80,12 +81,7 @@ En vy i 2D, ingen 3D-modell.
 2. **Lagret räknas i dag i portioner.** `truckInventory.ts` har 60 portioner (`SAUSAGE.perEvening`), som D14c redan flaggade. D16 behöver tre varor med egna partier: antal, inköpsdag och hållbarhet per parti. *Räcker till* blir den minsta av korv, bröd och tillbehör.
 3. **Först in, först ut eller det som går ut först.** Briefen säger *äldst först*. Ett parti med kort datum köps i dag men går ut i kväll, så med strikt *äldst först* säljs det sist och blir svinn. Prototypen ställer det som går ut först längst fram och säljer det först. Bland partier som går ut samma kväll säljs det äldsta först.
 4. **Knappen krävs aldrig, men inköpet flyttas till hyllorna.** Om man bara kan fylla på i kylen måste spelaren öppna den. Därför har varje rad i sammanfattningen kvar *+ Fyll på*. Mitt förslag är att storpack och småpack öppnas direkt på raden, och att kylen visar samma knappar vid hyllan.
-5. **När uppmaningen kommer.** Om bröd går ut varje kväll lyser *Titta i kylen* varje morgon, och då betyder den ingenting. Förslaget är att uppmaningen bara kommer när:
-   - något går ut i kväll och lagret av den varan är större än det som räcker;
-   - ett parti med kort datum har köpts;
-   - en händelse har skett.
-
-   Spelet har inga händelser för varorna (*något har hänt med varorna*). Vilka de är (strömavbrott i kylen, fel leverans, mögel) behöver bestämmas.
+5. **Uppmaningen är struken** (beslut 2026-12-16), och därmed också frågan om när den ska komma. Kvar står frågan om spelet ska ha händelser för varorna (*något har hänt med varorna*), till exempel strömavbrott i kylen eller en felaktig leverans. De syns i så fall först i kylen och i bokslutet, utan varning.
 6. **Erbjudandet har inga regler.** Hur ofta det kommer, vilken vara, mängd, rabatt och sista tid (*gäller till 12.00*) är exempel. Prototypen visar bara korv. Rabatten 40 % och priserna 9 och 15 kr/st är briefens procentsats med påhittade belopp.
 7. **Miljöavgiften och de ekologiska poängen.** 17,50 kr per korv kommer ur briefens exempel (140 kr för 8). Ekologiskt +0,1 och −0,2 är också briefens exempel. Det behöver bestämmas om de gäller per parti eller per vara och om de skalas med mängden.
 8. **Köksprocenten** definieras här som varor delat med intäkt. Varor är kvällens inköp, och därför är de 1 400 kr i båda bokslut. Om ORDER 389 menar förbrukade varor, eller har ett mål (till exempel 30–35 %), bör historiken få en mållinje och färg efter målet. I dag har staplarna en enda färg.
