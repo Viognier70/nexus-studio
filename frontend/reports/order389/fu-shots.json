@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-16T16:34:40.271Z",
+  "startedAt": "2026-12-16T17:20:11.125Z",
   "shots": [
     {
       "name": "389g-fu-radar-rush-1280x720",
@@ -21,40 +21,46 @@
   "info": [
     {
       "period": "dinner",
-      "clock": "20:01",
-      "simTime": 284,
-      "dots": 4,
+      "clock": "20:22",
+      "simTime": 325,
+      "dots": 8,
       "groups": [
         "middle",
+        "student",
         "high"
       ],
-      "toward": 3,
+      "toward": 7,
       "away": 1,
-      "guests": 9,
+      "guests": 8,
       "waiting": 0,
-      "truckByVillageLife": true,
-      "villageOnWay": 8,
-      "villageGroups": 5,
-      "villageArrivedPlayer": 0
+      "truckByVillageLife": false,
+      "villageOnWay": 15,
+      "villageGroups": 11,
+      "villageArrivedPlayer": 9,
+      "simWalkers": 8,
+      "simPlan": 30
     },
     {
       "period": "dinner",
-      "clock": "20:01",
-      "simTime": 284,
-      "dots": 4,
+      "clock": "20:23",
+      "simTime": 326,
+      "dots": 8,
       "groups": [
         "middle",
+        "student",
         "high"
       ],
-      "toward": 3,
+      "toward": 7,
       "away": 1,
-      "guests": 9,
+      "guests": 8,
       "waiting": 0,
-      "truckByVillageLife": true,
-      "villageOnWay": 8,
-      "villageGroups": 5,
-      "villageArrivedPlayer": 0
+      "truckByVillageLife": false,
+      "villageOnWay": 15,
+      "villageGroups": 11,
+      "villageArrivedPlayer": 9,
+      "simWalkers": 7,
+      "simPlan": 30
     }
   ],
-  "finishedAt": "2026-12-16T16:37:02.568Z"
+  "finishedAt": "2026-12-16T17:23:05.798Z"
 }

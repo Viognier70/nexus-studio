@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T12:54:08.255Z",
+  "asOf": "2026-12-16T17:20:19.224Z",
   "note": "ORDER 389E v3 — 4-veckors harness (§F kalibrering 16 december). 20 frön × 4 typer × servicedagar v1-v4.",
   "seeds": [
     100,
@@ -133,144 +133,144 @@
     {
       "label": "kunnig",
       "n": 420,
-      "lowPct": "43%",
-      "outPct": "41%",
-      "wasteOver10Pct": "20%",
-      "avgWastedPortions": 5.1,
-      "avgWalkedCount": 3.7,
-      "totalResultSek": 1051996,
+      "lowPct": "35%",
+      "outPct": "40%",
+      "wasteOver10Pct": "30%",
+      "avgWastedPortions": 6.7,
+      "avgWalkedCount": 3.8,
+      "totalResultSek": 1379574,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 280114,
-          "avgPerEveningSek": 2334,
+          "sumSek": 395817,
+          "avgPerEveningSek": 3298,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 300676,
-          "avgPerEveningSek": 2506,
+          "sumSek": 395300,
+          "avgPerEveningSek": 3294,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 314050,
-          "avgPerEveningSek": 2617,
+          "sumSek": 393942,
+          "avgPerEveningSek": 3283,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 157156,
-          "avgPerEveningSek": 2619,
+          "sumSek": 194515,
+          "avgPerEveningSek": 3242,
           "evenings": 60
         }
       ],
       "rushBuy": {
         "used": 420,
         "usedPct": "100%",
-        "good": 186
+        "good": 89
       },
       "tellQueue": {
-        "used": 133,
-        "usedPct": "32%",
-        "good": 12
+        "used": 146,
+        "usedPct": "35%",
+        "good": 0
       },
       "halfPortion": {
-        "used": 111,
-        "usedPct": "26%",
-        "good": 98
+        "used": 136,
+        "usedPct": "32%",
+        "good": 126
       }
     },
     {
       "label": "ignorerande",
       "n": 420,
-      "lowPct": "38%",
-      "outPct": "45%",
-      "wasteOver10Pct": "26%",
-      "avgWastedPortions": 5.4,
-      "avgWalkedCount": 2.7,
-      "totalResultSek": 1048690,
+      "lowPct": "28%",
+      "outPct": "67%",
+      "wasteOver10Pct": "5%",
+      "avgWastedPortions": 1.8,
+      "avgWalkedCount": 4.4,
+      "totalResultSek": 1237463,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 274939,
-          "avgPerEveningSek": 2291,
+          "sumSek": 352431,
+          "avgPerEveningSek": 2937,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 305304,
-          "avgPerEveningSek": 2544,
+          "sumSek": 358649,
+          "avgPerEveningSek": 2989,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 325499,
-          "avgPerEveningSek": 2712,
+          "sumSek": 351282,
+          "avgPerEveningSek": 2927,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 142948,
-          "avgPerEveningSek": 2382,
+          "sumSek": 175101,
+          "avgPerEveningSek": 2918,
           "evenings": 60
         }
       ],
       "rushBuy": {
         "used": 420,
         "usedPct": "100%",
-        "good": 179
+        "good": 26
       },
       "tellQueue": {
-        "used": 122,
-        "usedPct": "29%",
-        "good": 6
+        "used": 250,
+        "usedPct": "60%",
+        "good": 0
       },
       "halfPortion": {
-        "used": 109,
-        "usedPct": "26%",
-        "good": 109
+        "used": 238,
+        "usedPct": "57%",
+        "good": 228
       }
     },
     {
       "label": "alltid-max",
       "n": 420,
-      "lowPct": "0%",
+      "lowPct": "1%",
       "outPct": "0%",
-      "wasteOver10Pct": "100%",
-      "avgWastedPortions": 35.4,
+      "wasteOver10Pct": "99%",
+      "avgWastedPortions": 30.1,
       "avgWalkedCount": 0,
-      "totalResultSek": 979705,
+      "totalResultSek": 1611215,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 213651,
-          "avgPerEveningSek": 1780,
+          "sumSek": 392773,
+          "avgPerEveningSek": 3273,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": 289558,
-          "avgPerEveningSek": 2413,
+          "sumSek": 493834,
+          "avgPerEveningSek": 4115,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": 343427,
-          "avgPerEveningSek": 2862,
+          "sumSek": 503971,
+          "avgPerEveningSek": 4200,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": 133069,
-          "avgPerEveningSek": 2218,
+          "sumSek": 220637,
+          "avgPerEveningSek": 3677,
           "evenings": 60
         }
       ],
       "rushBuy": {
         "used": 420,
         "usedPct": "100%",
-        "good": 399
+        "good": 383
       },
       "tellQueue": {
         "used": 0,
@@ -290,31 +290,31 @@
       "outPct": "100%",
       "wasteOver10Pct": "0%",
       "avgWastedPortions": 0,
-      "avgWalkedCount": 38,
-      "totalResultSek": -305870,
+      "avgWalkedCount": 43.7,
+      "totalResultSek": -305177,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": -86841,
+          "sumSek": -86849,
           "avgPerEveningSek": -724,
           "evenings": 120
         },
         {
           "week": 2,
-          "sumSek": -87472,
+          "sumSek": -87437,
           "avgPerEveningSek": -729,
           "evenings": 120
         },
         {
           "week": 3,
-          "sumSek": -87786,
-          "avgPerEveningSek": -732,
+          "sumSek": -87302,
+          "avgPerEveningSek": -728,
           "evenings": 120
         },
         {
           "week": 4,
-          "sumSek": -43771,
-          "avgPerEveningSek": -730,
+          "sumSek": -43589,
+          "avgPerEveningSek": -726,
           "evenings": 60
         }
       ],

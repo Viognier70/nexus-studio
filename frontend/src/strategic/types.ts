@@ -1055,6 +1055,7 @@ export interface DayState {
   villagePlanConsumed?: number;
   villageWalkers?: import('../sim/villageWalkers').SimWalker[];
   villageArrived?: Record<string, number>;
+  villageWalkersLastRunAtMin?: number;
   // ORDER 389 (Anders 2026-12-16) — spelarens drag mitt i kvällen (389C).
   // Varje drag kan göras en gång per kväll och har en kostnad/följd (balance.ts TENSION).
   tensionMoves?: {

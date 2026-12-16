@@ -74,7 +74,9 @@ async function readRadarInfo() {
       truckByVillageLife: Boolean(s?.day?.truckByVillageLife),
       villageOnWay: Number(document.body.dataset.villageOnWay ?? 0),
       villageGroups: Number(document.body.dataset.villageGroups ?? 0),
-      villageArrivedPlayer: Number(document.body.dataset.villageArrivedPlayer ?? 0)
+      villageArrivedPlayer: Number(document.body.dataset.villageArrivedPlayer ?? 0),
+      simWalkers: s?.day?.villageWalkers?.length ?? 0,
+      simPlan: s?.day?.villagePlan?.length ?? 0
     };
   });
 }
