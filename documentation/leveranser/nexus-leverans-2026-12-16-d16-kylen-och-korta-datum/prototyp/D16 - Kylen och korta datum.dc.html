@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D16 – Kylen och korta datum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="d16Strings.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+  @keyframes d16In { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
+  @keyframes d16Nudge { 0%, 100% { box-shadow: 0 0 0 0.3cqh rgba(240,205,130,.9), 0 0 1.6cqh rgba(240,205,130,.35); } 50% { box-shadow: 0 0 0 0.3cqh rgba(240,205,130,.9), 0 0 3.4cqh rgba(240,205,130,.8); } }
+  @keyframes d16Dot { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D16 {{ screenLabel }}" ref="{{ stageRef }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; container-type: size; overflow: hidden; background: #140d09; color: #2a1c13;">
+        <div style="position: absolute; inset: 0; background-image: url(d14a/bg-vagnen.jpg); background-size: cover; background-position: center; filter: {{ bgFilter }};"></div>
+        <div style="position: absolute; inset: 0; background: {{ shade }};"></div>
+
+        <!-- ============ 1 FÖRBERED KVÄLLEN: LAGRET SOM SAMMANFATTNING ============ -->
+        <sc-if value="{{ isPrep }}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; left: 3cqh; right: 3cqh; top: 2.4cqh; height: 8.4cqh; display: flex; align-items: center; gap: 2.4cqh; padding: 0 2.4cqh; box-sizing: border-box; border-radius: 1.8cqh; background: rgba(44,30,21,.94); border: 0.2cqh solid rgba(215,162,76,.55); color: #f4e6cc;">
+            <span style="display: flex; flex-direction: column; gap: 0.3cqh;"><span style="font-size: max(10px, 1.45cqh); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #f0cd82;">{{ s.prep_kicker }} · {{ dayLine }}</span><span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.4cqh; line-height: 1; color: #fbf4e6;">{{ s.prep_title }}</span></span>
+            <span style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 0.2cqh;"><span style="font-size: max(10px, 1.4cqh); font-weight: 700; color: #cdb898;">{{ s.hud_cash }}</span><span style="font-family: 'Young Serif', Georgia, serif; font-size: 3cqh; color: #fbf4e6;">4 290 kr</span></span>
+          </div>
+
+          <div style="position: absolute; left: 3cqh; top: 13.2cqh; max-height: calc(100cqh - 26cqh); width: 80cqh; display: flex; flex-direction: column; gap: 1.6cqh; padding: 2.2cqh 2.4cqh; box-sizing: border-box; background: #f5ead5; border-radius: 2.2cqh; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.6); animation: d16In 260ms ease-out both;">
+            <div style="display: flex; flex-direction: column; padding: 1.6cqh 2cqh 1.4cqh; border-radius: 1.6cqh; background: #fffaf0; border: 1px solid rgba(185,138,60,.45);">
+              <div style="display: flex; align-items: center; gap: 1.2cqh; padding-bottom: 1cqh; border-bottom: 2px solid rgba(138,98,36,.25);">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh; flex-shrink: 0;"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8" fill="none" stroke="#8a6224" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.8cqh;">{{ s.prep_stock }}</span>
+                <span style="margin-left: auto; display: flex; align-items: baseline; gap: 0.8cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.3cqh;">{{ prep.enough }}</span><span style="font-size: max(11px, 1.6cqh); font-weight: 700; color: #8a6224;">· {{ prep.first }}</span></span>
+              </div>
+              <sc-for list="{{ prep.rows }}" as="r" hint-placeholder-count="3">
+                <div style="display: grid; grid-template-columns: 4.6cqh 17cqh minmax(0, 1fr) auto auto; gap: 1.4cqh; align-items: center; padding: 1.1cqh 0; border-bottom: {{ r.bb }};">
+                  <span style="width: 4.6cqh; height: 4.6cqh; border-radius: 1.2cqh; background: #f1e4c8; display: flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh;"><path d="{{ r.icon }}" fill="none" stroke="#6b5443" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  <span style="display: flex; flex-direction: column; gap: 0.1cqh;"><span style="font-size: max(11px, 1.6cqh); font-weight: 700; color: #4a3a2c;">{{ r.name }}</span><span style="display: flex; align-items: baseline; gap: 0.5cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.6cqh; line-height: 1.1;">{{ r.count }}</span><span style="font-size: max(10px, 1.4cqh); font-weight: 600; color: #6b5443;">{{ r.unit }}</span></span></span>
+                  <span style="font-size: max(11px, 1.75cqh); font-weight: {{ r.lineW }}; color: {{ r.lineFg }};">{{ r.line }}</span>
+                  <sc-if value="{{ r.mark }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 0.6cqh; padding: 0.45cqh 1.1cqh; border-radius: 1cqh; background: #9e3b2c; color: #fbf4e6; font-size: max(10px, 1.4cqh); font-weight: 800;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.8cqh; height: 1.8cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="#fbf4e6" stroke-width="2.2" stroke-linecap="round"></path></svg>{{ s.prep_mark_tonight }}</span></sc-if>
+                  <sc-if value="{{ r.noMark }}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+                  <button style="min-height: max(32px, 4.4cqh); padding: 0 1.4cqh; border-radius: 1.1cqh; border: 2px solid #b98a3c; background: transparent; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(10px, 1.45cqh); cursor: pointer;">+ {{ s.prep_refill }}</button>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1.6cqh;">
+              <button ref="{{ openRef }}" style="flex-shrink: 0; white-space: nowrap; display: flex; align-items: center; gap: 1.2cqh; min-height: max(42px, 6.2cqh); padding: 0 1.4cqh 0 2cqh; border-radius: 1.4cqh; border: 0; background: #2c1e15; color: #f0cd82; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer; animation: {{ prep.nudgeAnim }};">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh;"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM5 9h14M8 5v2M8 12v4" fill="none" stroke="#f0cd82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                {{ s.prep_open }}
+                <sc-if value="{{ prep.nudge }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 0.7cqh; margin-left: 0.6cqh; padding: 0.5cqh 1.1cqh; border-radius: 1cqh; background: #efc75e; color: #2a1c13; font-size: max(10px, 1.4cqh);"><span style="width: 1cqh; height: 1cqh; border-radius: 50%; background: #9e3b2c; animation: d16Dot 1.4s ease-in-out infinite;"></span>{{ s.prep_nudge }}</span></sc-if>
+              </button>
+              <span style="display: flex; flex-direction: column; gap: 0.3cqh; min-width: 0;">
+                <sc-if value="{{ prep.nudge }}" hint-placeholder-val="{{ true }}"><span style="font-size: max(11px, 1.6cqh); font-weight: 800; color: #9e3b2c;">{{ s.prep_nudge_why }}</span></sc-if>
+                <span style="font-size: max(10px, 1.4cqh); line-height: 1.35; color: #6b5443; text-wrap: pretty;">{{ s.prep_never }}</span>
+              </span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; border-radius: 1.6cqh; background: rgba(255,250,240,.55); border: 1px dashed rgba(185,138,60,.55);">
+              <sc-for list="{{ prep.ctx }}" as="c" hint-placeholder-count="3">
+                <div style="display: grid; grid-template-columns: 18cqh minmax(0, 1fr) auto; gap: 1.2cqh; align-items: center; padding: 1cqh 2cqh; border-top: {{ c.bt }};">
+                  <span style="font-size: max(10px, 1.4cqh); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7a64;">{{ c.k }}</span>
+                  <span style="font-size: max(11px, 1.65cqh); font-weight: 600; color: #4a3a2c;">{{ c.v }}</span>
+                  <span style="font-size: max(10px, 1.3cqh); color: #8a7a64;">{{ s.prep_fromD14b }} ›</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="position: absolute; left: 3cqh; right: 3cqh; bottom: 2.6cqh; height: 7.6cqh; display: flex; align-items: center; justify-content: flex-end; gap: 1.6cqh;">
+            <button style="min-height: max(40px, 6cqh); padding: 0 2.4cqh; border-radius: 1.4cqh; border: 2px solid #d7a24c; background: rgba(44,30,21,.9); color: #f4e6cc; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer;">{{ s.prep_back }}</button>
+            <button style="min-height: max(40px, 6cqh); padding: 0 2.8cqh; border-radius: 1.4cqh; border: 0; background: #efc75e; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.95cqh); cursor: pointer;">{{ s.prep_go }} →</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ 2 KYLEN OCH TORRFÖRRÅDET ============ -->
+        <sc-if value="{{ isKyl }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 3cqh; right: 3cqh; top: 2.4cqh; height: 8.4cqh; display: flex; align-items: center; gap: 2cqh; padding: 0 1.6cqh; box-sizing: border-box; border-radius: 1.8cqh; background: rgba(44,30,21,.94); border: 0.2cqh solid rgba(215,162,76,.55); color: #f4e6cc;">
+            <button style="display: flex; align-items: center; gap: 0.8cqh; min-height: max(36px, 5.2cqh); padding: 0 1.6cqh 0 1cqh; border-radius: 1.2cqh; border: 2px solid #b98a3c; background: transparent; color: #f4e6cc; font-family: inherit; font-weight: 800; font-size: max(11px, 1.6cqh); cursor: pointer;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.4cqh; height: 2.4cqh;"><path d="M15 6l-6 6 6 6" fill="none" stroke="#f0cd82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ s.kyl_back }}</button>
+            <span style="display: flex; flex-direction: column; gap: 0.3cqh;"><span style="font-size: max(10px, 1.45cqh); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #f0cd82;">{{ dayLine }}</span><span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.4cqh; line-height: 1; color: #fbf4e6;">{{ s.kyl_kicker }}</span></span>
+            <sc-if value="{{ kyl.againOn }}" hint-placeholder-val="{{ true }}">
+              <button style="margin-left: auto; display: flex; align-items: center; gap: 1cqh; min-height: max(40px, 5.8cqh); padding: 0 2cqh; border-radius: 1.4cqh; border: 0; background: #efc75e; color: #2a1c13; font-family: inherit; cursor: pointer; text-align: left;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.6cqh; height: 2.6cqh;"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" fill="none" stroke="#2a1c13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column;"><span style="font-weight: 800; font-size: max(12px, 1.8cqh);">{{ s.kyl_again }}</span><span style="font-weight: 600; font-size: max(10px, 1.35cqh); color: #5a4026;">{{ s.kyl_again_sub }}</span></span></button>
+            </sc-if>
+            <sc-if value="{{ kyl.againOff }}" hint-placeholder-val="{{ false }}">
+              <button disabled style="margin-left: auto; display: flex; align-items: center; gap: 1cqh; min-height: max(40px, 5.8cqh); padding: 0 2cqh; border-radius: 1.4cqh; border: 2px dashed rgba(244,230,204,.3); background: rgba(245,234,213,.06); color: rgba(244,230,204,.6); font-family: inherit; cursor: not-allowed; text-align: left;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.4cqh; height: 2.4cqh;"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="rgba(244,230,204,.6)" stroke-width="2" stroke-linejoin="round"></path></svg><span style="display: flex; flex-direction: column;"><span style="font-weight: 800; font-size: max(12px, 1.8cqh);">{{ s.kyl_again }}</span><span style="font-weight: 600; font-size: max(10px, 1.35cqh);">{{ s.kyl_again_locked }}</span></span></button>
+            </sc-if>
+          </div>
+
+          <div style="position: absolute; left: 3cqh; right: 3cqh; top: 13.2cqh; bottom: 9.4cqh; display: flex; align-items: flex-start; gap: 2.4cqh; animation: d16In 260ms ease-out both;">
+            <sc-for list="{{ kyl.cabs }}" as="cab" hint-placeholder-count="2">
+              <div style="flex: {{ cab.flex }} 1 0; min-width: 0; display: flex; flex-direction: column; border-radius: 2.2cqh; background: {{ cab.frame }}; padding: 0.9cqh; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.6);">
+                <div style="display: flex; align-items: center; gap: 1.1cqh; padding: 0.9cqh 1.4cqh 1.3cqh; color: {{ cab.headFg }};">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.8cqh; height: 2.8cqh;"><path d="{{ cab.icon }}" fill="none" stroke="{{ cab.headFg }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.8cqh;">{{ cab.title }}</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 1.6cqh; padding: 1.6cqh 1.8cqh 2.2cqh; border-radius: 1.5cqh; background: {{ cab.inside }}; box-shadow: inset 0 0.6cqh 1.6cqh rgba(0,0,0,.12);">
+                  <sc-for list="{{ cab.shelves }}" as="sh" hint-placeholder-count="2">
+                    <div style="display: flex; flex-direction: column; gap: 1cqh;">
+                      <div style="display: flex; align-items: center; gap: 1cqh; min-height: 4.4cqh;">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.4cqh; height: 2.4cqh; flex-shrink: 0;"><path d="{{ sh.icon }}" fill="none" stroke="{{ sh.fg }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        <span style="font-size: max(11px, 1.75cqh); font-weight: 800; color: {{ sh.fg }};">{{ sh.name }}</span>
+                        <span style="font-size: max(10px, 1.5cqh); font-weight: 600; color: {{ sh.sub }};">{{ sh.total }}</span>
+                        <sc-if value="{{ sh.open }}" hint-placeholder-val="{{ true }}">
+                          <span style="margin-left: auto; display: flex; gap: 0.8cqh;">
+                            <button style="min-height: max(30px, 4.2cqh); padding: 0 1.2cqh; border-radius: 1cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(10px, 1.4cqh); cursor: pointer;">+ {{ s.kyl_big }} {{ sh.big }}</button>
+                            <button style="min-height: max(30px, 4.2cqh); padding: 0 1.2cqh; border-radius: 1cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(10px, 1.4cqh); cursor: pointer;">+ {{ s.kyl_small }} {{ sh.small }}</button>
+                          </span>
+                        </sc-if>
+                        <sc-if value="{{ sh.locked }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; display: flex; align-items: center; gap: 0.6cqh; font-size: max(10px, 1.35cqh); font-weight: 600; color: #6b5f52;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.9cqh; height: 1.9cqh;"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#6b5f52" stroke-width="2" stroke-linejoin="round"></path></svg>{{ s.kyl_locked }}</span></sc-if>
+                      </div>
+                      <sc-if value="{{ sh.open }}" hint-placeholder-val="{{ true }}">
+                        <div style="position: relative; display: flex; align-items: flex-end; gap: 1.2cqh; padding: 3cqh 0.6cqh 0; min-height: 13cqh; margin-bottom: 2.6cqh; border-bottom: 1.2cqh solid {{ cab.plank }}; border-radius: 0 0 0.4cqh 0.4cqh;">
+                          <span style="position: absolute; left: 0.6cqh; bottom: -3.8cqh; display: flex; align-items: center; gap: 0.5cqh; font-size: max(9px, 1.25cqh); font-weight: 800; color: #6b5443;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.6cqh; height: 1.6cqh;"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="#6b5443" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ s.kyl_front }}</span>
+                          <sc-for list="{{ sh.lots }}" as="l" hint-placeholder-count="3">
+                            <div style="position: relative; width: 15cqh; flex-shrink: 0; display: flex; flex-direction: column; gap: 0.35cqh; padding: 1.5cqh 1.1cqh 1cqh; box-sizing: border-box; border-radius: 1cqh 1cqh 0.3cqh 0.3cqh; background: #fffaf0; border: 0.25cqh solid {{ l.bd }}; border-top: 0.9cqh solid {{ l.bd }}; box-shadow: 0 0.5cqh 1cqh rgba(0,0,0,.18);">
+                              <sc-if value="{{ l.short }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 0.8cqh; top: -2.6cqh; display: flex; align-items: center; gap: 0.4cqh; padding: 0.3cqh 0.8cqh; border-radius: 0.8cqh; background: #2c1e15; color: #f0cd82; font-size: max(9px, 1.25cqh); font-weight: 800; white-space: nowrap;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.5cqh; height: 1.5cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="#f0cd82" stroke-width="2.4" stroke-linecap="round"></path></svg>{{ s.short }}</span></sc-if>
+                              <span style="display: flex; align-items: baseline; gap: 0.5cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.9cqh; line-height: 1;">{{ l.n }}</span><span style="font-size: max(9px, 1.3cqh); font-weight: 700; color: #6b5443;">{{ l.unit }}</span></span>
+                              <span style="font-size: max(9px, 1.3cqh); color: #6b5443;">{{ l.bought }}</span>
+                              <span style="font-size: max(9px, 1.25cqh); color: #8a7a64;">{{ l.keeps }}</span>
+                              <span style="margin-top: 0.3cqh; align-self: flex-start; padding: 0.25cqh 0.7cqh; border-radius: 0.7cqh; background: {{ l.chipBg }}; color: {{ l.chipFg }}; font-size: max(9px, 1.25cqh); font-weight: 800; white-space: nowrap;">{{ l.state }}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ sh.locked }}" hint-placeholder-val="{{ false }}"><div style="height: 1.2cqh; border-radius: 0.4cqh; background: {{ cab.plank }}; opacity: .55;"></div></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="position: absolute; left: 3cqh; right: 3cqh; bottom: 2.4cqh; height: 5.4cqh; display: flex; align-items: center; gap: 1.4cqh; padding: 0 1.8cqh; box-sizing: border-box; border-radius: 1.6cqh; background: rgba(44,30,21,.94); border: 0.2cqh solid rgba(215,162,76,.45); color: #f4e6cc;">
+            <sc-for list="{{ kyl.legend }}" as="g" hint-placeholder-count="4"><span style="padding: 0.35cqh 0.9cqh; border-radius: 0.8cqh; background: {{ g.bg }}; color: {{ g.fg }}; border: {{ g.bd }}; font-size: max(10px, 1.35cqh); font-weight: 800; white-space: nowrap;">{{ g.t }}</span></sc-for>
+            <span style="margin-left: auto; font-size: max(10px, 1.45cqh); color: #cdb898; text-align: right;">{{ s.kyl_rule }}</span>
+          </div>
+        </sc-if>
+
+        <!-- ============ 3 ERBJUDANDET MED KORT DATUM ============ -->
+        <sc-if value="{{ isOffer }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><div style="width: 96cqh; display: flex; flex-direction: column; gap: 1.8cqh; padding: 2.8cqh 3.2cqh; box-sizing: border-box; background: #fbf4e6; border-radius: 2cqh; border-top: 1.1cqh solid #2f4b6e; box-shadow: 0 2.4cqh 6cqh rgba(0,0,0,.65); animation: d16In 260ms ease-out both;">
+            <div style="display: flex; align-items: center; gap: 1.4cqh;">
+              <span style="width: 5.4cqh; height: 5.4cqh; border-radius: 50%; background: #e8edf3; display: flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 3cqh; height: 3cqh;"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="#2f4b6e" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 0.3cqh;"><span style="font-size: max(10px, 1.45cqh); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #2f4b6e;">{{ s.of_kicker }}</span><span style="font-size: max(10px, 1.45cqh); font-weight: 700; color: #8a7a64;">{{ s.of_when }}</span></span>
+            </div>
+            <span style="font-family: 'Young Serif', Georgia, serif; font-size: 4.2cqh; line-height: 1.05;">{{ s.of_title }}</span>
+            <div style="display: grid; grid-template-columns: 1.15fr 1fr 1fr; border-radius: 1.4cqh; border: 1px solid rgba(185,138,60,.5); background: #fffaf0; overflow: hidden;">
+              <div style="display: flex; flex-direction: column; gap: 0.8cqh; padding: 1.4cqh 1.8cqh;">
+                <span style="font-size: max(10px, 1.35cqh); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7a64;">{{ s.of_amount }}</span>
+                <span style="display: flex; gap: 0.6cqh; padding: 0.5cqh; border-radius: 1.2cqh; background: #ece0c7; align-self: flex-start;">
+                  <sc-for list="{{ of.amounts }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.pick }}" aria-pressed="{{ a.sel }}" style="min-height: max(32px, 4.6cqh); padding: 0 1.6cqh; border-radius: 0.9cqh; border: 0; background: {{ a.bg }}; color: {{ a.fg }}; font-family: inherit; font-weight: 800; font-size: max(11px, 1.7cqh); cursor: pointer;">{{ a.label }}</button></sc-for>
+                </span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.3cqh; padding: 1.4cqh 1.8cqh; border-left: 1px solid rgba(185,138,60,.35);">
+                <span style="font-size: max(10px, 1.35cqh); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7a64;">{{ s.of_price }}</span>
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3cqh;">{{ of.price }}</span>
+                <span style="display: flex; align-items: center; gap: 0.8cqh; font-size: max(10px, 1.4cqh); color: #6b5443;">{{ of.ord }}<span style="padding: 0.15cqh 0.7cqh; border-radius: 0.6cqh; background: #ece0c7; color: #2a1c13; font-weight: 800;">{{ of.off }}</span></span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.3cqh; padding: 1.4cqh 1.8cqh; border-left: 1px solid rgba(185,138,60,.35);">
+                <span style="font-size: max(10px, 1.35cqh); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7a64;">{{ s.of_keeps }}</span>
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3cqh;">{{ s.of_keeps_v }}</span>
+                <span style="font-size: max(10px, 1.4cqh); font-weight: 800; color: #9e3b2c;">{{ s.of_keeps_sub }}</span>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.4cqh;">
+              <sc-for list="{{ of.sides }}" as="sd" hint-placeholder-count="2">
+                <div style="display: flex; flex-direction: column; gap: 0.6cqh; padding: 1.3cqh 1.6cqh; border-radius: 1.2cqh; background: #fffaf0; border-left: 0.6cqh solid {{ sd.col }};">
+                  <span style="font-size: max(10px, 1.45cqh); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: {{ sd.col }};">{{ sd.head }}</span>
+                  <sc-for list="{{ sd.lines }}" as="ln" hint-placeholder-count="2"><span style="font-size: max(11px, 1.75cqh); line-height: 1.35;">{{ ln.t }}</span></sc-for>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.4cqh; padding: 1.2cqh 1.6cqh; border-radius: 1.2cqh; background: #2c1e15; color: #f4e6cc;">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.4cqh; height: 2.4cqh; flex-shrink: 0;"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8" fill="none" stroke="#f0cd82" stroke-width="1.9" stroke-linejoin="round"></path></svg>
+              <span style="font-size: max(10px, 1.4cqh); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #f0cd82; white-space: nowrap;">{{ s.of_now }}</span>
+              <span style="font-size: max(11px, 1.65cqh); font-weight: 600;">{{ s.of_now_v }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.4cqh;">
+              <span style="font-size: max(10px, 1.45cqh); color: #8a7a64;">{{ s.of_stays }}</span>
+              <button style="margin-left: auto; min-height: max(40px, 6cqh); padding: 0 2.6cqh; border-radius: 1.4cqh; border: 2px solid #2c1e15; background: transparent; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer;">{{ s.of_skip }}</button>
+              <button style="min-height: max(40px, 6cqh); padding: 0 2.6cqh; border-radius: 1.4cqh; border: 2px solid #2c1e15; background: #2c1e15; color: #f0cd82; font-family: inherit; font-weight: 800; font-size: max(12px, 1.85cqh); cursor: pointer;">{{ of.buy }}</button>
+            </div>
+          </div></div>
+        </sc-if>
+
+        <!-- ============ 4 BOKSLUTET MED RADEN OM KORT DATUM ============ -->
+        <sc-if value="{{ isBokslut }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 3cqh; right: 3cqh; top: 3cqh; bottom: 3cqh; display: flex; flex-direction: column; gap: 1.2cqh; padding: 2cqh 2.8cqh; box-sizing: border-box; background: #f5ead5; border-radius: 2.4cqh; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.6); animation: d16In 260ms ease-out both;">
+            <div style="display: flex; align-items: center; gap: 1.6cqh;">
+              <span style="display: flex; flex-direction: column; gap: 0.2cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.6cqh; line-height: 1;">{{ s.bs_title }}</span><span style="font-size: max(10px, 1.5cqh); font-weight: 700; color: #8a6224;">{{ bs.date }}</span></span>
+              <button style="margin-left: auto; display: flex; align-items: center; gap: 1cqh; min-height: max(38px, 5.4cqh); padding: 0 1.8cqh; border-radius: 1.4cqh; border: 0; background: #2c1e15; color: #f0cd82; font-family: inherit; font-weight: 800; font-size: max(11px, 1.65cqh); cursor: pointer;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.6cqh; height: 2.6cqh;"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5ZM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4" fill="none" stroke="#f0cd82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ s.bs_paper }}</button>
+              <button style="display: flex; align-items: center; gap: 1cqh; min-height: max(38px, 5.4cqh); padding: 0 1.8cqh; border-radius: 1.4cqh; border: 2px solid #b98a3c; background: transparent; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(11px, 1.65cqh); cursor: pointer;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.6cqh; height: 2.6cqh;"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="#8a6224" stroke-width="2" stroke-linecap="round"></path></svg>{{ s.bs_history }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 6.4cqh minmax(0, 1fr); gap: 1.8cqh; align-items: center; padding: 1.2cqh 2.2cqh; border-radius: 1.8cqh; background: {{ bs.causeBg }}; color: #fbf4e6;">
+              <span style="width: 6.4cqh; height: 6.4cqh; border-radius: 50%; background: rgba(251,244,230,.14); border: 0.3cqh solid rgba(251,244,230,.5); display: flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 3.4cqh; height: 3.4cqh;"><path d="{{ bs.causeIcon }}" fill="none" stroke="#fbf4e6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 0.4cqh; min-width: 0;">
+                <span style="font-size: max(10px, 1.45cqh); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: {{ bs.causeKickFg }};">{{ s.bs_cause }}</span>
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 3cqh; line-height: 1.15;">{{ bs.cause }}</span>
+                <span style="font-size: max(11px, 1.55cqh); line-height: 1.35; color: rgba(251,244,230,.88);">{{ bs.causeSub }}</span>
+              </span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1.15fr 0.85fr 1.2fr 0.9fr; gap: 1.6cqh; align-items: start;">
+              <sc-for list="{{ bs.cols }}" as="c" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 0.1cqh; padding: 1.3cqh 1.8cqh; border-radius: 1.6cqh; background: #fffaf0; border: 1px solid rgba(185,138,60,.45); min-width: 0;">
+                  <span style="display: flex; align-items: center; gap: 0.9cqh; font-family: 'Young Serif', Georgia, serif; font-size: 2.2cqh; padding-bottom: 0.7cqh; margin-bottom: 0.3cqh; border-bottom: 2px solid rgba(138,98,36,.25);"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2.5cqh; height: 2.5cqh; flex-shrink: 0;"><path d="{{ c.icon }}" fill="none" stroke="#8a6224" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ c.title }}</span>
+                  <sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="5">
+                    <div style="display: flex; flex-direction: column; gap: 0.25cqh; padding: 0.45cqh 0.6cqh; margin: 0 -0.6cqh; border-top: {{ r.bt }}; background: {{ r.bg }}; border-radius: 0.6cqh;">
+                      <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 1cqh;"><span style="font-size: max(10px, {{ r.ks }}); font-weight: {{ r.kw }}; color: #4a3a2c;">{{ r.k }}</span><span style="font-family: 'Young Serif', Georgia, serif; font-size: {{ r.vs }}; color: {{ r.fg }}; white-space: nowrap;">{{ r.v }}</span></span>
+                      <sc-if value="{{ r.barShow }}" hint-placeholder-val="{{ false }}"><span style="display: block; height: 0.7cqh; border-radius: 0.35cqh; background: #ece0c7; overflow: hidden;"><span style="display: block; width: {{ r.barW }}; height: 100%; background: {{ r.barCol }};"></span></span></sc-if>
+                      <sc-if value="{{ r.subShow }}" hint-placeholder-val="{{ false }}"><span style="font-size: max(10px, 1.3cqh); color: #8a7a64; line-height: 1.25;">{{ r.sub }}</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6cqh; align-items: center; padding: 1.2cqh 1.8cqh; border-radius: 1.6cqh; background: {{ kd.bg }}; border: 0.25cqh solid {{ kd.col }};">
+              <span style="display: flex; align-items: center; gap: 0.6cqh; padding: 0.6cqh 1.2cqh; border-radius: 1cqh; background: #2c1e15; color: #f0cd82; font-size: max(10px, 1.5cqh); font-weight: 800;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 2cqh; height: 2cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="#f0cd82" stroke-width="2.2" stroke-linecap="round"></path></svg>{{ s.kd_label }}</span>
+              <span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4cqh 1.4cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.4cqh; color: {{ kd.col }};">{{ kd.line }}</span><span style="font-size: max(10px, 1.4cqh); color: #6b5443;">{{ kd.sub }}</span></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.6cqh; padding: 1.1cqh 1.8cqh 1cqh; border-radius: 1.6cqh; background: #fffaf0; border: 1px solid rgba(185,138,60,.45);">
+              <span style="display: flex; align-items: center; justify-content: space-between; font-family: 'Young Serif', Georgia, serif; font-size: 2cqh;">{{ s.bs_time }}<span style="font-family: 'Figtree', sans-serif; font-size: max(10px, 1.35cqh); font-weight: 700; color: #8a7a64;">18.00–23.00</span></span>
+              <div style="position: relative; height: 6.6cqh;">
+                <span style="position: absolute; left: 0; right: 0; top: 1.4cqh; height: 1.2cqh; border-radius: 0.6cqh; background: #ece0c7;"></span>
+                <span style="position: absolute; left: 30%; width: 30%; top: 1.4cqh; height: 1.2cqh; background: rgba(197,138,46,.45);"></span>
+                <sc-for list="{{ bs.events }}" as="e" hint-placeholder-count="3">
+                  <span style="position: absolute; left: {{ e.x }}; top: 0; transform: translateX({{ e.tx }}); display: flex; flex-direction: column; align-items: {{ e.al }}; gap: 0.3cqh;">
+                    <span style="width: 4cqh; height: 4cqh; border-radius: 50%; background: {{ e.bg }}; border: 0.3cqh solid #fffaf0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #fbf4e6; font-size: max(9px, 1.4cqh); font-weight: 900;">{{ e.mark }}</span>
+                    <span style="font-size: max(9px, 1.3cqh); font-weight: 800; white-space: nowrap;">{{ e.t }} · <span style="font-weight: 600; color: #4a3a2c;">{{ e.label }}</span></span>
+                  </span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top: auto; display: flex; align-items: center; gap: 1.6cqh;">
+              <span style="font-size: max(10px, 1.5cqh); color: #8a7a64;">{{ s.bs_stays }}</span>
+              <button style="margin-left: auto; min-height: max(40px, 5.6cqh); padding: 0 2.6cqh; border-radius: 1.4cqh; border: 0; background: #efc75e; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(12px, 1.9cqh); cursor: pointer;">{{ s.bs_next }} →</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ 5 HISTORIKEN: KÖKSPROCENT OCH KORT DATUM ============ -->
+        <sc-if value="{{ isHistorik }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 3cqh; right: 3cqh; top: 3cqh; bottom: 3cqh; display: flex; flex-direction: column; gap: 1.6cqh; padding: 2.4cqh 2.8cqh; box-sizing: border-box; background: #f5ead5; border-radius: 2.4cqh; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.6); animation: d16In 260ms ease-out both;">
+            <div style="display: flex; align-items: center; gap: 1.6cqh;">
+              <span style="display: flex; flex-direction: column; gap: 0.2cqh;"><span style="font-family: 'Young Serif', Georgia, serif; font-size: 3.6cqh; line-height: 1;">{{ s.hi_title }}</span><span style="font-size: max(10px, 1.5cqh); font-weight: 700; color: #8a6224;">{{ s.hi_sub }}</span></span>
+              <div style="margin-left: auto; display: flex; gap: 0.5cqh; padding: 0.5cqh; border-radius: 1.6cqh; background: #ece0c7;">
+                <sc-for list="{{ hi.tabs }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.pick }}" style="min-height: max(34px, 4.8cqh); padding: 0 1.4cqh; border-radius: 1.2cqh; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-weight: 800; font-size: max(11px, 1.55cqh); cursor: pointer;">{{ t.label }}</button></sc-for>
+              </div>
+              <button style="min-height: max(34px, 4.8cqh); padding: 0 1.4cqh; border-radius: 1.2cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: inherit; font-weight: 800; font-size: max(11px, 1.55cqh); cursor: pointer;">✕ {{ s.hi_close }}</button>
+            </div>
+            <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2cqh;">
+              <div style="display: flex; flex-direction: column; gap: 1cqh; padding: 1.8cqh 2cqh; border-radius: 1.6cqh; background: #fffaf0; border: 1px solid rgba(185,138,60,.45); min-height: 0;">
+                <span style="display: flex; justify-content: space-between; align-items: center; gap: 1cqh; font-size: max(10px, 1.5cqh); font-weight: 800; color: #4a3a2c;">{{ hi.unit }}<span style="display: flex; align-items: center; gap: 0.6cqh; font-weight: 700; color: #4a3a2c; white-space: nowrap;"><span style="width: 2.6cqh; height: 2.6cqh; border-radius: 50%; background: #2c1e15; display: flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.7cqh; height: 1.7cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="#f0cd82" stroke-width="2.4" stroke-linecap="round"></path></svg></span>{{ s.hi_legend }}</span></span>
+                <span style="font-size: max(10px, 1.35cqh); color: #8a7a64;">{{ s.hi_pick }}</span>
+                <div style="position: relative; flex: 1 1 auto; min-height: 0; display: flex; gap: 1.6cqh; padding: 0 0.6cqh;">
+                  <span style="position: absolute; left: 0; right: 0; top: {{ hi.zero }}; height: 0; border-top: 2px solid rgba(74,58,44,.45);"></span>
+                  <sc-for list="{{ hi.bars }}" as="b" hint-placeholder-count="6">
+                    <button onClick="{{ b.pick }}" aria-label="{{ b.aria }}" style="position: relative; flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: {{ b.colBg }}; border-radius: 1cqh; cursor: pointer; font-family: inherit;">
+                      <span style="position: absolute; left: 18%; right: 18%; top: {{ b.top }}; height: {{ b.h }}; border-radius: 0.6cqh; background: {{ b.col }}; box-shadow: {{ b.ring }};"></span>
+                      <span style="position: absolute; left: 0; right: 0; top: {{ b.labTop }}; text-align: center; font-family: 'Young Serif', Georgia, serif; font-size: 1.75cqh; color: #2a1c13;">{{ b.v }}</span>
+                      <sc-if value="{{ b.tagShow }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: 0.6cqh; transform: translateX(-50%); width: 3cqh; height: 3cqh; border-radius: 50%; background: {{ b.tagBg }}; color: #fbf4e6; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: max(10px, 1.5cqh);">{{ b.tag }}</span></sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+                <div style="display: flex; gap: 1.6cqh; padding: 0 0.6cqh;">
+                  <sc-for list="{{ hi.bars }}" as="b" hint-placeholder-count="6"><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.3cqh;"><span style="font-size: max(10px, 1.5cqh); font-weight: 800;">{{ b.day }}</span>
+                    <sc-if value="{{ b.kdShow }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 0.4cqh; padding: 0.15cqh 0.7cqh; border-radius: 0.8cqh; background: #2c1e15; color: {{ b.kdFg }}; font-size: max(9px, 1.2cqh); font-weight: 800; white-space: nowrap;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.4cqh; height: 1.4cqh;"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2" fill="none" stroke="{{ b.kdFg }}" stroke-width="2.6" stroke-linecap="round"></path></svg>{{ b.kd }}</span></sc-if>
+                    <sc-if value="{{ b.kdHide }}" hint-placeholder-val="{{ true }}"><span style="font-size: max(9px, 1.2cqh); color: #8a7a64; white-space: nowrap;">{{ b.note }}</span></sc-if>
+                  </span></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 1cqh; min-height: 0;">
+                <span style="font-family: 'Young Serif', Georgia, serif; font-size: 2.3cqh;">{{ s.hi_compare }}</span>
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) 13cqh 13cqh; border-radius: 1.4cqh; overflow: hidden; border: 1px solid rgba(185,138,60,.45); background: #fffaf0;">
+                  <span style="padding: 0.9cqh 1.2cqh; background: #ece0c7;"></span>
+                  <span style="padding: 0.9cqh 1.2cqh; background: #2f4b6e; color: #fbf4e6; font-weight: 800; font-size: max(10px, 1.45cqh); text-align: right;">A · {{ hi.aName }}</span>
+                  <span style="padding: 0.9cqh 1.2cqh; background: #9e3b2c; color: #fbf4e6; font-weight: 800; font-size: max(10px, 1.45cqh); text-align: right;">B · {{ hi.bName }}</span>
+                  <sc-for list="{{ hi.cmp }}" as="r" hint-placeholder-count="6">
+                    <span style="padding: 0.75cqh 1.2cqh; font-size: max(10px, 1.5cqh); font-weight: 700; color: #4a3a2c; border-top: 1px solid rgba(185,138,60,.3); background: {{ r.bg }};">{{ r.k }}</span>
+                    <span style="padding: 0.75cqh 1.2cqh; font-family: 'Young Serif', Georgia, serif; font-size: 1.8cqh; text-align: right; border-top: 1px solid rgba(185,138,60,.3); background: {{ r.bg }}; color: {{ r.aFg }};">{{ r.a }}</span>
+                    <span style="padding: 0.75cqh 1.2cqh; font-family: 'Young Serif', Georgia, serif; font-size: 1.8cqh; text-align: right; border-top: 1px solid rgba(185,138,60,.3); background: {{ r.bg }}; color: {{ r.bFg }};">{{ r.b }}</span>
+                  </sc-for>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1cqh; flex: 1 1 auto; min-height: 0;">
+                  <sc-for list="{{ hi.notes }}" as="n" hint-placeholder-count="2">
+                    <div style="display: flex; flex-direction: column; gap: 0.6cqh; padding: 1.2cqh 1.4cqh; border-radius: 1.2cqh; background: #fffaf0; border-left: 0.6cqh solid {{ n.col }}; min-height: 0; overflow: hidden;">
+                      <span style="font-size: max(10px, 1.4cqh); font-weight: 800; color: {{ n.col }};">{{ n.who }}</span>
+                      <span style="font-size: max(10px, 1.4cqh); line-height: 1.3;"><b style="color: #2f7a3f;">{{ s.hi_good }}:</b> {{ n.good }}</span>
+                      <span style="font-size: max(10px, 1.4cqh); line-height: 1.3;"><b style="color: #9e3b2c;">{{ s.hi_bad }}:</b> {{ n.bad }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  <aside style="flex: 1 1 300px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ ui.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ ui.title }}</div>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; text-align: left; padding: 5px 10px;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'prep', lang: 'sv', size: 1280, fit: 1, stock: 'tonight', week: 2, outcome: 'sold', amount: 20, area: 'kok', cmp: [3, 5] };
+  wrapRef = React.createRef(); stageRef = React.createRef(); openRef = React.createRef();
+
+  // ---- Exempelvärden. Code hämtar dem ur balance.ts eller ORDER 389 (namnet står vid varje rad). ----
+  BAL = {
+    keeps: { korv: 3, brod: 1, till: 7 },   // ORDER 389 punkt 1b: hållbarhet i kvällar (se LEVERANSNOT, flagga 1)
+    price: 95,                              // pris per portion, som i D14c (exempel)
+    offerPrice: 9, offerOrdinary: 15,       // erbjudandet: pris och ordinarie pris per korv (exempel, finns inte i spelet)
+    fee: 17.5,                              // miljöavgift per slängd korv: 140 kr för 8 i briefen (finns inte i spelet)
+    eco: { sold: 0.1, waste: 0.2 },         // ekologiska poäng i briefens exempel
+    pack: { korv: [40, 10], brod: [40, 10], till: [60, 20] }  // storpack och småpack (D14b har de riktiga)
+  };
+
+  IC = {
+    korv: 'M5.5 15.5a3.5 3.5 0 0 1 0-5L10.5 5.5a3.5 3.5 0 0 1 5 5l-5 5a3.5 3.5 0 0 1-5 0ZM4.5 17.5l-1.5 1.5M19.5 4.5 21 3',
+    brod: 'M4 12a8 5.5 0 0 1 16 0v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5ZM8.5 11v3M12 10v4M15.5 11v3',
+    till: 'M8 3h8v3H8zM6.5 6h11v13a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V6ZM9 12h6M9 15h6',
+    snow: 'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',
+    shelf: 'M3 4h18v16H3zM3 10h18M3 15h18',
+    dairy: 'M9 2h6v4l2 3v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3V2ZM7 13h10',
+    meat: 'M14 4a6 6 0 0 1 4 10l-6 6a3 3 0 0 1-4-4l1-1a6 6 0 0 1 5-11ZM6 17l-2 2',
+    coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 7v2M12 17v-2',
+    users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6', leaf: 'M5 20c0-9 6-15 15-15 0 9-6 15-15 15ZM5 20l8-8',
+    talk: 'M4 5h16v11H9l-5 4V5ZM8 10h8M8 13h5', check: 'M4 12.5 9.5 18 20 6.5', rain: 'M7 15a5 5 0 1 1 1.5-9.8A6 6 0 0 1 19 9a4 4 0 0 1-1 7.9M8 19l-1 2M12 19l-1 2M16 19l-1 2'
+  };
+
+  dims() { return this.state.size === 1024 ? { w: 1024, h: 600 } : { w: 1280, h: 720 }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.002) this.setState({ fit: Math.max(0.1, f) }); }
+  componentDidMount() { this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); setTimeout(() => this.fitStage(), 300); window.__d16 = this; }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { if (this.fitSize !== this.state.size) { this.fitSize = this.state.size; this.fitStage(); } }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.setState({ fit: 1 }); }
+  shot(screen, size, lang, extra) { return new Promise((res) => this.setState({ screen, size: size || 1280, lang: lang || 'sv', ...(extra || {}) }, () => setTimeout(() => res(true), 80))); }
+  S(k, v) { const e = (window.D16_STR || {})[k]; let s = e ? e[this.state.lang] : k; if (v && typeof s === 'string') Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+  kr(n) { const s = Math.abs(n).toLocaleString('sv-SE').replace(/\s/g, ' '); return (n < 0 ? '−' : n > 0 ? '+' : '') + s; }
+  num(n) { return this.state.lang === 'sv' ? String(n).replace('.', ',') : String(n); }
+
+  renderVals() {
+    const st = this.state, S = (k, v) => this.S(k, v), { w, h } = this.dims(), sc = st.screen, IC = this.IC, B = this.BAL, sv = st.lang === 'sv';
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' }, opt = (sel, label, pick) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick });
+    const v = { wrapRef: this.wrapRef, stageRef: this.stageRef, openRef: this.openRef, boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit, screenLabel: S('scr.' + sc),
+      bgFilter: sc === 'prep' ? 'brightness(.62) saturate(.8)' : sc === 'kyl' ? 'blur(6px) brightness(.3)' : sc === 'offer' ? 'blur(4px) brightness(.38)' : 'blur(5px) brightness(.4)',
+      shade: sc === 'prep' ? 'linear-gradient(90deg, rgba(18,11,8,.55) 0%, rgba(18,11,8,.15) 70%)' : 'transparent',
+      ui: { kicker: S('ui.kicker'), title: S('ui.title') } };
+    ['prep', 'kyl', 'offer', 'bokslut', 'historik'].forEach((k) => { v['is' + k[0].toUpperCase() + k.slice(1)] = sc === k; });
+    v.s = {}; Object.keys(window.D16_STR || {}).forEach((k) => { v.s[k.split('.').join('_')] = S(k); });
+    v.dayLine = S('day.thu') + ' · ' + S('week', { w: st.week }) + ' · ' + S('morning');
+    const STATE = {
+      fresh: { bd: '#7fae6a', chipBg: '#e4f0de', chipFg: '#2f6a37', t: S('state.fresh') },
+      tomorrow: { bd: '#d39a3a', chipBg: '#f8ead0', chipFg: '#8a5a14', t: S('state.tomorrow') },
+      tonight: { bd: '#9e3b2c', chipBg: '#9e3b2c', chipFg: '#fbf4e6', t: S('state.tonight') }
+    };
+
+    // ---- 1 Förbered kvällen ----
+    const calm = st.stock === 'calm';
+    const pr = (key, count, line, tonight, last) => ({ icon: IC[key], name: S('v.' + key), count: count.split(' ')[0], unit: count.split(' ').slice(1).join(' '), line, mark: tonight, noMark: !tonight, lineFg: tonight ? '#9e3b2c' : '#4a3a2c', lineW: tonight ? 800 : 600, bb: last ? 'none' : '1px solid rgba(185,138,60,.3)' });
+    v.prep = {
+      enough: S('prep.enough', { n: 46 }), first: S('prep.first', { v: S('v.brod') }),
+      nudge: !calm, nudgeAnim: calm ? 'none' : 'd16Nudge 1.8s ease-in-out infinite',
+      rows: calm
+        ? [pr('korv', '54 ' + S('u.st'), S('prep.line.tomorrow', { n: 20 }), false), pr('brod', '46 ' + S('u.st'), S('prep.line.tomorrow', { n: 46 }), false), pr('till', '60 ' + S('u.port'), S('prep.line.week'), false, true)]
+        : [pr('korv', '54 ' + S('u.st'), S('prep.line.tonight', { n: 8 }), true), pr('brod', '46 ' + S('u.st'), S('prep.line.tonight', { n: 18 }), true), pr('till', '60 ' + S('u.port'), S('prep.line.week'), false, true)],
+      ctx: [['menu', 'prep.menu.v'], ['bets', 'prep.bets.v'], ['place', 'prep.place.v']].map(([k, val], i) => ({ k: S('prep.' + k), v: S(val), bt: i ? '1px dashed rgba(185,138,60,.4)' : 'none' }))
+    };
+
+    // ---- 2 Kylen och torrförrådet ----
+    const lot = (n, unit, day, keep, state, short) => ({ n: String(n), unit, bought: S('kyl.bought', { d: S('d.' + day) }), keeps: keep === 1 ? S('kyl.keeps1') : S('kyl.keeps', { n: keep }), state: STATE[state].t, bd: STATE[state].bd, chipBg: STATE[state].chipBg, chipFg: STATE[state].chipFg, short: !!short });
+    const stS = S('u.st'), stP = S('u.port');
+    const shelf = (key, total, lots) => ({ icon: IC[key], name: S('v.' + key), total, open: true, locked: false, big: B.pack[key][0], small: B.pack[key][1], lots, fg: '#2a1c13', sub: '#6b5443' });
+    const lockedShelf = (key) => ({ icon: IC[key], name: S('kyl.' + key), total: '', open: false, locked: true, lots: [], fg: '#6b5f52', sub: '#6b5f52', big: 0, small: 0 });
+    v.kyl = { againOn: st.week > 1, againOff: st.week === 1,
+      cabs: [
+        { title: S('kyl.fridge'), icon: IC.snow, flex: 1.18, frame: '#cfd3cf', inside: 'linear-gradient(180deg, #f1f4f1 0%, #e2e8e5 100%)', plank: '#9aa3a3', headFg: '#2a1c13',
+          shelves: [shelf('korv', '74 ' + stS, [lot(20, stS, 'thu', 1, 'tonight', true), lot(8, stS, 'mon', B.keeps.korv, 'tonight'), lot(20, stS, 'tue', B.keeps.korv, 'tomorrow'), lot(26, stS, 'thu', B.keeps.korv, 'fresh')]), lockedShelf('dairy'), lockedShelf('meat')] },
+        { title: S('kyl.dry'), icon: IC.shelf, flex: 1, frame: '#7a4c27', inside: 'linear-gradient(180deg, #f3e6cb 0%, #e9d6b2 100%)', plank: '#a8713f', headFg: '#fbf4e6',
+          shelves: [shelf('brod', '46 ' + stS, [lot(18, stS, 'wed', B.keeps.brod, 'tonight'), lot(28, stS, 'thu', B.keeps.brod, 'tomorrow')]), shelf('till', '60 ' + stP, [lot(60, stP, 'mon', B.keeps.till, 'fresh')])] }
+      ],
+      legend: [
+        { t: S('state.fresh'), bg: '#e4f0de', fg: '#2f6a37', bd: '0' }, { t: S('state.tomorrow'), bg: '#f8ead0', fg: '#8a5a14', bd: '0' }, { t: S('state.tonight'), bg: '#9e3b2c', fg: '#fbf4e6', bd: '0' },
+        { t: '⏱ ' + S('short'), bg: '#2c1e15', fg: '#f0cd82', bd: '1px solid #d7a24c' }] };
+
+    // ---- 3 Erbjudandet ----
+    const total = st.amount * B.offerPrice, pct = Math.round((1 - B.offerPrice / B.offerOrdinary) * 100);
+    v.of = { price: S('of.price.v', { p: B.offerPrice }), ord: S('of.price.ord', { p: B.offerOrdinary }), off: S('of.off', { n: pct }), buy: S('of.buy', { t: total.toLocaleString('sv-SE') }),
+      amounts: [20, 40].map((n) => ({ label: n + ' ' + S('u.st'), sel: st.amount === n ? 'true' : 'false', bg: st.amount === n ? '#2c1e15' : 'transparent', fg: st.amount === n ? '#f0cd82' : '#2a1c13', pick: () => this.setState({ amount: n }) })),
+      sides: [
+        { head: S('of.sold'), col: '#3e6a3a', lines: [{ t: S('of.sold.1', { d: B.offerOrdinary - B.offerPrice }) }, { t: S('of.sold.2') }] },
+        { head: S('of.waste'), col: '#9e3b2c', lines: [{ t: S('of.waste.1', { f: this.num(B.fee.toFixed(2)) }) }, { t: S('of.waste.2') }] }] };
+
+    // ---- 4 Bokslutet ----
+    const sold = st.outcome === 'sold';
+    const R = (k, val, o) => ({ k, v: val, fg: '#2a1c13', ks: '1.5cqh', kw: 600, vs: '2cqh', bt: 'none', bg: 'transparent', barShow: false, barW: '0', barCol: '#b98a3c', subShow: false, sub: '', ...(o || {}) });
+    const neg = { fg: '#9e3b2c' }, pos = { fg: '#2f7a3f' }, NEW = { bg: '#fff1c9' };
+    const E = sold ? { inc: 4370, tips: 310, goods: -1400, fee: 0, permit: -250, wage: -520 } : { inc: 1900, tips: 90, goods: -1400, fee: -140, permit: -250, wage: -520 };
+    const res = E.inc + E.tips + E.goods + E.fee + E.permit + E.wage, kok = Math.round(-E.goods / E.inc * 100);
+    const FORM = { veta: '#2f4b6e', gora: '#7a4e1a', bedoma: '#4f6b45' };
+    v.bs = { date: S('bs.date', { day: S('day.thu'), w: st.week }),
+      cause: S(sold ? 'bs.cause.sold' : 'bs.cause.waste'), causeSub: S(sold ? 'bs.cause.sold.sub' : 'bs.cause.waste.sub'),
+      causeBg: sold ? 'linear-gradient(90deg, #3e5a37, #2c4128)' : 'linear-gradient(90deg, #7a2a22, #5b2226)', causeIcon: sold ? IC.check : IC.rain, causeKickFg: sold ? '#cfe8c4' : '#ffcdbf',
+      cols: [
+        { title: S('bs.eko'), icon: IC.coin, rows: [R(S('bs.income'), this.kr(E.inc).replace('+', '') + ' kr'), R(S('bs.tips'), this.kr(E.tips).replace('+', '') + ' kr'), R(S('bs.goods'), this.kr(E.goods) + ' kr', neg),
+          ...(sold ? [] : [R(S('bs.fee'), this.kr(E.fee) + ' kr', { ...neg, ...NEW })]), R(S('bs.permit'), this.kr(E.permit) + ' kr', neg), R(S('bs.wage'), this.kr(E.wage) + ' kr', neg),
+          R(S('bs.result'), this.kr(res) + ' kr', { fg: res < 0 ? '#9e3b2c' : '#2f7a3f', kw: 800, vs: '2.5cqh', bt: '2px solid rgba(138,98,36,.35)' }),
+          R(S('bs.kitchen'), kok + ' %', { kw: 800, ...NEW, barShow: true, barW: Math.min(kok, 100) + '%', barCol: '#8a6224', subShow: true, sub: S('bs.kitchen.sub') })] },
+        { title: S('bs.gaster'), icon: IC.users, rows: sold ? [R(S('bs.served'), '46'), R(S('bs.without'), '6', neg), R(S('bs.happy'), '82 %', { barShow: true, barW: '82%', barCol: '#7fae6a' }), R(S('bs.regulars'), '5')]
+          : [R(S('bs.served'), '20'), R(S('bs.without'), '0'), R(S('bs.happy'), '76 %', { barShow: true, barW: '76%', barCol: '#7fae6a' }), R(S('bs.regulars'), '3')] },
+        { title: S('bs.hall'), icon: IC.leaf, rows: [
+          R(S('bs.h.eko'), sold ? '▲' : '▼', { ...(sold ? pos : neg), barShow: true, barW: sold ? '70%' : '30%', barCol: '#c58a2e', subShow: true, sub: S(sold ? 'bs.h.eko.sold' : 'bs.h.eko.waste') }),
+          R(S('bs.h.soc'), '▬', { fg: '#8a7a64', barShow: true, barW: sold ? '60%' : '55%', barCol: '#2f4b6e', subShow: true, sub: S('bs.h.soc.line') }),
+          R(S('bs.h.ekol'), (sold ? '+' : '−') + this.num(sold ? B.eco.sold : B.eco.waste), { ...(sold ? pos : neg), ...NEW, barShow: true, barW: sold ? '84%' : '48%', barCol: '#4f6b45', subShow: true, sub: S(sold ? 'bs.h.ekol.sold' : 'bs.h.ekol.waste') })] },
+        { title: S('bs.sit'), icon: IC.talk, rows: [R(S('bs.sit.line', sold ? { a: 4, b: 5 } : { a: 1, b: 3 }), '', { kw: 800 }),
+          ...['veta', 'gora', 'bedoma'].map((f, i) => { const sc2 = sold ? [[2, 2], [1, 2], [1, 1]][i] : [[1, 1], [0, 1], [0, 1]][i]; return R(S('f.' + f) + ' · ' + S('f.' + f + '.gr'), sc2[0] + '/' + sc2[1], { barShow: true, barW: (sc2[0] / sc2[1] * 100) + '%', barCol: FORM[f] }); }),
+          R(S('bs.credits'), sold ? '+1,0' : '+0,2', { ...pos, kw: 800, bt: '2px solid rgba(138,98,36,.35)' })] }
+      ] };
+    const EV = sold ? [[90, '19.30', S('bs.ev.rush'), '#c58a2e', '↑'], [170, '20.50', S('bs.ev.kd'), '#2f7a3f', '✓'], [275, '22.35', S('bs.ev.last'), '#8a6224', '•']]
+      : [[40, '18.40', S('bs.ev.rain'), '#2f4b6e', '☂'], [225, '21.45', S('bs.ev.left'), '#c06a1e', '!'], [300, '23.00', S('bs.ev.close'), '#9e3b2c', '✕']];
+    v.bs.events = EV.map(([m, t, label, bg, mark]) => { const end = m >= 200; return { x: (m / 300 * 100).toFixed(1) + '%', tx: end ? (m >= 295 ? '-100%' : '-60%') : '-2cqh', al: end ? (m >= 295 ? 'flex-end' : 'center') : 'flex-start', t, label, bg, mark }; });
+    v.kd = sold ? { bg: '#e4f0de', col: '#2f6a37', line: S('kd.sold', { a: 20, b: 20, e: this.num(B.eco.sold) }), sub: S('kd.sold.sub') }
+      : { bg: '#f6e0da', col: '#9e3b2c', line: S('kd.waste', { n: 8, f: Math.round(8 * B.fee), e: this.num(B.eco.waste) }), sub: S('kd.waste.sub') };
+
+    // ---- 5 Historiken ----
+    const D = [ // dag, gäster, resultat, trivsel, köksprocent, svinn, kort datum [typ, antal], klarade, situationer, not
+      ['mon', 40, 1850, 7.2, 34, 2, null, 3, 4, ''], ['tue', 44, 2120, 7.3, 31, 0, ['sold', 20], 3, 4, ''], ['wed', 39, 1640, 7.0, 36, 3, null, 2, 3, ''],
+      ['thu', 46, 2510, 7.4, 32, 0, ['sold', 20], 4, 5, ''], ['fri', 52, 2960, 7.1, 33, 1, null, 3, 4, ''], ['sat', 20, -320, 6.6, 74, 8, ['waste', 8], 1, 3, sv ? 'regn' : 'rain']];
+    const DN = { mon: ['mån', 'Mon', 'Måndag', 'Monday'], tue: ['tis', 'Tue', 'Tisdag', 'Tuesday'], wed: ['ons', 'Wed', 'Onsdag', 'Wednesday'], thu: ['tor', 'Thu', 'Torsdag', 'Thursday'], fri: ['fre', 'Fri', 'Fredag', 'Friday'], sat: ['lör', 'Sat', 'Lördag', 'Saturday'] };
+    const area = st.area, val = (d) => ({ eko: d[2], soc: d[3], kok: d[4], ekol: d[5], sit: d[7] / d[8] })[area];
+    const fmt = (d) => ({ eko: this.kr(d[2]).replace('+', ''), soc: this.num(d[3]), kok: d[4] + ' %', ekol: String(d[5]), sit: d[7] + '/' + d[8] })[area];
+    const vals = D.map(val), mx = Math.max(...vals, 0), mn = Math.min(...vals, 0), top = area === 'soc' ? 10 : area === 'sit' ? 1 : area === 'kok' ? 100 : mx * 1.08, bot = mn < 0 ? mn * 1.25 : 0, rng = top - bot;
+    const padT = 9, padB = 4, Y = (f) => (padT + f * (100 - padT - padB)).toFixed(1) + '%';
+    const [ia, ib] = st.cmp;
+    const kdText = (d) => (d[6] ? S(d[6][0] === 'sold' ? 'hi.kd.sold' : 'hi.kd.waste', { n: d[6][1] }) : S('hi.kd.none'));
+    v.hi = { unit: S('hi.unit.' + area), zero: Y(top / rng),
+      tabs: ['eko', 'soc', 'kok', 'ekol', 'sit'].map((k) => ({ label: S('hi.area.' + k), bg: area === k ? '#2c1e15' : 'transparent', fg: area === k ? '#f0cd82' : '#2a1c13', pick: () => this.setState({ area: k }) })),
+      bars: D.map((d, i) => { const x = vals[i], f0 = (top - Math.max(x, 0)) / rng, f1 = (top - Math.min(x, 0)) / rng, sel = i === ia ? 'A' : i === ib ? 'B' : '';
+        const col = area === 'eko' ? (x < 0 ? '#9e3b2c' : '#c58a2e') : area === 'soc' ? '#2f4b6e' : area === 'kok' ? '#8a6224' : area === 'ekol' ? (x > 5 ? '#9e3b2c' : '#4f6b45') : '#6f5a74';
+        return { day: DN[d[0]][sv ? 0 : 1], note: d[9] || ' ', v: fmt(d), aria: DN[d[0]][sv ? 2 : 3] + ' · ' + fmt(d), top: Y(f0), h: ((f1 - f0) * (100 - padT - padB)).toFixed(1) + '%', labTop: 'calc(' + Y(x < 0 ? f1 : f0) + (x < 0 ? ' + 0.6cqh)' : ' - 2.8cqh)'), col,
+          kdShow: !!d[6], kdHide: !d[6], kd: d[6] ? kdText(d) : '', kdFg: d[6] && d[6][0] === 'waste' ? '#ffb4a6' : '#f0cd82',
+          ring: sel ? '0 0 0 0.35cqh ' + (sel === 'A' ? '#2f4b6e' : '#9e3b2c') : 'none', colBg: sel ? (sel === 'A' ? 'rgba(47,75,110,.08)' : 'rgba(158,59,44,.08)') : 'transparent',
+          tagShow: !!sel, tag: sel, tagBg: sel === 'A' ? '#2f4b6e' : '#9e3b2c', pick: () => { const c = st.cmp; if (c.includes(i)) return; this.setState({ cmp: [c[1], i] }); } }; }) };
+    const a = D[ia], b = D[ib], lbl = (d) => DN[d[0]][sv ? 2 : 3];
+    v.hi.aName = lbl(a); v.hi.bName = lbl(b);
+    const cmpB = (x, y, hi) => (x === y ? '' : (hi ? x > y : x < y) ? 'a' : 'b');
+    const row = (k, av, bv, better, keys) => ({ k: S('hi.r.' + k), a: av, b: bv, aFg: better === 'a' ? '#2f7a3f' : better === 'b' ? '#9e3b2c' : '#2a1c13', bFg: better === 'b' ? '#2f7a3f' : better === 'a' ? '#9e3b2c' : '#2a1c13', bg: keys.includes(area) ? '#fff1c9' : 'transparent' });
+    const kdScore = (d) => (d[6] ? (d[6][0] === 'sold' ? 1 : -1) : 0);
+    v.hi.cmp = [
+      row('result', this.kr(a[2]).replace('+', '') + ' kr', this.kr(b[2]).replace('+', '') + ' kr', cmpB(a[2], b[2], true), ['eko']), row('guests', String(a[1]), String(b[1]), cmpB(a[1], b[1], true), ['eko']),
+      row('kok', a[4] + ' %', b[4] + ' %', cmpB(a[4], b[4], false), ['kok', 'eko']), row('kd', kdText(a), kdText(b), cmpB(kdScore(a), kdScore(b), true), ['kok', 'ekol']),
+      row('waste', a[5] + ' port.', b[5] + ' port.', cmpB(a[5], b[5], false), ['ekol']), row('sit', a[7] + '/' + a[8], b[7] + '/' + b[8], cmpB(a[7] / a[8], b[7] / b[8], true), ['sit'])];
+    const NOTES = {
+      thu: sv ? ['Partiet med kort datum gick åt före 21.00. Veckans lägsta köksprocent.', 'Bröd för 46 portioner – sex gäster blev utan.'] : ['The short-dated batch was gone before 21.00. Lowest kitchen percentage of the week.', 'Bread for 46 portions – six guests went without.'],
+      sat: sv ? ['Stamgästerna kom trots regnet.', 'Partiet med kort datum köptes trots regnprognosen. 8 korv slängdes, och köksprocenten blev 74 %.'] : ['The regulars came despite the rain.', 'The short-dated batch was bought despite the forecast. 8 sausages were thrown away, and the kitchen percentage was 74 %.'],
+      fri: sv ? ['Veckans bästa resultat.', 'En portion svinn.'] : ["The week's best result.", 'One portion wasted.'],
+      wed: sv ? ['Jämn kväll.', 'Tre bröd blev över.'] : ['An even evening.', 'Three bread rolls left over.'],
+      tue: sv ? ['Första partiet med kort datum. Allt såldes.', 'Lång kö i rusningen.'] : ['The first short-dated batch. All of it sold.', 'A long queue in the rush.'],
+      mon: sv ? ['Lugn start på veckan.', 'Två portioner svinn.'] : ['A calm start to the week.', 'Two portions wasted.'] };
+    v.hi.notes = [[a, '#2f4b6e', 'A'], [b, '#9e3b2c', 'B']].map(([d, col, tag]) => ({ who: tag + ' · ' + lbl(d), col, good: NOTES[d[0]][0], bad: NOTES[d[0]][1] }));
+
+    // ---- Panelen ----
+    v.groups = [
+      { label: S('ui.screen'), opts: ['prep', 'kyl', 'offer', 'bokslut', 'historik'].map((k) => opt(sc === k, S('scr.' + k), () => this.setState({ screen: k }))) },
+      ...(sc === 'prep' ? [{ label: S('ui.stock'), opts: ['tonight', 'calm'].map((k) => opt(st.stock === k, S('ui.stock.' + k), () => this.setState({ stock: k }))) }] : []),
+      ...(sc === 'kyl' ? [{ label: S('ui.week'), opts: [1, 2].map((k) => opt(st.week === k, S('ui.week.' + k), () => this.setState({ week: k }))) }] : []),
+      ...(sc === 'bokslut' ? [{ label: S('ui.outcome'), opts: ['sold', 'waste'].map((k) => opt(st.outcome === k, S('ui.out.' + k), () => this.setState({ outcome: k }))) }] : []),
+      ...(sc === 'historik' ? [{ label: S('ui.area'), opts: ['eko', 'soc', 'kok', 'ekol', 'sit'].map((k) => opt(st.area === k, S('hi.area.' + k), () => this.setState({ area: k }))) }] : []),
+      { label: S('ui.size'), opts: [opt(st.size === 1280, '1280 × 720', () => this.setState({ size: 1280 })), opt(st.size === 1024, '1024 × 600', () => this.setState({ size: 1024 })), opt(sv, 'SV', () => this.setState({ lang: 'sv' })), opt(!sv, 'EN', () => this.setState({ lang: 'en' }))] }
+    ];
+    return v;
+  }
+}
+</script>
+</body>
+</html>

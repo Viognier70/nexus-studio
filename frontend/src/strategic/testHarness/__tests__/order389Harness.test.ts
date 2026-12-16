@@ -227,7 +227,10 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
   const wasteGoodsSek = result.lastTruckWaste?.dayNumber === dayNumber ? result.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
   const variableSek = transfer?.variableSek ?? 0;
   const revenueSek = transfer?.revenueSek ?? 0;
-  const kitchenP = revenueSek > 0 ? (variableSek + wasteGoodsSek + wasteFeeSek) / revenueSek : 0;
+  // ORDER 390 D16 §3 — köksprocenten räknas på FÖRBRUKADE varor (servedCostSek),
+  // inte kvällens inköp (variableSek). Fall tillbaka på variableSek om fält saknas.
+  const consumedSek = result.day.truckInventory?.servedCostSek ?? variableSek;
+  const kitchenP = revenueSek > 0 ? (consumedSek + wasteGoodsSek + wasteFeeSek) / revenueSek : 0;
   const ev: EveningResult = {
     seed,
     dayNumber,

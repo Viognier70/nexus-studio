@@ -2356,7 +2356,14 @@ export const TABLE = {
         sv: (n: number) => `${n} situationer gick inte i mål.`,
         en: (n: number) => `${n} situations did not reach their mark.`
       },
-      reputationFell: { sv: 'Ryktet föll i kväll.', en: 'Reputation fell tonight.' }
+      reputationFell: { sv: 'Ryktet föll i kväll.', en: 'Reputation fell tonight.' },
+      // ORDER 390 beslut efter D16 §11 (Anders 2026-12-16) — nya nycklar för
+      // kvällens största orsak när inköpet stämde eller när vädret gav över.
+      purchaseMatched: { sv: 'Inköpet stämde – inget svinn.', en: 'The purchase matched — no waste.' },
+      weatherLeftOver: {
+        sv: (n: number, left: number) => `Regnet — ${n} gäster och ${left} korv över.`,
+        en: (n: number, left: number) => `The rain — ${n} guests and ${left} sausages left.`
+      }
     },
     numberWords: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv', 'tretton', 'fjorton', 'femton', 'sexton', 'sjutton', 'arton', 'nitton', 'tjugo'],

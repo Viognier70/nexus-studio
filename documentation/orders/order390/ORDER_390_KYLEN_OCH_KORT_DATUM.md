@@ -3,7 +3,8 @@
 Från: Anders (Vision Owner), 16 december 2026.
 
 **Underlag:**
-- `BRIEF_DESIGN_D16_KYLEN_OCH_KORT_DATUM.md` (formen; Code bygger i D14c:s stil tills D16 kommer);
+- Designs leverans `nexus-leverans-2026-12-16-d16-kylen-och-korta-datum` (formen, strängarna och kontrollbilderna). Packa upp den i `documentation/leveranser/`;
+- `BRIEF_DESIGN_D16_KYLEN_OCH_KORT_DATUM.md`;
 - ORDER 389 punkt 1b (varje livsmedel har sin hållbarhet, svinnet kostar miljöavgift, köksprocent och ekologiska poäng);
 - D14b (förberedelsen).
 
@@ -16,10 +17,53 @@ Från: Anders (Vision Owner), 16 december 2026.
 
 ---
 
+## Beslut efter D16 (Anders, 16 december)
+
+Designs LEVERANSNOT har 15 flaggor. Besluten:
+
+1. **Hållbarheten** räknas i kvällar efter inköpskvällen.
+   - **Bröd:** inköpskvällen + 1 (köpt onsdag, går ut efter torsdagens service).
+   - **Korv:** inköpskvällen + 3.
+   - **Tillbehör:** inköpskvällen + 7.
+   - **Kort datum:** går ut samma kväll som det köps.
+
+   Samma rättelse står i ORDER 389 punkt 1b. *(D16 flagga 1)*
+2. **Det som går ut först säljs först.** Bland partier som går ut samma kväll säljs det äldsta först. Det ersätter "äldst först" i 390A. *(flagga 3)*
+3. **Köksprocenten** = (förbrukade varor + svinn + miljöavgift) / intäkt, inte kvällens inköp.
+   - Målet är `TRUCK_WASTE.kitchenPercentTarget` 0,35. Det syns som en linje i historiken.
+   - Staplar och raden i bokslutet blir orange när köksprocenten ligger över målet.
+
+   *(flagga 8)*
+4. **Uppmaningen *Titta i kylen*** tänds bara när minst ett av följande gäller:
+   - något går ut i kväll och lagret av den varan är större än det som väntas säljas;
+   - ett parti med kort datum har köpts;
+   - en händelse har skett.
+
+   *(flagga 5)*
+5. **Händelser som rör varorna,** tre stycken. Var och en är en kort situation med ett val, på samma sätt som situationerna i kvällen. Texterna skrivs i rapporten som förslag, och Anders godkänner dem innan de används.
+   - **Strömavbrott i kylen:** spelaren mäter temperaturen och väljer mellan att slänga, sälja i kväll eller kontrollera med leverantören. Det är Veta och Bedöma.
+   - **Leveransen har fel datum:** spelaren upptäcker det bara om hon tittar i kylen.
+   - **Mögel på ett brödparti:** hela partiet slängs.
+
+   *(flagga 5)*
+6. **Leverantören** får ett påhittat namn, aldrig ett riktigt företag. Förslaget skrivs i rapporten. *(flagga 14)*
+7. **Fyll på** finns både på raderna i sammanfattningen (storpack och småpack direkt) och vid hyllorna i kylen. *(flagga 4)*
+8. **Erbjudandet** kommer före förberedelsen, så att *Räcker till* redan räknar med partiet. *(flagga 15)*
+9. **Mejeri och kött** visas låsta i kylen med *Öppnas när menyn får en rätt som behöver det* (A1) och öppnas från vinbaren. *(flagga 10)*
+10. ***Fyll på som i går*** köper gårdagens inköp och syns från dag 8. *(flagga 11)*
+11. **Kvällens största orsak** får två nya nycklar i `biggestCause`: *Inköpet stämde – inget svinn* och *Regnet – N gäster och korv över*. *(flagga 12)*
+12. **Siffrorna i D16** (9 och 15 kr per korv, miljöavgiften 140 kr, ekologiskt +0,1 och −0,2, storleken på packen) är exempel.
+    - Miljöavgiften räknas enligt ORDER 389 punkt 1b.
+    - De ekologiska poängen räknas enligt 389 punkt 1b och 390C.
+    - Priserna och packen tas ur `balance.ts`.
+
+    *(flaggorna 6, 7 och 9)*
+13. **Lagret per vara** finns redan sedan 389 punkt 1b (commit 0a6a4b9c). *(flagga 2)*
+
 ## 390A. Partier med datum
 
 1. **Lagret består av partier:** vara, antal, inköpskväll, kvällar kvar och om partiet är köpt med kort datum.
-2. **Spelet använder alltid äldst först** (först in, först ut). Det är aldrig spelarens uppgift att plocka rätt.
+2. **Spelet använder alltid det som går ut först**, och bland partier som går ut samma kväll det äldsta (beslut 2 ovan). Det är aldrig spelarens uppgift att plocka rätt.
 3. **Ett parti som passerar sin hållbarhet** blir svinn vid stängning, med miljöavgift och ekologiska poäng enligt 389 punkt 1b.
 
 ## 390B. Sammanfattningen och vyn

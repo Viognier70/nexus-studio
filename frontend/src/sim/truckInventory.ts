@@ -57,6 +57,11 @@ export interface TruckInventory {
   startPortions: number;
   /** Portioner som gick åt under kvällen (räknas upp när gäster betalar). */
   servedTonight: number;
+  /** ORDER 390 beslut efter D16 §3 — varukostnaden för de portioner som faktiskt
+   *  serverats (summan av per-livsmedel-kostnader från de lots som dragits).
+   *  Köksprocenten räknas på detta + svinn + miljöavgift mot intäkt, inte
+   *  kvällens inköp. */
+  servedCostSek?: number;
 }
 
 export function emptyTruckInventory(): TruckInventory {
@@ -164,6 +169,8 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
   const extrasPortions = sumItem(inv, 'extras') / TRUCK_INVENTORY.extrasPerPortion;
   if (korv <= 0 || bread <= 0 || extrasPortions < 1) return { inv, taken: false };
 
+  // Räkna upp kostnaden för det som dragits (ORDER 390 D16 §3 köksprocent).
+  let consumedDelta = 0;
   function drawOne(lots: TruckPortionLot[], item: TruckItem, amount: number): TruckPortionLot[] {
     const out = lots.map((l) => ({ ...l }));
     let remaining = amount;
@@ -172,6 +179,7 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
       const take = Math.min(l.portions, remaining);
       l.portions -= take;
       remaining -= take;
+      consumedDelta += take * l.perPortionSek;
       if (remaining <= 1e-9) break;
     }
     // Filtrera bort nära-noll flyttalsrester.
@@ -180,12 +188,20 @@ export function takeOneTruckPortion(inv: TruckInventory): { inv: TruckInventory;
   let lots = drawOne(inv.lots, 'korv', 1);
   lots = drawOne(lots, 'bread', 1);
   lots = drawOne(lots, 'extras', TRUCK_INVENTORY.extrasPerPortion);
-  return { inv: { ...inv, lots, servedTonight: inv.servedTonight + 1 }, taken: true };
+  return {
+    inv: {
+      ...inv,
+      lots,
+      servedTonight: inv.servedTonight + 1,
+      servedCostSek: (inv.servedCostSek ?? 0) + consumedDelta
+    },
+    taken: true
+  };
 }
 
 /** Sätter startPortions och nollställer servedTonight (när servicen öppnar). */
 export function recordTruckStockAtOpen(inv: TruckInventory): TruckInventory {
-  return { ...inv, startPortions: totalTruckPortions(inv), servedTonight: 0 };
+  return { ...inv, startPortions: totalTruckPortions(inv), servedTonight: 0, servedCostSek: 0 };
 }
 
 export interface TruckWasteSettlement {
@@ -248,10 +264,12 @@ export function settleTruckWaste(inv: TruckInventory, day: number): { inv: Truck
   return { inv: { lots: kept, startPortions: 0, servedTonight: 0 }, waste };
 }
 
-/** ORDER 389F k4 §1b — köksprocenten: (varukost + svinn + miljöavgift) / intäkt. */
-export function kitchenPercent(variableSek: number, wasteFeeSek: number, wasteGoodsSek: number, revenueSek: number): number {
+/** ORDER 389F k4 §1b + ORDER 390 D16 §3 — köksprocenten räknas på FÖRBRUKADE
+ *  varor (inte kvällens inköp): (consumed + svinn + miljöavgift) / intäkt.
+ *  Riktvärdet är TRUCK_WASTE.kitchenPercentTarget (0,35). */
+export function kitchenPercent(consumedSek: number, wasteFeeSek: number, wasteGoodsSek: number, revenueSek: number): number {
   if (revenueSek <= 0) return 0;
-  return (variableSek + wasteFeeSek + wasteGoodsSek) / revenueSek;
+  return (consumedSek + wasteFeeSek + wasteGoodsSek) / revenueSek;
 }
 
 // ORDER 390A/B (Anders 2026-12-16) — sammanfattningen av lagret per vara.
