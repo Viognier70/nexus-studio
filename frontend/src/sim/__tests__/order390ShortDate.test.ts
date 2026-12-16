@@ -10,13 +10,15 @@ import { SHORT_DATE } from '../balance';
 import { clockMinutes } from '../clock';
 
 describe('ORDER 390C — erbjudandet med kort datum', () => {
-  it('addTruckLot med shortDate=true sätter shelf 1 på alla livsmedel och discount på priset', () => {
+  it('addTruckLot med shortDate=true tvingar shelf 0 (går ut samma kväll) och ger discount på priset', () => {
+    // ORDER 389 §1b RÄTTELSE + beslut efter D16: kort datum shelf = 0, så
+    // lastEvening = day + 0 = day. Partiet går ut samma kväll som det köps.
     const inv = addTruckLot(emptyTruckInventory(), 'small', 3, { shortDate: true, discount: 0.4 });
     const bread = inv.lots.find((l) => l.item === 'bread');
     const korv = inv.lots.find((l) => l.item === 'korv');
     const extras = inv.lots.find((l) => l.item === 'extras');
     expect(bread?.lastEvening).toBe(3);
-    expect(korv?.lastEvening).toBe(3); // shortDate → shelf 1 trots korv's egen shelf 3
+    expect(korv?.lastEvening).toBe(3);
     expect(extras?.lastEvening).toBe(3);
     expect(korv?.shortDate).toBe(true);
     // Priset ska vara 60 % av ordinarie (1 − 0,4 rabatt).

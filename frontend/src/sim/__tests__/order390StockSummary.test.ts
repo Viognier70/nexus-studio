@@ -15,15 +15,21 @@ describe('ORDER 390A/B — truckStockSummary', () => {
     expect(s.hasShortDate).toBe(false);
   });
 
-  it('ett småpack ger 5 portioner och begränsas av bröd (shelf 1)', () => {
+  it('ett småpack ger 5 portioner; på inköpsdagen går inget ut, men dag efter går brödet', () => {
+    // ORDER 389 §1b RÄTTELSE — bröd shelf 1 = säljs inköpsdagen + 1 kväll till.
+    // lastEvening = day + 1 = 2 för en köp dag 1.
     const inv = addTruckLot(emptyTruckInventory(), 'small', 1);
     const s = truckStockSummary(inv, 1);
     expect(s.korv.total).toBe(5);
     expect(s.bread.total).toBe(5);
     expect(s.portionCap).toBe(5);
-    // Brödet går ut i kväll (shelf 1).
-    expect(s.bread.expiringTonight).toBe(5);
-    expect(s.expiringPortionsTonight).toBe(5);
+    // Dag 1: inget bröd går ut i kväll (brödet håller till och med dag 2).
+    expect(s.bread.expiringTonight).toBe(0);
+    expect(s.expiringPortionsTonight).toBe(0);
+    // Dag 2: brödet går ut.
+    const s2 = truckStockSummary(inv, 2);
+    expect(s2.bread.expiringTonight).toBe(5);
+    expect(s2.expiringPortionsTonight).toBe(5);
   });
 
   it('kort-datum-lot flaggas via hasShortDate', () => {
@@ -34,25 +40,22 @@ describe('ORDER 390A/B — truckStockSummary', () => {
     expect(s.bread.shortDate).toBe(5);
   });
 
-  it('storpack efter småpack: portionCap = summan, limitingItem = brödet', () => {
+  it('storpack efter småpack: portionCap = summan, begränsande livsmedel är bröd eller korv', () => {
     let inv = addTruckLot(emptyTruckInventory(), 'small', 1);
     inv = addTruckLot(inv, 'large', 1);
     const small = truckPackDetails('small').portions;
     const large = truckPackDetails('large').portions;
     const s = truckStockSummary(inv, 1);
     expect(s.portionCap).toBe(small + large);
-    // Alla livsmedel går ut dag 1 (bröd shelf 1); limiting är bröd eller korv (samma antal).
     expect(['bread', 'korv']).toContain(s.limitingItem);
   });
 
-  it('nästa dag: bröd från dag 1 är borta (shelf 1), korv står kvar', () => {
-    // Simulera dag 1-inköp, titta på läget dag 2.
+  it('nästa dag: bröd från dag 1 är nu det som går ut i kväll (shelf 1), korv står kvar', () => {
+    // Bröd lastEvening = 1 + 1 = 2. På dag 2 går det ut.
     const inv = addTruckLot(emptyTruckInventory(), 'small', 1);
     const s = truckStockSummary(inv, 2);
-    // På dag 2: brödet (lastEvening 1) har gått ut — summary räknar fortfarande det
-    // (settleTruckWaste har inte kört), men expiringTonight ska inte dubbelräkna.
-    expect(s.bread.expiringTonight).toBe(0); // inget nytt går ut i KVÄLL (dag 2); allt gick ut dag 1
-    // Korven (shelf 3 → lastEvening 3) står kvar.
+    expect(s.bread.expiringTonight).toBe(5);
+    // Korven (shelf 3 → lastEvening 4) står kvar.
     expect(s.korv.total).toBe(5);
     expect(s.korv.expiringTonight).toBe(0);
   });

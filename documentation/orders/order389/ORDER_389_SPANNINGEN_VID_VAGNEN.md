@@ -183,7 +183,7 @@ Beslut, i den här ordningen:
      - I bokslutet: *Ekologiskt: −0,2 (12 portioner slängda)*.
    - **Varje livsmedel har sin egen hållbarhet.** Lagret delas upp i korv, bröd och tillbehör (senap och ketchup) i stället för en enda sort, portioner.
      - En portion kräver en korv och ett bröd. Tillbehören räcker till ett antal portioner.
-     - Hållbarheten (`TRUCK_INVENTORY.shelfEvenings`, startvärden som Anders kan ändra): bröd 1 kväll, korv 3 kvällar, tillbehör 7 kvällar. Inköpskvällen räknas med.
+     - Hållbarheten (`TRUCK_INVENTORY.shelfEveningsByItem`, startvärden som Anders kan ändra): räknas i kvällar *efter* inköpskvällen (rättelse 16 december, meddelande "brödet i 389"). Bröd 1 (köpt onsdag säljs onsdag OCH torsdag, går ut efter torsdagens service: lastEvening = day + 1); korv 3; tillbehör 7. Kort datum: 0 (går ut samma kväll som det köps).
      - Det som passerar sin hållbarhet blir svinn med miljöavgift. Det som håller får användas nästa kväll, äldst först.
      - Lagret i tidsraden (D14c) visar portioner, alltså det som tar slut först. Förberedelsen (D14b) visar varje livsmedel med dess hållbarhet, som i briefen: *Korv: 46 · Bröd: 52 · Senap: räcker till 80*.
      - Storpack och småpack gäller per livsmedel, med priserna i `balance.ts`.
