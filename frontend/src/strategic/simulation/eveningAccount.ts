@@ -38,6 +38,7 @@ const pickParagraph: typeof pickParagraphEn = (i) => (getLanguage() === 'sv' ? p
 import { ACTIVITY_CATALOGUE, activityName } from './activities';
 import { effectiveMenuRows, menuRowsBillFactor } from '../../sim/menuRows';
 import { strings } from '../../content/strings';
+import { totalTruckPortions } from '../../sim/truckInventory';
 
 // "Good night" thresholds. Net revenue = (current revenue − snapshot).
 // Rep "held or grew" = current reputation ≥ snapshot − 0.02 (allowing
@@ -226,11 +227,31 @@ export function biggestCause(state: SimulationState): string | null {
     return `${tc.outAt(soldOutAt, walked)} ${tc.onePackMore}`;
   }
   if (isFoodtruck && truckInv && truckInv.lots.length > 0) {
-    const leftAtClose = truckInv.lots.reduce((a, l) => a + l.portions, 0);
+    // ORDER 389F k4 §1b + 390 D16 — använd totalTruckPortions (min över korv/
+    // bröd/tillbehör), inte summan av alla lots som efter ingrediens-splittet
+    // dubbelräknar de tre livsmedlen.
+    const leftAtClose = totalTruckPortions(truckInv);
     if (leftAtClose > 0 && leftAtClose <= 5) {
       // Luckan stänger vid serviceEndHour (23.00).
       const closeHhmm = `${23}.00`;
       return tc.almost(leftAtClose, closeHhmm);
+    }
+  }
+  // ORDER 390 beslut efter D16 §11 — två nya orsaker för foodtrucken.
+  if (isFoodtruck && !soldOutAt && walked === 0) {
+    // Inget svinn + ingen gick utan: inköpet stämde.
+    const wastedPortions = state.lastTruckWaste?.dayNumber === state.day.dayNumber
+      ? state.lastTruckWaste.wastedPortions ?? 0
+      : 0;
+    const korvLeft = truckInv?.lots
+      .filter((l) => l.item === 'korv')
+      .reduce((a, l) => a + l.portions, 0) ?? 0;
+    if (wastedPortions === 0 && korvLeft === 0) return w.purchaseMatched;
+    // Vädret ogynnsamt (regn) + korv över: "Regnet — N gäster och L korv över".
+    const precip = state.day.weather?.precipitation;
+    if ((precip === 'rain' || precip === 'snow') && korvLeft >= 5) {
+      const served = state.day.seatedTonight ?? 0;
+      return w.weatherLeftOver(served, Math.round(korvLeft));
     }
   }
   if (stockOut > 0 && walked > 0) return w.ranOut(walked);
