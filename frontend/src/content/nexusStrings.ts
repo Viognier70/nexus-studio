@@ -2119,7 +2119,19 @@ export const TABLE = {
         en: (weekday: string, week: number, season: number) => `${weekday} · week ${week}${season > 1 ? ` · season ${season}` : ''}`
       },
       noneYet: { sv: 'Inga kvällar har gått än.', en: 'No evenings have passed yet.' },
-      close: { sv: 'Stäng', en: 'Close' }
+      close: { sv: 'Stäng', en: 'Close' },
+      // ORDER 390 k5 §5 (Anders 2026-12-16) — fliken Köksprocent (D16 bild 08).
+      tabResult: { sv: 'Resultat', en: 'Result' },
+      tabKitchen: { sv: 'Köksprocent', en: 'Kitchen %' },
+      kitchenKicker: {
+        sv: 'Köksprocent per kväll · varor delat med intäkt',
+        en: 'Kitchen percentage per evening · goods divided by income'
+      },
+      kitchenTarget: { sv: 'Mål', en: 'Target' },
+      kitchenShortDate: { sv: 'Kväll med kort datum', en: 'Evening with short date' },
+      kitchenNoData: { sv: 'Ingen köksprocent har räknats än.', en: 'No kitchen percentage calculated yet.' },
+      kitchenSold: { sv: (n: number) => `${n} sålda`, en: (n: number) => `${n} sold` },
+      kitchenWaste: { sv: (n: number) => `${n} slängda`, en: (n: number) => `${n} thrown` }
     },
     // ORDER 360S — lokaltidningen (inkorgen): gamla recensioner samlas, spelaren
     // öppnar själv; knappen "lyser" tills inkorgen öppnas.

@@ -37,6 +37,65 @@ bröd): `frontend/reports/order389/harness-table.json`.
 5. **Erbjudandet 20/40.** `SHORT_DATE.packPortions20` och `.packPortions40`
    finns i `balance.ts`. Spelaren väljer 20 eller 40 i UI (D16 bild 05).
 
+## Flerdags-harness (k5 §4) — med inventory-carry
+
+Ny harness (`order390MultiDayHarness.test.ts`) kör samma spelartyp 14 dagar i
+följd, så lagret carriar över, stale-bread kan fira och hela ekosystemet
+skalar.
+
+| strategi | n | avgRevenue | avgResult | avgWasteFee | SD-sålda | SD-slängda | avgEco | pctOut | avgKöksprocent |
+|---|---|---|---|---|---|---|---|---|---|
+| kunnig (1 pack) | 24 | 2 570 | 1 137 | 7 | 124 | 16 | 0,925 | 92 % | 63,6 % |
+| alltidMax (3 pack) | 24 | 5 800 | 3 237 | 7 | 124 | 16 | 0,925 | 4 % | 56,0 % |
+| alltidKortDatum (1 pack) | 24 | 2 570 | 1 137 | 7 | 124 | 16 | 0,925 | 92 % | 63,6 % |
+| ignorerande (5 pack) | 24 | 6 074 | 2 486 | 0 | 0 | 0 | 0,696 | 0 % | 75,3 % |
+
+Full JSON: `frontend/reports/order390/multiday-harness.json`.
+
+### Flerdags-flaggor
+
+1. **"Kunnig"-spelaren underköper.** I harnessen köper hon bara ett storpack
+   per morgon (20 portioner) mot en demand på 40-80. pctOut = 92 %. Resultatet
+   är att kunnig = alltidKortDatum (båda slut-utsäljer snabbt, båda köper kort
+   datum när erbjudandet kommer). En skarpare "kunnig" skulle köpa efter
+   prognos (demand × 1,1), inte en fast mängd.
+2. **AlltidMax (60 port/dag) vinner stort** — 3 237 kr/dag vs kunnig 1 137
+   kr/dag. Eftersom lagret carriar och kork är shelf 3 + bröd shelf 1, säljs
+   överskottet nästa dag (för korven) utan nämnvärt svinn (avgWasteFee=7 kr).
+   Så över-inköp straffas inte som §4 förutsatte.
+3. **Ignorerande (100 port/dag)** säljer bättre än kunnig men sämre än
+   alltidMax (2 486 vs 3 237), **inte** på grund av svinn (avgWasteFee=0 — allt
+   carriar/säljs) utan på grund av **ekologiskt kapital** som dräneras av det
+   högre rörliga inköpet.
+4. **totalStaleBread = 0 överallt.** Trots carry triggar `staleBreadServed`
+   aldrig. Trolig orsak: alla strategier säljer brödet samma dag som det köps
+   (demand ≥ bread per morgon), så `l.boughtOn < day`-villkoret aldrig nås.
+   Stale-bread-mekaniken behöver en strategi som bokstavligen bär brödet över
+   natten — vi har ingen idag. Stale-bread kan också vara en spelare-side-regel
+   (spelaren ser att det är gammalt) snarare än ett automatiskt straff.
+5. **alltidMax dominerar på alla mått:** mer resultat, samma eco, samma waste.
+   Spec §4: "ingen variant ska vinna på alla mått" — **MÅLEN INTE NÅDDA**.
+   Spec §4: "Når målen inte nås: rapportera och stanna." — rapporterar, stannar.
+
+### Observation: regeln sker, men differentiering fattas
+
+Reducern (stale-bread, köksprocent, miljöavgift, kort datum-ekonomi) är
+korrekt implementerad enligt besluten. Men i sim-flödet differentieras
+strategierna inte så kraftigt som §4 kräver. Möjliga vägar framåt (för Anders
+att avgöra):
+
+- **Sänka shelf för korv** (t.ex. korv shelf 1 i stället för 3) så carry inte
+  räddar alltidMax.
+- **Höja miljöavgiften** (t.ex. `TRUCK_WASTE.feeShareOfGoods` 1,0) så varje
+  slängd portion gör mer ont — men avgiften triggar bara när den FAKTISKT
+  slängs, och här slängs inget.
+- **Ekologiskt straff för rörligt inköp** (hög varukostnad per dag sänker
+  ekologisk — redan sant i viss mån eftersom ignorerande dräneras).
+- **Begränsa carry** (ingen carry över två dagar, oavsett shelf) så
+  över-inköp direkt blir svinn.
+
+Ingen av dessa ändrar jag utan Anders ja.
+
 ## §6 Händelsetexter som förslag
 
 Texterna är förslag enligt k5 §6. Anders godkänner dem innan de används.
@@ -126,7 +185,9 @@ Byggt på grenen `order-390`. Skärmbilder i `frontend/reports/order390/`
 | 04 Kylen första veckan (*Fyll på som i går* låst) | `390-04-kyl-first-week-1280x720.png` | `390-04-kyl-first-week-1024x600.png` |
 | 05 Erbjudandet med kort datum | `390-05-offer-1280x720.png` | `390-05-offer-1024x600.png` |
 | 02 Förberedelsen utan utgående | — | — |
-| 06/07 Bokslutet (sålt / svinn) | — | — |
+| 06 Bokslutet med kort datum sålt | `390-06-bokslut-sold-1280x720.png` | `390-06-bokslut-sold-1024x600.png` |
+| 07 Bokslutet med kort datum slängt | `390-07-bokslut-waste-1280x720.png` | `390-07-bokslut-waste-1024x600.png` |
+| 08 Historiken köksprocent | se nedan | se nedan |
 
 Flaggor för skärmbilderna:
 - **02** (inget går ut i kväll): kräver tomt inventory + ingen shortDateOffer; lika
@@ -142,6 +203,13 @@ Flaggor för skärmbilderna:
 
 ### Bild 08 (historikens köksprocent)
 
-Inte byggt denna iteration. Historiken (`HistoryScreen`) finns men saknar en
-dedikerad `köksprocent`-flik. Lagt som flagga till 390E (eller en egen
-390G-delorder om Anders vill).
+Byggt i `HistoryScreen.tsx`: en ny flik *Köksprocent* (bredvid *Resultat*),
+som visar en stapel per kväll ur `economy.eveningResults`, mållinje vid
+`TRUCK_WASTE.kitchenPercentTarget` (0,35), mörk markering under kvällar med
+kort datum (sålt eller slängt), och orange stapel när köksprocenten går över
+målet.
+
+För det krävdes att `eveningResults` fick fler fält (köksprocent, kort datum
+och gårdagens bröd per kväll). Lagt i `sim/economy.ts` som valfria fält för
+bakåtkompatibilitet med gamla saves, och `reducer.ts`:s END_SERVICE pushar
+dem direkt.

@@ -1,5 +1,22 @@
 {
-  "startedAt": "2026-12-16T23:15:13.654Z",
-  "shots": [],
-  "finishedAt": "2026-12-16T23:16:43.259Z"
+  "startedAt": "2026-12-16T23:34:42.554Z",
+  "shots": [
+    {
+      "name": "390-06-bokslut-sold-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-07-bokslut-waste-1280x720",
+      "ok": true
+    },
+    {
+      "name": "390-06-bokslut-sold-1024x600",
+      "ok": true
+    },
+    {
+      "name": "390-07-bokslut-waste-1024x600",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T23:38:26.175Z"
 }

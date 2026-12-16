@@ -2230,6 +2230,9 @@ export type SimAction =
   // ORDER 389F k2.7 dev-only — sätt truckInventory till ett exakt antal
   // portioner för skärmbilder av "nästan räcker"-läget.
   | { type: 'DEV_SET_TRUCK_PORTIONS'; portions: number }
+  // ORDER 390 k5 §5 dev-only — ersätt hela state (för skärmbilder av
+  // bokslutet utan att behöva köra en full service).
+  | { type: 'DEV_SET_STATE'; state: SimulationState }
   // ORDER 048 §5 — answer to the professional question currently
   // held in state.scenario.pendingQuestion. `index` picks one of
   // the pending options; the reducer looks up correctness against

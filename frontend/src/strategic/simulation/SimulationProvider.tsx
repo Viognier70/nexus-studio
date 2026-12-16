@@ -214,6 +214,9 @@ export function SimulationProvider({ children, seed = DEFAULT_SEED, startIntrodu
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __nxSimDispatch?: unknown }).__nxSimDispatch = dispatch;
     (window as unknown as { __nxSimState?: unknown }).__nxSimState = state;
+    // ORDER 390 k5 §5 — dev-only state replace så Playwright-skriptet kan
+    // injicera bokslutet direkt (utan att behöva köra en hel service).
+    (window as unknown as { __nxSetSim?: unknown }).__nxSetSim = (next: SimulationState) => dispatch({ type: 'DEV_SET_STATE', state: next });
   }
 
   useEffect(() => {

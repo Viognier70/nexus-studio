@@ -865,6 +865,9 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         : { ...inv, lots: [{ portions, boughtOn: state.day.dayNumber, lastEvening: state.day.dayNumber + 1, perPortionSek: 10 }] };
       return { ...state, day: { ...state.day, truckInventory: newInv } };
     }
+    case 'DEV_SET_STATE':
+      // ORDER 390 k5 §5 dev-only — ersätt hela state (för skärmbilder).
+      return action.state;
     case 'DEV_SEED_EXAM_RESULT': {
       // ORDER 387 dev-only — seed bestExamCorrect OCH en bronsmedalj i stensota,
       // så introductionStep(s) returnerar 'bank' och LadderOfferCard öppnar
@@ -2962,7 +2965,27 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       if (offerAtClose(next)) next.fika = next.fika ? { ...next.fika, tonight: null } : next.fika;
       else planFika(next);
       next.day = { ...next.day, transfer: eveningTransfer(next), eveningStep: next.lastWaste && next.lastWaste.dayNumber === next.day.dayNumber && next.lastWaste.fractions ? 'waste' : 'transfer' };
-      next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), { dayNumber: day.dayNumber, resultSek: next.day.transfer!.resultSek }].slice(-EVENING_ECONOMY.forecastEvenings) };
+      // ORDER 390 k5 §5 (Anders 2026-12-16) — eveningResults har nu fler fält:
+      // köksprocent, kort datum, svinn, gårdagens bröd — så historiken kan
+      // visa köksprocent per kväll och markera kvällar med kort datum (D16 bild 08).
+      {
+        const tr = next.day.transfer!;
+        const consumed = next.day.truckInventory?.servedCostSek ?? tr.variableSek;
+        const wasteGoods = next.lastTruckWaste?.dayNumber === day.dayNumber ? next.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
+        const kp = tr.revenueSek > 0 ? (consumed + wasteGoods + tr.wasteFeeSek) / tr.revenueSek : 0;
+        const record = {
+          dayNumber: day.dayNumber,
+          resultSek: tr.resultSek,
+          revenueSek: tr.revenueSek,
+          wasteFeeSek: tr.wasteFeeSek,
+          kitchenPercent: kp,
+          shortDatePurchasedPortions: next.day.shortDatePurchasedPortions ?? 0,
+          shortDateSoldPortions: next.day.shortDateSoldPortions ?? 0,
+          shortDateWastedPortions: next.day.shortDateWastedPortions ?? 0,
+          staleBreadServed: next.day.staleBreadServed ?? 0
+        };
+        next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), record].slice(-EVENING_ECONOMY.forecastEvenings) };
+      }
       // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
       // "samma dag förra veckan"-raden i förberedelsen. seatedTonight = servade,
       // walkedCount = gäster som blev utan. demanded = served + walked.

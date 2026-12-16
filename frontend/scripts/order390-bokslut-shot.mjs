@@ -12,7 +12,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const FRONTEND = resolve(HERE, '..');
 const OUT = resolve(FRONTEND, 'reports/order390');
 mkdirSync(OUT, { recursive: true });
-const URL_BASE = `http://localhost:${process.env.PORT ?? '5174'}`;
+const URL_BASE = `http://localhost:${process.env.PORT ?? '5173'}`;
 
 const { chromium } = await import('playwright');
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -69,10 +69,12 @@ async function openAndInject(page, sold /* bool */) {
     };
     const next = {
       ...s,
-      economy: { ...s.economy, businessClass: 'foodtruck' },
+      economy: { ...s.economy, businessClass: 'foodtruck', foodtruckCuisine: 'svensk-grill' },
       day: {
         ...s.day,
         period: 'evening',
+        eveningStep: 'transfer',
+        eveningEndRequested: false,
         transfer,
         shortDatePurchasedPortions: 20,
         shortDateSoldPortions: sold ? 20 : 12,

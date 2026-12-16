@@ -240,7 +240,20 @@ export interface EconomyState {
   weekEvenings?: EveningRecord[];
   // ORDER 290 — kvällarnas resultat över veckorna, till prognosen
   // (strategic/simulation/eveningEconomy.ts forecastWeeks).
-  eveningResults?: { dayNumber: number; resultSek: number }[];
+  // ORDER 390 k5 §5 (Anders 2026-12-16) — utökad med köksprocent, kort datum
+  // och gårdagens bröd så historiken (D16 bild 08) kan visa dem per kväll.
+  // Alla nya fält är valfria för bakåtkompatibilitet med gamla saves.
+  eveningResults?: {
+    dayNumber: number;
+    resultSek: number;
+    revenueSek?: number;
+    wasteFeeSek?: number;
+    kitchenPercent?: number;
+    shortDatePurchasedPortions?: number;
+    shortDateSoldPortions?: number;
+    shortDateWastedPortions?: number;
+    staleBreadServed?: number;
+  }[];
   // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
   // "samma dag förra veckan"-raden i förberedelsen. Ersätter prognosen
   // (BESLUT_SPELET_VARNAR_INTE): spelet visar fakta, inte en uppskattning.
