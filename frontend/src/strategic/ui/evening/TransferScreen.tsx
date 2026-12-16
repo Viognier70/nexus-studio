@@ -27,7 +27,8 @@ import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { forecastWeeks } from '../../simulation/eveningEconomy';
 import { weeklyTargetSek } from '../../../sim/economy';
 import { formatClock } from '../../../sim/incidents';
-import { CLOCK, INCIDENTS, SITTING } from '../../../sim/balance';
+import { CLOCK, INCIDENTS, SITTING, TRUCK_WASTE, SHORT_DATE } from '../../../sim/balance';
+import { kitchenPercent, truckPackDetails } from '../../../sim/truckInventory';
 import { play } from '../sound/sound';
 import '../service/service.css';
 
@@ -113,6 +114,69 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
               <span className="nx-num nx-settle-sek">{formatSek(Math.abs(r.sek))}</span>
             </div>
           ))}
+          {/* ORDER 390 k5 §5 (Anders 2026-12-16) — bokslutets kort-datum-rad.
+              Fakta i samma ton. Ljusgul bakgrund via data-testid i D16 bild 06/07. */}
+          {sim.economy.businessClass === 'foodtruck' && (sim.day.shortDatePurchasedPortions ?? 0) > 0 && (() => {
+            const purchased = sim.day.shortDatePurchasedPortions ?? 0;
+            const sold = sim.day.shortDateSoldPortions ?? 0;
+            const waste = sim.day.shortDateWastedPortions ?? 0;
+            const price = truckPackDetails('large').perPortionSek * (1 - SHORT_DATE.discount);
+            const ecoDelta = sold * SHORT_DATE.rescuedEcoPerPortion;
+            const feeSek = Math.round(waste * truckPackDetails('large').perPortionSek * TRUCK_WASTE.feeShareOfGoods);
+            const b = strings.d16.bokslut;
+            return (
+              <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-shortdate" data-sold={sold} data-waste={waste}
+                style={{ background: '#fff5c9', padding: '6px 8px', borderRadius: '4px' }}
+              >
+                <span className="nx-settle-sign" />
+                <span>
+                  <strong>{b.shortDate}</strong>{' '}
+                  {waste > 0
+                    ? <span className="nx-small">{b.shortDateWaste(waste, formatSek(feeSek), ecoDelta.toFixed(2))}</span>
+                    : <span className="nx-small">{b.shortDateSold(sold, purchased, ecoDelta.toFixed(2))}</span>
+                  }
+                  <span className="nx-small" style={{ display: 'block', opacity: 0.75 }}>
+                    {waste > 0
+                      ? b.shortDateWasteSub(sold, waste, Math.round(price).toString())
+                      : b.shortDateSoldSub(Math.round(price).toString())}
+                  </span>
+                </span>
+                <span />
+              </div>
+            );
+          })()}
+          {/* ORDER 390 k5 §5 — gårdagens bröd, antal portioner serverade. */}
+          {sim.economy.businessClass === 'foodtruck' && (sim.day.staleBreadServed ?? 0) > 0 && (
+            <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-stale-bread" data-value={sim.day.staleBreadServed}>
+              <span className="nx-settle-sign" />
+              <span><span className="nx-small">{strings.d16.bokslut.stale(sim.day.staleBreadServed ?? 0)}</span></span>
+              <span />
+            </div>
+          )}
+          {/* ORDER 390 k5 §5 — köksprocent, varor delat med intäkt, mot målet. */}
+          {sim.economy.businessClass === 'foodtruck' && tr.revenueSek > 0 && (() => {
+            const consumed = sim.day.truckInventory?.servedCostSek ?? 0;
+            const wasteGoods = sim.lastTruckWaste && sim.lastTruckWaste.dayNumber === sim.day.dayNumber ? (sim.lastTruckWaste.wastedGoodsSek ?? 0) : 0;
+            const kp = kitchenPercent(consumed, tr.wasteFeeSek, wasteGoods, tr.revenueSek);
+            const over = kp > TRUCK_WASTE.kitchenPercentTarget;
+            const b = strings.d16.bokslut;
+            return (
+              <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-kitchen" data-over={over} data-value={kp}
+                style={over ? { color: '#c86a2a' } : undefined}
+              >
+                <span className="nx-settle-sign" />
+                <span>
+                  <strong>{b.kitchen}</strong>{' '}
+                  <span className="nx-num">{pct(kp)}</span>
+                  <span className="nx-small" style={{ marginLeft: '6px' }}>{b.kitchenSub}</span>
+                  <span className="nx-settle-ratio" style={{ display: 'block', marginTop: '4px' }}>
+                    <span style={{ width: `${Math.min(100, kp * 100 * (1 / 0.6))}%`, background: over ? '#d7761f' : undefined }} />
+                  </span>
+                </span>
+                <span className="nx-small">{over ? b.kitchenOver : b.kitchenUnder}</span>
+              </div>
+            );
+          })()}
           <div className="nx-settle-result" data-pop data-tone={loss ? 'lost' : 'won'}>
             <span><strong className="nx-heading">{tt(lang, 'settle.result')}</strong><span className="nx-small">{tt(lang, 'settle.result.sub')}</span></span>
             <span className="nx-num nx-settle-result-sek" data-testid="transfer-result" data-value={tr.resultSek}>{signed(tr.resultSek)}</span>

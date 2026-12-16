@@ -50,6 +50,7 @@ import { NxIcon, ACTIVITY_ICON, PAVILION_ICON } from '../ui/screens/icons';
 import { useMentor } from '../ui/screens/mentor';
 import { TruckSpotPicker } from '../business/TruckSpotPicker';
 import { TruckInventoryPrep } from '../business/TruckInventoryPrep';
+import { ShortDateOfferCard } from '../ui/foodtruck/ShortDateOfferCard';
 import { PremisesMove } from '../business/PremisesMove';
 import '../ui/screens/screens.css';
 import { useOpenGuard } from '../ui/OpenGuard';
@@ -358,6 +359,8 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
                   )}
                   {/* ORDER 360R — storpack/småpack för luckan, med lagret i dag. */}
                   <TruckInventoryPrep />
+                  {/* ORDER 390C + k5 §5 — kort-datum-erbjudandet från Hyttängens Chark. */}
+                  <ShortDateOfferCard />
                 </div>
               ) : <MorningMenuPanel />}
               {/* ORDER 341 C — flytta krogen till en annan lokal (samma lokalval som vid övertagandet). */}

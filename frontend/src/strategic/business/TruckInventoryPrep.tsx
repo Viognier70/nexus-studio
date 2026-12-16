@@ -6,10 +6,11 @@ import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import { creditLineSek } from '../../sim/economy';
-import { truckPackDetails, totalTruckPortions, TRUCK_SHELF_EVENINGS } from '../../sim/truckInventory';
+import { truckPackDetails, totalTruckPortions, truckStockSummary } from '../../sim/truckInventory';
 import { shake } from '../ui/juice/juice';
 import { flyTo, targetElement } from '../ui/juice/fx';
 import { useState } from 'react';
+import { KylForradPanel } from '../ui/foodtruck/KylForradPanel';
 
 const FORMAT_SEK = (n: number) => Math.round(n).toLocaleString(numberLocale());
 const kr = (n: number) => strings.service.meters.sek(FORMAT_SEK(n));
@@ -18,13 +19,17 @@ export function TruckInventoryPrep() {
   const sim = useSimState();
   const dispatch = useSimDispatch();
   const [notice, setNotice] = useState<string | null>(null);
+  const [kylOpen, setKylOpen] = useState(false);
   if (sim.economy.businessClass !== 'foodtruck') return null;
   if (sim.day.period !== 'morning') return null;
   const inv = sim.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
   const total = totalTruckPortions(inv);
   const day = sim.day.dayNumber;
-  const fresh = inv.lots.filter((l) => l.lastEvening >= day + TRUCK_SHELF_EVENINGS - 1).reduce((a, l) => a + l.portions, 0);
-  const stale = total - fresh;
+  // ORDER 390A/B k5 §5 — använd truckStockSummary för "går ut i kväll"
+  // (lastEvening === day), inte TRUCK_SHELF_EVENINGS-heuristik.
+  const summary = truckStockSummary(inv, day);
+  const stale = summary.expiringPortionsTonight;
+  const fresh = total - stale;
 
   const buy = (pack: 'small' | 'large', btn: HTMLElement) => {
     const { costSek } = truckPackDetails(pack);
@@ -69,6 +74,19 @@ export function TruckInventoryPrep() {
         </button>
       </div>
       {notice && <p className="nx-small" data-testid="truck-buy-notice" style={{ color: 'var(--nx-accent)' }}>{notice}</p>}
+      {/* ORDER 390A/B k5 §5 — knappen för kylen och förrådet (krävs aldrig). */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '4px' }}>
+        <button
+          type="button"
+          className="nx-btn nx-btn-quiet"
+          data-testid="truck-open-kyl"
+          onClick={() => setKylOpen(true)}
+        >
+          {strings.d16.prep.open}
+        </button>
+        <span className="nx-small" style={{ opacity: 0.7 }}>{strings.d16.prep.never}</span>
+      </div>
+      {kylOpen && <KylForradPanel onClose={() => setKylOpen(false)} />}
     </div>
   );
 }

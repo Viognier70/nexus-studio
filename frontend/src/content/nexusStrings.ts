@@ -1380,6 +1380,151 @@ export const TABLE = {
       pitchTonight: { sv: 'I kväll', en: 'Tonight' }
     }
   },
+  // ORDER 390 (Anders 2026-12-16) — kylen, torrförrådet och korta datum.
+  // Designs D16 (nexus-leverans-2026-12-16-d16-kylen-och-korta-datum).
+  // BESLUT_SPELET_VARNAR_INTE: fakta i samma ton för alla varor.
+  d16: {
+    screens: {
+      prep: { sv: 'Förbered kvällen', en: 'Prepare the evening' },
+      kyl: { sv: 'Kylen och förrådet', en: 'Fridge and store' },
+      offer: { sv: 'Erbjudandet', en: 'The offer' },
+      bokslut: { sv: 'Bokslutet', en: 'The accounts' },
+      historik: { sv: 'Historiken', en: 'History' }
+    },
+    items: {
+      korv: { sv: 'Korv', en: 'Sausages' },
+      brod: { sv: 'Bröd', en: 'Bread' },
+      till: { sv: 'Tillbehör', en: 'Sides' }
+    },
+    state: {
+      fresh: { sv: 'Färskt', en: 'Fresh' },
+      tomorrow: { sv: 'Går ut i morgon', en: 'Expires tomorrow' },
+      tonight: { sv: 'Går ut i kväll', en: 'Expires tonight' },
+      shortDate: { sv: 'Kort datum', en: 'Short date' }
+    },
+    prep: {
+      heading: { sv: 'Lagret', en: 'Stock' },
+      enough: { sv: (n: number) => `Räcker till ${n} portioner`, en: (n: number) => `Enough for ${n} portions` },
+      first: { sv: (v: string) => `${v} tar slut först`, en: (v: string) => `${v} run out first` },
+      line: {
+        tonight: { sv: (n: number) => `${n} går ut i kväll`, en: (n: number) => `${n} expire tonight` },
+        tomorrow: { sv: (n: number) => `${n} går ut i morgon`, en: (n: number) => `${n} expire tomorrow` },
+        week: { sv: 'håller veckan ut', en: 'keeps all week' },
+        fresh: { sv: 'allt är färskt', en: 'all fresh' }
+      },
+      refill: { sv: 'Fyll på', en: 'Restock' },
+      open: { sv: 'Öppna kylen och förrådet', en: 'Open the fridge and the store' },
+      never: {
+        sv: 'Behövs inte för att öppna. Spelet tar alltid det som går ut först.',
+        en: 'Not needed to open. The game always uses what expires first.'
+      }
+    },
+    kyl: {
+      kicker: { sv: 'Kylen och torrförrådet', en: 'The fridge and the dry store' },
+      back: { sv: 'Tillbaka till förberedelsen', en: 'Back to preparation' },
+      again: { sv: 'Fyll på som i går', en: 'Restock as yesterday' },
+      againSub: {
+        sv: (korv: number, brod: number) => `korv ${korv} · bröd ${brod}`,
+        en: (korv: number, brod: number) => `sausages ${korv} · bread ${brod}`
+      },
+      againLocked: { sv: 'Visas efter första veckan', en: 'Appears after the first week' },
+      fridge: { sv: 'Kylen', en: 'The fridge' },
+      dry: { sv: 'Torrförrådet', en: 'The dry store' },
+      front: { sv: 'Längst fram · säljs först', en: 'At the front · sold first' },
+      bought: { sv: (d: string) => `köpt ${d}`, en: (d: string) => `bought ${d}` },
+      keeps: { sv: (n: number) => `håller ${n} kvällar`, en: (n: number) => `keeps ${n} evenings` },
+      keeps1: { sv: 'håller 1 kväll', en: 'keeps 1 evening' },
+      big: { sv: 'Storpack', en: 'Large pack' },
+      small: { sv: 'Småpack', en: 'Small pack' },
+      dairy: { sv: 'Mejeri', en: 'Dairy' },
+      meat: { sv: 'Kött', en: 'Meat' },
+      locked: {
+        sv: 'Öppnas när menyn får en rätt som behöver det',
+        en: 'Opens when the menu gets a dish that needs it'
+      },
+      rule: {
+        sv: 'Spelet tar alltid det som går ut först. Det som står längst fram säljs först.',
+        en: 'The game always uses what expires first. What stands at the front is sold first.'
+      },
+      empty: { sv: 'Tomt', en: 'Empty' }
+    },
+    offer: {
+      kicker: { sv: 'Erbjudande från leverantören', en: 'Offer from the supplier' },
+      supplier: { sv: 'Hyttängens Chark', en: 'Hyttängens Chark' },
+      when: {
+        sv: (day: string) => `${day} morgon · gäller till 12.00`,
+        en: (day: string) => `${day} morning · valid until 12.00`
+      },
+      title: { sv: 'Grillkorv med kort datum', en: 'Grilled sausages, short date' },
+      amount: { sv: 'Mängd', en: 'Quantity' },
+      amountN: { sv: (n: number) => `${n} st`, en: (n: number) => `${n} pcs` },
+      price: { sv: 'Pris', en: 'Price' },
+      priceV: {
+        sv: (p: string) => `${p} kr/st`,
+        en: (p: string) => `SEK ${p} each`
+      },
+      priceOrd: {
+        sv: (p: string) => `ordinarie ${p} kr/st`,
+        en: (p: string) => `normally SEK ${p} each`
+      },
+      off: {
+        sv: (n: number) => `${n} % rabatt`,
+        en: (n: number) => `${n} % off`
+      },
+      keeps: { sv: 'Håller', en: 'Keeps' },
+      keepsV: { sv: '1 kväll', en: '1 evening' },
+      keepsSub: { sv: 'går ut i kväll', en: 'expires tonight' },
+      sold: { sv: 'Om partiet säljs', en: 'If the batch sells' },
+      soldMargin: {
+        sv: (d: string) => `Högre marginal · ${d} kr mer per portion`,
+        en: (d: string) => `Higher margin · SEK ${d} more per portion`
+      },
+      soldEco: { sv: 'Räddad mat · ekologiskt +', en: 'Food saved · ecological +' },
+      waste: { sv: 'Om det blir över', en: 'If some is left' },
+      wasteFee: {
+        sv: (f: string) => `Svinn · miljöavgift ${f} kr per portion`,
+        en: (f: string) => `Waste · environmental fee SEK ${f} per portion`
+      },
+      wasteEco: { sv: 'Ekologiskt −', en: 'Ecological −' },
+      skip: { sv: 'Avstå', en: 'Decline' },
+      buy: {
+        sv: (t: string) => `Köp partiet · ${t} kr`,
+        en: (t: string) => `Buy the batch · SEK ${t}`
+      },
+      stays: {
+        sv: 'Erbjudandet står kvar tills du har valt.',
+        en: 'The offer stays until you choose.'
+      }
+    },
+    bokslut: {
+      shortDate: { sv: 'Kort datum', en: 'Short date' },
+      shortDateSold: {
+        sv: (a: number, b: number, e: string) => `${a} av ${b} sålda · räddad mat · ekologiskt +${e}`,
+        en: (a: number, b: number, e: string) => `${a} of ${b} sold · food saved · ecological +${e}`
+      },
+      shortDateSoldSub: {
+        sv: (p: string) => `Köpt i morse för ${p} kr/st. Gick åt före 21.00.`,
+        en: (p: string) => `Bought this morning at SEK ${p} each. Gone before 21.00.`
+      },
+      shortDateWaste: {
+        sv: (n: number, f: string, e: string) => `${n} slängda · miljöavgift ${f} kr · ekologiskt −${e}`,
+        en: (n: number, f: string, e: string) => `${n} thrown away · environmental fee SEK ${f} · ecological −${e}`
+      },
+      shortDateWasteSub: {
+        sv: (sold: number, waste: number, p: string) => `Köpt i morse för ${p} kr/st. ${sold} såldes, ${waste} gick ut vid stängning.`,
+        en: (sold: number, waste: number, p: string) => `Bought this morning at SEK ${p} each. ${sold} sold, ${waste} expired at closing.`
+      },
+      kitchen: { sv: 'Köksprocent', en: 'Kitchen percentage' },
+      kitchenSub: { sv: 'varor delat med intäkt', en: 'goods divided by income' },
+      kitchenOver: { sv: 'över målet', en: 'above target' },
+      kitchenUnder: { sv: 'under målet', en: 'under target' },
+      fee: { sv: 'Miljöavgift · svinn', en: 'Environmental fee · waste' },
+      stale: {
+        sv: (n: number) => `${n} portioner med gårdagens bröd`,
+        en: (n: number) => `${n} portions with yesterday's bread`
+      }
+    }
+  },
   day: {
     // ORDER 043 v3 §2 — day-period player-facing text. Cycle-1 scope:
     // morning + afternoon are the two picker phases; lunch/dinner/
