@@ -20,6 +20,7 @@ import { DinVag } from './DinVag';
 import { ladderStep } from '../../sim/ladder';
 import { PremisesTakeSteps, useVinbarTake } from '../business/PremisesTakeSteps';
 import { t as tt } from '../../content/nexusStrings';
+import { MedaljOverlay } from '../business/MedaljOverlay';
 
 export function LadderOfferCard({ hidden }: { hidden?: boolean }) {
   const sim = useSimState();
@@ -31,6 +32,25 @@ export function LadderOfferCard({ hidden }: { hidden?: boolean }) {
   const vin = useVinbarTake();
   const offer = sim.day.period === 'morning' ? currentOffer(sim) : null;
   if (!offer || hidden || reviewPending) return null;
+  // ORDER 387 — D14b medaljsidan ersätter Åsa-kortet för foodtruck-erbjudandet.
+  // "Ta foodtrucken" i overlayen dispatchar LADDER_TAKE, "Öva mer i Måltidens hus"
+  // går tillbaka till morgonen (LADDER_DECLINE).
+  if (offer.to === 'foodtruck') {
+    const open = offer.state === 'offered' || reopened === sim.day.dayNumber;
+    if (!open) {
+      return (
+        <button type="button" className="nx-btn nx-btn-quiet nx-ladder-standing" data-testid="ladder-standing" onClick={() => setReopened(sim.day.dayNumber)}>
+          {strings.ladder.standing(strings.ladder.title.foodtruck)}
+        </button>
+      );
+    }
+    return (
+      <MedaljOverlay
+        onTake={() => dispatch({ type: 'LADDER_TAKE' })}
+        onPractice={() => { setReopened(null); if (offer.state === 'offered') dispatch({ type: 'LADDER_DECLINE' }); }}
+      />
+    );
+  }
   const l = strings.ladder;
   const kr = (n: number) => Math.round(n).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB');
   const title = l.title[offer.to];
@@ -51,7 +71,7 @@ export function LadderOfferCard({ hidden }: { hidden?: boolean }) {
           <h2 className="nx-heading" style={{ margin: '0 0 0.4em' }}>{title}</h2>
           <p className="nx-body" data-testid="ladder-line">{l.line[offer.to]}</p>
         </SpeakerLine>
-        <p className="nx-small" data-testid="ladder-price">{offer.to === 'foodtruck' ? l.truckPrice : l.price(kr(offer.depositSek), kr(offer.loanSek))}</p>
+        <p className="nx-small" data-testid="ladder-price">{l.price(kr(offer.depositSek), kr(offer.loanSek))}</p>
         {can === 'cash' && <p className="nx-small" data-testid="ladder-cash-short">{l.cashShort(kr(offer.depositSek))}</p>}
         <p className="nx-small" style={{ opacity: 0.8 }}>{l.notYetNote}</p>
         {offer.to === 'vinbar' && <PremisesTakeSteps take={vin} />}

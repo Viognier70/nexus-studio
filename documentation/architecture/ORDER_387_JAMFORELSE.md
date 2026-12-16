@@ -135,12 +135,27 @@ Fyra platser: Torget ingår i tillståndet, Vid sjön och Campus med kvällsavgi
 | `src/strategic/business/forbered.css` | samma — grid-templaterna, storpack/småpack-korten, prisreglagets slider |
 | `public/intro/asa-portratt-256.png` | `d14a/asa-portratt-256.png` från D14b-leveransen |
 
-## Flödet i spelet
+## Flödet i spelet — nu kopplat in
 
-Overlay-triggern är fortfarande dev-driven (`__nxShowMedal`, `__nxShowNamn`, `__nxShowPrep`) så att formen kan granskas utan att det krävs ett helt skede i spelet. Att **ersätta** dagens flöde — `LadderOfferCard` → `WheelGate` → `NameEntryOverlay` → `DayActionBar/TruckInventoryPrep` — med D14b-formen är nästa steg. Det kräver:
+D14b-overlayerna renderas nu i spelarens vanliga flöde, inte bara via dev-hooks:
 
-- en gren av `LadderOfferCard` för foodtruck-erbjudandet som renderar `MedaljOverlay` i stället för Åsa-kortet,
-- en gren av `NameEntryOverlay` för klassen `foodtruck` som renderar `NamnOverlay`,
-- en gate ovanpå morgonens DayActionBar (för foodtruck-klassen, första gången på dagen) som renderar `ForberedKvallen` som ett över-läge med `Öppna för kvällen` som enda vägen vidare.
+- **`LadderOfferCard`** (`src/strategic/ui/LadderOfferCard.tsx`): när `offer.to === 'foodtruck'` renderas `MedaljOverlay` i stället för Åsa-kortet. "Ta foodtrucken" dispatchar `LADDER_TAKE`, "Öva mer i Måltidens hus" dispatchar `LADDER_DECLINE`.
+- **`NameEntryOverlay`** (`src/strategic/business/NameEntryOverlay.tsx`): när `cls === 'foodtruck'` och `sim.economy.foodtruckCuisine` är satt (dvs. efter hjulet) renderas `NamnOverlay`. Vinbarens och övriga klassers namngivning använder den gamla formen tills de får sin egen D-leverans.
+- **`FirstEveningPrepGate`** (`src/strategic/business/FirstEveningPrepGate.tsx`): monteras i `StrategicApp.tsx`. Villkor: `businessClass === 'foodtruck'`, namnet satt, `period === 'morning'`, `eveningResults.length === 0`. "Öppna för kvällen" går genom samma `useOpenGuard` som morgonens vanliga knapp, så kort-lager-frågan dyker upp om lagret är kort.
 
-Formen är nu byggd — flödesbytet är orderns andra steg.
+Dev-demo-hookarna (`__nxShowMedal`, `__nxShowNamn`, `__nxShowPrep`, `__nxWheelChoices`) finns kvar för att granska formen isolerat.
+
+### Skärmbilder från det verkliga flödet
+
+Spelet kördes i synlig Chrome mot `http://localhost:5180`. Exam-resultatet seedades via dev-action `DEV_SEED_EXAM_RESULT` (ersätter de 15–20 minuter spelaren annars tar på sig genom introduktionen, övningen och provet) — i övrigt är det spelarens vanliga vägar: `LadderOfferCard` öppnar `MedaljOverlay`, "Ta foodtrucken" går till `WheelGate`, hjulets "Ta köket" leder till `NameEntryOverlay`'s `NamnOverlay`, "Det blir namnet" låser namnet och `FirstEveningPrepGate` lägger sig över morgonen.
+
+| Steg | Bild |
+|---|---|
+| 1. `MedaljOverlay` via `LadderOfferCard` (Åsas foodtruck-erbjudande) | ![](../../frontend/reports/order387/real-01-medalj-live.png) |
+| 2. `WheelOfCuisine` via `WheelGate` efter `LADDER_TAKE` | ![](../../frontend/reports/order387/real-02-hjulet-live.png) |
+| 3. `NamnOverlay` via `NameEntryOverlay` efter `SET_TRUCK_CUISINE` | ![](../../frontend/reports/order387/real-03-namn-live.png) |
+| 4. `ForberedKvallen` via `FirstEveningPrepGate` på morgonen före första kvällen | ![](../../frontend/reports/order387/real-04-forbered-live.png) |
+
+Väntade gäster-raden i steg 4 visar **54–80** — `dailyGuestCap(sim) ± 20 %` med spelarens riktiga tillstånd (foodtruck öppen på Torget, inga lån, rykte som startvärdet).
+
+Skriptet som drev körningen: `frontend/scripts/order387-real-flow.mjs`.

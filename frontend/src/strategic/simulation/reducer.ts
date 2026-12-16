@@ -826,6 +826,17 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     }
     case 'FORCE_COLLAPSE':
       return forceCollapseAction(state);
+    case 'DEV_SEED_EXAM_RESULT': {
+      // ORDER 387 dev-only — seed bestExamCorrect OCH en bronsmedalj i stensota,
+      // så introductionStep(s) returnerar 'bank' och LadderOfferCard öppnar
+      // MedaljOverlay utan att spelaren körde provet. Preserverar övrig state.
+      if (!state.introduction) return state;
+      return {
+        ...state,
+        introduction: { ...state.introduction, bestExamCorrect: action.correct, practiced: true },
+        medals: { ...state.medals, stensota: 'brons' }
+      };
+    }
     case 'ANSWER_QUESTION':
       return answerProfessionalQuestion(state, action.index);
     case 'ACK_QUESTION_EXPLANATION':

@@ -2155,6 +2155,11 @@ export type SimAction =
   // reducer treats it as a normal action so tests can exercise the
   // force path deterministically.
   | { type: 'FORCE_COLLAPSE' }
+  // ORDER 387 (Anders 2026-12-16) dev-only — seed inträdesprovets resultat så
+  // Åsas foodtruck-erbjudande (LadderOfferCard → MedaljOverlay) kan nås utan
+  // att spelaren tar hela provet. Används i scripts/order387-real-flow.mjs för
+  // att dokumentera flödesbytet.
+  | { type: 'DEV_SEED_EXAM_RESULT'; correct: 6 | 7 | 8 }
   // ORDER 048 §5 — answer to the professional question currently
   // held in state.scenario.pendingQuestion. `index` picks one of
   // the pending options; the reducer looks up correctness against

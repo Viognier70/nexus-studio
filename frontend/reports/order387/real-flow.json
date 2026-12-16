@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-16T08:56:16.091Z",
+  "shots": [
+    {
+      "name": "real-01-medalj-live",
+      "ok": true
+    },
+    {
+      "name": "real-02-hjulet-live",
+      "ok": true
+    },
+    {
+      "name": "real-03-namn-live",
+      "ok": true
+    },
+    {
+      "name": "real-04-forbered-live",
+      "ok": true
+    }
+  ],
+  "finishedAt": "2026-12-16T08:57:39.378Z"
+}

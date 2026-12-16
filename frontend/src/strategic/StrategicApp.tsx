@@ -25,6 +25,7 @@ import { WheelGate } from './business/WheelGate';
 import { MedaljOverlay } from './business/MedaljOverlay';
 import { NamnOverlay } from './business/NamnOverlay';
 import { ForberedKvallen } from './business/ForberedKvallen';
+import { FirstEveningPrepGate } from './business/FirstEveningPrepGate';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
 import { useDesktopControls } from './camera/useDesktopControls';
@@ -620,6 +621,8 @@ function StrategicShell() {
       {medalDemo && <MedaljOverlay forceScore={medalDemo} onTake={() => setMedalDemo(null)} onPractice={() => setMedalDemo(null)} />}
       {namnDemo && <NamnOverlay onDone={() => setNamnDemo(false)} />}
       {prepDemo && <ForberedKvallen initialTab={prepDemo} onClose={() => setPrepDemo(null)} />}
+      {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck. */}
+      <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
       {/* ORDER 385 — knappen Kartan uppe till höger på morgonen. */}
       {!roadMapOpen && (
         <button
