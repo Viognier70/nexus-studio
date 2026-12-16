@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T22:15:49.380Z",
+  "asOf": "2026-12-16T22:48:54.444Z",
   "note": "ORDER 390E — 20 frön × 4 veckor × 3 strategier för kort datum.",
   "seeds": [
     200,
@@ -53,97 +53,97 @@
     {
       "strategy": "klokt",
       "n": 480,
-      "offered": 264,
-      "bought": 132,
-      "fullSellPct": "75%",
-      "avgShortDateSold": 2.1,
+      "offered": 196,
+      "bought": 196,
+      "fullSellPct": "86%",
+      "avgShortDateSold": 7,
       "avgShortDateWasted": 0,
-      "avgEcoEnd": 0.631,
-      "totalResultSek": 1328148,
+      "avgEcoEnd": 0.729,
+      "totalResultSek": 1511030,
       "totalWasteFeeSek": 0,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 316210
+          "sumSek": 351581
         },
         {
           "week": 2,
-          "sumSek": 338324
+          "sumSek": 388776
         },
         {
           "week": 3,
-          "sumSek": 341058
+          "sumSek": 383403
         },
         {
           "week": 4,
-          "sumSek": 332556
+          "sumSek": 387270
         }
       ]
     },
     {
       "strategy": "alltid",
       "n": 480,
-      "offered": 264,
-      "bought": 264,
-      "fullSellPct": "77%",
-      "avgShortDateSold": 4.4,
+      "offered": 196,
+      "bought": 196,
+      "fullSellPct": "86%",
+      "avgShortDateSold": 7,
       "avgShortDateWasted": 0,
-      "avgEcoEnd": 0.676,
-      "totalResultSek": 1419098,
+      "avgEcoEnd": 0.729,
+      "totalResultSek": 1511030,
       "totalWasteFeeSek": 0,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 345889
+          "sumSek": 351581
         },
         {
           "week": 2,
-          "sumSek": 362437
+          "sumSek": 388776
         },
         {
           "week": 3,
-          "sumSek": 352997
+          "sumSek": 383403
         },
         {
           "week": 4,
-          "sumSek": 357775
+          "sumSek": 387270
         }
       ]
     },
     {
       "strategy": "aldrig",
       "n": 480,
-      "offered": 264,
+      "offered": 196,
       "bought": 0,
       "fullSellPct": "0%",
       "avgShortDateSold": 0,
       "avgShortDateWasted": 0,
       "avgEcoEnd": 0.589,
-      "totalResultSek": 1214755,
+      "totalResultSek": 1217475,
       "totalWasteFeeSek": 0,
       "weekResults": [
         {
           "week": 1,
-          "sumSek": 304990
+          "sumSek": 305753
         },
         {
           "week": 2,
-          "sumSek": 307073
+          "sumSek": 308107
         },
         {
           "week": 3,
-          "sumSek": 298333
+          "sumSek": 298531
         },
         {
           "week": 4,
-          "sumSek": 304359
+          "sumSek": 305084
         }
       ]
     }
   ],
   "check": {
-    "resultLeader": "alltid",
-    "ecoLeader": "alltid",
+    "resultLeader": "klokt",
+    "ecoLeader": "klokt",
     "lowestWasteLeader": "klokt"
   }
 }
