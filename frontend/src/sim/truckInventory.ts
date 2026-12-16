@@ -243,3 +243,73 @@ export function kitchenPercent(variableSek: number, wasteFeeSek: number, wasteGo
   if (revenueSek <= 0) return 0;
   return (variableSek + wasteFeeSek + wasteGoodsSek) / revenueSek;
 }
+
+// ORDER 390A/B (Anders 2026-12-16) — sammanfattningen av lagret per vara.
+// Används i förberedelsens lagerrad så spelaren slipper inventera: ser direkt
+// antal, hur många som går ut i kväll, och vad som tar slut först.
+export interface TruckStockSummary {
+  korv: { total: number; expiringTonight: number; shortDate: number };
+  bread: { total: number; expiringTonight: number; shortDate: number };
+  extras: { totalPortionsCovered: number; expiringTonightPortionsCovered: number };
+  /** Max antal portioner som kan serveras ur det nuvarande lagret. */
+  portionCap: number;
+  /** Livsmedlet som begränsar portionCap ("bread", "korv" eller "extras"). */
+  limitingItem: TruckItem;
+  /** Hur mycket som går ut över natten (portioner, dvs. min av de livsmedel som går ut). */
+  expiringPortionsTonight: number;
+  /** Finns kort-datum-portioner i lagret just nu (flagga för "Titta i kylen"). */
+  hasShortDate: boolean;
+}
+
+export function truckStockSummary(inv: TruckInventory | undefined | null, day: number): TruckStockSummary {
+  if (!inv) {
+    return {
+      korv: { total: 0, expiringTonight: 0, shortDate: 0 },
+      bread: { total: 0, expiringTonight: 0, shortDate: 0 },
+      extras: { totalPortionsCovered: 0, expiringTonightPortionsCovered: 0 },
+      portionCap: 0,
+      limitingItem: 'bread',
+      expiringPortionsTonight: 0,
+      hasShortDate: false
+    };
+  }
+  const sum = (item: TruckItem, filter?: (l: TruckPortionLot) => boolean) =>
+    inv.lots.filter((l) => l.item === item && (!filter || filter(l))).reduce((a, l) => a + l.portions, 0);
+  const korvTotal = sum('korv');
+  const breadTotal = sum('bread');
+  const extrasTotal = sum('extras');
+  // expiringTonight = partier som går ut exakt i kväll (lastEvening === day).
+  // Redan utgångna partier räknas inte här — de rensas vid nästa settleTruckWaste.
+  const korvExpiring = sum('korv', (l) => l.lastEvening === day);
+  const breadExpiring = sum('bread', (l) => l.lastEvening === day);
+  const extrasExpiring = sum('extras', (l) => l.lastEvening === day);
+  const korvShortDate = sum('korv', (l) => !!l.shortDate);
+  const breadShortDate = sum('bread', (l) => !!l.shortDate);
+  const extrasPortions = extrasTotal / TRUCK_INVENTORY.extrasPerPortion;
+  const extrasExpiringPortions = extrasExpiring / TRUCK_INVENTORY.extrasPerPortion;
+
+  const portionCap = Math.min(korvTotal, breadTotal, extrasPortions);
+  // Begränsande livsmedel: det som har minst (minsta positivt tal). Vid lika
+  // vinner brödet (går oftast ut först och är vanligast begränsande).
+  const candidates: Array<{ item: TruckItem; total: number }> = [
+    { item: 'bread', total: breadTotal },
+    { item: 'korv', total: korvTotal },
+    { item: 'extras', total: extrasPortions }
+  ];
+  const limitingItem = candidates.sort((a, b) => a.total - b.total)[0].item;
+
+  // Portioner som går ut i kväll: det livsmedel som har flest expirerande
+  // enheter sätter bottennivån (brödet är oftast det per shelf 1).
+  const expiringPortionsTonight = Math.max(korvExpiring, breadExpiring, extrasExpiringPortions);
+  const hasShortDate = inv.lots.some((l) => l.shortDate && l.portions > 0);
+
+  return {
+    korv: { total: Math.round(korvTotal), expiringTonight: Math.round(korvExpiring), shortDate: Math.round(korvShortDate) },
+    bread: { total: Math.round(breadTotal), expiringTonight: Math.round(breadExpiring), shortDate: Math.round(breadShortDate) },
+    extras: { totalPortionsCovered: Math.round(extrasPortions), expiringTonightPortionsCovered: Math.round(extrasExpiringPortions) },
+    portionCap: Math.round(portionCap),
+    limitingItem,
+    expiringPortionsTonight: Math.round(expiringPortionsTonight),
+    hasShortDate
+  };
+}
