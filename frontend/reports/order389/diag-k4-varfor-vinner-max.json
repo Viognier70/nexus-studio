@@ -1,0 +1,55 @@
+{
+  "asOf": "2026-12-16T19:51:11.312Z",
+  "breakdown": {
+    "kunnig": {
+      "n": 72,
+      "totalRevenue": 369889,
+      "totalVariable": 97366,
+      "totalWasteFeeSek_perTransfer": 0,
+      "totalWastedPortions": 0,
+      "totalResult": 216590,
+      "avgServedTonight": 42.3,
+      "avgWalked": 8.5,
+      "avgArrivalsToday": 83.7,
+      "avgReputationStart": 0.6,
+      "avgReputationEnd": 0.606,
+      "reputationPerWeek": {
+        "1": 0.622,
+        "2": 0.617,
+        "3": 0.614,
+        "4": 0.615
+      },
+      "contribution": 272523,
+      "wasteCostEstimate": 0
+    },
+    "alltid-max": {
+      "n": 72,
+      "totalRevenue": 517542,
+      "totalVariable": 203472,
+      "totalWasteFeeSek_perTransfer": 0,
+      "totalWastedPortions": 0,
+      "totalResult": 258101,
+      "avgServedTonight": 50.8,
+      "avgWalked": 0,
+      "avgArrivalsToday": 83.7,
+      "avgReputationStart": 0.6,
+      "avgReputationEnd": 0.606,
+      "reputationPerWeek": {
+        "1": 0.622,
+        "2": 0.617,
+        "3": 0.614,
+        "4": 0.615
+      },
+      "contribution": 314070,
+      "wasteCostEstimate": 0
+    }
+  },
+  "delta": {
+    "resultDiff": 41511,
+    "revenueDiff": 147653,
+    "variableDiff": 106106,
+    "walkedDiff": -609,
+    "servedDiff": 609,
+    "contributionDiff": 41547
+  }
+}

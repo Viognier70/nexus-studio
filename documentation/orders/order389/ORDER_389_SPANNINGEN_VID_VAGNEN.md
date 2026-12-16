@@ -157,6 +157,53 @@ Mätningen är nu pålitlig: svinnet syns, och valen räknas per kväll. Det kun
    - *Dela de sista* för den ignorerande låg på 100 %. Kontrollera att *gott* för det valet kräver något, till exempel att gästerna gick nöjda.
 7. **Ändra inga parametrar för efterfrågan** (`truckDemandK`, `demandNoise`, `weatherK`, veckodagarna), `servePerCell`, lånen eller multipeln. Når 1–6 inte målen: rapportera och stanna.
 
+### 389F kalibreringsbeslut 4 (16 december, efter 389G punkt 8)
+
+Harnessen kör nu samma väg som spelet. Resultat:
+- Den kunniga spelaren tjänar 11,5 % mer per vecka än den ignorerande. Kunskapen lönar sig.
+- Den kunniga spelaren har *Få kvar* 35 %, vilket är inom målet, och *Slut* 40 %, vilket är för högt.
+- **Alltid max ger högst resultat av alla, 1 611 215 kr mot den kunniga spelarens 1 379 574 kr.** Det strider mot konstitutionen (ingen strategi är bäst). Det ska rättas först.
+
+Beslut, i den här ordningen:
+
+1. **Förklara först varför alltid max vinner, och ändra inget innan dess.** Dela upp resultatet för alltid max och för den kunniga spelaren i intäkt, varukostnad, svinn (dras det från kassan?), antal gäster, ryktets utveckling över de fyra veckorna och hållbarheten. Rapportera orsaken.
+   - **Om svinnet inte dras från kassan, eller räknas fel, är det ett fel.** Rätta det.
+   - **Om orsaken är att ett lager som aldrig tar slut ger rykte och fler gäster:** föreslå hur svinnet ska kosta, till exempel genom det ekologiska hållbarhetsvärdet och verksamhetens värde (384D). Bygg inget förrän Anders har sagt ja.
+   - **Mål:** alltid max ska tjäna mindre än den kunniga spelaren.
+1b. **Anders beslut 16 december: så kostar svinnet.** Bygg det här när punkt 1 är förklarad och eventuella fel i den är rättade. Det kräver inget nytt ja.
+   - **Miljöavgiften gäller foodtrucken.** ORDER 278 (`WASTE`) beslutade redan att svinnet hämtas mot en miljöavgift som växer med råvarans pris och mängd, men foodtruckens lager (`truckInventory.ts`) går en egen väg. Nytt `TRUCK_WASTE` i `balance.ts`:
+     - avgift = svinnets inköpsvärde × `feeShareOfGoods` (startvärde 0,5), plus `pickupFeeSek` (startvärde 100 kr) när något slängs;
+     - avgiften dras från kvällens kassa och står på en egen rad i bokslutet: *Miljöavgift för svinn*.
+   - **Köksprocenten syns i bokslutet**, i kolumnen Ekonomin: (varukostnad + svinn + miljöavgift) / intäkt, med en kort rad om vad som är rimligt för en foodtruck.
+     - Riktvärdet sätts som startvärde `TRUCK_WASTE.kitchenPercentTarget` 0,35.
+     - Raden blir orange när köksprocenten ligger över riktvärdet.
+     - Historiken (D14c) får köksprocenten per kväll.
+   - **Svinnet sänker de ekologiska poängen** (`sustainabilityLevels.ecological`), startvärde −0,1 nivå per 5 slängda portioner. Kvällar utan svinn höjer dem långsamt igen, startvärde +0,05.
+     - De ekologiska poängen påverkar redan multipeln i verksamhetens värde (384D) och sjöns gäster (388C).
+     - I bokslutet: *Ekologiskt: −0,2 (12 portioner slängda)*.
+   - **Varje livsmedel har sin egen hållbarhet.** Lagret delas upp i korv, bröd och tillbehör (senap och ketchup) i stället för en enda sort, portioner.
+     - En portion kräver en korv och ett bröd. Tillbehören räcker till ett antal portioner.
+     - Hållbarheten (`TRUCK_INVENTORY.shelfEvenings`, startvärden som Anders kan ändra): bröd 1 kväll, korv 3 kvällar, tillbehör 7 kvällar. Inköpskvällen räknas med.
+     - Det som passerar sin hållbarhet blir svinn med miljöavgift. Det som håller får användas nästa kväll, äldst först.
+     - Lagret i tidsraden (D14c) visar portioner, alltså det som tar slut först. Förberedelsen (D14b) visar varje livsmedel med dess hållbarhet, som i briefen: *Korv: 46 · Bröd: 52 · Senap: räcker till 80*.
+     - Storpack och småpack gäller per livsmedel, med priserna i `balance.ts`.
+   - **Målet efter 1b:**
+     - alltid max ska tjäna mindre än den kunniga spelaren;
+     - den kunniga spelaren ska hålla köksprocenten närmare riktvärdet än både alltid max och den ignorerande;
+     - de ekologiska poängen ska skilja sig åt mellan spelartyperna;
+     - rapportera allt detta i tabellen.
+2. **Dela de sista gäller bara de sista portionerna**, högst 5 (`TENSION.halfPortionMax`), som blir 10 halva. Det kan inte rädda en stor brist.
+3. **Säg till kön** räknas som gott när ryktesförlusten för dem som blev utan faktiskt halverades och minst 3 gäster blev utan. 0 % gott tyder på ett fel i villkoret eller i verkan. Kontrollera båda.
+4. **Den kunniga testspelaren** skickar efter mer bara enligt regeln i beslut 3 (brist på minst 3, före 20.00, inflöde på radarn). Att den gjorde det varje kväll är ett fel.
+5. **Alltid max och alltid minst använder inga val under kvällen.** De är rena strategier för inköpet. Gränsen på 90 % gäller den kunniga och den ignorerande.
+6. **Inköpets kostnad räknas också med intäkten som förloras på halva portioner:** blev utan × marginal + svinn × varukostnad + halva portioner × halva priset.
+7. **Om den kunniga spelaren efter 2–4 fortfarande har *Slut* över 30 %:** sänk `TENSION.demandNoise` från 0,15 till 0,10 och kör om. Mer än så ändras inte utan beslut.
+8. **Rapportera:**
+   - samma tabell som förut, med uppdelningen från punkt 1;
+   - inköpets kostnad med halva portioner inräknade;
+   - resultatet per vecka för alla fyra spelartyperna.
+   Ändra inte lånen eller multipeln.
+
 ### 389F del 2: flödet i byn och radarn (Anders, 16 december)
 
 Efterfrågan ska inte vara ett tal som bara finns i simuleringen. Byn har hela tiden ett flöde: folk som promenerar, går till en krog, äter och går därifrån. Spelarens verksamhet drar till sig eller stöter bort det flödet, och spelaren ska kunna *se* det och planera efter det, till exempel köpa in mer.
