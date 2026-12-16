@@ -3842,8 +3842,8 @@ export const TABLE = {
       heading: { sv: 'Du kan göra något nu', en: 'You can do something now' },
       rushBuy: { sv: 'Skicka efter mer', en: 'Send for more' },
       rushBuySub: {
-        sv: (pack: number, kr: string, cells: number) => `Småpack (${pack} portioner), ${kr} kr · kommer efter ${cells} rutor`,
-        en: (pack: number, kr: string, cells: number) => `Small pack (${pack} portions), SEK ${kr} · arrives in ${cells} slots`
+        sv: (pack: number, kr: string) => `Småpack (${pack} portioner), ${kr} kr · kommer om 30–90 min`,
+        en: (pack: number, kr: string) => `Small pack (${pack} portions), SEK ${kr} · arrives in 30–90 min`
       },
       tellQueue: { sv: 'Säg till kön', en: 'Tell the queue' },
       tellQueueSub: {

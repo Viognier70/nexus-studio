@@ -1,5 +1,5 @@
 import { streetWordNow } from '../../sim/streetWord';
-import { BUSINESS_CLASSES, GAME_MINUTES_PER_SIM_SECOND, GUEST_FLOOR, RISK, SITTING, TASTING } from '../../sim/balance';
+import { BUSINESS_CLASSES, CLOCK, GAME_MINUTES_PER_SIM_SECOND, GUEST_FLOOR, INCIDENTS, RISK, SITTING, TASTING, TENSION } from '../../sim/balance';
 import { clockMinutes } from '../../sim/clock';
 import { hashKey } from '../util/hash';
 import { medalRank } from '../knowledge/pavilionVisit';
@@ -246,6 +246,18 @@ export function maybeSpawnGuest(state: SimulationState, rng: Rng): Guest[] {
   // ORDER 111 §3 — kögate för food truck.
   if (state.businessClass === 'foodtrucken') {
     if (state.waitingIds.length >= state.policies.capacity) return [];
+  }
+  // ORDER 389F.1 (Anders 2026-12-16) — kapaciteten per halvtimmesruta vid
+  // vagnen. Nya ankomster över servePerCell per cell väntar till nästa cell
+  // (det är därför kön växer i rusningen). Startvärde 8; +3 med extra personal.
+  if (state.economy.businessClass === 'foodtruck') {
+    const cellMin = CLOCK.cellMinutes;
+    const startMin = SITTING.serviceStartHour * INCIDENTS.minutesPerHour;
+    const now = clockMinutes(state);
+    const cellIdx = Math.max(0, Math.floor((now - startMin) / cellMin));
+    const cellArrivals = state.day.truckCellArrivals?.[cellIdx] ?? 0;
+    const extra = state.day.prepHand ? TENSION.servePerCellExtra : 0;
+    if (cellArrivals >= TENSION.servePerCell + extra) return [];
   }
   if (!rng.chance(arrivalProbability(state))) return [];
   // ORDER 187 — walk-away FÖRE party-rullen så existerande tester

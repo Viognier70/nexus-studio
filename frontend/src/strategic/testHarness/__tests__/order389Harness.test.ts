@@ -60,12 +60,23 @@ interface EveningResult {
 function largePack(): { type: 'BUY_TRUCK_PACK'; pack: 'large' } { return { type: 'BUY_TRUCK_PACK', pack: 'large' }; }
 function smallPack(): { type: 'BUY_TRUCK_PACK'; pack: 'small' } { return { type: 'BUY_TRUCK_PACK', pack: 'small' }; }
 
+// Fyller en lista av storpack/småpack upp till ett mål antal portioner.
+function fillToTarget(target: number): Array<ReturnType<typeof largePack | typeof smallPack>> {
+  const actions: Array<ReturnType<typeof largePack | typeof smallPack>> = [];
+  let have = 0;
+  while (have + 20 <= target) { actions.push(largePack()); have += 20; }
+  while (have < target) { actions.push(smallPack()); have += 5; }
+  return actions;
+}
+
 // Beslutet som spelartypen tar om inköp.
-function buyFor(state: SimulationState, type: PlayerType, history: EveningResult[]): Array<ReturnType<typeof largePack | typeof smallPack>> {
+// ORDER 389F kalibrering (16 december) — ignorerande ska köpa snittet av
+// vecka 1 varje kväll, oavsett veckodag och väder. Startvärdet kan skickas in.
+function buyFor(state: SimulationState, type: PlayerType, history: EveningResult[], ignoreTarget = 40): Array<ReturnType<typeof largePack | typeof smallPack>> {
   if (type === 'alltid-max') return [largePack(), largePack(), largePack(), largePack()];
   if (type === 'alltid-minst') return [smallPack()];
-  if (type === 'ignorerande') return [largePack(), largePack()];
-  // Kunnig — prognos
+  if (type === 'ignorerande') return fillToTarget(ignoreTarget);
+  // Kunnig — prognos (behåller 10 % marginal per §F-kalibrering).
   const cal = calendarFor(state.day.dayNumber);
   const lastWeekSame = history.filter((h) => calendarFor(h.dayNumber).weekday === cal.weekday).pop();
   const yesterday = history[history.length - 1];
@@ -80,15 +91,10 @@ function buyFor(state: SimulationState, type: PlayerType, history: EveningResult
     forecast = plannedPlayerDemand(state);
   }
   const target = Math.ceil(forecast * 1.1); // 10 % marginal
-  // Fyll med storpack (20 portioner) först, sedan småpack (5) för finjustering.
-  const actions: Array<ReturnType<typeof largePack | typeof smallPack>> = [];
-  let have = 0;
-  while (have + 20 <= target) { actions.push(largePack()); have += 20; }
-  while (have < target) { actions.push(smallPack()); have += 5; }
-  return actions;
+  return fillToTarget(target);
 }
 
-function runOneEvening(seed: number, type: PlayerType, dayNumber: number, history: EveningResult[], initState?: SimulationState): { result: EveningResult; next: SimulationState } {
+function runOneEvening(seed: number, type: PlayerType, dayNumber: number, history: EveningResult[], initState?: SimulationState, ignoreTarget = 40): { result: EveningResult; next: SimulationState } {
   let s = initState ?? startInFoodtruck(seed, dayNumber);
   if (s.day.dayNumber !== dayNumber) {
     s = { ...s, day: { ...s.day, dayNumber } };
@@ -100,7 +106,7 @@ function runOneEvening(seed: number, type: PlayerType, dayNumber: number, histor
   // Köp enligt strategin
   // ORDER 389F.9 — mät den sanna efterfrågan (efter konkurrens), inte dailyGuestCap-taket.
   const guestsWanted = plannedPlayerDemand(s);
-  const actions = buyFor(s, type, history);
+  const actions = buyFor(s, type, history, ignoreTarget);
   for (const a of actions) s = reducer(s, a);
   const startPortions = totalTruckPortions(s.day.truckInventory);
 
@@ -210,25 +216,42 @@ function guestsPerWeekday(results: EveningResult[]) {
   );
 }
 
-describe('ORDER 389E v2 — harness 20 frön × 4 spelartyper × 2 veckor', () => {
-  it('mäter spelet, inte testspelarna: % Få kvar / Slut / svinn + drag-användning + prognosdata', () => {
+describe('ORDER 389E v3 — harness 20 frön × 4 spelartyper × 4 veckor', () => {
+  it('mäter spelet med 4-veckors fönster: % Få kvar / Slut / svinn + drag-användning + prognosdata', () => {
     const SEEDS = Array.from({ length: 20 }, (_, i) => 100 + i);
     const TYPES: PlayerType[] = ['kunnig', 'ignorerande', 'alltid-max', 'alltid-minst'];
     const SERVICE_DAYS: number[] = [];
-    // Vecka 1 och vecka 2 — bara servicedagar.
-    for (let d = 1; d <= 12; d++) {
+    // ORDER 389F kalibrering (16 december): harness över 4 veckor så svinnet hinner synas.
+    for (let d = 1; d <= 24; d++) {
       if (calendarFor(d).isServiceDay) SERVICE_DAYS.push(d);
     }
 
+    // ORDER 389F kalibrering — ignorerande spelartyp köper snittet av vecka 1
+    // efterfrågan varje kväll, oavsett veckodag och väder. Beräknar per frön.
+    function week1AverageDemand(seed: number): number {
+      let sum = 0;
+      let n = 0;
+      for (const day of SERVICE_DAYS.filter((d) => calendarFor(d).week === 1)) {
+        const s0 = startInFoodtruck(seed, day);
+        const s1 = reducer(s0, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
+        sum += plannedPlayerDemand(s1);
+        n += 1;
+      }
+      return n > 0 ? Math.round(sum / n) : 40;
+    }
+    const ignoreTargetFor: Record<number, number> = {};
+    for (const seed of SEEDS) ignoreTargetFor[seed] = week1AverageDemand(seed);
+
     const allResults: Record<PlayerType, EveningResult[]> = { kunnig: [], ignorerande: [], 'alltid-max': [], 'alltid-minst': [] };
-    let firstEveningForecast: null | { kunnig: number; cap: number; proposal: Array<ReturnType<typeof largePack | typeof smallPack>> } = null;
+    let firstEveningForecast: null | { kunnig: number; cap: number; proposal: Array<ReturnType<typeof largePack | typeof smallPack>>; ignoreTarget: number } = null;
 
     for (const type of TYPES) {
       for (const seed of SEEDS) {
         const history: EveningResult[] = [];
         let state: SimulationState | undefined;
+        const ignoreTarget = ignoreTargetFor[seed] ?? 40;
         for (const day of SERVICE_DAYS) {
-          const { result, next } = runOneEvening(seed, type, day, history, state);
+          const { result, next } = runOneEvening(seed, type, day, history, state, ignoreTarget);
           history.push(result);
           allResults[type].push(result);
           state = next;
@@ -240,7 +263,7 @@ describe('ORDER 389E v2 — harness 20 frön × 4 spelartyper × 2 veckor', () =
           // 389F.9 — den sanna efterfrågan efter konkurrens (inte cap-taket).
           const demand = plannedPlayerDemand(s1);
           const proposal = buyFor(s1, 'kunnig', []);
-          firstEveningForecast = { kunnig: Math.ceil(demand * 1.1), cap: Math.round(demand), proposal };
+          firstEveningForecast = { kunnig: Math.ceil(demand * 1.1), cap: Math.round(demand), proposal, ignoreTarget: ignoreTargetFor[SEEDS[0]] };
         }
       }
     }
@@ -251,11 +274,12 @@ describe('ORDER 389E v2 — harness 20 frön × 4 spelartyper × 2 veckor', () =
 
     const table = {
       asOf: new Date().toISOString(),
-      note: 'ORDER 389E v2 — mäter spelet, inte testspelarnas inköp. 20 frön × 4 typer × servicedagar i vecka 1–2.',
+      note: 'ORDER 389E v3 — 4-veckors harness (§F kalibrering 16 december). 20 frön × 4 typer × servicedagar v1-v4.',
       seeds: SEEDS,
       serviceDays: SERVICE_DAYS,
       firstEveningForecast,
       guestsPerWeekday: guestsByWeekday,
+      ignoreTargets: ignoreTargetFor,
       rows: summary
     };
     mkdirSync(OUT_DIR, { recursive: true });

@@ -12,6 +12,7 @@ import { useLanguage } from '../../content/language';
 import { strings } from '../../content/strings';
 import { useSimState } from '../simulation/SimulationProvider';
 import { dailyGuestCap } from '../../sim/economy';
+import { truckWeatherForecast } from '../../sim/truckLife';
 import { FOODTRUCK, ITEM_BATCH } from '../../sim/balance';
 import './forbered.css';
 
@@ -181,6 +182,11 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
             <div className="nx-prep-sum-row">
               <span className="nx-prep-sum-k">{d14b.prep.expected}</span>
               <span className="nx-prep-sum-v">{expectedRange}</span>
+            </div>
+            {/* ORDER 389F.2 — väderprognosen för kvällen (stämmer 7/10). */}
+            <div className="nx-prep-sum-row" data-testid="prep-forecast">
+              <span className="nx-prep-sum-k">{sv ? 'Prognos' : 'Forecast'}</span>
+              <span className="nx-prep-sum-v">{weatherLabel(truckWeatherForecast(sim.seed ?? 0, sim.day.dayNumber), sv)}</span>
             </div>
           </div>
           <button type="button" className="nx-prep-open" data-testid="prep-open" onClick={onOpen}>
@@ -352,4 +358,10 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
       )}
     </div>
   );
+}
+
+// ORDER 389F.2 — enkel etikett för väderprognosen (sun/rain/wind/cool).
+function weatherLabel(w: 'sun' | 'rain' | 'wind' | 'cool', sv: boolean): string {
+  if (sv) return ({ sun: 'Sol', rain: 'Regn', wind: 'Blåst', cool: 'Svalt' })[w];
+  return ({ sun: 'Sunny', rain: 'Rain', wind: 'Windy', cool: 'Cool' })[w];
 }

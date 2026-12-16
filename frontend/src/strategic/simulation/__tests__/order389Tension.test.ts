@@ -30,7 +30,9 @@ describe('ORDER 389 — TENSION-konstanterna finns i balance.ts', () => {
     expect(TENSION.countdownFrom).toBeGreaterThan(0);
     expect(TENSION.rateWindowMinutes).toBeGreaterThan(0);
     expect(TENSION.rushBuyPriceK).toBeGreaterThan(1);
-    expect(TENSION.rushBuyDelayCells).toBeGreaterThan(0);
+    // ORDER 389F kalibrering: nu [lo, hi]-par i stället för fixerat värde.
+    expect(TENSION.rushBuyDelayCells[0]).toBeGreaterThan(0);
+    expect(TENSION.rushBuyDelayCells[1]).toBeGreaterThanOrEqual(TENSION.rushBuyDelayCells[0]);
     expect(TENSION.toldQueueRepK).toBeLessThan(1);
     expect(TENSION.toldQueueLeaveShare).toBeGreaterThan(0);
     expect(TENSION.halfPortionSatisfactionK).toBeGreaterThan(0);
@@ -56,11 +58,13 @@ describe('ORDER 389C — de tre dragen kan göras en gång per kväll', () => {
     expect(s3.cash).toBe(s2.cash);
   });
 
-  it('TENSION_RUSH_BUY: arrivesAt ligger rushBuyDelayCells × CLOCK.cellMinutes × 60 fram i tiden', () => {
+  it('TENSION_RUSH_BUY: arrivesAt ligger inom [lo, hi] × CLOCK.cellMinutes × 60 fram i tiden', () => {
     const s1 = openFoodtruckInService();
     const s2 = reducer(s1, { type: 'TENSION_RUSH_BUY' });
     const arrivesAt = s2.day.tensionMoves?.rushBuyArrivesAt;
-    expect(arrivesAt).toBe(s1.simTime + TENSION.rushBuyDelayCells * CLOCK.cellMinutes * 60);
+    const [lo, hi] = TENSION.rushBuyDelayCells;
+    expect(arrivesAt).toBeGreaterThanOrEqual(s1.simTime + lo * CLOCK.cellMinutes * 60);
+    expect(arrivesAt).toBeLessThanOrEqual(s1.simTime + hi * CLOCK.cellMinutes * 60);
   });
 
   it('TENSION_RUSH_BUY: lagret växer när applyPendingRushBuy körs efter arrivesAt', () => {

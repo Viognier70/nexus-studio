@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-16T11:50:04.242Z",
-  "note": "ORDER 389E v2 — mäter spelet, inte testspelarnas inköp. 20 frön × 4 typer × servicedagar i vecka 1–2.",
+  "asOf": "2026-12-16T12:15:45.756Z",
+  "note": "ORDER 389E v3 — 4-veckors harness (§F kalibrering 16 december). 20 frön × 4 typer × servicedagar v1-v4.",
   "seeds": [
     100,
     101,
@@ -34,11 +34,21 @@
     9,
     10,
     11,
-    12
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24
   ],
   "firstEveningForecast": {
-    "kunnig": 48,
-    "cap": 43,
+    "kunnig": 42,
+    "cap": 38,
     "proposal": [
       {
         "type": "BUY_TRUCK_PACK",
@@ -51,61 +61,80 @@
       {
         "type": "BUY_TRUCK_PACK",
         "pack": "small"
-      },
-      {
-        "type": "BUY_TRUCK_PACK",
-        "pack": "small"
       }
-    ]
+    ],
+    "ignoreTarget": 45
   },
   "guestsPerWeekday": {
     "mon": {
-      "min": 33,
-      "avg": 57,
-      "max": 79,
-      "n": 40
+      "min": 34,
+      "avg": 52,
+      "max": 64,
+      "n": 80
     },
     "tue": {
-      "min": 37,
-      "avg": 61,
-      "max": 79,
-      "n": 40
+      "min": 38,
+      "avg": 54,
+      "max": 64,
+      "n": 80
     },
     "wed": {
       "min": 34,
-      "avg": 55,
-      "max": 81,
-      "n": 40
+      "avg": 52,
+      "max": 64,
+      "n": 80
     },
     "thu": {
-      "min": 33,
-      "avg": 55,
-      "max": 81,
-      "n": 40
+      "min": 34,
+      "avg": 51,
+      "max": 64,
+      "n": 60
     },
     "fri": {
-      "min": 44,
-      "avg": 65,
-      "max": 84,
-      "n": 40
+      "min": 48,
+      "avg": 68,
+      "max": 102,
+      "n": 60
     },
     "sat": {
-      "min": 49,
-      "avg": 70,
-      "max": 83,
-      "n": 20
+      "min": 48,
+      "avg": 69,
+      "max": 102,
+      "n": 60
     }
+  },
+  "ignoreTargets": {
+    "100": 45,
+    "101": 50,
+    "102": 40,
+    "103": 49,
+    "104": 48,
+    "105": 42,
+    "106": 40,
+    "107": 47,
+    "108": 48,
+    "109": 50,
+    "110": 41,
+    "111": 45,
+    "112": 44,
+    "113": 49,
+    "114": 51,
+    "115": 49,
+    "116": 51,
+    "117": 51,
+    "118": 49,
+    "119": 44
   },
   "rows": [
     {
       "label": "kunnig",
-      "n": 220,
-      "lowPct": "60%",
+      "n": 420,
+      "lowPct": "90%",
       "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
-        "usedPct": "9%",
+        "usedPct": "5%",
         "good": 19
       },
       "tellQueue": {
@@ -121,35 +150,35 @@
     },
     {
       "label": "ignorerande",
-      "n": 220,
-      "lowPct": "25%",
-      "outPct": "70%",
+      "n": 420,
+      "lowPct": "85%",
+      "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
-        "usedPct": "9%",
-        "good": 5
+        "usedPct": "5%",
+        "good": 19
       },
       "tellQueue": {
-        "used": 5,
-        "usedPct": "2%",
-        "good": 1
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       },
       "halfPortion": {
-        "used": 3,
-        "usedPct": "1%",
-        "good": 3
+        "used": 0,
+        "usedPct": "0%",
+        "good": 0
       }
     },
     {
       "label": "alltid-max",
-      "n": 220,
+      "n": 420,
       "lowPct": "0%",
       "outPct": "0%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
-        "usedPct": "9%",
+        "usedPct": "5%",
         "good": 19
       },
       "tellQueue": {
@@ -165,23 +194,23 @@
     },
     {
       "label": "alltid-minst",
-      "n": 220,
+      "n": 420,
       "lowPct": "0%",
       "outPct": "100%",
       "wasteOver10Pct": "0%",
       "rushBuy": {
         "used": 20,
-        "usedPct": "9%",
+        "usedPct": "5%",
         "good": 0
       },
       "tellQueue": {
         "used": 20,
-        "usedPct": "9%",
+        "usedPct": "5%",
         "good": 0
       },
       "halfPortion": {
         "used": 20,
-        "usedPct": "9%",
+        "usedPct": "5%",
         "good": 0
       }
     }

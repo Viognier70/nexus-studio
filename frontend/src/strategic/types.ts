@@ -1037,6 +1037,9 @@ export interface DayState {
   truckInventory?: import('../sim/truckInventory').TruckInventory;
   // ORDER 360R — klockslaget när vagnens lager tog slut och ryktet föll (till bokslutet).
   truckSoldOutAt?: string | null;
+  // ORDER 389F.1 (Anders 2026-12-16) — kapaciteten per halvtimmesruta: antal
+  // gäster som anlänt till vagnen i varje cell (index 0..CLOCK.cells-1).
+  truckCellArrivals?: Record<number, number>;
   // ORDER 389 (Anders 2026-12-16) — spelarens drag mitt i kvällen (389C).
   // Varje drag kan göras en gång per kväll och har en kostnad/följd (balance.ts TENSION).
   tensionMoves?: {

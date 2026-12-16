@@ -1687,8 +1687,12 @@ export const TENSION = {
   estimateMinSold: 8,
   // 389C "Skicka efter mer": småpacket (SMALL_PACK) kostar 1,5 × vanligt pris.
   rushBuyPriceK: 1.5,
-  // 389C "Skicka efter mer": småpacket kommer efter 2 halvtimmesrutor (CLOCK.cellMinutes × 2).
-  rushBuyDelayCells: 2,
+  // 389F kalibrering (16 december): leveransen tar 1–3 halvtimmesrutor,
+  // slumpat med fröet. Startvärde [1, 3]. (Var: 2 fixerat).
+  rushBuyDelayCells: [1, 3] as readonly [number, number],
+  // 389F kalibrering: leverantören stänger kl. 20.00. Rush buy efter den
+  // tiden avvisas (ingen leverans).
+  rushBuyLastClock: 20 * 60, // minuter sedan midnatt
   // 389C "Säg till kön": ryktesförlusten för gäster som blir utan halveras.
   toldQueueRepK: 0.5,
   // 389C "Säg till kön": andel i kön som går direkt (ur lugnet att veta tidigt).
@@ -1706,17 +1710,16 @@ export const TENSION = {
   servePerCell: 8,
   servePerCellExtra: 3,
   // 389F.2 (Anders 2026-12-16): slumpen per kväll — efterfrågan varierar ±15 %,
-  // dragen med fröet efter att spelaren har köpt in. Kalibrering 2026-12-16
-  // (§F.7): höjt från 0.15 till 0.30 för att få kunnig spelaren till 10-30%
-  // Slut (med forecast + 10% marginal krävs noise > 10% för att trigga Slut).
-  demandNoise: 0.30,
+  // dragen med fröet efter att spelaren har köpt in. Startvärde 0.15.
+  demandNoise: 0.15,
   // 389F.2: vädret för kvällen har en prognos på morgonen som stämmer i 7 fall
   // av 10. Annars blir vädret ett steg bättre eller sämre än prognosen sade.
   weatherForecastHit: 0.7,
   // 389F.3: skalning av foodtruckens efterfrågan så att snittet per veckodag
-  // landar 45–75 på Torget. Kalibrering 2026-12-16 (§F.7): 0.4 → 0.45 för att
-  // dra snittet mot mitten av intervallet 45–75.
-  truckDemandK: 0.45
+  // landar 45–75 på Torget. Startvärde 0.4 (snitt 49–60 per veckodag).
+  // §F.7-beslut 16 december: höj INTE — spänningen ska komma från osäkra
+  // Skicka efter mer + servePerCell, inte från mer efterfrågan.
+  truckDemandK: 0.4
 } as const;
 
 // ORDER 319c (Designs D9-tillägg torchLighting.ts) — medhjälparen tänder marschallerna. Rundan börjar

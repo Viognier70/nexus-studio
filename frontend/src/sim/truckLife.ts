@@ -80,6 +80,20 @@ export function truckWeatherFor(seed: number, dayNumber: number, forced: TruckWe
   return { weather, rainFromE };
 }
 
+// ORDER 389F.2 (Anders 2026-12-16) — morgonens prognos. Stämmer i 7 fall av 10
+// (TENSION.weatherForecastHit). Annars blir prognosen ett steg bättre eller
+// sämre än verkligheten (grannen i TRUCK_WEATHERS-listan).
+export function truckWeatherForecast(seed: number, dayNumber: number): TruckWeatherKind {
+  const actual = truckWeatherFor(seed, dayNumber).weather;
+  const rollHit = hashKey(seed, `${dayNumber}|truckWeather|forecast hit`);
+  const forecastHit = 0.7; // = TENSION.weatherForecastHit, undvik circular import
+  if (rollHit < forecastHit) return actual;
+  const idx = TRUCK_WEATHERS.indexOf(actual);
+  const stepUp = hashKey(seed, `${dayNumber}|truckWeather|forecast step`) < 0.5;
+  const nextIdx = Math.max(0, Math.min(TRUCK_WEATHERS.length - 1, idx + (stepUp ? 1 : -1)));
+  return TRUCK_WEATHERS[nextIdx];
+}
+
 export function truckOf(state: Pick<SimulationState, 'day' | 'seed' | 'prov'>): TruckDayState {
   if (state.day.truck) return state.day.truck;
   return { ...truckWeatherFor(state.seed ?? 0, state.day.dayNumber, state.prov?.weather ?? null), litter: { A: 0, B: 0, C: 0 }, errand: null, torchesLit: false, sausagesLeft: SAUSAGE.perEvening, tonight: EMPTY_TONIGHT };

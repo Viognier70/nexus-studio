@@ -11,10 +11,11 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, TENSION, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SITTING, TENSION, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
+import { signedKey } from '../util/hash';
 import { onNewMorning, onServiceClose, onServiceOpen, trackHygiene } from '../../sim/serviceEvents';
 import { afterVisitClosed, beginIntroduction, firstExamPassed, investLocked } from '../../sim/introduction';
 import { isStrandedWithoutBusiness, canChangeClassToday, changeClass, classOptions, recordEvening, creditLineSek, dailyGuestCap, dayEnd, dayEndHeadroom, dailyWagesSek, recordExamWithoutBusiness, scenarioUnitSek, scenarioChoiceUnits, clampScenarioCash, postDailyInterest, settleWeek, isClosed } from '../../sim/economy';
@@ -1192,18 +1193,27 @@ function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState 
 // ORDER 389C (Anders 2026-12-16) — spelarens drag mitt i kvällen när kön är
 // längre än lagret. Vart och ett dispatchas som egen action, en gång per kväll.
 // Rushköpet dras på kassan nu men lagret läggs till först när simTime når
-// rushBuyArrivesAt (TENSION.rushBuyDelayCells × CLOCK.cellMinutes). Tick-
-// handlern applyPendingRushBuy() i runTick kör tillägget när tiden kommer.
+// rushBuyArrivesAt (1–3 halvtimmesrutor slumpat). Tick-handlern
+// applyPendingRushBuy() i runTick kör tillägget när tiden kommer.
+// ORDER 389F kalibrering: leverantören stänger kl. 20.00 (rushBuyLastClock) —
+// rush buy avvisas efter den tiden. Leveransens delay är slumpad [1, 3] rutor
+// så spelaren inte vet exakt när paketet kommer.
 function tensionRushBuy(state: SimulationState): SimulationState {
   if (state.economy.businessClass !== 'foodtruck') return state;
   const inService = state.day.period === 'lunch' || state.day.period === 'dinner';
   if (!inService) return state;
   if (state.day.tensionMoves?.rushBuyAt != null) return state;
+  // Leverantören stänger kl. 20.00 — ingen rush buy efter det.
+  if (clockMinutes(state) >= TENSION.rushBuyLastClock) return state;
   const { portions, costSek } = truckPackDetails('small');
   const rushCost = Math.round(costSek * TENSION.rushBuyPriceK);
   if (state.cash < rushCost) return state;
-  // Delay: rushBuyDelayCells × CLOCK.cellMinutes × 60 sim-sekunder in i framtiden.
-  const arrivesAt = state.simTime + TENSION.rushBuyDelayCells * CLOCK.cellMinutes * INCIDENTS.simSecondsPerMinute;
+  // Slumpad delay inom [1, 3] rutor med fröet + dagnummer + simTime.
+  const [lo, hi] = TENSION.rushBuyDelayCells;
+  const seed = state.seed ?? 0;
+  const roll = (signedKey(seed, `tension|rushbuy|${state.day.dayNumber}|${Math.floor(state.simTime)}`) + 1) / 2; // 0..1
+  const cells = Math.max(lo, Math.min(hi, lo + Math.floor(roll * (hi - lo + 1))));
+  const arrivesAt = state.simTime + cells * CLOCK.cellMinutes * INCIDENTS.simSecondsPerMinute;
   const next: SimulationState = {
     ...state,
     day: {
@@ -1216,7 +1226,7 @@ function tensionRushBuy(state: SimulationState): SimulationState {
   postLedger(next, {
     category: 'stock',
     amount: -rushCost,
-    cause: `Skicka efter mer · ${portions} portioner i småpack (1,5×) · kommer ${TENSION.rushBuyDelayCells} halvtimmesrutor`,
+    cause: `Skicka efter mer · ${portions} portioner i småpack (1,5×) · kommer om 30–90 min`,
     causeId: 'tension-rush-buy'
   });
   return next;
@@ -3445,6 +3455,15 @@ function advanceTick(state: SimulationState): SimulationState {
     // byns flöde) men väljer en annan krog.
     if (arrival.all > 0) {
       draft.day = { ...draft.day, arrivalsToday: (draft.day.arrivalsToday ?? 0) + arrival.all };
+      // ORDER 389F.1 — räkna ankomster per halvtimmesruta vid vagnen.
+      if (draft.economy.businessClass === 'foodtruck') {
+        const cellMin = CLOCK.cellMinutes;
+        const startMin = SITTING.serviceStartHour * INCIDENTS.minutesPerHour;
+        const cellIdx = Math.max(0, Math.floor((clockMinutes(draft) - startMin) / cellMin));
+        const cells = { ...(draft.day.truckCellArrivals ?? {}) };
+        cells[cellIdx] = (cells[cellIdx] ?? 0) + arrival.all;
+        draft.day = { ...draft.day, truckCellArrivals: cells };
+      }
     }
     // ORDER 292 — rusningens vågor (rush.ts): sällskap som når dörren nu.
     const wave = admitToQueue(draft, tickRush(draft, rng, arrivalAttraction(draft)));

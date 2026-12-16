@@ -59,7 +59,7 @@ export function TensionMovesCard() {
         disabled={!!moves.rushBuyAt || sim.cash < rushCost}
         done={!!moves.rushBuyAt}
         label={t.rushBuy}
-        sub={t.rushBuySub(smallPack.portions, kr(rushCost), TENSION.rushBuyDelayCells)}
+        sub={t.rushBuySub(smallPack.portions, kr(rushCost))}
         onClick={() => dispatch({ type: 'TENSION_RUSH_BUY' })}
         testid="tension-rush-buy"
       />
