@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SITTING, TENSION, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -906,6 +906,10 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyItems(state, action.items, action.discount);
     case 'BUY_TRUCK_PACK':
       return buyTruckPack(state, action.pack);
+    case 'BUY_SHORT_DATE':
+      return buyShortDate(state);
+    case 'DECLINE_SHORT_DATE':
+      return state.day.shortDateOffer ? { ...state, day: { ...state.day, shortDateOffer: null } } : state;
     case 'TENSION_RUSH_BUY':
       return tensionRushBuy(state);
     case 'TENSION_TELL_QUEUE':
@@ -1199,6 +1203,33 @@ function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState 
     amount: -costSek,
     cause: strings.truckStock.ledger(pack === 'large' ? strings.truckStock.largePack : strings.truckStock.smallPack, portions),
     causeId: `truck-pack-${pack}`
+  });
+  return next;
+}
+
+// ORDER 390C (Anders 2026-12-16) — spelaren tackar ja till morgonens
+// kort-datum-erbjudande. Partiet håller bara 1 kväll (shelf 1 oavsett
+// livsmedel) och kostar (1 − discount) × ordinarie pris.
+function buyShortDate(state: SimulationState): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  const offer = state.day.shortDateOffer;
+  if (!offer) return state;
+  const details = truckPackDetails(offer.pack);
+  const costSek = Math.round(details.costSek * (1 - offer.discount));
+  if (state.cash < costSek) return state;
+  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  const nextInv = addTruckLot(inv, offer.pack, state.day.dayNumber, { shortDate: true, discount: offer.discount });
+  const next: SimulationState = {
+    ...state,
+    day: { ...state.day, truckInventory: nextInv, stockBoughtToday: true, shortDateOffer: null }
+  };
+  applyCashDelta(next, -costSek);
+  postLedger(next, {
+    category: 'stock',
+    amount: -costSek,
+    cause: `Kort datum · ${details.portions} portioner (−${Math.round(offer.discount * 100)} %) · håller 1 kväll`,
+    causeId: 'short-date-buy'
   });
   return next;
 }
@@ -2852,9 +2883,36 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // har passerat går till sopbilen (värdet skrivs i kassaboken och eventet i
       // strömmen), resten står kvar till nästa dag.
       if (next.economy.businessClass === 'foodtruck' && next.day.truckInventory) {
+        // ORDER 390C (Anders 2026-12-16) — räkna sålda kort-datum-portioner INNAN
+        // settleTruckWaste (som rensar expired lots). Portioner sålda = inköp −
+        // kvarvarande − kommer-att-slängas (allt shortDate går ut i kväll).
+        const shortDateInInventoryBefore = next.day.truckInventory.lots
+          .filter((l) => l.shortDate && (l.item === 'korv' || !l.item))
+          .reduce((a, l) => a + l.portions, 0);
+        const shortDatePurchasedToday = next.day.truckInventory.lots
+          .filter((l) => l.shortDate && l.boughtOn === next.day.dayNumber && l.item === 'korv')
+          .reduce((a, l) => a + l.portions, 0);
+        const shortDateSold = Math.max(0, shortDatePurchasedToday - shortDateInInventoryBefore);
+        void shortDateInInventoryBefore;
         const settled = settleTruckWaste(next.day.truckInventory, next.day.dayNumber);
         next.day = { ...next.day, truckInventory: settled.inv };
         next.lastTruckWaste = settled.waste;
+        // ORDER 390C — räkna sålda och slängda kort-datum-portioner, applicera
+        // ekologisk bonus för räddad mat (+0,02/portion).
+        const shortDateWasted = settled.waste.shortDateWastedPortions;
+        const shortDateSoldFinal = Math.max(0, shortDatePurchasedToday - shortDateWasted);
+        void shortDateSold;
+        next.day = { ...next.day, shortDateSoldPortions: shortDateSoldFinal, shortDateWastedPortions: shortDateWasted };
+        if (shortDateSoldFinal > 0) {
+          const rescuedLift = shortDateSoldFinal * SHORT_DATE.rescuedEcoPerPortion;
+          next.capitals.values.ecological = Math.min(1, next.capitals.values.ecological + rescuedLift);
+          next.eventStream = [...next.eventStream, {
+            at: next.simTime,
+            text: `Kort datum: ${shortDateSoldFinal} av ${shortDatePurchasedToday} sålda · räddad mat · ekologiskt +${rescuedLift.toFixed(2)}`,
+            category: 'ambient', causeTag: null, causeChainId: null,
+            sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
+          }];
+        }
         // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — varukostnaden för
         // det som slängs (wastedGoodsSek) räknas redan som dagens kostnad eftersom
         // inköpet drogs vid BUY_TRUCK_PACK. Här läggs miljöavgiften (TRUCK_WASTE)
@@ -3435,6 +3493,19 @@ function advanceTick(state: SimulationState): SimulationState {
   const rng = createRng(draft.rngState);
   const tickSeconds = 0.2;
   draft.simTime += tickSeconds;
+  // ORDER 390C (Anders 2026-12-16) — morgonens erbjudande om kort datum.
+  // Rolla en gång per morgon när businessClass = foodtruck och fältet ännu
+  // inte är satt (initialDay sätter undefined → null efter första rullan).
+  if (draft.economy.businessClass === 'foodtruck' && draft.day.period === 'morning' && draft.day.shortDateOffer === undefined) {
+    const offerRoll = rng.next();
+    if (offerRoll < SHORT_DATE.offerChance) {
+      const packRoll = rng.next();
+      const pack = packRoll < SHORT_DATE.largePackShare ? 'large' : 'small';
+      draft.day = { ...draft.day, shortDateOffer: { pack, discount: SHORT_DATE.discount } };
+    } else {
+      draft.day = { ...draft.day, shortDateOffer: null };
+    }
+  }
   // ORDER 303 E — personalens ork sjunker under kvällen med öppna dörrar.
   // ORDER 316 — rättat: doorsOpenAt nollas när dörrarna öppnat, så orken
   // sjönk aldrig (personalen stod på 1,0 hela kvällen). doorsOpenedThisService

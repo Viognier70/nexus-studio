@@ -2552,6 +2552,22 @@ export const TRUCK_WASTE = {
   ecologicalLiftPerCleanEvening: 0.05
 } as const;
 
+// ORDER 390C (Anders 2026-12-16) — erbjudandet med kort datum. Leverantören
+// erbjuder ibland på morgonen ett parti med rabatt som bara håller 1 kväll.
+// Såld mat ger ekologiska poäng för räddad mat; osåld blir svinn som annat.
+export const SHORT_DATE = {
+  section: 'Verksamhetsklasserna',
+  // Sannolikhet per morgon att ett erbjudande kommer.
+  offerChance: 0.3,
+  // Rabatten mot ordinarie pris (0,4 = 40 % av).
+  discount: 0.4,
+  // Ekologiska poäng per såld kort-datum-portion (räddad mat).
+  rescuedEcoPerPortion: 0.02,
+  // Mängden i erbjudandet: små pack (5) eller stor (20), lika sannolikhet.
+  // (Mer avancerat urval kan komma i senare justering; startvärde: 0.5 stor.)
+  largePackShare: 0.5
+} as const;
+
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,
 // andra provspelet): "Gästerna får kost (till exempel vegetarian, vegan,
 // allergi) och plånbok. Saknas ett alternativ tappar man försäljning och

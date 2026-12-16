@@ -1045,6 +1045,13 @@ export interface DayState {
   // spawn för foodtruck, så byn-flödet är ensam källa (pricken, figuren och
   // gästen är samma person; 389F §9-10).
   truckByVillageLife?: boolean;
+  // ORDER 390C (Anders 2026-12-16) — morgonens kort-datum-erbjudande från
+  // leverantören. Dras per morgon med sannolikhet SHORT_DATE.offerChance.
+  // Spelaren kan köpa via BUY_SHORT_DATE-actionen. Nollställs vid dagsrollover.
+  shortDateOffer?: { pack: 'small' | 'large'; discount: number } | null;
+  // Kort-datum-portioner sålda och slängda i kväll (för bokslut och harness).
+  shortDateSoldPortions?: number;
+  shortDateWastedPortions?: number;
   // ORDER 389G §8 (Anders 2026-12-16) — byns walkers som simuleringens
   // tillstånd. Reducern (tickVillageWalkers i sim/villageWalkers.ts) föder,
   // flyttar, låter omval ske, och materialiserar sim.guests. VillageLife läser
@@ -2032,6 +2039,10 @@ export interface EventLogEntry {
 
 export type SimAction =
   | { type: 'TICK'; dt: number }
+  // ORDER 390C (Anders 2026-12-16) — spelaren tackar ja till kort-datum-erbjudandet.
+  | { type: 'BUY_SHORT_DATE' }
+  // Avstå från erbjudandet (ger ingen effekt men loggas för portfolion).
+  | { type: 'DECLINE_SHORT_DATE' }
   // ORDER 292 — spelaren ger ett sällskap i kön bord först (null tar bort valet).
   | { type: 'SEAT_FIRST'; key: string | null }
   // ORDER 288 — rivalen som gränssnitt: vem som styr en rival, och en

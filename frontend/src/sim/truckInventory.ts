@@ -39,6 +39,8 @@ export interface TruckPortionLot {
   lastEvening: number;
   /** Vad en enhet kostade vid inköpet (storpack ger lägre tal). */
   perPortionSek: number;
+  /** ORDER 390C — partiet köpt som kort datum (shelf 1, rabatterat, räddad mat). */
+  shortDate?: boolean;
 }
 
 export interface TruckInventory {
@@ -95,23 +97,34 @@ export function truckPackDetails(pack: TruckPack): { portions: number; costSek: 
 }
 
 /** Lägg till ett parti: tre lots (korv/bröd/tillbehör) med egen hållbarhet. */
-export function addTruckLot(inv: TruckInventory, pack: TruckPack, day: number): TruckInventory {
-  const { portions, perPortionSek } = truckPackDetails(pack);
+export function addTruckLot(inv: TruckInventory, pack: TruckPack, day: number, opts?: { shortDate?: boolean; discount?: number }): TruckInventory {
+  const details = truckPackDetails(pack);
+  const portions = details.portions;
   if (portions <= 0) return inv;
+  // ORDER 390C — kort datum: lower pris (discount), shelf always 1 (going out tonight).
+  const discount = opts?.shortDate ? (opts.discount ?? 0) : 0;
+  const perPortionSek = details.perPortionSek * (1 - discount);
   const lots = inv.lots.map((l) => ({ ...l }));
   for (const item of ['korv', 'bread', 'extras'] as const) {
     const share = ITEM_COST_SHARE[item];
-    // Korv och bröd: 1 enhet per portion. Tillbehör: TRUCK_INVENTORY.extrasPerPortion
-    // enheter per portion (1/20 = 0,05 enheter per portion; 1 enhet räcker 20 portioner).
     const itemPortions = item === 'extras' ? portions * TRUCK_INVENTORY.extrasPerPortion : portions;
-    // Per-enhets-pris: total varukost för paketet × andel / antal enheter.
     const totalItemCost = portions * perPortionSek * share;
     const itemPerSek = itemPortions > 0 ? totalItemCost / itemPortions : 0;
-    const lastEvening = day + truckShelfEvenings(item) - 1;
-    const same = lots.find((l) => l.item === item && l.boughtOn === day && l.lastEvening === lastEvening && Math.abs(l.perPortionSek - itemPerSek) < 0.001);
+    // Kort datum tvingar shelf 1 oavsett livsmedel (partiet går ut i kväll).
+    const shelf = opts?.shortDate ? 1 : truckShelfEvenings(item);
+    const lastEvening = day + shelf - 1;
+    const lotShortDate = opts?.shortDate ?? false;
+    const same = lots.find((l) =>
+      l.item === item &&
+      l.boughtOn === day &&
+      l.lastEvening === lastEvening &&
+      Math.abs(l.perPortionSek - itemPerSek) < 0.001 &&
+      (l.shortDate ?? false) === lotShortDate
+    );
     if (same) same.portions += itemPortions;
-    else lots.push({ item, portions: itemPortions, boughtOn: day, lastEvening, perPortionSek: itemPerSek });
+    else lots.push({ item, portions: itemPortions, boughtOn: day, lastEvening, perPortionSek: itemPerSek, ...(lotShortDate ? { shortDate: true } : {}) });
   }
+  // FIFO per item: äldst först (shortDate går ut i kväll så får lägst lastEvening).
   lots.sort((a, b) => a.lastEvening - b.lastEvening || a.boughtOn - b.boughtOn);
   return { ...inv, lots };
 }
@@ -175,6 +188,8 @@ export interface TruckWasteSettlement {
   /** Bakåtkompatibelt: wastedGoodsSek + wasteFeeSek (hela draget från kassan). */
   wastedSek: number;
   carriedPortions: number;
+  /** ORDER 390C — kort-datum-portioner som slängdes (för bokslut och eko-minus). */
+  shortDateWastedPortions: number;
 }
 
 /**
@@ -185,6 +200,7 @@ export interface TruckWasteSettlement {
  */
 export function settleTruckWaste(inv: TruckInventory, day: number): { inv: TruckInventory; waste: TruckWasteSettlement } {
   let wastedGoodsSek = 0;
+  let shortDateWastedPortions = 0;
   const wastedByItem: Record<string, number> = { korv: 0, bread: 0, extras: 0, '': 0 };
   const kept: TruckPortionLot[] = [];
   for (const l of inv.lots) {
@@ -193,6 +209,9 @@ export function settleTruckWaste(inv: TruckInventory, day: number): { inv: Truck
       const key = l.item ?? '';
       wastedByItem[key] = (wastedByItem[key] ?? 0) + l.portions;
       wastedGoodsSek += l.portions * l.perPortionSek;
+      if (l.shortDate && (l.item === 'korv' || l.item === 'bread' || !l.item)) {
+        shortDateWastedPortions += l.portions;
+      }
     } else {
       kept.push({ ...l });
     }
@@ -213,7 +232,8 @@ export function settleTruckWaste(inv: TruckInventory, day: number): { inv: Truck
     wastedGoodsSek: Math.round(wastedGoodsSek),
     wasteFeeSek,
     wastedSek: Math.round(wastedGoodsSek) + wasteFeeSek,
-    carriedPortions
+    carriedPortions,
+    shortDateWastedPortions: Math.round(shortDateWastedPortions)
   };
   return { inv: { lots: kept, startPortions: 0, servedTonight: 0 }, waste };
 }
