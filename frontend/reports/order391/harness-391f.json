@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17T17:35:11.287Z",
+  "asOf": "2026-12-17T19:15:05.716Z",
   "note": "ORDER 391F — harness för satsningar (20 frön × 4 veckor × 4 strategier).",
   "seeds": [
     200,
@@ -34,35 +34,35 @@
     {
       "strategy": "kunnigSatsningar",
       "n": 480,
-      "avgResultSek": 787,
-      "avgRevenueSek": 2596,
-      "avgCampaignSpend": 122.5,
+      "avgResultSek": 2501,
+      "avgRevenueSek": 4607,
+      "avgCampaignSpend": 201.7,
       "guestChefDays": 20,
-      "guestChefDaysProfitable": 2
+      "guestChefDaysProfitable": 12
     },
     {
       "strategy": "satsarAlltidMax",
-      "n": 486,
-      "avgResultSek": -435,
-      "avgRevenueSek": 2853,
+      "n": 481,
+      "avgResultSek": 76,
+      "avgRevenueSek": 4878,
       "avgCampaignSpend": 2600,
-      "guestChefDays": 4,
-      "guestChefDaysProfitable": 1
+      "guestChefDays": 26,
+      "guestChefDaysProfitable": 5
     },
     {
       "strategy": "gastspelUtanForberedelse",
       "n": 480,
-      "avgResultSek": 1094,
-      "avgRevenueSek": 2693,
+      "avgResultSek": 1419,
+      "avgRevenueSek": 3085,
       "avgCampaignSpend": 0,
       "guestChefDays": 20,
-      "guestChefDaysProfitable": 1
+      "guestChefDaysProfitable": 3
     },
     {
       "strategy": "satsarAldrig",
       "n": 480,
-      "avgResultSek": 1136,
-      "avgRevenueSek": 2679,
+      "avgResultSek": 2749,
+      "avgRevenueSek": 4523,
       "avgCampaignSpend": 0,
       "guestChefDays": 0,
       "guestChefDaysProfitable": 0

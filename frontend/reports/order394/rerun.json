@@ -1,0 +1,97 @@
+{
+  "asOf": "2026-12-17T19:08:40.917Z",
+  "note": "ORDER 394 Del 4 — kör om 390/391F med nya rykte-kalibreringen + kunnig slänger gårdagens bröd",
+  "seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "days": 28,
+  "strategies": [
+    "kunnig",
+    "alltidMax",
+    "alltidKortDatum",
+    "ignorerande"
+  ],
+  "rows": [
+    {
+      "strategy": "kunnig",
+      "n": 240,
+      "avgResultSek": 3018,
+      "pctSlut": 31,
+      "pctFaKvar": 43,
+      "avgStaleBread": 0,
+      "avgWasteShare": 0.6,
+      "avgEcoEnd": 0.178,
+      "avgRepEnd": 0.613,
+      "avgPurchased": 36.167,
+      "repByWeek": {
+        "week1": 0.645,
+        "week2": 0.605,
+        "week3": 0.547,
+        "week4": 0.592
+      }
+    },
+    {
+      "strategy": "alltidMax",
+      "n": 240,
+      "avgResultSek": 2588,
+      "pctSlut": 0,
+      "pctFaKvar": 96,
+      "avgStaleBread": 27.533,
+      "avgWasteShare": 0.546,
+      "avgEcoEnd": 0.189,
+      "avgRepEnd": 0.363,
+      "avgPurchased": 26.417,
+      "repByWeek": {
+        "week1": 0.341,
+        "week2": 0.387,
+        "week3": 0.257,
+        "week4": 0.241
+      }
+    },
+    {
+      "strategy": "alltidKortDatum",
+      "n": 240,
+      "avgResultSek": 2898,
+      "pctSlut": 20,
+      "pctFaKvar": 53,
+      "avgStaleBread": 13.133,
+      "avgWasteShare": 0.258,
+      "avgEcoEnd": 0.443,
+      "avgRepEnd": 0.438,
+      "avgPurchased": 25.792,
+      "repByWeek": {
+        "week1": 0.443,
+        "week2": 0.412,
+        "week3": 0.331,
+        "week4": 0.339
+      }
+    },
+    {
+      "strategy": "ignorerande",
+      "n": 240,
+      "avgResultSek": 1233,
+      "pctSlut": 0,
+      "pctFaKvar": 100,
+      "avgStaleBread": 30.867,
+      "avgWasteShare": 0.792,
+      "avgEcoEnd": 0.188,
+      "avgRepEnd": 0.351,
+      "avgPurchased": 80,
+      "repByWeek": {
+        "week1": 0.324,
+        "week2": 0.344,
+        "week3": 0.271,
+        "week4": 0.242
+      }
+    }
+  ]
+}
