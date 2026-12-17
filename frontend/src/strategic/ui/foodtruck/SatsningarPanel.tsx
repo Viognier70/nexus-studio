@@ -1,15 +1,97 @@
 // ORDER 391A + ORDER 393 Del 4 (Anders 2026-12-17) — satsnings-panelen i
-// förberedelsen enligt D17. Minimal funktionell panel (marknadsföring +
-// gästspel). Pixel-perfekt D17-matchning flaggad som senare arbete.
+// förberedelsen enligt D17 bild 01. Tre kolumner (Små/Medelstora/Stora),
+// kort med namn, kostnad, gästgrupp (prickar i radarfärg) och kunskapsform.
 //
-// BESLUT_SPELET_VARNAR_INTE: visar kostnad, ingen prognos för antal gäster.
-// Följderna syns efteråt i bokslutet (transfer-switched-to-rival,
-// transfer-waste-share, Dagbladet, historiken).
+// BESLUT_SPELET_VARNAR_INTE: korten visar kostnad + gästgrupp + tid +
+// kunskapsform. Ingen prognos för antal gäster.
 
 import { strings } from '../../../content/strings';
 import { useLanguage } from '../../../content/language';
 import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider';
 import { CAMPAIGNS, GUEST_CHEF } from '../../../sim/balance';
+
+// D17-palett: radar-färger per gästgrupp. Samma som 389F RadarPanel.
+const GROUP_COLOR = {
+  student: '#1f5aa8',
+  middle: '#8a4f0a',
+  high: '#5b2a7a',
+  all: '#4f6b45'
+} as const;
+
+const FORM_COLOR = {
+  veta: '#9b5fb4',      // episteme, D14c-lila
+  gora: '#b8732c',      // techne, D14c-orange
+  bedoma: '#3d7b46'     // phronesis, D14c-grön
+} as const;
+
+type Form = 'veta' | 'gora' | 'bedoma';
+type Group = 'student' | 'middle' | 'high' | 'all';
+
+function Pill({ group, label }: { group: Group; label: string }) {
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: '4px',
+      background: GROUP_COLOR[group], color: 'white',
+      padding: '2px 6px', borderRadius: '3px', fontSize: '0.75em'
+    }}>
+      <span style={{ width: '6px', height: '6px', background: 'white', borderRadius: '50%' }} />
+      {label}
+    </span>
+  );
+}
+
+function FormTag({ form, label }: { form: Form; label: string }) {
+  return (
+    <span style={{
+      display: 'inline-block', color: FORM_COLOR[form],
+      fontSize: '0.75em', fontWeight: 700, letterSpacing: '0.05em'
+    }}>
+      {label}
+    </span>
+  );
+}
+
+interface CardProps {
+  testId: string;
+  name: string;
+  sub: string;
+  costSek: number;
+  group: Group;
+  groupLabel: string;
+  duration: string;
+  form: Form;
+  formLabel: string;
+  action: React.ReactNode;
+  locked?: boolean;
+  lockReason?: string;
+}
+
+function Card(p: CardProps) {
+  const sv = true; void sv;
+  return (
+    <div data-testid={p.testId} style={{
+      background: p.locked ? '#2c1e15' : '#f5ead5',
+      color: p.locked ? '#8a7a5f' : '#2c1e15',
+      border: p.locked ? '1px dashed #5a4a33' : '2px solid #d7a24c',
+      borderRadius: '6px', padding: '10px',
+      display: 'grid', gap: '6px', fontSize: '0.9em'
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
+        <strong style={{ fontSize: '1em' }}>{p.name}</strong>
+        <span style={{ fontWeight: 700 }}>{p.costSek > 0 ? `${p.costSek} kr` : '—'}</span>
+      </div>
+      <div style={{ fontSize: '0.85em', opacity: 0.85 }}>{p.sub}</div>
+      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <Pill group={p.group} label={p.groupLabel} />
+        <span style={{ fontSize: '0.75em', opacity: 0.7 }}>⏱ {p.duration}</span>
+        <FormTag form={p.form} label={p.formLabel} />
+      </div>
+      {p.locked ? (
+        <div style={{ fontSize: '0.8em', opacity: 0.7, fontStyle: 'italic' }}>🔒 {p.lockReason}</div>
+      ) : p.action}
+    </div>
+  );
+}
 
 export function SatsningarPanel() {
   const sim = useSimState();
@@ -23,96 +105,209 @@ export function SatsningarPanel() {
   if (sim.day.period !== 'morning') return null;
 
   const campaignsToday = sim.day.campaignsToday ?? [];
-  const spentTodayFor = (channel: string) =>
+  const spentFor = (channel: string) =>
     campaignsToday.filter((c) => c.channel === channel).reduce((a, c) => a + c.amountSek, 0);
-
+  const pickedActivity = sim.day.pickedActivityIds?.[0] ?? null;
   const booking = sim.economy.guestChefBooking;
   const bookDay = sim.day.dayNumber + GUEST_CHEF.bookLeadEvenings;
   const starAvailable = sim.reputation >= GUEST_CHEF.starReputationThreshold;
 
+  const canPickActivity = !pickedActivity && !booking;
+  const activityNote = pickedActivity
+    ? (sv ? 'En aktivitet vald i kväll' : 'One activity picked tonight')
+    : booking && booking.dayNumber === sim.day.dayNumber
+      ? (sv ? 'Gästspel tar aktivitetsplatsen' : 'Guest chef takes the activity slot')
+      : '';
+
+  const btn = (testId: string, label: string, onClick: () => void, disabled = false) => (
+    <button type="button" data-testid={testId} disabled={disabled}
+      style={{
+        padding: '4px 8px', borderRadius: '3px', fontSize: '0.85em',
+        background: disabled ? '#c8b088' : '#d7a24c', color: '#2c1e15',
+        border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
+        opacity: disabled ? 0.6 : 1
+      }}
+      onClick={onClick}
+    >
+      {label}
+    </button>
+  );
+
   return (
-    <section className="nx-paper" data-testid="satsningar-panel" style={{ padding: '16px', display: 'grid', gap: '12px', maxWidth: '680px' }}>
-      <header>
-        <div className="nx-label">{strings.d14b.prep.tabPlats}</div>
-        <h2 className="nx-heading" style={{ margin: 0 }}>{s.heading}</h2>
+    <section className="nx-paper" data-testid="satsningar-panel" style={{
+      padding: '16px', display: 'grid', gap: '12px',
+      background: '#ede1c8', color: '#2c1e15', maxWidth: '100%'
+    }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div>
+          <div className="nx-label" style={{ color: '#9e3b2c' }}>{s.tab}</div>
+          <h2 style={{ margin: 0, fontFamily: 'Young Serif, serif' }}>{s.heading}</h2>
+        </div>
+        <span style={{ fontSize: '0.8em', opacity: 0.7 }}>{s.noPrognosis}</span>
       </header>
 
-      {/* Marknadsföring — fyra kanaler */}
-      <div data-testid="satsningar-marketing" style={{ display: 'grid', gap: '8px' }}>
-        <div className="nx-label">{s.marketing.heading}</div>
-        <p className="nx-small">{s.marketing.sub}</p>
-        {(['posters', 'shortVideo', 'imageFeed', 'dagbladet'] as const).map((channel) => {
-          const spec = CAMPAIGNS.channels[channel];
-          const spent = spentTodayFor(channel);
-          return (
-            <div key={channel} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px', padding: '6px 8px', background: '#f5ead5', borderRadius: '4px' }}>
-              <div>
-                <strong>{s.marketing.channels[channel]}</strong>
-                <div className="nx-small" style={{ opacity: 0.7 }}>
-                  {sv ? `Verkar ${spec.verkansKvallar} kvällar` : `Lasts ${spec.verkansKvallar} evenings`}
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                {spent > 0 && <span className="nx-small">{s.marketing.spendDone(kr(spent))}</span>}
-                <button
-                  type="button"
-                  className="nx-btn nx-btn-secondary"
-                  data-testid={`satsningar-campaign-${channel}`}
-                  onClick={() => dispatch({ type: 'SPEND_ON_CAMPAIGN', channel, amountSek: spec.costSek })}
-                >
-                  {s.marketing.spend(kr(spec.costSek))}
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+        {/* KOLUMN: Små */}
+        <div data-testid="satsningar-col-small" style={{ display: 'grid', gap: '8px' }}>
+          <div className="nx-label" style={{ textAlign: 'center', letterSpacing: '0.1em' }}>{s.cols.small}</div>
 
-      {/* Gästspel */}
-      <div data-testid="satsningar-guestchef" style={{ display: 'grid', gap: '8px' }}>
-        <div className="nx-label">{s.guestChef.heading}</div>
-        <p className="nx-small">{s.guestChef.sub}</p>
-        {booking ? (
-          <div style={{ padding: '6px 8px', background: '#efc75e22', borderRadius: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span>{s.guestChef.booked(booking.chefName, booking.dayNumber)}</span>
-            <button
-              type="button"
-              className="nx-btn nx-btn-quiet"
-              data-testid="satsningar-cancel-chef"
+          {/* Marknadsföring — fyra kanaler som ett kort */}
+          <Card
+            testId="card-marketing"
+            name={s.marketing.heading}
+            sub={s.marketing.sub}
+            costSek={0}
+            group="all"
+            groupLabel={sv ? 'alla' : 'all'}
+            duration={sv ? '2-4 kvällar' : '2-4 evenings'}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            action={
+              <div style={{ display: 'grid', gap: '4px' }}>
+                {(['posters', 'shortVideo', 'imageFeed', 'dagbladet'] as const).map((ch) => {
+                  const spec = CAMPAIGNS.channels[ch];
+                  const spent = spentFor(ch);
+                  return (
+                    <div key={ch} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px', fontSize: '0.8em' }}>
+                      <span>{s.marketing.channels[ch]}</span>
+                      {spent > 0 && <span style={{ color: '#3d7b46' }}>✓ {kr(spent)} kr</span>}
+                      {btn(`satsningar-campaign-${ch}`, `+${kr(spec.costSek)} kr`, () => dispatch({ type: 'SPEND_ON_CAMPAIGN', channel: ch, amountSek: spec.costSek }))}
+                    </div>
+                  );
+                })}
+              </div>
+            }
+          />
+
+          {/* Provsmakning (befintlig TASTING-activity) */}
+          <Card
+            testId="card-tasting"
+            name={sv ? 'Provsmakning på torget' : 'Tasting on the square'}
+            sub={sv ? 'Eftermiddagen före luckan öppnar' : 'Afternoon before the hatch opens'}
+            costSek={600}
+            group="all"
+            groupLabel={sv ? 'förbipasserande' : 'passers-by'}
+            duration={sv ? 'eftermiddagen' : 'afternoon'}
+            form="gora"
+            formLabel={sv ? 'Göra' : 'Do'}
+            action={pickedActivity === 'tasting'
+              ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
+              : btn('satsningar-pick-tasting', sv ? 'Välj' : 'Pick',
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'tasting' }),
+                  !canPickActivity)}
+          />
+        </div>
+
+        {/* KOLUMN: Medelstora */}
+        <div data-testid="satsningar-col-medium" style={{ display: 'grid', gap: '8px' }}>
+          <div className="nx-label" style={{ textAlign: 'center', letterSpacing: '0.1em' }}>{s.cols.medium}</div>
+
+          <Card
+            testId="card-temakvall"
+            name={sv ? 'Temakväll · kökets ursprung' : 'Theme evening · origin of the kitchen'}
+            sub={sv ? 'Kulturintresserade. Menyn måste hålla.' : 'Culture-focused guests. Menu must hold up.'}
+            costSek={1200}
+            group="middle"
+            groupLabel={sv ? 'medel' : 'middle'}
+            duration={sv ? 'en kväll' : 'one evening'}
+            form="veta"
+            formLabel={sv ? 'Veta' : 'Know'}
+            action={pickedActivity === 'temakvall'
+              ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
+              : btn('satsningar-pick-temakvall', sv ? 'Välj' : 'Pick',
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'temakvall' }),
+                  !canPickActivity)}
+          />
+
+          <Card
+            testId="card-studentkvall"
+            name={sv ? 'Studentkväll' : 'Student evening'}
+            sub={sv ? 'Många studenter. Låg marginal, stort tryck.' : 'Many students. Low margin, high pressure.'}
+            costSek={400}
+            group="student"
+            groupLabel={sv ? 'studenter' : 'students'}
+            duration={sv ? 'en kväll' : 'one evening'}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            action={pickedActivity === 'studentkvall'
+              ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
+              : btn('satsningar-pick-studentkvall', sv ? 'Välj' : 'Pick',
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'studentkvall' }),
+                  !canPickActivity)}
+          />
+
+          <Card
+            testId="card-producent"
+            name={sv ? 'Samarbete · Granlunda' : 'Collaboration · Granlunda'}
+            sub={sv ? 'Dyrare inköp; ekologiskt och socialt plus.' : 'Higher cost; ecological and social plus.'}
+            costSek={800}
+            group="high"
+            groupLabel={sv ? 'medel + hög' : 'middle + high'}
+            duration={sv ? 'en kväll' : 'one evening'}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            action={pickedActivity === 'producent'
+              ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
+              : btn('satsningar-pick-producent', sv ? 'Välj' : 'Pick',
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'producent' }),
+                  !canPickActivity)}
+          />
+        </div>
+
+        {/* KOLUMN: Stora */}
+        <div data-testid="satsningar-col-large" style={{ display: 'grid', gap: '8px' }}>
+          <div className="nx-label" style={{ textAlign: 'center', letterSpacing: '0.1em' }}>{s.cols.large}</div>
+
+          <Card
+            testId="card-gastkock"
+            name={sv ? 'Gästkock · Saga Lindvret' : 'Guest chef · Saga Lindvret'}
+            sub={sv ? 'Bokas 3 kvällar fram. Kännedom avgör.' : 'Booked 3 evenings ahead. Awareness decides.'}
+            costSek={GUEST_CHEF.campusFeeSek}
+            group="high"
+            groupLabel={sv ? 'hög' : 'high'}
+            duration={sv ? `om ${GUEST_CHEF.bookLeadEvenings} kvällar` : `in ${GUEST_CHEF.bookLeadEvenings} evenings`}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            action={booking
+              ? <span style={{ color: '#3d7b46', fontSize: '0.85em' }}>{s.guestChef.booked(booking.chefName, booking.dayNumber)}</span>
+              : btn('satsningar-book-campus', sv ? 'Boka' : 'Book',
+                  () => dispatch({ type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'Saga Lindvret', dayNumber: bookDay }))}
+          />
+
+          <Card
+            testId="card-stjarnkock"
+            name={sv ? 'Stjärnkock · Elias Bergkvist' : 'Star chef · Elias Bergkvist'}
+            sub={sv ? 'Högt arvode, hög risk, hög vinst.' : 'High fee, high risk, high reward.'}
+            costSek={GUEST_CHEF.starFeeSek}
+            group="high"
+            groupLabel={sv ? 'hög' : 'high'}
+            duration={sv ? `om ${GUEST_CHEF.bookLeadEvenings} kvällar` : `in ${GUEST_CHEF.bookLeadEvenings} evenings`}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            locked={!starAvailable}
+            lockReason={s.guestChef.starLocked(GUEST_CHEF.starReputationThreshold.toFixed(2))}
+            action={starAvailable && !booking
+              ? btn('satsningar-book-star', sv ? 'Boka' : 'Book',
+                  () => dispatch({ type: 'BOOK_GUEST_CHEF', kind: 'star', chefName: 'Elias Bergkvist', dayNumber: bookDay }))
+              : <span />}
+          />
+
+          {booking && (
+            <button type="button" data-testid="satsningar-cancel-chef"
               onClick={() => dispatch({ type: 'CANCEL_GUEST_CHEF' })}
+              style={{ padding: '6px', fontSize: '0.85em', background: '#2c1e15', color: '#f5ead5', border: 'none', borderRadius: '3px', cursor: 'pointer' }}
             >
               {s.guestChef.cancel}
             </button>
-          </div>
-        ) : (
-          <>
-            <button
-              type="button"
-              className="nx-btn nx-btn-secondary"
-              data-testid="satsningar-book-campus"
-              onClick={() => dispatch({ type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'Saga Lindvret', dayNumber: bookDay })}
-            >
-              {s.guestChef.bookCampus(kr(GUEST_CHEF.campusFeeSek), bookDay)}
-            </button>
-            {starAvailable ? (
-              <button
-                type="button"
-                className="nx-btn nx-btn-secondary"
-                data-testid="satsningar-book-star"
-                onClick={() => dispatch({ type: 'BOOK_GUEST_CHEF', kind: 'star', chefName: 'Elias Bergkvist', dayNumber: bookDay })}
-              >
-                {s.guestChef.bookStar(kr(GUEST_CHEF.starFeeSek), bookDay)}
-              </button>
-            ) : (
-              <p className="nx-small" style={{ opacity: 0.7, fontStyle: 'italic' }} data-testid="satsningar-star-locked">
-                {s.guestChef.starLocked(GUEST_CHEF.starReputationThreshold.toFixed(2))}
-              </p>
-            )}
-          </>
-        )}
+          )}
+        </div>
       </div>
 
-      <p className="nx-small" style={{ opacity: 0.7, borderTop: '1px solid #c8b088', paddingTop: '8px' }}>{s.noPrognosis}</p>
+      {activityNote && (
+        <div data-testid="satsningar-activity-note" style={{ fontSize: '0.8em', opacity: 0.7, fontStyle: 'italic', textAlign: 'center' }}>
+          {activityNote}
+        </div>
+      )}
     </section>
   );
 }
