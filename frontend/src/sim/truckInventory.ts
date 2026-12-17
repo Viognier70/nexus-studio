@@ -260,6 +260,33 @@ export function recordTruckStockAtOpen(inv: TruckInventory): TruckInventory {
   return { ...inv, startPortions: totalTruckPortions(inv), servedTonight: 0, servedCostSek: 0 };
 }
 
+/** ORDER 394 Del 2 (Anders 2026-12-17) — spelaren slänger ett parti (t.ex.
+ *  gårdagens bröd) från kylen. Returnerar den uppdaterade inventoryn + vad
+ *  som slängdes (portioner + varukostnad) och miljöavgiften. Partiet matchas
+ *  på item + boughtOn + lastEvening (så identiska partier särskiljs säkert). */
+export function discardTruckLot(
+  inv: TruckInventory,
+  match: { item: TruckItem; boughtOn: number; lastEvening: number }
+): { inv: TruckInventory; wastedPortions: number; wastedGoodsSek: number; wasteFeeSek: number } {
+  const idx = inv.lots.findIndex(
+    (l) => l.item === match.item && l.boughtOn === match.boughtOn && l.lastEvening === match.lastEvening
+  );
+  if (idx < 0) return { inv, wastedPortions: 0, wastedGoodsSek: 0, wasteFeeSek: 0 };
+  const lot = inv.lots[idx];
+  const portionEquivalent = match.item === 'extras' ? lot.portions / TRUCK_INVENTORY.extrasPerPortion : lot.portions;
+  const wastedGoodsSek = Math.round(lot.portions * lot.perPortionSek);
+  const wasteFeeSek = wastedGoodsSek > 0
+    ? Math.round(wastedGoodsSek * TRUCK_WASTE.feeShareOfGoods + TRUCK_WASTE.pickupFeeSek)
+    : 0;
+  const nextLots = [...inv.lots.slice(0, idx), ...inv.lots.slice(idx + 1)];
+  return {
+    inv: { ...inv, lots: nextLots },
+    wastedPortions: Math.round(portionEquivalent),
+    wastedGoodsSek,
+    wasteFeeSek
+  };
+}
+
 export interface TruckWasteSettlement {
   dayNumber: number;
   wastedPortions: number;

@@ -1501,7 +1501,14 @@ export const TABLE = {
         sv: 'Spelet tar alltid det som går ut först. Det som står längst fram säljs först.',
         en: 'The game always uses what expires first. What stands at the front is sold first.'
       },
-      empty: { sv: 'Tomt', en: 'Empty' }
+      empty: { sv: 'Tomt', en: 'Empty' },
+      // ORDER 394 Del 2 (Anders 2026-12-17) — valet att slänga ett parti
+      // (t.ex. gårdagens bröd). Slängt blir svinn med miljöavgift.
+      discard: { sv: 'Slänga', en: 'Throw away' },
+      discardFee: {
+        sv: (n: number) => `Miljöavgift ${n} kr`,
+        en: (n: number) => `Waste fee SEK ${n}`
+      }
     },
     offer: {
       kicker: { sv: 'Erbjudande från leverantören', en: 'Offer from the supplier' },

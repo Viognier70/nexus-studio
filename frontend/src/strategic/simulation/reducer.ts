@@ -5,7 +5,7 @@ import { playerTruckSpotOf, truckSpotOpen } from '../../sim/districts';
 import { guestMoodValue } from '../../sim/guestMood';
 import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
-import { addTruckItemLot, addTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckItemPackDetails, truckPackDetails, type TruckItem, type TruckPack } from '../../sim/truckInventory';
+import { addTruckItemLot, addTruckLot, discardTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckItemPackDetails, truckPackDetails, type TruckItem, type TruckPack } from '../../sim/truckInventory';
 import { spreadWord } from '../../sim/streetWord';
 import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/villageMemoryLive';
 import { hasSignatureDish } from '../village/villageMemory';
@@ -915,6 +915,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyTruckPack(state, action.pack);
     case 'BUY_TRUCK_ITEM_PACK':
       return buyTruckItemPack(state, action.item, action.pack);
+    case 'DISCARD_TRUCK_LOT':
+      return discardTruckLotAction(state, action.item, action.boughtOn, action.lastEvening);
     case 'SPEND_ON_CAMPAIGN':
       return spendOnCampaign(state, action.channel, action.amountSek);
     case 'BOOK_GUEST_CHEF':
@@ -1244,6 +1246,45 @@ function buyTruckItemPack(state: SimulationState, item: TruckItem, pack: TruckPa
     cause: `Vagnens lager: ${itemLabel}, ${details.units} ${item === 'extras' ? 'portioner tillbehör' : 'st'}`,
     causeId: `truck-item-${item}-${pack}`
   });
+  return next;
+}
+
+// ORDER 394 Del 2 (Anders 2026-12-17) — Slänga: ett eget Bedöma-val.
+// Spelaren slänger ett brödparti (eller annan vara) från kylen. Slängt
+// blir svinn med miljöavgift och påverkar svinnandel + ekologiska poäng.
+// Avgiften dras direkt från kassan; wasteShare uppdateras vid service-
+// close (recentWasteShares i reducer). Här läggs värdet i day.discardedGoodsSek/Fee.
+function discardTruckLotAction(
+  state: SimulationState,
+  item: TruckItem,
+  boughtOn: number,
+  lastEvening: number
+): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  const inv = state.day.truckInventory;
+  if (!inv) return state;
+  const result = discardTruckLot(inv, { item, boughtOn, lastEvening });
+  if (result.wastedPortions === 0 && result.wastedGoodsSek === 0) return state;
+  const next: SimulationState = {
+    ...state,
+    day: {
+      ...state.day,
+      truckInventory: result.inv,
+      discardedGoodsSek: (state.day.discardedGoodsSek ?? 0) + result.wastedGoodsSek,
+      discardedFeeSek: (state.day.discardedFeeSek ?? 0) + result.wasteFeeSek
+    }
+  };
+  if (result.wasteFeeSek > 0) {
+    applyCashCost(next, result.wasteFeeSek);
+    const itemLabel = item === 'korv' ? 'korv' : item === 'bread' ? 'bröd' : 'tillbehör';
+    postLedger(next, {
+      category: 'waste',
+      amount: -result.wasteFeeSek,
+      cause: `Slängt ${result.wastedPortions} ${itemLabel}: miljöavgift`,
+      causeId: `truck-discard-${item}-${state.day.dayNumber}`
+    });
+  }
   return next;
 }
 
@@ -3050,7 +3091,11 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         // shortDateRescueBonus per sålt parti, efter rörelsen. Tak 1,0.
         {
           const consumedSek = next.day.truckInventory?.servedCostSek ?? 0;
-          const wastedSek = settled.waste.wastedGoodsSek ?? 0;
+          // ORDER 394 Del 2 — DISCARD_TRUCK_LOT lägger varukostnad på dagens
+          // slängda, utöver vad settleTruckWaste sedan hittar (oftast noll då
+          // partiet redan är borta). Summera båda så eko och svinnandel fångar
+          // slängt gårdagens bröd.
+          const wastedSek = (settled.waste.wastedGoodsSek ?? 0) + (next.day.discardedGoodsSek ?? 0);
           const totalSek = consumedSek + wastedSek;
           const wasteShare = totalSek > 0 ? wastedSek / totalSek : 0;
           const window = next.economy.recentWasteShares ?? [];

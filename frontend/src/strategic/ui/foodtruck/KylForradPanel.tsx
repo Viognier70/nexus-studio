@@ -14,6 +14,7 @@ import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider
 import { truckPackDetails, truckShelfEvenings, type TruckItem } from '../../../sim/truckInventory';
 import { calendarFor } from '../../../sim/calendar';
 import { creditLineSek } from '../../../sim/economy';
+import { TRUCK_WASTE } from '../../../sim/balance';
 
 const WEEKDAY_SHORT: Record<string, { sv: string; en: string }> = {
   mon: { sv: 'mån', en: 'Mon' },
@@ -81,9 +82,13 @@ export function KylForradPanel({ onClose }: Props) {
           const shelf = truckShelfEvenings(item);
           const keeps = l.shortDate ? s.keeps1 : s.keeps(shelf);
           const boughtDay = WEEKDAY_SHORT[calendarFor(l.boughtOn).weekday]?.[sv ? 'sv' : 'en'] ?? '';
+          // ORDER 394 Del 2 — brödparti från i går (boughtOn < day) kan slängas.
+          const isYesterdayBread = item === 'bread' && l.boughtOn < day;
+          const discardFee = Math.round(l.portions * l.perPortionSek * TRUCK_WASTE.feeShareOfGoods + TRUCK_WASTE.pickupFeeSek);
           return (
             <div key={idx} className="nx-panel" data-testid={`kyl-lot-${item}-${idx}`}
               data-state={st} data-short-date={!!l.shortDate}
+              data-stale={isYesterdayBread}
               style={{
                 padding: '8px 10px',
                 border: `2px solid ${color}`,
@@ -105,6 +110,17 @@ export function KylForradPanel({ onClose }: Props) {
               <span className="nx-small">{s.bought(boughtDay)}</span>
               <span className="nx-small">{keeps}</span>
               <span className="nx-small" style={{ color, fontWeight: 700 }}>{label}</span>
+              {isYesterdayBread && (
+                <button
+                  type="button"
+                  className="nx-btn nx-btn-quiet"
+                  data-testid={`kyl-discard-${item}-${idx}`}
+                  onClick={() => dispatch({ type: 'DISCARD_TRUCK_LOT', item, boughtOn: l.boughtOn, lastEvening: l.lastEvening })}
+                  style={{ padding: '3px 6px', fontSize: '0.75em', marginTop: '4px', background: '#2c1e15', color: '#f5ead5' }}
+                >
+                  {s.discard} · {s.discardFee(discardFee)}
+                </button>
+              )}
             </div>
           );
         })}

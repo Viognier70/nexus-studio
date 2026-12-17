@@ -1075,6 +1075,11 @@ export interface DayState {
   // slängt / förbrukat + slängt, i kr). Visas i bokslutet som fakta bredvid
   // köksprocenten. Räknas i reducern efter settleTruckWaste.
   wasteShare?: number;
+  // ORDER 394 Del 2 (Anders 2026-12-17) — portioner/kostnad som spelaren
+  // själv slängt i morse (DISCARD_TRUCK_LOT). Räknas in i wasteShare vid
+  // service-close så att slängt gårdagens bröd syns i eko och svinnandel.
+  discardedGoodsSek?: number;
+  discardedFeeSek?: number;
   // ORDER 393 Del 1 (Anders 2026-12-17) — walker-omval: när en walker byter
   // venue via bestVenueForGuestType. switchedFromPlayer = planerade för spelaren
   // men valde rival. switchedToPlayer = planerade för rival men valde spelaren.
@@ -2315,6 +2320,7 @@ export type SimAction =
   // ORDER 360R — storpack/småpack för foodtrucken (portioner till luckan).
   // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
   | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
+  | { type: 'DISCARD_TRUCK_LOT'; item: 'korv' | 'bread' | 'extras'; boughtOn: number; lastEvening: number }
   // ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket per vara.
   // Bröd, korv och tillbehör köps separat enligt TRUCK_ITEM_PACKS.
   | { type: 'BUY_TRUCK_ITEM_PACK'; item: 'korv' | 'bread' | 'extras'; pack: 'small' | 'large' }
