@@ -8,12 +8,16 @@
 // Walker-id är samma som figurens id i scenen (§F.10) — radarn hämtar
 // prickarna ur villageLive.radarDots.
 
-import { useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import { subscribeVillageLive, villageLive, type RadarDot } from '../../scene/village/villageLive';
 import { useSimState } from '../../simulation/SimulationProvider';
 import { TENSION, WEEK } from '../../../sim/balance';
 import { playerTruckPlacement } from '../../content/villagePlaces';
 import { playerTruckSpotOf } from '../../../sim/districts';
+
+// ORDER 391 Del 4 (D17b) — en walker som gick från player till rival (towardPlayer
+// flippade true→false) markeras som "byte". Flasken syns i 2 sekunder på radarn.
+const SWITCH_FLASH_MS = 2000;
 
 // ORDER 389G.3 — radarn ska rymmas även i 1024×600. Med TensionRow (h~220) och
 // TensionMovesCard (h~250) ovan behöver radarn under 130 px här. Vi använder
@@ -40,6 +44,23 @@ export function RadarPanel() {
   if (sim.economy.businessClass !== 'foodtruck') return null;
 
   const dots = live.radarDots ?? [];
+
+  // ORDER 391 Del 4 — spåra byten: om en walker gick från towardPlayer=true
+  // till false, blossa dess prick i SWITCH_FLASH_MS.
+  const prevRef = useRef<Map<string, boolean>>(new Map());
+  const switchRef = useRef<Map<string, number>>(new Map());
+  const now = Date.now();
+  const nextPrev = new Map<string, boolean>();
+  for (const d of dots) {
+    const was = prevRef.current.get(d.walkerKey);
+    if (was === true && d.towardPlayer === false) switchRef.current.set(d.walkerKey, now);
+    nextPrev.set(d.walkerKey, d.towardPlayer);
+  }
+  prevRef.current = nextPrev;
+  // Rensa flashes som gått ut.
+  for (const [k, t] of switchRef.current) if (now - t > SWITCH_FLASH_MS) switchRef.current.delete(k);
+  const switchedThisTick = new Set(switchRef.current.keys());
+
   const truckSpot = playerTruckSpotOf(sim);
   const truckAt = playerTruckPlacement(truckSpot);
   // ORDER 389G.1 — räckvidd i meter; samma formel som VillageLife använder
@@ -118,20 +139,36 @@ export function RadarPanel() {
         {/* Prickarna — minst 6 px diameter per §G.1 (r=3 → 6 px). */}
         {dots.map((d) => {
           const { px, py } = toLocal(d);
+          const flashed = switchedThisTick.has(d.walkerKey);
           return (
-            <circle
-              key={d.walkerKey}
-              cx={px}
-              cy={py}
-              r={3.5}
-              fill={d.towardPlayer ? GROUP_COLOR[d.groupId] : 'transparent'}
-              stroke={GROUP_COLOR[d.groupId]}
-              strokeWidth={1.6}
-              opacity={1}
-              data-testid={`radar-dot-${d.walkerKey}`}
-              data-toward={d.towardPlayer}
-              data-group={d.groupId}
-            />
+            <g key={d.walkerKey}>
+              {flashed && (
+                <circle
+                  cx={px} cy={py} r={9}
+                  fill="none"
+                  stroke="#e38b7b"
+                  strokeWidth={1.6}
+                  opacity={0.9}
+                  data-testid={`radar-switch-${d.walkerKey}`}
+                >
+                  <animate attributeName="r" from="4" to="11" dur="1s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" from="0.9" to="0" dur="1s" repeatCount="indefinite" />
+                </circle>
+              )}
+              <circle
+                cx={px}
+                cy={py}
+                r={3.5}
+                fill={d.towardPlayer ? GROUP_COLOR[d.groupId] : 'transparent'}
+                stroke={GROUP_COLOR[d.groupId]}
+                strokeWidth={1.6}
+                opacity={1}
+                data-testid={`radar-dot-${d.walkerKey}`}
+                data-toward={d.towardPlayer}
+                data-group={d.groupId}
+                data-switched={flashed || undefined}
+              />
+            </g>
           );
         })}
       </svg>
