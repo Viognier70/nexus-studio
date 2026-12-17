@@ -2192,7 +2192,7 @@ export const TABLE = {
     // öppnar själv; knappen "lyser" tills inkorgen öppnas.
     reviews: {
       kicker: { sv: 'Dagbladet', en: 'The Daily' },
-      heading: { sv: 'Vad byn säger', en: 'What the village is saying' },
+      heading: { sv: 'Grythyttans Dagblad', en: 'Grythyttan Daily' },
       menuItem: { sv: 'Dagbladet', en: 'The Daily' },
       buttonLabel: { sv: 'Öppna Dagbladet', en: 'Open The Daily' },
       newBadge: {
@@ -2209,7 +2209,28 @@ export const TABLE = {
         en: (n: number) => n > 0 ? `Reputation +${n}` : n < 0 ? `Reputation −${-n}` : 'Reputation steady'
       },
       quiet: { sv: 'En lugn kväll.', en: 'A quiet evening.' },
-      close: { sv: 'Stäng', en: 'Close' }
+      close: { sv: 'Stäng', en: 'Close' },
+      // ORDER 391 (D17b, Anders 2026-12-16) — tidningen Grythyttans Dagblad.
+      byn: { sv: 'BYN', en: 'VILLAGE' },
+      kort: { sv: 'KORT', en: 'IN BRIEF' },
+      annons: { sv: 'ANNONS', en: 'ADVERT' },
+      numren: { sv: 'NUMREN', en: 'ISSUES' },
+      masthead: {
+        sv: (weekday: string, day: number, month: string) => `${weekday} ${day} ${month} · Kvällarna i byn · Nyheter från byn och bygden`,
+        en: (weekday: string, day: number, month: string) => `${weekday} ${day} ${month} · Evenings in the village · News from village and countryside`
+      },
+      olderIssues: { sv: 'Gamla nummer finns kvar här.', en: 'Older issues stay here.' },
+      // Annonsen spelaren själv köpt (via campaignsToday 'dagbladet').
+      adHeading: { sv: 'GRILLSTUGAN VID TORGET', en: 'THE GRILL AT THE SQUARE' },
+      adTagline: {
+        sv: (chef: string, dish: string) => `${chef} lagar ${dish} vid vagnen`,
+        en: (chef: string, dish: string) => `${chef} cooks ${dish} at the truck`
+      },
+      adNoBooking: {
+        sv: 'Vagnens annons: god mat vid luckan, varje kväll.',
+        en: 'The truck advert: good food at the hatch, every evening.'
+      },
+      adNoCampaign: { sv: 'Ingen annons i dag.', en: 'No advert today.' }
     }
   },
   // ORDER 265 (Nexus v1 etapp 3) — ekonomin och banken.
