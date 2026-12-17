@@ -2233,6 +2233,9 @@ export type SimAction =
   // ORDER 390 k5 §5 dev-only — ersätt hela state (för skärmbilder av
   // bokslutet utan att behöva köra en full service).
   | { type: 'DEV_SET_STATE'; state: SimulationState }
+  // ORDER 390 k5 §5 dev-only — seeda eveningResults direkt för
+  // historik-skärmbilderna (slipper DEV_SET_STATE som triggar React-varningar).
+  | { type: 'DEV_SEED_EVENING_RESULTS'; results: NonNullable<import('../sim/economy').EconomyState['eveningResults']> }
   // ORDER 048 §5 — answer to the professional question currently
   // held in state.scenario.pendingQuestion. `index` picks one of
   // the pending options; the reducer looks up correctness against

@@ -868,6 +868,9 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     case 'DEV_SET_STATE':
       // ORDER 390 k5 §5 dev-only — ersätt hela state (för skärmbilder).
       return action.state;
+    case 'DEV_SEED_EVENING_RESULTS':
+      // ORDER 390 k5 §5 dev-only — seed eveningResults utan att röra övrig state.
+      return { ...state, economy: { ...state.economy, eveningResults: action.results } };
     case 'DEV_SEED_EXAM_RESULT': {
       // ORDER 387 dev-only — seed bestExamCorrect OCH en bronsmedalj i stensota,
       // så introductionStep(s) returnerar 'bank' och LadderOfferCard öppnar
