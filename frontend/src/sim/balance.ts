@@ -2543,6 +2543,19 @@ export const TRUCK_INVENTORY = {
   staleBreadSatisfaction: 0.85
 } as const;
 
+// ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket PER VARA så
+// att bröd (shelf 1), korv (shelf 3) och tillbehör (shelf 7) kan köpas var
+// för sig. D16 bild 03 visar *+ Storpack* och *+ Småpack* vid varje hylla.
+// Startvärden från D16 flagga 9 (exempel), kalibreras i harnessen.
+// Tillbehör räknas i portions-ekvivalenter här (60/20 portioner-värt) för
+// att matcha hur summary och FIFO räknar "andel per portion".
+export const TRUCK_ITEM_PACKS = {
+  section: 'Verksamhetsklasserna',
+  korv: { large: 40, small: 10 },
+  bread: { large: 40, small: 10 },
+  extras: { large: 60, small: 20 }
+} as const;
+
 // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — miljöavgiften för
 // foodtruckens svinn. Avgiften dras från kvällens kassa när något slängs, på
 // egen rad i bokslutet (Miljöavgift för svinn). Köksprocenten är (varukostnad

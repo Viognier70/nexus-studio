@@ -2278,6 +2278,9 @@ export type SimAction =
   // ORDER 360R — storpack/småpack för foodtrucken (portioner till luckan).
   // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
   | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
+  // ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket per vara.
+  // Bröd, korv och tillbehör köps separat enligt TRUCK_ITEM_PACKS.
+  | { type: 'BUY_TRUCK_ITEM_PACK'; item: 'korv' | 'bread' | 'extras'; pack: 'small' | 'large' }
   // ORDER 360S — spelaren öppnar lokaltidningen och alla nya recensioner räknas som lästa.
   | { type: 'MARK_REVIEWS_READ' }
   // ORDER 370B.5 — spelaren öppnar portföljen och markerar alla aktuella evidensrader som sedda.

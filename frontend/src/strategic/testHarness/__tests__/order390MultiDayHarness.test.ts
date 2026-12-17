@@ -32,19 +32,33 @@ import { totalTruckPortions } from '../../../sim/truckInventory';
 import { truckWeatherForecast } from '../../../sim/truckLife';
 import { DISTRICTS, FOODTRUCK, WEEK } from '../../../sim/balance';
 import type { SimulationState, SimAction } from '../../types';
+import { TRUCK_ITEM_PACKS, TRUCK_INVENTORY } from '../../../sim/balance';
 
 type Strategy = 'kunnig' | 'alltidMax' | 'alltidKortDatum' | 'ignorerande';
+type Item = 'korv' | 'bread' | 'extras';
 
-// Pack-inköp — small = 5 portioner, large = 20 portioner (ITEM_BATCH).
-const largePack = (): SimAction => ({ type: 'BUY_TRUCK_PACK', pack: 'large' });
-const smallPack = (): SimAction => ({ type: 'BUY_TRUCK_PACK', pack: 'small' });
-
-function fillToTarget(target: number): SimAction[] {
+// ORDER 389 1b + D16 §9 — paket per vara (TRUCK_ITEM_PACKS i balance.ts).
+function fillItemToTarget(item: Item, target: number): SimAction[] {
   const actions: SimAction[] = [];
+  const sizes = TRUCK_ITEM_PACKS[item];
   let have = 0;
-  while (have + 20 <= target) { actions.push(largePack()); have += 20; }
-  while (have < target) { actions.push(smallPack()); have += 5; }
+  while (have + sizes.large <= target) {
+    actions.push({ type: 'BUY_TRUCK_ITEM_PACK', item, pack: 'large' });
+    have += sizes.large;
+  }
+  while (have < target) {
+    actions.push({ type: 'BUY_TRUCK_ITEM_PACK', item, pack: 'small' });
+    have += sizes.small;
+  }
   return actions;
+}
+
+function existingOfItem(s: SimulationState, item: Item): number {
+  const lots = s.day.truckInventory?.lots ?? [];
+  const sum = lots.filter((l) => l.item === item).reduce((a, l) => a + l.portions, 0);
+  // extras lagras som andelar; konvertera till portionsekvivalenter för
+  // jämförelse med prognosen (en portion = TRUCK_INVENTORY.extrasPerPortion).
+  return item === 'extras' ? sum / TRUCK_INVENTORY.extrasPerPortion : sum;
 }
 
 interface EveningMetric {
@@ -91,34 +105,40 @@ function kunnigForecast(s: SimulationState): number {
 }
 
 function kunnigMorningBuys(s: SimulationState): SimAction[] {
-  const target = Math.ceil(kunnigForecast(s));
-  // k5 §3 kulan 3: "bröd köps nära prognosen, eftersom gårdagens bröd kostar
-  // nöjdhet". Räkna existerande BRÖD specifikt (inte min över alla livsmedel).
-  // Varje pack ger lika mycket korv/bröd/tillbehör; carry från korv (shelf 3)
-  // får inte dölja att brödet behöver fyllas på till prognosen.
-  const inv = s.day.truckInventory;
-  const existingBread = (inv?.lots ?? [])
-    .filter((l) => l.item === 'bread')
-    .reduce((a, l) => a + l.portions, 0);
-  const need = Math.max(0, target - existingBread);
-  return fillToTarget(need);
+  // k5 §3 kulan 3: "korv med marginal, bröd nära prognosen, tillbehör ample".
+  // Varje vara fylls på för sig, med det som ligger kvar i lagret inräknat.
+  const forecast = kunnigForecast(s);
+  const korvTarget = Math.ceil(forecast * 1.15);  // med marginal (shelf 3 → carry OK)
+  const breadTarget = Math.ceil(forecast * 1.0);   // nära prognosen (shelf 1 → stale-risk)
+  const extrasTarget = Math.ceil(forecast * 1.1); // marginal (shelf 7 → ample)
+  const actions: SimAction[] = [];
+  actions.push(...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(s, 'korv'))));
+  actions.push(...fillItemToTarget('bread', Math.max(0, breadTarget - existingOfItem(s, 'bread'))));
+  actions.push(...fillItemToTarget('extras', Math.max(0, extrasTarget - existingOfItem(s, 'extras'))));
+  return actions;
 }
 
 function alltidMaxMorningBuys(s: SimulationState): SimAction[] {
-  // Fyll upp till vagnens största lager (FOODTRUCK.capPerEvening = 75), så att
-  // brödet nästan alltid blir över (prövar gårdagens bröd).
-  const existing = totalTruckPortions(s.day.truckInventory);
-  const need = Math.max(0, FOODTRUCK.capPerEvening - existing);
-  return fillToTarget(need);
+  // Fyll varje vara till FOODTRUCK.capPerEvening (75 portioner) varje morgon
+  // så brödet nästan alltid blir över (prövar gårdagens bröd).
+  const actions: SimAction[] = [];
+  for (const item of ['korv', 'bread', 'extras'] as const) {
+    const need = Math.max(0, FOODTRUCK.capPerEvening - existingOfItem(s, item));
+    actions.push(...fillItemToTarget(item, need));
+  }
+  return actions;
 }
 
 function ignoreraneMorningBuys(): SimAction[] {
-  // "Ignorerande" läser inget — köper 3 storpack (60 portioner) varje morgon
-  // oavsett efterfrågan, väder eller det som finns kvar.
+  // "Ignorerande" läser inget — köper 2 storpack av varje vara varje morgon
+  // (korv 80, bröd 80, tillbehör 120) oavsett efterfrågan, väder eller lager.
   return [
-    { type: 'BUY_TRUCK_PACK', pack: 'large' },
-    { type: 'BUY_TRUCK_PACK', pack: 'large' },
-    { type: 'BUY_TRUCK_PACK', pack: 'large' }
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'korv', pack: 'large' },
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'korv', pack: 'large' },
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'bread', pack: 'large' },
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'bread', pack: 'large' },
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'extras', pack: 'large' },
+    { type: 'BUY_TRUCK_ITEM_PACK', item: 'extras', pack: 'large' }
   ];
 }
 
@@ -142,7 +162,19 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
     : strategy === 'ignorerande'
       ? ignoreraneMorningBuys()
       : kunnigMorningBuys(s);
-  const purchasedPortions = buys.reduce((a, b) => a + (b.type === 'BUY_TRUCK_PACK' ? (b.pack === 'large' ? 20 : 5) : 0), 0);
+  // Räkna "köpt portioner" som den minsta av korv/bröd (en portion = 1 korv + 1
+  // bröd + andel tillbehör). Tillbehör räknas till sin portionsekvivalent.
+  const boughtByItem: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
+  for (const b of buys) {
+    if (b.type === 'BUY_TRUCK_ITEM_PACK') {
+      const size = TRUCK_ITEM_PACKS[b.item][b.pack];
+      boughtByItem[b.item] += size;
+    } else if (b.type === 'BUY_TRUCK_PACK') {
+      const n = b.pack === 'large' ? 20 : 5;
+      boughtByItem.korv += n; boughtByItem.bread += n; boughtByItem.extras += n;
+    }
+  }
+  const purchasedPortions = Math.min(boughtByItem.korv, boughtByItem.bread, boughtByItem.extras);
   for (const a of buys) s = reducer(s, a);
 
   // En tick triggar morgon-rollen av shortDateOffer.

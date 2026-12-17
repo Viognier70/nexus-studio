@@ -23,7 +23,7 @@
 // Lagret läggs direkt på day.truckInventory och räknas ned i service.ts när
 // en gäst betalar.
 
-import { FOODTRUCK, ITEM_BATCH, TRUCK_INVENTORY, TRUCK_WASTE } from './balance';
+import { FOODTRUCK, ITEM_BATCH, TRUCK_INVENTORY, TRUCK_ITEM_PACKS, TRUCK_WASTE } from './balance';
 
 export type TruckItem = 'korv' | 'bread' | 'extras';
 
@@ -107,6 +107,55 @@ export function truckPackDetails(pack: TruckPack): { portions: number; costSek: 
   const perPortionSek = pack === 'large' ? base * ITEM_BATCH.dishLargeDiscount : base;
   const costSek = portions * perPortionSek;
   return { portions, costSek, perPortionSek };
+}
+
+// ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket per vara.
+// Köp ETT livsmedel (bröd/korv/tillbehör) i storpack/småpack enligt
+// TRUCK_ITEM_PACKS. Priset är item-ens andel av portionskostnaden
+// (ITEM_COST_SHARE), paketstorleken ur TRUCK_ITEM_PACKS.
+export function truckItemPackDetails(item: TruckItem, pack: TruckPack): {
+  units: number;         // portioner för korv/bröd, "portionsekvivalent" för extras
+  costSek: number;       // totalkostnad för hela paketet
+  perUnitSek: number;    // pris per enhet
+} {
+  const sizes = TRUCK_ITEM_PACKS[item];
+  const units = pack === 'large' ? sizes.large : sizes.small;
+  const base = truckPerPortionCostSek();
+  // Storpack-rabatten (ITEM_BATCH.dishLargeDiscount) gäller också per vara.
+  const perPortionBase = pack === 'large' ? base * ITEM_BATCH.dishLargeDiscount : base;
+  const share = ITEM_COST_SHARE[item];
+  // extras: units är "portionsekvivalent" — pris per portionsekvivalent delas
+  // sedan på extrasPerPortion-andelar vid takeOneTruckPortion (där 1 portion
+  // = 1 extras-andel). Vi skalar perUnitSek så kostnaden per PORTION stämmer.
+  const extrasUnitsPerPortion = item === 'extras' ? TRUCK_INVENTORY.extrasPerPortion : 1;
+  const perUnitSek = perPortionBase * share * extrasUnitsPerPortion;
+  const costSek = units * perUnitSek;
+  return { units, costSek, perUnitSek };
+}
+
+export function addTruckItemLot(inv: TruckInventory, item: TruckItem, pack: TruckPack, day: number): TruckInventory {
+  const details = truckItemPackDetails(item, pack);
+  if (details.units <= 0) return inv;
+  // extras lagras som "andelar" (1 portion = extrasPerPortion), så vi
+  // konverterar units-portioner-ekvivalent → andelar här.
+  const lotPortions = item === 'extras' ? details.units * TRUCK_INVENTORY.extrasPerPortion : details.units;
+  const perPortionSek = item === 'extras'
+    ? details.perUnitSek / TRUCK_INVENTORY.extrasPerPortion
+    : details.perUnitSek;
+  const shelf = truckShelfEvenings(item);
+  const lastEvening = day + shelf;
+  const lots = inv.lots.map((l) => ({ ...l }));
+  const same = lots.find((l) =>
+    l.item === item &&
+    l.boughtOn === day &&
+    l.lastEvening === lastEvening &&
+    Math.abs(l.perPortionSek - perPortionSek) < 0.001 &&
+    !l.shortDate
+  );
+  if (same) same.portions += lotPortions;
+  else lots.push({ item, portions: lotPortions, boughtOn: day, lastEvening, perPortionSek });
+  lots.sort((a, b) => a.lastEvening - b.lastEvening || a.boughtOn - b.boughtOn);
+  return { ...inv, lots };
 }
 
 /** Lägg till ett parti: tre lots (korv/bröd/tillbehör) med egen hållbarhet. */

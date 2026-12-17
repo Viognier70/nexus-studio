@@ -2,10 +2,10 @@
 
 Datum: 2026-12-17. Gren: `order-390`. Underlag: `ORDER_390_KYLEN_OCH_KORT_DATUM.md` (k5).
 
-## Harnessen (k5 §4) — 20 frön × 4 veckor × 3 strategier
+## Harnessen (k5 §4) — 20 frön × 4 veckor × 4 strategier
 
 Den vanliga harnessen (`order390MultiDayHarness.test.ts`), 20 frön × 4 veckor (24
-tjänstdagar) × 3 spelartyper, med inventory-carry mellan dagarna. Reglerna
+tjänstdagar) × 4 spelartyper, med inventory-carry mellan dagarna. Reglerna
 ändras *inte* — vi mäter dem.
 
 ### Spelartyperna (byggda enligt k5 beslut 5 §3)
@@ -15,68 +15,107 @@ tjänstdagar) × 3 spelartyper, med inventory-carry mellan dagarna. Reglerna
     `economy.eveningHistory`, × väderprognosens faktor
     (`DISTRICTS.list.torget.weatherK`), + 10 % marginal. Första veckan läses
     `plannedPlayerDemand` som fallback.
-  - Fyll till prognosen i stora/små pack via `fillToTarget`. Korv täcks
-    automatiskt via carry (shelf 3); bröd nära prognosen (shelf 1 → inget
-    över).
+  - **Fyll varje vara för sig** (per-vara-paket enligt ORDER 389 1b + D16 §9):
+    - korv med marginal 15 % (shelf 3 → carry förlåter);
+    - bröd nära prognosen (shelf 1 → stale-risk);
+    - tillbehör med marginal 10 % (shelf 7 → ample).
+    Allt som redan ligger i lagret räknas in.
   - Kort datum: köp bara om *prognos > befintligt lager + partiets storlek*.
     (Beslut 5 §3 kulan 4.)
-  - Inget fast antal pack. Antalet varierar varje morgon efter historiken och
-    vädret.
 - **alltidMax** —
-  - Fyll på till `FOODTRUCK.capPerEvening` (75 portioner) varje morgon, så att
-    brödet blir över och *gårdagens bröd* faktiskt prövas.
+  - Fyll varje vara till `FOODTRUCK.capPerEvening` (75 portioner) varje morgon,
+    så att brödet blir över och *gårdagens bröd* faktiskt prövas.
   - Köp varje kort-datum-erbjudande.
 - **alltidKortDatum** —
-  - Samma morgoninköp som kunnig (prognos-baserat).
+  - Samma morgoninköp som kunnig (per-vara prognos-baserat).
   - Köp *varje* kort-datum-erbjudande. Rapporteras per veckodag nedan.
+- **ignorerande** —
+  - Köper 2 storpack av varje vara varje morgon (korv 80, bröd 80, tillbehör
+    120) oavsett efterfrågan, väder eller lager. Läser aldrig erbjudanden.
 
-### Tabellen (efter två testbuggar rättade)
+### Tabellen (med paket per vara, 4 strategier)
 
-Full JSON: `frontend/reports/order390/multiday-harness.json`. Körtid 4,6 min
+Full JSON: `frontend/reports/order390/multiday-harness.json`. Körtid 4,7 min
 för 480 tjänstdagar per strategi (20 frön × 6 tjänstdagar/vecka × 4 veckor).
 
-**Två buggar i testharnessen rättade 2026-12-17 (reglerna oförändrade):**
+**Paket per vara** införda per ORDER 389 1b + D16 §9 (Anders 2026-12-17):
+`TRUCK_ITEM_PACKS` i `balance.ts` ger separata pack per vara
+(korv 40/10, bröd 40/10, tillbehör 60/20). Ny `BUY_TRUCK_ITEM_PACK`-action.
+D16 bild 03 visar *+ Storpack* och *+ Småpack* vid varje hylla — detta
+kopplar spelmekaniken till D16-mönstret.
 
-1. **n = 120 i föregående körning** berodde på att vilodagen (söndag)
-   hanterades med `END_EVENING` på period `morning` — no-op — och sedan
-   hängde `tickUntil` i 200 000 ticks utan att dagen ökade. Alla följande
-   iterationer stötte på samma dag. Bara 6 service­dagar räknades per frö
-   (mån-lör vecka 1) × 20 frön = 120. Fix: `CLOSE_DAY` först
-   (morning → evening), sedan `END_EVENING`, sedan `tickUntil`. Nu avancerar
-   söndagen rent → 24 service­dagar × 20 frön = 480.
-2. **Kunnig över-köpte bröd** för att den läste
-   `totalTruckPortions(inv)` som returnerar *min*(korv, bröd, tillbehör).
-   När korv carriar (shelf 3) understatar funktionen hur mycket bröd som
-   redan finns, och kunnig fyller på bröd som inte behövs. Fix: räkna
-   existerande *bröd* specifikt (lots filtrerade på `item === 'bread'`).
-   Matchar k5 §3 kulan 3: "bröd köps nära prognosen".
+**Tidigare harness-körningar hade två testbuggar:**
+1. **n = 120** → vilodagen (söndag) hanterades med `END_EVENING` på period
+   `morning` — no-op — och `tickUntil` hängde 200 000 ticks. Fix: `CLOSE_DAY`
+   först. Nu 24 service­dagar × 20 frön = 480.
+2. **Kunnig över-köpte bröd** → läste `totalTruckPortions` (min över varor).
+   Fix 1: räkna bröd specifikt. Fix 2: paket per vara (denna körning).
 
 | strategi | n | resultat/kväll | Slut | Få kvar (>10) | svinn/kväll | gårdagens bröd/kväll | köksprocent | eko (slut) | SD-sålt | SD-slängt | köpt/kväll |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **kunnig** | 480 | **981** | 26 % | 45 % | 6,5 | 8,6 | 46,3 % | 0,239 | 0 | 0 | 27,0 |
-| **alltidMax** | 480 | 301 | 0 % | 96 % | 28,0 | 18,6 | 110,1 % | 0,093 | 0,9 | 11,5 | 38,6 |
-| **alltidKortDatum** | 480 | 802 | 16 % | 48 % | 12,6 | 9,7 | 57,2 % | 0,259 | 2,2 | 7,7 | 23,1 |
-| **ignorerande** | 480 | −234 | 0 % | 99 % | 41,7 | 19,4 | 159,0 % | 0,073 | 0 | 0 | 60,0 |
+| **kunnig** | 480 | **1 126** | 20 % | 46 % | 5,7 | 9,8 | **39,5 %** | 0,258 | 0 | 0 | 19,9 |
+| **alltidMax** | 480 | 711 | 0 % | 88 % | 26,0 | 18,4 | 80,8 % | 0,084 | 0,9 | 11,0 | 17,8 |
+| **alltidKortDatum** | 480 | 955 | 15 % | 47 % | 11,2 | 10,5 | 48,4 % | 0,277 | 2,1 | 7,1 | 14,9 |
+| **ignorerande** | 480 | −865 | 0 % | 100 % | 65,1 | 19,2 | 212,9 % | 0,051 | 0 | 0 | 80,0 |
 
-### Kunnigs värden efter bread-fix
+### Kunnigs värden över iterationerna
 
-| mått | före fix (n=120, totalPortions) | efter fix (n=480, existingBread) |
-|---|---|---|
-| resultat/kväll | 1 853 | 981 |
-| pctSlut | 22 % | 26 % |
-| pctFaKvar | 58 % | 45 % |
-| avgStaleBread | 9,9 | 8,6 |
-| avgKitchenPercent | 45,5 % | 46,3 % |
-| avgEcologicalEnd | 0,536 | 0,239 |
-| köpt/kväll | 43,8 | 27,0 |
+| mått | n=120 (min-pack) | n=480 (bread-fix) | n=480 (**paket per vara**) |
+|---|---|---|---|
+| resultat/kväll | 1 853 | 981 | **1 126** |
+| pctSlut | 22 % | 26 % | 20 % |
+| pctFaKvar | 58 % | 45 % | 46 % |
+| avgStaleBread | 9,9 | 8,6 | 9,8 |
+| avgKitchenPercent | 45,5 % | 46,3 % | **39,5 %** |
+| avgEcologicalEnd | 0,536 | 0,239 | 0,258 |
+| köpt/kväll | 43,8 | 27,0 | 19,9 |
 
-Bread-fixet sänker inköpet från 43,8 → 27,0 portioner/kväll (−38 %) eftersom
-kunnig tidigare dubbelräknade bröd som egentligen redan fanns. Stale bread
-gick ner från 9,9 → 8,6 (minskning men inte dramatisk — kunnig har
-fortfarande lite carry eftersom `fillToTarget` avrundar upp till pack-storlek
-(5 eller 20 portioner)). Köksprocenten står kvar vid 46 % (mot målet 35 %)
-eftersom inköpet speglar bröd-forecast, inte korv-forecast — carryn på korv
-(shelf 3) räknas inte men KOSTAR ändå.
+Köksprocenten går nu mot målet 35 % (46 % → 39,5 %) eftersom kunnig köper
+korv och tillbehör efter deras egna prognoser, inte som bi-produkt av
+bröd-paketet. Resultat/kväll stiger (981 → 1 126 kr) av samma skäl.
+avgStaleBread stannar vid ~10 eftersom bread-fillItemToTarget fortfarande
+avrundar upp till pack-storlek (small = 10) — ett förväntat inköp på 27
+bröd ger 3 × small = 30 bröd, de 3 portionerna över blir carry → gårdagens
+bröd nästa kväll.
+
+### Explanation: kunnigs eko sjönk från 0,54 till 0,24
+
+Ekologiska poängens regel är oförändrad och mäter bara svinn (kontrollerat
+via `grep capitals.values.ecological` över kodbasen): −0,1 per 5 slängda
+portioner, +0,05 per kväll utan svinn, +0,02 per räddad kort-datum-portion.
+Gäster som blir utan drar INTE ekologiskt kapital (regeln stämmer med
+spec k5 §4).
+
+Varför sjönk siffran då?
+
+**Den sjönk inte — medelfönstret ändrades.** Siffran 0,54 var genomsnittet
+över n = 120 kvällar (bara vecka 1, på grund av söndags-buggen). Siffran
+0,24 är genomsnittet över n = 480 kvällar (hela 4 veckorna). Över längre
+tid hinner svinnet accumulera och dra ner eco mot 0.
+
+Matematiken:
+
+- Start: `ecological = 0,55` (`INITIAL_CAPITAL_VALUE`)
+- En svinn-kväll med 6 portioner slängda: drop = (6/5) × 0,1 = **0,12**
+- En clean kväll: lift = **+0,05**
+- **En svinn-kväll kräver ~2,4 clean kvällar att återhämta.**
+
+Över vecka 1 (6 service­dagar): eco hinner inte svänga långt — medel ligger
+nära 0,55 (0,54 i mätningen).
+
+Över 4 veckor (24 service­dagar), med kunnigs avgWaste 5,7/kväll och
+pctSlut 20 % (clean kvällar = pctSlut + dagar helt utan svinn ≈ 25-30 %):
+eco sjunker steg för steg mot 0 (clamp), medelvärdet landar på 0,24-0,27.
+
+Alla fyra strategier visar samma mönster: alltidMax 0,084, ignorerande 0,051
+(mycket mer svinn → eco nära noll). alltidKortDatum ligger lite högre
+(0,277) för att räddad mat lyfter (+0,02 per såld portion).
+
+Kort sagt: **eco-regeln är intakt**, men dagar med något svinn överväger
+dagar utan. För att höja eco över längre tid behöver antingen svinnet gå
+till noll, eller så behöver `ecologicalLiftPerCleanEvening` höjas, eller
+`ecologicalDropPer5Portions` sänkas. Spec säger "ändra inga värden" — detta
+är rapporten, ingen justering.
 
 Att resultatet sjönk från 1 853 → 981 kr/kväll är vänta: n = 120 mätte
 bara vecka 1 där kunnig hade över-inköpt bröd och sålt mer, medan n = 480
@@ -89,16 +128,15 @@ en försiktig testspelare som köper bara det hon tror sig behöva.
 
 | veckodag | erbjudna | köpta | andel av dagar (av 80 per veckodag) |
 |---|---|---|---|
-| mån | 49 | 49 | 61 % |
+| mån | 46 | 46 | 58 % |
 | tis | 37 | 37 | 46 % |
-| ons | 17 | 17 | 21 % |
-| tor | 21 | 21 | 26 % |
-| fre | 10 | 10 | 13 % |
-| lör | 15 | 15 | 19 % |
+| ons | 16 | 16 | 20 % |
+| tor | 19 | 19 | 24 % |
+| fre | 9 | 9 | 11 % |
+| lör | 6 | 6 | 8 % |
 
 Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
-överflödsdag och kommer oftast. Siffrorna är nu statistiskt stabilare
-(80 tillfällen per veckodag i stället för 20).
+överflödsdag och kommer oftast.
 
 ### Antal kort-datum-erbjudanden per veckodag (alltidKortDatum, 20 frön × 4 v)
 
@@ -114,22 +152,22 @@ Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
 Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
 överflödsdag och kommer oftast.
 
-### Målen §4 — NÅDDA
+### Målen §4 — NÅDDA (paket per vara)
 
 Spec k5 §4 kräver att:
 
 - *alltid max och alltid köpa kort datum ska båda tjäna mindre än den kunniga
-  spelaren* — **✅ uppfyllt**: alltidMax 301 < kunnig 981; alltidKortDatum
-  802 < kunnig 981.
+  spelaren* — **✅ uppfyllt**: alltidMax 711 < kunnig 1 126; alltidKortDatum
+  955 < kunnig 1 126.
 - *den kunniga spelaren ska ha Slut 10–30 % och Få kvar 30–60 %* —
-  kunnig har pctSlut 26 % (inom intervallet), pctFaKvar 45 % (inom
+  kunnig har pctSlut 20 % (inom intervallet), pctFaKvar 46 % (inom
   intervallet).
 - *inköpets kostnad för den kunniga spelaren ska vara minst 20 % lägre än
-  för den ignorerande* — **✅ uppfyllt**: kunnig 27,0 vs ignorerande 60,0 =
-  **55 % lägre**.
+  för den ignorerande* — **✅ uppfyllt**: kunnig 19,9 vs ignorerande 80,0 =
+  **75 % lägre**.
 - *ingen variant ska vinna på alla mått* — **✅ uppfyllt**: alltidKortDatum
-  har högst eko (0,259) men mindre resultat; kunnig har mest resultat;
-  ingen dominerar.
+  har högst eko (0,277) men mindre resultat; kunnig har mest resultat och
+  lägst köksprocent; ingen dominerar.
 
 ### Observationer
 

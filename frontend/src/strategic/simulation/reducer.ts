@@ -5,7 +5,7 @@ import { playerTruckSpotOf, truckSpotOpen } from '../../sim/districts';
 import { guestMoodValue } from '../../sim/guestMood';
 import { buildMorningReview } from '../../sim/morningReview';
 import { calendarFor } from '../../sim/calendar';
-import { addTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckPackDetails, type TruckPack } from '../../sim/truckInventory';
+import { addTruckItemLot, addTruckLot, recordTruckStockAtOpen, settleTruckWaste, takeOneTruckPortion, truckItemPackDetails, truckPackDetails, type TruckItem, type TruckPack } from '../../sim/truckInventory';
 import { spreadWord } from '../../sim/streetWord';
 import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/villageMemoryLive';
 import { hasSignatureDish } from '../village/villageMemory';
@@ -912,6 +912,8 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyItems(state, action.items, action.discount);
     case 'BUY_TRUCK_PACK':
       return buyTruckPack(state, action.pack);
+    case 'BUY_TRUCK_ITEM_PACK':
+      return buyTruckItemPack(state, action.item, action.pack);
     case 'BUY_SHORT_DATE':
       return buyShortDate(state);
     case 'DECLINE_SHORT_DATE':
@@ -1209,6 +1211,31 @@ function buyTruckPack(state: SimulationState, pack: TruckPack): SimulationState 
     amount: -costSek,
     cause: strings.truckStock.ledger(pack === 'large' ? strings.truckStock.largePack : strings.truckStock.smallPack, portions),
     causeId: `truck-pack-${pack}`
+  });
+  return next;
+}
+
+// ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket per vara.
+// Bröd (shelf 1), korv (shelf 3) och tillbehör (shelf 7) köps var för sig.
+// Storlekarna i TRUCK_ITEM_PACKS (balance.ts).
+function buyTruckItemPack(state: SimulationState, item: TruckItem, pack: TruckPack): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (state.economy.businessClass !== 'foodtruck') return state;
+  const details = truckItemPackDetails(item, pack);
+  if (details.units <= 0 || details.costSek <= 0) return state;
+  const inv = state.day.truckInventory ?? { lots: [], startPortions: 0, servedTonight: 0 };
+  const nextInv = addTruckItemLot(inv, item, pack, state.day.dayNumber);
+  const next: SimulationState = {
+    ...state,
+    day: { ...state.day, truckInventory: nextInv, stockBoughtToday: true }
+  };
+  applyCashDelta(next, -details.costSek);
+  const itemLabel = item === 'korv' ? 'korv' : item === 'bread' ? 'bröd' : 'tillbehör';
+  postLedger(next, {
+    category: 'stock',
+    amount: -details.costSek,
+    cause: `Vagnens lager: ${itemLabel}, ${details.units} ${item === 'extras' ? 'portioner tillbehör' : 'st'}`,
+    causeId: `truck-item-${item}-${pack}`
   });
   return next;
 }
