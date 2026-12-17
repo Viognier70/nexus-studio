@@ -179,6 +179,22 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
               </div>
             );
           })()}
+          {/* ORDER 393 Del 1 (Anders 2026-12-17) — gäster som valde en konkurrent.
+              Fakta i samma ton, ingen varning. switchedFromPlayer räknas i reducern
+              via tickVillageWalkers (unik walker, inte per-switch). */}
+          {sim.economy.businessClass === 'foodtruck' && (sim.day.switchedFromPlayer ?? 0) > 0 && (
+            <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-switched-to-rival" data-value={sim.day.switchedFromPlayer}>
+              <span className="nx-settle-sign" />
+              <span>
+                <strong>{lang === 'sv' ? 'Valde en konkurrent' : 'Chose a competitor'}</strong>{' '}
+                <span className="nx-num">{sim.day.switchedFromPlayer}</span>
+                <span className="nx-small" style={{ marginLeft: '6px' }}>
+                  {lang === 'sv' ? 'planerade till oss men valde en annan vagn/krog' : 'planned to us but chose another truck/restaurant'}
+                </span>
+              </span>
+              <span />
+            </div>
+          )}
           {/* ORDER 392 del 1 — kvällens svinnandel som fakta-rad bredvid köksprocenten. */}
           {sim.economy.businessClass === 'foodtruck' && sim.day.wasteShare !== undefined && (
             <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-waste-share" data-value={sim.day.wasteShare}>

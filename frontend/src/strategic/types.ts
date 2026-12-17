@@ -385,6 +385,11 @@ export interface Guest {
   // Valfritt (undefined = false) så existerande testfixturer inte
   // behöver ändras; reducern läser med `?? false`.
   stayingOvernight?: boolean;
+  // ORDER 393 Del 3 (Anders 2026-12-17) — sant när gästen kom på
+  // gästspelskvällen OCH det fanns en bokning. Används vid rykt-sänkning
+  // (GUEST_CHEF.expectationPenaltyFactor × 2 för gästspels-gäster som går
+  // utan mat eller blir missnöjda).
+  cameForGuestChef?: boolean;
   // ORDER 115 §2 — Food truck. Sätts när staff-task 'order' fullbordas
   // och maten lämnas över. Behåller värdet genom eating/leaving så
   // renderaren kan rita propen i gästens hand hela vägen ut ur scen.

@@ -2678,8 +2678,11 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
             // ORDER 303 C — ordet på gatan: dubbel dos när vagnen tömts (kvällsstängning,
             // inte bara ett fel svar). Gäster som kommer senare vänder på grund av det.
             // ORDER 389C — "Säg till kön" halverar ryktesförlusten (TENSION.toldQueueRepK).
+            // ORDER 393 Del 3 (Anders 2026-12-17) — expectation ×2 om gästen kom
+            // för gästspelskvällen.
             const toldK = draft.day.tensionMoves?.tellQueueAt != null ? TENSION.toldQueueRepK : 1;
-            spreadWord(draft, CONSEQUENCES.street.perWrong * 2 * toldK);
+            const expK = guest.cameForGuestChef ? GUEST_CHEF.expectationPenaltyFactor : 1;
+            spreadWord(draft, CONSEQUENCES.street.perWrong * 2 * toldK * expK);
             draft.eventStream = [...draft.eventStream, {
               at: draft.simTime,
               text: strings.truckStock.tonightOut(clock),

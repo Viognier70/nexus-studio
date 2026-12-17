@@ -73,6 +73,11 @@ export interface SimWalker {
   materializedGuest: boolean;
   wordAway: boolean;
   homeward: boolean;
+  // ORDER 393 Del 1 (Anders 2026-12-17) — unik räkning: en walker som byter
+  // flera gånger räknas en gång. leftPlayerOnce sätts när den FÖRSTA gången
+  // byter från PLAYER_VENUE till rival; cameToPlayerOnce vid omvänd.
+  leftPlayerOnce?: boolean;
+  cameToPlayerOnce?: boolean;
 }
 
 // PERF-cache: venuesTonight mellan tickarna så vi inte bygger om varje tick.
@@ -327,10 +332,12 @@ export function tickVillageWalkers(draft: SimulationState, _dGameMinutes: number
             // ORDER 393 Del 1 (Anders 2026-12-17) — räkna när en walker som
             // var planerad för spelaren byter till rival (eller tvärtom).
             // Gör "varje gäst som vill äta slutar i exakt en utgång" synlig.
-            if (w.venueId === PLAYER_VENUE && best !== PLAYER_VENUE) {
+            if (w.venueId === PLAYER_VENUE && best !== PLAYER_VENUE && !w.leftPlayerOnce) {
               draft.day = { ...draft.day, switchedFromPlayer: (draft.day.switchedFromPlayer ?? 0) + w.n };
-            } else if (w.venueId !== PLAYER_VENUE && best === PLAYER_VENUE) {
+              w.leftPlayerOnce = true;
+            } else if (w.venueId !== PLAYER_VENUE && best === PLAYER_VENUE && !w.cameToPlayerOnce) {
               draft.day = { ...draft.day, switchedToPlayer: (draft.day.switchedToPlayer ?? 0) + w.n };
+              w.cameToPlayerOnce = true;
             }
             // Ny ankomsttid: nuvarande position (uppskattad straight-line) →
             // nya dörren. Approximation: använd straightLineToVenueM × 1.3 (vägen
@@ -350,9 +357,14 @@ export function tickVillageWalkers(draft: SimulationState, _dGameMinutes: number
       const v = byId.get(w.venueId);
       const isTruck = v?.kind === 'truck' || !!v?.spot;
       if (isTruck && w.venueId === PLAYER_VENUE && !w.materializedGuest) {
+        // ORDER 393 Del 3 (Anders 2026-12-17) — tagga gäster som kommit för
+        // gästspel så expectation-penalty (GUEST_CHEF.expectationPenaltyFactor)
+        // kan ×2 rykt-dropp om de går utan mat eller blir missnöjda.
+        const isGuestChefNight = !!draft.economy.guestChefBooking && draft.economy.guestChefBooking.dayNumber === draft.day.dayNumber;
         for (let i = 0; i < w.n; i++) {
           const g = makeGuest(draft.simTime, false, false);
           g.id = w.n > 1 ? `${w.key}-${i}` : w.key;
+          if (isGuestChefNight) g.cameForGuestChef = true;
           admitted.push(g);
         }
         w.materializedGuest = true;

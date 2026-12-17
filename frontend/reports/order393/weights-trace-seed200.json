@@ -1,0 +1,1085 @@
+{
+  "seed": 200,
+  "rows": [
+    {
+      "day": 1,
+      "weekday": "mon",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 160,
+        "stars": 3,
+        "reputation": 0.6,
+        "quality": 0.55,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.429,
+              "billSek": 160,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "player",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 6.275,
+              "billSek": 160,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 5.229,
+              "billSek": 160,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 42,
+      "walked": 0,
+      "switchedFromPlayer": 20
+    },
+    {
+      "day": 2,
+      "weekday": "tue",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 114.6,
+        "stars": 4,
+        "reputation": 0.68,
+        "quality": 0.45,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 2.044,
+              "billSek": 114.61904761904762,
+              "stars": 4
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "player",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 7.359,
+              "billSek": 114.61904761904762,
+              "stars": 4
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 6.132,
+              "billSek": 114.61904761904762,
+              "stars": 4
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 50,
+      "walked": 0,
+      "switchedFromPlayer": 20
+    },
+    {
+      "day": 3,
+      "weekday": "wed",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 115.3,
+        "stars": 3,
+        "reputation": 0.53,
+        "quality": 0.39,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.966,
+              "billSek": 115.26086956521739,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "player",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 5.7,
+              "billSek": 115.26086956521739,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.75,
+              "billSek": 115.26086956521739,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 215,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 42,
+      "walked": 0,
+      "switchedFromPlayer": 27
+    },
+    {
+      "day": 4,
+      "weekday": "thu",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 128,
+        "stars": 3,
+        "reputation": 0.42,
+        "quality": 0.35,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.92,
+              "billSek": 127.9776119402985,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "player",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 5.568,
+              "billSek": 127.9776119402985,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.64,
+              "billSek": 127.9776119402985,
+              "stars": 3
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 38,
+      "walked": 0,
+      "switchedFromPlayer": 22
+    },
+    {
+      "day": 5,
+      "weekday": "fri",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 137.5,
+        "stars": 1,
+        "reputation": 0.11,
+        "quality": 0.33,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.694,
+              "billSek": 137.51162790697674,
+              "stars": 1
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 2.843,
+              "billSek": 137.51162790697674,
+              "stars": 1
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 2.369,
+              "billSek": 137.51162790697674,
+              "stars": 1
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 27,
+      "walked": 0,
+      "switchedFromPlayer": 52
+    },
+    {
+      "day": 6,
+      "weekday": "sat",
+      "week": 1,
+      "playerFactors": {
+        "billSek": 135.2,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.743,
+              "billSek": 135.1859296482412,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.147,
+              "billSek": 135.1859296482412,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.456,
+              "billSek": 135.1859296482412,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 36,
+      "walked": 0,
+      "switchedFromPlayer": 73
+    },
+    {
+      "day": 8,
+      "weekday": "mon",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 160,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.242,
+              "billSek": 160,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.139,
+              "billSek": 160,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.449,
+              "billSek": 160,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 122,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 19,
+      "walked": 0,
+      "switchedFromPlayer": 36
+    },
+    {
+      "day": 9,
+      "weekday": "tue",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 102.2,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.884,
+              "billSek": 102.21052631578948,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 123,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.145,
+              "billSek": 102.21052631578948,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 123,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.455,
+              "billSek": 102.21052631578948,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 217,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 123,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 49
+    },
+    {
+      "day": 10,
+      "weekday": "wed",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 97.8,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.89,
+              "billSek": 97.7741935483871,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.159,
+              "billSek": 97.7741935483871,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.465,
+              "billSek": 97.7741935483871,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 13,
+      "walked": 0,
+      "switchedFromPlayer": 45
+    },
+    {
+      "day": 11,
+      "weekday": "thu",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 101.8,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.33,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.898,
+              "billSek": 101.8409090909091,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.176,
+              "billSek": 101.8409090909091,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.48,
+              "billSek": 101.8409090909091,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 13,
+      "walked": 0,
+      "switchedFromPlayer": 47
+    },
+    {
+      "day": 12,
+      "weekday": "fri",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 103,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.34,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.906,
+              "billSek": 103,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.193,
+              "billSek": 103,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.494,
+              "billSek": 103,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 28,
+      "walked": 0,
+      "switchedFromPlayer": 47
+    },
+    {
+      "day": 13,
+      "weekday": "sat",
+      "week": 2,
+      "playerFactors": {
+        "billSek": 106.8,
+        "stars": 2,
+        "reputation": 0.13,
+        "quality": 0.35,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "perType": {
+        "student": {
+          "best": "pizzeria-grytan",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 1.914,
+              "billSek": 106.81176470588235,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "middle": {
+          "best": "torgkrogen",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 4.211,
+              "billSek": 106.81176470588235,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        },
+        "high": {
+          "best": "hotellets-matsal",
+          "top3": [
+            {
+              "id": "player",
+              "weight": 3.509,
+              "billSek": 106.81176470588235,
+              "stars": 2
+            },
+            {
+              "id": "torgkrogen",
+              "weight": 0,
+              "billSek": 216,
+              "stars": 3
+            },
+            {
+              "id": "pizzeria-grytan",
+              "weight": 0,
+              "billSek": 128,
+              "stars": 1
+            }
+          ]
+        }
+      },
+      "seated": 3,
+      "walked": 0,
+      "switchedFromPlayer": 0
+    }
+  ]
+}
