@@ -4,7 +4,7 @@
 // named work carrying visible three-column effects.
 
 import { calendarFor } from '../../sim/calendar';
-import { AFTER_WORK, EVENING_ECONOMY, TASTING, WEEK } from '../../sim/balance';
+import { AFTER_WORK, EVENING_ECONOMY, EVENTS_PLAYER, TASTING, WEEK } from '../../sim/balance';
 import { afterWorkAvailable } from '../../sim/districts';
 import type { SimulationState } from '../types';
 import type { SustainabilityKey } from '../types';
@@ -111,6 +111,41 @@ export const ACTIVITY_CATALOGUE: readonly Activity[] = [
     costSek: 4000,
     effect: { economic: 0, social: 0.01, ecological: 0.04 },
     availability: 'weekly'
+  },
+  // ORDER 391C (Anders 2026-12-16) — medelstora satsningar vid foodtrucken.
+  // Kostnader i balance.ts EVENTS_PLAYER; nyhetsvärdet och förväntan slår
+  // på utfallet (noveltyDecay 0,7). Kunskapsformen står i panelen (D17).
+  {
+    id: 'theme-evening',
+    name: 'Theme evening — origin of the kitchen',
+    description: 'A short telling at the hatch about where the dishes come from. Culture-focused guests linger; the menu must hold up.',
+    costSek: EVENTS_PLAYER.themeEveningSek,
+    effect: { economic: 0, social: 0.02, ecological: 0 },
+    availability: 'always'
+  },
+  {
+    id: 'student-evening',
+    name: 'Student evening',
+    description: 'A sign at the hatch and a cheaper plate for students. Many students turn up; the stock is pushed hard.',
+    costSek: EVENTS_PLAYER.studentEveningSek,
+    effect: { economic: 0, social: 0.02, ecological: 0 },
+    availability: 'always'
+  },
+  {
+    id: 'producer-collab',
+    name: 'Collaboration with a local producer',
+    description: 'Rökeriet Granlunda on the board. Costlier ingredients; a story in the paper.',
+    costSek: EVENTS_PLAYER.producerCollabSek,
+    effect: { economic: 0, social: 0.02, ecological: 0.03 },
+    availability: 'always'
+  },
+  {
+    id: 'truck-music',
+    name: 'Music at the truck',
+    description: 'A troubadour or a loudspeaker. Late atmosphere; it pays only when the square is full.',
+    costSek: EVENTS_PLAYER.truckMusicSek,
+    effect: { economic: 0, social: 0.02, ecological: 0 },
+    availability: 'always'
   }
 ];
 
@@ -142,7 +177,12 @@ export function activityDescription(a: Activity): string {
 const TRUCK_ACTIVITIES: ReadonlySet<string> = new Set([
   'local-sourcing',
   'compost-audit',
-  TASTING.activityId
+  TASTING.activityId,
+  // ORDER 391C — nya satsningar vid vagnen.
+  'theme-evening',
+  'student-evening',
+  'producer-collab',
+  'truck-music'
 ]);
 
 export function activityAvailable(state: Pick<SimulationState, 'economy' | 'day'>, a: Activity): boolean {

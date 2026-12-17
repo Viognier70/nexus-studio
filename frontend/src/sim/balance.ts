@@ -2685,7 +2685,14 @@ export const EVENTS_PLAYER = {
   // Nyhetsvärdet: samma aktivitet flera kvällar i rad drar 70 % av förra gången.
   noveltyDecay: 0.7,
   // Återhämtning: full effekt efter N kvällar utan aktiviteten.
-  noveltyRecoveryEvenings: 7
+  noveltyRecoveryEvenings: 7,
+  // ORDER 391C (Anders 2026-12-16) — kostnaderna för de medelstora
+  // satsningarna vid vagnen. Baslinje, kalibreras i harnessen.
+  themeEveningSek: 1200,
+  studentEveningSek: 400,
+  producerCollabSek: 800,
+  truckMusicSek: 600,
+  popupKalastorgetSek: 1500
 } as const;
 
 // ORDER 391D (Anders 2026-12-16) — gästspel (gästkock, stjärnkock). Bokas i

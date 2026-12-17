@@ -8,7 +8,7 @@
 import { strings } from '../../../content/strings';
 import { useLanguage } from '../../../content/language';
 import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider';
-import { CAMPAIGNS, GUEST_CHEF } from '../../../sim/balance';
+import { CAMPAIGNS, EVENTS_PLAYER, GUEST_CHEF, TASTING } from '../../../sim/balance';
 
 // D17-palett: radar-färger per gästgrupp. Samma som 389F RadarPanel.
 const GROUP_COLOR = {
@@ -184,16 +184,16 @@ export function SatsningarPanel() {
             testId="card-tasting"
             name={sv ? 'Provsmakning på torget' : 'Tasting on the square'}
             sub={sv ? 'Eftermiddagen före luckan öppnar' : 'Afternoon before the hatch opens'}
-            costSek={600}
+            costSek={TASTING.costSek}
             group="all"
             groupLabel={sv ? 'förbipasserande' : 'passers-by'}
             duration={sv ? 'eftermiddagen' : 'afternoon'}
             form="gora"
             formLabel={sv ? 'Göra' : 'Do'}
-            action={pickedActivity === 'tasting'
+            action={pickedActivity === TASTING.activityId
               ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
               : btn('satsningar-pick-tasting', sv ? 'Välj' : 'Pick',
-                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'tasting' }),
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: TASTING.activityId }),
                   !canPickActivity)}
           />
         </div>
@@ -206,16 +206,16 @@ export function SatsningarPanel() {
             testId="card-temakvall"
             name={sv ? 'Temakväll · kökets ursprung' : 'Theme evening · origin of the kitchen'}
             sub={sv ? 'Kulturintresserade. Menyn måste hålla.' : 'Culture-focused guests. Menu must hold up.'}
-            costSek={1200}
+            costSek={EVENTS_PLAYER.themeEveningSek}
             group="middle"
             groupLabel={sv ? 'medel' : 'middle'}
             duration={sv ? 'en kväll' : 'one evening'}
             form="veta"
             formLabel={sv ? 'Veta' : 'Know'}
-            action={pickedActivity === 'temakvall'
+            action={pickedActivity === 'theme-evening'
               ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
               : btn('satsningar-pick-temakvall', sv ? 'Välj' : 'Pick',
-                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'temakvall' }),
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'theme-evening' }),
                   !canPickActivity)}
           />
 
@@ -223,33 +223,50 @@ export function SatsningarPanel() {
             testId="card-studentkvall"
             name={sv ? 'Studentkväll' : 'Student evening'}
             sub={sv ? 'Många studenter. Låg marginal, stort tryck.' : 'Many students. Low margin, high pressure.'}
-            costSek={400}
+            costSek={EVENTS_PLAYER.studentEveningSek}
             group="student"
             groupLabel={sv ? 'studenter' : 'students'}
             duration={sv ? 'en kväll' : 'one evening'}
             form="bedoma"
             formLabel={sv ? 'Bedöma' : 'Judge'}
-            action={pickedActivity === 'studentkvall'
+            action={pickedActivity === 'student-evening'
               ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
               : btn('satsningar-pick-studentkvall', sv ? 'Välj' : 'Pick',
-                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'studentkvall' }),
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'student-evening' }),
                   !canPickActivity)}
           />
 
           <Card
             testId="card-producent"
-            name={sv ? 'Samarbete · Granlunda' : 'Collaboration · Granlunda'}
+            name={sv ? 'Samarbete · Rökeriet Granlunda' : 'Collaboration · Rökeriet Granlunda'}
             sub={sv ? 'Dyrare inköp; ekologiskt och socialt plus.' : 'Higher cost; ecological and social plus.'}
-            costSek={800}
+            costSek={EVENTS_PLAYER.producerCollabSek}
             group="high"
             groupLabel={sv ? 'medel + hög' : 'middle + high'}
             duration={sv ? 'en kväll' : 'one evening'}
             form="bedoma"
             formLabel={sv ? 'Bedöma' : 'Judge'}
-            action={pickedActivity === 'producent'
+            action={pickedActivity === 'producer-collab'
               ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
               : btn('satsningar-pick-producent', sv ? 'Välj' : 'Pick',
-                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'producent' }),
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'producer-collab' }),
+                  !canPickActivity)}
+          />
+
+          <Card
+            testId="card-musik"
+            name={sv ? 'Musik vid vagnen' : 'Music at the truck'}
+            sub={sv ? 'En trubadur. Lönar sig bara när det är fullt.' : 'A troubadour. Pays off only when the square is full.'}
+            costSek={EVENTS_PLAYER.truckMusicSek}
+            group="all"
+            groupLabel={sv ? 'stämning' : 'atmosphere'}
+            duration={sv ? 'sent' : 'late'}
+            form="bedoma"
+            formLabel={sv ? 'Bedöma' : 'Judge'}
+            action={pickedActivity === 'truck-music'
+              ? <span style={{ color: '#3d7b46', fontWeight: 700 }}>✓ {sv ? 'Vald' : 'Picked'}</span>
+              : btn('satsningar-pick-musik', sv ? 'Välj' : 'Pick',
+                  () => dispatch({ type: 'PICK_ACTIVITY', id: 'truck-music' }),
                   !canPickActivity)}
           />
         </div>
