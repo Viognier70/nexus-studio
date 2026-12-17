@@ -1271,43 +1271,39 @@ function spendOnCampaign(state: SimulationState, channel: 'posters' | 'shortVide
   return next;
 }
 
-// ORDER 391D (Anders 2026-12-17) — boka gästspel. En bokning åt gången.
-// Arvodet dras direkt vid bokningen (enligt D17 flagga 7).
+// ORDER 391D + ORDER 393 Del 3 (Anders 2026-12-17) — boka gästspel. En bokning
+// åt gången. Arvodet DRAS INTE vid bokningen — det dras på gästspelskvällen
+// (se chargeGuestChefOnEvening, kallas när servicen stänger den dagen).
 function bookGuestChef(state: SimulationState, kind: 'campus' | 'star', chefName: string, dayNumber: number): SimulationState {
   if (state.day.period !== 'morning') return state;
   if (state.economy.guestChefBooking) return state; // en åt gången
   if (dayNumber - state.day.dayNumber < GUEST_CHEF.bookLeadEvenings) return state;
   const feeSek = kind === 'campus' ? GUEST_CHEF.campusFeeSek : GUEST_CHEF.starFeeSek;
   if (kind === 'star' && state.reputation < GUEST_CHEF.starReputationThreshold) return state;
+  // Check kassan räcker vid bokning (sanity), men ingen debit än.
   if (state.cash < feeSek) return state;
-  const next: SimulationState = {
+  return {
     ...state,
     economy: { ...state.economy, guestChefBooking: { kind, chefName, dayNumber, bookedOnDay: state.day.dayNumber, feeSek } }
   };
-  applyCashDelta(next, -feeSek);
-  postLedger(next, {
-    category: 'other',
-    amount: -feeSek,
-    cause: `Gästspel: ${chefName} (${kind === 'campus' ? 'Campus' : 'stjärnkock'})`,
-    causeId: `guest-chef-book`
-  });
-  return next;
 }
 
+// ORDER 391D + ORDER 393 Del 3 — avbokning. Arvodet drogs INTE vid bokning
+// (ändrat i ORDER 393), så avbokning tar bara HÄLFTEN som avbokningsavgift
+// (cancelFeeShare) av arvodet och lämnar ingen bokning kvar.
 function cancelGuestChef(state: SimulationState): SimulationState {
   const booking = state.economy.guestChefBooking;
   if (!booking) return state;
   const eveningsBefore = booking.dayNumber - state.day.dayNumber;
   if (eveningsBefore < GUEST_CHEF.cancelUntilEveningsBefore) return state;
-  // Avbokning: återbetal halva arvodet.
-  const refund = Math.round(booking.feeSek * (1 - GUEST_CHEF.cancelFeeShare));
+  const cancelFee = Math.round(booking.feeSek * GUEST_CHEF.cancelFeeShare);
   const next: SimulationState = {
     ...state,
     economy: { ...state.economy, guestChefBooking: null }
   };
-  if (refund > 0) {
-    applyCashDelta(next, refund);
-    postLedger(next, { category: 'other', amount: refund, cause: `Avbokat gästspel: ${booking.chefName}`, causeId: 'guest-chef-cancel' });
+  if (cancelFee > 0) {
+    applyCashDelta(next, -cancelFee);
+    postLedger(next, { category: 'other', amount: -cancelFee, cause: `Avbokat gästspel: ${booking.chefName} (halva arvodet)`, causeId: 'guest-chef-cancel' });
   }
   return next;
 }
@@ -3074,6 +3070,24 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           next.capitals.values.ecological = Math.max(0, Math.min(1, nextEco));
           next.economy = { ...next.economy, recentWasteShares: nextWindow };
           next.day = { ...next.day, wasteShare };
+        }
+      }
+      // ORDER 391D + ORDER 393 Del 3 (Anders 2026-12-17) — gästspel-arvodet
+      // dras på gästspelskvällen, inte vid bokningen. Syns i den kvällens
+      // bokslut, sprids inte ut. Bokningen rensas efter betalning.
+      {
+        const chefBooking = next.economy.guestChefBooking;
+        if (chefBooking && chefBooking.dayNumber === next.day.dayNumber) {
+          applyCashCost(next, chefBooking.feeSek);
+          postLedger(next, {
+            category: 'other',
+            amount: -chefBooking.feeSek,
+            cause: `Gästspel: ${chefBooking.chefName} (${chefBooking.kind === 'campus' ? 'Campus' : 'stjärnkock'})`,
+            causeId: `guest-chef-fee-${next.day.dayNumber}`
+          });
+          const m = next.eveningAccount?.metrics;
+          if (m) next.eveningAccount = { ...next.eveningAccount!, metrics: { ...m, cost: m.cost + chefBooking.feeSek, result: m.result - chefBooking.feeSek } };
+          next.economy = { ...next.economy, guestChefBooking: null };
         }
       }
       // ORDER 289 — kvällens första skärm: sopbilen när den kom, annars

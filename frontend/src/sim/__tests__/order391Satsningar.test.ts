@@ -40,13 +40,14 @@ describe('ORDER 391B — marknadsföring', () => {
 });
 
 describe('ORDER 391D — gästspel', () => {
-  it('BOOK_GUEST_CHEF (campus) tar arvodet och sätter guestChefBooking', () => {
+  it('BOOK_GUEST_CHEF (campus) sätter booking UTAN att dra arvodet (dras på kvällen)', () => {
     let s = startInFoodtruck(4);
     s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
     const cashBefore = s.cash;
     const bookDay = s.day.dayNumber + GUEST_CHEF.bookLeadEvenings;
     s = reducer(s, { type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'Saga Lindvret', dayNumber: bookDay });
-    expect(s.cash).toBe(cashBefore - GUEST_CHEF.campusFeeSek);
+    // ORDER 393 Del 3 — arvodet dras på gästspelskvällen, inte vid bokning.
+    expect(s.cash).toBe(cashBefore);
     expect(s.economy.guestChefBooking?.kind).toBe('campus');
     expect(s.economy.guestChefBooking?.chefName).toBe('Saga Lindvret');
     expect(s.economy.guestChefBooking?.dayNumber).toBe(bookDay);
@@ -59,16 +60,16 @@ describe('ORDER 391D — gästspel', () => {
     expect(next.economy.guestChefBooking).toBeUndefined();
   });
 
-  it('CANCEL_GUEST_CHEF återbetalar halva arvodet med > cancelUntilEveningsBefore lead-tid', () => {
+  it('CANCEL_GUEST_CHEF tar HALVA arvodet som avbokningsavgift (ORDER 393 Del 3)', () => {
     let s = startInFoodtruck(6);
     s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
     const bookDay = s.day.dayNumber + GUEST_CHEF.bookLeadEvenings; // 3 fram
     s = reducer(s, { type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'X', dayNumber: bookDay });
-    const cashBefore = s.cash;
+    const cashBefore = s.cash; // ingen debit vid bokning (Del 3)
     const next = reducer(s, { type: 'CANCEL_GUEST_CHEF' });
     // eveningsBefore = 3, cancelUntilEveningsBefore = 2 → avbokning tillåten.
-    // Refund = feeSek × (1 − cancelFeeShare) = 3000 × 0,5 = 1500.
-    expect(next.cash).toBe(cashBefore + Math.round(GUEST_CHEF.campusFeeSek * (1 - GUEST_CHEF.cancelFeeShare)));
+    // Avbokningsavgift = feeSek × cancelFeeShare = 3000 × 0,5 = 1500 (dras).
+    expect(next.cash).toBe(cashBefore - Math.round(GUEST_CHEF.campusFeeSek * GUEST_CHEF.cancelFeeShare));
     expect(next.economy.guestChefBooking).toBeNull();
   });
 

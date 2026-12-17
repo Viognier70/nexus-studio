@@ -1064,6 +1064,13 @@ export interface DayState {
   // slängt / förbrukat + slängt, i kr). Visas i bokslutet som fakta bredvid
   // köksprocenten. Räknas i reducern efter settleTruckWaste.
   wasteShare?: number;
+  // ORDER 393 Del 1 (Anders 2026-12-17) — walker-omval: när en walker byter
+  // venue via bestVenueForGuestType. switchedFromPlayer = planerade för spelaren
+  // men valde rival. switchedToPlayer = planerade för rival men valde spelaren.
+  // Gör gäst-invarianten synlig: plannedWalkers = seated + walked +
+  // switchedFromPlayer − switchedToPlayer.
+  switchedFromPlayer?: number;
+  switchedToPlayer?: number;
   // ORDER 391B (Anders 2026-12-17) — aktiva marknadsföringskanaler denna
   // kväll. Varje post anger kanal, totalt spenderat idag (kr) och vilken dag
   // kampanjen bokfördes. Effekten verkar flera kvällar enligt

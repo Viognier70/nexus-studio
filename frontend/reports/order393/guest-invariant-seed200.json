@@ -1,0 +1,149 @@
+{
+  "seed": 200,
+  "rows": [
+    {
+      "day": 1,
+      "weekday": "mon",
+      "week": 1,
+      "plannedPlayerDemand": 44,
+      "plannedWalkersForPlayer": 45,
+      "seated": 42,
+      "walked": 0,
+      "switchedFromPlayer": 20,
+      "switchedToPlayer": 9,
+      "unaccountedFor": -8
+    },
+    {
+      "day": 2,
+      "weekday": "tue",
+      "week": 1,
+      "plannedPlayerDemand": 44,
+      "plannedWalkersForPlayer": 45,
+      "seated": 50,
+      "walked": 0,
+      "switchedFromPlayer": 20,
+      "switchedToPlayer": 14,
+      "unaccountedFor": -11
+    },
+    {
+      "day": 3,
+      "weekday": "wed",
+      "week": 1,
+      "plannedPlayerDemand": 53,
+      "plannedWalkersForPlayer": 54,
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 53,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -11
+    },
+    {
+      "day": 4,
+      "weekday": "thu",
+      "week": 1,
+      "plannedPlayerDemand": 39,
+      "plannedWalkersForPlayer": 40,
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 39,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -11
+    },
+    {
+      "day": 5,
+      "weekday": "fri",
+      "week": 1,
+      "plannedPlayerDemand": 51,
+      "plannedWalkersForPlayer": 51,
+      "seated": 27,
+      "walked": 0,
+      "switchedFromPlayer": 51,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -27
+    },
+    {
+      "day": 6,
+      "weekday": "sat",
+      "week": 1,
+      "plannedPlayerDemand": 64,
+      "plannedWalkersForPlayer": 64,
+      "seated": 39,
+      "walked": 0,
+      "switchedFromPlayer": 64,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -39
+    },
+    {
+      "day": 8,
+      "weekday": "mon",
+      "week": 2,
+      "plannedPlayerDemand": 37,
+      "plannedWalkersForPlayer": 36,
+      "seated": 18,
+      "walked": 0,
+      "switchedFromPlayer": 36,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -18
+    },
+    {
+      "day": 9,
+      "weekday": "tue",
+      "week": 2,
+      "plannedPlayerDemand": 49,
+      "plannedWalkersForPlayer": 50,
+      "seated": 13,
+      "walked": 0,
+      "switchedFromPlayer": 49,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -12
+    },
+    {
+      "day": 10,
+      "weekday": "wed",
+      "week": 2,
+      "plannedPlayerDemand": 45,
+      "plannedWalkersForPlayer": 46,
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 45,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -11
+    },
+    {
+      "day": 11,
+      "weekday": "thu",
+      "week": 2,
+      "plannedPlayerDemand": 47,
+      "plannedWalkersForPlayer": 48,
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 47,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -11
+    },
+    {
+      "day": 12,
+      "weekday": "fri",
+      "week": 2,
+      "plannedPlayerDemand": 47,
+      "plannedWalkersForPlayer": 47,
+      "seated": 25,
+      "walked": 0,
+      "switchedFromPlayer": 47,
+      "switchedToPlayer": 0,
+      "unaccountedFor": -25
+    },
+    {
+      "day": 13,
+      "weekday": "sat",
+      "week": 2,
+      "plannedPlayerDemand": 32,
+      "plannedWalkersForPlayer": 32,
+      "seated": 2,
+      "walked": 0,
+      "switchedFromPlayer": 0,
+      "switchedToPlayer": 0,
+      "unaccountedFor": 30
+    }
+  ]
+}

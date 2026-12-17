@@ -324,6 +324,14 @@ export function tickVillageWalkers(draft: SimulationState, _dGameMinutes: number
         if (best && best !== w.venueId) {
           const v = byId.get(best);
           if (v) {
+            // ORDER 393 Del 1 (Anders 2026-12-17) — räkna när en walker som
+            // var planerad för spelaren byter till rival (eller tvärtom).
+            // Gör "varje gäst som vill äta slutar i exakt en utgång" synlig.
+            if (w.venueId === PLAYER_VENUE && best !== PLAYER_VENUE) {
+              draft.day = { ...draft.day, switchedFromPlayer: (draft.day.switchedFromPlayer ?? 0) + w.n };
+            } else if (w.venueId !== PLAYER_VENUE && best === PLAYER_VENUE) {
+              draft.day = { ...draft.day, switchedToPlayer: (draft.day.switchedToPlayer ?? 0) + w.n };
+            }
             // Ny ankomsttid: nuvarande position (uppskattad straight-line) →
             // nya dörren. Approximation: använd straightLineToVenueM × 1.3 (vägen
             // är sällan rakt fram).
