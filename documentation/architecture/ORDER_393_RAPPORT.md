@@ -2,57 +2,62 @@
 
 Datum: 2026-12-17. Gren: `order-391`. Slås inte ihop med main.
 
-## Del 1 — Rotorsaken till bytena (uppdaterad efter invariance-test)
+## Del 1 — Rotorsaken till bytena: rykte-kollaps via stale bread
 
-### Invariance-test: inköpet påverkar INTE arrivals
+### Varför harness ger 14 men invariance-test ger 49 (samma kväll dag 3)
 
-Test `order393InkopInvariance.test.ts` sätter upp samma kväll (frö 200,
-onsdag dag 3) på två sätt:
-- **A**: BUY_TRUCK_ITEM_PACK (drar cash + fyller lagret)
-- **B**: direkt-seedning via `addTruckItemLot` (fyller lagret, drar inte cash)
+Full faktor-spår: `frontend/reports/order393/factors-trace-seed200.json`.
 
-Service kör med samma lager i båda. Resultat: **seatedA = seatedB = 49**,
-**switchedFromPlayer A = B = 20**. IDENTISKA.
+Per-dag vagnens faktorer vs vinnande konkurrents (frö 200 dag 1-13):
 
-→ `bestVenueForGuestType` läser inte något som inköpet ändrar:
-- `taste` (konstanter per businessClass)
-- `stars` (`starsFor(reputationAtDayStart)`)
-- `billSek` (vecko-snitt revenue/guests)
-- `quality` (qualityFood/Drink/Service/medals)
+| dag | veckodag | playerRep | playerStars | playerBillSek | staleShare | satisfaction | switched |
+|---|---|---|---|---|---|---|---|
+| 1 | mon | 0,60 | 3 | 160 | 0 % | 1,00 | 20 |
+| 2 | tue | 0,68 | 4 | 115 | 0 % | 1,00 | 24 |
+| 3 | wed | 0,68 | 4 | ... | 19 % | 0,83 | 27 |
+| 4 | thu | **0,44** | 3 | 128 | **42 %** | 0,87 | 22 |
+| 5 | fri | **0,13** | 1 | 138 | — | — | — |
 
-Ingen av dessa påverkas av `BUY_TRUCK_ITEM_PACK`.
+**Avgörande faktor: PLAYER REPUTATION som rasar via stale bread.**
+
+- Dag 2: 19 % av portionerna är gårdagens bröd → nöjdhet × 0,85 → rykt
+  droppar
+- Dag 4: 42 % stale bread → rykt 0,68 → 0,44 (−0,24)
+- Dag 5: rykt kollapsar till 0,13, stars faller 4 → 1
+
+Rykte driver `stars` via `starsFor(reputationAtDayStart)`, vilket via
+`starWeight` är med i `venueWeight`. Så player-weight rasar → bestVenue
+pekar på rivaler → fler byten.
+
+### Invariance-test bekräftar att inköpet INTE är orsaken
+
+`order393InkopInvariance.test.ts` (fresh state dag 3, seed 200):
+med vs utan inköp (samma slutlager) → **seatedA = seatedB = 49**,
+**switchedFromPlayer A = B = 20**. Identiskt.
+
+→ Det inköpet gör i staten (drar cash + fyller lots) påverkar inte
+`bestVenueForGuestType` som läser taste/stars/billSek/quality — ingen
+av dem ändras vid inköp.
 
 ### Avsiktligt enligt ORDER 389G §8
 
 Bytena orsakas av reconsideration-mekaniken från **ORDER 389G §8**
-(walkers i simuleringens tillstånd, med omval var `TENSION.rumourDelayMin`
-spelminut) + **ORDER 332 E** (bestVenueForGuestType, kvarterets gäster
-läser rykte/kvalitet/pris).
+(walkers i simuleringens tillstånd, omval var `TENSION.rumourDelayMin`
+spelminut) + **ORDER 332 E** (bestVenueForGuestType). Rykte-kollapsen
+kommer från **ORDER 390 k5 §1** (`TRUCK_INVENTORY.staleBreadSatisfaction`
+0,85) × vanliga rykt-mekaniken för låg satisfaction.
 
 **Stannar här per spec** "Om bytena är avsiktliga enligt ett tidigare
 beslut: skriv vilket och stanna där. Anders beslutar."
 
 ### Bytena syns nu som fakta
 
-- **Bokslutet**: ny rad "Valde en konkurrent: N" i `TransferScreen`,
-  data-testid `transfer-switched-to-rival`. Visas när N > 0.
-- **switchedFromPlayer räknar nu UNIKA walkers** (tidigare bug:
-  double-counting via varje switch). Flagga på walker:
-  `leftPlayerOnce` sätts vid första byte från PLAYER_VENUE → rival.
-- **Radarn under kvällen**: redan planerad för följande commit
-  (switchedFromPlayer finns i day-staten, UI behövs).
+- **Bokslutet**: rad "Valde en konkurrent: N" i `TransferScreen`,
+  data-testid `transfer-switched-to-rival`.
+- `switchedFromPlayer` räknar UNIKA walkers (via `leftPlayerOnce`-flagga).
+- **Radarn under kvällen**: UI för byten syns under Del 4.
 
-### Korrelation vs kausalitet
-
-De siffror spec såg (dag 3: 14/53 fick mat, tor 11: 10/54) är korrekta,
-men mönstret "inköpsdagar ger fler byten" är en **korrelation**:
-- Dagar med hög prognos → kunnig köper
-- Dagar med hög prognos → mer walkers planeras
-- Mer walkers → fler absoluta byten när rivaler vinner i deras typ
-- Proportionen seated/planned varierar med rykte, kvalitet, pris —
-  INTE med inköpet
-
-### Full spår-tabell (frö 200 vecka 2)
+### Full spår-tabell (frö 200 vecka 2) — bakgrund
 
 ### Fullt spår frö 200 vecka 2
 

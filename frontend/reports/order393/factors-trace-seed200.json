@@ -1,0 +1,653 @@
+{
+  "seed": 200,
+  "rows": [
+    {
+      "day": 1,
+      "weekday": "mon",
+      "week": 1,
+      "player": {
+        "billSek": 160,
+        "stars": 3,
+        "reputation": 0.6,
+        "quality": 0.55,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.43,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 6.28,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": ""
+        },
+        "high": {
+          "playerWeight": 5.23,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 42,
+      "walked": 0,
+      "switchedFromPlayer": 20,
+      "staleBreadServed": 0,
+      "staleBreadShareOfServed": "0%",
+      "avgSatisfaction": 1
+    },
+    {
+      "day": 2,
+      "weekday": "tue",
+      "week": 1,
+      "player": {
+        "billSek": 114.6,
+        "stars": 4,
+        "reputation": 0.68,
+        "quality": 0.46,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 2.04,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "stars"
+        },
+        "middle": {
+          "playerWeight": 7.36,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": ""
+        },
+        "high": {
+          "playerWeight": 6.13,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": ""
+        }
+      },
+      "seated": 50,
+      "walked": 0,
+      "switchedFromPlayer": 20,
+      "staleBreadServed": 8,
+      "staleBreadShareOfServed": "16%",
+      "avgSatisfaction": 0.84
+    },
+    {
+      "day": 3,
+      "weekday": "wed",
+      "week": 1,
+      "player": {
+        "billSek": 115.3,
+        "stars": 3,
+        "reputation": 0.53,
+        "quality": 0.39,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.97,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 5.7,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": ""
+        },
+        "high": {
+          "playerWeight": 4.75,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 42,
+      "walked": 0,
+      "switchedFromPlayer": 27,
+      "staleBreadServed": 8,
+      "staleBreadShareOfServed": "19%",
+      "avgSatisfaction": 0.833
+    },
+    {
+      "day": 4,
+      "weekday": "thu",
+      "week": 1,
+      "player": {
+        "billSek": 128,
+        "stars": 3,
+        "reputation": 0.44,
+        "quality": 0.35,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.92,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 5.57,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": ""
+        },
+        "high": {
+          "playerWeight": 4.64,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 38,
+      "walked": 0,
+      "switchedFromPlayer": 22,
+      "staleBreadServed": 16,
+      "staleBreadShareOfServed": "42.1%",
+      "avgSatisfaction": 0.868
+    },
+    {
+      "day": 5,
+      "weekday": "fri",
+      "week": 1,
+      "player": {
+        "billSek": 137.5,
+        "stars": 1,
+        "reputation": 0.13,
+        "quality": 0.33,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.69,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 2.84,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "stars"
+        },
+        "high": {
+          "playerWeight": 2.37,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "stars"
+        }
+      },
+      "seated": 27,
+      "walked": 0,
+      "switchedFromPlayer": 52,
+      "staleBreadServed": 18,
+      "staleBreadShareOfServed": "66.7%",
+      "avgSatisfaction": 0.889
+    },
+    {
+      "day": 6,
+      "weekday": "sat",
+      "week": 1,
+      "player": {
+        "billSek": 135.2,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.74,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.15,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.46,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 36,
+      "walked": 0,
+      "switchedFromPlayer": 73,
+      "staleBreadServed": 31,
+      "staleBreadShareOfServed": "86.1%",
+      "avgSatisfaction": 0.722
+    },
+    {
+      "day": 8,
+      "weekday": "mon",
+      "week": 2,
+      "player": {
+        "billSek": 160,
+        "stars": 2,
+        "reputation": 0.17,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.24,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.14,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.45,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 19,
+      "walked": 0,
+      "switchedFromPlayer": 36,
+      "staleBreadServed": 15,
+      "staleBreadShareOfServed": "78.9%",
+      "avgSatisfaction": 0.789
+    },
+    {
+      "day": 9,
+      "weekday": "tue",
+      "week": 2,
+      "player": {
+        "billSek": 102.2,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.88,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.15,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.45,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 12,
+      "walked": 0,
+      "switchedFromPlayer": 49,
+      "staleBreadServed": 12,
+      "staleBreadShareOfServed": "100%",
+      "avgSatisfaction": 0.75
+    },
+    {
+      "day": 10,
+      "weekday": "wed",
+      "week": 2,
+      "player": {
+        "billSek": 97.8,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.32,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.89,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.16,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.47,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 13,
+      "walked": 0,
+      "switchedFromPlayer": 45,
+      "staleBreadServed": 13,
+      "staleBreadShareOfServed": "100%",
+      "avgSatisfaction": 0.538
+    },
+    {
+      "day": 11,
+      "weekday": "thu",
+      "week": 2,
+      "player": {
+        "billSek": 101.8,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.33,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.9,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.18,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.48,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 13,
+      "walked": 0,
+      "switchedFromPlayer": 47,
+      "staleBreadServed": 13,
+      "staleBreadShareOfServed": "100%",
+      "avgSatisfaction": 0.462
+    },
+    {
+      "day": 12,
+      "weekday": "fri",
+      "week": 2,
+      "player": {
+        "billSek": 103,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.34,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.91,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.19,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.49,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 5.4,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 28,
+      "walked": 0,
+      "switchedFromPlayer": 47,
+      "staleBreadServed": 20,
+      "staleBreadShareOfServed": "71.4%",
+      "avgSatisfaction": 0.857
+    },
+    {
+      "day": 13,
+      "weekday": "sat",
+      "week": 2,
+      "player": {
+        "billSek": 106.8,
+        "stars": 2,
+        "reputation": 0.15,
+        "quality": 0.35,
+        "taste": {
+          "student": 2.1,
+          "middle": 4.2,
+          "high": 3.5
+        }
+      },
+      "topRival": {
+        "id": "pizzeria-grytan",
+        "groupsWon": 1,
+        "billSek": 120,
+        "stars": 1,
+        "reputation": 0.1,
+        "taste": {
+          "student": 5,
+          "middle": 1,
+          "high": 0
+        }
+      },
+      "factorPerType": {
+        "student": {
+          "playerWeight": 1.91,
+          "topRivalId": "pizzeria-grytan",
+          "topRivalWeight": 5,
+          "decidingFactor": "taste"
+        },
+        "middle": {
+          "playerWeight": 4.21,
+          "topRivalId": "torgkrogen",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "taste"
+        },
+        "high": {
+          "playerWeight": 3.51,
+          "topRivalId": "hotellets-matsal",
+          "topRivalWeight": 4.35,
+          "decidingFactor": "billSek"
+        }
+      },
+      "seated": 3,
+      "walked": 0,
+      "switchedFromPlayer": 0,
+      "staleBreadServed": 3,
+      "staleBreadShareOfServed": "100%",
+      "avgSatisfaction": 0
+    }
+  ]
+}
