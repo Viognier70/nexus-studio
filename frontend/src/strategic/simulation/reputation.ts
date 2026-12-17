@@ -98,16 +98,20 @@ export const TEAM_STRAIN_RATE = 0.0001;
 // dissatisfied guest paying and leaving.
 export const GIVE_UP_COST = 0.02;
 // ORDER 257 — banden flyttade dit gästerna faktiskt ligger (VO 2026-09-22
-// från histogrammet i ORDER 256-mätning). Ny fördelning:
+// från histogrammet i ORDER 256-mätning). Fördelning:
 //   happy    ≥ 0.85 → HAPPY_GAIN
 //   neutral    0.65 – 0.85 → ingen signal (mediocre glöms)
 //   unhappy  < 0.65 → −UNHAPPY_COST
-// Vikter räknade ur mätning så att målen (251 ≈ −0.05 till 0, 253 > 0)
-// träffas. Se ORDER 257-registerposten §2 för härledningen.
+// ORDER 394 Del 1 (Anders 2026-12-17) — värden flyttades till
+// balance.ts REPUTATION.happyGain / unhappyCost och sänktes så en 50-gäst-
+// kväll med snittnöjdhet 0,85-0,90 ger ±0,03. Trösklarna oförändrade.
+// Operativa signaler (happy/unhappy/queue/team-strain) klampas till
+// ±REPUTATION.eveningCap vid service-close; GIVE_UP_COST och incidents
+// räknas som allvarliga och går förbi taket.
 export const HAPPY_THRESHOLD = 0.85;
-export const HAPPY_GAIN = 0.006;
+export const HAPPY_GAIN = REPUTATION.happyGain;
 export const UNHAPPY_THRESHOLD = 0.65;
-export const UNHAPPY_COST = 0.020;
+export const UNHAPPY_COST = REPUTATION.unhappyCost;
 
 // -------- knowledge-ceiling helpers (shared with quality.ts) -------------
 
@@ -263,6 +267,26 @@ export function logRepDelta(
     };
   }
   state.metrics.reputationBreakdown[source] += delta;
+  // ORDER 394 Del 1 — operativa signaler (happy/unhappy/queue/team-strain)
+  // ackumuleras per kväll. Klampas vid service-close. giveUp/walkout/
+  // substitute/collapse/ceilingDrift räknas INTE in (allvarliga eller passiva).
+  if (source === 'happy' || source === 'unhappy' || source === 'queueStrain' || source === 'teamStrain') {
+    state.day.eveningRepOpDelta = (state.day.eveningRepOpDelta ?? 0) + delta;
+  }
+}
+
+// ORDER 394 Del 1 (Anders 2026-12-17) — vid service-close: klampa
+// kvällens operativa rykte-ändring till ±REPUTATION.eveningCap och
+// reverta eventuell excess från state.reputation. Allvarliga händelser
+// (give-up, incidents, chef-expectation) har redan passerat utanför
+// ackumulatorn och lämnas intakta.
+export function reconcileEveningReputationCap(state: SimulationState): void {
+  const accumulated = state.day.eveningRepOpDelta ?? 0;
+  const cap = REPUTATION.eveningCap;
+  if (Math.abs(accumulated) <= cap) return;
+  const excess = accumulated - Math.sign(accumulated) * cap;
+  state.reputation = clampReputation(state.reputation - excess);
+  state.day.eveningRepOpDelta = Math.sign(accumulated) * cap;
 }
 
 // Per-tick reputation drift from continuous room state. Runs each tick

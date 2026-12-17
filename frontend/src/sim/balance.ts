@@ -2001,7 +2001,20 @@ export const REPUTATION = {
   openQuestion: 'F26',
   recoveryTarget: 50,          // självläkningen drar mot 50 av 100
   dailyRecovery: 2,            // per dag under målet
-  cleanEveningBonus: 3         // "en kväll utan returer": ingen gav upp
+  cleanEveningBonus: 3,        // "en kväll utan returer": ingen gav upp
+  // Beslut 2026-12-17 (ORDER 394), baslinje, kalibreras. En kvälls
+  // operativa rykte-ändring (happy/unhappy + queue/team-strain) klampas
+  // till ±eveningCap vid service-close. Allvarliga händelser (mögel,
+  // utgången vara såld, gästspel-förväntan ×2) går FÖRBI taket och
+  // påverkar ryktet direkt.
+  eveningCap: 0.10,
+  // Beslut 2026-12-17 (ORDER 394), baslinje. Per-gäst-signalerna sänktes
+  // så snittnöjdhet 0,85-0,90 ger ±0,03 på 50-gäst-kväll:
+  // 35 happy × 0,0012 = +0,042; 5 unhappy × 0,004 = −0,020; netto ≈ +0,02.
+  // Snittnöjdhet ≥ 0,95 ger höjning (fler happy, nästan inga unhappy).
+  // Snittnöjdhet ≤ 0,70 ger tydlig sänkning (få happy, många unhappy).
+  happyGain: 0.0012,
+  unhappyCost: 0.004
 } as const;
 
 // ORDER 266 (F29) — kön. Speldesign > Action-knappen: "lugna en gäst som

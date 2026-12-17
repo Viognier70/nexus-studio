@@ -172,6 +172,7 @@ import {
   tickReputationDrift,
   logRepDelta,
   clampReputation,
+  reconcileEveningReputationCap,
   REPUTATION_FLOOR
 } from './reputation';
 import { isSeatedCapacity, tickGuests, tickStaff } from './service';
@@ -2365,6 +2366,8 @@ function openService(
     revenueAtServiceStart: state.revenue,
     costAtServiceStart: state.cost,
     reputationAtServiceStart: state.reputation,
+    // ORDER 394 Del 1 — nollställ kvällens operativa rykte-ackumulator.
+    eveningRepOpDelta: 0,
     // ORDER 309b — ryktet i kvällens koncept när servicen öppnar (bokningen
     // låses före openService i startService). Klasserna utan koncept: null.
     conceptReputationAtServiceStart: conceptAtOpen ? reputationByTier(state)[conceptAtOpen] : null,
@@ -2992,6 +2995,10 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           serviceCovers: 0
         }
       };
+      // ORDER 394 Del 1 — klampa kvällens operativa rykte-ändring till
+      // ±REPUTATION.eveningCap (0,10). Allvarliga händelser (incidents,
+      // chef-förväntan) ligger utanför accumulatorn och lämnas intakta.
+      reconcileEveningReputationCap(next);
       // ORDER 266 — en kväll utan returer, recensentens omdöme och
       // stationernas skick (inspektion nästa morgon). Kvällens
       // redovisning räknar in ryktets förändring från händelserna.

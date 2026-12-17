@@ -867,6 +867,12 @@ export interface DayState {
   // evening account uses this to say "kvällen bevarade ryktet" vs
   // "ryktet gick tillbaka" without surfacing the number itself.
   reputationAtServiceStart: number | null;
+  // ORDER 394 Del 1 (Anders 2026-12-17) — ackumulerad operativ ryktesändring
+  // under kvällen (happy/unhappy-gäster + queue/team-strain). Serious events
+  // (inspektion, mögel, utgången vara, gästspel-förväntan) räknas inte in.
+  // Vid service-close klampas till ±REPUTATION.eveningCap och eventuell
+  // excess revertas från state.reputation. Nollställs vid OPEN_SERVICE.
+  eveningRepOpDelta?: number;
   // ORDER 309b — ryktet i kvällens koncept (state.reputationByTier[booking.concept],
   // skalan 0–1) när servicen öppnade. Recensioner i morse visar "Ryktet som
   // bistro" ur det. Null i klasserna utan koncept och innan servicen öppnat;
