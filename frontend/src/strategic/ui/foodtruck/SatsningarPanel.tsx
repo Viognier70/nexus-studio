@@ -101,7 +101,7 @@ export function SatsningarPanel() {
   const sv = lang === 'sv';
   const kr = (n: number) => Math.round(n).toLocaleString(sv ? 'sv-SE' : 'en-GB').replace(/,/g, ' ');
 
-  if (sim.economy.businessClass !== 'foodtruck') return null;
+  if (sim.businessClass !== 'foodtrucken' && sim.economy.businessClass !== 'foodtruck') return null;
   if (sim.day.period !== 'morning') return null;
 
   const campaignsToday = sim.day.campaignsToday ?? [];

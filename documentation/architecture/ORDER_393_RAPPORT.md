@@ -325,7 +325,89 @@ kännedom. Arvodet dras NU PÅ GÄSTSPELSKVÄLLEN (inte vid bokning). Avbokning
 kostar halva arvodet som avgift. Expectation-penalty flaggad — konstant
 finns men gäst-taggning som "kom-för-gästspel" ej aktiv.
 
-**Del 4 (UI)**: fortfarande flaggat som multi-session arbete.
+**Del 4 (UI)**: Satsningspanelen (D17 tre kolumner), 391C aktiviteter
+(temakväll, studentkväll, producent, musik), 391E menyer (helgmeny,
+avsmakningsmeny-siluett, alkohol-not), Grythyttans Dagblad per D17b bild
+01-03 (NUMREN-sidebar, masthead, BYN, ANNONS), Historiken-etiketter per
+D17b bild 04 (✧ Temakväll +210 kr per kväll i result-tab), och radarn
+visar byten (towardPlayer true→false pulserande röd ring). Se avvikelser
+nedan.
+
+## Del 4 — skärmbilder och avvikelser
+
+Skärmbilder finns i `frontend/reports/order391/1280x720/` och
+`frontend/reports/order391/1024x600/`, prefixade `391-`:
+
+| Fil | Innehåll |
+|---|---|
+| 391-01-satsningar-panel.png | D17-panelen Små/Medelstora/Stora i meny-fliken i ForberedKvallen |
+| 391-02-menu-picker.png | Menyvalet; alkohol-noten gäller bara när `kind==='vagnen'` (se avvikelse 1) |
+| 391-03-dagbladet.png | Grythyttans Dagblad: NUMREN, masthead, BYN, ANNONS |
+| 391-04-historiken.png | Historiken (Resultat / Köksprocent) — tom här (dag 1) |
+| 391-05-radar-byten.png | Byns flöde-radarn; syns bara under service (avvikelse 3) |
+
+### Avvikelser mot D17/D17b kontrollbilderna
+
+1. **MenuPickerScreen visar "Menyn på vinbaren" i screenshot.** URL-parametern
+   `#playtest=1&business=foodtrucken` sätter bara top-level
+   `state.businessClass`. `economy.businessClass` förblir sin default,
+   så `MenuPickerScreen` väljer `kind='vinbaren'` och **alkohol-noten
+   renderas inte** (gäller bara `kind==='vagnen'`). Fix i spelet fungerar
+   ändå — rutinmässigt flöde går via vagnen. Flaggat som skript-brist i
+   `order391-shots.mjs`.
+
+2. **Historiken är tom i screenshot.** Dag 1 har inga eveningResults än.
+   Etikett-koden i `HistoryScreen.tsx:52-67` (`satsningLabel` → "✧ Temakväll
+   +210 kr") är verifierad i typecheck och visar pilotdata när
+   `eveningResults[]` är fylld. Kräver en provspel-run för full screenshot.
+
+3. **Radarn syns inte i screenshot.** `RadarPanel.tsx:40` gömmer sig
+   när `period !== 'lunch' | 'dinner'`. URL-paramet `start=dinner15`
+   initierar inte foodtrucks period-hopp (bara restaurant). Byten-pulsen
+   kan ses live under dinner; testbar via `data-testid="radar-switch-<id>"`.
+
+4. **SatsningarPanel saknar D17-flaggorna 1 (ikoner för
+   kunskapsform), 10 (break-even "Räkna") och 11 (nyhetsvärdes-text).**
+   Grundformen (tre kolumner, pills, formtaggar) finns. Räkna-funktionen
+   och nyhetsvärdes-följden flaggade som senare arbete.
+
+5. **Stamgästkortet och Pop-up Kalastorget saknas i panelen.**
+   Beslut 3 i 391: stamgästkortet är ingen kvällsaktivitet; kräver nytt
+   state-fält (ej byggt). Pop-up kräver event-system (ej byggt). Båda
+   flaggade; ingen fejkad regel införd.
+
+6. **Grythyttans Dagblad — lyckat/misslyckat gästspel-artikel (D17b bild
+   02-03) saknas.** Nuvarande Dagblad har bas-sidan + annons. Artikeln
+   efter gästspel med rykte +2 / −3 och "RECENSENTEN TITTADE PÅ"-rad
+   kräver nytt data (`guestChefArticle` i eveningAccount). Flaggat.
+
+7. **Historik-jämförelse (D17b bild 04, höger panel "Jämför två
+   kvällar")** är inte byggd. Stapel-etiketterna finns i result-tab;
+   jämför-kolumnen (A/B-markeringar + rad-tabell) är inte byggd.
+
+8. **ForberedKvallen sidopanel (D17b bild 05, "Samma dag förra veckan:
+   58 ville äta · 6 blev utan") saknas.** Datan finns i
+   `economy.eveningHistory` (ORDER 391 beslut 2), men panel-raden är
+   inte ritad. Flaggat.
+
+### Ändringar i spelet (Del 4)
+
+- `ACTIVITY_CATALOGUE`: fyra nya aktiviteter (`theme-evening`,
+  `student-evening`, `producer-collab`, `truck-music`).
+- `EVENTS_PLAYER`: nya tal (themeEveningSek 1 200, studentEveningSek 400,
+  producerCollabSek 800, truckMusicSek 600, popupKalastorgetSek 1 500).
+- `MENU_ROWS.vagnen`: ny rad `vagnen-helgmeny` (fredag/lördag,
+  weekdayGate='weekend', billFactor 1,12) och siluett
+  `vagnen-avsmakningsmeny` (silver Metodköket, fast högre pris).
+- `menuRows.ts`: honorerar `weekdayGate`; rader med helgspärr lämnar
+  menyn på vardagar.
+- `eveningResults[]`: nya fält `activityId`, `activityName`,
+  `activityPaidSek` (nullable, bakåtkompatibla).
+- `reducer.ts` räknar merintäkt vs 3-veckor-samma-veckodag-baseline per
+  391A §7.
+
+Inga sim-regler ändrade i Del 4 utöver vad spec säger. Inga kampanjer,
+walker-vikter eller rykt-formler rörda.
 
 **Del 5 (harness 391F)**: mål 1 (`kunnigSatsningar > satsarAldrig`)
 MISSAT: 787 < 1 136. Mål 2 (`satsarAlltidMax < kunnigSatsningar`) ✅. Mål
