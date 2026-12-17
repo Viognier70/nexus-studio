@@ -92,8 +92,15 @@ function kunnigForecast(s: SimulationState): number {
 
 function kunnigMorningBuys(s: SimulationState): SimAction[] {
   const target = Math.ceil(kunnigForecast(s));
-  const existing = totalTruckPortions(s.day.truckInventory);
-  const need = Math.max(0, target - existing);
+  // k5 §3 kulan 3: "bröd köps nära prognosen, eftersom gårdagens bröd kostar
+  // nöjdhet". Räkna existerande BRÖD specifikt (inte min över alla livsmedel).
+  // Varje pack ger lika mycket korv/bröd/tillbehör; carry från korv (shelf 3)
+  // får inte dölja att brödet behöver fyllas på till prognosen.
+  const inv = s.day.truckInventory;
+  const existingBread = (inv?.lots ?? [])
+    .filter((l) => l.item === 'bread')
+    .reduce((a, l) => a + l.portions, 0);
+  const need = Math.max(0, target - existingBread);
   return fillToTarget(need);
 }
 
@@ -223,6 +230,12 @@ function runSeed(seed: number, strategy: Strategy, days: number): EveningMetric[
   for (let i = 0; i < days; i++) {
     const cal = calendarFor(s.day.dayNumber);
     if (!cal.isServiceDay) {
+      // Vilodag: CLOSE_DAY först (morning → evening), sedan END_EVENING,
+      // sedan vänta på dygnsrollover till nästa morgon. END_EVENING på
+      // morgon är no-op; tickUntil skulle då hänga 200K ticks utan att
+      // dayNumber ökar. Utan CLOSE_DAY räknades bara dag 1-6 (~6 service-
+      // dagar per frö i stället för 24, dvs en fjärdedel av tabellen).
+      s = reducer(s, { type: 'CLOSE_DAY' });
       s = reducer(s, { type: 'END_EVENING' });
       s = tickUntil(s, (x) => x.day.dayNumber > cal.dayNumber && x.day.period === 'morning');
       continue;

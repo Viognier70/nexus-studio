@@ -30,19 +30,75 @@ tjänstdagar) × 3 spelartyper, med inventory-carry mellan dagarna. Reglerna
   - Samma morgoninköp som kunnig (prognos-baserat).
   - Köp *varje* kort-datum-erbjudande. Rapporteras per veckodag nedan.
 
-### Tabellen (efter rollover-buggen rättad)
+### Tabellen (efter två testbuggar rättade)
 
-Full JSON: `frontend/reports/order390/multiday-harness.json`. Körtid 57 min
-för 120 tjänstedagar per strategi (20 frön × 6 tjänstdagar/vecka × 4 veckor).
-Buggen som dolde svinnet och stale-bread är rättad (truckInventory carriar
-över dygnsgränsen; bevis i `order390CarryOrWaste.test.ts`).
+Full JSON: `frontend/reports/order390/multiday-harness.json`. Körtid 4,6 min
+för 480 tjänstdagar per strategi (20 frön × 6 tjänstdagar/vecka × 4 veckor).
+
+**Två buggar i testharnessen rättade 2026-12-17 (reglerna oförändrade):**
+
+1. **n = 120 i föregående körning** berodde på att vilodagen (söndag)
+   hanterades med `END_EVENING` på period `morning` — no-op — och sedan
+   hängde `tickUntil` i 200 000 ticks utan att dagen ökade. Alla följande
+   iterationer stötte på samma dag. Bara 6 service­dagar räknades per frö
+   (mån-lör vecka 1) × 20 frön = 120. Fix: `CLOSE_DAY` först
+   (morning → evening), sedan `END_EVENING`, sedan `tickUntil`. Nu avancerar
+   söndagen rent → 24 service­dagar × 20 frön = 480.
+2. **Kunnig över-köpte bröd** för att den läste
+   `totalTruckPortions(inv)` som returnerar *min*(korv, bröd, tillbehör).
+   När korv carriar (shelf 3) understatar funktionen hur mycket bröd som
+   redan finns, och kunnig fyller på bröd som inte behövs. Fix: räkna
+   existerande *bröd* specifikt (lots filtrerade på `item === 'bread'`).
+   Matchar k5 §3 kulan 3: "bröd köps nära prognosen".
 
 | strategi | n | resultat/kväll | Slut | Få kvar (>10) | svinn/kväll | gårdagens bröd/kväll | köksprocent | eko (slut) | SD-sålt | SD-slängt | köpt/kväll |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **kunnig** | 120 | **1 853** | 22 % | 58 % | 6,3 | 9,9 | 45,5 % | 0,536 | 0 | 0 | 43,8 |
-| **alltidMax** | 120 | 880 | 0 % | 98 % | 17,4 | 18,6 | 74,2 % | 0,336 | 2,9 | 6,3 | 42,1 |
-| **alltidKortDatum** | 120 | 1 430 | 5 % | 70 % | 10,9 | 12,8 | 52,9 % | 0,598 | 4,5 | 3,1 | 37,1 |
-| **ignorerande** | 120 | 853 | 0 % | 98 % | 20,6 | 16,0 | 87,4 % | 0,291 | 0 | 0 | 60,0 |
+| **kunnig** | 480 | **981** | 26 % | 45 % | 6,5 | 8,6 | 46,3 % | 0,239 | 0 | 0 | 27,0 |
+| **alltidMax** | 480 | 301 | 0 % | 96 % | 28,0 | 18,6 | 110,1 % | 0,093 | 0,9 | 11,5 | 38,6 |
+| **alltidKortDatum** | 480 | 802 | 16 % | 48 % | 12,6 | 9,7 | 57,2 % | 0,259 | 2,2 | 7,7 | 23,1 |
+| **ignorerande** | 480 | −234 | 0 % | 99 % | 41,7 | 19,4 | 159,0 % | 0,073 | 0 | 0 | 60,0 |
+
+### Kunnigs värden efter bread-fix
+
+| mått | före fix (n=120, totalPortions) | efter fix (n=480, existingBread) |
+|---|---|---|
+| resultat/kväll | 1 853 | 981 |
+| pctSlut | 22 % | 26 % |
+| pctFaKvar | 58 % | 45 % |
+| avgStaleBread | 9,9 | 8,6 |
+| avgKitchenPercent | 45,5 % | 46,3 % |
+| avgEcologicalEnd | 0,536 | 0,239 |
+| köpt/kväll | 43,8 | 27,0 |
+
+Bread-fixet sänker inköpet från 43,8 → 27,0 portioner/kväll (−38 %) eftersom
+kunnig tidigare dubbelräknade bröd som egentligen redan fanns. Stale bread
+gick ner från 9,9 → 8,6 (minskning men inte dramatisk — kunnig har
+fortfarande lite carry eftersom `fillToTarget` avrundar upp till pack-storlek
+(5 eller 20 portioner)). Köksprocenten står kvar vid 46 % (mot målet 35 %)
+eftersom inköpet speglar bröd-forecast, inte korv-forecast — carryn på korv
+(shelf 3) räknas inte men KOSTAR ändå.
+
+Att resultatet sjönk från 1 853 → 981 kr/kväll är vänta: n = 120 mätte
+bara vecka 1 där kunnig hade över-inköpt bröd och sålt mer, medan n = 480
+omfattar fyra veckor där effekten av bread-fixet syns. Inköpet matchar nu
+bröd-prognosen, och samma-veckodag-prognosen (seated + walked) växer
+långsamt när första veckan missar sälj. Kunnig ligger nu nära sanningen om
+en försiktig testspelare som köper bara det hon tror sig behöva.
+
+### Antal kort-datum-erbjudanden per veckodag (alltidKortDatum, 20 frön × 4 v)
+
+| veckodag | erbjudna | köpta | andel av dagar (av 80 per veckodag) |
+|---|---|---|---|
+| mån | 49 | 49 | 61 % |
+| tis | 37 | 37 | 46 % |
+| ons | 17 | 17 | 21 % |
+| tor | 21 | 21 | 26 % |
+| fre | 10 | 10 | 13 % |
+| lör | 15 | 15 | 19 % |
+
+Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
+överflödsdag och kommer oftast. Siffrorna är nu statistiskt stabilare
+(80 tillfällen per veckodag i stället för 20).
 
 ### Antal kort-datum-erbjudanden per veckodag (alltidKortDatum, 20 frön × 4 v)
 
@@ -63,41 +119,42 @@ Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
 Spec k5 §4 kräver att:
 
 - *alltid max och alltid köpa kort datum ska båda tjäna mindre än den kunniga
-  spelaren* — **✅ uppfyllt**: alltidMax 880 < kunnig 1 853; alltidKortDatum
-  1 430 < kunnig 1 853.
+  spelaren* — **✅ uppfyllt**: alltidMax 301 < kunnig 981; alltidKortDatum
+  802 < kunnig 981.
 - *den kunniga spelaren ska ha Slut 10–30 % och Få kvar 30–60 %* —
-  kunnig har pctSlut 22 % (inom intervallet), pctFaKvar 58 % (inom
-  intervallet, i övre änden).
+  kunnig har pctSlut 26 % (inom intervallet), pctFaKvar 45 % (inom
+  intervallet).
 - *inköpets kostnad för den kunniga spelaren ska vara minst 20 % lägre än
-  för den ignorerande* — **✅ uppfyllt**: kunnig 43,8 vs ignorerande 60,0 =
-  **27 % lägre**.
+  för den ignorerande* — **✅ uppfyllt**: kunnig 27,0 vs ignorerande 60,0 =
+  **55 % lägre**.
 - *ingen variant ska vinna på alla mått* — **✅ uppfyllt**: alltidKortDatum
-  har högst eko (0,598) men mindre resultat; kunnig har mest resultat;
+  har högst eko (0,259) men mindre resultat; kunnig har mest resultat;
   ingen dominerar.
 
 ### Observationer
 
-- **Gårdagens bröd triggar nu kraftigt.** avgStaleBread 9,9 för kunnig,
-  18,6 för alltidMax, 16,0 för ignorerande. Nöjdheten på de portionerna
-  × `TRUCK_INVENTORY.staleBreadSatisfaction` (0,85) påverkar ryktet via
-  vanliga gäst-mekaniken.
-- **Svinnet är nu synligt.** alltidMax 17,4 portioner/kväll, ignorerande
-  20,6, alltidKortDatum 10,9, kunnig 6,3. Alla har miljöavgift som bits
+- **Gårdagens bröd triggar nu kraftigt.** avgStaleBread 8,6 för kunnig,
+  18,6 för alltidMax, 19,4 för ignorerande, 9,7 för alltidKortDatum.
+  Nöjdheten × `TRUCK_INVENTORY.staleBreadSatisfaction` (0,85) påverkar ryktet
+  via vanliga gäst-mekaniken.
+- **Svinnet är nu synligt.** ignorerande 41,7 portioner/kväll, alltidMax
+  28,0, alltidKortDatum 12,6, kunnig 6,5. Alla har miljöavgift som bits
   (TRUCK_WASTE.feeShareOfGoods × wastedGoodsSek + pickupFeeSek).
 - **Köksprocenten differentierar strategierna.** Målet är 0,35.
-  - kunnig 0,455 — nära målet
-  - alltidKortDatum 0,529 — något högt
-  - alltidMax 0,742 — långt över
-  - ignorerande 0,874 — långt över
-- **Ekologiskt kapital.** Startar 0,55. Efter 24 dagar:
-  - alltidKortDatum 0,598 — lyft av räddad mat övervinner svinn-dropp
-  - kunnig 0,536 — kämpar med små carry-svinn
-  - alltidMax 0,336 — svinnet drar ner
-  - ignorerande 0,291 — mest svinn, inget räddat
-- **Reglerna oförändrade.** Enda koddändringen är den tidigare
-  rollover-bugfixen (truckInventory carriar över dygnsgränsen) + två nya
-  flaggade balance-konstanter för händelsetexterna (FRIDGE_OUTAGE och
-  MOLD, båda null tills Anders sätter värden).
+  - kunnig 0,463 — nära målet, men över
+  - alltidKortDatum 0,572 — något högt
+  - alltidMax 1,101 — mer än tre gånger målet
+  - ignorerande 1,590 — mer än fyra gånger målet
+- **Ekologiskt kapital.** Startar 0,55. Efter 24 service­dagar:
+  - alltidKortDatum 0,259 — lyft av räddad mat övervinner inte helt svinn-dropp
+  - kunnig 0,239 — kämpar med små carry-svinn
+  - alltidMax 0,093 — svinnet drar ner mer än räddad mat lyfter
+  - ignorerande 0,073 — mest svinn, inget räddat
+- **Reglerna oförändrade.** Kodändringarna i denna körning: rollover-bugfixen
+  (truckInventory carriar), loop-fixen (CLOSE_DAY på vilodagen), bread-fixen
+  (kunnig räknar bröd specifikt) + två flaggade balance-konstanter för
+  händelsetexterna (FRIDGE_OUTAGE och MOLD, båda null tills Anders sätter
+  värden).
 
 ### Ekologiska poäng påverkas bara av svinn — verifierat
 
