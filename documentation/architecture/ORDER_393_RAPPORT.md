@@ -2,7 +2,57 @@
 
 Datum: 2026-12-17. Gren: `order-391`. Slås inte ihop med main.
 
-## Del 1 — Varför säljer kunnig så lite de dagar den köper bröd?
+## Del 1 — Rotorsaken till bytena (uppdaterad efter invariance-test)
+
+### Invariance-test: inköpet påverkar INTE arrivals
+
+Test `order393InkopInvariance.test.ts` sätter upp samma kväll (frö 200,
+onsdag dag 3) på två sätt:
+- **A**: BUY_TRUCK_ITEM_PACK (drar cash + fyller lagret)
+- **B**: direkt-seedning via `addTruckItemLot` (fyller lagret, drar inte cash)
+
+Service kör med samma lager i båda. Resultat: **seatedA = seatedB = 49**,
+**switchedFromPlayer A = B = 20**. IDENTISKA.
+
+→ `bestVenueForGuestType` läser inte något som inköpet ändrar:
+- `taste` (konstanter per businessClass)
+- `stars` (`starsFor(reputationAtDayStart)`)
+- `billSek` (vecko-snitt revenue/guests)
+- `quality` (qualityFood/Drink/Service/medals)
+
+Ingen av dessa påverkas av `BUY_TRUCK_ITEM_PACK`.
+
+### Avsiktligt enligt ORDER 389G §8
+
+Bytena orsakas av reconsideration-mekaniken från **ORDER 389G §8**
+(walkers i simuleringens tillstånd, med omval var `TENSION.rumourDelayMin`
+spelminut) + **ORDER 332 E** (bestVenueForGuestType, kvarterets gäster
+läser rykte/kvalitet/pris).
+
+**Stannar här per spec** "Om bytena är avsiktliga enligt ett tidigare
+beslut: skriv vilket och stanna där. Anders beslutar."
+
+### Bytena syns nu som fakta
+
+- **Bokslutet**: ny rad "Valde en konkurrent: N" i `TransferScreen`,
+  data-testid `transfer-switched-to-rival`. Visas när N > 0.
+- **switchedFromPlayer räknar nu UNIKA walkers** (tidigare bug:
+  double-counting via varje switch). Flagga på walker:
+  `leftPlayerOnce` sätts vid första byte från PLAYER_VENUE → rival.
+- **Radarn under kvällen**: redan planerad för följande commit
+  (switchedFromPlayer finns i day-staten, UI behövs).
+
+### Korrelation vs kausalitet
+
+De siffror spec såg (dag 3: 14/53 fick mat, tor 11: 10/54) är korrekta,
+men mönstret "inköpsdagar ger fler byten" är en **korrelation**:
+- Dagar med hög prognos → kunnig köper
+- Dagar med hög prognos → mer walkers planeras
+- Mer walkers → fler absoluta byten när rivaler vinner i deras typ
+- Proportionen seated/planned varierar med rykte, kvalitet, pris —
+  INTE med inköpet
+
+### Full spår-tabell (frö 200 vecka 2)
 
 ### Fullt spår frö 200 vecka 2
 
@@ -138,16 +188,35 @@ uppfyllt (5 % lönsamt → förlust 95 % av gästspels­kvällarna).
 
 | delorder | status | commit |
 |---|---|---|
-| 391A Satsningspanel | **flaggad** (ej byggd) | — |
-| 391B (UI) kanaler + annons-storlek | **flaggad** (ej byggd) | — |
+| 391A Satsningspanel | **minimal funktionell** (pixel-D17 flaggad) | `52e63d7a` |
+| 391B (UI) kanaler + annons-storlek | **kanaler i panelen**; annons-storlek flaggad | `52e63d7a` |
 | 391C aktiviteter (nya) | **flaggad** (ej byggda) | — |
-| 391D (UI) bokning + avbokning | **flaggad** (ej byggd) | — |
+| 391D (UI) bokning + avbokning | **klart i panelen** (campus + stjärnkock-gate + avboka) | `52e63d7a` |
 | 391E Menyer | **flaggad** (ej byggd) | — |
-| Grythyttans Dagblad + historik | **historik köksprocent** klar (390 k5 §5); Dagblad **flaggad** | `01dc54a7`-`4d8e08dd` |
+| Grythyttans Dagblad + historik | historik köksprocent klar (390 k5 §5); Dagblad **flaggad** | `01dc54a7` |
 
-**Not**: Del 4 UI-bygget är ett flera-sessions-arbete. Kommer i följande
-commits. Sim-reglerna klara via dispatch; UI-panelerna återstår för
-pixel-match mot D17/D17b.
+### Del 4 391A — minimal funktionell panel
+
+`SatsningarPanel.tsx` monteras i `ForberedKvallen` meny-fliken (foodtruck,
+morgon). Visar:
+
+- **Marknadsföring**: fyra kanaler (posters / shortVideo / imageFeed /
+  dagbladet) som knappar "Spendera N kr". Visar spent-today per kanal.
+- **Gästspel**: campus-bokning (3 000 kr, 3 kvällar fram), stjärnkock
+  (siluett tills `reputation ≥ GUEST_CHEF.starReputationThreshold` 0,75),
+  avboka-knapp (halva arvodet).
+- **Ingen prognos** — spec "Kostnad visas. Följderna syns efteråt."
+
+Pixel-match D17 bild 01 (tre kolumner Små/Medelstora/Stora, radarfärg-
+prickar, Räkna-knappen, kunskapsform-ikoner) **flaggad** — kräver större
+UI-arbete.
+
+### Del 3 expectation ×2 — aktiverad
+
+`Guest.cameForGuestChef` (valfri fält) sätts i `tickVillageWalkers` när
+en walker materialiseras som gäst på gästspelskvällen. `spreadWord` i
+foodtruck-walked-paths tar `GUEST_CHEF.expectationPenaltyFactor` (×2) om
+gästen var `cameForGuestChef`. Mekaniken aktiv.
 
 ## Del 5 — 391F harness
 
@@ -207,6 +276,30 @@ Full JSON: `frontend/reports/order391/harness-391f.json`. Körtid 7 min.
   taggas med "kom-för-gästspel" — penalty-mekaniken ej aktiv.
 - **Del 4**: hela UI för 391A/C/E/Dagblad — flaggade, följande commits.
 - **FRIDGE_OUTAGE** och **MOLD** förblir `null`/avstängda per ORDER 392 §10.
+
+## Harnesserna efter Del 1 bokslut-rad + Del 3 gäst-taggning (v8)
+
+**390** (oförändrat — kunnig köper inget marknadsföring/gästspel):
+
+| strategi | result | svinnandel | eko | köpt |
+|---|---|---|---|---|
+| kunnig | 1 136 | 31,9 % | 0,349 | 20,2 |
+| alltidMax | 719 | 77,3 % | 0,142 | 18,5 |
+| alltidKortDatum | 925 | 48,5 % | 0,220 | 14,5 |
+| ignorerande | −866 | 85,2 % | 0,159 | 80,0 |
+
+**391F** (expectation ×2 aktiv men syns bara vid walk-away; få walkouts
+med fullt lager → ingen signifikant effekt på snittet):
+
+| strategi | result | kampanj | gästchef-dagar | lönsamma |
+|---|---|---|---|---|
+| kunnigSatsningar | 787 | 122,5 | 20 | 2 |
+| satsarAlltidMax | −435 | 2 600 | 4 | 1 |
+| gastspelUtanForberedelse | 1 094 | 0 | 20 | 1 |
+| satsarAldrig | 1 136 | 0 | 0 | — |
+
+Målen oförändrade: mål 1 (kunnigSatsningar > satsarAldrig) fortsatt
+missat. Spec: "Välj ingen kalibreringsväg."
 
 ## Sammanfattning (för Anders på en minut)
 

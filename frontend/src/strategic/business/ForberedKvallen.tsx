@@ -18,6 +18,7 @@ import { FOODTRUCK, ITEM_BATCH } from '../../sim/balance';
 import { calendarFor } from '../../sim/calendar';
 import { KylForradPanel } from '../ui/foodtruck/KylForradPanel';
 import { ShortDateOfferCard } from '../ui/foodtruck/ShortDateOfferCard';
+import { SatsningarPanel } from '../ui/foodtruck/SatsningarPanel';
 import './forbered.css';
 
 type TabKey = 'lager' | 'inkop' | 'pris' | 'meny' | 'plats';
@@ -329,6 +330,11 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
 
           {tab === 'meny' && (
             <div className="nx-prep-meny">
+              {/* ORDER 391A + ORDER 393 Del 4 — satsnings-panelen i förberedelsen.
+                  Pixel-perfect D17 flaggad som senare arbete; funktionell nu. */}
+              <div className="nx-prep-meny-col" style={{ flex: '0 0 100%' }}>
+                <SatsningarPanel />
+              </div>
               <div className="nx-prep-meny-col">
                 <span className="nx-prep-meny-col-h">{d14b.prep.menuSlots(3)} · 3/3</span>
                 {menuRows.map((r) => (

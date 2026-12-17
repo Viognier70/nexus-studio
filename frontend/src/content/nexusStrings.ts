@@ -1381,6 +1381,61 @@ export const TABLE = {
     }
   },
   // ORDER 390 (Anders 2026-12-16) — kylen, torrförrådet och korta datum.
+  // ORDER 391A + ORDER 393 Del 4 (Anders 2026-12-17) — satsnings-panelen i
+  // förberedelsen (D17 bild 01). Minimal funktionell panel, pixel-match D17
+  // är flaggad som senare arbete.
+  d17: {
+    tab: { sv: 'Satsningar', en: 'Ventures' },
+    heading: { sv: 'Satsa på kvällen', en: 'Bet on tonight' },
+    cols: {
+      small: { sv: 'Små', en: 'Small' },
+      medium: { sv: 'Medelstora', en: 'Medium' },
+      large: { sv: 'Stora', en: 'Large' }
+    },
+    marketing: {
+      heading: { sv: 'Marknadsföring', en: 'Marketing' },
+      sub: { sv: 'Fyra kanaler. Större belopp ger allt mindre.', en: 'Four channels. Bigger spending yields diminishing returns.' },
+      channels: {
+        posters: { sv: 'Affischer i byn', en: 'Posters in the village' },
+        shortVideo: { sv: 'Korta videor', en: 'Short videos' },
+        imageFeed: { sv: 'Bildflödet', en: 'Image feed' },
+        dagbladet: { sv: 'Grythyttans Dagblad', en: 'Grythyttan Daily' }
+      },
+      spend: {
+        sv: (sek: string) => `Spendera ${sek} kr`,
+        en: (sek: string) => `Spend SEK ${sek}`
+      },
+      spendDone: {
+        sv: (sek: string) => `Spenderat ${sek} kr i kväll`,
+        en: (sek: string) => `Spent SEK ${sek} tonight`
+      }
+    },
+    guestChef: {
+      heading: { sv: 'Gästspel', en: 'Guest chef' },
+      sub: { sv: 'Bokas tre kvällar framåt. Arvodet dras på gästspelskvällen.', en: 'Booked three evenings ahead. The fee is drawn on the guest chef night.' },
+      bookCampus: {
+        sv: (sek: string, day: number) => `Boka campus-gästkock till dag ${day} · ${sek} kr`,
+        en: (sek: string, day: number) => `Book campus guest chef for day ${day} · SEK ${sek}`
+      },
+      bookStar: {
+        sv: (sek: string, day: number) => `Boka stjärnkock till dag ${day} · ${sek} kr`,
+        en: (sek: string, day: number) => `Book star chef for day ${day} · SEK ${sek}`
+      },
+      starLocked: {
+        sv: (rep: string) => `Stjärnkock öppnas vid rykte ≥ ${rep}`,
+        en: (rep: string) => `Star chef opens at reputation ≥ ${rep}`
+      },
+      booked: {
+        sv: (name: string, day: number) => `Bokat: ${name} till dag ${day}`,
+        en: (name: string, day: number) => `Booked: ${name} for day ${day}`
+      },
+      cancel: { sv: 'Avboka (halva arvodet)', en: 'Cancel (half fee)' }
+    },
+    noPrognosis: {
+      sv: 'Kostnad visas. Följderna syns efteråt.',
+      en: 'Cost shown. Consequences appear afterwards.'
+    }
+  },
   // Designs D16 (nexus-leverans-2026-12-16-d16-kylen-och-korta-datum).
   // BESLUT_SPELET_VARNAR_INTE: fakta i samma ton för alla varor.
   d16: {
