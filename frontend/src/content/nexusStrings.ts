@@ -3627,6 +3627,10 @@ export const TABLE = {
     unpick: { sv: 'Ta bort', en: 'Remove' },
     close: { sv: 'Stäng', en: 'Close' },
     tooMany: { sv: 'Du har valt så många rader som platserna räcker till. Ta bort en för att lägga till en annan.', en: 'You have picked as many rows as slots allow. Remove one to add another.' },
+    alcoholNote: {
+      sv: 'Alkohol kräver serveringstillstånd. Vagnen säljer bara alkoholfritt; vin och öl ingår i vinbaren.',
+      en: 'Alcohol requires a serving licence. The truck sells non-alcoholic only; wine and beer come with the wine bar.'
+    },
     guestGroups: {
       sv: { student: 'studenter', middle: 'medelgäster', high: 'högbetalande', vegetarian: 'vegetarianer', allergy: 'allergier', 'non-alcohol': 'alkoholfria', all: 'alla' } as Record<string, string>,
       en: { student: 'students', middle: 'middle-wallet', high: 'high-wallet', vegetarian: 'vegetarian', allergy: 'allergy', 'non-alcohol': 'non-alcoholic', all: 'everyone' } as Record<string, string>

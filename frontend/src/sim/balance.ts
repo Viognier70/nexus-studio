@@ -1303,6 +1303,25 @@ export const MENU_ROWS = {
       billFactor: 1.0, costFactor: 1.0,
       // ORDER 350Q — vagnen drar fler gäster med allergi (andel ovanpå marknadstaket).
       arrivalBonus: 0.05
+    },
+    {
+      // ORDER 391E (Anders 2026-12-16) — helgmenyn: tar en av vagnens tre menyplatser,
+      // bara aktiv fredag och lördag (menuRows.ts honorerar weekdayGate). Högre pris.
+      id: 'vagnen-helgmeny', name: 'Helgmeny',
+      requires: { pavilion: 'metodkoket', level: 'brons' },
+      effect: 'Egen rad fredag och lördag, högre pris; drar fler medelbetalande',
+      guestGroup: 'middle',
+      billFactor: 1.12, costFactor: 1.05,
+      weekdayGate: 'weekend' as const
+    },
+    {
+      // ORDER 391E §3 (Anders 2026-12-16) — avsmakningsmenyn: siluett vid foodtrucken,
+      // öppnas i bistron med silver i Metodköket. Fast pris, färre men dyrare gäster.
+      id: 'vagnen-avsmakningsmeny', name: 'Avsmakningsmeny',
+      requires: { pavilion: 'metodkoket', level: 'silver' },
+      effect: 'Fast högre pris; färre men dyrare gäster. Öppnas i bistron.',
+      guestGroup: 'high',
+      billFactor: 1.35, costFactor: 1.18
     }
   ] as const,
   vinbaren: [

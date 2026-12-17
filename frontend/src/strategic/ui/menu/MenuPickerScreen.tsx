@@ -142,6 +142,11 @@ export function MenuPickerScreen({ onDone }: { onDone: () => void }) {
       </ul>
 
       {chosen.length >= slots && <p className="nx-small nx-muted" style={{ marginTop: 12 }}>{t.tooMany}</p>}
+      {kind === 'vagnen' && (
+        <p className="nx-small nx-muted" data-testid="menu-alcohol-note" style={{ marginTop: 12 }}>
+          {t.alcoholNote}
+        </p>
+      )}
       </div>
 
       <footer style={{ marginTop: 20 }}>

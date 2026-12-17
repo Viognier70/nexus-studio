@@ -5,6 +5,7 @@
 
 import type { SimulationState } from '../strategic/types';
 import { MEDAL_LEVELS, MENU_ROWS } from './balance';
+import { calendarFor } from './calendar';
 
 // Lokal kopia av tillSek-formeln (strategic/simulation/eveningEconomy.ts) för att
 // undvika cirkelberoende: sim/menuRows.ts → eveningEconomy.ts → sim/*.ts. Samma
@@ -26,6 +27,15 @@ function rowUnlocked(state: SimulationState, row: MenuRow): boolean {
   return reqs.every((r) => medalRank(state.medals[r.pavilion as keyof typeof state.medals]) >= medalRank(r.level));
 }
 
+// ORDER 391E — en rad med weekdayGate='weekend' är bara aktiv fredag och lördag.
+function rowActiveThisDay(state: SimulationState, row: MenuRow): boolean {
+  const gate = (row as { weekdayGate?: string }).weekdayGate;
+  if (!gate) return true;
+  const w = calendarFor(state.day.dayNumber).weekday;
+  if (gate === 'weekend') return w === 'fri' || w === 'sat';
+  return true;
+}
+
 /** Rader som är öppna och på menyn. Spelarens val från `economy.menuRows[kind]` först; annars de
  *  första slotCount öppna raderna (auto). */
 export function effectiveMenuRows(state: SimulationState, kind: 'vagnen' | 'vinbaren'): readonly MenuRow[] {
@@ -34,10 +44,13 @@ export function effectiveMenuRows(state: SimulationState, kind: 'vagnen' | 'vinb
   const chosen = state.economy?.menuRows?.[kind] ?? null;
   const unlocked = all.filter((r) => rowUnlocked(state, r));
   if (chosen && chosen.length > 0) {
-    // Behåll ordningen i chosen; bara de som är öppna; max slots.
-    return chosen.map((id) => unlocked.find((r) => r.id === id)).filter((r): r is MenuRow => !!r).slice(0, slots);
+    // Behåll ordningen i chosen; bara de som är öppna och aktiva i dag; max slots.
+    return chosen
+      .map((id) => unlocked.find((r) => r.id === id))
+      .filter((r): r is MenuRow => !!r && rowActiveThisDay(state, r))
+      .slice(0, slots);
   }
-  return unlocked.slice(0, slots);
+  return unlocked.filter((r) => rowActiveThisDay(state, r)).slice(0, slots);
 }
 
 /** Produkten av billFactor över aktiva rader. 1 om inga rader. */
