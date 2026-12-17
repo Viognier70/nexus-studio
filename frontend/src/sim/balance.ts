@@ -2590,6 +2590,31 @@ export const SHORT_DATE = {
   largePackShare: 0.3
 } as const;
 
+// ORDER 390D (Anders 2026-12-17) — händelsen "Strömavbrott i kylen".
+// Gränsen för när korv som stått i strömavbrutet kyl är säker att sälja i
+// kväll. FLAGGAD: värde och källa bestäms av Anders. Händelsen får inte slå
+// på förrän maxTempC och maxMinutes har satta värden. Säljer spelaren ändå,
+// och korven låg över gränsen, kommer en gästklagan i bokslutet och en
+// notis i Grythyttans Dagblad efteråt; ryktet sjunker.
+export const FRIDGE_OUTAGE = {
+  section: 'Verksamhetsklasserna',
+  // FLAGGAD: värde och källa bestäms av Anders.
+  maxTempC: null as number | null,
+  // FLAGGAD: värde och källa bestäms av Anders.
+  maxMinutes: null as number | null,
+  // FLAGGAD: värde och källa bestäms av Anders (ryktesdropp vid gästklagan
+  // för såld korv över gränsen).
+  reputationDrop: null as number | null
+} as const;
+
+// ORDER 390D (Anders 2026-12-17) — händelsen "Mögel på ett brödparti".
+// Nöjdheten hos en gäst som får mögligt bröd (gästen hittar möglet).
+export const MOLD = {
+  section: 'Verksamhetsklasserna',
+  // Multiplicerar gästens nöjdhet när gästen hittar mögel på brödet.
+  guestSatisfaction: 0.3
+} as const;
+
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,
 // andra provspelet): "Gästerna får kost (till exempel vegetarian, vegan,
 // allergi) och plånbok. Saknas ett alternativ tappar man försäljning och

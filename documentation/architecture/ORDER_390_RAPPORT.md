@@ -135,8 +135,9 @@ dag 1 — vilket kunnig inte gör (fillToTarget matchar prognosen).
 ## §6 Händelsetexter som förslag
 
 Texterna är förslag enligt k5 §6. Anders godkänner dem innan de används.
-Tonen följer D14c/D16: fakta i samma ton för alla varor, ingen varning
-(BESLUT_SPELET_VARNAR_INTE). Inget rött märke, ingen uppmaning *titta i kylen*.
+Tonen följer D14c/D16: fakta i samma ton för alla varor, ingen varning,
+ingen ledtråd (BESLUT_SPELET_VARNAR_INTE). Följderna kommer först efteråt
+— i bokslutet och i Grythyttans Dagblad.
 
 ### 1. Strömavbrott i kylen
 
@@ -144,7 +145,7 @@ Tonen följer D14c/D16: fakta i samma ton för alla varor, ingen varning
 situation ur banken. Det är Veta och Bedöma. Spelaren mäter temperaturen och
 väljer.
 
-**Huvudtext:**
+**Huvudtext (första mätningen):**
 - **sv:** "Kylen var av i en halvtimme. Lampan är tänd igen. Du mäter — 8 °C
   i korvlådan. Brödet och tillbehören står kvar på sina hyllor."
 - **en:** "The fridge was off for half an hour. The light is on again. You
@@ -157,9 +158,19 @@ väljer.
 |---|---|---|---|
 | discard | Slänga korven | Throw the sausages away | partiet går till svinn med miljöavgift och ekologiskt minus |
 | sellTonight | Sälja i kväll | Sell tonight | partiet blir kort datum (lastEvening = idag), rabatt 0 kr — ingen bonus, ingen miljöavgift om det säljs |
-| askSupplier | Ringa leverantören | Call the supplier | *Hyttängens Chark* svarar att under 10 °C i under 45 minuter är korven säker; annars slänga |
+| measureAgain | Mäta igen om en timme | Measure again in an hour | en andra mätning visar en ny temperatur — därefter väljer spelaren mellan *Slänga* och *Sälja i kväll* |
 
-Evidens i portfolion under Bedöma vid rätt val.
+**Gränsen** för om korven är säker att sälja ligger i `FRIDGE_OUTAGE.maxTempC`
+och `FRIDGE_OUTAGE.maxMinutes` i `balance.ts` — båda `null` tills Anders har
+satt värden. **Händelsen slår inte på förrän värdena finns**.
+
+**Följd om spelaren säljer i kväll och korven låg ÖVER gränsen:** inget syns
+under kvällen. Efteråt kommer en gästklagan i bokslutet och en notis i
+Grythyttans Dagblad. Ryktet sjunker med `FRIDGE_OUTAGE.reputationDrop`
+(också flaggat i `balance.ts`).
+
+**Evidens i portfolion under Bedöma** när beslutet stämmer med gränsen:
+slänga när korven låg över, sälja när den låg under.
 
 ### 2. Leveransen har fel datum
 
@@ -167,10 +178,10 @@ Evidens i portfolion under Bedöma vid rätt val.
 sammanfattningen.
 
 **Huvudtext i kylen när partiet öppnas:**
-- **sv:** "Lådan är märkt torsdag, men i dag är tisdag. Kortare håll än du
-  trodde — går ut efter morgondagens service, inte efter fredagens."
-- **en:** "The box is marked Thursday, but today is Tuesday. Shorter keep
-  than you thought — expires after tomorrow's service, not after Friday's."
+- **sv:** "Lådan är märkt onsdag, men du beställde med datum fredag. Den går
+  ut efter morgondagens service."
+- **en:** "The box is marked Wednesday, but you ordered it dated Friday. It
+  expires after tomorrow's service."
 
 **Val två:**
 
@@ -179,19 +190,21 @@ sammanfattningen.
 | keep | Ta det | Keep it | partiet får den kortare hållbarheten enligt verkligt datum |
 | returnLot | Lämna tillbaka | Send it back | leverantören krediterar; inget parti till lagret |
 
-Hittas inte partiet upptäcks felet i stället genom en gästklagan under
-kvällen (*Gäst klagar: korven smakar inte som den brukar*), och nästa dag
-kommer en registerrad i papper.
+**Följd om spelaren inte hittar partiet och korven säljs efter sitt verkliga
+datum:** utgången vara. Inget syns under kvällen. Efteråt: gästklagan i
+bokslutet och en notis i Grythyttans Dagblad, som i §1. Ryktet sjunker med
+samma `FRIDGE_OUTAGE.reputationDrop`.
 
 ### 3. Mögel på ett brödparti
 
-**Flöde:** upptäcks i kylen eller via gästklagan. Hela partiet slängs.
+**Flöde:** brödet hittas i **torrförrådet** (inte i kylen). Hela partiet
+slängs. Hittas det inte upptäcks det först av en gäst.
 
-**Huvudtext i kylen:**
-- **sv:** "Ett av brödpartierna har grön fläck på ovansidan. Allt i den lådan
-  måste gå."
-- **en:** "One of the bread batches has a green patch on top. Everything in
-  that crate has to go."
+**Huvudtext i torrförrådet:**
+- **sv:** "Ett av brödpartierna i torrförrådet har grön fläck på ovansidan.
+  Allt i den lådan måste gå."
+- **en:** "One of the bread batches in the dry store has a green patch on
+  top. Everything in that crate has to go."
 
 **Val ett (bekräftelse):**
 
@@ -199,9 +212,18 @@ kommer en registerrad i papper.
 |---|---|---|---|
 | discardAll | Slänga partiet | Throw the batch | hela partiet till svinn, miljöavgift räknas, ekologiskt minus |
 
-Hittas det inte i tid blir det en gästklagan: *En gäst spottar ut brödet*.
-Ryktet sjunker märkbart (satisfaction 0,3 för de som får det), och partiet
-blir svinn ändå vid stängning.
+**Följd om spelaren inte hittar det i tid:** en gästklagan under kvällen.
+
+- **sv:** "En gäst hittar mögel på brödet."
+- **en:** "A guest finds mould on the bread."
+
+Gästen får nöjdheten `MOLD.guestSatisfaction` (0,3 i `balance.ts`). Partiet
+blir svinn vid stängning på vanligt sätt.
+
+### 4. Gemensamt
+
+Ingen av händelserna varnar och ingen ger råd. Spelaren ser fakta, och
+följderna kommer först efteråt.
 
 ## Leverantören
 
