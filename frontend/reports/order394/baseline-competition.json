@@ -1,0 +1,904 @@
+{
+  "summary": {
+    "seeds": 20,
+    "meanSwitchedFromPlayer": {
+      "day1": 17,
+      "day2": 18.5,
+      "day3": 19.9
+    },
+    "winnersByGroup": {
+      "student": {
+        "pizzeria-grytan": 60
+      },
+      "middle": {
+        "player": 60
+      },
+      "high": {
+        "hotellets-matsal": 34,
+        "player": 26
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 100,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 16,
+          "seated": 50,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 0,
+          "seated": 5,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 16,
+          "seated": 41,
+          "walked": 0,
+          "playerRep": 0.5,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 18,
+          "seated": 49,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 19,
+          "seated": 45,
+          "walked": 0,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 15,
+          "seated": 42,
+          "walked": 0,
+          "playerRep": 0.69,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 102,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 14,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 16,
+          "seated": 46,
+          "walked": 0,
+          "playerRep": 0.68,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 16,
+          "seated": 50,
+          "walked": 2,
+          "playerRep": 0.68,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 103,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 11,
+          "seated": 39,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 21,
+          "seated": 49,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 51,
+          "walked": 1,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 104,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 16,
+          "seated": 39,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 23,
+          "seated": 51,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 21,
+          "seated": 50,
+          "walked": 0,
+          "playerRep": 0.61,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 105,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 15,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 16,
+          "seated": 45,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 51,
+          "walked": 3,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 106,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 14,
+          "seated": 45,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 6,
+          "seated": 10,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 18,
+          "seated": 50,
+          "walked": 0,
+          "playerRep": 0.49,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 107,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 21,
+          "seated": 44,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 21,
+          "seated": 45,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 36,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 108,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 13,
+          "seated": 28,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 25,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.5,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 25,
+          "seated": 35,
+          "walked": 0,
+          "playerRep": 0.5,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 109,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 22,
+          "seated": 50,
+          "walked": 4,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 27,
+          "seated": 49,
+          "walked": 2,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 11,
+          "seated": 20,
+          "walked": 0,
+          "playerRep": 0.51,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 110,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 19,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 21,
+          "seated": 48,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 18,
+          "seated": 51,
+          "walked": 0,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 111,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 20,
+          "seated": 47,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 18,
+          "seated": 50,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 25,
+          "seated": 51,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 112,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 16,
+          "seated": 47,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 22,
+          "seated": 49,
+          "walked": 0,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 18,
+          "seated": 45,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 11,
+          "seated": 40,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 18,
+          "seated": 49,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 50,
+          "walked": 2,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 114,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 18,
+          "seated": 39,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 14,
+          "seated": 42,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 20,
+          "seated": 46,
+          "walked": 0,
+          "playerRep": 0.65,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 115,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 21,
+          "seated": 47,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 21,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 15,
+          "seated": 44,
+          "walked": 0,
+          "playerRep": 0.65,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 116,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 22,
+          "seated": 40,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 16,
+          "seated": 36,
+          "walked": 0,
+          "playerRep": 0.62,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 19,
+          "seated": 37,
+          "walked": 0,
+          "playerRep": 0.49,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 117,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 22,
+          "seated": 47,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 21,
+          "seated": 47,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 42,
+          "walked": 0,
+          "playerRep": 0.7,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 118,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 16,
+          "seated": 42,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 23,
+          "seated": 49,
+          "walked": 0,
+          "playerRep": 0.68,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 23,
+          "seated": 52,
+          "walked": 0,
+          "playerRep": 0.67,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 119,
+      "byDay": [
+        {
+          "day": 1,
+          "weekday": "mon",
+          "switchedFromPlayer": 14,
+          "seated": 44,
+          "walked": 0,
+          "playerRep": 0.6,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "hotellets-matsal"
+          }
+        },
+        {
+          "day": 2,
+          "weekday": "tue",
+          "switchedFromPlayer": 22,
+          "seated": 43,
+          "walked": 0,
+          "playerRep": 0.63,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        },
+        {
+          "day": 3,
+          "weekday": "wed",
+          "switchedFromPlayer": 22,
+          "seated": 48,
+          "walked": 0,
+          "playerRep": 0.64,
+          "predictedPerGroup": {
+            "student": "pizzeria-grytan",
+            "middle": "player",
+            "high": "player"
+          }
+        }
+      ]
+    }
+  ]
+}
