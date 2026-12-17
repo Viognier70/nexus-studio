@@ -14,6 +14,7 @@ import { ladderWageFactor, starsPossible } from './ladderStep';
 import { staffSnapshot } from './staffCondition';
 import {
   BUSINESS_CLASSES,
+  CAMPAIGNS,
   EVENING_ECONOMY,
   FOODTRUCK,
   DOWNGRADE,
@@ -280,6 +281,19 @@ export interface EconomyState {
   // ORDER 280 — veckans löner sedan förra avräkningen.
   weekWagesSek?: number;
   weekCoursesSek?: number;
+  // ORDER 391B (Anders 2026-12-17) — marknadsförings-rulle: senaste N
+  // kvällarnas spenderade belopp per kanal. Effekten under en kväll är summan
+  // av de dagar som fortfarande är inom CAMPAIGNS.channels[kanal].verkansKvallar
+  // (inklusive morgonens dag).
+  campaignRoll?: { dayNumber: number; channel: 'posters' | 'shortVideo' | 'imageFeed' | 'dagbladet'; amountSek: number }[];
+  // ORDER 391D (Anders 2026-12-17) — bokat gästspel. En åt gången.
+  guestChefBooking?: {
+    kind: 'campus' | 'star';
+    chefName: string;
+    dayNumber: number;
+    bookedOnDay: number;
+    feeSek: number;
+  } | null;
   // ORDER 296 — risken. Saknas i äldre sparfiler: då har inget hänt än.
   risk?: RiskState;
   // ORDER 332 G — platsen spelarens foodtruck står på (sim/districts.ts). Saknas: Torget.
@@ -395,6 +409,32 @@ export function torgetWalkInsTonight(state: Pick<SimulationState, 'economy' | 'd
 
 // Dagens tak på gäster: spelarens andel av dagens pool. Tester av
 // rummets mekanik kan stänga av taket med policies.marketCapEnabled.
+// ORDER 391B (Anders 2026-12-17) — marknadsföringens effekt på arrivals.
+// För varje kanal: lyft = maxLyft × (1 − e^(−belopp/scale)), summerat över
+// de dagar som fortfarande är inom verkansKvallar (inklusive i dag).
+export function campaignLift(state: SimulationState): number {
+  const today = state.day.dayNumber;
+  const roll = state.economy.campaignRoll ?? [];
+  let totalLift = 0;
+  for (const channel of ['posters', 'shortVideo', 'imageFeed', 'dagbladet'] as const) {
+    const spec = CAMPAIGNS.channels[channel];
+    // Dagar som fortfarande verkar (inklusive idag; dagbladet har deliveryDaysAfter 1).
+    const sinceStart = -spec.deliveryDaysAfter;
+    const windowEnd = spec.verkansKvallar - 1 + spec.deliveryDaysAfter;
+    const relevantSpend = roll
+      .filter((r) => r.channel === channel)
+      .filter((r) => {
+        const age = today - r.dayNumber;
+        return age >= sinceStart && age <= windowEnd;
+      })
+      .reduce((a, r) => a + r.amountSek, 0);
+    if (relevantSpend > 0) {
+      totalLift += spec.maxLyft * (1 - Math.exp(-relevantSpend / spec.scale));
+    }
+  }
+  return totalLift;
+}
+
 export function dailyGuestCap(state: SimulationState): number {
   if (state.policies.marketCapEnabled === false) return Number.POSITIVE_INFINITY;
   const pool = MARKET.basePoolPerDay * calendarFor(state.day.dayNumber).guestFactor;
@@ -404,6 +444,16 @@ export function dailyGuestCap(state: SimulationState): number {
   const buzz = (state.guestBuzz ?? []).reduce((f, b) => (b.fromDay <= d && d <= b.untilDay ? f + b.factor : f), 0);
   // ORDER 290 — en DJ i kväll drar fler gäster (satsningen book-dj).
   const dj = state.day.pickedActivityIds?.includes('book-dj') ? EVENING_ECONOMY.djGuestShare : 0;
+  // ORDER 391B (Anders 2026-12-17) — marknadsföring. Summera de kanaler som
+  // fortfarande verkar denna kväll (today - bokningsdag < verkansKvällar).
+  // Lyft per kanal: maxLyft × (1 − e^(−belopp/scale)) (avtagande effekt).
+  const campaign = campaignLift(state);
+  // ORDER 391D (Anders 2026-12-17) — gästspel-kväll ger extra efterfrågan
+  // (högt stigande). Campus +25 %, stjärnkock +50 %. En gästspelsgäst räknas
+  // som vanlig gäst (inflytelserika ges separat via guestBuzz-vägen framöver).
+  const guestChef = state.economy.guestChefBooking && state.economy.guestChefBooking.dayNumber === d
+    ? (state.economy.guestChefBooking.kind === 'star' ? 0.5 : 0.25)
+    : 0;
   // ORDER 296 — stamgästboken: stamgästerna kommer tillbaka oftare.
   const regulars = abilityActive(state, 'regulars') ? SHOP.effects.regularsArrivals : 0;
   // ORDER 350Q — menyraden "vagnen-allergener": gäster med allergi söker vagnen oftare, en liten
@@ -430,7 +480,7 @@ export function dailyGuestCap(state: SimulationState): number {
   //   effekt = 1 + (1 − ratio) × PRICE_BONUS_K                       (när ratio < 1, oberoende av rykte)
   const priceFactor = priceAttractFactor(state);
   // ORDER 339 A — taket växer med lokalens platser (sim/premisesScale.ts premisesCapK; 1 vid Torget).
-  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * priceFactor * Math.max(0, 1 + buzz + dj + regulars + allergenMenu)));
+  const market = Math.max(0, Math.floor(pool * truck * district * premisesCapK(state) * playerShareTonight(state) * priceFactor * Math.max(0, 1 + buzz + dj + regulars + allergenMenu + campaign + guestChef)));
   // ORDER 340 A — genomströmningen på torget: förbipasserande som går in oavsett rykte (torgetWalkInsTonight).
   const fixed = answerBookingsFor(state) + afterWorkGuestsTonight(state) + torgetWalkInsTonight(state);
   const total = (atTruck ? market + loyal : Math.max(market, loyal)) + fixed;

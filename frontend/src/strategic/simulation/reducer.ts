@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, ECOLOGICAL, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, ECOLOGICAL, EMPTY_ROOM, DELIVERY, FOODTRUCK, GUEST_CHEF, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -914,6 +914,12 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyTruckPack(state, action.pack);
     case 'BUY_TRUCK_ITEM_PACK':
       return buyTruckItemPack(state, action.item, action.pack);
+    case 'SPEND_ON_CAMPAIGN':
+      return spendOnCampaign(state, action.channel, action.amountSek);
+    case 'BOOK_GUEST_CHEF':
+      return bookGuestChef(state, action.kind, action.chefName, action.dayNumber);
+    case 'CANCEL_GUEST_CHEF':
+      return cancelGuestChef(state);
     case 'BUY_SHORT_DATE':
       return buyShortDate(state);
     case 'DECLINE_SHORT_DATE':
@@ -1237,6 +1243,72 @@ function buyTruckItemPack(state: SimulationState, item: TruckItem, pack: TruckPa
     cause: `Vagnens lager: ${itemLabel}, ${details.units} ${item === 'extras' ? 'portioner tillbehör' : 'st'}`,
     causeId: `truck-item-${item}-${pack}`
   });
+  return next;
+}
+
+// ORDER 391B (Anders 2026-12-17) — marknadsföring. Spelaren spenderar ett
+// belopp på en kanal på morgonen. Beloppet dras direkt, effekten läggs i
+// campaignRoll och verkar CAMPAIGNS.channels[kanal].verkansKvallar framåt.
+function spendOnCampaign(state: SimulationState, channel: 'posters' | 'shortVideo' | 'imageFeed' | 'dagbladet', amountSek: number): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (amountSek <= 0) return state;
+  if (state.cash < amountSek) return state;
+  const today = state.day.dayNumber;
+  const nextRoll = [...(state.economy.campaignRoll ?? []), { dayNumber: today, channel, amountSek }];
+  const next: SimulationState = {
+    ...state,
+    economy: { ...state.economy, campaignRoll: nextRoll },
+    day: { ...state.day, campaignsToday: [...(state.day.campaignsToday ?? []), { channel, amountSek }] }
+  };
+  applyCashDelta(next, -amountSek);
+  const chLabel = channel === 'posters' ? 'Affischer' : channel === 'shortVideo' ? 'Korta videor' : channel === 'imageFeed' ? 'Bildflödet' : 'Grythyttans Dagblad';
+  postLedger(next, {
+    category: 'other',
+    amount: -amountSek,
+    cause: `Marknadsföring: ${chLabel}`,
+    causeId: `campaign-${channel}-${today}`
+  });
+  return next;
+}
+
+// ORDER 391D (Anders 2026-12-17) — boka gästspel. En bokning åt gången.
+// Arvodet dras direkt vid bokningen (enligt D17 flagga 7).
+function bookGuestChef(state: SimulationState, kind: 'campus' | 'star', chefName: string, dayNumber: number): SimulationState {
+  if (state.day.period !== 'morning') return state;
+  if (state.economy.guestChefBooking) return state; // en åt gången
+  if (dayNumber - state.day.dayNumber < GUEST_CHEF.bookLeadEvenings) return state;
+  const feeSek = kind === 'campus' ? GUEST_CHEF.campusFeeSek : GUEST_CHEF.starFeeSek;
+  if (kind === 'star' && state.reputation < GUEST_CHEF.starReputationThreshold) return state;
+  if (state.cash < feeSek) return state;
+  const next: SimulationState = {
+    ...state,
+    economy: { ...state.economy, guestChefBooking: { kind, chefName, dayNumber, bookedOnDay: state.day.dayNumber, feeSek } }
+  };
+  applyCashDelta(next, -feeSek);
+  postLedger(next, {
+    category: 'other',
+    amount: -feeSek,
+    cause: `Gästspel: ${chefName} (${kind === 'campus' ? 'Campus' : 'stjärnkock'})`,
+    causeId: `guest-chef-book`
+  });
+  return next;
+}
+
+function cancelGuestChef(state: SimulationState): SimulationState {
+  const booking = state.economy.guestChefBooking;
+  if (!booking) return state;
+  const eveningsBefore = booking.dayNumber - state.day.dayNumber;
+  if (eveningsBefore < GUEST_CHEF.cancelUntilEveningsBefore) return state;
+  // Avbokning: återbetal halva arvodet.
+  const refund = Math.round(booking.feeSek * (1 - GUEST_CHEF.cancelFeeShare));
+  const next: SimulationState = {
+    ...state,
+    economy: { ...state.economy, guestChefBooking: null }
+  };
+  if (refund > 0) {
+    applyCashDelta(next, refund);
+    postLedger(next, { category: 'other', amount: refund, cause: `Avbokat gästspel: ${booking.chefName}`, causeId: 'guest-chef-cancel' });
+  }
   return next;
 }
 

@@ -1064,6 +1064,11 @@ export interface DayState {
   // slängt / förbrukat + slängt, i kr). Visas i bokslutet som fakta bredvid
   // köksprocenten. Räknas i reducern efter settleTruckWaste.
   wasteShare?: number;
+  // ORDER 391B (Anders 2026-12-17) — aktiva marknadsföringskanaler denna
+  // kväll. Varje post anger kanal, totalt spenderat idag (kr) och vilken dag
+  // kampanjen bokfördes. Effekten verkar flera kvällar enligt
+  // CAMPAIGNS.channels[kanal].verkansKvallar.
+  campaignsToday?: { channel: 'posters' | 'shortVideo' | 'imageFeed' | 'dagbladet'; amountSek: number }[];
   // ORDER 389G §8 (Anders 2026-12-16) — byns walkers som simuleringens
   // tillstånd. Reducern (tickVillageWalkers i sim/villageWalkers.ts) föder,
   // flyttar, låter omval ske, och materialiserar sim.guests. VillageLife läser
@@ -2256,6 +2261,16 @@ export type SimAction =
   // at end-of-day alongside wages. Max 3 picks per day.
   | { type: 'PICK_ACTIVITY'; id: string }
   | { type: 'UNPICK_ACTIVITY'; id: string }
+  // ORDER 391B (Anders 2026-12-17) — marknadsföring i fyra kanaler. Spendera
+  // ett belopp på en kanal denna morgon. Beloppet räknas av kassan direkt;
+  // effekten syns på dagens arrivaler (CAMPAIGNS.channels.X.maxLyft med
+  // avtagande effekt enligt scale).
+  | { type: 'SPEND_ON_CAMPAIGN'; channel: 'posters' | 'shortVideo' | 'imageFeed' | 'dagbladet'; amountSek: number }
+  // ORDER 391D (Anders 2026-12-17) — gästspel-bokning. Bokas 3 kvällar framåt
+  // mot arvodet (GUEST_CHEF.campusFeeSek 3000 / .starFeeSek 15000).
+  | { type: 'BOOK_GUEST_CHEF'; kind: 'campus' | 'star'; chefName: string; dayNumber: number }
+  // Avbokning, fram till GUEST_CHEF.cancelUntilEveningsBefore kvällar innan.
+  | { type: 'CANCEL_GUEST_CHEF' }
   // ORDER 049 §5.3 — scale-down actions. Morning-only. Reversible;
   // dispatching the same action while active un-scales.
   //   SHORTEN_MENU toggles the ingredient tier down one step
