@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17T15:07:42.352Z",
+  "asOf": "2026-12-17T15:41:14.193Z",
   "note": "ORDER 390 k5 §4 — vanlig harness (20 frön × 4 veckor) med inventory-carry. Reglerna ändras INTE.",
   "seeds": [
     200,
@@ -34,55 +34,59 @@
     {
       "strategy": "kunnig",
       "n": 480,
-      "avgResultSek": 1126,
-      "pctSlut": 20,
+      "avgResultSek": 1136,
+      "pctSlut": 19,
       "pctFaKvar": 46,
-      "avgWastedPortions": 5.7,
-      "avgStaleBread": 9.8,
+      "avgWastedPortions": 5.9,
+      "avgStaleBread": 9.9,
       "avgKitchenPercent": 0.395,
-      "avgEcologicalEnd": 0.258,
+      "avgWasteShare": 0.319,
+      "avgEcologicalEnd": 0.349,
       "avgShortDateSold": 0,
       "avgShortDateWasted": 0,
-      "avgPurchasedPortions": 19.9
+      "avgPurchasedPortions": 20.2
     },
     {
       "strategy": "alltidMax",
       "n": 480,
-      "avgResultSek": 711,
+      "avgResultSek": 719,
       "pctSlut": 0,
-      "pctFaKvar": 88,
-      "avgWastedPortions": 26,
-      "avgStaleBread": 18.4,
-      "avgKitchenPercent": 0.808,
-      "avgEcologicalEnd": 0.084,
+      "pctFaKvar": 89,
+      "avgWastedPortions": 24.6,
+      "avgStaleBread": 18.5,
+      "avgKitchenPercent": 0.796,
+      "avgWasteShare": 0.773,
+      "avgEcologicalEnd": 0.142,
       "avgShortDateSold": 0.9,
-      "avgShortDateWasted": 11,
-      "avgPurchasedPortions": 17.8
+      "avgShortDateWasted": 9.2,
+      "avgPurchasedPortions": 18.5
     },
     {
       "strategy": "alltidKortDatum",
       "n": 480,
-      "avgResultSek": 955,
-      "pctSlut": 15,
-      "pctFaKvar": 47,
-      "avgWastedPortions": 11.2,
-      "avgStaleBread": 10.5,
-      "avgKitchenPercent": 0.484,
-      "avgEcologicalEnd": 0.277,
-      "avgShortDateSold": 2.1,
-      "avgShortDateWasted": 7.1,
-      "avgPurchasedPortions": 14.9
+      "avgResultSek": 925,
+      "pctSlut": 17,
+      "pctFaKvar": 45,
+      "avgWastedPortions": 11.6,
+      "avgStaleBread": 10.2,
+      "avgKitchenPercent": 0.494,
+      "avgWasteShare": 0.485,
+      "avgEcologicalEnd": 0.22,
+      "avgShortDateSold": 2,
+      "avgShortDateWasted": 7.5,
+      "avgPurchasedPortions": 14.5
     },
     {
       "strategy": "ignorerande",
       "n": 480,
-      "avgResultSek": -865,
+      "avgResultSek": -866,
       "pctSlut": 0,
       "pctFaKvar": 100,
       "avgWastedPortions": 65.1,
       "avgStaleBread": 19.2,
-      "avgKitchenPercent": 2.129,
-      "avgEcologicalEnd": 0.051,
+      "avgKitchenPercent": 2.12,
+      "avgWasteShare": 0.852,
+      "avgEcologicalEnd": 0.159,
       "avgShortDateSold": 0,
       "avgShortDateWasted": 0,
       "avgPurchasedPortions": 80
@@ -90,28 +94,28 @@
   ],
   "shortDateOffersByWeekdayAlltidKortDatum": {
     "mon": {
-      "offered": 46,
-      "bought": 46
+      "offered": 51,
+      "bought": 51
     },
     "tue": {
-      "offered": 37,
-      "bought": 37
+      "offered": 40,
+      "bought": 40
     },
     "wed": {
-      "offered": 16,
-      "bought": 16
+      "offered": 20,
+      "bought": 20
     },
     "thu": {
-      "offered": 19,
-      "bought": 19
+      "offered": 13,
+      "bought": 13
     },
     "fri": {
-      "offered": 9,
-      "bought": 9
+      "offered": 11,
+      "bought": 11
     },
     "sat": {
-      "offered": 6,
-      "bought": 6
+      "offered": 8,
+      "bought": 8
     }
   }
 }

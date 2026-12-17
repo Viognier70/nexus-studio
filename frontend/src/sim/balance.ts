@@ -2559,15 +2559,36 @@ export const TRUCK_ITEM_PACKS = {
 // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — miljöavgiften för
 // foodtruckens svinn. Avgiften dras från kvällens kassa när något slängs, på
 // egen rad i bokslutet (Miljöavgift för svinn). Köksprocenten är (varukostnad
-// + svinn + miljöavgift) / intäkt — riktvärde 0,35. Ekologiska poäng faller
-// med svinn (−0,1 per 5 slängda portioner) och stiger utan svinn (+0,05/kväll).
+// + svinn + miljöavgift) / intäkt — riktvärde 0,35. Ekologiska poängens regel
+// flyttad till ECOLOGICAL (ORDER 392 del 1, Anders 2026-12-17).
 export const TRUCK_WASTE = {
   section: 'Verksamhetsklasserna',
   feeShareOfGoods: 0.5,
   pickupFeeSek: 100,
-  kitchenPercentTarget: 0.35,
-  ecologicalDropPer5Portions: 0.1,
-  ecologicalLiftPerCleanEvening: 0.05
+  kitchenPercentTarget: 0.35
+} as const;
+
+// ORDER 392 del 1 (Anders 2026-12-17) — ekologiska poäng följer svinnandelen.
+// Ersätter TRUCK_WASTE.ecologicalDropPer5Portions och
+// TRUCK_WASTE.ecologicalLiftPerCleanEvening. Målsvinnandel ≤ 5 % → 1,0,
+// ≥ 25 % → 0,0, linjärt däremellan. Efter varje servicekväll flyttar poängen
+// approachRate (20 %) av avståndet mot målnivån. Räddat kort datum ger
+// shortDateRescueBonus efter rörelsen. Start 0,5, vilodagar räknas inte.
+// Fönster: glidande snitt av svinnandelen över de senaste N service­kvällarna.
+export const ECOLOGICAL = {
+  section: 'Verksamhetsklasserna',
+  // Beslut 2026-12-17.
+  wasteShareWindowEvenings: 6,
+  // Beslut 2026-12-17, baslinje, kalibreras.
+  wasteShareBest: 0.05,
+  // Beslut 2026-12-17, baslinje, kalibreras.
+  wasteShareWorst: 0.25,
+  // Beslut 2026-12-17.
+  approachRate: 0.2,
+  // ORDER 390, behålls (tidigare SHORT_DATE.rescuedEcoPerPortion, samma värde).
+  shortDateRescueBonus: 0.02,
+  // Beslut 2026-12-17.
+  start: 0.5
 } as const;
 
 // ORDER 390C (Anders 2026-12-16) — erbjudandet med kort datum. Leverantören
@@ -2592,7 +2613,9 @@ export const SHORT_DATE = {
   offerChanceDefault: 0.3,
   // Rabatten mot ordinarie pris (0,4 = 40 % av).
   discount: 0.4,
-  // Ekologiska poäng per såld kort-datum-portion (räddad mat).
+  // ORDER 392 del 1 (Anders 2026-12-17) — per-portion-värdet BORTTAGET.
+  // Räddat kort datum ger nu en fast bonus PER SÅLT PARTI (inte per portion),
+  // via ECOLOGICAL.shortDateRescueBonus. Fältet behålls för bakåtkomp.
   rescuedEcoPerPortion: 0.02,
   // Mängden i erbjudandet: 20 (ordinarie storpack) eller 40 (dubbelt) per
   // ORDER 390 k5 §2. Tidigare 5/20 — justerat för att leverantörens överskott

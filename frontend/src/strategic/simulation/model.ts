@@ -134,11 +134,14 @@ export function initialDelivery(): DeliveryVehicle {
 // as an emergency; wager+scenario deltas nudge them from there.
 export const INITIAL_CAPITAL_VALUE = 0.55;
 
+// ORDER 392 del 1 (Anders 2026-12-17) — ekologiska poäng startar på ECOLOGICAL.start.
+import { ECOLOGICAL } from '../../sim/balance';
+
 export function initialCapitals(): CapitalState {
   return {
     values: {
       social: INITIAL_CAPITAL_VALUE,
-      ecological: INITIAL_CAPITAL_VALUE
+      ecological: ECOLOGICAL.start
     },
     themeHistory: []
   };

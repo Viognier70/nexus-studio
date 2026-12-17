@@ -84,6 +84,7 @@ interface EveningMetric {
   soldOut: boolean;
   farKvar: boolean;  // > 10 portioner kvar vid stängning
   kitchenPercent: number;
+  wasteShare: number;  // ORDER 392 del 1 — svinnandel per kväll
 }
 
 // Kunnig-prognosen, enligt k5 §3: samma veckodag (seated + walked), ×väder-K,
@@ -223,6 +224,8 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
   const consumed = s.day.truckInventory?.servedCostSek ?? transfer?.variableSek ?? 0;
   const wasteGoods = s.lastTruckWaste?.dayNumber === dayNumber ? s.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
   const kitchenPercent = revenueSek > 0 ? (consumed + wasteGoods + wasteFeeSek) / revenueSek : 0;
+  // ORDER 392 del 1 — svinnandel (kr slängt / kr förbrukat + slängt).
+  const wasteShare = s.day.wasteShare ?? 0;
 
   const metric: EveningMetric = {
     seed,
@@ -246,7 +249,8 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
     wastedPortions,
     soldOut,
     farKvar,
-    kitchenPercent
+    kitchenPercent,
+    wasteShare
   };
 
   // Rolla fram till nästa morgon.
@@ -288,6 +292,7 @@ interface StratRow {
   avgWastedPortions: number; // svinn per kväll (portioner)
   avgStaleBread: number;     // gårdagens bröd-portioner per kväll
   avgKitchenPercent: number; // (consumed + waste + fee) / revenue, mål 0,35
+  avgWasteShare: number;     // ORDER 392 del 1 — kr slängt / kr förbrukat + slängt
   avgEcologicalEnd: number;
   avgShortDateSold: number;
   avgShortDateWasted: number;
@@ -308,6 +313,7 @@ function summarize(metrics: EveningMetric[], strategy: Strategy): StratRow {
     avgWastedPortions: avg((m) => m.wastedPortions),
     avgStaleBread: avg((m) => m.staleBreadServed),
     avgKitchenPercent: Math.round((metrics.reduce((a, m) => a + m.kitchenPercent, 0) / Math.max(1, n)) * 1000) / 1000,
+    avgWasteShare: Math.round((metrics.reduce((a, m) => a + m.wasteShare, 0) / Math.max(1, n)) * 1000) / 1000,
     avgEcologicalEnd: Math.round((metrics.reduce((a, m) => a + m.ecologicalEnd, 0) / Math.max(1, n)) * 1000) / 1000,
     avgShortDateSold: avg((m) => m.shortDateSold),
     avgShortDateWasted: avg((m) => m.shortDateWasted),

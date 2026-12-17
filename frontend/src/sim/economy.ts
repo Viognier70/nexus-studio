@@ -253,11 +253,19 @@ export interface EconomyState {
     shortDateSoldPortions?: number;
     shortDateWastedPortions?: number;
     staleBreadServed?: number;
+    // ORDER 392 del 1 — kvällens svinnandel (kr slängt / kr förbrukat+slängt).
+    wasteShare?: number;
   }[];
   // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
   // "samma dag förra veckan"-raden i förberedelsen. Ersätter prognosen
   // (BESLUT_SPELET_VARNAR_INTE): spelet visar fakta, inte en uppskattning.
   eveningHistory?: { dayNumber: number; weekday: string; demanded: number; served: number; walked: number }[];
+  // ORDER 392 del 1 (Anders 2026-12-17) — glidande fönster av svinnandel per
+  // servicekväll (inköpsvärde slängt / inköpsvärde förbrukat + slängt, i kr).
+  // ECOLOGICAL.wasteShareWindowEvenings = 6 = fönstrets max-längd. Används av
+  // reducern för att räkna glidande snitt och flytta ekologiska poäng mot
+  // målnivån (ECOLOGICAL.approachRate).
+  recentWasteShares?: number[];
   consecutiveNegativeDayEnds: number;
   downgradePending: boolean;
   lastSettlement: SettlementRecord | null;

@@ -1060,6 +1060,10 @@ export interface DayState {
   // (bread lot bought on an earlier day). Visas i bokslutet som "N portioner
   // med gårdagens bröd". Satisfaction × TRUCK_INVENTORY.staleBreadSatisfaction.
   staleBreadServed?: number;
+  // ORDER 392 del 1 (Anders 2026-12-17) — kvällens svinnandel (inköpsvärde
+  // slängt / förbrukat + slängt, i kr). Visas i bokslutet som fakta bredvid
+  // köksprocenten. Räknas i reducern efter settleTruckWaste.
+  wasteShare?: number;
   // ORDER 389G §8 (Anders 2026-12-16) — byns walkers som simuleringens
   // tillstånd. Reducern (tickVillageWalkers i sim/villageWalkers.ts) föder,
   // flyttar, låter omval ske, och materialiserar sim.guests. VillageLife läser

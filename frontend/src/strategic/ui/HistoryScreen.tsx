@@ -10,6 +10,7 @@
 
 import { useState } from 'react';
 import { strings } from '../../content/strings';
+import { useLanguage } from '../../content/language';
 import { useSimState } from '../simulation/SimulationProvider';
 import { calendarFor } from '../../sim/calendar';
 import { formatSek } from './CashCounter';
@@ -24,6 +25,7 @@ type Tab = 'result' | 'kitchen';
 export function HistoryScreen({ onClose }: Props) {
   const sim = useSimState();
   const h = strings.screens.history;
+  const lang = useLanguage();
   const [tab, setTab] = useState<Tab>('result');
   const results = (sim.economy.eveningResults ?? []).slice().sort((a, b) => b.dayNumber - a.dayNumber);
   // ORDER 360O §5 — veckans bästa och sämsta för aktuell vecka.
@@ -43,10 +45,13 @@ export function HistoryScreen({ onClose }: Props) {
     .map((r) => ({
       dayNumber: r.dayNumber,
       kitchenPercent: r.kitchenPercent ?? 0,
+      // ORDER 392 del 1 — svinnandel per kväll (egen linje under eko-området).
+      wasteShare: r.wasteShare ?? 0,
       shortDateSold: r.shortDateSoldPortions ?? 0,
       shortDateWasted: r.shortDateWastedPortions ?? 0
     }));
   const maxKp = Math.max(0.6, ...kitchenRows.map((r) => r.kitchenPercent));
+  const maxWs = Math.max(0.3, ...kitchenRows.map((r) => r.wasteShare));
 
   return (
     <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={h.heading} data-testid="history-screen" style={{ display: 'flex', flexDirection: 'column' }}>
@@ -182,6 +187,23 @@ export function HistoryScreen({ onClose }: Props) {
                   <span style={{ width: '10px', height: '10px', background: '#d7761f', display: 'inline-block' }} />
                   {strings.d16.bokslut.kitchenOver}
                 </span>
+              </div>
+              {/* ORDER 392 del 1 — svinnandel som egen linje under eko-området. */}
+              <div style={{ marginTop: '18px' }} data-testid="history-waste-share">
+                <div className="nx-label nx-accent-text">
+                  {lang === 'sv' ? 'Svinnandel per kväll' : 'Waste share per evening'}
+                </div>
+                <svg viewBox={`0 0 ${Math.max(1, kitchenRows.length) * 20} 60`} style={{ width: '100%', height: '60px', marginTop: '6px' }}>
+                  <polyline
+                    fill="none"
+                    stroke="#efc75e"
+                    strokeWidth="2"
+                    points={kitchenRows.map((r, i) => `${i * 20 + 10},${60 - (r.wasteShare / maxWs) * 50}`).join(' ')}
+                  />
+                  {kitchenRows.map((r, i) => (
+                    <circle key={r.dayNumber} cx={i * 20 + 10} cy={60 - (r.wasteShare / maxWs) * 50} r={2} fill="#efc75e" />
+                  ))}
+                </svg>
               </div>
             </>
           )}

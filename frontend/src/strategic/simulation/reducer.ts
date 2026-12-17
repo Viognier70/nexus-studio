@@ -11,7 +11,7 @@ import { inspectorEvent, newAsaMoments, signatureBillFactor } from '../../sim/vi
 import { hasSignatureDish } from '../village/villageMemory';
 import { bestAnswerFactor, drinkRevenueFactor, enablersWithCredits } from '../../sim/knowledgeInService';
 import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, equipmentOwned, equipmentSpec, equipmentUnlocked, supplierOwned, supplierPrice, supplierUnlocked, type EquipmentId, type GoodsSupplierId } from '../../sim/goods';
-import { CLOCK, CONCEPT, CONSEQUENCES, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, TRUCK_WASTE, type BusinessClassId } from '../../sim/balance';
+import { CLOCK, CONCEPT, CONSEQUENCES, ECOLOGICAL, EMPTY_ROOM, DELIVERY, FOODTRUCK, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
@@ -2944,25 +2944,14 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         const shortDateWasted = settled.waste.shortDateWastedPortions;
         const shortDateSoldFinal = Math.max(0, shortDatePurchasedToday - shortDateWasted);
         next.day = { ...next.day, shortDateSoldPortions: shortDateSoldFinal, shortDateWastedPortions: shortDateWasted };
-        if (shortDateSoldFinal > 0) {
-          const rescuedLift = shortDateSoldFinal * SHORT_DATE.rescuedEcoPerPortion;
-          next.capitals.values.ecological = Math.min(1, next.capitals.values.ecological + rescuedLift);
-          next.eventStream = [...next.eventStream, {
-            at: next.simTime,
-            text: `Kort datum: ${shortDateSoldFinal} av ${shortDatePurchasedToday} sålda · räddad mat · ekologiskt +${rescuedLift.toFixed(2)}`,
-            category: 'ambient', causeTag: null, causeChainId: null,
-            sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
-          }];
-        }
         // Nollställ för nästa kväll (inköpet bokförs bara en gång).
         if (shortDatePurchasedToday > 0) {
           next.day = { ...next.day, shortDatePurchasedPortions: 0 };
         }
-        // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — varukostnaden för
-        // det som slängs (wastedGoodsSek) räknas redan som dagens kostnad eftersom
-        // inköpet drogs vid BUY_TRUCK_PACK. Här läggs miljöavgiften (TRUCK_WASTE)
-        // ovanpå — pickup-avgift + andel av varukostnaden — och svinnet sänker
-        // de ekologiska poängen (-0,1 per 5 slängda portioner).
+        // ORDER 389F kalibreringsbeslut 4 §1b (Anders 2026-12-16) — varukostnaden
+        // för det som slängs (wastedGoodsSek) räknas redan som dagens kostnad
+        // eftersom inköpet drogs vid BUY_TRUCK_PACK. Här läggs miljöavgiften
+        // (TRUCK_WASTE) ovanpå — pickup-avgift + andel av varukostnaden.
         if (settled.waste.wasteFeeSek > 0) {
           applyCashCost(next, settled.waste.wasteFeeSek);
           postLedger(next, { category: 'waste', amount: -settled.waste.wasteFeeSek, cause: strings.waste.ledger, causeId: 'truck-waste-fee' });
@@ -2975,12 +2964,44 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
             sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
           }];
         }
-        // Ekologiska poäng: faller med svinn, stiger långsamt utan svinn.
-        if (settled.waste.wastedPortions > 0) {
-          const drop = (settled.waste.wastedPortions / 5) * TRUCK_WASTE.ecologicalDropPer5Portions;
-          next.capitals.values.ecological = Math.max(0, next.capitals.values.ecological - drop);
-        } else {
-          next.capitals.values.ecological = Math.min(1, next.capitals.values.ecological + TRUCK_WASTE.ecologicalLiftPerCleanEvening);
+        // ORDER 392 del 1 (Anders 2026-12-17) — ekologiska poäng följer svinnandelen.
+        // Svinnandel per kväll = inköpsvärdet slängt / inköpsvärdet förbrukat + slängt
+        // (kr). Glidande snitt över ECOLOGICAL.wasteShareWindowEvenings. Målnivå:
+        // ≤ wasteShareBest → 1,0; ≥ wasteShareWorst → 0,0; linjärt. Flyttar
+        // approachRate av avståndet mot målnivån. Räddat kort datum +
+        // shortDateRescueBonus per sålt parti, efter rörelsen. Tak 1,0.
+        {
+          const consumedSek = next.day.truckInventory?.servedCostSek ?? 0;
+          const wastedSek = settled.waste.wastedGoodsSek ?? 0;
+          const totalSek = consumedSek + wastedSek;
+          const wasteShare = totalSek > 0 ? wastedSek / totalSek : 0;
+          const window = next.economy.recentWasteShares ?? [];
+          const nextWindow = [...window, wasteShare].slice(-ECOLOGICAL.wasteShareWindowEvenings);
+          const avgShare = nextWindow.length > 0
+            ? nextWindow.reduce((a, s) => a + s, 0) / nextWindow.length
+            : 0;
+          const range = ECOLOGICAL.wasteShareWorst - ECOLOGICAL.wasteShareBest;
+          const target = avgShare <= ECOLOGICAL.wasteShareBest
+            ? 1
+            : avgShare >= ECOLOGICAL.wasteShareWorst
+              ? 0
+              : 1 - (avgShare - ECOLOGICAL.wasteShareBest) / range;
+          const current = next.capitals.values.ecological;
+          let nextEco = current + (target - current) * ECOLOGICAL.approachRate;
+          // Räddat kort datum: en bonus PER SÅLT PARTI (inte per portion) efter
+          // rörelsen. shortDateSoldFinal ≥ 1 om partiet såldes helt eller delvis.
+          if (shortDateSoldFinal > 0) {
+            nextEco = Math.min(1, nextEco + ECOLOGICAL.shortDateRescueBonus);
+            next.eventStream = [...next.eventStream, {
+              at: next.simTime,
+              text: `Kort datum: ${shortDateSoldFinal} av ${shortDatePurchasedToday} sålda · räddad mat · ekologiskt +${ECOLOGICAL.shortDateRescueBonus.toFixed(2)}`,
+              category: 'ambient', causeTag: null, causeChainId: null,
+              sustainability: 'ecological', kind: 'stock_waste', scenarioId: null
+            }];
+          }
+          next.capitals.values.ecological = Math.max(0, Math.min(1, nextEco));
+          next.economy = { ...next.economy, recentWasteShares: nextWindow };
+          next.day = { ...next.day, wasteShare };
         }
       }
       // ORDER 289 — kvällens första skärm: sopbilen när den kom, annars
@@ -3012,7 +3033,9 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           shortDatePurchasedPortions: next.day.shortDatePurchasedPortions ?? 0,
           shortDateSoldPortions: next.day.shortDateSoldPortions ?? 0,
           shortDateWastedPortions: next.day.shortDateWastedPortions ?? 0,
-          staleBreadServed: next.day.staleBreadServed ?? 0
+          staleBreadServed: next.day.staleBreadServed ?? 0,
+          // ORDER 392 del 1 — svinnandel per kväll.
+          wasteShare: next.day.wasteShare ?? 0
         };
         next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), record].slice(-EVENING_ECONOMY.forecastEvenings) };
       }

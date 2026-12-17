@@ -27,7 +27,7 @@ import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { forecastWeeks } from '../../simulation/eveningEconomy';
 import { weeklyTargetSek } from '../../../sim/economy';
 import { formatClock } from '../../../sim/incidents';
-import { CLOCK, INCIDENTS, SITTING, TRUCK_WASTE, SHORT_DATE } from '../../../sim/balance';
+import { CLOCK, ECOLOGICAL, INCIDENTS, SITTING, TRUCK_WASTE, SHORT_DATE } from '../../../sim/balance';
 import { kitchenPercent, truckPackDetails } from '../../../sim/truckInventory';
 import { play } from '../sound/sound';
 import '../service/service.css';
@@ -121,7 +121,9 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
             const sold = sim.day.shortDateSoldPortions ?? 0;
             const waste = sim.day.shortDateWastedPortions ?? 0;
             const price = truckPackDetails('large').perPortionSek * (1 - SHORT_DATE.discount);
-            const ecoDelta = sold * SHORT_DATE.rescuedEcoPerPortion;
+            // ORDER 392 del 1 — en fast bonus per sålt parti (ECOLOGICAL.shortDateRescueBonus),
+            // inte per portion.
+            const ecoDelta = sold > 0 ? ECOLOGICAL.shortDateRescueBonus : 0;
             const feeSek = Math.round(waste * truckPackDetails('large').perPortionSek * TRUCK_WASTE.feeShareOfGoods);
             const b = strings.d16.bokslut;
             return (
@@ -177,6 +179,20 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
               </div>
             );
           })()}
+          {/* ORDER 392 del 1 — kvällens svinnandel som fakta-rad bredvid köksprocenten. */}
+          {sim.economy.businessClass === 'foodtruck' && sim.day.wasteShare !== undefined && (
+            <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-waste-share" data-value={sim.day.wasteShare}>
+              <span className="nx-settle-sign" />
+              <span>
+                <strong>{lang === 'sv' ? 'Svinnandel' : 'Waste share'}</strong>{' '}
+                <span className="nx-num">{pct(sim.day.wasteShare)}</span>
+                <span className="nx-small" style={{ marginLeft: '6px' }}>
+                  {lang === 'sv' ? 'kr slängt delat med kr förbrukat + slängt' : 'SEK wasted / consumed + wasted'}
+                </span>
+              </span>
+              <span />
+            </div>
+          )}
           <div className="nx-settle-result" data-pop data-tone={loss ? 'lost' : 'won'}>
             <span><strong className="nx-heading">{tt(lang, 'settle.result')}</strong><span className="nx-small">{tt(lang, 'settle.result.sub')}</span></span>
             <span className="nx-num nx-settle-result-sek" data-testid="transfer-result" data-value={tr.resultSek}>{signed(tr.resultSek)}</span>
