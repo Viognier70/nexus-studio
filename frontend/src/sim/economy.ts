@@ -16,6 +16,7 @@ import {
   BUSINESS_CLASSES,
   CAMPAIGNS,
   EVENING_ECONOMY,
+  GUEST_CHEF,
   FOODTRUCK,
   DOWNGRADE,
   ECONOMY,
@@ -448,12 +449,22 @@ export function dailyGuestCap(state: SimulationState): number {
   // fortfarande verkar denna kväll (today - bokningsdag < verkansKvällar).
   // Lyft per kanal: maxLyft × (1 − e^(−belopp/scale)) (avtagande effekt).
   const campaign = campaignLift(state);
-  // ORDER 391D (Anders 2026-12-17) — gästspel-kväll ger extra efterfrågan
-  // (högt stigande). Campus +25 %, stjärnkock +50 %. En gästspelsgäst räknas
-  // som vanlig gäst (inflytelserika ges separat via guestBuzz-vägen framöver).
-  const guestChef = state.economy.guestChefBooking && state.economy.guestChefBooking.dayNumber === d
-    ? (state.economy.guestChefBooking.kind === 'star' ? 0.5 : 0.25)
-    : 0;
+  // ORDER 391D + ORDER 393 Del 3 (Anders 2026-12-17) — gästspel-kväll ger
+  // extra efterfrågan, men bara om folk vet om det (marknadsföring N dagar
+  // före). Utan marknadsföring: liftWithoutMarketing × full ökning. Med minst
+  // fullAwarenessSek över awarenessWindowDays: full ökning. Linjärt däremellan.
+  const guestChef = (() => {
+    const booking = state.economy.guestChefBooking;
+    if (!booking || booking.dayNumber !== d) return 0;
+    const fullLift = booking.kind === 'star' ? 0.5 : 0.25;
+    const windowStart = d - GUEST_CHEF.awarenessWindowDays;
+    const marketingSek = (state.economy.campaignRoll ?? [])
+      .filter((r) => r.dayNumber >= windowStart && r.dayNumber < d)
+      .reduce((a, r) => a + r.amountSek, 0);
+    const awareness = Math.min(1, marketingSek / GUEST_CHEF.fullAwarenessSek);
+    const share = GUEST_CHEF.liftWithoutMarketing + (1 - GUEST_CHEF.liftWithoutMarketing) * awareness;
+    return fullLift * share;
+  })();
   // ORDER 296 — stamgästboken: stamgästerna kommer tillbaka oftare.
   const regulars = abilityActive(state, 'regulars') ? SHOP.effects.regularsArrivals : 0;
   // ORDER 350Q — menyraden "vagnen-allergener": gäster med allergi söker vagnen oftare, en liten

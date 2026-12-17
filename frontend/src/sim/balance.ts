@@ -2667,10 +2667,12 @@ export const CAMPAIGNS = {
   // - scale: avtagande-skala (effekt = maxLyft × (1 − e^(−belopp/scale)))
   // - maxLyft: max andel extra gäster som kanalen kan dra
   channels: {
-    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.05, deliveryDaysAfter: 0 },
-    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.15, deliveryDaysAfter: 0 },
-    imageFeed: { targets: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.12, deliveryDaysAfter: 0 },
-    dagbladet: { targets: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.18, deliveryDaysAfter: 1 }
+    // Beslut 2026-12-17 (ORDER 393): maxLyft ×3, baslinje, kalibreras.
+    // Kostnaderna oförändrade.
+    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.15, deliveryDaysAfter: 0 },
+    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.45, deliveryDaysAfter: 0 },
+    imageFeed: { targets: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.36, deliveryDaysAfter: 0 },
+    dagbladet: { targets: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.54, deliveryDaysAfter: 1 }
   }
 } as const;
 
@@ -2703,7 +2705,19 @@ export const GUEST_CHEF = {
   cancelUntilEveningsBefore: 2,
   cancelFeeShare: 0.5,
   // Föreslagen rykteströskel för stjärnkocken (justeras efter harness).
-  starReputationThreshold: 0.75
+  starReputationThreshold: 0.75,
+  // Beslut 2026-12-17 (ORDER 393), baslinje, kalibreras. Kännedom:
+  // gästspelets ökning beror på marknadsföring under N senaste dagarna.
+  // Utan marknadsföring ger gästspelet liftWithoutMarketing × full ökning.
+  // Med minst fullAwarenessSek över awarenessWindowDays → full ökning.
+  // Linjärt däremellan.
+  awarenessWindowDays: 3,
+  liftWithoutMarketing: 0.3,
+  fullAwarenessSek: 600,
+  // Beslut 2026-12-17 (ORDER 393), baslinje, kalibreras. Gäster som kommer
+  // för gästspelet förväntar sig mer. Går de utan mat eller blir missnöjda,
+  // sjunker ryktet × expectationPenaltyFactor mer än för en vanlig gäst.
+  expectationPenaltyFactor: 2
 } as const;
 
 // ORDER 277 — gästerna har kost och plånbok (Vision Owner 2026-09-28,

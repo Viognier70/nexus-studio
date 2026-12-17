@@ -41,6 +41,32 @@ function kunnigForecast(s: SimulationState): number {
   return base * k * 1.1;
 }
 
+// ORDER 393 Del 2 — kunnig räknar med sin satsning: när den marknadsför
+// höjer den sin prognos med den förväntade ökningen från campaignLift för
+// de kanaler den redan har spenderat på idag.
+function forecastWithCampaigns(_s: SimulationState, baseForecast: number, extraCampaigns: SimAction[]): number {
+  // Simulera campaignLift inklusive de nya actionerna.
+  const CAMPAIGNS_INLINE = {
+    posters: { costSek: 200, scale: 400, maxLyft: 0.15, verkansKvallar: 4, delay: 0 },
+    shortVideo: { costSek: 300, scale: 400, maxLyft: 0.45, verkansKvallar: 2, delay: 0 },
+    imageFeed: { costSek: 400, scale: 600, maxLyft: 0.36, verkansKvallar: 3, delay: 0 },
+    dagbladet: { costSek: 900, scale: 1200, maxLyft: 0.54, verkansKvallar: 4, delay: 1 }
+  };
+  let lift = 0;
+  const bySpec: Record<string, number> = { posters: 0, shortVideo: 0, imageFeed: 0, dagbladet: 0 };
+  for (const a of extraCampaigns) {
+    if (a.type === 'SPEND_ON_CAMPAIGN') bySpec[a.channel] += a.amountSek;
+  }
+  for (const channel of Object.keys(bySpec) as Array<keyof typeof CAMPAIGNS_INLINE>) {
+    const spend = bySpec[channel];
+    if (spend > 0) {
+      const spec = CAMPAIGNS_INLINE[channel];
+      lift += spec.maxLyft * (1 - Math.exp(-spend / spec.scale));
+    }
+  }
+  return baseForecast * (1 + lift);
+}
+
 function existingOfItem(s: SimulationState, item: Item): number {
   const lots = s.day.truckInventory?.lots ?? [];
   const sum = lots.filter((l) => l.item === item).reduce((a, l) => a + l.portions, 0);
@@ -62,8 +88,11 @@ function fillItemToTarget(item: Item, target: number): SimAction[] {
   return actions;
 }
 
-function kunnigMorningBuys(s: SimulationState): SimAction[] {
-  const forecast = kunnigForecast(s);
+function kunnigMorningBuys(s: SimulationState, campaignActions: SimAction[] = []): SimAction[] {
+  // ORDER 393 Del 2 — räkna med satsningarna: höj prognosen med den väntade
+  // campaign-lift så lagret räcker till de extra gästerna.
+  const baseForecast = kunnigForecast(s);
+  const forecast = forecastWithCampaigns(s, baseForecast, campaignActions);
   const korvTarget = Math.ceil(forecast * 1.15);
   const breadTarget = Math.ceil(forecast * 1.0);
   const extrasTarget = Math.ceil(forecast * 1.1);
@@ -134,17 +163,18 @@ function runOneDay(state: SimulationState, strategy: Strategy391, seed: number):
   const weekday = calendarFor(dayNumber).weekday;
   const weekNumber = calendarFor(dayNumber).week;
 
-  // Morgon: standard-inköp
+  // Marknadsföring FÖRST så inköpet räknas med det (ORDER 393 Del 2).
+  const campaigns = campaignActions(strategy, s);
+  const campaignSpendToday = campaigns.reduce((a, b) => a + (b.type === 'SPEND_ON_CAMPAIGN' ? b.amountSek : 0), 0);
+
+  // Morgon: standard-inköp — kunnigSatsningar/satsarAlltidMax räknar med
+  // marknadsföringens väntade lift i prognosen.
   const invBuys = strategy === 'gastspelUtanForberedelse'
     ? fillItemToTarget('korv', Math.max(0, Math.ceil(kunnigForecast(s)) - existingOfItem(s, 'korv')))
       .concat(fillItemToTarget('bread', Math.max(0, Math.ceil(kunnigForecast(s) * 0.5) - existingOfItem(s, 'bread')))) // under-buy bread
       .concat(fillItemToTarget('extras', Math.max(0, Math.ceil(kunnigForecast(s)) - existingOfItem(s, 'extras'))))
-    : kunnigMorningBuys(s);
+    : kunnigMorningBuys(s, campaigns);
   for (const a of invBuys) s = reducer(s, a);
-
-  // Marknadsföring
-  const campaigns = campaignActions(strategy, s);
-  const campaignSpendToday = campaigns.reduce((a, b) => a + (b.type === 'SPEND_ON_CAMPAIGN' ? b.amountSek : 0), 0);
   for (const a of campaigns) s = reducer(s, a);
 
   // Gästspel-bokning
