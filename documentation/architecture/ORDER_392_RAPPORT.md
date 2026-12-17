@@ -124,30 +124,60 @@ kalibreringsvägar." Förslag:
 flagga 9 (exempel: "korv 40/10, bröd 40/10, tillbehör 60/20"), kalibreras
 i harnessen.
 
-### Testspelaren och gårdagens bröd 9,8/kväll
+### Testspelaren och gårdagens bröd — frö 200, vecka 2
 
-Kunnigs morgonrutin för bröd:
+Full trace: `frontend/reports/order390/bread-trace-seed200.json`.
+Produceras av `order392BreadTrace.test.ts`.
 
-```ts
-const breadTarget = Math.ceil(kunnigForecast(s) * 1.0);
-const existingBread = sum(l => l.item === 'bread');
-const need = Math.max(0, breadTarget - existingBread);
-fillItemToTarget('bread', need);
-```
+| dag | veckodag | prognos | mål | existing | köpt | start | sålt | kvar | stale |
+|---|---|---|---|---|---|---|---|---|---|
+| 8 | mon | 27,7 | 28 | **60** | **0** | 60 | 60 | 0 | 18 |
+| 9 | tue | 46,8 | 47 | 0 | 50 | 50 | 13 | **37** | 0 |
+| 10 | wed | 13,1 | 14 | **37** | **0** | 37 | 37 | 0 | 14 |
+| 11 | thu | 40,6 | 41 | 0 | 50 | 50 | 10 | **40** | 0 |
+| 12 | fri | 21,8 | 22 | **40** | **0** | 40 | 40 | 0 | 31 |
+| 13 | sat | 23,1 | 24 | 0 | 30 | 30 | 2 | 28 | 0 |
 
-`fillItemToTarget` fyller på i pack-steg (40 large, 10 small), rundar UPP
-till närmaste pack-storlek. Det betyder att ett behov på t.ex. 12 bröd
-resulterar i 2 små pack (20 bröd), och 8 blir över. Dessa 8 carriar som
-"gårdagens bröd" till nästa kväll.
+**Stale bread vecka 2: 18 + 0 + 14 + 0 + 31 + 0 = 63 portioner** →
+10,5/kväll. Matchar harnessens avg 9,8 för alla 20 fröna.
 
-### Rotorsak: pack-upplösningen är för grov
+### Rotorsak: prognosens volatilitet, inte pack-upplösningen
 
-Bröd har shelf 1 — carry över en natt. Varje över-inköp på morgon N blir
-stale bread morgon N+1. Med small-pack 10 bröd, ett genomsnittligt
-över-inköp ~5-8 portioner per morgon (när behovet inte är exakt delbart
-med 10 eller 40), matchar observationen 9,8 stale/kväll ganska bra.
-Dessutom: om prognosen överskattar den faktiska demandeN med 2-3
-portioner per kväll (vädret stämmer 7 av 10), ackumulerar även det.
+Mönstret är tydligt: dagar med *ingen inköp* (mån, ons, fre) har
+hög stale bread. Dagar *med* inköp har nästan ingen stale men mycket kvar.
+
+- Mån dag 8: prognos 27,7, existing 60 (från vecka 1 lör), köper 0. Säljer
+  60 bröd — de flesta är från FG, 18 av dem är gårdagens.
+- Fre dag 12: prognos 21,8, existing 40 (från tor), köper 0. Säljer 40 —
+  31 är gårdagens.
+
+Prognosen varierar kraftigt (13 → 47 → 23) eftersom
+`eveningHistory` har bara 1-2 data­punkter per veckodag under vecka 2, och
+`truckWeatherForecast` ger olika väderkoefficient per dag. När prognosen
+*går ned* mot förra dagens inköp blir carry stor → stale brödet nästa kväll.
+
+Pack-upplösningen bidrar bara en liten del (t.ex. tue dag 9: behov 47,
+köper 50, bara 3 över). Den dominerande källan är prognosvolatiliteten.
+
+### Flaggning — tre vägar framåt (ingen genomförd)
+
+Enligt beslut: **inga regel- eller värde­ändringar**.
+
+1. **Byt kunnigs brödmultiplikator från 1,0 till 0,85** (en konservativ
+   spelare under-köper bröd eftersom stale kostar nöjdhet). Rör
+   testspelaren, inte reglerna.
+2. **Minska `TRUCK_ITEM_PACKS.bread.small`** från 10 till 5 eller 2. Rör
+   spelmekaniken (pack-storlek i balance.ts). Enkel för Anders att välja.
+3. **Byt kunnigs beslut att alltid köpa bröd** till "köp bröd bara om
+   `existing < breadTarget × 0,5`". Tillåter lite carry utan inköp vid svag
+   prognos, men köper aldrig så mycket att stale blir stort.
+
+### Testspelaren räknar INTE fel
+
+Verifierat genom tracet ovan: `existingBread` filtrerar `l.item === 'bread'`
+korrekt, `kunnigForecast` summerar (seated + walked) per veckodag × weatherK
+× 1,1 enligt beslut 5 §3. Rotorsaken är **spelmekanikens interaktion med
+prognosvolatiliteten**, inte testspelarens matematik.
 
 ### Flaggning
 
