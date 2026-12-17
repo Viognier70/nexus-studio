@@ -33,7 +33,7 @@ import { truckWeatherForecast } from '../../../sim/truckLife';
 import { DISTRICTS, FOODTRUCK, WEEK } from '../../../sim/balance';
 import type { SimulationState, SimAction } from '../../types';
 
-type Strategy = 'kunnig' | 'alltidMax' | 'alltidKortDatum';
+type Strategy = 'kunnig' | 'alltidMax' | 'alltidKortDatum' | 'ignorerande';
 
 // Pack-inköp — small = 5 portioner, large = 20 portioner (ITEM_BATCH).
 const largePack = (): SimAction => ({ type: 'BUY_TRUCK_PACK', pack: 'large' });
@@ -69,7 +69,7 @@ interface EveningMetric {
   wastedPortions: number;
   soldOut: boolean;
   farKvar: boolean;  // > 10 portioner kvar vid stängning
-  serviceWasteOnly: boolean;
+  kitchenPercent: number;
 }
 
 // Kunnig-prognosen, enligt k5 §3: samma veckodag (seated + walked), ×väder-K,
@@ -105,6 +105,16 @@ function alltidMaxMorningBuys(s: SimulationState): SimAction[] {
   return fillToTarget(need);
 }
 
+function ignoreraneMorningBuys(): SimAction[] {
+  // "Ignorerande" läser inget — köper 3 storpack (60 portioner) varje morgon
+  // oavsett efterfrågan, väder eller det som finns kvar.
+  return [
+    { type: 'BUY_TRUCK_PACK', pack: 'large' },
+    { type: 'BUY_TRUCK_PACK', pack: 'large' },
+    { type: 'BUY_TRUCK_PACK', pack: 'large' }
+  ];
+}
+
 function shortDateDecisionKunnig(s: SimulationState): boolean {
   if (!s.day.shortDateOffer) return false;
   const offerPortions = s.day.shortDateOffer.portions ?? 20;
@@ -122,7 +132,9 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
   // Morgoninköpen enligt strategin (alla läser lager + historik).
   const buys: SimAction[] = strategy === 'alltidMax'
     ? alltidMaxMorningBuys(s)
-    : kunnigMorningBuys(s);
+    : strategy === 'ignorerande'
+      ? ignoreraneMorningBuys()
+      : kunnigMorningBuys(s);
   const purchasedPortions = buys.reduce((a, b) => a + (b.type === 'BUY_TRUCK_PACK' ? (b.pack === 'large' ? 20 : 5) : 0), 0);
   for (const a of buys) s = reducer(s, a);
 
@@ -132,9 +144,11 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
 
   let bought = false;
   if (offered) {
-    const takeIt = strategy === 'alltidMax' || strategy === 'alltidKortDatum'
-      ? true
-      : shortDateDecisionKunnig(s);
+    const takeIt = strategy === 'ignorerande'
+      ? false  // ignorerande läser aldrig erbjudanden
+      : strategy === 'alltidMax' || strategy === 'alltidKortDatum'
+        ? true
+        : shortDateDecisionKunnig(s);
     if (takeIt) {
       s = reducer(s, { type: 'BUY_SHORT_DATE' });
       bought = true;
@@ -166,6 +180,11 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
   const soldOut = !!s.day.truckSoldOutAt;
   const farKvar = leftAtClose > 10;
 
+  // Köksprocent per k5 beslut 3: (förbrukade varor + svinn + miljöavgift) / intäkt.
+  const consumed = s.day.truckInventory?.servedCostSek ?? transfer?.variableSek ?? 0;
+  const wasteGoods = s.lastTruckWaste?.dayNumber === dayNumber ? s.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
+  const kitchenPercent = revenueSek > 0 ? (consumed + wasteGoods + wasteFeeSek) / revenueSek : 0;
+
   const metric: EveningMetric = {
     seed,
     strategy,
@@ -188,7 +207,7 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
     wastedPortions,
     soldOut,
     farKvar,
-    serviceWasteOnly: false
+    kitchenPercent
   };
 
   // Rolla fram till nästa morgon.
@@ -223,6 +242,7 @@ interface StratRow {
   pctFaKvar: number;         // % Få kvar (> 10 portioner över)
   avgWastedPortions: number; // svinn per kväll (portioner)
   avgStaleBread: number;     // gårdagens bröd-portioner per kväll
+  avgKitchenPercent: number; // (consumed + waste + fee) / revenue, mål 0,35
   avgEcologicalEnd: number;
   avgShortDateSold: number;
   avgShortDateWasted: number;
@@ -242,6 +262,7 @@ function summarize(metrics: EveningMetric[], strategy: Strategy): StratRow {
     pctFaKvar: pct(metrics.filter((m) => m.farKvar).length),
     avgWastedPortions: avg((m) => m.wastedPortions),
     avgStaleBread: avg((m) => m.staleBreadServed),
+    avgKitchenPercent: Math.round((metrics.reduce((a, m) => a + m.kitchenPercent, 0) / Math.max(1, n)) * 1000) / 1000,
     avgEcologicalEnd: Math.round((metrics.reduce((a, m) => a + m.ecologicalEnd, 0) / Math.max(1, n)) * 1000) / 1000,
     avgShortDateSold: avg((m) => m.shortDateSold),
     avgShortDateWasted: avg((m) => m.shortDateWasted),
@@ -260,13 +281,13 @@ function offersByWeekday(metrics: EveningMetric[]): Record<string, { offered: nu
 }
 
 describe('ORDER 390 k5 §4 — flerdags-harness enligt reglerna', () => {
-  it('kör 20 frön × 4 veckor × 3 strategier och rapporterar tabellen', { timeout: 4200000 }, () => {
+  it('kör 20 frön × 4 veckor × 4 strategier och rapporterar tabellen', { timeout: 4200000 }, () => {
     const SEEDS = Array.from({ length: 20 }, (_, i) => 200 + i);
     const DAYS = 4 * WEEK.daysPerWeek; // 4 veckor inkl vilodagar
-    const STRATEGIES: Strategy[] = ['kunnig', 'alltidMax', 'alltidKortDatum'];
+    const STRATEGIES: Strategy[] = ['kunnig', 'alltidMax', 'alltidKortDatum', 'ignorerande'];
 
     const perStrategy: Record<Strategy, EveningMetric[]> = {
-      kunnig: [], alltidMax: [], alltidKortDatum: []
+      kunnig: [], alltidMax: [], alltidKortDatum: [], ignorerande: []
     };
     for (const strategy of STRATEGIES) {
       const stratStart = Date.now();
@@ -295,6 +316,6 @@ describe('ORDER 390 k5 §4 — flerdags-harness enligt reglerna', () => {
     mkdirSync(dir, { recursive: true });
     writeFileSync(resolve(dir, 'multiday-harness.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ rows, offers }, null, 2));
-    expect(rows.length).toBe(3);
+    expect(rows.length).toBe(4);
   });
 });

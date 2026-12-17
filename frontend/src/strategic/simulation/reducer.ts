@@ -3171,7 +3171,15 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           reputationAtDayStart: state.reputation,
           knowledgeCreditsAtDayStart: { ...state.knowledgeCredits },
           capitalsAtDayStart: { social: state.capitals.values.social, ecological: state.capitals.values.ecological },
-          cashAtDayStart: state.cash
+          cashAtDayStart: state.cash,
+          // ORDER 390 k5 §4 BUG-FIX (Anders 2026-12-17) — foodtruckens lager
+          // carriar över dygnsgränsen med sin hållbarhet (bröd 1 kväll,
+          // korv 3, tillbehör 7). Utan detta förlorade över-inköp sina
+          // portioner utan att räknas som svinn (settleTruckWaste körs vid
+          // servicens slut, men initialDay() nollställde truckInventory vid
+          // dygnsrollover). Nu överlever de lots som settleTruckWaste höll
+          // kvar (lastEvening > day).
+          ...(state.day.truckInventory ? { truckInventory: state.day.truckInventory } : {})
         }
       };
       // ORDER 291 — kurserna (kompetens) är investeringar: summan för veckan
