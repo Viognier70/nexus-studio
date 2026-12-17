@@ -31,11 +31,24 @@ interface Props {
 
 type Tab = 'result' | 'kitchen';
 
+// ORDER 394 Del 5 (D17b bild 04) — Jämför två kvällar: klick på en stapel
+// väljer A, nästa klick väljer B; raden "Jämför" visar båda.
+
 export function HistoryScreen({ onClose }: Props) {
   const sim = useSimState();
   const h = strings.screens.history;
   const lang = useLanguage();
+  const sv = lang === 'sv';
   const [tab, setTab] = useState<Tab>('result');
+  const [compareA, setCompareA] = useState<number | null>(null);
+  const [compareB, setCompareB] = useState<number | null>(null);
+  const toggleCompare = (dayNumber: number) => {
+    if (compareA === dayNumber) setCompareA(null);
+    else if (compareB === dayNumber) setCompareB(null);
+    else if (compareA === null) setCompareA(dayNumber);
+    else if (compareB === null) setCompareB(dayNumber);
+    else { setCompareA(dayNumber); setCompareB(null); }
+  };
   const results = (sim.economy.eveningResults ?? []).slice().sort((a, b) => b.dayNumber - a.dayNumber);
   // ORDER 360O §5 — veckans bästa och sämsta för aktuell vecka.
   const today = calendarFor(sim.day.dayNumber);
@@ -112,9 +125,22 @@ export function HistoryScreen({ onClose }: Props) {
               {results.map((r) => {
                 const label = satsningLabel(r);
                 const paid = r.activityPaidSek ?? 0;
+                const isA = compareA === r.dayNumber;
+                const isB = compareB === r.dayNumber;
                 return (
-                  <li key={r.dayNumber} data-testid={`history-day-${r.dayNumber}`} data-activity={r.activityId ?? ''} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)', gap: 10 }}>
-                    <span style={{ flex: '0 0 auto' }}>{fmtDay(r.dayNumber)}</span>
+                  <li key={r.dayNumber} data-testid={`history-day-${r.dayNumber}`} data-activity={r.activityId ?? ''}
+                    onClick={() => toggleCompare(r.dayNumber)}
+                    style={{
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                      padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)', gap: 10,
+                      cursor: 'pointer',
+                      background: isA ? 'rgba(31,90,168,.15)' : isB ? 'rgba(227,139,123,.15)' : 'transparent'
+                    }}>
+                    <span style={{ flex: '0 0 auto' }}>
+                      {isA && <strong style={{ color: '#1f5aa8', marginRight: 4 }}>A</strong>}
+                      {isB && <strong style={{ color: '#e38b7b', marginRight: 4 }}>B</strong>}
+                      {fmtDay(r.dayNumber)}
+                    </span>
                     {label && (
                       <span data-testid={`history-day-${r.dayNumber}-activity`} style={{
                         flex: '1 1 auto', textAlign: 'center',
@@ -130,6 +156,28 @@ export function HistoryScreen({ onClose }: Props) {
                   </li>
                 );
               })}
+              {compareA !== null && compareB !== null && (() => {
+                const a = results.find((r) => r.dayNumber === compareA);
+                const b = results.find((r) => r.dayNumber === compareB);
+                if (!a || !b) return null;
+                return (
+                  <div data-testid="history-compare" style={{ marginTop: 16, padding: 12, background: 'rgba(255,255,255,0.04)', borderRadius: 6 }}>
+                    <div className="nx-label nx-accent-text">{sv ? 'Jämför två kvällar' : 'Compare two evenings'}</div>
+                    <table style={{ width: '100%', marginTop: 8, fontSize: '0.9em' }}>
+                      <thead>
+                        <tr><th></th><th style={{ color: '#1f5aa8' }}>A · {fmtDay(a.dayNumber)}</th><th style={{ color: '#e38b7b' }}>B · {fmtDay(b.dayNumber)}</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>{sv ? 'Resultat' : 'Result'}</td><td>{formatSek(a.resultSek)}</td><td>{formatSek(b.resultSek)}</td></tr>
+                        <tr><td>{sv ? 'Intäkt' : 'Revenue'}</td><td>{formatSek(a.revenueSek ?? 0)}</td><td>{formatSek(b.revenueSek ?? 0)}</td></tr>
+                        <tr><td>{sv ? 'Köksprocent' : 'Kitchen %'}</td><td>{Math.round((a.kitchenPercent ?? 0) * 100)}%</td><td>{Math.round((b.kitchenPercent ?? 0) * 100)}%</td></tr>
+                        <tr><td>{sv ? 'Gårdagens bröd' : 'Yesterday bread'}</td><td>{a.staleBreadServed ?? 0}</td><td>{b.staleBreadServed ?? 0}</td></tr>
+                        <tr><td>{sv ? 'Satsningen' : 'Activity'}</td><td>{satsningLabel(a) || '—'}</td><td>{satsningLabel(b) || '—'}</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
             </ul>
           </section>
         </>

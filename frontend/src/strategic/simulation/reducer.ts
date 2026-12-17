@@ -917,6 +917,20 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyTruckItemPack(state, action.item, action.pack);
     case 'DISCARD_TRUCK_LOT':
       return discardTruckLotAction(state, action.item, action.boughtOn, action.lastEvening);
+    case 'TOGGLE_LOYALTY_CARD': {
+      // ORDER 394 Del 5 beslut 3 — stamgästkortet som stående beslut. Ingen
+      // effekt på gameplay än (effektvärden saknas i D17-spec); state-fältet
+      // finns så panelen kan visa på/av och rapporten kan läsa det.
+      const active = !state.economy.loyaltyCardActive;
+      return {
+        ...state,
+        economy: {
+          ...state.economy,
+          loyaltyCardActive: active,
+          loyaltyCardSinceDay: active ? state.day.dayNumber : null
+        }
+      };
+    }
     case 'SPEND_ON_CAMPAIGN':
       return spendOnCampaign(state, action.channel, action.amountSek);
     case 'BOOK_GUEST_CHEF':
@@ -3185,6 +3199,26 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           }
           return { id: picked!, name: picked!, paid };
         })();
+        // ORDER 394 Del 5 (D17b bild 02-03) — gästspels-artikeln skrivs
+        // kvällar då en bokning löstes in. Framgång räknas som avgSat ≥ 0,80
+        // + minst 30 serverade; annars misslyckande.
+        const chefBookingNow = state.economy.guestChefBooking;
+        const wasChefNight = !!(chefBookingNow && chefBookingNow.dayNumber === day.dayNumber);
+        const guestChefArticle = wasChefNight && chefBookingNow ? (() => {
+          const seatedTonight = next.day.seatedTonight ?? 0;
+          const content = next.day.contentTonight ?? 0;
+          const avgSat = seatedTonight > 0 ? content / seatedTonight : 0;
+          const success = seatedTonight >= 30 && avgSat >= 0.80;
+          const ratingStars = success ? (avgSat >= 0.92 ? 5 : avgSat >= 0.85 ? 4 : 3) : (avgSat >= 0.65 ? 2 : 1);
+          const reputationDelta = Math.round((next.reputation - (state.day.reputationAtServiceStart ?? next.reputation)) * 100);
+          return {
+            chefName: chefBookingNow.chefName,
+            dish: 'röding med pepparrot',
+            success,
+            ratingStars,
+            reputationDelta
+          };
+        })() : undefined;
         const record = {
           dayNumber: day.dayNumber,
           resultSek: tr.resultSek,
@@ -3199,7 +3233,8 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           wasteShare: next.day.wasteShare ?? 0,
           activityId: satsning?.id,
           activityName: satsning?.name,
-          activityPaidSek: satsning?.paid
+          activityPaidSek: satsning?.paid,
+          guestChefArticle
         };
         next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), record].slice(-EVENING_ECONOMY.forecastEvenings) };
       }

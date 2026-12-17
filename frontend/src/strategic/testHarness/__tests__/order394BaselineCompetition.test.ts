@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { startInFoodtruck, tickUntil } from '../weekHarness';
 import { reducer } from '../../simulation/reducer';
 import { calendarFor } from '../../../sim/calendar';
-import { venuesTonight, playerBillSek, playerTaste, PLAYER_VENUE, venueWeight } from '../../../sim/village';
+import { venuesTonight, playerTaste, PLAYER_VENUE, venueWeight } from '../../../sim/village';
 import { playerQuality } from '../../../sim/districts';
 import { TRUCK_INVENTORY, TRUCK_ITEM_PACKS, VILLAGE } from '../../../sim/balance';
 import type { SimulationState, SimAction } from '../../types';

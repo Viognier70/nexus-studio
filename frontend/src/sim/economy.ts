@@ -263,6 +263,16 @@ export interface EconomyState {
     activityId?: string;
     activityName?: string;
     activityPaidSek?: number;
+    // ORDER 394 Del 5 (D17b bild 02-03) — gästspels-artikeln skrivs
+    // kvällar då booking.dayNumber === dayNumber. headline + rating
+    // (+/− 1..3 stjärnor) + rating-rad som Dagbladet läser.
+    guestChefArticle?: {
+      chefName: string;
+      dish: string;
+      success: boolean;
+      ratingStars: number;       // 1-5
+      reputationDelta: number;   // points på skala 1-100, visas som ±N
+    };
   }[];
   // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
   // "samma dag förra veckan"-raden i förberedelsen. Ersätter prognosen
@@ -301,6 +311,12 @@ export interface EconomyState {
     bookedOnDay: number;
     feeSek: number;
   } | null;
+  // ORDER 394 Del 5 beslut 3 (Anders 2026-12-16) — stamgästkortet är ett
+  // stående beslut som gäller tills det sägs upp. Är ingen kvällsaktivitet.
+  // Effektvärden (lägre marginal, fler trofasta) saknas ännu i spec; sätts
+  // null + flaggas i rapporten tills Anders/D17 anger dem.
+  loyaltyCardActive?: boolean;
+  loyaltyCardSinceDay?: number | null;
   // ORDER 296 — risken. Saknas i äldre sparfiler: då har inget hänt än.
   risk?: RiskState;
   // ORDER 332 G — platsen spelarens foodtruck står på (sim/districts.ts). Saknas: Torget.

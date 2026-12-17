@@ -2321,6 +2321,7 @@ export type SimAction =
   // 'small' = ITEM_BATCH.dish portioner, 'large' = ITEM_BATCH.dishLargeMultiplier × ITEM_BATCH.dish med rabatt.
   | { type: 'BUY_TRUCK_PACK'; pack: 'small' | 'large' }
   | { type: 'DISCARD_TRUCK_LOT'; item: 'korv' | 'bread' | 'extras'; boughtOn: number; lastEvening: number }
+  | { type: 'TOGGLE_LOYALTY_CARD' }
   // ORDER 389 1b + ORDER 390 D16 §9 (Anders 2026-12-17) — paket per vara.
   // Bröd, korv och tillbehör köps separat enligt TRUCK_ITEM_PACKS.
   | { type: 'BUY_TRUCK_ITEM_PACK'; item: 'korv' | 'bread' | 'extras'; pack: 'small' | 'large' }

@@ -75,6 +75,10 @@ export function ReviewsInbox({ open, onClose }: Props) {
   const entries = [...(sim.reviewInbox?.entries ?? [])].sort((a, b) => b.dayNumber - a.dayNumber);
   const currentIssue = selected ?? entries[0]?.dayNumber ?? null;
   const active = currentIssue !== null ? entries.find((e) => e.dayNumber === currentIssue) ?? null : null;
+  // ORDER 394 Del 5 (D17b bild 02-03) — gästspels-artikel på samma dag.
+  const chefArticle = currentIssue !== null
+    ? (sim.economy.eveningResults ?? []).find((e) => e.dayNumber === currentIssue)?.guestChefArticle
+    : undefined;
   const sv = lang === 'sv';
 
   const staffName = (role: string): string => {
@@ -148,6 +152,32 @@ export function ReviewsInbox({ open, onClose }: Props) {
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 18, overflow: 'hidden' }}>
             {/* Mitten-artikeln */}
             <article data-testid="dagbladet-article" style={{ overflowY: 'auto', paddingRight: 8 }}>
+              {chefArticle && (
+                <div data-testid="dagbladet-chef-article" style={{ marginBottom: 14, padding: 10, border: '2px solid #d7a24c', borderRadius: 4, background: '#ede1c8' }}>
+                  <div className="nx-label" style={{ fontSize: '0.7em', opacity: 0.6, letterSpacing: '0.12em' }}>
+                    {chefArticle.success ? (sv ? 'GÄSTSPEL · LYCKAT' : 'GUEST CHEF · SUCCESS') : (sv ? 'GÄSTSPEL · MISSLYCKAT' : 'GUEST CHEF · FAILURE')}
+                  </div>
+                  <h2 style={{ margin: '4px 0 6px', fontFamily: 'Young Serif, serif', fontSize: '1.2em' }}>
+                    {chefArticle.success
+                      ? (sv ? `${chefArticle.dish} drog hela byn till vagnen` : `${chefArticle.dish} drew the whole village`)
+                      : (sv ? 'Gästspel utan bröd — kön vände' : 'Guest chef without bread — the queue turned')}
+                  </h2>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: '0.85em' }}>
+                    <span style={{ color: '#d7a24c' }}>
+                      {'★'.repeat(chefArticle.ratingStars)}{'☆'.repeat(5 - chefArticle.ratingStars)}
+                    </span>
+                    <span style={{ color: chefArticle.reputationDelta >= 0 ? '#3d7b46' : '#9e3b2c' }}>
+                      {sv ? 'Rykte' : 'Reputation'} {chefArticle.reputationDelta >= 0 ? '+' : ''}{chefArticle.reputationDelta}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.8em', opacity: 0.8, marginTop: 6 }}>
+                    {chefArticle.chefName} {sv ? 'lagade' : 'cooked'} {chefArticle.dish}.
+                  </div>
+                  <div style={{ fontSize: '0.75em', opacity: 0.6, marginTop: 6 }}>
+                    {sv ? 'RECENSENTEN TITTADE PÅ' : 'THE REVIEWER WATCHED'}: {sv ? 'kön · rätten · disken · lagret' : 'queue · dish · counter · stock'}
+                  </div>
+                </div>
+              )}
               <div className="nx-label" style={{ fontSize: '0.7em', opacity: 0.6, letterSpacing: '0.12em' }}>{r.byn}</div>
               {active ? (() => {
                 const cal = calendarFor(active.dayNumber);
