@@ -260,7 +260,7 @@ function offersByWeekday(metrics: EveningMetric[]): Record<string, { offered: nu
 }
 
 describe('ORDER 390 k5 §4 — flerdags-harness enligt reglerna', () => {
-  it('kör 20 frön × 4 veckor × 3 strategier och rapporterar tabellen', { timeout: 1800000 }, () => {
+  it('kör 20 frön × 4 veckor × 3 strategier och rapporterar tabellen', { timeout: 4200000 }, () => {
     const SEEDS = Array.from({ length: 20 }, (_, i) => 200 + i);
     const DAYS = 4 * WEEK.daysPerWeek; // 4 veckor inkl vilodagar
     const STRATEGIES: Strategy[] = ['kunnig', 'alltidMax', 'alltidKortDatum'];

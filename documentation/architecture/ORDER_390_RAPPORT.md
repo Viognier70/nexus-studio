@@ -32,46 +32,105 @@ tjänstdagar) × 3 spelartyper, med inventory-carry mellan dagarna. Reglerna
 
 ### Tabellen
 
-Full JSON: `frontend/reports/order390/multiday-harness.json`.
+Full JSON: `frontend/reports/order390/multiday-harness.json`. Körtid 51 min
+för 120 tjänstedagar per strategi (20 frön × 6 tjänstdagar/vecka × 4 veckor).
 
-| strategi | n | resultat/kväll | Slut | Få kvar (>10) | svinn/kväll | gårdagens bröd/kväll | eko (slut) |
-|---|---|---|---|---|---|---|---|
-| kunnig | — | — | — | — | — | — | — |
-| alltidMax | — | — | — | — | — | — | — |
-| alltidKortDatum | — | — | — | — | — | — | — |
+| strategi | n | resultat/kväll | Slut | Få kvar (>10) | svinn/kväll | gårdagens bröd/kväll | eko (slut) | SD-sålt/kväll | köpt/kväll |
+|---|---|---|---|---|---|---|---|---|---|
+| **kunnig** | 120 | **2 941** | **28 %** | 58 % | 0,0 | 0,0 | **0,698** | 0,0 | 64,5 |
+| **alltidMax** | 120 | **3 032** | 0 % | **99 %** | 0,1 | 0,0 | **0,947** | 6,8 | 75,0 |
+| **alltidKortDatum** | 120 | **3 026** | 16 % | 74 % | 0,1 | 0,0 | **0,947** | 6,8 | 64,5 |
 
-*(tabellen fylls in när harnessen är klar; den körs synkront och skriver
-`multiday-harness.json`)*
+### Antal kort-datum-erbjudanden per veckodag (alltidKortDatum, 20 frön × 4 v)
 
-### Antal kort-datum-erbjudanden per veckodag (alltidKortDatum)
+| veckodag | erbjudna | köpta | andel av dagar |
+|---|---|---|---|
+| mån | 16 | 16 | 20 % |
+| tis | 10 | 10 | 13 % |
+| ons | 6 | 6 | 7,5 % |
+| tor | 4 | 4 | 5 % |
+| fre | 5 | 5 | 6 % |
+| lör | 0 | 0 | 0 % |
 
-| veckodag | erbjudna | köpta |
-|---|---|---|
-| mån | — | — |
-| tis | — | — |
-| ons | — | — |
-| tor | — | — |
-| fre | — | — |
-| lör | — | — |
+Mönstret följer `SHORT_DATE.offerChance`: måndag är leverantörens
+överflödsdag och kommer oftast.
+
+### Observationer
+
+- **Målen §4 inte nådda.** Spec: "alltid max och alltid köpa kort datum ska
+  båda tjäna mindre än den kunniga spelaren". I denna körning:
+  - alltidMax tjänar **mer** än kunnig (+91 kr/kväll, +3,1 %).
+  - alltidKortDatum tjänar **mer** än kunnig (+85 kr/kväll, +2,9 %).
+  - Rapporteras och stannar enligt §4 "rapportera och stanna".
+- **Kunnig har LÄGST ekologiskt kapital (0,698 vs 0,947).** Oväntat: när
+  kunnig springer ut (pctSlut = 28 %) sjunker ekologiskt via gäster som blir
+  utan, inte via svinn. alltidMax och alltidKortDatum har inga pctSlut-dagar
+  (eller färre) och når maxläge 0,947. Så **över-inköp straffas inte** — det
+  belönas ekologiskt eftersom alla gäster serveras.
+- **pctFaKvar är inverterat:** alltidMax har 99 % dagar med > 10 portioner
+  över vid stängning, kunnig 58 %. Inventory-carry fångar upp detta.
+- **Gårdagens bröd: 0 överallt** — mekaniken (`staleBreadServed`,
+  nöjdhet × `TRUCK_INVENTORY.staleBreadSatisfaction` 0,85) triggar aldrig.
+  Trolig orsak: shelf 1 bröd går ut redan kväll + 1, dvs *samma kväll* som
+  det måste säljas, och FIFO säljer det först. Det *blir* aldrig bröd
+  "köpt igår" som säljs — det blir svinn (settleTruckWaste) om något. För
+  att testa stale-bread-regeln krävs inköp på två dagar följda av
+  under-sälja så bröd faktiskt bärs över.
+- **Svinn nästan noll överallt.** alltidMax köper 75/kväll, serverar 50-70,
+  och avgWastedPortions = 0,1. Resten bärs som carry — mest korv (shelf 3)
+  och tillbehör (shelf 7).
+- **alltidKortDatum = alltidMax ekonomiskt och ekologiskt**, men
+  alltidKortDatum köper 64,5 portioner i grundinköp och får ytterligare
+  10-20 från kort-datum-erbjudanden. Netto-inköp liknande 75. Effekten av
+  "köp alltid kort datum" är att man alltid når alltidMax-läget utan att
+  betala ordinarie pris.
 
 ### Fyra kalibreringsvägar (ingen ändrad)
 
-Om målen §4 inte nås — tre varianter får inte vinna på resultat samtidigt
-som eko och svinn också är bäst — finns fyra startpunkter för kalibrering att
-välja på. Ingen är genomförd utan Anders ja.
+Harnessen visar att alltidMax och alltidKortDatum tjänar lika mycket som
+kunnig (faktiskt litet mer), och att kunnig har LÄGST ekologiskt kapital
+eftersom den springer slut (pctSlut 28 %). Fyra startpunkter finns:
 
-1. **Sänka hållbarheten för korv.** Korv shelf 3 → 1 (eller 2). Då räddas inte
-   alltidMax av carry; överskott kork blir svinn dagen efter. Riskerar att
-   straffa också kunnig på kvällar med låg efterfrågan.
-2. **Höja miljöavgiften.** `TRUCK_WASTE.feeShareOfGoods` 0,5 → 1,0 eller
-   högre. Straffar faktiskt svinn hårdare. Fungerar bara om något faktiskt
-   slängs; carry-effekten gör att svinnet är litet i dag.
-3. **Ekologiskt straff för rörligt inköp.** Högre varukostnad per dag dränerar
-   ekologisk — redan sant i viss mån (ignorerande tappar eko). Låter över-
-   inköp synas som ekologiskt minus utan att kräva faktiskt svinn.
-4. **Begränsa carry.** Ingen carry över två dagar (oavsett shelf), eller ingen
-   carry alls för korv. Då blir över-inköp direkt svinn. Kraftig regelverk-
-   ändring: ändrar spelet i grunden, inte bara balansen.
+1. **Sänka hållbarheten för korv.** Korv shelf 3 → 1 (eller 2). Då räddas
+   inte alltidMax av carry — korv som köps idag men inte säljs blir svinn
+   dagen efter. Just nu överlever korven för länge. Risken är att träffa
+   också kunnig på kvällar med låg efterfrågan.
+2. **Höja miljöavgiften.** `TRUCK_WASTE.feeShareOfGoods` 0,5 → 1,0. Hårdare
+   straff för faktiskt svinn. Men harnessen visar svinn = 0,1 port/kväll —
+   avgiften biter inte eftersom inget slängs i praktiken (carry räddar).
+3. **Ekologiskt straff för rörligt inköp i stället för pctSlut.** Just nu
+   dräneras eko när gäster blir utan (kunnig: 0,698). Byta regel: höj eko
+   när man köper nära prognosen (lågt rörligt inköp per gäst = mindre
+   ekologisk fotavtryck). Då skulle alltidMax (75/kväll) dräneras i stället
+   för belönas. Ändrar spelets filosofi: "ekologiskt mäter inköpsvolym,
+   inte om kön serverats".
+4. **Begränsa carry.** Ingen carry för bröd (shelf 0 i stället för 1), eller
+   ingen carry alls över en dag. Då blir över-inköp direkt svinn, och
+   alltidMax tappar sin fördel. Kraftig regelverk-ändring: ändrar spelet i
+   grunden, inte bara balansen.
+
+### Varför gårdagens bröd aldrig triggas
+
+Beslut 5 §1 säger att bröd som säljs kvällen efter inköpet ger lägre
+nöjdhet (`TRUCK_INVENTORY.staleBreadSatisfaction` 0,85). Harnessen visar
+`avgStaleBread = 0` för alla strategier. Två möjliga orsaker:
+
+- Bröd shelf = 1 betyder lastEvening = day + 1. Efter END_SERVICE på
+  inköpskvällen går detektionen `l.boughtOn < day`. Nästa morgon är day+1,
+  så inköpskvällens bröd är "gårdagens". MEN: kvällen efter köps ett nytt
+  parti som också har boughtOn = day+1 — FIFO väljer brödet med lägst
+  `lastEvening`, dvs gårdagens parti (lastEvening = day+1 = today) först.
+  Så gårdagens bröd *bör* säljas först. Men harnessen ser 0.
+- Möjligt att gårdagens bröd går till svinn (settleTruckWaste) innan det
+  hinner säljas. Om servicen stänger och brödet inte sålts, körs
+  settleTruckWaste som rensar lots med lastEvening ≤ day. Allt gårdagens
+  bröd utsorteras — ingen chans att säljas följande kväll.
+
+Testet mäter reglerna rätt — regeln triggar aldrig i spelets nuvarande
+flöde. För att mäta stale-bread måste vi skapa en strategi som
+bokstavligen *köper bröd dag D och säljer det dag D+1*, inte tidigare.
+Med shelf 1 innebär det att köpa för två dagar framåt och under-sälja
+dag 1 — vilket kunnig inte gör (fillToTarget matchar prognosen).
 
 ## §6 Händelsetexter som förslag
 

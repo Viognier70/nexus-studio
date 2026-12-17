@@ -1,261 +1,99 @@
 {
-  "asOf": "2026-12-16T23:40:44.256Z",
-  "note": "ORDER 390 k5 §4 — flerdags-harness med inventory-carry (runOneDay-loop)",
+  "asOf": "2026-12-17T07:37:11.613Z",
+  "note": "ORDER 390 k5 §4 — vanlig harness (20 frön × 4 veckor) med inventory-carry. Reglerna ändras INTE.",
   "seeds": [
     200,
     201,
     202,
-    203
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219
   ],
-  "days": 14,
+  "days": 28,
+  "strategies": [
+    "kunnig",
+    "alltidMax",
+    "alltidKortDatum"
+  ],
   "rows": [
     {
       "strategy": "kunnig",
-      "n": 24,
-      "avgRevenue": 2570,
-      "avgResult": 1137,
-      "avgWasteFee": 7,
-      "totalShortDateSold": 124,
-      "totalShortDateWasted": 16,
-      "totalStaleBread": 0,
-      "avgEcologicalEnd": 0.925,
-      "pctOut": 92,
-      "pctLeftover10": 0,
-      "avgKitchenPct": 0.636
+      "n": 120,
+      "avgResultSek": 2941,
+      "pctSlut": 28,
+      "pctFaKvar": 58,
+      "avgWastedPortions": 0,
+      "avgStaleBread": 0,
+      "avgEcologicalEnd": 0.698,
+      "avgShortDateSold": 0,
+      "avgShortDateWasted": 0,
+      "avgPurchasedPortions": 64.5
     },
     {
       "strategy": "alltidMax",
-      "n": 24,
-      "avgRevenue": 5800,
-      "avgResult": 3237,
-      "avgWasteFee": 7,
-      "totalShortDateSold": 124,
-      "totalShortDateWasted": 16,
-      "totalStaleBread": 0,
-      "avgEcologicalEnd": 0.925,
-      "pctOut": 4,
-      "pctLeftover10": 0,
-      "avgKitchenPct": 0.56
+      "n": 120,
+      "avgResultSek": 3032,
+      "pctSlut": 0,
+      "pctFaKvar": 99,
+      "avgWastedPortions": 0.1,
+      "avgStaleBread": 0,
+      "avgEcologicalEnd": 0.947,
+      "avgShortDateSold": 6.8,
+      "avgShortDateWasted": 0.2,
+      "avgPurchasedPortions": 75
     },
     {
       "strategy": "alltidKortDatum",
-      "n": 24,
-      "avgRevenue": 2570,
-      "avgResult": 1137,
-      "avgWasteFee": 7,
-      "totalShortDateSold": 124,
-      "totalShortDateWasted": 16,
-      "totalStaleBread": 0,
-      "avgEcologicalEnd": 0.925,
-      "pctOut": 92,
-      "pctLeftover10": 0,
-      "avgKitchenPct": 0.636
-    },
-    {
-      "strategy": "ignorerande",
-      "n": 24,
-      "avgRevenue": 6074,
-      "avgResult": 2486,
-      "avgWasteFee": 0,
-      "totalShortDateSold": 0,
-      "totalShortDateWasted": 0,
-      "totalStaleBread": 0,
-      "avgEcologicalEnd": 0.696,
-      "pctOut": 0,
-      "pctLeftover10": 0,
-      "avgKitchenPct": 0.753
+      "n": 120,
+      "avgResultSek": 3026,
+      "pctSlut": 16,
+      "pctFaKvar": 74,
+      "avgWastedPortions": 0.1,
+      "avgStaleBread": 0,
+      "avgEcologicalEnd": 0.947,
+      "avgShortDateSold": 6.8,
+      "avgShortDateWasted": 0.2,
+      "avgPurchasedPortions": 64.5
     }
   ],
-  "goals": {
-    "alltidMax_mindre_an_kunnig": false,
-    "alltidKortDatum_mindre_an_kunnig": false,
-    "ignorerande_mindre_an_kunnig": false,
-    "inte_dominant_pa_alla_mått": false
-  },
-  "perDayFirstSeed": {
-    "kunnig": [
-      {
-        "day": 1,
-        "weekday": "mon",
-        "startPortions": 40,
-        "purchased": 20,
-        "offered": true,
-        "bought": true,
-        "shortDateSold": 20,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 4485,
-        "result": 2811,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 2,
-        "weekday": "tue",
-        "startPortions": 40,
-        "purchased": 20,
-        "offered": true,
-        "bought": true,
-        "shortDateSold": 20,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 4588,
-        "result": 2914,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 3,
-        "weekday": "wed",
-        "startPortions": 20,
-        "purchased": 20,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 1885,
-        "result": 549,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 4,
-        "weekday": "thu",
-        "startPortions": 20,
-        "purchased": 20,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 2207,
-        "result": 872,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 5,
-        "weekday": "fri",
-        "startPortions": 20,
-        "purchased": 20,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 1856,
-        "result": 506,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 6,
-        "weekday": "sat",
-        "startPortions": 20,
-        "purchased": 20,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 1913,
-        "result": 578,
-        "wasteFee": 0,
-        "wasted": 0
-      }
-    ],
-    "alltidMax": [
-      {
-        "day": 1,
-        "weekday": "mon",
-        "startPortions": 80,
-        "purchased": 60,
-        "offered": true,
-        "bought": true,
-        "shortDateSold": 20,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 4814,
-        "result": 2010,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 2,
-        "weekday": "tue",
-        "startPortions": 80,
-        "purchased": 60,
-        "offered": true,
-        "bought": true,
-        "shortDateSold": 20,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 5828,
-        "result": 3023,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 3,
-        "weekday": "wed",
-        "startPortions": 60,
-        "purchased": 60,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 5944,
-        "result": 3478,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 4,
-        "weekday": "thu",
-        "startPortions": 60,
-        "purchased": 60,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 7115,
-        "result": 4649,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 5,
-        "weekday": "fri",
-        "startPortions": 60,
-        "purchased": 60,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 7112,
-        "result": 4632,
-        "wasteFee": 0,
-        "wasted": 0
-      },
-      {
-        "day": 6,
-        "weekday": "sat",
-        "startPortions": 60,
-        "purchased": 60,
-        "offered": false,
-        "bought": false,
-        "shortDateSold": 0,
-        "shortDateWasted": 0,
-        "staleBread": 0,
-        "revenue": 6927,
-        "result": 4461,
-        "wasteFee": 0,
-        "wasted": 0
-      }
-    ]
+  "shortDateOffersByWeekdayAlltidKortDatum": {
+    "mon": {
+      "offered": 16,
+      "bought": 16
+    },
+    "tue": {
+      "offered": 10,
+      "bought": 10
+    },
+    "wed": {
+      "offered": 6,
+      "bought": 6
+    },
+    "thu": {
+      "offered": 4,
+      "bought": 4
+    },
+    "fri": {
+      "offered": 5,
+      "bought": 5
+    },
+    "sat": {
+      "offered": 0,
+      "bought": 0
+    }
   }
 }
