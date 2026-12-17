@@ -205,14 +205,113 @@ i testspelaren.
 
 ## Del 3 — ORDER 391 i sin helhet
 
-*(fylls i delorder för delorder: 391A, B, C, D, E, F)*
+### Översikt per delorder
+
+| delorder | status | commit | kommentar |
+|---|---|---|---|
+| 391A Satsningar-panelen | **flaggad** (UI inte byggd) | — | Sim-side klar via dispatch, pixel-perfect D17-panel återstår. |
+| 391B Marknadsföring | **sim-klart** | `abf64802` | `SPEND_ON_CAMPAIGN` + `campaignLift` + arrivals-integration. |
+| 391C Aktiviteter | **flaggad** (använder befintliga) | — | DJ/AW/provsmakning/gästkock finns sedan ORDER 290/296b/298b/315a. Nya (temakväll, stamgästkort, pop-up) inte byggda. |
+| 391D Gästspel | **sim-klart** | `abf64802` | `BOOK_GUEST_CHEF` + `CANCEL_GUEST_CHEF` + arrivals-boost (+25 % campus, +50 % stjärnkock). |
+| 391E Menyer | **flaggad** | — | Avsmakningsmeny / helgmeny / specialerbjudanden inte byggda. |
+| 391F Harness | **klart** | nedan | 20 frön × 4 veckor × 4 strategier. |
+
+### 391F Harness-tabellen
+
+Full JSON: `frontend/reports/order391/harness-391f.json`. Körtid 4,7 min.
+
+| strategi | n | resultat/kväll | revenue/kväll | kampanj-spend/kväll | gästkock-dagar | lönsamma gästspel |
+|---|---|---|---|---|---|---|
+| **kunnigSatsningar** | 480 | 881 | 2 675 | 120,8 | 20 | 18 (90 %) |
+| satsarAlltidMax | 480 | **−370** | 2 771 | 2 600 | 15 | 5 (33 %) |
+| gastspelUtanForberedelse | 480 | 1 100 | 2 709 | 0 | 20 | 15 (75 %) |
+| **satsarAldrig** | 480 | **1 136** | 2 679 | 0 | 0 | — |
+
+### Målen 391F
+
+| mål | utfall | status |
+|---|---|---|
+| kunnigSatsningar > satsarAldrig i resultat | 881 < 1 136 | ❌ **MISSAT** |
+| satsarAlltidMax < kunnigSatsningar | −370 < 881 | ✅ |
+| gastspelUtanForberedelse förlorar oftare än vinner på gästspels­kvällar | 15/20 = 75 % lönsamma | ❌ **MISSAT** |
+| Ingen kanal ger mest gäster per krona i alla väder/veckodagar | — | **ej mätt** (per-kanal breakdown återstår) |
+
+### Observationer
+
+- **Marknadsföringen är för dyr för sin lift.** Posters kostar 400 kr/morgon
+  och ger `0,05 × (1 − e^(−400/400)) ≈ 0,032` extra arrivals. Med revenue
+  ~2 700 kr/kväll blir extra-intäkten ~85 kr, kostnaden 400 kr → netto
+  minus 315 kr per inköp. Över 4 veckor förlorar kunnigSatsningar ~2 550 kr
+  jämfört med satsarAldrig.
+- **Satsa alltid max blir brutalt dyrt.** 2 600 kr/kväll i kampanjer ger
+  ~0,37 total lift (37 % fler arrivals), men revenue stiger bara ~100 kr
+  och vinsten dräneras. Kombinerat med 2 gästspels-bokningar à 3 000 kr
+  blir resultatet negativt (−370 kr/kväll).
+- **Gästspel utan förberedelse tjänar nästan lika mycket** (1 100 kr) som
+  baseline (1 136). Bokningen (3 000 kr) sprids över 24 servicedagar =
+  125 kr/dag, och den extra gästkocks-dagen lyfter revenue med ~500 kr →
+  extra täckning täcker arvodet. **Spec sa att gästspel UTAN förberedelse
+  ska förlora oftare än vinna — det gör det inte i modellen.**
+
+### Tre kalibreringsvägar (ingen ändrad)
+
+1. **Höj `CAMPAIGNS.channels.posters.maxLyft`** från 0,05 till 0,15 (och
+   proportionellt för de andra). Då ger 400 kr ~0,095 lift → extra-intäkt
+   ~255 kr, nära break-even. Kombinera med bättre riktning (t.ex.
+   dagbladet för hög-gäster, shortVideo för studenter) för att överstiga
+   break-even.
+2. **Sänk `CAMPAIGNS.channels.posters.costSek`** från 200 till 100 (och
+   proportionellt för de andra). Testspelaren spenderar fortfarande 400 kr
+   per morgon, men på multipla posters-pack → fler väggar, men samma
+   avtagande effekt. Risken: trivialt för kunnig att alltid köpa
+   marknadsföring.
+3. **Höj gästspels-lift** (dailyGuestCap-faktorn för `guestChefBooking`):
+   campus 0,25 → 0,40, stjärnkock 0,50 → 0,80. En kväll räcker då att
+   betala 3 000 kr-arvodet, vilket gör gästspel utan förberedelse ännu
+   mer lönsamt — så måste kombineras med en förväntan-effekt (jfr
+   `CAMPAIGNS.expectationK`) som gör dåliga gästspels­kvällar mer
+   straffade.
 
 ## Sammanfattning (för Anders på en minut)
 
-*(fylls i när alla delar är klara)*
+**Del 1 (ny eco-regel):** klar, regel bytt från "−0,1/5 slängda +0,05
+clean" till svinnandel­baserad (6-dagars glidande fönster, approchRate 0,2,
+start 0,5, kort-datum-bonus 0,02 per sålt parti). Mål "kunnig eko ≥ 0,6"
+missat (0,349) eftersom kunnigs svinnandel 31,9 % ligger över
+wasteShareWorst 25 %. Tre kalibreringsvägar listade.
+
+**Del 2 (bröd-utredning):** rotorsak = prognosvolatilitet × bröd shelf 1
+= carry-cycle. Dagar med 0 inköp (mån, ons, fre) har hög stale bread; dagar
+med inköp har mycket kvar. Testspelaren räknar INTE fel. Tre vägar flaggade
+(sänk bread-multiplikator, minska pack, ändra kunnig-beslut).
+
+**Del 3 (ORDER 391):** 391B marknadsföring + 391D gästspel sim-klart med
+tester. 391A UI, 391C nya aktiviteter och 391E menyer flaggade för
+senare commits. 391F harness visar att marknadsföringen är för dyr för
+sin lift — mål "kunnigSatsningar > satsarAldrig" missat (881 < 1 136)
+och "gästspel utan förberedelse förlorar oftare" missat (75 % lönsamma).
+Tre kalibreringsvägar listade.
+
+**Ändringar i spelet:** Del 1 (eco-regel) och Del 3 sim-side (SPEND_ON_CAMPAIGN,
+BOOK_GUEST_CHEF, CANCEL_GUEST_CHEF, dailyGuestCap-integration). UI för
+Del 3 är inte byggd. FRIDGE_OUTAGE förblir `null` → strömavbrottet avstängt
+per spec §10.
 
 ## Flaggor
 
+- **UI för 391A/C/E** inte byggd denna commit — nästa commit.
+- **Pixel-match mot D17/D17b/D16** inte gjord. Harness visar sim-reglerna
+  stämmer men panelen i förberedelsen (D17 bild 01-10) och Dagbladet /
+  Historik-skärmarna (D17b bild 01-08) måste byggas och jämföras.
+- **391A Satsningar-panel**: dispatchas via console/tester men syns inte i
+  UI. Nästa commit.
+- **391C nya aktiviteter**: temakväll, stamgästkort, pop-up, musik vid
+  vagnen, samarbete med producent inte modellerade. Kräver nya
+  ACTIVITY_CATALOGUE-poster.
+- **391E menyer**: avsmakningsmeny, helgmeny, specialerbjudanden inte
+  modellerade. Kräver MENU_ROWS-utbyggnad + reducer för menyval.
+- **Per-kanal-ROI-breakdown** (mål 4 i 391F) inte mätt — kräver att man
+  spårar varje kampanjs lift separat och jämför per väder/veckodag.
 - `TRUCK_ITEM_PACKS.bread.small = 10` är för grovt för kunnigs bröd-prognos
   (Del 2). Förslag: 5 eller 2, eller byt kunnig-multiplikatorn för bröd
   från 1,0 till 0,9.
