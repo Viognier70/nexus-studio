@@ -96,10 +96,16 @@ async function captureAll(viewport, outDir) {
   await delay(700);
   await shot('391-04-historiken');
 
-  // Radarn — under service. Kräver att dinner körs; use start=dinner15.
+  // Radarn — under service. start=dinner15 hoppar direkt till middagen.
   await closeOverlays();
   await page.goto(`${URL_BASE}/#playtest=1&business=foodtruck&start=dinner15`);
-  await delay(3500);
+  await delay(5000);
+  // Tick framåt så radar-prickar syns (byn börjar gå mot vagnen/rivaler).
+  await page.evaluate(() => {
+    const w = window;
+    if (w.__nxTickFwd) w.__nxTickFwd(90);
+  });
+  await delay(1500);
   await closeOverlays();
   await shot('391-05-radar-byten');
 

@@ -38,7 +38,10 @@ export function MenuPickerScreen({ onDone }: { onDone: () => void }) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
   const t = strings.menuPicker;
-  const cls = sim.economy.businessClass;
+  // ORDER 394 Del 5 — URL-shortcut business=foodtruck sätter bara top-level
+  // businessClass. Prioritera den när den säger foodtrucken så Menyvalet
+  // visar vagnen i playtest utan att behöva byta economy.businessClass.
+  const cls = sim.businessClass === 'foodtrucken' ? 'foodtruck' : sim.economy.businessClass;
   const kind: Kind = cls === 'foodtruck' ? 'vagnen' : 'vinbaren';
   const rows = MENU_ROWS[kind] as readonly MenuRow[];
   const slots = kind === 'vagnen' ? MENU_ROWS.vagnenSlots : MENU_ROWS.vinbarenSlots;
