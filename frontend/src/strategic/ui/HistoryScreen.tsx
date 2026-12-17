@@ -15,6 +15,15 @@ import { useSimState } from '../simulation/SimulationProvider';
 import { calendarFor } from '../../sim/calendar';
 import { formatSek } from './CashCounter';
 import { TRUCK_WASTE } from '../../sim/balance';
+import { activityById, activityName } from '../simulation/activities';
+
+// ORDER 391 Del 4 (D17b bild 04) — kort namn för satsnings-etiketten i historiken.
+function satsningLabel(record: { activityId?: string; activityName?: string }): string {
+  if (!record.activityId) return '';
+  if (record.activityId.startsWith('chef-')) return record.activityName ?? 'Gästspel';
+  const a = activityById(record.activityId);
+  return a ? activityName(a) : (record.activityName ?? record.activityId);
+}
 
 interface Props {
   onClose: () => void;
@@ -100,12 +109,27 @@ export function HistoryScreen({ onClose }: Props) {
             <div className="nx-label nx-accent-text">{h.allEvenings}</div>
             <ul data-testid="history-list" style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
               {results.length === 0 && <li className="nx-small">{h.noneYet}</li>}
-              {results.map((r) => (
-                <li key={r.dayNumber} data-testid={`history-day-${r.dayNumber}`} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
-                  <span>{fmtDay(r.dayNumber)}</span>
-                  <strong style={{ color: r.resultSek >= 0 ? '#5cb86a' : '#e38b7b' }}>{formatSek(r.resultSek)}</strong>
-                </li>
-              ))}
+              {results.map((r) => {
+                const label = satsningLabel(r);
+                const paid = r.activityPaidSek ?? 0;
+                return (
+                  <li key={r.dayNumber} data-testid={`history-day-${r.dayNumber}`} data-activity={r.activityId ?? ''} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)', gap: 10 }}>
+                    <span style={{ flex: '0 0 auto' }}>{fmtDay(r.dayNumber)}</span>
+                    {label && (
+                      <span data-testid={`history-day-${r.dayNumber}-activity`} style={{
+                        flex: '1 1 auto', textAlign: 'center',
+                        padding: '2px 8px', borderRadius: 3,
+                        background: paid >= 0 ? 'rgba(92,184,106,.15)' : 'rgba(227,139,123,.15)',
+                        color: paid >= 0 ? '#5cb86a' : '#e38b7b',
+                        fontSize: '0.85em'
+                      }}>
+                        ✧ {label} {paid >= 0 ? '+' : ''}{formatSek(paid)}
+                      </span>
+                    )}
+                    <strong style={{ flex: '0 0 auto', color: r.resultSek >= 0 ? '#5cb86a' : '#e38b7b' }}>{formatSek(r.resultSek)}</strong>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </>

@@ -257,6 +257,12 @@ export interface EconomyState {
     staleBreadServed?: number;
     // ORDER 392 del 1 — kvällens svinnandel (kr slängt / kr förbrukat+slängt).
     wasteShare?: number;
+    // ORDER 391 Del 4 (D17b bild 04) — satsningen som gjordes den kvällen
+    // (aktivitet eller gästspel) och ungefärlig merintäkt vs utan satsning.
+    // Används av Historiken för etiketten under stapeln.
+    activityId?: string;
+    activityName?: string;
+    activityPaidSek?: number;
   }[];
   // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
   // "samma dag förra veckan"-raden i förberedelsen. Ersätter prognosen

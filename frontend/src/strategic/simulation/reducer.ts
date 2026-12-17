@@ -3113,6 +3113,26 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         const consumed = next.day.truckInventory?.servedCostSek ?? tr.variableSek;
         const wasteGoods = next.lastTruckWaste?.dayNumber === day.dayNumber ? next.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
         const kp = tr.revenueSek > 0 ? (consumed + wasteGoods + tr.wasteFeeSek) / tr.revenueSek : 0;
+        // ORDER 391 Del 4 (D17b bild 04) — kvällens satsning + merintäkt.
+        // Merintäkten jämför kvällens resultat mot snittet för samma veckodag
+        // de senaste tre veckorna utan satsning; innan tre finns, mot vad
+        // som finns. Returnerar null om ingen satsning gjordes.
+        const satsning = (() => {
+          const chefBooking = state.economy.guestChefBooking;
+          const hadChef = !!(chefBooking && chefBooking.dayNumber === day.dayNumber);
+          const picked = next.day.pickedActivityIds?.[0] ?? null;
+          if (!picked && !hadChef) return null;
+          const weekday = calendarFor(day.dayNumber).weekday;
+          const prior = (state.economy.eveningResults ?? [])
+            .filter((r) => calendarFor(r.dayNumber).weekday === weekday && !r.activityId)
+            .slice(-3);
+          const baseline = prior.length > 0 ? prior.reduce((a, r) => a + r.resultSek, 0) / prior.length : 0;
+          const paid = Math.round(tr.resultSek - baseline);
+          if (hadChef && chefBooking) {
+            return { id: `chef-${chefBooking.kind}`, name: `Gästspel · ${chefBooking.chefName}`, paid };
+          }
+          return { id: picked!, name: picked!, paid };
+        })();
         const record = {
           dayNumber: day.dayNumber,
           resultSek: tr.resultSek,
@@ -3124,7 +3144,10 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           shortDateWastedPortions: next.day.shortDateWastedPortions ?? 0,
           staleBreadServed: next.day.staleBreadServed ?? 0,
           // ORDER 392 del 1 — svinnandel per kväll.
-          wasteShare: next.day.wasteShare ?? 0
+          wasteShare: next.day.wasteShare ?? 0,
+          activityId: satsning?.id,
+          activityName: satsning?.name,
+          activityPaidSek: satsning?.paid
         };
         next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), record].slice(-EVENING_ECONOMY.forecastEvenings) };
       }
