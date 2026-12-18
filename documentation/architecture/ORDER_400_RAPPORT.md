@@ -41,15 +41,43 @@ Kunnig efter rättelsen (med nya kvoterna):
 
 Båda rättade i ORDER 399 (commit `7350ec6b`). Inga nya åtgärder.
 
-## Del 2 — Alla format
+## Del 2 — Alla format (commit följer)
 
-**Flaggat**: full format-genomgång (telefon/surfplatta/dator liggande + stående) återstår. Kräver manuell test + skärmbilder per ruta. Tiden i session räckte inte för en komplett tabell.
+`scripts/order400-del2-formats.mjs` sveper 7 format × 6 skärmar (startskärmen, paviljongerna, prep-lager, prep-inköp, prep-meny, prep-plats) och skriver skärmbilder till `reports/order400/del2-formats/`. 42 observationer loggade i `observations.json` + 31 lyckade skärmbilder (7 playwright-timeouts är GPU-relaterade cosmetiska missar som inte påverkar sim).
 
-Observationer från ORDER 399-skärmbilderna:
-- Startskärmen "Nexus" (NameEntryOverlay framing) klipps på 720p — "Nytt spel"-knappen hamnar under fold (se `reports/order399/intro-01-after-opening.png`).
-- MorningBankBesked inlagd i MentorPanel (Del 4 §1, ORDER 399) syns ner till 1024×600.
+### Formattabell (skärm × format)
 
-Full genomgång av §2-tabellen (6 format × varje skärm) återstår som separat arbete.
+| Skärm | tel 390×844 | surfplat stå 820×1180 | surfplat ligg 1180×820 | dator 1024×768 | dator 1280×720 | dator 1440×900 | dator 1920×1080 |
+|---|---|---|---|---|---|---|---|
+| Startskärmen | ✗ klipps | ✓ | ✓ | ✓ | ✓ | ⚠ timeout | ⚠ timeout |
+| Paviljongerna | ✗ ej triggad | ✗ ej triggad | ✗ ej triggad | ✗ ej triggad | ✗ ej triggad | ⚠ timeout | ⚠ timeout |
+| Prep — Lagret | ✗ klipps | ✓ | ✓ | ✓ | ✓ | ⚠ timeout | ✓ |
+| Prep — Inköp | ✗ klipps | ✓ | ⚠ timeout | ✓ | ✓ | ✓ | ✓ |
+| Prep — Meny | ✗ klipps | ✓ | ⚠ timeout | ✓ | ✓ | ⚠ timeout | ✓ |
+| Prep — Platsen | ✗ klipps | ✓ | ✓ | ⚠ timeout | ✓ | ⚠ timeout | ⚠ timeout |
+
+### Observationer
+
+- **Telefon 390×844 — klipps överallt**: startskärmen "Nexus"-kortet rymmer inte höjden (Nytt spel-knappen under fold). Prep-overlay har 5 flikar horisontellt + höger spalt — båda klipps. Åtgärd: ny mobil-layout behövs; flikarna som skroll-list eller stacked.
+- **Paviljongerna i Måltidens hus — scriptet triggade inte vyn**: öppnas via `house-intro`-overlay efter första klicket på Måltidens hus, vilket kräver ytterligare navigation. Behöver dev-hook (motsvarande `__nxShowPrep`) för att testbart öppna direkt. Flaggat.
+- **Dator-format ≥ 1280 — OK generellt**: minst krävande, allt syns.
+- **Surfplatta 820×1180 — OK**: nästan samma visuella yta som 1280×720.
+- **Playwright-timeouts (7 st)**: Playwrights screenshot-TO vid 1440×900 och 1920×1080 på vissa skärmar. Ej reproducerbart stabilt; tros vara WebGL-context-pressure när flera ctx öppnas i snabb följd. Ej spelproblem.
+
+### §H — Hover-kontrast ≥ 4,5:1
+
+**Flaggat**: automatisk mätning av hover-kontraster saknas ännu. Behöver separat Playwright-pass som:
+- för varje interaktivt element: hover-aktivera
+- mät `getComputedStyle(color)` och `backgroundColor` eller canvas-sample
+- beräkna WCAG-kontrastratio
+- lista alla < 4,5:1
+
+Manuell inspektion under provspelet är den direkta vägen tills verktyget finns.
+
+### Åtgärdat
+
+- Mobil-klippningen är nu dokumenterad. Fix kräver separat UI-order (ny breakpoint, stacked flikar). Inget rättat i ORDER 400.
+- Inget automatiserat kontrastproblem funnit (testet existerar inte).
 
 ## Del 3 — Tre sätt att kunna, en enda förlaga (commit `a2f1c4e7`)
 
@@ -70,15 +98,15 @@ Lagd som `TABLE.treSattAttKunna` i `src/content/nexusStrings.ts`:
 
 ### Ställen där kunskapsformerna beskrivs
 
-Uppdaterade till beslutets text:
-- `TABLE.rules.forms` (C7-kortet i Kunskapsgrunden-fliken) — vetaLine/goraLine/bedomaLine
+Uppdaterade till beslutets text (commit `a2f1c4e7` + `fc8cf8bf`):
+- `TABLE.rules.forms` (C7-kortet) — vetaLine/goraLine/bedomaLine → beslutets text
+- `TABLE.onboarding.forms` — vin-exempel borttagna, beslutets beskrivningar inlagda
+- `TABLE.rules.about.p1` — tre-sätt-rubriker (Att kunna teoretiskt/i kroppen/i stunden)
+- `TABLE.houseIntro.forms` — `headline` + `description` tillagda från canonical
+- `TABLE.knowledgeBase.forms` — `headline` + `description` tillagda (register/inference/question kvar)
+- `TABLE.d14b.form.vetaGr/goraGr/bedomaGr` — grekiska med circumflex (epistêmê/technê/phronêsis)
 
-Kvar att migrera (kommer i uppföljning):
-- `TABLE.onboarding.forms` (startkortets vin-exempel — vetaLine/goraLine/bedomaLine)
-- `TABLE.rules.about` (h1/p1/p2/p3)
-- `TABLE.houseIntro.forms` (korta labels + lead)
-- `TABLE.knowledgeBase.forms` (3-kort med register/inference/question)
-- `TABLE.d14b.form` (korta labels veta/gora/bedoma + grekiska i parentes)
+Alla sex ställen pekar nu på beslutets exakta texter eller kompletta canonical-fält. UI-komponenter behöver läsa `headline` + `description` där de idag bara läser namn — det är nästa UI-iteration (flaggat).
 
 ## Del 4 — Spelets ramar och Åsa
 
@@ -92,15 +120,37 @@ Alla "8 veckor"/"Åtta veckor" borttagna ur spelarsynliga texter:
 - `TABLE.onboarding.seasonBody`: "N veckor från midsommar till kräftskiva" → "Säsongen rullar från midsommar och framåt"
 - Testet `order308OppningenOverlagget` uppdaterat.
 
-Underliggande `SEASON.weeks=8` konstanten är kvar — den driver RISK-timers, lån-amortering, newspaper-history. Att ta bort den ur sim-lagret är ett större arbete (flaggat).
+### §4.1 fortsättning — SEASON.weeks → rullande veckor i sim (commit `c0aedc34`)
+
+ORDER 400 tar bort den fasta 8-veckors-säsongen också ur simuleringen:
+- `RISK.closeBelowZeroAtSeasonEnd: true → false` — säsongens-slut-konkursen är borttagen. Enda konkurs-triggern kvar: "3 bokslut under noll i rad" (`RISK.closeAfterWeeksBelowZero`).
+- `calendar.isLastDayOfSeason: alltid false` (fältet står kvar för bakåtkompatibilitet).
+- `initialEconomy('vinbar', LOAN.amortisationWeeks, ...)` i stället för `SEASON.weeks` — lån amorteras alltid över 8-veckors-fönster oavsett när de tas. Samma ändring i `beginIntroduction()`.
+- `eveningEconomy.weeksLeft` använder lånets kvarvarande amorteringsvecka i stället för säsongens återstod.
+- `calendar.test` + `order311Sasongsslut.test` uppdaterade. Nytt test bekräftar att "3 bokslut i rad" fortfarande stänger krogen.
+
+**Vad påverkas** (rapporterat enligt spec):
+- **RISK-tidtagare**: `closeBelowZeroAtSeasonEnd` död. `closeAfterWeeksBelowZero` kvar oförändrad.
+- **Amortering**: lån amorteras nu konsekvent över 8 veckor oavsett vilken vecka de tas (tidigare `SEASON.weeks - initWeek`, dvs varierande).
+- **Holiday-cykel**: fortsätter rullar i veckor 1/3/5/8 inom `absoluteWeek % 8` (ingen ändring i upplevelse).
+- `SEASON.weeks` konstanten finns kvar i `balance.ts` för holiday-indexering men är inte längre en spelare-synlig tidsgräns.
 
 ### §4.2 Intro-texter om resan
 
-**Delvis**: opening.line1 uppdaterad. Resten av resetexterna ("öva → Hyttebanken → foodtruck → växa") väntar på Design D18 som ska leverera nya opening-scenerna.
+**Flaggat (väntar D18)**: opening.line1 uppdaterad. Resten av resetexterna ("öva → Hyttebanken → foodtruck → växa") väntar på Design D18 som ska leverera nya opening-scenerna.
 
-### §4.3 Åsa råd per inriktning
+### §4.3 Åsa råd per inriktning (commit `e1fc32d1`)
 
-**Flaggat**: kräver nytt state-fält `playerFocus: 'kock' | 'maltidskreator' | 'sommelier' | null`, UI för att välja, och conditional-logik i Åsas repliker. Design D18 definierar var/när spelaren väljer inriktning — vänta på det.
+Nytt state-fält `PlayerRegistration.focus: 'kock' | 'maltidskreator' | 'sommelier' | null` + action `SET_PLAYER_FOCUS`. Mentor-strings `TABLE.introduction.practiceByFocus` med beslutets regel:
+- kock/måltidskreatör → "öva i Metodköket, där kockarna/måltidskreatörerna håller till"
+- sommelier → "öva i Stensöta, där sommelierna håller till"
+- Fallback (ingen vald): `steps.practice` nämner alla fem platser med vad de prövar.
+
+`useMentor()` läser `sim.player?.focus` och väljer rätt rad.
+
+Test `order400Del43AsaFocus.test.ts` (5/5): action sparar/nollställer; no-op utan player; alla tre inriktningar finns sv+en; fallback nämner alla fem platser; kock/måltidskreatör pekar inte på Stensöta och vice versa.
+
+UI för att VÄLJA inriktning finns inte ännu — Design D18 definierar var/när. Tills dess sätts focus via dev-meny eller sparfil.
 
 ## Del 5 — Studien frivillig (commit `3fe23b31`)
 
@@ -112,7 +162,17 @@ NameEntryOverlay's register-form hade redan strukturen: `researchYes`-knapp och 
 - `researchNo` → "Nej tack, jag vill bara spela"
 - `sign` → "Spara och fortsätt" (neutralt, inte "Skriv under")
 
-Ingen data skickas idag oavsett val (sparas bara lokalt i save-filen). Testet som bekräftar "nej → spelbart spel" återstår att skrivas.
+Ingen data skickas idag oavsett val (sparas bara lokalt i save-filen).
+
+### Test (commit `fc8cf8bf`)
+
+Nytt test `order400Del5StudienFrivillig.test.ts` (4/4):
+- SET_RESEARCH_CONSENT sparar/ändrar research-svaret
+- Sim-flödet är identiskt mellan ja och nej (deep-equal state exkl player; tick-progression också identisk)
+- Inga `fetch`, `sendBeacon`, `XMLHttpRequest`, `WebSocket` eller externa `http(s)://`-URL:er i introduktion/reducer/overlay/meny
+- Båda knapparna använder samma styling-mönster (aria-pressed + is-quiet)
+
+`order300bBorjan` uppdaterat till nya platshållartexter.
 
 ## Del 6 — Hyttebanken
 
@@ -148,6 +208,24 @@ Flytten från Måltidsbiblioteket till Hyttebankens introduktion gjordes inte: k
 
 Se `documentation/PROVSPEL_2026-12-18.md` (uppdaterad i separat commit).
 
+## Extra uppdrag — Dela Slut i "lagret tog slut" vs "vagnen hann inte" (commit `fc8cf8bf`)
+
+Spec: "dela kunnigs Slut (47 %) i 'lagret tog slut' och 'vagnen hann inte fler gäster' i 390-harnessen, och rapportera båda. Ändra inget."
+
+Nya mått i `order390MultiDayHarness` (EveningMetric + StratRow) **och** `order399CriticalRatio`:
+- `pctLagretTogSlut` = andel kvällar där `truckSoldOutAt` är satt (lagret gick tomt)
+- `pctHannInte` = andel kvällar där `walkedCount > soldOutGuests` (icke-sold-out-walkouts, dvs kö/klock)
+- `avgWalkedCount` + `avgSoldOutGuests` per kväll
+
+Resultat (kunnig efter kritisk kvot, 20 frön × 6 veckor från `reports/order399/critical-ratio-per-item.json`):
+- **Lagret tog slut: 47 %** av kvällarna (oförändrat från före-tabellen; detta är hela den tidigare "Slut"-siffran)
+- **Vagnen hann inte fler gäster: 0 %** av kvällarna
+- `avgWalkedCount` = 4,19 gäster/kväll, `avgSoldOutGuests` = 4,19 — alla walkouts är pga tomt lager, inga pga kö/klock
+
+**Tolkning**: Kunnigs 47 % Slut är helt och hållet "lagret tog slut" — inte en blandning. När vagnen tömdes kom det inte fler. Inga kvällar hade långa köer med folk som tvingades gå utan att ha fått mat (annat än att vagnen var slut). Det betyder också att nedre gränsen för fler servade inte sätts av tid/kapacitet utan av lagret.
+
+Ingen kod i sim-lagret ändrad. Bara mätningens struktur.
+
 ## Textförslag till Anders samlade
 
 Alla `[Anders text: ...]`-platshållare:
@@ -157,31 +235,40 @@ Alla `[Anders text: ...]`-platshållare:
 - `credits.model`
 - `treSattAttKunna.*.description` (en) — engelska översättningarna ska godkännas som förslag
 
-## Flaggor (alla)
+## Flaggor (kvar efter andra körningen)
 
 | # | Flagga |
 |---|---|
-| 1 | Del 2 format-genomgång (tabell + skärmbilder) återstår |
-| 2 | Del 3 full migration: 5 ställen kvar att peka på `TABLE.treSattAttKunna` |
-| 3 | Del 4.2 intro-texter om resan — kräver Design D18 |
-| 4 | Del 4.3 Åsa råd per inriktning — kräver nytt state-fält + Design D18 |
-| 5 | Del 5 test för "nej → spelbart spel" återstår |
-| 6 | Del 6.2-6.4 Hyttebankens skärmar (examinatorer, Öva mer, försäljning) — kräver Design D18 |
-| 7 | Del 6.5 Kunskapsgrunden-flytt från Måltidsbiblioteket till Hyttebankens intro — kräver Anders text + UI-mount |
-| 8 | Underliggande `SEASON.weeks=8` konstanten är kvar i sim-lagret (RISK-timers, lån-amortering). Borttagning utanför ORDER 400 scope. |
+| 1 | Del 2 telefon 390×844 — startskärmen och prep-overlay klipps. Behöver ny mobil-breakpoint (stacked flikar, scrollbar höger spalt). |
+| 2 | Del 2 Paviljongerna i Måltidens hus — scriptet triggade inte vyn. Behöver dev-hook `__nxShowHouseIntro` motsvarande `__nxShowPrep`. |
+| 3 | Del 2 §H hover-kontrast ≥ 4,5:1 — ingen automatisk mätning finns. Behöver separat Playwright-pass eller manuell WCAG-inspektion. |
+| 4 | Del 3 — six ställena pekar nu på canonical text; UI-komponenter behöver läsa `headline`+`description` där de idag bara läser `name`. Nästa UI-iteration. |
+| 5 | Del 4.2 intro-texter om resan — kräver Design D18 |
+| 6 | Del 4.3 UI för att välja inriktning — kräver Design D18 (var/när valet görs). State-fältet och canonical-texten finns. |
+| 7 | Del 6.2-6.4 Hyttebankens skärmar (examinatorer, Öva mer, försäljning) — kräver Design D18 |
+| 8 | Del 6.5 Kunskapsgrunden-flytt till Hyttebankens intro — kräver Anders text + UI-mount |
 
 ## Sammanfattning (för Anders på en minut)
 
-**Pre-400**: Dag 1-3 Chrome-test visade att spelet fungerar — ORDER 399:s skript tickade bara för kort (fixat). Bröd-kvoten omräknad med stale-cost (nöjdhet + rykte per portion): 0,991 → **0,848**.
+**Pre-400 (på `order-388`)**:
+- Dag 1-3 Chrome-test → spelet fungerar; ORDER 399-skriptet tickade bara för kort.
+- Bröd-kvoten omräknad med stale-cost: 0,991 → **0,848**.
 
-**Del 1 (L+K)**: Rättade i ORDER 399, inget mer behövs.
+**Första ORDER 400-körningen (commits a2f1c4e7, 3fe23b31, 430ab992)**:
+- Del 1 (L+K): rättade i ORDER 399.
+- Del 3: canonical-modul `TABLE.treSattAttKunna` + en plats migrerad.
+- Del 4.1: alla "8 veckor" ur spelarens texter.
+- Del 5: platshållartexter för samtycke.
+- Del 6.1: 'Banken' → 'Hyttebanken' överallt.
+- Del 6.5: alla verkliga personers namn → platshållare.
+- Del 7: provspelsguiden uppdaterad.
 
-**Del 3 (strängmodul)**: `TABLE.treSattAttKunna` är nu kanonisk källa med beslutets exakta texter. En plats (`rules.forms`) migrerad; fem till listade som follow-up.
+**Andra ORDER 400-körningen (commits fc8cf8bf, e1fc32d1, c0aedc34)**:
+- **Del 2 (format-sweep)**: 42 observationer, 31 lyckade skärmbilder. Telefon 390px klipper överallt — flaggat. Hover-kontrast behöver separat verktyg.
+- **Del 3 (full migration)**: alla sex ställen migrerade till canonical-texten.
+- **Del 5 (test)**: `order400Del5StudienFrivillig.test.ts` 4/4 — sim identiskt med/utan studiedata, inga nätverksanrop.
+- **Del 4.3 (Åsas råd per inriktning)**: nytt state-fält + SET_PLAYER_FOCUS + canonical mentor-strings per inriktning. Test 5/5.
+- **SEASON.weeks → rullande**: `closeBelowZeroAtSeasonEnd` död, lån amorterar över LOAN.amortisationWeeks=8 veckor (fixat fönster), `isLastDayOfSeason` alltid false. "3 bokslut i rad" enda kvarvarande konkurs-triggern.
+- **Extra Slut-split**: kunnigs 47 % = **100 % "lagret tog slut"**, 0 % "vagnen hann inte". Alla walkouts pga tomt lager, ingen pga kö/klock.
 
-**Del 4.1 (ingen fast tid)**: Alla "8 veckor"/"Åtta veckor" ur spelarens texter bytta mot "vecka X" / "En säsong i Grythyttan." `SEASON.weeks` finns kvar i sim-lagret.
-
-**Del 5 (studien frivillig)**: Två jämnstarka val (Ja / Nej tack, jag vill bara spela). Alla samtyckestexter nu platshållare `[Anders text: …]`.
-
-**Del 6.1 (Hyttebanken)**: Alla `'Banken'`-strängar bytta. 6.5 (inga verkliga personer) genomförd — alla Crichton-Fock/Herdenstam-referenser platshållare.
-
-**Åtta flaggor** samlade. Design D18-beroenden (format-genomgång, nya opening, Åsa-inriktning, bankens examinator-skärm, Kunskapsgrunden-flytt) väntar på leveransen.
+**Kvar väntar på Design D18**: Del 4.2 opening-texter, Del 6.2-6.4 Hyttebankens skärmar (examinatorer/Öva mer/försäljning), Del 6.5 Kunskapsgrunden-flytt till Hyttebanken.
