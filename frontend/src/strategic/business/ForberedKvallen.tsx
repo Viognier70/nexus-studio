@@ -17,6 +17,7 @@ import { truckWeatherForecast } from '../../sim/truckLife';
 import { FOODTRUCK, ITEM_BATCH } from '../../sim/balance';
 import { calendarFor } from '../../sim/calendar';
 import { KylForradPanel } from '../ui/foodtruck/KylForradPanel';
+import { TruckSpotPicker } from './TruckSpotPicker';
 import { ShortDateOfferCard } from '../ui/foodtruck/ShortDateOfferCard';
 import { SatsningarPanel } from '../ui/foodtruck/SatsningarPanel';
 import './forbered.css';
@@ -369,19 +370,12 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
 
           {tab === 'plats' && (
             <div className="nx-prep-plats">
-              {pitchRows.map((r) => (
-                <div key={r.name} className="nx-prep-plats-row" data-tonight={r.tonight} data-locked={r.locked}>
-                  <div className="nx-prep-plats-head">
-                    <span className="nx-prep-plats-name">
-                      <svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 12a2 2 0 1 0 0-.1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-                      {r.name}
-                    </span>
-                    {r.tonight && <span className="nx-prep-plats-tag">✓ {d14b.prep.pitchTonight}</span>}
-                  </div>
-                  <span className="nx-prep-plats-cost">{r.cost}</span>
-                  <span className="nx-prep-plats-gives">{r.gives}</span>
-                </div>
-              ))}
+              {/* ORDER 397 Del 6 (Anders 2026-12-18) — samma platsväljare som
+                  morgonrutans, med siluetter, krav och kapital-raden. */}
+              <TruckSpotPicker />
+              {/* Bakåtkompatibelt — den gamla inline-listan bevaras under
+                  som referens men används inte. Spelet läser TruckSpotPicker. */}
+              {void pitchRows}
             </div>
           )}
         </div>
