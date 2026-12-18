@@ -67,6 +67,7 @@ import { StatusCard } from './ui/StatusCard';
 import { StatusLegend } from './ui/StatusLegend';
 import { MorningReviewCard } from './ui/MorningReviewLine';
 import { LadderOfferCard } from './ui/LadderOfferCard';
+import { MorningBankBesked } from './business/MorningBankBesked';
 import { useMentor } from './ui/screens/mentor';
 import { FocusMode } from './ui/FocusMode';
 import { KnowledgeFoundationLayer, openCredits } from './knowledge/ui/KnowledgeFoundation';
@@ -542,6 +543,9 @@ function StrategicShell() {
       {!buyOpen && <MorningReviewCard onOpenBuy={openOnly(() => setBuyOpen(true))} />}
       {/* ORDER 315a — Åsas erbjudande om nästa steg, efter recensionerna. */}
       <LadderOfferCard hidden={buyOpen || bankOpen || houseOpen || mentorView.showScreen} />
+      {/* ORDER 398 Del 4 — Bankens besked i morgonrutan när ett besked finns:
+          needMedal, offerFoodtruck eller offerShortcut (ORDER 388 A §3-4). */}
+      {!buyOpen && !bankOpen && !houseOpen && <MorningBankBesked />}
       <NoBusinessBox hidden={houseOpen || bankOpen} onOpenHouse={openOnly(() => setHouseOpen(true))} onOpenBank={openOnly(() => setBankOpen(true))} />
       <BankDialog open={bankOpen} onClose={() => setBankOpen(false)} />
       {/* ORDER 296 — krogen har stängt: säsongen är slut. */}

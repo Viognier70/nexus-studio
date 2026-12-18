@@ -369,12 +369,13 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
           )}
 
           {tab === 'plats' && (
-            <div className="nx-prep-plats">
-              {/* ORDER 397 Del 6 (Anders 2026-12-18) — samma platsväljare som
-                  morgonrutans, med siluetter, krav och kapital-raden. */}
-              <TruckSpotPicker />
-              {/* Bakåtkompatibelt — den gamla inline-listan bevaras under
-                  som referens men används inte. Spelet läser TruckSpotPicker. */}
+            <div className="nx-prep-plats" style={{ width: '100%' }}>
+              {/* ORDER 397 Del 6 + ORDER 398 Del 4 (Anders 2026-12-18) — samma
+                  platsväljare som morgonrutans. Full bredd så kapital-raderna
+                  (Här växer kassan..., Här sprids ryktet...) syns. */}
+              <div style={{ width: '100%' }}>
+                <TruckSpotPicker />
+              </div>
               {void pitchRows}
             </div>
           )}
