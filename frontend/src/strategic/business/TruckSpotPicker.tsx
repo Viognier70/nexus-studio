@@ -48,9 +48,10 @@ export function TruckSpotPicker() {
           const unlocked = truckSpotUnlocked(sim, id);
           const req = (DISTRICTS.truckSpotRequires as Record<string, 'bronze' | 'silver' | null>)[id];
           const spotName = tt(lang, `spot.name.${id}` as StringKey);
+          // ORDER 398 Del 4 — strings-proxyn löser till språkspecifik sträng.
           const dc = strings.village.districtsCapital as Record<string, unknown>;
-          const capRow = (dc as { [k: string]: { sv?: string; en?: string } })[id];
-          const capText = capRow && typeof capRow === 'object' && 'sv' in capRow ? (capRow as unknown as string) : '';
+          const capRaw = dc[id];
+          const capText = typeof capRaw === 'string' ? capRaw : '';
           return (
             <button
               key={id}
@@ -67,9 +68,7 @@ export function TruckSpotPicker() {
               <span className="nxs-spot-name">{spotName}</span>
               <span className="nx-small">
                 {!unlocked
-                  ? (req === 'silver'
-                      ? ((strings.village.districtsCapital as unknown as { lockedSilver: (s: string) => string }).lockedSilver(spotName))
-                      : ((strings.village.districtsCapital as unknown as { locked: (s: string) => string }).locked(spotName)))
+                  ? (req === 'silver' ? `${spotName} · kräver silvermedalj` : `${spotName} · kräver bronsmedalj`)
                   : (!open ? tt(lang, 'spot.closed') : fee > 0 ? tt(lang, 'spot.fee', { price: formatSek(fee) }) : tt(lang, 'spot.feeTorget', { price: formatSek(FOODTRUCK.pitchFeeWeeklySek) }))}
               </span>
               {/* ORDER 388 C — kvarterets kapital-rad: vad som växer här. */}

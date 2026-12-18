@@ -369,13 +369,41 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
           )}
 
           {tab === 'plats' && (
-            <div className="nx-prep-plats" style={{ width: '100%' }}>
+            <div className="nx-prep-plats" style={{ width: '100%', minWidth: '100%' }}>
               {/* ORDER 397 Del 6 + ORDER 398 Del 4 (Anders 2026-12-18) — samma
-                  platsväljare som morgonrutans. Full bredd så kapital-raderna
-                  (Här växer kassan..., Här sprids ryktet...) syns. */}
-              <div style={{ width: '100%' }}>
-                <TruckSpotPicker />
-              </div>
+                  platsväljare som morgonrutans. 2 kolumner, mörk text på
+                  ljus bakgrund så alla sex platser och kapital-raderna syns. */}
+              <style>{`
+                .nx-prep-plats .nxs-spot-grid {
+                  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                  width: 100% !important;
+                }
+                .nx-prep-plats .nxs-spot {
+                  text-align: left;
+                  padding: 12px 14px;
+                  min-height: 90px;
+                  display: grid;
+                  gap: 4px;
+                  color: #2c1e15;
+                  background: #ede1c8;
+                  border: 1px solid #c8b088;
+                }
+                .nx-prep-plats .nxs-spot[data-locked="true"] {
+                  color: #8a7a5f;
+                  background: #e3d4b3;
+                  border-style: dashed;
+                  opacity: 0.85;
+                }
+                .nx-prep-plats .nxs-spot[aria-checked="true"] {
+                  background: #efc75e;
+                  border-color: #d7a24c;
+                  color: #2c1e15;
+                }
+                .nx-prep-plats .nxs-spot .nx-small {
+                  color: inherit;
+                }
+              `}</style>
+              <TruckSpotPicker />
               {void pitchRows}
             </div>
           )}
