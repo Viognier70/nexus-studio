@@ -32,6 +32,7 @@
 import { districtSpec, playerDistrictOf, playerPremisesOf, playerQuality, qualityWeight, PLAYER_DISTRICT, type DistrictId } from './districts';
 import { effectiveMenuRows } from './menuRows';
 import { refitClosedToday } from './ladderStep';
+import { playerCampaignLiftForType } from './economy';
 import { BUSINESS_CLASSES, CONSEQUENCES, DISTRICTS, MARKET, PREMISES_MOVE, RUSH, VILLAGE, type Weekday } from './balance';
 import { calendarFor } from './calendar';
 import { hashKey, signedKey } from '../strategic/util/hash';
@@ -246,13 +247,14 @@ function qualityOf(state: SimulationState, v: VenueTonight, d: DistrictId): numb
 // Varje typs vikter över kvällens öppna krogar, med gästerna i kvarteret d.
 function weightsByType(state: SimulationState, venues: VenueTonight[], d: DistrictId = PLAYER_DISTRICT): Record<PoolType, number[]> {
   const out = {} as Record<PoolType, number[]>;
-  // ORDER 396 Del 5 — om studentkorv-raden är aktiv, boostas spelarens taste
-  // för student med rad:s studentTasteK. Priset ensamt räcker inte för att
-  // vinna studenter (båda under comfort 130).
+  // ORDER 396 Del 5 — studentkorv-rad: boostar spelarens taste.student.
   const rows = state.economy?.businessClass === 'foodtruck' ? effectiveMenuRows(state, 'vagnen') : [];
   const studentRow = rows.find((r) => r.id === 'vagnen-studentkorv') as { studentTasteK?: number } | undefined;
   const studentK = studentRow?.studentTasteK ?? 1;
   for (const t of POOL_TYPES) {
+    // ORDER 397 Del 2 — kampanjens lyft för typen t boostar spelarens vikt
+    // med (1 + lift). Kanalerna i CAMPAIGNS som når typen summeras.
+    const campaignBoost = 1 + playerCampaignLiftForType(state, t);
     out[t] = venues.map((v) => {
       if (!v.open) return 0;
       const effectiveBill = (v.kind === 'player') ? playerBillSekForType(state, t) : v.billSek;
@@ -260,7 +262,8 @@ function weightsByType(state: SimulationState, venues: VenueTonight[], d: Distri
       if (v.kind === 'player' && t === 'student' && studentK !== 1) {
         taste = { ...taste, student: taste.student * studentK };
       }
-      return venueWeight(t, taste, v.stars, effectiveBill, d, qualityOf(state, v, d));
+      const w = venueWeight(t, taste, v.stars, effectiveBill, d, qualityOf(state, v, d));
+      return v.kind === 'player' ? w * campaignBoost : w;
     });
   }
   return out;

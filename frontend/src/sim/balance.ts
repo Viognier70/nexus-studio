@@ -2753,15 +2753,18 @@ export const CAMPAIGNS = {
   // - scale: avtagande-skala (effekt = maxLyft × (1 − e^(−belopp/scale)))
   // - maxLyft: max andel extra gäster som kanalen kan dra
   channels: {
-    // Beslut 2026-12-17 (ORDER 393): maxLyft ×3, baslinje, kalibreras.
-    // Kostnaderna oförändrade.
-    // Beslut 2026-12-18 (ORDER 395), baslinje, kalibreras.
-    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.25, deliveryDaysAfter: 0 },
-    // Beslut 2026-12-18 (ORDER 395), baslinje, kalibreras.
-    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.55, deliveryDaysAfter: 0 },
-    imageFeed: { targets: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.36, deliveryDaysAfter: 0 },
-    dagbladet: { targets: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.54, deliveryDaysAfter: 1 }
-  }
+    // Beslut 2026-12-18 (ORDER 397), baslinje, kalibreras — reaches: vilka
+    // gästtyper kanalen når. Lyftet multipliceras på spelarens vikt för de
+    // typerna i bestVenueForGuestType, inte på byns marknad.
+    posters: { targets: ['student', 'middle', 'high'] as const, reaches: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.25, deliveryDaysAfter: 0 },
+    shortVideo: { targets: ['student'] as const, reaches: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.55, deliveryDaysAfter: 0 },
+    imageFeed: { targets: ['middle'] as const, reaches: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.36, deliveryDaysAfter: 0 },
+    dagbladet: { targets: ['high'] as const, reaches: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.54, deliveryDaysAfter: 1 }
+  },
+  // Beslut 2026-12-18 (ORDER 397), baslinje, kalibreras — en liten del av
+  // kampanjens lyft (20 %) höjer fortfarande byns totala efterfrågan. Resten
+  // (80 %) flyttar spelarens vikt i bestVenueForGuestType.
+  marketShareOfLift: 0.2
 } as const;
 
 // ORDER 391A (Anders 2026-12-16) — spelarens satsningar (aktiviteter).

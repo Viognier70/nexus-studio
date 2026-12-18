@@ -448,13 +448,15 @@ export function torgetWalkInsTonight(state: Pick<SimulationState, 'economy' | 'd
 // ORDER 391B (Anders 2026-12-17) — marknadsföringens effekt på arrivals.
 // För varje kanal: lyft = maxLyft × (1 − e^(−belopp/scale)), summerat över
 // de dagar som fortfarande är inom verkansKvallar (inklusive i dag).
+// ORDER 397 Del 2 (Anders 2026-12-18) — bara `marketShareOfLift` (20 %)
+// höjer byns efterfrågan. Resten (80 %) flyttar spelarens vikt per
+// gästtyp (bestVenueForGuestType via `playerCampaignLiftForType`).
 export function campaignLift(state: SimulationState): number {
   const today = state.day.dayNumber;
   const roll = state.economy.campaignRoll ?? [];
   let totalLift = 0;
   for (const channel of ['posters', 'shortVideo', 'imageFeed', 'dagbladet'] as const) {
     const spec = CAMPAIGNS.channels[channel];
-    // Dagar som fortfarande verkar (inklusive idag; dagbladet har deliveryDaysAfter 1).
     const sinceStart = -spec.deliveryDaysAfter;
     const windowEnd = spec.verkansKvallar - 1 + spec.deliveryDaysAfter;
     const relevantSpend = roll
@@ -468,7 +470,34 @@ export function campaignLift(state: SimulationState): number {
       totalLift += spec.maxLyft * (1 - Math.exp(-relevantSpend / spec.scale));
     }
   }
-  return totalLift;
+  return totalLift * CAMPAIGNS.marketShareOfLift;
+}
+
+// ORDER 397 Del 2 — spelarens vikt-boost per gästtyp. Summerar lyft från
+// kanaler där `reaches` innehåller typen. Används av weightsByType för att
+// multiplicera spelarens vikt med (1 + boost) för de typerna.
+export function playerCampaignLiftForType(state: SimulationState, type: 'student' | 'middle' | 'high'): number {
+  const today = state.day.dayNumber;
+  const roll = state.economy.campaignRoll ?? [];
+  let boost = 0;
+  for (const channel of ['posters', 'shortVideo', 'imageFeed', 'dagbladet'] as const) {
+    const spec = CAMPAIGNS.channels[channel];
+    const reaches = (spec as { reaches?: readonly string[] }).reaches ?? spec.targets;
+    if (!reaches.includes(type)) continue;
+    const sinceStart = -spec.deliveryDaysAfter;
+    const windowEnd = spec.verkansKvallar - 1 + spec.deliveryDaysAfter;
+    const relevantSpend = roll
+      .filter((r) => r.channel === channel)
+      .filter((r) => {
+        const age = today - r.dayNumber;
+        return age >= sinceStart && age <= windowEnd;
+      })
+      .reduce((a, r) => a + r.amountSek, 0);
+    if (relevantSpend > 0) {
+      boost += spec.maxLyft * (1 - Math.exp(-relevantSpend / spec.scale));
+    }
+  }
+  return boost * (1 - CAMPAIGNS.marketShareOfLift);
 }
 
 export function dailyGuestCap(state: SimulationState): number {
