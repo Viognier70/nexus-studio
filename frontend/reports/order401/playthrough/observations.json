@@ -1,0 +1,118 @@
+[
+  {
+    "device": "dator-1280x720",
+    "step": "01-startskarm",
+    "error": "shot-TO"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "01-startskarm",
+    "label": "Nexus startskärm (nuvarande NameEntryOverlay)",
+    "file": "reports/order401/playthrough/dator-1280x720-01-startskarm.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "02-nyttspel-registrering",
+    "label": "Registreringssida (platshållare)",
+    "file": "reports/order401/playthrough/dator-1280x720-02-nyttspel-registrering.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "03-foodtruck-prep",
+    "label": "ForberedKvallen efter K-fixen",
+    "file": "reports/order401/playthrough/dator-1280x720-03-foodtruck-prep.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-hjul-vila",
+    "label": "Hjulet i vila (D18 bild 11)",
+    "file": "reports/order401/playthrough/dator-1280x720-04-hjul-vila.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "05-hjul-snurrar",
+    "label": "Hjulet snurrar (D18 bild 12)",
+    "file": "reports/order401/playthrough/dator-1280x720-05-hjul-snurrar.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "06-hjul-resultat",
+    "label": "Hjulet resultat (D18 bild 13)",
+    "file": "reports/order401/playthrough/dator-1280x720-06-hjul-resultat.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "07-tillbaka-prep",
+    "label": "Tillbaka till prep efter kök valt",
+    "file": "reports/order401/playthrough/dator-1280x720-07-tillbaka-prep.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "08-bankLastOffer",
+    "snapshot": {
+      "visitDay": 1,
+      "loanSek": 5000,
+      "medalCount": 0,
+      "reportsCount": 0,
+      "reportedPavilions": []
+    }
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-startskarm",
+    "error": "shot-TO"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-startskarm",
+    "label": "Nexus startskärm (nuvarande NameEntryOverlay)",
+    "file": "reports/order401/playthrough/telefon-390x844-01-startskarm.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "02-nyttspel-registrering",
+    "label": "Registreringssida (platshållare)",
+    "file": "reports/order401/playthrough/telefon-390x844-02-nyttspel-registrering.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "03-foodtruck-prep",
+    "label": "ForberedKvallen efter K-fixen",
+    "file": "reports/order401/playthrough/telefon-390x844-03-foodtruck-prep.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-hjul-vila",
+    "label": "Hjulet i vila (D18 bild 11)",
+    "file": "reports/order401/playthrough/telefon-390x844-04-hjul-vila.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "05-hjul-snurrar",
+    "label": "Hjulet snurrar (D18 bild 12)",
+    "file": "reports/order401/playthrough/telefon-390x844-05-hjul-snurrar.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "06-hjul-resultat",
+    "label": "Hjulet resultat (D18 bild 13)",
+    "file": "reports/order401/playthrough/telefon-390x844-06-hjul-resultat.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "07-tillbaka-prep",
+    "label": "Tillbaka till prep efter kök valt",
+    "file": "reports/order401/playthrough/telefon-390x844-07-tillbaka-prep.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "08-bankLastOffer",
+    "snapshot": {
+      "visitDay": 1,
+      "loanSek": 5000,
+      "medalCount": 0,
+      "reportsCount": 0,
+      "reportedPavilions": []
+    }
+  }
+]

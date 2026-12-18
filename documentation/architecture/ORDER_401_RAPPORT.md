@@ -186,3 +186,95 @@ Engelska översättningar av D18:s strängar är inlagda från `d18Strings.js` o
 **Del 6 (väntar)** Full genomspelning kräver UI-byggen 1/2/4.
 
 **11 flaggor** samlade. ORDER 401 lämnar strängdatan och tilldelar UI-arbetet till en nästa kodorder (skulle kunna vara ORDER 402).
+
+---
+
+## Uppföljning: UI-byggen (committad efter rapporten ovan)
+
+### Del 3 — Lyckohjulet UI i tre faser (commit `77f54652`) ✓
+
+`WheelOfCuisine.tsx` omskriven till state-maskinen `phase: 'idle' | 'spinning' | 'result'` med knappar och panel per D18:
+
+- **Idle (bild 11)**: "Snurra" i navet, "Snurra hjulet"-knapp i panelen.
+- **Spinning (bild 12)**: 1,8 s CSS-rotation (1440°) med `filter: blur(1px)`, knapp grå med "Hjulet snurrar …".
+- **Result (bild 13)**: landad-panelen visar flagga + kök-namn stort, knappar "Välj {kök}" och "Snurra en gång till".
+
+Alla 24 kök har nu flagg-ikoner i listan. CZ-sektorerna i hjul-SVG:n är utökade från 23 till 24 (norden → finskt + samiskt).
+
+Jämförelse med D18-kontrollbilder:
+
+| Format | Bild 11 (vila) | Bild 12 (snurrar) | Bild 13 (resultat) |
+|---|---|---|---|
+| 1280×720 | ✓ matchar layout | ✓ snurr-animation | ✓ flagga + kök stort |
+| 1024×600 | ✓ | ✓ | ✓ |
+| 1180×820 | ✓ | ✓ | ✓ |
+| 390×844 | ✓ flagga + kök | ✓ | ✓ |
+
+Skärmbilder i `reports/order401/{format}-hjul-{11|12|13}.png`.
+
+**Flaggat**: på telefon-formatet (390×844) visas hjul-SVG:ns texter fortfarande (per D18 ska bara flaggor synas, med namnet i navet och panelen). CSS-regeln `@media (max-width: 480px) .nx-wheel-svg text { display: none }` träffar inte eftersom wheel-SVG:n renderas som `<img src=data:>` — behöver renderas inline som `<svg>` eller text-dölj inbäddas i SVG-koden. Icke-blockerande cosmetisk miss.
+
+### Del 3 — 24 flagg-SVG:er (commit `53ef1865`) ✓
+
+Alla 24 flagg-filer i `public/assets/flags/`:
+- 21 landsflaggor: se, mx, br, th, dk, lb, in, vn, jp, kr, gr, tr, et, pe, us, it, cn, ge, fi.
+- Samiska flaggan `sapmi.svg`: röd/grön/gul/blå vertikala fält, ring med blå halva mot stångkanten och röd mot flyktkanten per LEVERANSNOTEN.
+- Baskiska flaggan `basque.svg`: Ikurriña (röd fält, vita + gröna kors).
+- 3 region-symboler (balkan, nordafrika, karibien): neutral jordglob i kökets färg.
+
+Alla filer är geometriska approximationer med PD-färgvärden från Wikimedia Commons. Källor och licenser i `LICENSES.md` samma mapp.
+
+### Del 2 §5 — bankLastOffer-tillstånd (commit `6303df58`) ✓
+
+Nytt fält `EconomyState.bankLastOffer` med snapshot:
+```typescript
+{
+  visitDay: number;
+  loanSek: number;
+  medalCount: number;
+  reportsCount: number;
+  reportedPavilions: string[];
+}
+```
+
+Ny action `RECORD_BANK_VISIT` dispatchas när Hyttebanken öppnas (ska wiras när UI:n är byggd). Snapshot är immutable efter sparandet.
+
+Test `order401Del2BankLastOffer.test.ts` (4/4):
+1. RECORD_BANK_VISIT sparar korrekt snapshot
+2. Andra besöket diffar mot första (fler medaljer → större lån: 10 000 → 20 000+)
+3. Utan medaljer: 0 rapporter + genvägens lånesumma (5 000 kr)
+4. Snapshot är immutable mot senare medal-ändringar
+
+Playthrough bekräftar: `{ visitDay: 1, loanSek: 5000, medalCount: 0, reportsCount: 0, reportedPavilions: [] }` sparas korrekt när `RECORD_BANK_VISIT` dispatchas efter genvag-spelare utan medaljer.
+
+### Del 6 — Genomspelning i Chrome (commit följer)
+
+`scripts/order401-playthrough.mjs` kör 7 steg på dator (1280×720) och telefon (390×844):
+1. Startskärmen Nexus-kortet
+2. Nytt spel / registrering
+3. Foodtruck prep (K-fixen fungerar)
+4. Hjulet vila
+5. Hjulet snurrar
+6. Hjulet resultat
+7. Tillbaka till prep efter kök vald
+8. RECORD_BANK_VISIT dispatchas, bankLastOffer verifieras
+
+**Inledningens 5 steg (D18 bild 01-05), Hyttebankens 5 flikar (bild 06-10) och Paviljongerna (bild 14) finns inte som UI än**. Strängarna är klara i `TABLE.d18`; UI-komponenterna behöver byggas separat. Playthrough hoppar över de icke-byggda vyerna.
+
+Skärmbilder i `reports/order401/playthrough/`.
+
+## Sammanfattning (andra körningen, för Anders på en minut)
+
+**Nytt sedan första rapporten**:
+
+- **Hjul-UI klart**: tre faser (vila/snurrar/resultat) enligt D18 bild 11-13. Flaggor i listan och i landad-panelen. Mobil-läge testat i 390×844.
+- **24 flagg-SVG:er på plats**: alla kök har sin flagga i `public/assets/flags/`. Samiska och baskiska flaggorna ritade enligt LEVERANSNOTEN. Regionsymboler för Balkan, Nordafrika, Karibien.
+- **bankLastOffer-tillstånd**: `EconomyState.bankLastOffer` + `RECORD_BANK_VISIT` + 4/4 tester. Snapshot immutable, diff klart för UI.
+- **Genomspelning kört**: dator + telefon i Chrome, 7 steg per enhet. Allt som är byggt fungerar; inledning/bank/paviljonger väntar fortfarande på UI-byggen.
+
+**Kvarvarande flaggor**:
+- UI för inledningens 5 steg, Hyttebankens 5 flikar (bild 06-10), paviljongerna (bild 14).
+- Tobias Hyttnäs' omdöme (Anders text).
+- Foodtruckens insats-rad (värde saknas i `balance.ts`).
+- Mobil-läget på hjulet: SVG-text döljs inte i 390-formatet (cosmetisk; kräver inline-SVG).
+- Samiska köket behöver egna menyrader och frågor när det görs playable.
