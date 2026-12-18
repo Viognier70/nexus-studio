@@ -1,0 +1,151 @@
+{
+  "asOf": "2026-12-18T11:02:02.690Z",
+  "note": "ORDER 398 Del 1 + 2 — sex spelartyper, rättade buggar, per-vecka-missing.",
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519
+  ],
+  "daysPerSeed": 42,
+  "maxLoanShareOfPrice": 0.5,
+  "perStrategy": {
+    "kunnig": {
+      "reached": 12,
+      "total": 20,
+      "meanWeekVinbar": 2.4,
+      "avgResultSek": 3027,
+      "avgReputationV6": 0.32,
+      "avgEcoV6": 1,
+      "spots": {
+        "torget": 720,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "reputation",
+      "missingSummary": {
+        "reputation": 17
+      }
+    },
+    "alltidMax": {
+      "reached": 7,
+      "total": 20,
+      "meanWeekVinbar": 2.3,
+      "avgResultSek": 3414,
+      "avgReputationV6": 0.25,
+      "avgEcoV6": 0.8,
+      "spots": {
+        "torget": 720,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "reputation",
+      "missingSummary": {
+        "reputation": 20
+      }
+    },
+    "alltidKortDatum": {
+      "reached": 8,
+      "total": 20,
+      "meanWeekVinbar": 2.5,
+      "avgResultSek": 3264,
+      "avgReputationV6": 0.33,
+      "avgEcoV6": 0.96,
+      "spots": {
+        "torget": 720,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "reputation",
+      "missingSummary": {
+        "reputation": 18
+      }
+    },
+    "genvagUtanProv": {
+      "reached": 0,
+      "total": 20,
+      "meanWeekVinbar": null,
+      "avgResultSek": 1597,
+      "avgReputationV6": 0.41,
+      "avgEcoV6": 1,
+      "spots": {
+        "torget": 0,
+        "prastgatan": 0,
+        "magasinsgatan": 720,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "medals",
+      "missingSummary": {
+        "reputation": 12,
+        "medals": 20
+      }
+    },
+    "genvagMedProv": {
+      "reached": 19,
+      "total": 20,
+      "meanWeekVinbar": 2.6,
+      "avgResultSek": 2444,
+      "avgReputationV6": 0.38,
+      "avgEcoV6": 1,
+      "spots": {
+        "torget": 0,
+        "prastgatan": 0,
+        "magasinsgatan": 720,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "reputation",
+      "missingSummary": {
+        "reputation": 16
+      }
+    },
+    "ignorerande": {
+      "reached": 0,
+      "total": 20,
+      "meanWeekVinbar": null,
+      "avgResultSek": 2225,
+      "avgReputationV6": 0.24,
+      "avgEcoV6": 0,
+      "spots": {
+        "torget": 720,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      },
+      "topMissing": "reputation",
+      "missingSummary": {
+        "reputation": 20
+      }
+    }
+  }
+}

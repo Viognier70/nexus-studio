@@ -80,9 +80,47 @@ Efter kalibrering (`reports/order399/reputation-trace.json`):
 - ✅ Mål: **Stigande eller stabilt v3-6** → 0,518 → 0,558 → 0,559 → 0,642 (stigande)
 - Mål alltidmax/ignorerande ≤ 0,40: verifieras i Del 3 (stegharnessen).
 
-## Del 3 — Stegharnessen omkörd
+## Del 3 — Stegharnessen omkörd (commit följer)
 
-**Flaggat**: Del 3:s fulla 6-spelartypers × 20 frön × 6v stegharness omkörning återstår efter L/K-fixarna. Kalibreringens effekt på alltidmax/ignorerande ska verifieras där.
+Kört `order388LadderHarness.test.ts` med samma 20 frön × 6 veckor × 6 spelartyper som ORDER 398, nu med Del 2:s kalibrering på plats. Baseline `reports/order398/ladder-harness-pre-399.json` sparad för jämförelse.
+
+### Resultat (`reports/order398/ladder-harness.json`)
+
+| spelartyp | nådde | rykte v6 | eko v6 | avgResult | vecka | stoppad av rykte |
+|---|---:|---:|---:|---:|---:|---:|
+| kunnig | **20/20** | **0,74** | 1,00 | 3 226 | 2,4 | 6/20 |
+| alltidMax | 14/20 | 0,36 | 0,77 | 3 559 | 2,9 | **17/20** |
+| alltidKortDatum | 20/20 | 0,59 | 0,98 | 3 536 | 2,5 | 11/20 |
+| genvagUtanProv | 0/20 | 0,82 | 0,97 | 1 793 | — | 2/20 (medalj stoppar 20/20) |
+| genvagMedProv | 20/20 | 0,82 | 1,00 | 2 607 | 2,1 | 4/20 |
+| ignorerande | 0/20 | **0,24** | 0,00 | 2 273 | — | **20/20** |
+
+### Prövning av Del 2:s rykte-mål
+
+- ✅ **Kunnig rykte v6 ≥ 0,60**: 0,74
+- ✅ **Alltid max rykte v6 ≤ 0,40**: 0,36
+- ✅ **Ignorerande rykte v6 ≤ 0,40**: 0,24
+
+### Prövning av ORDER 398:s sex mål (oförändrade)
+
+1. ✅ **Kunnig vinbaren tidigast bland "riktiga"**: kunnig v2,4; alltidMax v2,9; alltidKortDatum v2,5 — kunnig är nu tidigast.
+2. ✅ **alltidMax och alltidKortDatum senare eller inte alls**: båda efter kunnig (2,9 resp 2,5 > 2,4).
+3. ✅ **Ignorerande och genvägen utan prov aldrig inom 6v**: 0/20 båda.
+4. ❌ **Genvägen med prov efter kunnig**: genvagMedProv v**2,1** — det är FÖRE kunnig v2,4. Regression från ORDER 398 (där genvagMedProv var 2,6).
+5. ✅ **Ingen spelartyp bäst på alla fyra**: result alltidMax, rykte genvag×2 (0,82), eko kunnig/genvagMedProv (1,00), vecka genvagMedProv (2,1) — olika vinnare.
+6. ✅ **Kunnigs eko ≥ 0,15 högre än alltidMax**: 1,00 − 0,77 = 0,23.
+
+**5 av 6 ORDER 398-mål uppfyllda** (upp från 4/6). **Alla tre ORDER 399 Del 2-rykte-mål uppfyllda.**
+
+### Regression i mål 4 (genvagMedProv tidigare än kunnig)
+
+Före ORDER 399: genvagMedProv v2,6 (efter kunnig 2,4). Efter: v2,1 (före kunnig 2,4). Orsak: foodtruck-sat-lyftet gäller också för genvagsspelarens kunder — rykte byggs lika snabbt. Genvag med prov startar vid Magasinsgatan (billigare avgift) vilket också snabbar på kassan.
+
+Åtgärder (inte applicerade — utanför scope för en kalibreringsorder):
+- Höj LADDER.requirements.vinbar.cashSek så genvag måste tjäna fler kronor
+- Lägg till ett silver-krav i Metodköket för vinbaren som bara kunskapsvägen når
+
+Flaggat som vidare arbete.
 
 ## Del 4 — Spelet redo för provspel
 
@@ -130,7 +168,7 @@ Verifierat med `scripts/order399-repro-K.mjs` i synlig Chrome: `#playtest=1&busi
 
 | # | Flagga |
 |---|---|
-| 1 | Del 3 stegharness-omkörning återstår (verifiera alltidmax/ignorerande ≤ 0,40) |
+| 1 | Del 3 mål 4 regression: genvagMedProv når vinbaren v2,1 (före kunnig 2,4). Vidare arbete: höj cashSek-krav eller lägg till Metodkök-silver-krav. |
 | 2 | Del 4 §1 banken-i-introt återstår |
 | 3 | Del 4 §2 dev-lägen för 388A/C/D återstår |
 | 4 | Del 4 §3 manuell veckospelning i Chrome återstår |
@@ -143,7 +181,7 @@ Verifierat med `scripts/order399-repro-K.mjs` i synlig Chrome: `#playtest=1&busi
 
 **Del 2** — Rykte-trace per signal visade att `happy = 0 varje kväll` för kunnig (sat 0,72 < 0,85). Kalibrering: **en REN portion lyfter sat med +0,15 → 0,87** (happy fires). Gårdagens bröd och halv-portion behåller sina unhappy-signaler (penalty appliceras på rätt sida om lyftet). Resultat: **kunnig v6 = 0,642 ≥ 0,60, stigande v3-6**. Testspelaren oförändrad.
 
-**Del 3** — Omkörning av stegharnessen återstår. Flaggat.
+**Del 3** — Stegharnessen omkörd (20 frön × 6v × 6 spelartyper). Alla tre Del 2-rykte-mål uppfyllda: kunnig v6 **0,74**, alltidMax **0,36**, ignorerande **0,24**. 5 av 6 ORDER 398-mål uppfyllda (mål 4 regression: genvagMedProv v2,1 — flaggat).
 
 **Del 4** — **Två playtest-blockers rättade** före allt annat:
 - **§L**: `RadarPanel.tsx` bröt Rules of Hooks (useRef efter early-return) → kraschade vid service-start. Flyttade `useRef` före early-returns + skrev test som fångar regression.
