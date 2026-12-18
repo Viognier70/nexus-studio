@@ -9,7 +9,9 @@ import { formatSek } from '../ui/CashCounter';
 import {
   districtTonight, playerTruckSpotOf, truckSpotFeeSek, truckSpotOpen, TRUCK_SPOT_IDS, TRUCK_SPOTS, type TruckSpotId
 } from '../../sim/districts';
-import { FOODTRUCK } from '../../sim/balance';
+import { DISTRICTS, FOODTRUCK } from '../../sim/balance';
+import { truckSpotUnlocked } from './progressionRules';
+import { strings } from '../../content/strings';
 
 /** Det som står under valet: vem som finns i kvarteret och vad som gäller i kväll. Läses av testet. */
 export function spotTonightKeys(spot: TruckSpotId, dayNumber: number): StringKey[] {
@@ -41,21 +43,41 @@ export function TruckSpotPicker() {
           const open = truckSpotOpen(id, day);
           const fee = truckSpotFeeSek(id);
           const on = id === current;
+          // ORDER 388 B §6 (ORDER 396 Del 4) — låsta platser visas som
+          // siluett med kravet. Platserna döljs aldrig.
+          const unlocked = truckSpotUnlocked(sim, id);
+          const req = (DISTRICTS.truckSpotRequires as Record<string, 'bronze' | 'silver' | null>)[id];
+          const spotName = tt(lang, `spot.name.${id}` as StringKey);
+          const dc = strings.village.districtsCapital as Record<string, unknown>;
+          const capRow = (dc as { [k: string]: { sv?: string; en?: string } })[id];
+          const capText = capRow && typeof capRow === 'object' && 'sv' in capRow ? (capRow as unknown as string) : '';
           return (
             <button
               key={id}
               type="button"
               role="radio"
               aria-checked={on}
-              disabled={!open || !canChoose}
+              disabled={!open || !canChoose || !unlocked}
               data-testid={`truck-spot-${id}`}
+              data-locked={!unlocked}
               className="nxs-spot"
-              onClick={() => dispatch({ type: 'SET_TRUCK_SPOT', spot: id })}
+              onClick={() => unlocked && dispatch({ type: 'SET_TRUCK_SPOT', spot: id })}
+              style={!unlocked ? { opacity: 0.55, borderStyle: 'dashed' } : undefined}
             >
-              <span className="nxs-spot-name">{tt(lang, `spot.name.${id}` as StringKey)}</span>
+              <span className="nxs-spot-name">{spotName}</span>
               <span className="nx-small">
-                {!open ? tt(lang, 'spot.closed') : fee > 0 ? tt(lang, 'spot.fee', { price: formatSek(fee) }) : tt(lang, 'spot.feeTorget', { price: formatSek(FOODTRUCK.pitchFeeWeeklySek) })}
+                {!unlocked
+                  ? (req === 'silver'
+                      ? ((strings.village.districtsCapital as unknown as { lockedSilver: (s: string) => string }).lockedSilver(spotName))
+                      : ((strings.village.districtsCapital as unknown as { locked: (s: string) => string }).locked(spotName)))
+                  : (!open ? tt(lang, 'spot.closed') : fee > 0 ? tt(lang, 'spot.fee', { price: formatSek(fee) }) : tt(lang, 'spot.feeTorget', { price: formatSek(FOODTRUCK.pitchFeeWeeklySek) }))}
               </span>
+              {/* ORDER 388 C — kvarterets kapital-rad: vad som växer här. */}
+              {capText && (
+                <span className="nx-small" data-testid={`truck-spot-${id}-capital`} style={{ fontSize: '0.75em', opacity: 0.75, fontStyle: 'italic' }}>
+                  {capText}
+                </span>
+              )}
             </button>
           );
         })}

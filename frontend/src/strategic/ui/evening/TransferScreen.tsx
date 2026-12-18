@@ -209,6 +209,36 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
               <span />
             </div>
           )}
+          {/* ORDER 388 C + ORDER 396 Del 4 — platsens bidrag som en rad under
+              Hållbarheten. Fakta om vad som växte den kvällen på platsen. */}
+          {sim.economy.businessClass === 'foodtruck' && sim.economy.truckSpot && (() => {
+            const spot = sim.economy.truckSpot;
+            const switched = sim.day.switchedToPlayer ?? 0;
+            const switchedAway = sim.day.switchedFromPlayer ?? 0;
+            const satisfaction = (sim.day.seatedTonight ?? 0) > 0 ? (sim.day.contentTonight ?? 0) / (sim.day.seatedTonight ?? 1) : 0;
+            let effect = '';
+            if (spot === 'prastgatan') effect = lang === 'sv' ? `ryktet spreds (×1,5)` : `word spread (×1.5)`;
+            else if (spot === 'magasinsgatan') effect = lang === 'sv' ? `stamgäster står kvar` : `regulars stay`;
+            else if (spot === 'campus' && satisfaction >= 0.7) effect = lang === 'sv' ? `evidens i portfolion` : `evidence in portfolio`;
+            else if (spot === 'gastgivaregarden') effect = lang === 'sv' ? `recensioner väger tungt (×1,5)` : `reviews weigh heavily (×1.5)`;
+            else if (spot === 'sjon') effect = lang === 'sv' ? `fler gäster vid vattnet` : `more guests by the water`;
+            else effect = lang === 'sv' ? `flödet genom byn` : `the village flow`;
+            void switched; void switchedAway;
+            const spotLabels: Record<string, string> = {
+              torget: 'Torget', prastgatan: 'Prästgatan', magasinsgatan: 'Magasinsgatan',
+              campus: 'Campus', sjon: 'Sjön', gastgivaregarden: 'Gästgivaregården'
+            };
+            return (
+              <div className="nx-settle-row nx-settle-row-small" data-pop data-testid="transfer-district-capital" data-spot={spot}>
+                <span className="nx-settle-sign" />
+                <span>
+                  <strong>{spotLabels[spot] ?? spot}:</strong>{' '}
+                  <span className="nx-small">{effect}</span>
+                </span>
+                <span />
+              </div>
+            );
+          })()}
           <div className="nx-settle-result" data-pop data-tone={loss ? 'lost' : 'won'}>
             <span><strong className="nx-heading">{tt(lang, 'settle.result')}</strong><span className="nx-small">{tt(lang, 'settle.result.sub')}</span></span>
             <span className="nx-num nx-settle-result-sek" data-testid="transfer-result" data-value={tr.resultSek}>{signed(tr.resultSek)}</span>
