@@ -35,15 +35,37 @@ function passBronzeAndTakeTruck(seed: number): SimulationState {
 }
 
 describe('ORDER 360E §3 — foodtruckens kök', () => {
-  it('TRUCK_CUISINES.list innehåller 23 kök', () => {
-    expect(TRUCK_CUISINES.list).toHaveLength(23);
+  it('TRUCK_CUISINES.list innehåller 24 kök (ORDER 401 Del 3: finskt/samiskt delat)', () => {
+    expect(TRUCK_CUISINES.list).toHaveLength(24);
   });
 
-  it('i v1 är bara svensk-grill spelbar; de övriga 22 markeras som kommande', () => {
+  it('i v1 är bara svensk-grill spelbar; de övriga 23 markeras som kommande', () => {
     const playable = playableTruckCuisines();
     expect(playable).toEqual(['svensk-grill']);
     const notPlayable = TRUCK_CUISINES.list.filter((c) => !c.playable);
-    expect(notPlayable).toHaveLength(22);
+    expect(notPlayable).toHaveLength(23);
+  });
+
+  it('ORDER 401 Del 3 — finskt och samiskt är separata kök med egna flaggor', () => {
+    const finskt = TRUCK_CUISINES.list.find((c) => c.id === 'finskt');
+    const samiskt = TRUCK_CUISINES.list.find((c) => c.id === 'samiskt');
+    expect(finskt).toBeDefined();
+    expect(samiskt).toBeDefined();
+    expect(finskt!.flag).toBe('fi');
+    expect(samiskt!.flag).toBe('sapmi');
+    // Ingen gammal 'finskt-samiskt'-id kvar.
+    expect(TRUCK_CUISINES.list.find((c) => (c.id as string) === 'finskt-samiskt')).toBeUndefined();
+  });
+
+  it('ORDER 401 Del 3 — Pinchos har baskiska flaggan', () => {
+    const pinchos = TRUCK_CUISINES.list.find((c) => c.id === 'pinchos-tapas');
+    expect(pinchos?.flag).toBe('basque');
+  });
+
+  it('ORDER 401 Del 3 — Balkan, Nordafrika och Karibien behåller den neutrala regionsymbolen', () => {
+    expect(TRUCK_CUISINES.list.find((c) => c.id === 'balkan')?.flag).toBe('region-balkan');
+    expect(TRUCK_CUISINES.list.find((c) => c.id === 'nordafrikanskt')?.flag).toBe('region-nordafrika');
+    expect(TRUCK_CUISINES.list.find((c) => c.id === 'karibiskt')?.flag).toBe('region-karibien');
   });
 
   it('defaultCuisineId pekar på en spelbar id', () => {

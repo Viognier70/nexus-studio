@@ -1458,37 +1458,43 @@ export const FOODTRUCK = {
 } as const;
 
 // ORDER 360E §3 (Anders 2026-12-07) — foodtruckens kök avgörs av lyckohjulet vid namngivningen.
-// Datamodellen: 23 fält, men bara spelbara kök kan vinnas i v1 (svensk grill). Ett nytt kök
-// görs spelbart genom att lägga till en egen frågebank och meny (`playable: true`) — ingen kodändring.
+// Datamodellen: 24 fält (ORDER 401 Del 3: finskt-samiskt → finskt + samiskt), men bara
+// spelbara kök kan vinnas i v1 (svensk grill). Ett nytt kök görs spelbart genom att
+// lägga till en egen frågebank och meny (`playable: true`) — ingen kodändring.
 // Nycklarna används som `foodtruckCuisine` i SimulationState och i strängar.
 export const TRUCK_CUISINES = {
   section: 'Verksamhetsklasserna',
-  // 23 kök (ORDER 360E §3). I v1 är bara 'svensk-grill' spelbar; övriga visas som "kommer"
+  // 24 kök. I v1 är bara 'svensk-grill' spelbar; övriga visas som "kommer"
   // och lyckohjulet landar aldrig på dem. Namnen är utkast tills Anders godkänner.
+  // Flaggor finns i public/assets/flags/ — se LICENSES.md i mappen.
   list: [
-    { id: 'svensk-grill', name: { sv: 'svensk grill', en: 'Swedish grill' }, playable: true },
-    { id: 'balkan', name: { sv: 'Balkan', en: 'Balkan' }, playable: false },
-    { id: 'nordafrikanskt', name: { sv: 'nordafrikanskt', en: 'North African' }, playable: false },
-    { id: 'mexikanskt', name: { sv: 'mexikanskt', en: 'Mexican' }, playable: false },
-    { id: 'brasilianskt', name: { sv: 'brasilianskt', en: 'Brazilian' }, playable: false },
-    { id: 'thailandskt', name: { sv: 'thailändskt', en: 'Thai' }, playable: false },
-    { id: 'smorrebrod', name: { sv: 'dansk smørrebrød', en: 'Danish smørrebrød' }, playable: false },
-    { id: 'pinchos-tapas', name: { sv: 'pinchos och tapas', en: 'pinchos and tapas' }, playable: false },
-    { id: 'libanesiskt', name: { sv: 'libanesiskt', en: 'Lebanese' }, playable: false },
-    { id: 'indisk-gatumat', name: { sv: 'indisk gatumat', en: 'Indian street food' }, playable: false },
-    { id: 'vietnamesiskt', name: { sv: 'vietnamesiskt', en: 'Vietnamese' }, playable: false },
-    { id: 'japanskt', name: { sv: 'japanskt', en: 'Japanese' }, playable: false },
-    { id: 'koreanskt', name: { sv: 'koreanskt', en: 'Korean' }, playable: false },
-    { id: 'grekiskt', name: { sv: 'grekiskt', en: 'Greek' }, playable: false },
-    { id: 'turkiskt', name: { sv: 'turkiskt', en: 'Turkish' }, playable: false },
-    { id: 'etiopiskt', name: { sv: 'etiopiskt', en: 'Ethiopian' }, playable: false },
-    { id: 'peruanskt', name: { sv: 'peruanskt', en: 'Peruvian' }, playable: false },
-    { id: 'karibiskt', name: { sv: 'karibiskt', en: 'Caribbean' }, playable: false },
-    { id: 'italienskt', name: { sv: 'italienskt', en: 'Italian' }, playable: false },
-    { id: 'amerikansk-bbq', name: { sv: 'amerikansk barbecue', en: 'American barbecue' }, playable: false },
-    { id: 'kinesiska-dumplings', name: { sv: 'kinesiska dumplings', en: 'Chinese dumplings' }, playable: false },
-    { id: 'georgiskt', name: { sv: 'georgiskt', en: 'Georgian' }, playable: false },
-    { id: 'finskt-samiskt', name: { sv: 'finskt och samiskt', en: 'Finnish and Sámi' }, playable: false }
+    { id: 'svensk-grill', name: { sv: 'svensk grill', en: 'Swedish grill' }, playable: true, flag: 'se' },
+    { id: 'balkan', name: { sv: 'Balkan', en: 'Balkan' }, playable: false, flag: 'region-balkan' },
+    { id: 'nordafrikanskt', name: { sv: 'nordafrikanskt', en: 'North African' }, playable: false, flag: 'region-nordafrika' },
+    { id: 'mexikanskt', name: { sv: 'mexikanskt', en: 'Mexican' }, playable: false, flag: 'mx' },
+    { id: 'brasilianskt', name: { sv: 'brasilianskt', en: 'Brazilian' }, playable: false, flag: 'br' },
+    { id: 'thailandskt', name: { sv: 'thailändskt', en: 'Thai' }, playable: false, flag: 'th' },
+    { id: 'smorrebrod', name: { sv: 'dansk smørrebrød', en: 'Danish smørrebrød' }, playable: false, flag: 'dk' },
+    // ORDER 401 Del 3: Pinchos får baskisk flagga (beslut 2026-12-18 16:14).
+    { id: 'pinchos-tapas', name: { sv: 'pinchos och tapas', en: 'pinchos and tapas' }, playable: false, flag: 'basque' },
+    { id: 'libanesiskt', name: { sv: 'libanesiskt', en: 'Lebanese' }, playable: false, flag: 'lb' },
+    { id: 'indisk-gatumat', name: { sv: 'indisk gatumat', en: 'Indian street food' }, playable: false, flag: 'in' },
+    { id: 'vietnamesiskt', name: { sv: 'vietnamesiskt', en: 'Vietnamese' }, playable: false, flag: 'vn' },
+    { id: 'japanskt', name: { sv: 'japanskt', en: 'Japanese' }, playable: false, flag: 'jp' },
+    { id: 'koreanskt', name: { sv: 'koreanskt', en: 'Korean' }, playable: false, flag: 'kr' },
+    { id: 'grekiskt', name: { sv: 'grekiskt', en: 'Greek' }, playable: false, flag: 'gr' },
+    { id: 'turkiskt', name: { sv: 'turkiskt', en: 'Turkish' }, playable: false, flag: 'tr' },
+    { id: 'etiopiskt', name: { sv: 'etiopiskt', en: 'Ethiopian' }, playable: false, flag: 'et' },
+    { id: 'peruanskt', name: { sv: 'peruanskt', en: 'Peruvian' }, playable: false, flag: 'pe' },
+    { id: 'karibiskt', name: { sv: 'karibiskt', en: 'Caribbean' }, playable: false, flag: 'region-karibien' },
+    { id: 'italienskt', name: { sv: 'italienskt', en: 'Italian' }, playable: false, flag: 'it' },
+    { id: 'amerikansk-bbq', name: { sv: 'amerikansk barbecue', en: 'American barbecue' }, playable: false, flag: 'us' },
+    { id: 'kinesiska-dumplings', name: { sv: 'kinesiska dumplings', en: 'Chinese dumplings' }, playable: false, flag: 'cn' },
+    { id: 'georgiskt', name: { sv: 'georgiskt', en: 'Georgian' }, playable: false, flag: 'ge' },
+    // ORDER 401 Del 3 (beslut 2026-12-18 16:14): finskt-samiskt delas i två kök.
+    // Samiska köket får samiska flaggan, eget fält på hjulet — samma ställning som de andra.
+    { id: 'finskt', name: { sv: 'finskt', en: 'Finnish' }, playable: false, flag: 'fi' },
+    { id: 'samiskt', name: { sv: 'samiskt', en: 'Sámi' }, playable: false, flag: 'sapmi' }
   ] as const,
   // Default när hjulet landar — i v1 alltid svensk grill.
   defaultCuisineId: 'svensk-grill',

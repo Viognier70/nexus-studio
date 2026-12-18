@@ -49,7 +49,11 @@ const CZ_NAMES: Record<string, { sv: [string, string]; en: [string, string] }> =
   bbq: { sv: ['BBQ', 'Amerikansk barbecue'], en: ['BBQ', 'American barbecue'] },
   dumplings: { sv: ['Dumplings', 'Kinesiska dumplings'], en: ['Dumplings', 'Chinese dumplings'] },
   georgien: { sv: ['Georgien', 'Georgiskt'], en: ['Georgia', 'Georgian'] },
-  norden: { sv: ['Finskt/samiskt', 'Finskt och samiskt'], en: ['Finnish/Sámi', 'Finnish and Sámi'] }
+  // ORDER 401 Del 3 — finskt och samiskt delat (beslut 2026-12-18 16:14).
+  // Behåller den gamla 'norden'-nyckeln för bakåtkompatibilitet (hjul-SVG:n kan ha den).
+  norden: { sv: ['Finskt/samiskt', 'Finskt och samiskt'], en: ['Finnish/Sámi', 'Finnish and Sámi'] },
+  finskt: { sv: ['Finskt', 'Finskt'], en: ['Finnish', 'Finnish'] },
+  samiskt: { sv: ['Samiskt', 'Samiskt'], en: ['Sámi', 'Sámi'] }
 };
 
 function nameFor(id: string, lang: 'sv' | 'en'): [string, string] {
