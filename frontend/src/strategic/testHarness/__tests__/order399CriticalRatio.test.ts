@@ -120,9 +120,11 @@ function morningBuys(s: SimulationState, strategy: Strategy, kvoter?: Record<Ite
 }
 
 function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record<Item, number>): {
-  avgResult: number; pctSlut: number; pctFaKvar: number; avgWasteShare: number;
+  avgResult: number; pctSlut: number; pctLagretTogSlut: number; pctHannInte: number;
+  pctFaKvar: number; avgWasteShare: number;
   purchased: Record<Item, number>; wasted: Record<Item, number>;
   staleBreadServedPerDay: number;
+  avgWalkedCount: number; avgSoldOutGuests: number;
   repV6: number | null;
 } {
   let s = startInFoodtruck(seed, 1);
@@ -130,6 +132,8 @@ function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record
   let totalResult = 0, sluts = 0, faKvars = 0, wasteSum = 0, serviceDays = 0;
   let staleBreadSum = 0;
   let repV6: number | null = null;
+  // ORDER 400 — split pctSlut i "lagret tog slut" vs "vagnen hann inte".
+  let hannInteDays = 0, walkedSum = 0, soldOutGuestsSum = 0;
   const purchased: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
   const wasted: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
   for (let d = 0; d < days; d++) {
@@ -154,6 +158,13 @@ function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record
     totalResult += er?.resultSek ?? 0;
     wasteSum += er?.wasteShare ?? s.day.wasteShare ?? 0;
     staleBreadSum += s.day.staleBreadServed ?? 0;
+    // ORDER 400 — splitta Slut i "lagret tog slut" (soldOut) vs "vagnen hann
+    // inte fler gäster" (walkedCount > soldOutGuests = kö/klock-walkouts).
+    const dayWalked = s.day.walkedCount ?? 0;
+    const daySoldOutGuests = s.day.soldOutGuests ?? 0;
+    walkedSum += dayWalked;
+    soldOutGuestsSum += daySoldOutGuests;
+    if (dayWalked > daySoldOutGuests) hannInteDays++;
     const leftAtClose = totalTruckPortions(s.day.truckInventory);
     if (s.day.truckSoldOutAt) sluts++;
     if (leftAtClose > 10) faKvars++;
@@ -171,10 +182,14 @@ function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record
   return {
     avgResult: Math.round(totalResult / Math.max(1, serviceDays)),
     pctSlut: Math.round(100 * sluts / Math.max(1, serviceDays)),
+    pctLagretTogSlut: Math.round(100 * sluts / Math.max(1, serviceDays)),
+    pctHannInte: Math.round(100 * hannInteDays / Math.max(1, serviceDays)),
     pctFaKvar: Math.round(100 * faKvars / Math.max(1, serviceDays)),
     avgWasteShare: Math.round(1000 * wasteSum / Math.max(1, serviceDays)) / 1000,
     purchased, wasted,
     staleBreadServedPerDay: Math.round(10 * staleBreadSum / Math.max(1, serviceDays)) / 10,
+    avgWalkedCount: Math.round(10 * walkedSum / Math.max(1, serviceDays)) / 10,
+    avgSoldOutGuests: Math.round(10 * soldOutGuestsSum / Math.max(1, serviceDays)) / 10,
     repV6: repV6 !== null ? Math.round(1000 * repV6) / 1000 : s.reputation
   };
 }
@@ -232,17 +247,25 @@ describe('ORDER 399 Del 1 — kritisk kvot per vara', () => {
       before: {
         avgResult: mean(before.map((b) => b.avgResult)),
         pctSlut: mean(before.map((b) => b.pctSlut)),
+        pctLagretTogSlut: mean(before.map((b) => b.pctLagretTogSlut)),
+        pctHannInte: mean(before.map((b) => b.pctHannInte)),
         pctFaKvar: mean(before.map((b) => b.pctFaKvar)),
         avgWasteShare: meanDec(before.map((b) => b.avgWasteShare)),
         staleBreadPerDay: meanDec(before.map((b) => b.staleBreadServedPerDay)),
+        avgWalkedCount: meanDec(before.map((b) => b.avgWalkedCount)),
+        avgSoldOutGuests: meanDec(before.map((b) => b.avgSoldOutGuests)),
         repV6: meanDec(before.map((b) => b.repV6 ?? 0))
       },
       after: {
         avgResult: mean(after.map((a) => a.avgResult)),
         pctSlut: mean(after.map((a) => a.pctSlut)),
+        pctLagretTogSlut: mean(after.map((a) => a.pctLagretTogSlut)),
+        pctHannInte: mean(after.map((a) => a.pctHannInte)),
         pctFaKvar: mean(after.map((a) => a.pctFaKvar)),
         avgWasteShare: meanDec(after.map((a) => a.avgWasteShare)),
         staleBreadPerDay: meanDec(after.map((a) => a.staleBreadServedPerDay)),
+        avgWalkedCount: meanDec(after.map((a) => a.avgWalkedCount)),
+        avgSoldOutGuests: meanDec(after.map((a) => a.avgSoldOutGuests)),
         repV6: meanDec(after.map((a) => a.repV6 ?? 0))
       }
     };

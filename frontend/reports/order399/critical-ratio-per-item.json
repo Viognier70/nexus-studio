@@ -14,17 +14,25 @@
   "before": {
     "avgResult": 3290,
     "pctSlut": 40,
+    "pctLagretTogSlut": 40,
+    "pctHannInte": 0,
     "pctFaKvar": 27,
     "avgWasteShare": 0.003,
     "staleBreadPerDay": 6.49,
+    "avgWalkedCount": 3.68,
+    "avgSoldOutGuests": 3.68,
     "repV6": 0.603
   },
   "after": {
     "avgResult": 3197,
     "pctSlut": 47,
+    "pctLagretTogSlut": 47,
+    "pctHannInte": 0,
     "pctFaKvar": 21,
     "avgWasteShare": 0.002,
     "staleBreadPerDay": 5.975,
+    "avgWalkedCount": 4.19,
+    "avgSoldOutGuests": 4.19,
     "repV6": 0.593
   }
 }

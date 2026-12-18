@@ -85,6 +85,13 @@ interface EveningMetric {
   farKvar: boolean;  // > 10 portioner kvar vid stängning
   kitchenPercent: number;
   wasteShare: number;  // ORDER 392 del 1 — svinnandel per kväll
+  // ORDER 400 (Anders 2026-12-18) — splitting Slut i "lagret tog slut"
+  // (soldOut) vs "vagnen hann inte fler gäster" (kön/klock-walkouts utan att
+  // lagret gick tomt). walkedCount och soldOutGuests läses från state;
+  // skillnaden = icke-sold-out-walkouts.
+  walkedCount: number;
+  soldOutGuests: number;
+  hannInte: boolean;  // walkedCount > soldOutGuests (vagnen hann inte alla)
 }
 
 // Kunnig-prognosen, enligt k5 §3: samma veckodag (seated + walked), ×väder-K,
@@ -221,6 +228,12 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
   const ecologicalEnd = s.capitals.values.ecological;
   const soldOut = !!s.day.truckSoldOutAt;
   const farKvar = leftAtClose > 10;
+  // ORDER 400 — "lagret tog slut" vs "vagnen hann inte fler gäster".
+  // walkedCount: alla gäster som gick utan mat. soldOutGuests: delmängden
+  // som gick pga tomt lager. Skillnaden = gäster som gick pga kön/klock.
+  const walkedCount = s.day.walkedCount ?? 0;
+  const soldOutGuests = s.day.soldOutGuests ?? 0;
+  const hannInte = walkedCount > soldOutGuests;
 
   // Köksprocent per k5 beslut 3: (förbrukade varor + svinn + miljöavgift) / intäkt.
   const consumed = s.day.truckInventory?.servedCostSek ?? transfer?.variableSek ?? 0;
@@ -252,7 +265,10 @@ function runOneDay(state: SimulationState, strategy: Strategy, seed: number): { 
     soldOut,
     farKvar,
     kitchenPercent,
-    wasteShare
+    wasteShare,
+    walkedCount,
+    soldOutGuests,
+    hannInte
   };
 
   // Rolla fram till nästa morgon.
@@ -289,12 +305,16 @@ interface StratRow {
   strategy: Strategy;
   n: number;
   avgResultSek: number;
-  pctSlut: number;           // % Slut (sold out)
-  pctFaKvar: number;         // % Få kvar (> 10 portioner över)
-  avgWastedPortions: number; // svinn per kväll (portioner)
-  avgStaleBread: number;     // gårdagens bröd-portioner per kväll
-  avgKitchenPercent: number; // (consumed + waste + fee) / revenue, mål 0,35
-  avgWasteShare: number;     // ORDER 392 del 1 — kr slängt / kr förbrukat + slängt
+  pctSlut: number;              // % Slut (sold out) — bakåtkompatibelt
+  pctLagretTogSlut: number;     // ORDER 400 — tomt lager (soldOut)
+  pctHannInte: number;          // ORDER 400 — walkouts > sold-out-walkouts (kö/klock)
+  pctFaKvar: number;            // % Få kvar (> 10 portioner över)
+  avgWastedPortions: number;    // svinn per kväll (portioner)
+  avgStaleBread: number;        // gårdagens bröd-portioner per kväll
+  avgWalkedCount: number;       // ORDER 400 — gäster som gick utan mat per kväll
+  avgSoldOutGuests: number;     // ORDER 400 — av dem: pga tomt lager
+  avgKitchenPercent: number;    // (consumed + waste + fee) / revenue, mål 0,35
+  avgWasteShare: number;        // ORDER 392 del 1 — kr slängt / kr förbrukat + slängt
   avgEcologicalEnd: number;
   avgShortDateSold: number;
   avgShortDateWasted: number;
@@ -311,9 +331,13 @@ function summarize(metrics: EveningMetric[], strategy: Strategy): StratRow {
     n,
     avgResultSek: Math.round(metrics.reduce((a, m) => a + m.resultSek, 0) / Math.max(1, n)),
     pctSlut: pct(metrics.filter((m) => m.soldOut).length),
+    pctLagretTogSlut: pct(metrics.filter((m) => m.soldOut).length),
+    pctHannInte: pct(metrics.filter((m) => m.hannInte).length),
     pctFaKvar: pct(metrics.filter((m) => m.farKvar).length),
     avgWastedPortions: avg((m) => m.wastedPortions),
     avgStaleBread: avg((m) => m.staleBreadServed),
+    avgWalkedCount: avg((m) => m.walkedCount),
+    avgSoldOutGuests: avg((m) => m.soldOutGuests),
     avgKitchenPercent: Math.round((metrics.reduce((a, m) => a + m.kitchenPercent, 0) / Math.max(1, n)) * 1000) / 1000,
     avgWasteShare: Math.round((metrics.reduce((a, m) => a + m.wasteShare, 0) / Math.max(1, n)) * 1000) / 1000,
     avgEcologicalEnd: Math.round((metrics.reduce((a, m) => a + m.ecologicalEnd, 0) / Math.max(1, n)) * 1000) / 1000,

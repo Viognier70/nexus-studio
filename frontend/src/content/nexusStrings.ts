@@ -1069,12 +1069,24 @@ export const TABLE = {
       modeOpen: { sv: 'Öppet', en: 'Open' },
       modeSoon: { sv: 'Kommer', en: 'Coming' }
     },
+    // ORDER 400 Del 3 (Anders 2026-12-18) — vetaLine/goraLine/bedomaLine
+    // speglar nu beslutets beskrivningar (TABLE.treSattAttKunna). Konkreta
+    // vin-exempel flyttade tills Design levererar start-kortet (D18).
     forms: {
       heading: { sv: 'Vad spelet är', en: 'What the game is' },
       intro: { sv: 'Tre sätt att kunna, som en krögare behöver varje kväll:', en: 'Three ways of knowing that a restaurateur needs every evening:' },
-      vetaLine: { sv: 'Vilket vin passar, och varför.', en: 'Which wine fits, and why.' },
-      goraLine: { sv: 'Att öppna flaskan rätt när gästen tittar.', en: 'Opening the bottle properly while the guest watches.' },
-      bedomaLine: { sv: 'Vad du gör när gästen vill något annat.', en: 'What you do when the guest wants something else.' }
+      vetaLine: {
+        sv: 'Du förstår, kan förklara och resonera, även om du inte har gjort det själv.',
+        en: 'You understand, can explain and reason, even if you have not done it yourself.'
+      },
+      goraLine: {
+        sv: 'Du kan utföra det i ditt yrke, med händer och sinnen, så att det håller varje gång.',
+        en: 'You can perform it in your craft, with hands and senses, so it holds every time.'
+      },
+      bedomaLine: {
+        sv: 'I den konkreta situationen väger du samman det du vet och kan, och fattar ett klokt beslut. Här sätts omdömet på prov.',
+        en: 'In the concrete situation you weigh together what you know and can do, and reach a wise decision. Here judgement is put to the test.'
+      }
     },
     // Morgonen: målraden ovanför dagens val. Belopp fylls från sim/economy.ts
     // (upgradeDepositSek, weeklyTargetSek, sim.cash) och businessValue(state).
@@ -1281,7 +1293,12 @@ export const TABLE = {
       draft: { sv: 'Utkast · texten väntar på godkännande', en: 'Draft · the text awaits approval' },
       back: { sv: 'Tillbaka till spelet', en: 'Back to the game' },
       h1: { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },
-      p1: { sv: 'Spelet bygger på Aristoteles tre kunskapsformer: episteme, den teoretiska kunskapen, techne, kunnandet i hantverket, och phronesis, det praktiska omdömet. I spelet heter de Veta, Göra och Bedöma.', en: 'The game builds on Aristotle\'s three forms of knowledge: episteme, theoretical knowledge; techne, craft skill; and phronesis, practical judgement. In the game they are called Know, Do and Judge.' },
+      // ORDER 400 Del 3 — p1 använder beslutets rubriker (Att kunna teoretiskt /
+      // i kroppen / i stunden) via TABLE.treSattAttKunna.
+      p1: {
+        sv: 'Spelet bygger på tre sätt att kunna: Veta (epistêmê) — att kunna teoretiskt. Göra (technê) — att kunna i kroppen. Bedöma (phronêsis) — att kunna i stunden.',
+        en: 'The game builds on three ways of knowing: Know (epistêmê) — to know in theory. Do (technê) — to know in the body. Judge (phronêsis) — to know in the moment.'
+      },
       h2: { sv: 'Det dubbla greppet', en: 'The double grip' },
       p2: { sv: 'En situation är klarad med helt grepp när både analysen och upplevelsen håller: du förstår vad som händer och gästen får det hon behöver. Håller bara det ena är greppet halvt.', en: 'A situation is handled with a full grip when both the analysis and the experience hold: you understand what is happening and the guest gets what she needs. If only one holds, the grip is half.' },
       h3: { sv: 'Hur spelet använder modellen', en: 'How the game uses the model' },
@@ -1333,13 +1350,15 @@ export const TABLE = {
       hygien: { sv: 'Hygien', en: 'Hygiene' },
       gast: { sv: 'Bemötande', en: 'Hospitality' }
     },
+    // ORDER 400 Del 3 (Anders 2026-12-18) — grekiska orden följer
+    // TABLE.treSattAttKunna (epistêmê/technê/phronêsis med circumflex).
     form: {
       veta: { sv: 'Veta', en: 'Know' },
       gora: { sv: 'Göra', en: 'Do' },
       bedoma: { sv: 'Bedöma', en: 'Judge' },
-      vetaGr: { sv: '(episteme)', en: '(episteme)' },
-      goraGr: { sv: '(techne)', en: '(techne)' },
-      bedomaGr: { sv: '(phronesis)', en: '(phronesis)' }
+      vetaGr: { sv: '(epistêmê)', en: '(epistêmê)' },
+      goraGr: { sv: '(technê)', en: '(technê)' },
+      bedomaGr: { sv: '(phronêsis)', en: '(phronêsis)' }
     },
     name: {
       line1: { sv: (cuisine: string) => `Din foodtruck: ${cuisine}.`, en: (cuisine: string) => `Your food truck: ${cuisine}.` },
@@ -3623,17 +3642,19 @@ export const TABLE = {
       en: 'At Nexus Grythyttan, Campus, you take courses in the House of the Meal. The knowledge you train and are tested in builds on a modern reading of Aristotle’s concepts of knowledge:'
     },
     // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först.
+    // ORDER 400 Del 3 (Anders 2026-12-18) — headline + description tillagd
+    // från TABLE.treSattAttKunna (beslutets enda förlaga).
     forms: {
       sv: [
-        { name: 'Veta', title: 'episteme' },
-        { name: 'Göra', title: 'techne' },
-        { name: 'Bedöma', title: 'phronesis' }
-      ] as { name: string; title: string }[],
+        { name: 'Veta', title: 'epistêmê', headline: 'Att kunna teoretiskt', description: 'Du förstår, kan förklara och resonera, även om du inte har gjort det själv.' },
+        { name: 'Göra', title: 'technê', headline: 'Att kunna i kroppen', description: 'Du kan utföra det i ditt yrke, med händer och sinnen, så att det håller varje gång.' },
+        { name: 'Bedöma', title: 'phronêsis', headline: 'Att kunna i stunden', description: 'I den konkreta situationen väger du samman det du vet och kan, och fattar ett klokt beslut. Här sätts omdömet på prov.' }
+      ] as { name: string; title: string; headline: string; description: string }[],
       en: [
-        { name: 'Know', title: 'episteme' },
-        { name: 'Do', title: 'techne' },
-        { name: 'Judge', title: 'phronesis' }
-      ] as { name: string; title: string }[]
+        { name: 'Know', title: 'epistêmê', headline: 'To know in theory', description: 'You understand, can explain and reason, even if you have not done it yourself.' },
+        { name: 'Do', title: 'technê', headline: 'To know in the body', description: 'You can perform it in your craft, with hands and senses, so it holds every time.' },
+        { name: 'Judge', title: 'phronêsis', headline: 'To know in the moment', description: 'In the concrete situation you weigh together what you know and can do, and reach a wise decision. Here judgement is put to the test.' }
+      ] as { name: string; title: string; headline: string; description: string }[]
     },
     closing: {
       sv: 'Det räcker inte att veta. Den som kan rör sig mellan analys och upplevelse, mellan erfarenhet och omdöme, och handlar.',
@@ -3664,17 +3685,20 @@ export const TABLE = {
     // ORDER 384C (Anders 2026-12-11, A6) — spelets kortform först (Veta/Göra/Bedöma), de
     // grekiska orden som underetikett. Spelaren möter "Veta" överallt (kunskapsstegen,
     // provet, kunskapsgrunden); den fulla teorin ligger nu på en separat sida.
+    // ORDER 400 Del 3 (Anders 2026-12-18) — headline + description tillagd
+    // från TABLE.treSattAttKunna (beslutets enda förlaga). register/inference/
+    // question kvar — de beskriver teoribakgrunden som finns kvar i detaljsidan.
     forms: {
       sv: [
-        { name: 'Veta (episteme)', register: 'Analytiskt: avgränsar, standardiserar, jämför.', inference: 'Deduktion: från regel till fall.', question: 'Vad finns i glaset?' },
-        { name: 'Göra (techne)', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' },
-        { name: 'Bedöma (phronesis)', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' }
-      ] as { name: string; register: string; inference: string; question: string }[],
+        { name: 'Veta (epistêmê)', headline: 'Att kunna teoretiskt', description: 'Du förstår, kan förklara och resonera, även om du inte har gjort det själv.', register: 'Analytiskt: avgränsar, standardiserar, jämför.', inference: 'Deduktion: från regel till fall.', question: 'Vad finns i glaset?' },
+        { name: 'Göra (technê)', headline: 'Att kunna i kroppen', description: 'Du kan utföra det i ditt yrke, med händer och sinnen, så att det håller varje gång.', register: 'Där registren möts i handling.', inference: 'Abduktion: den bästa förklaringen blir en handling som prövas.', question: 'Vad gör jag nu?' },
+        { name: 'Bedöma (phronêsis)', headline: 'Att kunna i stunden', description: 'I den konkreta situationen väger du samman det du vet och kan, och fattar ett klokt beslut. Här sätts omdömet på prov.', register: 'Analogiskt: bevarar sammanhang, relationer och helhet.', inference: 'Induktion: ur erfarenhet, jämförelse och situation.', question: 'Vad väcker det, för just den här gästen, i kväll?' }
+      ] as { name: string; headline: string; description: string; register: string; inference: string; question: string }[],
       en: [
-        { name: 'Know (episteme)', register: 'Analytical: delimits, standardises, compares.', inference: 'Deduction: from rule to case.', question: 'What is in the glass?' },
-        { name: 'Do (techne)', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' },
-        { name: 'Judge (phronesis)', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' }
-      ] as { name: string; register: string; inference: string; question: string }[]
+        { name: 'Know (epistêmê)', headline: 'To know in theory', description: 'You understand, can explain and reason, even if you have not done it yourself.', register: 'Analytical: delimits, standardises, compares.', inference: 'Deduction: from rule to case.', question: 'What is in the glass?' },
+        { name: 'Do (technê)', headline: 'To know in the body', description: 'You can perform it in your craft, with hands and senses, so it holds every time.', register: 'Where the registers meet in action.', inference: 'Abduction: the best explanation becomes an action that is tried.', question: 'What do I do now?' },
+        { name: 'Judge (phronêsis)', headline: 'To know in the moment', description: 'In the concrete situation you weigh together what you know and can do, and reach a wise decision. Here judgement is put to the test.', register: 'Analogical: keeps context, relations and the whole.', inference: 'Induction: from experience, comparison and situation.', question: 'What does it evoke, for this particular guest, tonight?' }
+      ] as { name: string; headline: string; description: string; register: string; inference: string; question: string }[]
     },
     gripHeading: { sv: 'Det dubbla greppet', en: 'The double grip' },
     grip: {
@@ -5348,9 +5372,11 @@ export const TABLE = {
       en: 'The permit (SEK 1,500 per week) covers Torget and always applies. Other spots cost a fee per evening on top of the permit. Each spot shows what the fee gives you.'
     },
     seasonHeading: { sv: 'Säsongen', en: 'The season' },
+    // ORDER 400 Del 4.1 — ingen fast speltid. Argumentet behålls i signaturen
+    // för bakåtkompatibilitet men används inte i texten.
     seasonBody: {
-      sv: (weeks: string) => `${weeks} veckor från midsommar till kräftskiva. Söndagar är stängda och vecka blir bokslut.`,
-      en: (weeks: string) => `${weeks} weeks from Midsummer to the crayfish party. Sundays are closed and settle the week.`
+      sv: (_weeks: string) => `Säsongen rullar från midsommar och framåt. Söndagar är stängda och varje vecka blir bokslut.`,
+      en: (_weeks: string) => `The season runs from Midsummer onwards. Sundays are closed and every week settles.`
     },
     numberWord: {
       sv: ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'] as readonly string[],

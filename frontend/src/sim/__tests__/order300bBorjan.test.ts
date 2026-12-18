@@ -15,18 +15,21 @@ const SCRIPTS = resolve(SRC, '../scripts');
 const read = (p: string) => readFileSync(resolve(SRC, p), 'utf8');
 
 describe('ORDER 300b — början', () => {
-  it('samtyckestexten har ett andra stycke om forskningen, på svenska och engelska, märkt som preliminärt', () => {
+  it('ORDER 400 Del 5 — samtyckestexten är platshållare tills Anders text landar, båda valen jämnstarka', () => {
     const sv = pickLang(TABLE, 'sv').introduction.register;
     const en = pickLang(TABLE, 'en').introduction.register;
-    expect(sv.researchBody).toBe('Nexus kan spara dina val anonymt för forskning om hur professionell kompetens utvecklas, vid Campus Grythyttan, Örebro universitet. Det är frivilligt, och du kan spela fullt ut utan att delta. Du kan ändra dig när som helst i menyn.');
-    expect([sv.researchYes, sv.researchNo]).toEqual(['Jag vill delta', 'Nej tack']);
-    expect(en.researchBody).toMatch(/anonymously for research/);
-    expect([en.researchYes, en.researchNo]).toEqual(['I want to take part', 'No thanks']);
-    // ORDER 384F (Anders 2026-12-11, A7) — "PRELIMINÄR TEXT, i väntan på etikprövning"
-    // byttes till "UTKAST – ej juridiskt granskad". Texten ska tas fram av Örebro
-    // universitets dataskyddsombud/jurist och prövas enligt etikprövningslagen.
-    expect(read('content/nexusStrings.ts')).toMatch(/UTKAST – ej juridiskt granskad/);
-    expect(read('content/nexusStrings.ts')).toMatch(/etikprövningslagen/);
+    // Platshållare — ingen färdig text ska smyga sig in.
+    expect(sv.consentBody).toMatch(/\[Anders text:/);
+    expect(sv.researchBody).toMatch(/\[Anders text:/);
+    expect(en.consentBody).toMatch(/\[Anders text:/);
+    expect(en.researchBody).toMatch(/\[Anders text:/);
+    // "Nej tack, jag vill bara spela" är lika tydligt formulerat som ja-valet.
+    expect(sv.researchYes).toBe('Ja, jag vill delta i studien');
+    expect(sv.researchNo).toBe('Nej tack, jag vill bara spela');
+    expect(en.researchYes).toBe('Yes, I want to take part in the study');
+    expect(en.researchNo).toBe('No thanks, I just want to play');
+    // UTKAST-markering ska stå kvar så det är tydligt att texten saknas.
+    expect(read('content/nexusStrings.ts')).toMatch(/UTKAST — Anders text saknas/);
     const card = read('strategic/business/NameEntryOverlay.tsx');
     expect(card).toMatch(/reg\.researchBody/);
     expect(card).toMatch(/data-testid="register-research-yes"/);
