@@ -20,7 +20,7 @@ import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { totalTruckPortions } from '../../../sim/truckInventory';
 import { truckWeatherForecast } from '../../../sim/truckLife';
 import {
-  DISTRICTS, FOODTRUCK, TRUCK_ITEM_PACKS, TRUCK_INVENTORY, TRUCK_WASTE, WEEK
+  DISTRICTS, FOODTRUCK, REPUTATION, TRUCK_ITEM_PACKS, TRUCK_INVENTORY, TRUCK_WASTE, WEEK
 } from '../../../sim/balance';
 import type { SimulationState, SimAction } from '../../types';
 
@@ -51,18 +51,36 @@ function kunnigForecast(s: SimulationState): number {
   return base * k * 1.1;
 }
 
-// ORDER 399 Del 1 §1-3 — kritisk kvot per vara.
-// För lite = marginal per portion (hel portion).
-// För mycket per vara = per-vara-cost × shareSlängs × (1 + feeShareOfGoods).
-// shareSlängs mäts i Del 1-mätningen (per vara). Nöjdhetsförlust-proxy
-// ignoreras för förenkling (flagga).
-function criticalRatioPerItem(shareSlängs: Record<Item, number>): Record<Item, number> {
+// ORDER 399 Del 1 §1-3 — kritisk kvot per vara (uppdaterad för stale-kostnad).
+// För lite = marginal per portion.
+// För mycket per vara:
+//   per-vara-cost × shareSlängs × (1 + feeShareOfGoods)
+//   + nöjdhets- och rykt-förlust per portion som säljs som gårdagens (bara bröd).
+//
+// Stale-kostnad per portion (bröd):
+//   satCostKr = billSek × (1 − staleBreadSatisfaction)  — spelaren tappar
+//     notans del som gäst-goodwill (gästen nöjer sig med stale bröd till 0,85).
+//   repCostKr = (happyGain + unhappyCost) × REP_TO_KR — gästen både missar
+//     happy-signalen OCH triggar unhappy. REP_TO_KR är en grov proxy
+//     (1 rep-punkt ≈ 1000 kr i framtida intäkt, en veckas körning).
+const REP_TO_KR = 1000;
+const staleCostPerPortionKr = () =>
+  FOODTRUCK.billSek * (1 - TRUCK_INVENTORY.staleBreadSatisfaction)
+  + (REPUTATION.happyGain + REPUTATION.unhappyCost) * REP_TO_KR;
+
+function criticalRatioPerItem(
+  shareSlängs: Record<Item, number>,
+  shareStaleSold: Record<Item, number>
+): Record<Item, number> {
   const costPerPortion = FOODTRUCK.billSek * FOODTRUCK.goodsShare;
   const marginItem = (item: Item) => (FOODTRUCK.billSek - costPerPortion) * ITEM_COST_SHARE[item];
-  const overageItem = (item: Item) => costPerPortion * ITEM_COST_SHARE[item] * shareSlängs[item] * (1 + TRUCK_WASTE.feeShareOfGoods);
+  const materialOverageItem = (item: Item) =>
+    costPerPortion * ITEM_COST_SHARE[item] * shareSlängs[item] * (1 + TRUCK_WASTE.feeShareOfGoods);
+  const staleOverageItem = (item: Item) =>
+    item === 'bread' ? shareStaleSold[item] * staleCostPerPortionKr() : 0;
   const kvot = (item: Item) => {
     const under = marginItem(item);
-    const over = overageItem(item);
+    const over = materialOverageItem(item) + staleOverageItem(item);
     return under / (under + Math.max(1e-9, over));
   };
   return { korv: kvot('korv'), bread: kvot('bread'), extras: kvot('extras') };
@@ -104,10 +122,14 @@ function morningBuys(s: SimulationState, strategy: Strategy, kvoter?: Record<Ite
 function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record<Item, number>): {
   avgResult: number; pctSlut: number; pctFaKvar: number; avgWasteShare: number;
   purchased: Record<Item, number>; wasted: Record<Item, number>;
+  staleBreadServedPerDay: number;
+  repV6: number | null;
 } {
   let s = startInFoodtruck(seed, 1);
   if (!s.economy.foodtruckCuisine) s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
   let totalResult = 0, sluts = 0, faKvars = 0, wasteSum = 0, serviceDays = 0;
+  let staleBreadSum = 0;
+  let repV6: number | null = null;
   const purchased: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
   const wasted: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
   for (let d = 0; d < days; d++) {
@@ -131,6 +153,7 @@ function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record
     const er = (s.economy.eveningResults ?? []).find((e) => e.dayNumber === day);
     totalResult += er?.resultSek ?? 0;
     wasteSum += er?.wasteShare ?? s.day.wasteShare ?? 0;
+    staleBreadSum += s.day.staleBreadServed ?? 0;
     const leftAtClose = totalTruckPortions(s.day.truckInventory);
     if (s.day.truckSoldOutAt) sluts++;
     if (leftAtClose > 10) faKvars++;
@@ -143,24 +166,29 @@ function runSeed(seed: number, strategy: Strategy, days: number, kvoter?: Record
       wasted.extras += w.wastedPortionsByItem.extras;
     }
     s = tickUntil(s, (x) => x.day.dayNumber > day && x.day.period === 'morning');
+    if (cal.week >= 6 && repV6 === null) repV6 = s.reputation;
   }
   return {
     avgResult: Math.round(totalResult / Math.max(1, serviceDays)),
     pctSlut: Math.round(100 * sluts / Math.max(1, serviceDays)),
     pctFaKvar: Math.round(100 * faKvars / Math.max(1, serviceDays)),
     avgWasteShare: Math.round(1000 * wasteSum / Math.max(1, serviceDays)) / 1000,
-    purchased, wasted
+    purchased, wasted,
+    staleBreadServedPerDay: Math.round(10 * staleBreadSum / Math.max(1, serviceDays)) / 10,
+    repV6: repV6 !== null ? Math.round(1000 * repV6) / 1000 : s.reputation
   };
 }
 
 describe('ORDER 399 Del 1 — kritisk kvot per vara', () => {
   it('skriver reports/order399/critical-ratio-per-item.json', { timeout: 3600000 }, () => {
     const seeds = Array.from({ length: 20 }, (_, i) => 600 + i);
-    const DAYS = 4 * WEEK.daysPerWeek;
-    // Fas 1: mät andelen slängt per vara med kunnig (prog × 1,0).
+    // 6 veckor för att mäta rep v6 efter rättelsen.
+    const DAYS = 6 * WEEK.daysPerWeek;
+    // Fas 1: mät andelen slängt OCH andelen sold-as-stale per vara (bröd).
     const before = seeds.map((seed) => runSeed(seed, 'kunnigBefore', DAYS));
     const totals = { korv: 0, bread: 0, extras: 0 };
     const totalsW = { korv: 0, bread: 0, extras: 0 };
+    let staleBreadTotal = 0, daysTotal = 0;
     for (const b of before) {
       totals.korv += b.purchased.korv;
       totals.bread += b.purchased.bread;
@@ -168,13 +196,22 @@ describe('ORDER 399 Del 1 — kritisk kvot per vara', () => {
       totalsW.korv += b.wasted.korv;
       totalsW.bread += b.wasted.bread;
       totalsW.extras += b.wasted.extras;
+      // staleBreadServedPerDay × antal service-dagar (≈ 6w × 6 service/w = 36).
+      staleBreadTotal += b.staleBreadServedPerDay * 36;
+      daysTotal += 36;
     }
     const shareSlängs: Record<Item, number> = {
       korv: totalsW.korv / Math.max(1, totals.korv),
       bread: totalsW.bread / Math.max(1, totals.bread),
       extras: totalsW.extras / Math.max(1, totals.extras)
     };
-    const kvoter = criticalRatioPerItem(shareSlängs);
+    // shareStaleSold (bread): andelen av inköpt bröd som säljs som gårdagens.
+    const shareStaleSold: Record<Item, number> = {
+      korv: 0,
+      bread: staleBreadTotal / Math.max(1, totals.bread),
+      extras: 0
+    };
+    const kvoter = criticalRatioPerItem(shareSlängs, shareStaleSold);
     // Fas 2: kunnig med de nya kvantiliserade kvoterna.
     const after = seeds.map((seed) => runSeed(seed, 'kunnigAfter', DAYS, kvoter));
     const mean = (xs: number[]) => Math.round(xs.reduce((a, x) => a + x, 0) / xs.length);
@@ -185,6 +222,8 @@ describe('ORDER 399 Del 1 — kritisk kvot per vara', () => {
         bread: Math.round(1000 * shareSlängs.bread) / 1000,
         extras: Math.round(1000 * shareSlängs.extras) / 1000
       },
+      shareStaleSoldBread: Math.round(1000 * shareStaleSold.bread) / 1000,
+      staleCostPerPortionKr: Math.round(10 * staleCostPerPortionKr()) / 10,
       criticalRatios: {
         korv: Math.round(1000 * kvoter.korv) / 1000,
         bread: Math.round(1000 * kvoter.bread) / 1000,
@@ -194,13 +233,17 @@ describe('ORDER 399 Del 1 — kritisk kvot per vara', () => {
         avgResult: mean(before.map((b) => b.avgResult)),
         pctSlut: mean(before.map((b) => b.pctSlut)),
         pctFaKvar: mean(before.map((b) => b.pctFaKvar)),
-        avgWasteShare: meanDec(before.map((b) => b.avgWasteShare))
+        avgWasteShare: meanDec(before.map((b) => b.avgWasteShare)),
+        staleBreadPerDay: meanDec(before.map((b) => b.staleBreadServedPerDay)),
+        repV6: meanDec(before.map((b) => b.repV6 ?? 0))
       },
       after: {
         avgResult: mean(after.map((a) => a.avgResult)),
         pctSlut: mean(after.map((a) => a.pctSlut)),
         pctFaKvar: mean(after.map((a) => a.pctFaKvar)),
-        avgWasteShare: meanDec(after.map((a) => a.avgWasteShare))
+        avgWasteShare: meanDec(after.map((a) => a.avgWasteShare)),
+        staleBreadPerDay: meanDec(after.map((a) => a.staleBreadServedPerDay)),
+        repV6: meanDec(after.map((a) => a.repV6 ?? 0))
       }
     };
     const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../reports/order399');

@@ -1,0 +1,24 @@
+{
+  "shareSlängsPerVara": {
+    "korv": 0.002,
+    "bread": 0.008,
+    "extras": 0
+  },
+  "criticalRatios": {
+    "korv": 0.998,
+    "bread": 0.994,
+    "extras": 1
+  },
+  "before": {
+    "avgResult": 3500,
+    "pctSlut": 40,
+    "pctFaKvar": 27,
+    "avgWasteShare": 0.003
+  },
+  "after": {
+    "avgResult": 3362,
+    "pctSlut": 46,
+    "pctFaKvar": 25,
+    "avgWasteShare": 0.002
+  }
+}

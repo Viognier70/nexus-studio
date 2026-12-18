@@ -1,24 +1,30 @@
 {
   "shareSlängsPerVara": {
     "korv": 0.002,
-    "bread": 0.008,
+    "bread": 0.006,
     "extras": 0
   },
+  "shareStaleSoldBread": 0.167,
+  "staleCostPerPortionKr": 19.5,
   "criticalRatios": {
-    "korv": 0.998,
-    "bread": 0.994,
+    "korv": 0.999,
+    "bread": 0.848,
     "extras": 1
   },
   "before": {
-    "avgResult": 3500,
+    "avgResult": 3290,
     "pctSlut": 40,
     "pctFaKvar": 27,
-    "avgWasteShare": 0.003
+    "avgWasteShare": 0.003,
+    "staleBreadPerDay": 6.49,
+    "repV6": 0.603
   },
   "after": {
-    "avgResult": 3362,
-    "pctSlut": 46,
-    "pctFaKvar": 25,
-    "avgWasteShare": 0.002
+    "avgResult": 3197,
+    "pctSlut": 47,
+    "pctFaKvar": 21,
+    "avgWasteShare": 0.002,
+    "staleBreadPerDay": 5.975,
+    "repV6": 0.593
   }
 }
