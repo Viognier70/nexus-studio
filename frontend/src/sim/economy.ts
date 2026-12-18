@@ -322,6 +322,17 @@ export interface EconomyState {
   // shortcutTopUpTaken sätts när spelaren accepterat erbjudandet (en gång).
   tookShortcut?: boolean;
   shortcutTopUpTaken?: boolean;
+  // ORDER 401 Del 2 §5 (Anders 2026-12-18 16:14) — Hyttebankens Tillbaka-flik.
+  // Vid varje besök på banken sparas den nuvarande summan och antal rapporter.
+  // Nästa besök kan diffas (D18 bild 09): "Förra besöket · 11 juni 25 000 kr"
+  // vs "I dag · 18 juni 32 000 kr" (+7 000 kr, ny rapport från Stensöta).
+  bankLastOffer?: {
+    visitDay: number;         // dayNumber när banken besöktes
+    loanSek: number;          // summan banken erbjöd (foodtruckLoanSek utifrån medaljer + prov)
+    medalCount: number;       // antal medaljer då
+    reportsCount: number;     // samma som medalCount: en medalj = en rapport
+    reportedPavilions: string[];  // vilka examinatorer har rapporterat (pavilion-id)
+  };
   // ORDER 396 Del 4 (Anders 2026-12-18) — spelaren har läst GenvagsSida
   // (D14c bild 01) och klickat "Ta genvägen ändå". WheelGate väntar på
   // flaggan för genvägs-spelare (tookShortcut === true).

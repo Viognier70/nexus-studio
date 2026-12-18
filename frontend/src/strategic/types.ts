@@ -2207,6 +2207,8 @@ export type SimAction =
   | { type: 'SET_RESEARCH_CONSENT'; on: boolean }
   // ORDER 400 Del 4.3 — spelaren väljer eller byter inriktning.
   | { type: 'SET_PLAYER_FOCUS'; focus: PlayerFocus | null }
+  // ORDER 401 Del 2 — spelaren besöker Hyttebanken, snapshot sparas för Tillbaka-fliken.
+  | { type: 'RECORD_BANK_VISIT' }
   | { type: 'SAY_UNLOCKED' }
   // ORDER 266 — rycka in själv (action-knappen).
   // ORDER 043 v3 §10 step 5 agency-staff mid-service offer response.

@@ -238,7 +238,7 @@ import { decayMoodLift } from '../../sim/guestMood';
 import { answerFika, applyFikaHand, goHomeFika, planFika } from '../../sim/fika';
 // ORDER 315a — karriärstegen.
 import { conceptTonight } from './guestTypes';
-import { declineOffer, foodtruckLoanTopUpSek, ladderBillFactor, movePremises, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
+import { declineOffer, foodtruckLoanSek, foodtruckLoanTopUpSek, ladderBillFactor, movePremises, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
 export {
   CAPITAL_MIN,
   CAPITAL_MAX,
@@ -758,6 +758,21 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // mentor-kontexten och anpassar råden.
       if (!state.player) return state;
       return { ...state, player: { ...state.player, focus: action.focus } };
+    case 'RECORD_BANK_VISIT': {
+      // ORDER 401 Del 2 §5 (Anders 2026-12-18 16:14) — snapshot av bankens
+      // nuvarande erbjudande sparas för nästa besöks Tillbaka-flik.
+      const medals = state.medals ?? {};
+      const reportedPavilions = (Object.keys(medals) as Array<keyof typeof medals>).filter((p) => medals[p]);
+      const loanSek = foodtruckLoanSek(state);
+      const snapshot = {
+        visitDay: state.day.dayNumber,
+        loanSek,
+        medalCount: reportedPavilions.length,
+        reportsCount: reportedPavilions.length,
+        reportedPavilions: reportedPavilions.map(String)
+      };
+      return { ...state, economy: { ...state.economy, bankLastOffer: snapshot } };
+    }
     case 'CHOOSE_CLASS':
       return chooseClass(state, action.to);
     case 'SELL_BUSINESS':
