@@ -53,8 +53,13 @@ export interface Progression {
   scaleDownPanel: 'hidden' | 'disabled' | 'enabled';
   /** Rummets val — högst N valbara dag 1 (A1: tre). 0 = inget tak. */
   roomChoiceLimit: number;
-  /** Bankens säg-emot-sig-själv-text: banken ger besked som stämmer med läget. */
-  bankState: 'offerFoodtruck' | 'needMedal' | 'operational';
+  /** Bankens säg-emot-sig-själv-text. ORDER 388 A §3 + 396 Del 4 — tre lägen:
+   *  före provet (needMedal), efter provet (offerFoodtruck), genvägen
+   *  (offerShortcut, visas bara när provet inte är avklarat men spelaren
+   *  övervägt genvägen). operational = spelaren är igång.
+   *  bankTopUpAvailable: 388 A §4 mellanskillnad finns att hämta. */
+  bankState: 'offerFoodtruck' | 'needMedal' | 'operational' | 'offerShortcut';
+  bankTopUpAvailable: boolean;
 }
 
 /** Hade spelaren någon minuskväll hittills? Läser economy.eveningResults. */
@@ -77,9 +82,13 @@ export function progression(state: SimulationState): Progression {
   else phase = 'vinbar+';
 
   const hasBusiness = businessClass !== null;
+  const tookShortcut = state.economy?.tookShortcut ?? false;
+  const topUpTaken = state.economy?.shortcutTopUpTaken ?? false;
+  const held = Object.values(state.medals ?? {}).filter((v) => !!v).length;
   const bankState: Progression['bankState'] = !hasBusiness
     ? (passedExam ? 'offerFoodtruck' : 'needMedal')
-    : 'operational';
+    : (tookShortcut && !topUpTaken && held > 0 ? 'offerShortcut' : 'operational');
+  const bankTopUpAvailable = tookShortcut && !topUpTaken && held > 0;
 
   return {
     phase,
@@ -89,7 +98,8 @@ export function progression(state: SimulationState): Progression {
     investmentPanel: hasBusiness,
     scaleDownPanel: !hasBusiness ? 'hidden' : firstDay ? 'hidden' : negativeEvening ? 'enabled' : 'disabled',
     roomChoiceLimit: hasBusiness && firstDay ? 3 : 0,
-    bankState
+    bankState,
+    bankTopUpAvailable
   };
 }
 
