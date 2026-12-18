@@ -6,18 +6,28 @@ import type { SimulationState } from '../strategic/types';
 import { applyCashCost, postLedger } from '../strategic/simulation/cashReading';
 import { strings } from '../content/strings';
 import { playerTruckSpotOf, truckSpotFeeSek, truckSpotOpen, type TruckSpotId } from './districts';
+import { truckSpotUnlocked } from '../strategic/business/progressionRules';
+import { countMedals } from './ladder';
 
 export function setTruckSpot(state: SimulationState, spot: TruckSpotId): SimulationState {
   if (state.economy.businessClass !== 'foodtruck') return state;
   if (state.day.period !== 'morning' && state.day.period !== 'afternoon') return state;
   if (!truckSpotOpen(spot, state.day.dayNumber) || playerTruckSpotOf(state) === spot) return state;
+  // ORDER 388 B §3 — vägra en låst plats.
+  if (!truckSpotUnlocked(state, spot)) return state;
   return { ...state, economy: { ...state.economy, truckSpot: spot } };
 }
 
-/** När dörrarna öppnar: en stängd plats blir Torget, och platsens avgift dras. */
+/** När dörrarna öppnar: en stängd eller låst plats blir Torget med medalj,
+ *  annars Magasinsgatan (ORDER 388 B §5). */
 export function applyTruckSpotAtDoors(draft: SimulationState): void {
   if (draft.economy.businessClass !== 'foodtruck') return;
-  if (!truckSpotOpen(playerTruckSpotOf(draft), draft.day.dayNumber)) draft.economy = { ...draft.economy, truckSpot: 'torget' };
+  const current = playerTruckSpotOf(draft);
+  const invalid = !truckSpotOpen(current, draft.day.dayNumber) || !truckSpotUnlocked(draft, current);
+  if (invalid) {
+    const fallback: TruckSpotId = countMedals(draft) > 0 ? 'torget' : 'magasinsgatan';
+    draft.economy = { ...draft.economy, truckSpot: fallback };
+  }
   // ORDER 334 B — kvällen räknas på platsen (en gång per dag), för stamgästerna på Magasinsgatan.
   if (draft.economy.truckNightDay !== draft.day.dayNumber) {
     const spot = playerTruckSpotOf(draft), nights = draft.economy.truckNights ?? {};

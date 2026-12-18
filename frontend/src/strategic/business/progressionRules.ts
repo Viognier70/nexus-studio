@@ -19,6 +19,22 @@
 
 import type { SimulationState } from '../types';
 import { firstExamPassed } from '../../sim/introduction';
+import { DISTRICTS, MEDAL_LEVELS } from '../../sim/balance';
+import type { TruckSpotId } from '../../sim/districts';
+
+/** ORDER 388 B §2 — är foodtruck-platsen upplåst? 'bronze' = minst en medalj
+ *  av vilket slag som helst (brons eller högre). 'silver' = minst en
+ *  silvermedalj. null = alltid öppen. Medal-nivåerna i balance är brons/silver/guld/platina. */
+export function truckSpotUnlocked(state: SimulationState, spot: TruckSpotId): boolean {
+  const req = (DISTRICTS.truckSpotRequires as Record<string, 'bronze' | 'silver' | null>)[spot];
+  if (req === null || req === undefined) return true;
+  const medals = state.medals ?? {};
+  const held = Object.values(medals).filter((lvl) => !!lvl) as string[];
+  if (held.length === 0) return false;
+  if (req === 'bronze') return true;
+  const silverIndex = (MEDAL_LEVELS as readonly string[]).indexOf('silver');
+  return held.some((lvl) => (MEDAL_LEVELS as readonly string[]).indexOf(lvl) >= silverIndex);
+}
 
 export type Phase = 'beforeExam' | 'foodtruck' | 'vinbar+';
 

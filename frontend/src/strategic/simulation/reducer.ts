@@ -238,7 +238,7 @@ import { decayMoodLift } from '../../sim/guestMood';
 import { answerFika, applyFikaHand, goHomeFika, planFika } from '../../sim/fika';
 // ORDER 315a — karriärstegen.
 import { conceptTonight } from './guestTypes';
-import { declineOffer, ladderBillFactor, movePremises, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
+import { declineOffer, foodtruckLoanTopUpSek, ladderBillFactor, movePremises, offerAtClose, offerAtNight, refitClosedToday, takeOffer } from '../../sim/ladder';
 export {
   CAPITAL_MIN,
   CAPITAL_MAX,
@@ -917,6 +917,21 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyTruckItemPack(state, action.item, action.pack);
     case 'DISCARD_TRUCK_LOT':
       return discardTruckLotAction(state, action.item, action.boughtOn, action.lastEvening);
+    case 'ACCEPT_SHORTCUT_TOP_UP': {
+      // ORDER 388 A §4 — banken fyller på mellanskillnaden efter genvägen.
+      if (!state.economy.tookShortcut || state.economy.shortcutTopUpTaken) return state;
+      const topUp = foodtruckLoanTopUpSek(state);
+      if (topUp <= 0) return state;
+      const currentLoan = state.economy.loan;
+      const nextLoan = currentLoan
+        ? { ...currentLoan, originalSek: currentLoan.originalSek + topUp, principalSek: currentLoan.principalSek + topUp }
+        : { originalSek: topUp, principalSek: topUp, weeksLeft: 52 };
+      return {
+        ...state,
+        cash: state.cash + topUp,
+        economy: { ...state.economy, loan: nextLoan, shortcutTopUpTaken: true }
+      };
+    }
     case 'TOGGLE_LOYALTY_CARD': {
       // ORDER 394 Del 5 beslut 3 — stamgästkortet som stående beslut. Ingen
       // effekt på gameplay än (effektvärden saknas i D17-spec); state-fältet
@@ -3054,6 +3069,21 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // ±REPUTATION.eveningCap (0,10). Allvarliga händelser (incidents,
       // chef-förväntan) ligger utanför accumulatorn och lämnas intakta.
       reconcileEveningReputationCap(next);
+      // ORDER 388 C — Campus: kväll på campus med ≥ 70 % nöjda gäster ger
+      // en portfoliopost "Visade kunskap". Högst en per vecka.
+      if (next.economy.businessClass === 'foodtruck' && next.economy.truckSpot === 'campus') {
+        const seated = next.day.seatedTonight ?? 0;
+        const content = next.day.contentTonight ?? 0;
+        const satisfaction = seated > 0 ? content / seated : 0;
+        if (satisfaction >= 0.7) {
+          const log = next.economy.campusEvidenceLog ?? [];
+          const week = calendarFor(next.day.dayNumber).week;
+          const hasThisWeek = log.some((d) => calendarFor(d).week === week);
+          if (!hasThisWeek) {
+            next.economy = { ...next.economy, campusEvidenceLog: [...log, next.day.dayNumber] };
+          }
+        }
+      }
       // ORDER 266 — en kväll utan returer, recensentens omdöme och
       // stationernas skick (inspektion nästa morgon). Kvällens
       // redovisning räknar in ryktets förändring från händelserna.

@@ -450,7 +450,30 @@ export const DISTRICTS = {
   //   följer med när spelaren tar över vinbaren och kommer dit varje kväll (economy.followingRegulars).
   // ORDER 337 B (Anders 2026-10-22): taket vid vagnen 20 (förut 30); i kön sjunker inte stamgästernas nöjdhet och de
   //   går inte ur kön (strategic/simulation/service.ts), så deras väntan sänker inte ryktet.
-  magasinsgatan: { poolK: 0.35, doorMix: { student: 0.1, middle: 0.85, high: 0.05 }, regularsPerEvening: 4, regularsMax: 20, followShare: 0.5 }
+  magasinsgatan: { poolK: 0.35, doorMix: { student: 0.1, middle: 0.85, high: 0.05 }, regularsPerEvening: 4, regularsMax: 20, followShare: 0.5 },
+  // Beslut 2026-12-18 (ORDER 388 B §1) — tillstånd per plats. Prästgatan och
+  // Magasinsgatan är alltid öppna (null = inget krav). Torget/Campus/Sjön
+  // kräver brons (vilken medalj som helst). Gästgivaregården kräver silver
+  // (minst en silvermedalj). Används av progressionRules.truckSpotUnlocked.
+  truckSpotRequires: {
+    torget: 'bronze',
+    campus: 'bronze',
+    gastgivaregarden: 'silver',
+    sjon: 'bronze',
+    prastgatan: null,
+    magasinsgatan: null
+  } as Record<TruckSpotId, 'bronze' | 'silver' | null>,
+  // Beslut 2026-12-18 (ORDER 388 C) — kvarterens kapital. Varje plats växer
+  // en kapitaltyp; effektvärden under reputation.ts / portfolio.ts /
+  // gäst-pool. Magasinsgatans effekt finns redan (regularsPerEvening etc).
+  capital: {
+    torget: { kind: 'economic' as const, effectKey: null as string | null },
+    magasinsgatan: { kind: 'social' as const, effectKey: null as string | null },
+    prastgatan: { kind: 'social' as const, effectKey: 'reputationSpreadK', value: 1.5 },
+    campus: { kind: 'scientific' as const, effectKey: 'evidencePerWeek', value: 1 },
+    gastgivaregarden: { kind: 'cultural' as const, effectKey: 'reviewWeightK', value: 1.5 },
+    sjon: { kind: 'ecological' as const, effectKey: 'ecoGuestK', min: 0.9, max: 1.2, k: 0.2, pivotWasteShare: 0.15 }
+  } as const
 } as const;
 
 // ORDER 350B B2 (Anders 2026-12-03) — stamgästerna följer kvaliteten. Efter varje kväll:
@@ -1481,13 +1504,21 @@ export const VILLAGE_MEMORY = {
 // sim/ladder.ts foodtruckLoanSek.
 export const FOODTRUCK_LOAN = {
   section: 'Verksamhetsklasserna',
-  baseSek: 0,
-  baseRightsToPass: 6,         // 6 av 8 rätta svar = grundvillkor, inget lån.
+  // Beslut 2026-12-18 (ORDER 388 A §1): 0 → 10 000 kr. Med stegen nedan ger
+  // det 10 000 kr vid 6/8, 15 000 kr vid 7/8, 20 000 kr vid 8/8 och högst
+  // 40 000 kr med två extra medaljer.
+  baseSek: 10000,
+  baseRightsToPass: 6,         // 6 av 8 rätta svar = grundvillkor.
   maxExtraRights: 2,           // 7/8 ger +1, 8/8 ger +2.
   perExtraRightSek: 5000,
   baseMedals: 1,               // Första medaljen = grund.
   maxExtraMedals: 2,           // Extra medalj två och tre ger tillskott.
-  perExtraMedalSek: 10000
+  perExtraMedalSek: 10000,
+  // Beslut 2026-12-18 (ORDER 388 A §2): lånet vid start utan medalj.
+  shortcutSek: 5000,
+  // Beslut 2026-12-18 (ORDER 388 A §4): banken fyller på mellanskillnaden
+  // när genvägs-spelaren får sin första medalj. Erbjudandet gäller en gång.
+  topUpAfterShortcut: true
 } as const;
 
 /** Spelbara kök (playable: true). I v1: ['svensk-grill']. */

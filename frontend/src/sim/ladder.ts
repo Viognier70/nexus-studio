@@ -154,31 +154,55 @@ export function currentOffer(state: SimulationState): LadderOffer | null {
 export function openFoodtruck(state: SimulationState): SimulationState {
   const opened = openFirstBusiness(state, 'foodtruck');
   const loanSek = foodtruckLoanSek(state);
+  // ORDER 388 B §4 — genvägen (ingen medalj) startar på Magasinsgatan;
+  // med medalj startar vagnen på Torget.
+  const startSpot = countMedals(state) === 0 ? 'magasinsgatan' : 'torget';
   return {
     ...opened,
     // Foodtruckens lag: spelaren vid grillen (kocken) och medhjälparen.
     team: teamForClass(state.team, TEAM_BY_CLASS.roles.foodtruck, false, state.day.dayNumber),
     economy: {
       ...opened.economy,
-      loan: loanSek > 0 ? { originalSek: loanSek, principalSek: loanSek, weeksLeft: LOAN.amortisationWeeks } : null
-      // foodtruckCuisine lämnas undefined här; lyckohjulet sätter den.
+      loan: loanSek > 0 ? { originalSek: loanSek, principalSek: loanSek, weeksLeft: LOAN.amortisationWeeks } : null,
+      truckSpot: startSpot,
+      // ORDER 388 A §4 — markera genvägs-spelaren för topUpAfterShortcut.
+      tookShortcut: countMedals(state) === 0
     },
     cash: opened.cash + loanSek,
     ladder: { step: 'foodtruck', reachedOnDay: { foodtruck: state.day.dayNumber }, offer: null }
   };
 }
 
-/** ORDER 360L §2 — lån vid foodtruck-start efter resultat och medaljantal.
- *   Grundlån: ingen om bara 6/8 och en medalj (ordinär). Större steg: +5 000 kr per
- *   medaljextra (max tre medaljer) och +2 000 kr per extra prov-rätt (0..2).
- *   Konstanter står i balance.ts FOODTRUCK_LOAN.
+/** ORDER 360L §2 + ORDER 388A — lån vid foodtruck-start efter resultat och medaljantal.
+ *   Grundlån (6/8, en medalj): FOODTRUCK_LOAN.baseSek (10 000 kr efter ORDER 388A).
+ *   Varje extra rätt och extra medalj ger ytterligare steg. Genvägen (utan medalj):
+ *   FOODTRUCK_LOAN.shortcutSek (5 000 kr).
  */
 export function foodtruckLoanSek(state: SimulationState): number {
-  const best = state.introduction?.bestExamCorrect ?? FOODTRUCK_LOAN.baseRightsToPass;
   const held = countMedals(state);
+  // ORDER 388A §2 — ingen medalj alls: genvägens lån.
+  if (held === 0) return FOODTRUCK_LOAN.shortcutSek;
+  const best = state.introduction?.bestExamCorrect ?? FOODTRUCK_LOAN.baseRightsToPass;
   const extraRight = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraRights, best - FOODTRUCK_LOAN.baseRightsToPass));
   const extraMedals = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraMedals, held - FOODTRUCK_LOAN.baseMedals));
   return FOODTRUCK_LOAN.baseSek + extraRight * FOODTRUCK_LOAN.perExtraRightSek + extraMedals * FOODTRUCK_LOAN.perExtraMedalSek;
+}
+
+/** ORDER 388A §4 — mellanskillnaden som banken erbjuder när genvägs-spelaren
+ *  får sin första medalj. Returnerar beloppet (eller 0 om inget erbjudande).
+ *  Räknar: full-kunskapsvägens lån för nuvarande medalj + prov-resultat MINUS
+ *  shortcutSek som redan lånats. Erbjudandet gäller en gång (lagras i state).
+ */
+export function foodtruckLoanTopUpSek(state: SimulationState): number {
+  if (!FOODTRUCK_LOAN.topUpAfterShortcut) return 0;
+  const held = countMedals(state);
+  if (held === 0) return 0;
+  // Kunskapsvägens lån för dagens tal + medaljantal (utan shortcut-grenen):
+  const best = state.introduction?.bestExamCorrect ?? FOODTRUCK_LOAN.baseRightsToPass;
+  const extraRight = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraRights, best - FOODTRUCK_LOAN.baseRightsToPass));
+  const extraMedals = Math.max(0, Math.min(FOODTRUCK_LOAN.maxExtraMedals, held - FOODTRUCK_LOAN.baseMedals));
+  const knowledgePath = FOODTRUCK_LOAN.baseSek + extraRight * FOODTRUCK_LOAN.perExtraRightSek + extraMedals * FOODTRUCK_LOAN.perExtraMedalSek;
+  return Math.max(0, knowledgePath - FOODTRUCK_LOAN.shortcutSek);
 }
 
 /** Antalet medaljer spelaren håller (används av foodtruckLoanSek och WheelGate.tsx). */

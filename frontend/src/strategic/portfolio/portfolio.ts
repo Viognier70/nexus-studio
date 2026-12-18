@@ -49,6 +49,12 @@ export function portfolioEvidence(state: SimulationState): EvidenceRow[] {
   const curiousRight = (state.curiousLog ?? []).filter((x) => x.grade === 'right').length;
   if (curiousRight > 0) out.push({ axis: 'phronesis', text: e.curiousRight(curiousRight), value: curiousRight });
 
+  // ORDER 388 C — Campus-kvarteret: evidens från kvällar med ≥ 70 % nöjda.
+  const campusLog = state.economy?.campusEvidenceLog ?? [];
+  if (campusLog.length > 0) {
+    out.push({ axis: 'episteme', text: `Visade kunskap inför kunniga gäster på Campus (${campusLog.length} kvällar)`, value: campusLog.length });
+  }
+
   // ORDER 389C — spelarens drag mitt i kvällen när kön var längre än lagret.
   // Portfolio räknar bara dragen som fick ett gott utfall (scoreTensionMoves).
   const tLog = state.tensionMovesLog ?? [];

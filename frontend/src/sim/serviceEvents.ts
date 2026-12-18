@@ -13,7 +13,7 @@
 // morgonraden (strategic/scenario/DayActionBar.tsx).
 
 import { driftConceptReputationInPlace } from './goods';
-import { EVENTS, REPUTATION } from './balance';
+import { DISTRICTS, EVENTS, REPUTATION } from './balance';
 import { strings } from '../content/strings';
 import { applyCashCost, postLedger } from '../strategic/simulation/cashReading';
 import { businessHasMiseEnPlace } from '../strategic/business/businessClass';
@@ -50,12 +50,22 @@ function post(draft: SimulationState, kind: string, text: string, positive: bool
   draft.eventStream = [...draft.eventStream, entry];
 }
 
+// ORDER 388 C — Gästgivaregården kulturellt kapital: recensionerna × 1,5.
+// Multipliceras FÖRE eveningCap (ORDER 395 Del 5). Taket gäller fortfarande.
+function reviewFactor(draft: SimulationState): number {
+  if (draft.economy?.businessClass !== 'foodtruck') return 1;
+  const spot = draft.economy?.truckSpot;
+  const cap = (DISTRICTS.capital as Record<string, { effectKey?: string | null; value?: number }>)[spot ?? ''];
+  if (cap?.effectKey === 'reviewWeightK' && typeof cap.value === 'number') return cap.value;
+  return 1;
+}
+
 function raiseReputation(draft: SimulationState, points: number, cap = 1): void {
-  draft.reputation = Math.min(cap, draft.reputation + share(points));
+  draft.reputation = Math.min(cap, draft.reputation + share(points * reviewFactor(draft)));
 }
 
 function lowerReputation(draft: SimulationState, points: number): void {
-  draft.reputation = Math.max(share(REPUTATION.floor), draft.reputation - share(points));
+  draft.reputation = Math.max(share(REPUTATION.floor), draft.reputation - share(points * reviewFactor(draft)));
 }
 
 // ORDER 296 — kommer recensenten i kväll? Gott rykte drar henne alltid

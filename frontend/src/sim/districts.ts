@@ -181,9 +181,22 @@ export function truckRegularsTonight(state: Pick<SimulationState, 'economy' | 'd
   return Math.max(0, Math.min(m.regularsMax, base + adj));
 }
 
-/** Gatans gäster mot kvarterets samma kväll: Magasinsgatan har färre (DISTRICTS.magasinsgatan.poolK), annars 1. */
-export function truckSpotPoolK(state: Pick<SimulationState, 'economy'>): number {
-  return state.economy?.businessClass === 'foodtruck' && playerTruckSpotOf(state) === 'magasinsgatan' ? DISTRICTS.magasinsgatan.poolK : 1;
+/** Gatans gäster mot kvarterets samma kväll: Magasinsgatan har färre (DISTRICTS.magasinsgatan.poolK),
+ *  Sjön har ecoGuestK (ORDER 388 C): 1 + 0,2 × (1 − kvällens svinnandel / 0,15), begränsat 0,9–1,2.
+ *  Svinnandelen från KVÄLLEN INNAN (senaste eveningResult). Annars 1. */
+export function truckSpotPoolK(state: { economy?: SimulationState['economy'] | null }): number {
+  if (state.economy?.businessClass !== 'foodtruck') return 1;
+  const spot = playerTruckSpotOf(state);
+  if (spot === 'magasinsgatan') return DISTRICTS.magasinsgatan.poolK;
+  if (spot === 'sjon') {
+    const cap = DISTRICTS.capital.sjon;
+    const results = state.economy?.eveningResults ?? [];
+    const last = results.length > 0 ? results[results.length - 1] : null;
+    const wasteShare = last?.wasteShare ?? 0;
+    const raw = 1 + cap.k * (1 - wasteShare / cap.pivotWasteShare);
+    return Math.max(cap.min, Math.min(cap.max, raw));
+  }
+  return 1;
 }
 
 /** Vilka gäster som kommer till spelarens dörr: Magasinsgatans bybor, annars kvarterets (doorMix, null = byns). */

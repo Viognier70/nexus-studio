@@ -317,6 +317,15 @@ export interface EconomyState {
   // null + flaggas i rapporten tills Anders/D17 anger dem.
   loyaltyCardActive?: boolean;
   loyaltyCardSinceDay?: number | null;
+  // ORDER 388 A §2/§4 — genvägen: spelaren startade utan medalj. När första
+  // medaljen kommer erbjuder banken mellanskillnaden mot kunskapsvägen.
+  // shortcutTopUpTaken sätts när spelaren accepterat erbjudandet (en gång).
+  tookShortcut?: boolean;
+  shortcutTopUpTaken?: boolean;
+  // ORDER 388 C — Campus-kvarterets kapital: kväll på campus med ≥ 70 %
+  // nöjda gäster ger en portfoliopost "Visade kunskap inför kunniga gäster",
+  // högst en per vecka. Loggen är dayNumbers när evidens-raden tjänades in.
+  campusEvidenceLog?: number[];
   // ORDER 296 — risken. Saknas i äldre sparfiler: då har inget hänt än.
   risk?: RiskState;
   // ORDER 332 G — platsen spelarens foodtruck står på (sim/districts.ts). Saknas: Torget.
