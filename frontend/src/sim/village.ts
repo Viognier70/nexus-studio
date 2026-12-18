@@ -30,6 +30,7 @@
 // simuleringens slumpflöde inte flyttas.
 
 import { districtSpec, playerDistrictOf, playerPremisesOf, playerQuality, qualityWeight, PLAYER_DISTRICT, type DistrictId } from './districts';
+import { effectiveMenuRows } from './menuRows';
 import { refitClosedToday } from './ladderStep';
 import { BUSINESS_CLASSES, CONSEQUENCES, DISTRICTS, MARKET, PREMISES_MOVE, RUSH, VILLAGE, type Weekday } from './balance';
 import { calendarFor } from './calendar';
@@ -172,6 +173,19 @@ export function playerBillSek(state: SimulationState): number {
   return guests > 0 ? revenue / guests : VILLAGE.playerBillSek;
 }
 
+// ORDER 396 Del 5 — spelarens nota för en gästgrupp. När vagnen har raden
+// `vagnen-studentkorv` aktiv blir studentens nota raden:s `studentBillSek`.
+// Övriga gäster läser den vanliga playerBillSek.
+export function playerBillSekForType(state: SimulationState, type: PoolType): number {
+  const base = playerBillSek(state);
+  if (type !== 'student') return base;
+  if (state.economy?.businessClass !== 'foodtruck') return base;
+  const rows = effectiveMenuRows(state, 'vagnen');
+  const student = rows.find((r) => r.id === 'vagnen-studentkorv');
+  const override = (student as { studentBillSek?: number } | undefined)?.studentBillSek;
+  return typeof override === 'number' ? override : base;
+}
+
 export function playerTaste(state: Pick<SimulationState, 'businessClass'>) {
   return VILLAGE.playerTaste[state.businessClass] ?? VILLAGE.playerTaste.default;
 }
@@ -232,7 +246,23 @@ function qualityOf(state: SimulationState, v: VenueTonight, d: DistrictId): numb
 // Varje typs vikter över kvällens öppna krogar, med gästerna i kvarteret d.
 function weightsByType(state: SimulationState, venues: VenueTonight[], d: DistrictId = PLAYER_DISTRICT): Record<PoolType, number[]> {
   const out = {} as Record<PoolType, number[]>;
-  for (const t of POOL_TYPES) out[t] = venues.map((v) => (v.open ? venueWeight(t, tasteOf(state, v), v.stars, v.billSek, d, qualityOf(state, v, d)) : 0));
+  // ORDER 396 Del 5 — om studentkorv-raden är aktiv, boostas spelarens taste
+  // för student med rad:s studentTasteK. Priset ensamt räcker inte för att
+  // vinna studenter (båda under comfort 130).
+  const rows = state.economy?.businessClass === 'foodtruck' ? effectiveMenuRows(state, 'vagnen') : [];
+  const studentRow = rows.find((r) => r.id === 'vagnen-studentkorv') as { studentTasteK?: number } | undefined;
+  const studentK = studentRow?.studentTasteK ?? 1;
+  for (const t of POOL_TYPES) {
+    out[t] = venues.map((v) => {
+      if (!v.open) return 0;
+      const effectiveBill = (v.kind === 'player') ? playerBillSekForType(state, t) : v.billSek;
+      let taste = tasteOf(state, v);
+      if (v.kind === 'player' && t === 'student' && studentK !== 1) {
+        taste = { ...taste, student: taste.student * studentK };
+      }
+      return venueWeight(t, taste, v.stars, effectiveBill, d, qualityOf(state, v, d));
+    });
+  }
   return out;
 }
 

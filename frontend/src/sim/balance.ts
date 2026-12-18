@@ -1348,6 +1348,24 @@ export const MENU_ROWS = {
       effect: 'Fast högre pris; färre men dyrare gäster. Öppnas i bistron.',
       guestGroup: 'high',
       billFactor: 1.35, costFactor: 1.18
+    },
+    {
+      // Beslut 2026-12-18 (ORDER 396), baslinje, kalibreras.
+      // Studentkorven: gäller bara gäster av typen student (studentBillSek 59 kr).
+      // Övriga gästers nota påverkas inte (billFactor 1,0 för icke-student).
+      // Raden tar en menyplats som de andra raderna. Kravet stensota brons
+      // (samma som inträdesprovet) så raden är tillgänglig från start.
+      // studentTasteK: bonus till spelarens taste.student (tasteK gånger) så
+      // priset HJÄLPER. Bara priset räcker inte: student-comfort är 130 kr,
+      // så både 59 och pizzeria-grytans 120 kr ligger under och ger
+      // priceWeight = 1. Bonusen gör att vagnen kan vinna studenter.
+      id: 'vagnen-studentkorv', name: 'Studentkorven',
+      requires: { pavilion: 'stensota', level: 'brons' },
+      effect: 'Egen rad för studenter: notan blir 59 kr för dem, övriga oförändrat',
+      guestGroup: 'student',
+      billFactor: 1.0, costFactor: 0.95,
+      studentBillSek: 59,
+      studentTasteK: 3.0
     }
   ] as const,
   vinbaren: [

@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "n": 20,
+    "meanResult": 3810,
+    "meanStudentsApprox": 38
+  },
+  "results": [
+    {
+      "seed": 200,
+      "avgResultSek": 4044,
+      "avgStudents": 41
+    },
+    {
+      "seed": 201,
+      "avgResultSek": 3921,
+      "avgStudents": 40
+    },
+    {
+      "seed": 202,
+      "avgResultSek": 4751,
+      "avgStudents": 44
+    },
+    {
+      "seed": 203,
+      "avgResultSek": 3248,
+      "avgStudents": 36
+    },
+    {
+      "seed": 204,
+      "avgResultSek": 3623,
+      "avgStudents": 36
+    },
+    {
+      "seed": 205,
+      "avgResultSek": 4591,
+      "avgStudents": 39
+    },
+    {
+      "seed": 206,
+      "avgResultSek": 4363,
+      "avgStudents": 43
+    },
+    {
+      "seed": 207,
+      "avgResultSek": 4280,
+      "avgStudents": 42
+    },
+    {
+      "seed": 208,
+      "avgResultSek": 3793,
+      "avgStudents": 37
+    },
+    {
+      "seed": 209,
+      "avgResultSek": 3724,
+      "avgStudents": 37
+    },
+    {
+      "seed": 210,
+      "avgResultSek": 4097,
+      "avgStudents": 38
+    },
+    {
+      "seed": 211,
+      "avgResultSek": 3833,
+      "avgStudents": 37
+    },
+    {
+      "seed": 212,
+      "avgResultSek": 2501,
+      "avgStudents": 29
+    },
+    {
+      "seed": 213,
+      "avgResultSek": 3883,
+      "avgStudents": 36
+    },
+    {
+      "seed": 214,
+      "avgResultSek": 3597,
+      "avgStudents": 36
+    },
+    {
+      "seed": 215,
+      "avgResultSek": 4200,
+      "avgStudents": 39
+    },
+    {
+      "seed": 216,
+      "avgResultSek": 2810,
+      "avgStudents": 31
+    },
+    {
+      "seed": 217,
+      "avgResultSek": 4394,
+      "avgStudents": 42
+    },
+    {
+      "seed": 218,
+      "avgResultSek": 3341,
+      "avgStudents": 35
+    },
+    {
+      "seed": 219,
+      "avgResultSek": 3196,
+      "avgStudents": 35
+    }
+  ]
+}
