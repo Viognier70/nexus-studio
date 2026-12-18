@@ -1,0 +1,22 @@
+{
+  "seeds": 20,
+  "daysPerSeed": 7,
+  "perVariant": {
+    "today": {
+      "wins": 0,
+      "total": 120,
+      "winRate": "0%"
+    },
+    "studentkvall": {
+      "wins": 0,
+      "total": 120,
+      "winRate": "0%"
+    },
+    "cheapestMenu": {
+      "wins": 0,
+      "total": 120,
+      "winRate": "0%",
+      "cheapestRowId": "vagnen-rotfrukt"
+    }
+  }
+}
