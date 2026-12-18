@@ -226,8 +226,8 @@ function summarize(rows: DayRow[], strategy: Strategy): StratSummary {
 
 describe('ORDER 394 Del 4 — kör om 390 + 391F med rep per vecka', () => {
   it('skriver tabellen till reports/order394/rerun.json', { timeout: 4800000 }, () => {
-    // Minskat till 10 frön för hållbar körtid — vid behov justera upp.
-    const SEEDS = Array.from({ length: 10 }, (_, i) => 300 + i);
+    // ORDER 395 Del 4 — 20 frön per spec.
+    const SEEDS = Array.from({ length: 20 }, (_, i) => 300 + i);
     const DAYS = 4 * WEEK.daysPerWeek;
     const STRATEGIES: Strategy[] = ['kunnig', 'alltidMax', 'alltidKortDatum', 'ignorerande'];
     const perStrategy: Record<Strategy, DayRow[]> = {
