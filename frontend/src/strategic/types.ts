@@ -2205,6 +2205,8 @@ export type SimAction =
   | { type: 'BEGIN_INTRODUCTION' }
   // ORDER 300b — spelaren ändrar svaret om forskningen i menyn.
   | { type: 'SET_RESEARCH_CONSENT'; on: boolean }
+  // ORDER 400 Del 4.3 — spelaren väljer eller byter inriktning.
+  | { type: 'SET_PLAYER_FOCUS'; focus: PlayerFocus | null }
   | { type: 'SAY_UNLOCKED' }
   // ORDER 266 — rycka in själv (action-knappen).
   // ORDER 043 v3 §10 step 5 agency-staff mid-service offer response.
@@ -2392,7 +2394,14 @@ export interface PlayerRegistration {
   // sparfilen; inget skickas någonstans. Saknas i äldre sparfiler: inget svar,
   // alltså inget deltagande.
   research?: boolean;
+  // ORDER 400 Del 4.3 (Anders 2026-12-18) — spelarens inriktning. Åsa ger råd
+  // efter den: kock/maltidskreator → Metodköket; sommelier → Stensöta;
+  // null/undefined → Åsa nämner alla platser i Måltidens hus.
+  focus?: PlayerFocus | null;
 }
+
+// ORDER 400 Del 4.3 — spelarens valda inriktning (yrkesspåret).
+export type PlayerFocus = 'kock' | 'maltidskreator' | 'sommelier';
 
 // ORDER 303 C — ett svar i kväll, för morgonens recension.
 export type ConsequenceSeverity = 'mild' | 'medium' | 'grave';

@@ -753,6 +753,11 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // ORDER 300b — bara lokalt; ingen data skickas någonstans.
       if (!state.player) return state;
       return { ...state, player: { ...state.player, research: action.on } };
+    case 'SET_PLAYER_FOCUS':
+      // ORDER 400 Del 4.3 — spelaren väljer inriktning. Åsa läser den i
+      // mentor-kontexten och anpassar råden.
+      if (!state.player) return state;
+      return { ...state, player: { ...state.player, focus: action.focus } };
     case 'CHOOSE_CLASS':
       return chooseClass(state, action.to);
     case 'SELL_BUSINESS':

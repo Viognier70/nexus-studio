@@ -93,6 +93,11 @@ export function useMentor(): MentorView {
   if (sim.pavilionVisit !== null) step = null;
 
   const t = strings.introduction;
+  // ORDER 400 Del 4.3 — Åsas practice-replik varierar efter spelarens
+  // inriktning (player.focus). Övriga steg (exam, bank, farewell, service,
+  // unlocked) är desamma.
+  const focus = sim.player?.focus ?? null;
+  const practiceLine = (focus && t.practiceByFocus[focus]) ?? t.steps.practice;
   const line = step === null
     ? null
     : step === 'farewell'
@@ -101,7 +106,9 @@ export function useMentor(): MentorView {
         ? strings.screens.mentor.service
         : step === 'unlocked'
           ? t.unlocked
-          : t.steps[step];
+          : step === 'practice'
+            ? practiceLine
+            : t.steps[step];
   const i = step ? MENTOR_STEPS.indexOf(step) : -1;
   const showScreen = step !== null && (step === 'unlocked' || (!m.skipped && (step === 'farewell' || step === 'service' || !m.acknowledged.has(step))));
 

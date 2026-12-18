@@ -1010,8 +1010,10 @@ export const TABLE = {
     unlocked: { sv: 'Nu har du visat vad du kan, och du kan börja satsa.', en: 'Now you have shown what you can do, and you can start to invest.' },
     steps: {
       practice: {
-        sv: 'Välkommen till Grythyttan. Jag kommer från Campus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus och öva i Stensöta, där sommelierna håller till. Inget står på spel.',
-        en: "Welcome to Grythyttan. I'm from Campus and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal and practise in Stensöta, where the sommeliers are. Nothing is at stake."
+        // Fallback (focus null/undefined): Åsa nämner alla platser i Måltidens hus
+        // och vad de prövar. ORDER 400 Del 4.3 (Anders 2026-12-18).
+        sv: 'Välkommen till Grythyttan. Jag kommer från Campus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus — Metodköket för kock och måltidskreatör, Stensöta för sommelier, Måltidsbiblioteket för teori, Gastronomiska teatern för hantverk, Kalastorget för omdöme. Inget står på spel.',
+        en: "Welcome to Grythyttan. I'm from Campus and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal — Metodköket for chefs and meal creators, Stensöta for sommeliers, Måltidsbiblioteket for theory, Gastronomiska teatern for craft, Kalastorget for judgement. Nothing is at stake."
       },
       exam: {
         sv: 'Bra. Nu inträdesprovet i samma paviljong: åtta frågor, och sex rätt ger brons. Går det inte, gör om det. I dag räknas besöken inte bland dagens val.',
@@ -1022,6 +1024,23 @@ export const TABLE = {
       bank: {
         sv: 'Du har klarat inträdet. Det står en foodtruck ledig vid Torget. Den är din, om du vill.',
         en: "You have passed the entrance exam. There is a food truck free on the square. It is yours, if you want it."
+      }
+    },
+    // ORDER 400 Del 4.3 (Anders 2026-12-18, beslut avsnitt 5) — Åsas råd
+    // efter inriktning. Kock/måltidskreatör → Metodköket. Sommelier → Stensöta.
+    // Har spelaren inte valt: `steps.practice` (ovan) nämner alla platser.
+    practiceByFocus: {
+      kock: {
+        sv: 'Välkommen till Grythyttan. Jag kommer från Campus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus och öva i Metodköket, där kockarna håller till. Inget står på spel.',
+        en: "Welcome to Grythyttan. I'm from Campus and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal and practise in Metodköket, where the chefs are. Nothing is at stake."
+      },
+      maltidskreator: {
+        sv: 'Välkommen till Grythyttan. Jag kommer från Campus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus och öva i Metodköket, där måltidskreatörerna håller till. Inget står på spel.',
+        en: "Welcome to Grythyttan. I'm from Campus and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal and practise in Metodköket, where the meal creators are. Nothing is at stake."
+      },
+      sommelier: {
+        sv: 'Välkommen till Grythyttan. Jag kommer från Campus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus och öva i Stensöta, där sommelierna håller till. Inget står på spel.',
+        en: "Welcome to Grythyttan. I'm from Campus and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal and practise in Stensöta, where the sommeliers are. Nothing is at stake."
       }
     },
     farewell: {
