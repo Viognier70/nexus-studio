@@ -983,25 +983,22 @@ export const TABLE = {
       kicker: { sv: 'Måltidens hus · Liggaren', en: 'The House of the Meal · The ledger' },
       heading: { sv: 'Alla som bor här skriver in sig.', en: 'Everyone who lives here signs in.' },
       nameLabel: { sv: 'Ditt namn', en: 'Your name' },
+      // ORDER 400 Del 5 (Anders 2026-12-18) — Skriv inga samtyckestexter.
+      // Platshållartexter till Anders. Spelet är spelbart med ett nej, och
+      // ingen data skickas vid vare sig ja eller nej förrän Anders text finns.
       consentBody: {
-        sv: 'Det du lär dig här skrivs in i boken och följer med dig. Skriv under, så vet huset att det är ditt.',
-        en: "What you learn here goes into the book and stays with you. Sign, so the house knows it's yours."
+        sv: '[Anders text: samtycke, huvudbrödtext]',
+        en: '[Anders text: consent, main body]'
       },
-      // ORDER 300b (Anders 2026-10-05) — forskningen. ORDER 384F (Anders 2026-12-11, A7) —
-      // UTKAST – ej juridiskt granskad. Texten ska tas fram av Örebro universitets
-      // dataskyddsombud/jurist och vid forskning prövas enligt etikprövningslagen.
-      // Code bygger bara strukturen: inga förkryssade rutor, separata val för "spela"
-      // och "bidra med anonymiserade data till forskning", kan återkallas från menyn,
-      // ingen data skickas någonstans innan samtycke finns.
-      draftMarker: { sv: 'UTKAST – ej juridiskt granskad', en: 'DRAFT – not legally reviewed' },
+      draftMarker: { sv: 'UTKAST — Anders text saknas', en: 'DRAFT — Anders text missing' },
       researchBody: {
-        sv: 'Nexus kan spara dina val anonymt för forskning om hur professionell kompetens utvecklas, vid Campus Grythyttan, Örebro universitet. Det är frivilligt, och du kan spela fullt ut utan att delta. Du kan ändra dig när som helst i menyn.',
-        en: 'Nexus can save your choices anonymously for research on how professional competence develops, at Campus Grythyttan, Örebro University. It is voluntary, and you can play fully without taking part. You can change your mind at any time in the menu.'
+        sv: '[Anders text: studien, kort förklaring och att det är frivilligt]',
+        en: '[Anders text: the study, brief explanation and that it is voluntary]'
       },
-      researchYes: { sv: 'Jag vill delta', en: 'I want to take part' },
-      researchNo: { sv: 'Nej tack', en: 'No thanks' },
-      researchMenu: { sv: 'Forskningen', en: 'Research' },
-      sign: { sv: 'Skriv under', en: 'Sign' },
+      researchYes: { sv: 'Ja, jag vill delta i studien', en: 'Yes, I want to take part in the study' },
+      researchNo: { sv: 'Nej tack, jag vill bara spela', en: 'No thanks, I just want to play' },
+      researchMenu: { sv: 'Studien', en: 'The study' },
+      sign: { sv: 'Spara och fortsätt', en: 'Save and continue' },
       withoutSigning: { sv: 'Fortsätt utan att skriva under', en: 'Continue without signing' },
       back: { sv: 'Tillbaka', en: 'Back' }
     },
@@ -1290,15 +1287,14 @@ export const TABLE = {
       h3: { sv: 'Hur spelet använder modellen', en: 'How the game uses the model' },
       p3: { sv: 'Proven i Måltidens hus prövar framför allt Veta och Göra. Kvällen prövar Bedöma, och varje svar i portfolion visar vilken form det byggde på.', en: 'The exams in Måltidens Hus mainly test Know and Do. The evening tests Judge, and every answer in the portfolio shows which form it built on.' },
       h4: { sv: 'Referenser', en: 'References' },
-      // ORDER 386 v12 (Anders 2026-12-14) — Gustafsson (FAMM) och Flyvbjerg bytta
-      // mot Herdenstam 2004/2011 (avhandlingar) och Crichton-Fock & Spence 2024,
-      // plus en rad om att avhandlingarna publicerades under namnet Herdenstam
-      // med ORCID och gusto.science/foundation.
+      // ORDER 400 Del 6.5 (Anders 2026-12-18) — namnen på verkliga personer
+      // borttagna. r1 kvar (antiken, inte en nutida person). Övriga rader
+      // är platshållare tills Anders text landar.
       r1: { sv: 'Aristoteles, Nikomachiska etiken, bok VI.', en: 'Aristotle, Nicomachean Ethics, Book VI.' },
-      r2: { sv: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiatavhandling, KTH.', en: 'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen [The aesthetics of sensory experience: the wine taster, in the borderland between art and science]. Licentiate thesis, KTH.' },
-      r3: { sv: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster\'s double grip, from analysis to experience]. Doktorsavhandling, KTH.', en: 'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse [The working palate: the wine taster\'s double grip, from analysis to experience]. Doctoral thesis, KTH.' },
-      r4: { sv: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.', en: 'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.' },
-      r5: { sv: 'Avhandlingarna publicerades under namnet Herdenstam. ORCID: 0000-0003-3762-483X · gusto.science/foundation', en: 'The theses were published under the name Herdenstam. ORCID: 0000-0003-3762-483X · gusto.science/foundation' }
+      r2: { sv: '[Anders text: referens 2]', en: '[Anders text: reference 2]' },
+      r3: { sv: '[Anders text: referens 3]', en: '[Anders text: reference 3]' },
+      r4: { sv: '[Anders text: referens 4]', en: '[Anders text: reference 4]' },
+      r5: { sv: '[Anders text: referens 5]', en: '[Anders text: reference 5]' }
     },
     // C8 kvällens prov — bandet överst med orsaken och strålkastaren
     test: {
@@ -3657,9 +3653,11 @@ export const TABLE = {
     open: { sv: 'Kunskapsgrunden', en: 'The knowledge foundation' },
     label: { sv: 'Måltidsbiblioteket', en: 'Måltidsbiblioteket' },
     heading: { sv: 'Kunskapsgrunden', en: 'The knowledge foundation' },
+    // ORDER 400 Del 6.5 — namnen på verkliga personer borttagna.
+    // Attribution-texten är nu platshållare tills Anders text landar.
     attribution: {
-      sv: 'Kunskapsformerna episteme, techne och phronesis kommer från Aristoteles. Urvalet, tolkningen och hur de används i professionell praktik är TRIAD-modellen, utvecklad av Anders Crichton-Fock (tidigare Herdenstam), Campus Grythyttan, Örebro universitet.',
-      en: 'The forms of knowledge episteme, techne and phronesis come from Aristotle. The selection, the interpretation and how they are used in professional practice are the TRIAD model, developed by Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
+      sv: '[Anders text: kunskapsgrundens ursprung — utan namn på verkliga personer]',
+      en: '[Anders text: origin of the knowledge foundation — without names of real people]'
     },
     formsHeading: { sv: 'Tre kunskapsformer', en: 'Three forms of knowledge' },
     // ORDER 350M (fynd 23) — ordningen E-T-P överallt i spelet. Tidigare hade Kunskapsgrunden E-P-T.
@@ -3680,16 +3678,15 @@ export const TABLE = {
     },
     gripHeading: { sv: 'Det dubbla greppet', en: 'The double grip' },
     grip: {
+      // ORDER 400 Del 6.5 — namn på verkliga personer borttagna.
       sv: [
-        'Det dubbla greppet är Crichton-Focks begrepp. Det utvecklar spänningen i Diderots Paradoxe sur le comédien (ca 1773), men termen är inte Diderots.',
-        'Greppet håller analys och upplevelse samtidigt. Det är inte först analys och sedan upplevelse.',
+        'Det dubbla greppet håller analys och upplevelse samtidigt. Det är inte först analys och sedan upplevelse.',
         'Analysen isolerar, praktiken förverkligar, omdömet integrerar.',
         'Analytiskt och analogiskt är två register, inte två nivåer. Inget av dem är finare än det andra.',
         'Tyst kunskap är ingen fjärde form. Den finns i alla tre.'
       ] as string[],
       en: [
-        'The double grip is Crichton-Fock’s concept. It develops the tension in Diderot’s Paradoxe sur le comédien (c. 1773), but the term is not Diderot’s.',
-        'The grip holds analysis and experience at the same time. It is not analysis first and experience after.',
+        'The double grip holds analysis and experience at the same time. It is not analysis first and experience after.',
         'Analysis isolates, practice realises, judgement integrates.',
         'Analytical and analogical are two registers, not two levels. Neither is finer than the other.',
         'Tacit knowledge is not a fourth form. It is present in all three.'
@@ -3708,25 +3705,20 @@ export const TABLE = {
         '“In creative work the formal demand for truth is not what matters. What becomes is what is essential.”'
       ] as string[]
     },
-    quoteBy: { sv: '— Crichton-Fock, Den arbetande gommen (2011)', en: '— Crichton-Fock, Den arbetande gommen (2011)' },
+    // ORDER 400 Del 6.5 — namnet på verklig person borttaget.
+    quoteBy: { sv: '[Anders text: källa till citat]', en: '[Anders text: source of quotations]' },
     sourcesHeading: { sv: 'Källor', en: 'Sources' },
+    // ORDER 400 Del 6.5 — namnen på verkliga personer borttagna. Platshållare
+    // tills Anders text landar.
     sources: {
-      sv: [
-        'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen. Licentiatavhandling, KTH.',
-        'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse. Doktorsavhandling, KTH.',
-        'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.'
-      ] as string[],
-      en: [
-        'Herdenstam, A. P. F. (2004). Sinnesupplevelsens estetik: vinprovaren, i gränslandet mellan konsten och vetenskapen. Licentiate thesis, KTH.',
-        'Herdenstam, A. P. F. (2011). Den arbetande gommen: vinprovarens dubbla grepp, från analys till upplevelse. Doctoral thesis, KTH.',
-        'Crichton-Fock, A. P. F. & Spence, C. (2024). The imitation game – exploring the double-grip analysis for creating analog wines. Journal of Wine Research, 35(2), 139–159.'
-      ] as string[]
+      sv: ['[Anders text: källor]'] as string[],
+      en: ['[Anders text: sources]'] as string[]
     },
     sourcesNote: {
-      sv: 'Avhandlingarna från 2004 och 2011 publicerades under namnet Herdenstam. ORCID: 0000-0003-3762-483X.',
-      en: 'The theses from 2004 and 2011 were published under the name Herdenstam. ORCID: 0000-0003-3762-483X.'
+      sv: '[Anders text: not om källor]',
+      en: '[Anders text: note on sources]'
     },
-    more: { sv: 'Mer om modellen: gusto.science/foundation', en: 'More about the model: gusto.science/foundation' },
+    more: { sv: '[Anders text: läs mer-länk]', en: '[Anders text: read-more link]' },
     // ORDER 380F (Anders 2026-12-09, provspelet) — härkomstraden överst i modalen så spelaren
     // vet var hen är ("Måltidens hus → Måltidsbiblioteket → Kunskapsgrunden").
     breadcrumb: { sv: 'Måltidens hus → Måltidsbiblioteket → Kunskapsgrunden', en: 'The House of the Meal → Måltidsbiblioteket → The knowledge foundation' },
@@ -3739,9 +3731,11 @@ export const TABLE = {
     menuItem: { sv: 'Eftertexter', en: 'Credits' },
     heading: { sv: 'Eftertexter', en: 'Credits' },
     studio: { sv: 'Nexus Studio', en: 'Nexus Studio' },
+    // ORDER 400 Del 6.5 — namnen på verkliga personer borttagna. Platshållare
+    // tills Anders text landar.
     model: {
-      sv: 'Kunskapsgrunden: TRIAD-modellen och det dubbla greppet, Anders Crichton-Fock (tidigare Herdenstam), Campus Grythyttan, Örebro universitet.',
-      en: 'The knowledge foundation: the TRIAD model and the double grip, Anders Crichton-Fock (formerly Herdenstam), Campus Grythyttan, Örebro University.'
+      sv: '[Anders text: krediter till kunskapsgrunden]',
+      en: '[Anders text: credits for the knowledge foundation]'
     }
   },
   // ORDER 350Q (Anders 2026-12-04) — menyvalet: spelaren väljer menyraderna själv.
