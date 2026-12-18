@@ -38,17 +38,18 @@ const GROUP_COLOR: Record<RadarDot['groupId'], string> = {
 export function RadarPanel() {
   const sim = useSimState();
   const live = useSyncExternalStore(subscribeVillageLive, villageLive, villageLive);
+  // ORDER 399 Del 4 L — useRef måste köras varje render (Rules of Hooks),
+  // före alla early returns. Innan fixen crashade RadarPanel vid service-start
+  // ("Rendered more hooks than during the previous render") eftersom morgonens
+  // early-return hoppade över useRef men lunch/dinner kom åt dem.
+  const prevRef = useRef<Map<string, boolean>>(new Map());
+  const switchRef = useRef<Map<string, number>>(new Map());
   // Visa radarn under servicen (lunch/dinner) och bara för foodtruck.
   const inService = sim.day.period === 'lunch' || sim.day.period === 'dinner';
   if (!inService) return null;
   if (sim.economy.businessClass !== 'foodtruck') return null;
 
   const dots = live.radarDots ?? [];
-
-  // ORDER 391 Del 4 — spåra byten: om en walker gick från towardPlayer=true
-  // till false, blossa dess prick i SWITCH_FLASH_MS.
-  const prevRef = useRef<Map<string, boolean>>(new Map());
-  const switchRef = useRef<Map<string, number>>(new Map());
   const now = Date.now();
   const nextPrev = new Map<string, boolean>();
   for (const d of dots) {

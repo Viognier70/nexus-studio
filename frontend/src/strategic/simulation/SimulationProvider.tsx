@@ -18,6 +18,8 @@ import { harnessParams } from '../testHarness/urlParams';
 import { capacityForBusiness } from '../business/businessClass';
 import { TASK_BASE_TICKS } from './economics';
 import { effectiveSpeed } from './consequence';
+import { openFoodtruck } from '../../sim/ladder';
+import { openFirstBusiness } from '../../sim/economy';
 
 // ORDER 260 — dev-only tempo-övergång. Skriv om greet/order/serve till
 // förr-ORDER-253-värden (ORDER 251-tempot) när `#playtest=1&tempo=251`.
@@ -40,6 +42,33 @@ function applyDevBusinessOverride(state: SimulationState): SimulationState {
   const override = harnessParams.business;
   if (!override) return state;
   if (override === state.businessClass) return state;
+  // ORDER 399 Del 4 K — foodtruck-genvägen gick förut bara via state.businessClass,
+  // så ForberedKvallen, Inköp och Satsningar (som läser economy.businessClass)
+  // syntes aldrig. Öppna verksamheten på riktigt (inklusive köket) för att hålla
+  // state konsekvent. ForberedKvallen kräver också namn — sätts i StrategicApp.
+  if (override === 'foodtrucken') {
+    const opened = openFoodtruck(state);
+    return {
+      ...opened,
+      economy: { ...opened.economy, foodtruckCuisine: 'svensk-grill' },
+      policies: { ...opened.policies, capacity: capacityForBusiness(override, opened.policies.staffCount) }
+    };
+  }
+  // Övriga klasser via openFirstBusiness så economy.businessClass sätts.
+  const economyIdByRoom: Record<string, 'restaurang' | 'olkrog' | 'gastgiveri'> = {
+    kvarterskrogen: 'restaurang',
+    ölkrogen: 'olkrog',
+    gästgiveriet: 'gastgiveri'
+  };
+  const economyId = economyIdByRoom[override];
+  if (economyId) {
+    const opened = openFirstBusiness(state, economyId);
+    return {
+      ...opened,
+      businessClass: override,
+      policies: { ...opened.policies, capacity: capacityForBusiness(override, opened.policies.staffCount) }
+    };
+  }
   return {
     ...state,
     businessClass: override,

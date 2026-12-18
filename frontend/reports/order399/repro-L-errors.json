@@ -1,0 +1,6 @@
+[
+  {
+    "type": "console",
+    "message": "Warning: Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://reactjs.org/link/setstate-in-render%s ScenarioOverlay SimulationProvider SimulationProvider \n    at SimulationProvider (http://localhost:5173/src/strategic/simulation/SimulationProvider.tsx:145:38)\n    at CameraProvider (http://localhost:5173/src/strategic/camera/CameraContext.tsx:59:34)\n    at BusinessProvider (http://localhost:5173/src/strategic/business/BusinessContext.tsx:31:36)\n    at StrategicApp (http://localhost:5173/src/strategic/StrategicApp.tsx?t=1797596876493:122:21)\n    at Root (http://localhost:5173/src/main.tsx?t=1797596876493:36:29)"
+  }
+]

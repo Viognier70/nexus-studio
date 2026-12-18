@@ -299,6 +299,8 @@ export interface TruckWasteSettlement {
   carriedPortions: number;
   /** ORDER 390C — kort-datum-portioner som slängdes (för bokslut och eko-minus). */
   shortDateWastedPortions: number;
+  /** ORDER 399 Del 1 — slängt per vara (portions), rapporteras till Del 1-mätningen. */
+  wastedPortionsByItem?: { korv: number; bread: number; extras: number };
 }
 
 /**
@@ -342,7 +344,13 @@ export function settleTruckWaste(inv: TruckInventory, day: number): { inv: Truck
     wasteFeeSek,
     wastedSek: Math.round(wastedGoodsSek) + wasteFeeSek,
     carriedPortions,
-    shortDateWastedPortions: Math.round(shortDateWastedPortions)
+    shortDateWastedPortions: Math.round(shortDateWastedPortions),
+    // ORDER 399 Del 1 — slängt per vara (extras räknas till portionsekvivalenter).
+    wastedPortionsByItem: {
+      korv: Math.round(wastedByItem.korv ?? 0),
+      bread: Math.round(wastedByItem.bread ?? 0),
+      extras: Math.round((wastedByItem.extras ?? 0) / TRUCK_INVENTORY.extrasPerPortion)
+    }
   };
   return { inv: { lots: kept, startPortions: 0, servedTonight: 0 }, waste };
 }

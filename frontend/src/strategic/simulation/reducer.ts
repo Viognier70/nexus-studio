@@ -2789,6 +2789,15 @@ function payGuest(draft: SimulationState, guest: Guest, revenueMult: number, inL
           draft.day.walkedCount = (draft.day.walkedCount ?? 0) + 1;
           return;
         }
+        // Beslut 2026-12-18 (ORDER 399), baslinje, kalibreras. En REN portion
+        // vid luckan (ingen gårdagens bröd) lyfter nöjdheten så "happy"-
+        // signalen fungerar för vagnen. Spelstarten 0,72 + 0,15 = 0,87
+        // > HAPPY_THRESHOLD (0,85). Gårdagens bröd behåller "unhappy"-
+        // signalen (0,612 < 0,65), och halv-portion efter lyftet går också
+        // under unhappy-tröskeln (0,87 × 0,7 = 0,609).
+        if (!result.staleBread) {
+          guest.satisfaction = Math.min(1, guest.satisfaction + 0.15);
+        }
       }
       rev = (truck ? FOODTRUCK.billSek : revenuePerGuest(draft.policies)) * revenueMult * legacyBillFactor(guest);
       // ORDER 389C — "Dela de sista": halva portioner ger halvt pris och

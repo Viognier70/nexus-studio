@@ -129,7 +129,7 @@ export function StrategicApp({ startIntroduction = false, onNewGame, player, ope
     return <WebGLFallback onRestart={() => window.location.reload()} />;
   }
   return (
-    <BusinessProvider initialName={provState ? provBusinessName(prov!.name, lang) : null}>
+    <BusinessProvider initialName={provState ? provBusinessName(prov!.name, lang) : (harnessParams.business === 'foodtrucken' ? 'Testvagnen' : null)}>
       <CameraProvider>
         <SimulationProvider seed={harnessParams.seed ?? undefined} startIntroduction={startIntroduction} player={player} initialState={provState}>
           <SaveProvider>
