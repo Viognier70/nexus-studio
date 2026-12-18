@@ -148,32 +148,39 @@ Anders provspelade (efter f167be41) och spelet slutade fungera när service skul
 
 Verifierat med `scripts/order399-repro-K.mjs` i synlig Chrome: `#playtest=1&business=foodtruck` landar nu i ForberedKvallen med alla fem tabs klickbara, och stegknapparna i Inköp samt satsnings-raderna svarar.
 
-### §1 — Bankens besked i morgonrutan inklusive introt
+### §1 — Bankens besked i morgonrutan inklusive introt (commit ea241203)
 
-Återstår. Flaggat.
+MentorPanel-skärmen är full-screen (`position: fixed; inset: 0; z-index: 55; background: #241f1d`). `MorningBankBesked` i huvudlayouten gömdes bakom den under introduktionen.
 
-### §2 — Utvecklarlägen för skärmbilder 388A/C/D
+Fix i `MentorPanel.tsx`: rendera `<BankBeskedPanel />` i mentor-skärmens övre högra yta när `progression(s).bankState !== 'operational'`. Manuell verifiering i Chrome: bank-panelen syns top-right med Åsa + repliken i sin kolumn.
 
-Återstår. Flaggat.
+### §2 — Utvecklarlägen för skärmbilder 388A/C/D (commit c118995b)
 
-### §3 — Spela igenom en vecka × 2 i synlig Chrome
+`scripts/order388-shots.mjs` uppdaterat:
+- **388A**: `RESET_TO_EXAM` dispatchas efter playtest+foodtruck. `economy.businessClass=null` → `bankState='needMedal'`. Top-level `state.businessClass` behålls så scenen (PlayerBusiness/RestaurantScene) inte kraschar.
+- **388D**: `foodtruckCuisine` rensas + `tookShortcut=true` + `genvagAcknowledged=false` så WheelGate renderar GenvagsSida. 388D tas FÖRE 388A för att undvika WebGL-context-loss från 388A:s remount.
+- **388C**: `DEV_SEED_EVENING_RESULTS` seedar tre dagars bokslut. Bokslutsvyn öppnas INTE automatiskt (flaggat).
 
-Återstår efter §1/§2. Flaggat.
+Alla 10 skärmbilder (5 × 2 storlekar) genereras: 388A, 388B, 388D, 388F fulla; 388C delvis.
 
-### §4 — Uppdatera PROVSPEL_2026-12-18.md
+### §3 — Spela igenom en vecka × 2 i synlig Chrome (delvis)
 
-Återstår. Flaggat.
+`scripts/order399-playthrough.mjs` kör kunskapsvägen + genvägen i synlig Chrome. Skärmbilder per dag (`förberedelsen`, `kvällen`, `bokslutet`) i `reports/order399/playthrough/`. Observationer i `observations.json`.
+
+**Dag 1 fungerar** i båda vägarna. **Dag 2+ fastnar**: efter END_EVENING advancar inte TICK:en till nästa morgon utan tillräckligt med sim-sekunder. Scriptens budget (300×dt=1 under service + 100×dt=10 efter END_EVENING) räcker för förste dagen men inte för dag-rollover. En riktig manuell genomspelning i Chrome återstår.
+
+### §4 — PROVSPEL_2026-12-18.md uppdaterad
+
+Lagt till avsnittet "4. Uppdateringar sedan ORDER 398 (ORDER 399)" med L, K, Del 4 §1, Del 4 §2 samt rykte-kalibreringen (Del 2) och kritisk kvot per vara (Del 1). Avsnittet "Känt ofärdigt" uppdaterat med nya flaggor (Del 3 mål 4, Del 4 §3 dag 2+, 388C).
 
 ## Flaggor (alla)
 
 | # | Flagga |
 |---|---|
 | 1 | Del 3 mål 4 regression: genvagMedProv når vinbaren v2,1 (före kunnig 2,4). Vidare arbete: höj cashSek-krav eller lägg till Metodkök-silver-krav. |
-| 2 | Del 4 §1 banken-i-introt återstår |
-| 3 | Del 4 §2 dev-lägen för 388A/C/D återstår |
-| 4 | Del 4 §3 manuell veckospelning i Chrome återstår |
-| 5 | Del 4 §4 PROVSPEL_2026-12-18.md ej uppdaterad |
-| 6 | Del 1: kunnig slänger så lite (0,4 / 1,1 / 0 %) att de tre kritiska kvoterna hamnar nära 1 — bröd är lägst (0,991) men inte "tydligt lägre" i absoluta tal |
+| 2 | Del 4 §2 388C-shot seedar bokslutsdata men öppnar inte bokslutsvyn automatiskt — skriptet tar morgonskärmbilden efter seed. |
+| 3 | Del 4 §3 playthrough-skriptet går stabilt dag 1; dag 2+ fastnar i dinner-perioden när END_EVENING+TICK inte ger tillräckligt med sim-sek för dag-rollover. Manuell genomspelning återstår. |
+| 4 | Del 1: kunnig slänger så lite (0,4 / 1,1 / 0 %) att de tre kritiska kvoterna hamnar nära 1 — bröd är lägst (0,991) men inte "tydligt lägre" i absoluta tal. |
 
 ## Sammanfattning (för Anders på en minut)
 
@@ -183,8 +190,10 @@ Verifierat med `scripts/order399-repro-K.mjs` i synlig Chrome: `#playtest=1&busi
 
 **Del 3** — Stegharnessen omkörd (20 frön × 6v × 6 spelartyper). Alla tre Del 2-rykte-mål uppfyllda: kunnig v6 **0,74**, alltidMax **0,36**, ignorerande **0,24**. 5 av 6 ORDER 398-mål uppfyllda (mål 4 regression: genvagMedProv v2,1 — flaggat).
 
-**Del 4** — **Två playtest-blockers rättade** före allt annat:
-- **§L**: `RadarPanel.tsx` bröt Rules of Hooks (useRef efter early-return) → kraschade vid service-start. Flyttade `useRef` före early-returns + skrev test som fångar regression.
-- **§K**: `applyDevBusinessOverride` satte bara `state.businessClass` (scen), inte `economy.businessClass` (regel) → ForberedKvallen öppnades aldrig i `#playtest=1&business=foodtruck`. Kör nu `openFoodtruck()` konsistent, sätter default-kök och namn.
-
-Resterande Del 4-punkter (bankens besked, dev-lägen, manuell veckospelning, PROVSPEL-dokument) flaggade.
+**Del 4** — Två playtest-blockers + tre av fyra under-punkter:
+- **§L** ✓: RadarPanel Rules-of-Hooks-fix + regressionstest.
+- **§K** ✓: applyDevBusinessOverride öppnar foodtruck fullt (econ + kök + namn).
+- **§1** ✓: BankBeskedPanel renderas i MentorPanel top-right under introt.
+- **§2** ✓ (delvis): 388A/388D-shots funktionella via dev-hooks; 388C seedar data men öppnar inte bokslutsvyn.
+- **§3** (delvis): kunskapsväg + genväg dag 1 fungerar i Chrome; dag 2+ fastnar i dinner-perioden utan manuell intervention.
+- **§4** ✓: PROVSPEL_2026-12-18.md uppdaterad.
