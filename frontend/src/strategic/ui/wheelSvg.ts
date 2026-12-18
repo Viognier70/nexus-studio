@@ -24,7 +24,9 @@ export const CZ: Array<[string, string]> = [
   ['bbq', 'M4 9h12v9H4zM16 12h4M8 5c0 2 2 2 2 4M12 5c0 2 2 2 2 4'],
   ['dumplings', 'M3 15c2-6 16-6 18 0ZM6 13l1-2M10 12v-2M14 12v-2M18 13l-1-2'],
   ['georgien', 'M2 13c4-6 16-6 20 0-4 6-16 6-20 0ZM12 13a3 3 0 1 0 .1 0'],
-  ['norden', 'M4 20 12 4l8 16ZM12 4v16M9 20l3-5 3 5']
+  // ORDER 401 Del 3: finskt och samiskt delat (beslut 2026-12-18 16:14).
+  ['finskt', 'M4 20 12 4l8 16ZM12 4v16'],
+  ['samiskt', 'M12 4l3 6 6 2-6 2-3 6-3-6-6-2 6-2z']
 ];
 
 export const CZCOL = ['#9e3b2c', '#c58a2e', '#4f6b45', '#2f4b6e', '#7a4e2a', '#6f5a74'];

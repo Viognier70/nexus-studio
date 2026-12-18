@@ -1272,7 +1272,13 @@ export const TABLE = {
       modeDecide: { sv: 'Hjulet avgör', en: 'The wheel decides' },
       modeTwo: { sv: 'Snurra igen eller välj mellan två', en: 'Spin again or choose between two' },
       modeFree: { sv: 'Välj fritt', en: 'Choose freely' },
-      modeNote: { sv: 'Valfriheten följer medaljerna och provresultatet.', en: 'The freedom follows your medals and exam result.' }
+      modeNote: { sv: 'Valfriheten följer medaljerna och provresultatet.', en: 'The freedom follows your medals and exam result.' },
+      // ORDER 401 Del 3 — D18 bild 11-13: tre lägen (vila/snurrar/resultat).
+      spinStart: { sv: 'Snurra hjulet', en: 'Spin the wheel' },
+      spinning: { sv: 'Hjulet snurrar …', en: 'The wheel is spinning …' },
+      centerIdle: { sv: 'Snurra', en: 'Spin' },
+      pickThis: { sv: (name: string) => `Välj ${name}`, en: (name: string) => `Choose ${name}` },
+      spinOnceMore: { sv: 'Snurra en gång till', en: 'Spin one more time' }
     },
     // C6 Byn i kväll — panelen uppe till höger med gäst/intäkt/dricks/betyg per krog
     byn: {

@@ -15,8 +15,40 @@ const CZ_TO_GAME: Record<string, TruckCuisineId> = {
   grill: 'svensk-grill',
   mexiko: 'mexikanskt',
   libanon: 'libanesiskt',
-  italien: 'italienskt'
+  italien: 'italienskt',
+  // ORDER 401 Del 3 — resterande CZ-nycklar mappas för att UI-listan ska
+  // kunna visa alla 24 kök med sina flaggor. Playable styrs av TRUCK_CUISINES.
+  balkan: 'balkan',
+  nordafrika: 'nordafrikanskt',
+  brasilien: 'brasilianskt',
+  thai: 'thailandskt',
+  smorrebrod: 'smorrebrod',
+  pinchos: 'pinchos-tapas',
+  indisk: 'indisk-gatumat',
+  vietnam: 'vietnamesiskt',
+  japan: 'japanskt',
+  korea: 'koreanskt',
+  grekland: 'grekiskt',
+  turkiet: 'turkiskt',
+  etiopien: 'etiopiskt',
+  peru: 'peruanskt',
+  karibien: 'karibiskt',
+  bbq: 'amerikansk-bbq',
+  dumplings: 'kinesiska-dumplings',
+  georgien: 'georgiskt',
+  finskt: 'finskt',
+  samiskt: 'samiskt'
 };
+
+// Flaggan som public-asset URL baserat på TRUCK_CUISINES.list.flag.
+function flagUrlFor(czId: string): string | null {
+  const gameId = CZ_TO_GAME[czId];
+  if (!gameId) return null;
+  const spec = TRUCK_CUISINES.list.find((c) => c.id === gameId);
+  if (!spec) return null;
+  const flag = (spec as { flag?: string }).flag;
+  return flag ? `/assets/flags/${flag}.svg` : null;
+}
 
 interface Props {
   // Antal val spelaren får (1 = hjulet avgör, 2 = välj mellan två, 3 = fritt val).
@@ -65,15 +97,23 @@ function nameFor(id: string, lang: 'sv' | 'en'): [string, string] {
   return [n, n];
 }
 
+// ORDER 401 Del 3 — hjulets tre faser per D18 bild 11-13: idle (i vila),
+// spinning (snurrar), result (resultat med flagga + kök-namn).
+type WheelPhase = 'idle' | 'spinning' | 'result';
+
 export function WheelOfCuisine({ choices, onDone }: Props) {
   const lang = useLanguage();
   const w = strings.d15.wheel;
   // Index på hjulet; defaultar till första spelbara (grill = svensk-grill).
   const defaultIdx = CZ.findIndex(([id]) => id === 'grill');
   const [sel, setSel] = useState<number>(defaultIdx);
-  const [spinning, setSpinning] = useState<boolean>(false);
+  // decide-läget startar i 'idle' — spelaren klickar "Snurra hjulet".
+  // two och free startar direkt i 'result' för att behålla valfriheten.
+  const modeKey: 'decide' | 'two' | 'free' = choices <= 1 ? 'decide' : choices === 2 ? 'two' : 'free';
+  const [phase, setPhase] = useState<WheelPhase>(modeKey === 'decide' ? 'idle' : 'result');
   const playableIndexes = CZ.map((_, i) => i).filter((i) => PLAYABLE.includes(CZ[i][0]));
   const [, longName] = nameFor(CZ[sel][0], lang);
+  const landedFlag = flagUrlFor(CZ[sel][0]);
 
   const svg = wheelSvgString(sel, (id) => nameFor(id, lang)[0]);
   const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -85,17 +125,25 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
     onDone(gameId);
   };
 
+  const startSpin = () => {
+    setPhase('spinning');
+    // Landar på en slumpad spelbar.
+    const pick = playableIndexes[Math.floor(Math.random() * playableIndexes.length)];
+    setTimeout(() => {
+      setSel(pick);
+      setPhase('result');
+    }, 1800);
+  };
+
   const spinAgain = () => {
-    setSpinning(true);
+    setPhase('spinning');
     setTimeout(() => {
       const next = playableIndexes[(playableIndexes.indexOf(sel) + 1) % playableIndexes.length];
       setSel(next);
-      setSpinning(false);
-    }, 500);
+      setPhase('result');
+    }, 1200);
   };
 
-  // Vilket läge är aktivt?
-  const modeKey: 'decide' | 'two' | 'free' = choices <= 1 ? 'decide' : choices === 2 ? 'two' : 'free';
   const modes: Array<{ key: 'decide' | 'two' | 'free'; label: string }> = [
     { key: 'decide', label: w.modeDecide },
     { key: 'two', label: w.modeTwo },
@@ -103,7 +151,7 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
   ];
 
   return (
-    <div className="nx nx-wheel-overlay" role="dialog" aria-modal="true" data-testid="wheel-of-cuisine">
+    <div className="nx nx-wheel-overlay" role="dialog" aria-modal="true" data-testid="wheel-of-cuisine" data-phase={phase}>
       <div className="nx-wheel-card">
         <div className="nx-wheel-topbar">
           <div className="nx-wheel-kicker">{strings.d14a.map.truck}</div>
@@ -113,30 +161,65 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
         </div>
         <div className="nx-wheel-body">
           {/* Vänster: hjulet */}
-          <div className="nx-wheel-stage" data-testid="wheel-stage" data-spinning={spinning}>
+          <div className="nx-wheel-stage" data-testid="wheel-stage" data-spinning={phase === 'spinning'}>
             <img src={dataUrl} alt={w.title} className="nx-wheel-svg" />
+            {phase === 'idle' && (
+              <div className="nx-wheel-center-label" data-testid="wheel-center-idle" aria-hidden>
+                {w.centerIdle}
+              </div>
+            )}
           </div>
           {/* Höger: info-ruta + modes + lista */}
           <div className="nx-wheel-side">
             <div className="nx-wheel-landed" data-testid="wheel-landed">
-              <div className="nx-wheel-landed-kicker">{w.landed}</div>
-              <div className="nx-wheel-landed-name">{longName}</div>
-              <div className="nx-wheel-landed-actions">
-                {modeKey === 'decide' && (
-                  <button type="button" className="nx-btn-primary-game" data-testid="wheel-accept" onClick={() => takePick(sel)}>{w.take}</button>
-                )}
-                {modeKey === 'two' && (
-                  <>
-                    <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>{w.take}</button>
-                    <button type="button" className="nx-btn-ghost-game" data-testid="wheel-again" onClick={spinAgain}>{w.again}</button>
-                  </>
-                )}
-                {modeKey === 'free' && (
-                  <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>
-                    {`${w.take}: ${longName}`}
+              {phase === 'idle' ? (
+                <>
+                  <div className="nx-wheel-landed-kicker">{w.title}</div>
+                  <button type="button" className="nx-btn-primary-game" data-testid="wheel-spin-start" onClick={startSpin}>
+                    {w.spinStart}
                   </button>
-                )}
-              </div>
+                </>
+              ) : phase === 'spinning' ? (
+                <>
+                  <div className="nx-wheel-landed-kicker">{w.title}</div>
+                  <button type="button" className="nx-btn-ghost-game" data-testid="wheel-spinning" disabled>
+                    {w.spinning}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="nx-wheel-landed-kicker">{w.landed}</div>
+                  <div className="nx-wheel-landed-name" data-testid="wheel-landed-name">
+                    {landedFlag && (
+                      <img src={landedFlag} alt="" className="nx-wheel-landed-flag" aria-hidden />
+                    )}
+                    <span>{longName}</span>
+                  </div>
+                  <div className="nx-wheel-landed-actions">
+                    {modeKey === 'decide' && (
+                      <>
+                        <button type="button" className="nx-btn-primary-game" data-testid="wheel-accept" onClick={() => takePick(sel)}>
+                          {w.pickThis(longName)}
+                        </button>
+                        <button type="button" className="nx-btn-ghost-game" data-testid="wheel-again" onClick={spinAgain}>
+                          {w.spinOnceMore}
+                        </button>
+                      </>
+                    )}
+                    {modeKey === 'two' && (
+                      <>
+                        <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>{w.pickThis(longName)}</button>
+                        <button type="button" className="nx-btn-ghost-game" data-testid="wheel-again" onClick={spinAgain}>{w.again}</button>
+                      </>
+                    )}
+                    {modeKey === 'free' && (
+                      <button type="button" className="nx-btn-primary-game" data-testid="wheel-pick-this" onClick={() => takePick(sel)}>
+                        {w.pickThis(longName)}
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
             </div>
             <div className="nx-wheel-modes">
               {modes.map((mm) => (
@@ -149,7 +232,8 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
                 const play = PLAYABLE.includes(id);
                 const [, long] = nameFor(id, lang);
                 const landed = i === sel;
-                const canChooseFree = modeKey === 'free' && play;
+                const canChooseFree = modeKey === 'free' && play && phase !== 'spinning';
+                const flag = flagUrlFor(id);
                 return (
                   <li
                     key={id}
@@ -159,12 +243,12 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
                   >
                     {canChooseFree ? (
                       <button type="button" className="nx-wheel-list-btn" onClick={() => setSel(i)}>
-                        <span className="nx-wheel-list-sym" aria-hidden>▸</span>
+                        {flag && <img src={flag} alt="" className="nx-wheel-list-flag" aria-hidden />}
                         <span className="nx-wheel-list-name">{long}</span>
                       </button>
                     ) : (
                       <>
-                        <span className="nx-wheel-list-sym" aria-hidden>▸</span>
+                        {flag && <img src={flag} alt="" className="nx-wheel-list-flag" aria-hidden />}
                         <span className="nx-wheel-list-name">{long}</span>
                       </>
                     )}

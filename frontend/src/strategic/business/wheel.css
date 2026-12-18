@@ -84,3 +84,68 @@
 
 /* ta bort gamla Pointer-stilarna */
 .nx-wheel-pointer { display: none; }
+
+/* ORDER 401 Del 3 — hjulets tre faser (D18 bild 11-13). */
+.nx-wheel-stage[data-spinning="true"] .nx-wheel-svg {
+  animation: nx-wheel-spin 1200ms cubic-bezier(.25,.1,.25,1);
+  filter: blur(1px);
+}
+@keyframes nx-wheel-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(1440deg); }
+}
+
+.nx-wheel-center-label {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: max(16px, 2.6cqh);
+  color: #2a1c13;
+  background: #f5ead5;
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  border: 0.2cqh solid #d7a24c;
+  pointer-events: none;
+}
+
+.nx-wheel-landed-name {
+  display: flex; align-items: center; gap: 10px;
+  margin: 8px 0;
+}
+.nx-wheel-landed-flag {
+  width: 32px; height: 22px;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+.nx-wheel-list-flag {
+  width: 20px; height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 1px 1.5px rgba(0,0,0,.2);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.nx-wheel-list li {
+  display: flex; align-items: center; gap: 8px;
+}
+.nx-wheel-list .nx-wheel-list-btn {
+  display: flex; align-items: center; gap: 8px;
+  text-align: left; background: none; border: 0;
+  padding: 2px 6px; cursor: pointer;
+  color: inherit; font: inherit;
+  width: 100%;
+}
+.nx-wheel-list .nx-wheel-list-btn:hover {
+  background: rgba(239, 199, 94, 0.15);
+  border-radius: 4px;
+}
+
+/* ORDER 401 — mobil-läge: endast flaggor syns i hjulet, namn i navet och panelen. */
+@media (max-width: 480px) {
+  .nx-wheel-svg text { display: none; }
+  .nx-wheel-center-label {
+    font-size: max(14px, 3cqh);
+    max-width: 70%;
+    text-align: center;
+  }
+}
