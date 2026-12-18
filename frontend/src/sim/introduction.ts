@@ -18,7 +18,7 @@
 // morgon.
 
 import { ALL_PAVILIONS, initialEconomy } from './economy';
-import { SEASON } from './balance';
+import { LOAN } from './balance';
 import type { PlayerRegistration, SimulationState } from '../strategic/types';
 
 export type IntroductionStep = 'practice' | 'exam' | 'bank';
@@ -55,7 +55,9 @@ export function beginIntroduction(s: SimulationState, player?: PlayerRegistratio
     ...(player ? { player } : {}),
     introduction: { practiced: false },
     startLocked: true,
-    economy: initialEconomy(null, SEASON.weeks, s.economy.weekRevenueStartSek)
+    // ORDER 400 (Anders 2026-12-18) — ingen fast speltid; lånet amorteras
+    // över LOAN.amortisationWeeks (fast 8-veckors-fönster) oavsett när det tas.
+    economy: initialEconomy(null, LOAN.amortisationWeeks, s.economy.weekRevenueStartSek)
   };
 }
 

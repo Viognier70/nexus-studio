@@ -22,9 +22,10 @@ describe('ORDER 263 — kalendern', () => {
     expect(calendarFor(7).scheduleSlots).toBe(DAY.sundayScheduleSlots);
   });
 
-  it('säsongen är åtta veckor; dag 57 är måndag vecka 1 i säsong 2', () => {
+  it('veckorna cyklar i 8-veckors-cykler (holiday-cykeln); dag 57 är måndag vecka 1 i cykel 2', () => {
     const last = SEASON.weeks * WEEK.daysPerWeek;
-    expect(calendarFor(last)).toMatchObject({ week: SEASON.weeks, isLastDayOfSeason: true });
+    // ORDER 400 — isLastDayOfSeason är alltid false (ingen fast speltid).
+    expect(calendarFor(last)).toMatchObject({ week: SEASON.weeks, isLastDayOfSeason: false });
     expect(calendarFor(last + 1)).toMatchObject({ week: 1, season: 2, weekday: 'mon' });
   });
 

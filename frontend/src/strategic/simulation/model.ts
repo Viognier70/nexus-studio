@@ -3,7 +3,7 @@ import { INTERIOR, RESIDENT_SPLINES } from '../content/layout';
 import { RISK } from '../../sim/balance';
 import { MORALE_INITIAL } from './morale';
 import { initialTeam } from './team';
-import { SEASON, SERVICE } from '../../sim/balance';
+import { LOAN, SERVICE } from '../../sim/balance';
 import { initialEconomy, V1_CLASS_TO_ROOM } from '../../sim/economy';
 import { initialIncidents } from '../../sim/incidents';
 import { initialServiceEvents } from '../../sim/serviceEvents';
@@ -429,7 +429,9 @@ export function makeInitialState(
     // ORDER 265 (F23) — tills introduktionen byggs (etapp 5) börjar ett
     // nytt spel som vinbar med vinbarens startlån, amorterat över
     // säsongens åtta veckor.
-    economy: initialEconomy('vinbar', SEASON.weeks, 0),
+    // ORDER 400 (Anders 2026-12-18) — ingen fast speltid; lånet amorteras
+    // över LOAN.amortisationWeeks (fast 8 veckor) oavsett när det tas.
+    economy: initialEconomy('vinbar', LOAN.amortisationWeeks, 0),
     // ORDER 266 — action-knappen och händelserna ur simuleringen.
     incidents: initialIncidents(),
     serviceEvents: initialServiceEvents(),

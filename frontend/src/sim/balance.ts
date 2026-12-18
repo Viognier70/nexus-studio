@@ -697,7 +697,10 @@ export const RISK = {
   closeAfterWeeksBelowZero: 3,
   // ORDER 311 (Anders 2026-10-06): står kassan under noll i säsongens sista
   // bokslut (vecka SEASON.weeks) räknas det som konkurs, och krogen stänger.
-  closeBelowZeroAtSeasonEnd: true,
+  // ORDER 400 (Anders 2026-12-18): ingen fast speltid, så ingen säsongsslut-
+  // konkurs. "3 bokslut under noll i rad" (closeAfterWeeksBelowZero) står kvar
+  // som enda konkurs-trigger.
+  closeBelowZeroAtSeasonEnd: false,
   floorTopUp: false,
   downgrade: false,
   // ORDER 296c (Vision Owner 2026-10-02): "Ta bort den dolda regeln om att

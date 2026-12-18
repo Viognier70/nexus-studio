@@ -196,7 +196,9 @@ export function forecastWeeks(state: SimulationState): number | null {
   const amortisation = loan && loan.weeksLeft > 0 ? loan.principalSek / loan.weeksLeft : 0;
   const weeklyNet = perEvening * WEEK.serviceDays - weeklyRentSek(state.economy.businessClass, calendarFor(state.day.dayNumber).week, playerPremisesOf(state)) - amortisation;
   if (weeklyNet >= 0) return null;
-  const weeksLeft = Math.max(0, SEASON.weeks - calendarFor(state.day.dayNumber).week);
+  // ORDER 400 (Anders 2026-12-18) — ingen fast speltid; använd lånets
+  // amorteringshorisont i stället för säsongens återstod.
+  const weeksLeft = loan && loan.weeksLeft > 0 ? loan.weeksLeft : Math.max(0, SEASON.weeks - calendarFor(state.day.dayNumber).week);
   const room = accountAfterEvening(state) + creditLineSek(state);
   const weeks = Math.max(0, Math.floor(room / -weeklyNet));
   return weeks >= weeksLeft ? null : weeks;

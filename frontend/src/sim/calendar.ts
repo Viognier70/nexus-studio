@@ -69,7 +69,11 @@ export function calendarFor(dayNumber: number): CalendarDay {
     scheduleSlots: isServiceDay ? DAY.scheduleSlots : DAY.sundayScheduleSlots,
     guestFactor,
     isLastDayOfWeek: weekday === lastWeekday,
-    isLastDayOfSeason: weekday === lastWeekday && week === SEASON.weeks
+    // ORDER 400 (Anders 2026-12-18) — ingen fast speltid. Säsongens slut
+    // finns inte längre som en spel-slut-trigger. Fältet står kvar för
+    // bakåtkompatibilitet men är alltid false. Holiday-cykeln (vecka 1/3/5/8)
+    // snurrar vidare i absoluteWeek.
+    isLastDayOfSeason: false
   };
 }
 
