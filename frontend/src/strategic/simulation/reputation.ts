@@ -45,7 +45,7 @@
 // The chain is: knowledge sets the ceiling, operation moves you
 // around inside it. You can't read yourself to a good restaurant.
 
-import { REPUTATION } from '../../sim/balance';
+import { DISTRICTS, REPUTATION } from '../../sim/balance';
 import type { EnablerKey, SimulationState } from '../types';
 
 // ORDER 265→266 (Nexus v1 etapp 4) — ryktets golv. Speldesign > Ryktet:
@@ -232,11 +232,23 @@ export function tickReputationCeilingDrift(draft: SimulationState): void {
   if (actualDelta !== 0) logRepDelta(draft, 'ceilingDrift', actualDelta);
 }
 
+// ORDER 388 C — Prästgatans socialt kapital: kvällens ryktesförändring × 1,5
+// åt båda hållen. Multipliceras FÖRE eveningCap (ORDER 395 Del 5). Taket
+// gäller fortfarande.
+function districtRepFactor(state: SimulationState): number {
+  if (state.economy?.businessClass !== 'foodtruck') return 1;
+  const spot = state.economy?.truckSpot;
+  const cap = (DISTRICTS.capital as Record<string, { effectKey?: string | null; value?: number }>)[spot ?? ''];
+  if (cap?.effectKey === 'reputationSpreadK' && typeof cap.value === 'number') return cap.value;
+  return 1;
+}
+
 export function applyReputationDelta(
   state: SimulationState,
   delta: number
 ): void {
-  const next = state.reputation + delta;
+  const scaled = delta * districtRepFactor(state);
+  const next = state.reputation + scaled;
   state.reputation = clampReputation(next);
 }
 
