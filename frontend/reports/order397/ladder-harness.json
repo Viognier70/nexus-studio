@@ -1,0 +1,142 @@
+{
+  "asOf": "2026-12-18T10:04:03.181Z",
+  "note": "ORDER 397 Del 1 — rättad ladder-harness med strategierna.",
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519
+  ],
+  "daysPerSeed": 42,
+  "maxLoanShareOfPrice": 0.5,
+  "perStrategy": {
+    "kunnig": {
+      "reached": 5,
+      "total": 20,
+      "meanWeekVinbar": 3.6,
+      "avgCash1": 43347,
+      "avgCashOnOffer": 61259,
+      "avgValueOnOffer": 102053,
+      "avgPriceVinbar": 85127,
+      "avgBankVinbar": 42564,
+      "shareFromValuePct": 240,
+      "shareFromCashPct": 144,
+      "businessValueByWeek": [
+        334647,
+        104872,
+        91291,
+        110538,
+        107376,
+        130603
+      ],
+      "spots": {
+        "torget": 360,
+        "prastgatan": 360,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "genvagUtanProv": {
+      "reached": 0,
+      "total": 20,
+      "meanWeekVinbar": null,
+      "avgCash1": 23148,
+      "avgCashOnOffer": 0,
+      "avgValueOnOffer": 0,
+      "avgPriceVinbar": 0,
+      "avgBankVinbar": 0,
+      "shareFromValuePct": 0,
+      "shareFromCashPct": 0,
+      "businessValueByWeek": [
+        139530,
+        41174,
+        71168,
+        73052,
+        86160,
+        92186
+      ],
+      "spots": {
+        "torget": 0,
+        "prastgatan": 0,
+        "magasinsgatan": 720,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "genvagMedProv": {
+      "reached": 15,
+      "total": 20,
+      "meanWeekVinbar": 2.1,
+      "avgCash1": 30699,
+      "avgCashOnOffer": 40606,
+      "avgValueOnOffer": 95256,
+      "avgPriceVinbar": 85127,
+      "avgBankVinbar": 42564,
+      "shareFromValuePct": 224,
+      "shareFromCashPct": 95,
+      "businessValueByWeek": [
+        139530,
+        81185,
+        101438,
+        94454,
+        119809,
+        112040
+      ],
+      "spots": {
+        "torget": 360,
+        "prastgatan": 240,
+        "magasinsgatan": 120,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "ignorerande": {
+      "reached": 0,
+      "total": 20,
+      "meanWeekVinbar": null,
+      "avgCash1": 41884,
+      "avgCashOnOffer": 0,
+      "avgValueOnOffer": 0,
+      "avgPriceVinbar": 0,
+      "avgBankVinbar": 0,
+      "shareFromValuePct": 0,
+      "shareFromCashPct": 0,
+      "businessValueByWeek": [
+        376502,
+        87015,
+        86073,
+        93307,
+        112549,
+        117388
+      ],
+      "spots": {
+        "torget": 720,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    }
+  }
+}
