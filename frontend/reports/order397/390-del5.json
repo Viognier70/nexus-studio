@@ -1,0 +1,107 @@
+{
+  "asOf": "2026-12-18T10:18:00.482Z",
+  "note": "ORDER 394 Del 4 — kör om 390/391F med nya rykte-kalibreringen + kunnig slänger gårdagens bröd",
+  "seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319
+  ],
+  "days": 28,
+  "strategies": [
+    "kunnig",
+    "alltidMax",
+    "alltidKortDatum",
+    "ignorerande"
+  ],
+  "rows": [
+    {
+      "strategy": "kunnig",
+      "n": 480,
+      "avgResultSek": 3008,
+      "pctSlut": 48,
+      "pctFaKvar": 22,
+      "avgStaleBread": 0,
+      "avgWasteShare": 0.049,
+      "avgEcoEnd": 0.701,
+      "avgRepEnd": 0.544,
+      "avgPurchased": 32.979,
+      "repByWeek": {
+        "week1": 0.541,
+        "week2": 0.533,
+        "week3": 0.52,
+        "week4": 0.501
+      }
+    },
+    {
+      "strategy": "alltidMax",
+      "n": 480,
+      "avgResultSek": 3558,
+      "pctSlut": 0,
+      "pctFaKvar": 96,
+      "avgStaleBread": 28.644,
+      "avgWasteShare": 0.109,
+      "avgEcoEnd": 0.5,
+      "avgRepEnd": 0.32,
+      "avgPurchased": 27.729,
+      "repByWeek": {
+        "week1": 0.317,
+        "week2": 0.307,
+        "week3": 0.24,
+        "week4": 0.185
+      }
+    },
+    {
+      "strategy": "alltidKortDatum",
+      "n": 480,
+      "avgResultSek": 3282,
+      "pctSlut": 30,
+      "pctFaKvar": 40,
+      "avgStaleBread": 10.333,
+      "avgWasteShare": 0.04,
+      "avgEcoEnd": 0.752,
+      "avgRepEnd": 0.398,
+      "avgPurchased": 24.052,
+      "repByWeek": {
+        "week1": 0.403,
+        "week2": 0.363,
+        "week3": 0.342,
+        "week4": 0.291
+      }
+    },
+    {
+      "strategy": "ignorerande",
+      "n": 480,
+      "avgResultSek": 2186,
+      "pctSlut": 0,
+      "pctFaKvar": 100,
+      "avgStaleBread": 32.665,
+      "avgWasteShare": 0.408,
+      "avgEcoEnd": 0.22,
+      "avgRepEnd": 0.316,
+      "avgPurchased": 80,
+      "repByWeek": {
+        "week1": 0.322,
+        "week2": 0.307,
+        "week3": 0.237,
+        "week4": 0.198
+      }
+    }
+  ]
+}

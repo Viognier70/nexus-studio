@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18T07:57:17.005Z",
+  "asOf": "2026-12-18T10:18:00.482Z",
   "note": "ORDER 394 Del 4 — kör om 390/391F med nya rykte-kalibreringen + kunnig slänger gårdagens bröd",
   "seeds": [
     300,
@@ -34,73 +34,73 @@
     {
       "strategy": "kunnig",
       "n": 480,
-      "avgResultSek": 2607,
-      "pctSlut": 46,
+      "avgResultSek": 3008,
+      "pctSlut": 48,
       "pctFaKvar": 22,
       "avgStaleBread": 0,
-      "avgWasteShare": 0.392,
-      "avgEcoEnd": 0.253,
-      "avgRepEnd": 0.599,
-      "avgPurchased": 32.875,
+      "avgWasteShare": 0.049,
+      "avgEcoEnd": 0.701,
+      "avgRepEnd": 0.544,
+      "avgPurchased": 32.979,
       "repByWeek": {
-        "week1": 0.613,
-        "week2": 0.579,
-        "week3": 0.557,
-        "week4": 0.557
+        "week1": 0.541,
+        "week2": 0.533,
+        "week3": 0.52,
+        "week4": 0.501
       }
     },
     {
       "strategy": "alltidMax",
       "n": 480,
-      "avgResultSek": 2791,
+      "avgResultSek": 3558,
       "pctSlut": 0,
-      "pctFaKvar": 97,
-      "avgStaleBread": 27.071,
-      "avgWasteShare": 0.492,
-      "avgEcoEnd": 0.186,
-      "avgRepEnd": 0.36,
-      "avgPurchased": 26.948,
+      "pctFaKvar": 96,
+      "avgStaleBread": 28.644,
+      "avgWasteShare": 0.109,
+      "avgEcoEnd": 0.5,
+      "avgRepEnd": 0.32,
+      "avgPurchased": 27.729,
       "repByWeek": {
-        "week1": 0.358,
-        "week2": 0.357,
-        "week3": 0.277,
-        "week4": 0.247
+        "week1": 0.317,
+        "week2": 0.307,
+        "week3": 0.24,
+        "week4": 0.185
       }
     },
     {
       "strategy": "alltidKortDatum",
       "n": 480,
-      "avgResultSek": 2741,
-      "pctSlut": 28,
-      "pctFaKvar": 42,
-      "avgStaleBread": 10.794,
-      "avgWasteShare": 0.198,
-      "avgEcoEnd": 0.497,
-      "avgRepEnd": 0.438,
-      "avgPurchased": 24.229,
+      "avgResultSek": 3282,
+      "pctSlut": 30,
+      "pctFaKvar": 40,
+      "avgStaleBread": 10.333,
+      "avgWasteShare": 0.04,
+      "avgEcoEnd": 0.752,
+      "avgRepEnd": 0.398,
+      "avgPurchased": 24.052,
       "repByWeek": {
-        "week1": 0.453,
-        "week2": 0.387,
-        "week3": 0.39,
-        "week4": 0.347
+        "week1": 0.403,
+        "week2": 0.363,
+        "week3": 0.342,
+        "week4": 0.291
       }
     },
     {
       "strategy": "ignorerande",
       "n": 480,
-      "avgResultSek": 1396,
+      "avgResultSek": 2186,
       "pctSlut": 0,
       "pctFaKvar": 100,
-      "avgStaleBread": 31.513,
-      "avgWasteShare": 0.804,
-      "avgEcoEnd": 0.182,
-      "avgRepEnd": 0.356,
+      "avgStaleBread": 32.665,
+      "avgWasteShare": 0.408,
+      "avgEcoEnd": 0.22,
+      "avgRepEnd": 0.316,
       "avgPurchased": 80,
       "repByWeek": {
-        "week1": 0.342,
-        "week2": 0.342,
-        "week3": 0.277,
-        "week4": 0.264
+        "week1": 0.322,
+        "week2": 0.307,
+        "week3": 0.237,
+        "week4": 0.198
       }
     }
   ]

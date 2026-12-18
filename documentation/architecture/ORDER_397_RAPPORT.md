@@ -166,7 +166,53 @@ målnivå = 0.
 
 ## Del 5 — Kör om 390 (20 frön × 4 veckor)
 
-*Placeholder — harnessen kör i bakgrunden. Resultat läggs till när klar.*
+`reports/order397/390-del5.json`:
+
+| Strategi | Result | Slut | Få kvar | Eko | Rep | Pur | V1 | V4 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **kunnig** | 3 008 | 48 % | 22 % | **0,70** | 0,54 | 33 | 0,54 | 0,50 |
+| alltidMax | **3 558** | 0 % | 96 % | 0,50 | 0,32 | 28 | 0,32 | 0,18 |
+| alltidKortDatum | 3 282 | 30 % | 40 % | 0,75 | 0,40 | 24 | 0,40 | 0,29 |
+| ignorerande | 2 186 | 0 % | 100 % | 0,22 | 0,32 | 80 | 0,32 | 0,20 |
+
+**Mål-utfall**:
+- ❌ **Kunnig tjänar mest**: 3 008 < alltidMax 3 558 (18 % skillnad)
+- ❌ **Slut 10-30 %**: kunnig 48 % (för hög)
+- ❌ **Få kvar 30-60 %**: kunnig 22 % (för låg)
+- ✅ Inköp ≥ 20 % lägre: 33 vs 80 → 60 %
+- ✅ **Kunnig eko ≥ 0,6: 0,70** (Del 3-skärpningen gav effekt!)
+- ❌ **alltidMax eko ≤ 0,3**: 0,50 (ironin: wasteShareWorst 0,15 gjorde att
+  alltidMax får BÄTTRE eko — den slänger inte proportionellt så mycket mer
+  än kunnig, som i absoluta tal slänger mindre än förr)
+- ✅ ignorerande eko ≤ 0,3: 0,22
+- ❌ **Kunnig vs alltid kort datum < 2 %**: kunnig 3 008 vs alltidKortDatum
+  3 282 (274 kr, 9 % skillnad)
+
+### Fyra missade mål — tre kalibreringsvägar
+
+**Miss A — kunnig tjänar mindre än alltidMax (3 008 < 3 558)**:
+1. Höj bread × 1,0 → 1,1 så kunnig har mer buffert (minskar sold-out).
+2. Höj kunnigs korv-faktor 1,15 → 1,25 för större marginal.
+3. Lägg till en per-dag-regel: köp 1 småpack extra bröd om prognosen ≥ 50.
+
+**Miss B — Slut 48 %, Få kvar 22 %**:
+1. Höj bread × 1,0 → 1,15 (större buffer).
+2. Sänk kunnigs korv till 1,0 (mindre överlager torsdag-lördag).
+3. Dynamisk faktor baserat på veckodag.
+
+**Miss C — alltidMax eko = 0,50**:
+1. Sänk `ECOLOGICAL.wasteShareWorst` 0,15 → 0,10.
+2. Lägg till en per-kväll-straff om wasted > capPerEvening × 0,5.
+3. Höj `TRUCK_WASTE.feeShareOfGoods` 0,5 → 0,7.
+
+**Miss D — kunnig vs alltidKortDatum differens 9 %**:
+1. Sänk sannolikheten för lönsamt shortDateOffer.
+2. Höj `TRUCK_INVENTORY.staleBreadSatisfaction` 0,85 → 0,95 så kort-datum-
+   svinnet gör mindre ont.
+3. Ändra alltidKortDatum-strategin till en extra variant som aldrig
+   tackar nej (men den är redan "alltid").
+
+Testspelaren låst — inget ändrat utöver Del 2/3-ändringarna i spec.
 
 ## Del 6 — Resten av 388 i spelet
 
@@ -222,7 +268,10 @@ tidigare 2 526 < 2 700).
 studentkorven lönar sig (+85 till +142 kr). Gästgivaregården: med < utan
 (−21 kr) ✅. Torget: +96 kr (marginellt över målet).
 
-**Del 5** — 390-harnessen körs. Resultat läggs till.
+**Del 5** — 390-harnessen: **kunnig eko = 0,70** nådd (Del 3-fix). Men
+kunnig tjänar mindre än alltidMax (3 008 < 3 558), slut 48 % (för hög),
+få kvar 22 % (för låg), alltidMax eko = 0,50 (missar ≤ 0,3). Fyra missade
+mål med tre vägar var listade. Testspelaren låst per ORDER 396.
 
 **Del 6** — ForberedKvallen plats-tab använder nu TruckSpotPicker med
 siluetter. BankBeskedPanel-komponent byggd (men inte wirad in; ingen
