@@ -2584,7 +2584,9 @@ export const TRUCK_INVENTORY = {
 export const TRUCK_ITEM_PACKS = {
   section: 'Verksamhetsklasserna',
   korv: { large: 40, small: 10 },
-  bread: { large: 40, small: 10 },
+  // Beslut 2026-12-17 (ORDER 393): mindre brödförpackning. Bröd är färskvara
+  // (shelf 1), så små justeringar behövs oftare. Genomfört i ORDER 395 Del 1.
+  bread: { large: 40, small: 5 },
   extras: { large: 60, small: 20 }
 } as const;
 

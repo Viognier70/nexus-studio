@@ -86,8 +86,9 @@ function morningBuys(s: SimulationState, strategy: Strategy): { s: SimulationSta
     ];
   } else {
     // kunnig / alltidKortDatum: prognos-baserat per vara.
+    // ORDER 395 Del 1 — bröd × 0,9 (färskvara, shelf 1).
     const korvTarget = Math.ceil(forecast * 1.15);
-    const breadTarget = Math.ceil(forecast * 1.0);
+    const breadTarget = Math.ceil(forecast * 0.9);
     const extrasTarget = Math.ceil(forecast * 1.1);
     buys = [
       ...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(state, 'korv'))),

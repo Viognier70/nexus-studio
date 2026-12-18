@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "n": 10,
+    "meanWasteSek": {
+      "bread": 1157,
+      "korv": 47,
+      "extras": 16,
+      "total": 1220
+    }
+  },
+  "perSeed": [
+    {
+      "seed": 300,
+      "breadSek": 1537,
+      "korvSek": 106,
+      "extrasSek": 35
+    },
+    {
+      "seed": 301,
+      "breadSek": 1571,
+      "korvSek": 64,
+      "extrasSek": 21
+    },
+    {
+      "seed": 302,
+      "breadSek": 1088,
+      "korvSek": 11,
+      "extrasSek": 4
+    },
+    {
+      "seed": 303,
+      "breadSek": 739,
+      "korvSek": 0,
+      "extrasSek": 0
+    },
+    {
+      "seed": 304,
+      "breadSek": 890,
+      "korvSek": 82,
+      "extrasSek": 27
+    },
+    {
+      "seed": 305,
+      "breadSek": 631,
+      "korvSek": 0,
+      "extrasSek": 0
+    },
+    {
+      "seed": 306,
+      "breadSek": 1713,
+      "korvSek": 0,
+      "extrasSek": 0
+    },
+    {
+      "seed": 307,
+      "breadSek": 1179,
+      "korvSek": 209,
+      "extrasSek": 70
+    },
+    {
+      "seed": 308,
+      "breadSek": 1116,
+      "korvSek": 0,
+      "extrasSek": 0
+    },
+    {
+      "seed": 309,
+      "breadSek": 1106,
+      "korvSek": 0,
+      "extrasSek": 0
+    }
+  ]
+}
