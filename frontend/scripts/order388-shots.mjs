@@ -52,28 +52,59 @@ async function captureAll(viewport, outDir) {
   await shot('388B-platsvalet-med-silhuetter');
   await closeOverlays();
 
-  // 388A: Bankens besked — mounta via sim-state (ingen URL-trigger).
-  // Kräver bankState !== 'operational'. Default urlParam ger foodtrucken
-  // operational direkt. Vi bygger en snapshot utan verksamhet.
-  await page.goto(`${URL_BASE}/#playtest=1`);
-  await delay(2500);
+  // 388D: Genvägens sida — tookShortcut=true + ingen cuisine triggar WheelGate → GenvagsSida.
+  // ORDER 399 Del 4 §2 — business=foodtruck URL-overriden sätter cuisine och
+  // tar genvag-ack automatiskt; rensa dem här så sidan återuppstår.
+  // Denna tas FÖRE 388A/C för att undvika att WebGL-kontexten tappas av
+  // RESET_TO_EXAM-skenens remount.
+  await page.goto(`${URL_BASE}/#playtest=1&business=foodtruck`);
+  await delay(5000);
+  await page.evaluate(() => {
+    const w = window;
+    if (w.__nxSetSim && w.__nxSimState) {
+      const s = w.__nxSimState;
+      w.__nxSetSim({
+        ...s,
+        economy: { ...s.economy, foodtruckCuisine: null, tookShortcut: true, genvagAcknowledged: false }
+      });
+    }
+  });
+  await delay(1500);
+  await shot('388D-genvagens-sida');
+  await closeOverlays();
+
+  // 388A: Bankens besked — needMedal. ORDER 399 Del 4 §2: använd RESET_TO_EXAM
+  // (ORDER 396 Del 4) som rullar tillbaka foodtruck-öppningen. economy.business-
+  // Class=null → progression.bankState='needMedal' → BankBeskedPanel visar
+  // behövet-medalj-meddelandet. Top-level state.businessClass hålls kvar så
+  // PlayerBusiness/RestaurantScene inte kraschar på hasSeats.
+  await page.goto(`${URL_BASE}/#playtest=1&business=foodtruck`);
+  await delay(5000);
+  await page.evaluate(() => {
+    const w = window;
+    const d = w.__nxSimDispatch;
+    if (d) d({ type: 'RESET_TO_EXAM' });
+  });
+  await delay(1500);
   await shot('388A-banken-needmedal');
   await closeOverlays();
 
-  // 388D: Genvägens sida — tookShortcut ger WheelGate som renderar GenvagsSida.
-  // Vi har ingen URL-param; använd dev-hook om tillgängligt.
+  // 388C: bokslutet med platsens kapital-rad. Seed eveningResults + rulla
+  // till söndag morgon (bokslutsvy).
+  // ORDER 399 Del 4 §2 — använd DEV_SEED_EVENING_RESULTS (ORDER 390 k5 §5).
   await page.goto(`${URL_BASE}/#playtest=1&business=foodtruck`);
-  await delay(2500);
+  await delay(5000);
   await page.evaluate(() => {
     const w = window;
-    if (w.__nxForceGenvag) w.__nxForceGenvag();
+    const d = w.__nxSimDispatch;
+    if (d) d({ type: 'DEV_SEED_EVENING_RESULTS', results: [
+      { dayNumber: 1, revenueSek: 3800, costsSek: 2300, resultSek: 1500, seated: 42, walked: 0, staleBreadServed: 0, period: 'evening' },
+      { dayNumber: 2, revenueSek: 4100, costsSek: 2500, resultSek: 1600, seated: 45, walked: 2, staleBreadServed: 4, period: 'evening' },
+      { dayNumber: 3, revenueSek: 3200, costsSek: 2100, resultSek: 1100, seated: 36, walked: 0, staleBreadServed: 0, period: 'evening' }
+    ] });
   });
-  await delay(800);
-  await shot('388D-genvagens-sida');
-
-  // 388C: bokslutet med platsens kapital-rad. Kräver sim-progression — flagga.
-  // Tar en bild av bokslutet från dag 1 (om tillgängligt) eller flagga.
-  await shot('388C-bokslutet-kapitalrad-placeholder');
+  await delay(1500);
+  await shot('388C-bokslutet-kapitalrad');
 
   await ctx.close();
 }
