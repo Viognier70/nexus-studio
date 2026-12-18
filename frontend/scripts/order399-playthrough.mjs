@@ -47,7 +47,7 @@ async function playthrough(path /* 'kunskap' | 'genvag' */) {
   await shot('day-00-start');
 
   // Loopa över en vecka (7 dagar), ta skärmbild per fas
-  for (let d = 1; d <= 7; d++) {
+  for (let d = 1; d <= 3; d++) {
     const dayState = await page.evaluate(() => {
       const s = window.__nxSimState;
       return s ? { day: s.day.dayNumber, period: s.day.period, weekday: null, rep: s.reputation, cash: s.cash } : null;
@@ -75,27 +75,28 @@ async function playthrough(path /* 'kunskap' | 'genvag' */) {
     }
     await delay(1500);
 
-    // Tick through service via dispatch
+    // TICK_SECONDS=0,2 → varje TICK ger 0,2 sim-sek. Service (600 sim-sek)
+    // kräver 3000 ticks. 4000 ticks = 800 sim-sek, tar oss genom hela servicen.
     await page.evaluate(() => {
       const d = window.__nxSimDispatch;
-      if (d) { for (let i = 0; i < 300; i++) d({ type: 'TICK', dt: 1 }); }
+      if (d) { for (let i = 0; i < 4000; i++) d({ type: 'TICK', dt: 0.2 }); }
     });
     await delay(1000);
 
-    // Kvällen-skärmbild
+    // Kvällen-skärmbild (bör nu vara i 'evening'-period)
     await shot(`day-${String(d).padStart(2, '0')}-02-kvallen`);
 
-    // END_EVENING + nästa dag
+    // END_EVENING + vänta ut evening (240 sim-sek = 1200 ticks) + rollover
     await page.evaluate(() => {
       const d = window.__nxSimDispatch;
       if (d) {
         d({ type: 'END_EVENING' });
-        for (let i = 0; i < 100; i++) d({ type: 'TICK', dt: 10 });
+        for (let i = 0; i < 2000; i++) d({ type: 'TICK', dt: 0.2 });
       }
     });
     await delay(1500);
 
-    // Bokslut-skärmbild
+    // Bokslut-skärmbild (nu bör vi vara på nästa morgon)
     await shot(`day-${String(d).padStart(2, '0')}-03-bokslut`);
   }
 
