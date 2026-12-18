@@ -1,16 +1,19 @@
-// ORDER 388 E + 396 Del 4 + 397 Del 1 (Anders 2026-12-18) — ladder-harness
-// med rätt spelartyper:
-//  - kunnig: kunnig-inköp, väljer plats efter förra veckans bästa resultat,
-//    tar topUp när erbjudandet kommer.
-//  - genvagUtanProv: ingen medalj, kunnig-inköp, står kvar på Magasinsgatan
-//    (ingen bronsmedalj → platserna låsta).
-//  - genvagMedProv: ingen medalj från start → brons dag 4 → tar topUp,
-//    kunnig-inköp, kan välja plats efter brons.
-//  - ignorerande: 2 storpack av varje varje morgon oavsett prognos, står
-//    kvar på startplatsen.
+// ORDER 398 Del 1 + Del 2 (Anders 2026-12-18) — stegharnessen med alla sex
+// spelartyperna, rättade buggar och per-vecka-loggning av vad som stoppar
+// steget.
 //
-// Mål: kunnig vinbaren vecka 2–3, ignorerande ≥ 5, genvagUtanProv ≥ 5,
-//      genvagMedProv däremellan. Ingen plats bäst för alla typer.
+// Spelartyper:
+//   kunnig             — prognos × 1,0 bröd (ORDER 396 Del 3)
+//   alltidMax          — fyll till FOODTRUCK.capPerEvening varje morgon
+//   alltidKortDatum    — prognos som kunnig + ta varje shortDateOffer
+//   genvagUtanProv     — kunnig-inköp, ingen medalj, står kvar på Magasinsgatan
+//   genvagMedProv      — kunnig-inköp, brons dag 4, tar topUp
+//   ignorerande        — 2 storpack × 3 varor varje morgon
+//
+// Rättningar vs ORDER 397:
+//   - chooseSpot stannar om nuvarande plats är upplåst (inte flyttar blint).
+//   - Logger per vecka vad som stoppar steget (missingFor-kategorier).
+//   - Alla sex spelartyperna.
 
 import { describe, it } from 'vitest';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -21,14 +24,14 @@ import { reducer } from '../../simulation/reducer';
 import { calendarFor } from '../../../sim/calendar';
 import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { truckWeatherForecast } from '../../../sim/truckLife';
-import { DISTRICTS, TRUCK_ITEM_PACKS, TRUCK_INVENTORY, WEEK, LADDER } from '../../../sim/balance';
-import { stepPriceSek, maxBankLoanSek, foodtruckLoanTopUpSek } from '../../../sim/ladder';
+import { DISTRICTS, FOODTRUCK, TRUCK_ITEM_PACKS, TRUCK_INVENTORY, WEEK, LADDER } from '../../../sim/balance';
+import { stepPriceSek, maxBankLoanSek, foodtruckLoanTopUpSek, missingFor } from '../../../sim/ladder';
 import { truckSpotUnlocked } from '../../business/progressionRules';
 import { businessValue } from '../../economy/businessValue';
 import type { SimulationState, SimAction } from '../../types';
 import type { TruckSpotId } from '../../../sim/districts';
 
-type Strategy = 'kunnig' | 'genvagUtanProv' | 'genvagMedProv' | 'ignorerande';
+type Strategy = 'kunnig' | 'alltidMax' | 'alltidKortDatum' | 'genvagUtanProv' | 'genvagMedProv' | 'ignorerande';
 type Item = 'korv' | 'bread' | 'extras';
 
 function fillItemToTarget(item: Item, target: number, have: number): SimAction[] {
@@ -66,6 +69,12 @@ function morningBuys(s: SimulationState, strategy: Strategy): SimAction[] {
       { type: 'BUY_TRUCK_ITEM_PACK', item: 'extras', pack: 'large' }
     ];
   }
+  if (strategy === 'alltidMax') {
+    const cap = FOODTRUCK.capPerEvening;
+    return (['korv', 'bread', 'extras'] as const)
+      .flatMap((item) => fillItemToTarget(item, Math.max(0, cap - existingOf(s, item)), existingOf(s, item)));
+  }
+  // kunnig / alltidKortDatum / genvag*: prognos-baserat (ORDER 396 Del 3 bröd × 1,0).
   const f = kunnigForecast(s);
   return [
     ...fillItemToTarget('korv', Math.ceil(f * 1.15), existingOf(s, 'korv')),
@@ -74,47 +83,49 @@ function morningBuys(s: SimulationState, strategy: Strategy): SimAction[] {
   ];
 }
 
-// ORDER 397 Del 1 §4 — kunnig väljer plats efter förra veckans bästa resultat.
-// Ignorerande och genväg (utan medalj) står kvar.
+// ORDER 398 Del 1 — chooseSpot stannar om nuvarande plats är upplåst.
+// Flyttar bara om spelaren står på en låst plats (inte applicabelt för
+// genvägs-spelare som har tookShortcut och magasinsgatan).
 function chooseSpot(s: SimulationState, strategy: Strategy): TruckSpotId | null {
-  if (strategy === 'ignorerande' || strategy === 'genvagUtanProv') return null;
-  const cal = calendarFor(s.day.dayNumber);
-  // Nytt beslut varje måndag.
-  if (cal.weekday !== 'mon') return null;
-  const spots: TruckSpotId[] = ['torget', 'prastgatan', 'magasinsgatan', 'campus', 'sjon', 'gastgivaregarden'];
-  const results = s.economy.eveningResults ?? [];
-  const lastWeek = cal.week - 1;
-  // Snitt per plats förra veckan (vi vet inte vilken plats varje kväll låg på,
-  // approximation: genomsnitt över alla kvällar förra veckan).
-  // Enklare: bara flytta till en upplåst plats om första veckan är över.
-  const lastWeekResults = results.filter((r) => calendarFor(r.dayNumber).week === lastWeek);
-  if (lastWeekResults.length === 0) return null;
-  // Finns torget upplåst — stanna där. Annars rotera till näst bästa upplåst.
-  for (const spot of spots) {
-    if (truckSpotUnlocked(s, spot) && spot !== s.economy.truckSpot) {
-      // Enkel heuristik: försök en annan upplåst plats.
-      return spot;
-    }
-  }
+  if (strategy === 'ignorerande' || strategy === 'alltidMax' || strategy === 'alltidKortDatum') return null;
+  if (strategy === 'genvagUtanProv') return null;
+  const cur = s.economy.truckSpot ?? 'torget';
+  if (truckSpotUnlocked(s, cur)) return null;  // stanna kvar
+  // Nuvarande plats är låst (genvagMedProv kan bli av med låset dag 4 → 'torget' upplåst).
+  // Flytta till Torget.
+  if (truckSpotUnlocked(s, 'torget')) return 'torget';
   return null;
 }
 
-function runSeed(seed: number, strategy: Strategy, days: number): {
-  weekVinbar: number | null; cashOnOffer: number; valueOnOffer: number;
-  priceVinbar: number; bankVinbar: number;
-  spotsUsed: Record<string, number>; businessValueByWeek: number[];
+interface SeedResult {
+  weekVinbar: number | null;
+  cashOnOffer: number;
+  valueOnOffer: number;
+  priceVinbar: number;
+  bankVinbar: number;
+  spotsUsed: Record<string, number>;
+  businessValueByWeek: number[];
   cash1: number;
-} {
-  let s = strategy === 'kunnig' || strategy === 'ignorerande'
-    ? startInFoodtruck(seed, 1)
-    : startInFoodtruckShortcut(seed, 1);
+  resultSek: number;
+  reputationV6: number;
+  ecoV6: number;
+  // ORDER 398 Del 1 — per-vecka vad som stoppade steget.
+  missingPerWeek: Array<{ week: number; missing: string[] }>;
+}
+
+function runSeed(seed: number, strategy: Strategy, days: number): SeedResult {
+  let s = strategy === 'genvagUtanProv' || strategy === 'genvagMedProv'
+    ? startInFoodtruckShortcut(seed, 1)
+    : startInFoodtruck(seed, 1);
   if (!s.economy.foodtruckCuisine) s = reducer(s, { type: 'SET_TRUCK_CUISINE', cuisineId: 'svensk-grill' });
   let weekVinbar: number | null = null;
   let cashOnOffer = 0, valueOnOffer = 0, priceVinbar = 0, bankVinbar = 0;
   const spotsUsed: Record<string, number> = { torget: 0, prastgatan: 0, magasinsgatan: 0, campus: 0, sjon: 0, gastgivaregarden: 0 };
   const businessValueByWeek: number[] = [];
+  const missingPerWeek: Array<{ week: number; missing: string[] }> = [];
   let lastRecordedWeek = 0;
-  let cash1 = 0;  // Kassan efter vecka 1.
+  let cash1 = 0;
+  let totalResult = 0, serviceDays = 0;
   for (let i = 0; i < days; i++) {
     const cal = calendarFor(s.day.dayNumber);
     if (!cal.isServiceDay) {
@@ -124,36 +135,39 @@ function runSeed(seed: number, strategy: Strategy, days: number): {
       continue;
     }
     const day = cal.dayNumber;
-    // ORDER 388 harness — genvägen med prov får bronsmedalj dag 4.
+    // genvagMedProv får brons dag 4.
     if (strategy === 'genvagMedProv' && day === 4 && !s.medals?.stensota) {
       s = { ...s, medals: { ...s.medals, stensota: 'brons' } };
     }
-    // ORDER 397 Del 1 §3 — ta topUp om erbjudet.
+    // ACCEPT_SHORTCUT_TOP_UP om erbjudet.
     if (s.economy.tookShortcut && !s.economy.shortcutTopUpTaken && foodtruckLoanTopUpSek(s) > 0) {
       s = reducer(s, { type: 'ACCEPT_SHORTCUT_TOP_UP' });
     }
-    // Platsval (måndag).
     const newSpot = chooseSpot(s, strategy);
-    if (newSpot) s = reducer(s, { type: 'SET_TRUCK_SPOT', spot: newSpot });
-    // Räkna platsen efter ev. byte.
+    if (newSpot && newSpot !== s.economy.truckSpot) s = reducer(s, { type: 'SET_TRUCK_SPOT', spot: newSpot });
     const curSpot = s.economy.truckSpot ?? 'torget';
     spotsUsed[curSpot] = (spotsUsed[curSpot] ?? 0) + 1;
-    // Köp enligt strategin.
     for (const a of morningBuys(s, strategy)) s = reducer(s, a);
     s = reducer(s, { type: 'TICK', dt: 0.1 });
-    if (s.day.shortDateOffer) s = reducer(s, { type: 'DECLINE_SHORT_DATE' });
+    if (s.day.shortDateOffer) {
+      const take = strategy === 'alltidMax' || strategy === 'alltidKortDatum';
+      s = reducer(s, take ? { type: 'BUY_SHORT_DATE' } : { type: 'DECLINE_SHORT_DATE' });
+    }
     s = reducer(s, { type: 'START_SERVICE' });
     s = tickUntil(s, (x) => x.day.period === 'evening' || x.day.period === 'morning');
+    const er = (s.economy.eveningResults ?? []).find((e) => e.dayNumber === day);
+    totalResult += er?.resultSek ?? 0;
+    serviceDays++;
     s = reducer(s, { type: 'END_EVENING' });
     s = tickUntil(s, (x) => x.day.dayNumber > day && x.day.period === 'morning');
-    // Snapshot per vecka (vid vecka-skifte).
     const nextWeek = calendarFor(s.day.dayNumber).week;
     if (nextWeek !== lastRecordedWeek) {
       businessValueByWeek.push(Math.round(businessValue(s).totalSek));
       if (lastRecordedWeek === 1 && cash1 === 0) cash1 = Math.round(s.cash);
+      // ORDER 398 Del 1 — missingFor för steget just efter veckan slutar.
+      missingPerWeek.push({ week: lastRecordedWeek, missing: missingFor(s, 'vinbar') });
       lastRecordedWeek = nextWeek;
     }
-    // Vinbaren-erbjudande.
     if (weekVinbar === null && s.ladder?.offer?.to === 'vinbar') {
       weekVinbar = calendarFor(s.day.dayNumber).week;
       cashOnOffer = Math.round(s.cash);
@@ -163,16 +177,23 @@ function runSeed(seed: number, strategy: Strategy, days: number): {
     }
   }
   if (cash1 === 0) cash1 = Math.round(s.cash);
-  return { weekVinbar, cashOnOffer, valueOnOffer, priceVinbar, bankVinbar, spotsUsed, businessValueByWeek, cash1 };
+  const resultSek = Math.round(totalResult / Math.max(1, serviceDays));
+  return {
+    weekVinbar, cashOnOffer, valueOnOffer, priceVinbar, bankVinbar, spotsUsed,
+    businessValueByWeek, cash1, resultSek,
+    reputationV6: Math.round(s.reputation * 100) / 100,
+    ecoV6: Math.round(s.capitals.values.ecological * 100) / 100,
+    missingPerWeek
+  };
 }
 
-describe('ORDER 397 Del 1 — ladder-harness med rätt spelartyper', () => {
-  it('skriver reports/order397/ladder-harness.json (20 frön × 6 veckor)', { timeout: 7200000 }, () => {
+describe('ORDER 398 Del 1 + 2 — stegharness med sex spelartyper', () => {
+  it('skriver reports/order398/ladder-harness.json (20 frön × 6 veckor)', { timeout: 10800000 }, () => {
     const seeds = Array.from({ length: 20 }, (_, i) => 500 + i);
     const DAYS = 6 * WEEK.daysPerWeek;
-    const strategies: Strategy[] = ['kunnig', 'genvagUtanProv', 'genvagMedProv', 'ignorerande'];
-    const perStrategy: Record<Strategy, ReturnType<typeof runSeed>[]> = {
-      kunnig: [], genvagUtanProv: [], genvagMedProv: [], ignorerande: []
+    const strategies: Strategy[] = ['kunnig', 'alltidMax', 'alltidKortDatum', 'genvagUtanProv', 'genvagMedProv', 'ignorerande'];
+    const perStrategy: Record<Strategy, SeedResult[]> = {
+      kunnig: [], alltidMax: [], alltidKortDatum: [], genvagUtanProv: [], genvagMedProv: [], ignorerande: []
     };
     for (const strategy of strategies) {
       for (const seed of seeds) {
@@ -181,49 +202,41 @@ describe('ORDER 397 Del 1 — ladder-harness med rätt spelartyper', () => {
         console.log(`  ${strategy} seed ${seed}: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
       }
     }
-    const summarize = (results: ReturnType<typeof runSeed>[]) => {
+    const summarize = (results: SeedResult[]) => {
       const reached = results.filter((r) => r.weekVinbar !== null);
       const weeks = reached.map((r) => r.weekVinbar as number);
       const mean = (xs: number[]) => xs.length === 0 ? 0 : Math.round(10 * xs.reduce((a, x) => a + x, 0) / xs.length) / 10;
-      const avgCash = mean(reached.map((r) => r.cashOnOffer));
-      const avgValue = mean(reached.map((r) => r.valueOnOffer));
-      const avgPrice = mean(reached.map((r) => r.priceVinbar));
-      const avgBank = mean(reached.map((r) => r.bankVinbar));
-      const ownNeeded = Math.max(0, avgPrice - avgBank);
-      const shareFromValue = ownNeeded > 0 ? Math.round(100 * avgValue / ownNeeded) : 0;
-      const shareFromCash = ownNeeded > 0 ? Math.round(100 * avgCash / ownNeeded) : 0;
+      const avgResult = Math.round(results.reduce((a, r) => a + r.resultSek, 0) / results.length);
+      const avgRep = Math.round(100 * results.reduce((a, r) => a + r.reputationV6, 0) / results.length) / 100;
+      const avgEco = Math.round(100 * results.reduce((a, r) => a + r.ecoV6, 0) / results.length) / 100;
       const spots: Record<string, number> = {};
       for (const r of results) for (const [k, v] of Object.entries(r.spotsUsed)) spots[k] = (spots[k] ?? 0) + v;
-      // Snitt kassa vecka 1 per strategi — bevisar att strategierna skiljer sig.
-      const avgCash1 = Math.round(results.reduce((a, r) => a + r.cash1, 0) / Math.max(1, results.length));
-      // Business-value per vecka (snitt)
-      const maxWeeks = Math.max(0, ...results.map((r) => r.businessValueByWeek.length));
-      const bvPerWeek = Array.from({ length: maxWeeks }, (_, w) => {
-        const vals = results.map((r) => r.businessValueByWeek[w]).filter((x): x is number => typeof x === 'number');
-        return vals.length > 0 ? Math.round(vals.reduce((a, v) => a + v, 0) / vals.length) : 0;
-      });
+      // Vanligaste stoppet över alla veckor över alla frön:
+      const missingCount: Record<string, number> = {};
+      for (const r of results) {
+        const lastMissing = r.missingPerWeek[r.missingPerWeek.length - 1]?.missing ?? [];
+        for (const m of lastMissing) missingCount[m] = (missingCount[m] ?? 0) + 1;
+      }
+      const topMissing = Object.entries(missingCount).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '-';
       return {
         reached: reached.length, total: results.length,
         meanWeekVinbar: weeks.length > 0 ? mean(weeks) : null,
-        avgCash1,
-        avgCashOnOffer: Math.round(avgCash),
-        avgValueOnOffer: Math.round(avgValue),
-        avgPriceVinbar: Math.round(avgPrice),
-        avgBankVinbar: Math.round(avgBank),
-        shareFromValuePct: shareFromValue,
-        shareFromCashPct: shareFromCash,
-        businessValueByWeek: bvPerWeek,
-        spots
+        avgResultSek: avgResult,
+        avgReputationV6: avgRep,
+        avgEcoV6: avgEco,
+        spots,
+        topMissing,
+        missingSummary: missingCount
       };
     };
     const summary = Object.fromEntries(strategies.map((st) => [st, summarize(perStrategy[st])]));
     const report = {
       asOf: new Date().toISOString(),
-      note: 'ORDER 397 Del 1 — rättad ladder-harness med strategierna.',
+      note: 'ORDER 398 Del 1 + 2 — sex spelartyper, rättade buggar, per-vecka-missing.',
       seeds, daysPerSeed: DAYS, maxLoanShareOfPrice: LADDER.maxLoanShareOfPrice,
       perStrategy: summary
     };
-    const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../reports/order397');
+    const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../reports/order398');
     mkdirSync(dir, { recursive: true });
     writeFileSync(resolve(dir, 'ladder-harness.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify(summary, null, 2));
