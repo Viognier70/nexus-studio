@@ -1365,7 +1365,10 @@ export const MENU_ROWS = {
       guestGroup: 'student',
       billFactor: 1.0, costFactor: 0.95,
       studentBillSek: 59,
-      studentTasteK: 3.0
+      // Beslut 2026-12-18 (ORDER 397): kalibrerat — 3,0 gav 100 %,
+      // 2,0 gav 0 %. Pizza-grytans taste.student = 5,0; player default 2,1.
+      // Vid K=2,4: player ≈ 5,0 ≈ pizza → jämnt, slumpen avgör.
+      studentTasteK: 2.4
     }
   ] as const,
   vinbaren: [

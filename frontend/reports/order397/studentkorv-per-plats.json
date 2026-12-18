@@ -1,0 +1,28 @@
+{
+  "perSpot": {
+    "torget": {
+      "withResult": 4706,
+      "withoutResult": 4610,
+      "withWinRate": "70%",
+      "withoutWinRate": "0%"
+    },
+    "prastgatan": {
+      "withResult": 2672,
+      "withoutResult": 2530,
+      "withWinRate": "72%",
+      "withoutWinRate": "0%"
+    },
+    "campus": {
+      "withResult": 1981,
+      "withoutResult": 1896,
+      "withWinRate": "70%",
+      "withoutWinRate": "0%"
+    },
+    "gastgivaregarden": {
+      "withResult": 4767,
+      "withoutResult": 4788,
+      "withWinRate": "72%",
+      "withoutWinRate": "0%"
+    }
+  }
+}
