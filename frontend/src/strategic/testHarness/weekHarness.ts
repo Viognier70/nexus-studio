@@ -407,3 +407,14 @@ export function startInFoodtruck(seed: number, dayNumber?: number): SimulationSt
   s = { ...s, introduction: { practiced: true }, medals: { stensota: 'brons' }, ...(dayNumber !== undefined ? { day: { ...s.day, dayNumber } } : {}) };
   return reducer(s, { type: 'LADDER_TAKE' });
 }
+
+// ORDER 388 E + 396 Del 4 — genvägens startläge: ingen medalj, hjulet avgör,
+// Magasinsgatan som startplats, shortcutSek lån. `acknowledgeGenvag` sätter
+// också genvagAcknowledged så WheelGate inte blockerar i tester.
+export function startInFoodtruckShortcut(seed: number, dayNumber?: number): SimulationState {
+  let s = reducer(makeNewGameState(seed), { type: 'BEGIN_INTRODUCTION' });
+  s = { ...s, introduction: { practiced: true }, medals: {}, ...(dayNumber !== undefined ? { day: { ...s.day, dayNumber } } : {}) };
+  s = reducer(s, { type: 'LADDER_TAKE' });
+  s = reducer(s, { type: 'ACKNOWLEDGE_GENVAG' });
+  return s;
+}

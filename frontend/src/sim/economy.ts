@@ -322,6 +322,10 @@ export interface EconomyState {
   // shortcutTopUpTaken sätts när spelaren accepterat erbjudandet (en gång).
   tookShortcut?: boolean;
   shortcutTopUpTaken?: boolean;
+  // ORDER 396 Del 4 (Anders 2026-12-18) — spelaren har läst GenvagsSida
+  // (D14c bild 01) och klickat "Ta genvägen ändå". WheelGate väntar på
+  // flaggan för genvägs-spelare (tookShortcut === true).
+  genvagAcknowledged?: boolean;
   // ORDER 388 C — Campus-kvarterets kapital: kväll på campus med ≥ 70 %
   // nöjda gäster ger en portfoliopost "Visade kunskap inför kunniga gäster",
   // högst en per vecka. Loggen är dayNumbers när evidens-raden tjänades in.

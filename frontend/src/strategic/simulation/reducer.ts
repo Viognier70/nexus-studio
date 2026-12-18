@@ -917,6 +917,28 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return buyTruckItemPack(state, action.item, action.pack);
     case 'DISCARD_TRUCK_LOT':
       return discardTruckLotAction(state, action.item, action.boughtOn, action.lastEvening);
+    case 'ACKNOWLEDGE_GENVAG':
+      return { ...state, economy: { ...state.economy, genvagAcknowledged: true } };
+    case 'RESET_TO_EXAM': {
+      // ORDER 396 Del 4 — "Gå till Måltidens hus" från GenvagsSida.
+      // Rulla tillbaka foodtruck-öppningen; ladder behålls men nollställs
+      // via omstart (undefined). Spelaren tar sig till provet igen.
+      const loan = state.economy.loan;
+      const cashBack = (state.economy.tookShortcut && loan) ? -loan.originalSek : 0;
+      return {
+        ...state,
+        cash: state.cash + cashBack,
+        economy: {
+          ...state.economy,
+          businessClass: null,
+          truckSpot: undefined,
+          tookShortcut: false,
+          genvagAcknowledged: false,
+          loan: null
+        },
+        ladder: undefined
+      };
+    }
     case 'ACCEPT_SHORTCUT_TOP_UP': {
       // ORDER 388 A §4 — banken fyller på mellanskillnaden efter genvägen.
       if (!state.economy.tookShortcut || state.economy.shortcutTopUpTaken) return state;

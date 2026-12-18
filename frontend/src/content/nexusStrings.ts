@@ -1088,6 +1088,15 @@ export const TABLE = {
         en: (next: string, cost: string, have: string, value: string) =>
           `Next: ${next} · SEK ${cost} · you have SEK ${have} · your business is worth SEK ${value}`
       },
+      // ORDER 388 F §4 (Anders 2026-12-18) — stegets pris + banken + kassa + värde.
+      // "Vinbaren: 72 000 kr · banken lånar 36 000 kr · du har 21 300 kr ·
+      //  din foodtruck är värd 9 800 kr · kvar: 4 900 kr"
+      rowWithBank: {
+        sv: (next: string, price: string, bank: string, have: string, value: string) =>
+          `${next}: ${price} kr · banken lånar ${bank} kr · du har ${have} kr · din foodtruck är värd ${value} kr`,
+        en: (next: string, price: string, bank: string, have: string, value: string) =>
+          `${next}: SEK ${price} · the bank lends SEK ${bank} · you have SEK ${have} · your food truck is worth SEK ${value}`
+      },
       // Samma rad utan {cost}-värde när spelaren är på stjärnans sista steg.
       final: {
         sv: (have: string, value: string) => `Du är vid stjärnan · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
@@ -3253,6 +3262,44 @@ export const TABLE = {
       campus: { sv: 'Campus och Måltidens hus', en: 'Campus and the House of the Meal' },
       sjon: { sv: 'Vid sjön', en: 'By the lake' }
     } as Record<string, { sv: string; en: string }>,
+    // ORDER 388 D (D14c, Anders 2026-12-14 rev 2) — genvägens sida.
+    // Strängarna gv.* ur documentation/leveranser/.../d14cStrings.js.
+    genvag: {
+      kicker: { sv: 'Start utan medalj', en: 'Starting without a medal' },
+      title: { sv: 'Genvägen till foodtrucken', en: 'The shortcut to the food truck' },
+      asaName: { sv: 'Åsa', en: 'Åsa' },
+      asaRole: { sv: 'Din mentor i Måltidens hus', en: 'Your mentor at Måltidens Hus' },
+      asaLine1: { sv: 'Du kan öppna redan nu, utan medalj. Men då lånar banken bara ut lite, hjulet bestämmer vad du ska laga, och du får inte stå på Torget. Magasinsgatan ger trogna gäster om du står kvar, och studenterna på Prästgatan pratar om dig.', en: 'You can open right now, without a medal. But then the bank lends only a little, the wheel decides what you cook, and you may not stand at Torget. Magasinsgatan gives you loyal guests if you stay, and the students on Prästgatan will talk about you.' },
+      asaLine2: { sv: 'Klarar du bronsprovet först får du ett större lån, fler val på hjulet och Torget. Jag skulle börja i Måltidens hus.', en: 'Pass the bronze exam first and you get a bigger loan, more choices on the wheel and Torget. I would start at Måltidens Hus.' },
+      shortcut: { sv: 'Genvägen', en: 'The shortcut' },
+      shortcutSub: { sv: 'Utan medalj', en: 'No medal' },
+      knowledge: { sv: 'Kunskapsvägen', en: 'The knowledge road' },
+      knowledgeSub: { sv: 'Klara bronsprovet först', en: 'Pass the bronze exam first' },
+      betterStart: { sv: 'Bättre start', en: 'Better start' },
+      rowLoan: { sv: 'Lånet', en: 'The loan' },
+      rowWheel: { sv: 'Köket', en: 'The cuisine' },
+      rowPitch: { sv: 'Platserna', en: 'The pitches' },
+      rowVillage: { sv: 'Byn ser', en: 'The village sees' },
+      shortLoan: { sv: (sek: number) => `${sek} kr`, en: (sek: number) => `SEK ${sek}` },
+      shortLoanSub: { sv: 'ett litet lån', en: 'a small loan' },
+      knowLoan: { sv: (lo: number, hi: number) => `${lo}–${hi} kr`, en: (lo: number, hi: number) => `SEK ${lo}–${hi}` },
+      knowLoanSub: { sv: 'efter provet och medaljerna · minst dubbelt så mycket', en: 'depending on the exam and your medals · at least twice as much' },
+      shortWheel: { sv: 'Hjulet avgör', en: 'The wheel decides' },
+      shortWheelSub: { sv: 'ett snurr, inget val', en: 'one spin, no choice' },
+      knowWheel: { sv: 'Fler val', en: 'More choices' },
+      knowWheelSub: { sv: 'snurra igen eller välj mellan två', en: 'spin again or choose between two' },
+      shortPitch: { sv: 'Magasinsgatan eller Prästgatan', en: 'Magasinsgatan or Prästgatan' },
+      shortPitchSub: { sv: 'trofasta bybor eller studenter som pratar · Torget kräver bronsmedalj', en: 'loyal villagers or students who talk · Torget requires a bronze medal' },
+      knowPitch: { sv: 'Torget och mer', en: 'Torget and more' },
+      knowPitchSub: { sv: (permit: number) => `Torget ingår i tillståndet, ${permit} kr i veckan · campus och sjön · Gästgivaregården med silver`, en: (permit: number) => `Torget included in the permit, SEK ${permit} a week · campus and the lake · Gästgivaregården with silver` },
+      shortVillage: { sv: 'Ingen medalj', en: 'No medal' },
+      shortVillageSub: { sv: 'gäster som läser medaljer går förbi', en: 'guests who read medals walk past' },
+      knowVillage: { sv: 'Bronsmedalj', en: 'Bronze medal' },
+      knowVillageSub: { sv: 'syns vid luckan', en: 'shown at the hatch' },
+      btnKnow: { sv: 'Gå till Måltidens hus', en: 'Go to Måltidens Hus' },
+      btnShort: { sv: 'Ta genvägen ändå', en: 'Take the shortcut anyway' },
+      note: { sv: 'Genvägen går inte att ångra. Bronsprovet kan du göra när du vill, och då lånar banken ut mellanskillnaden.', en: 'The shortcut cannot be undone. You can sit the bronze exam whenever you like, and then the bank lends you the difference.' }
+    },
     // ORDER 388 C (Anders 2026-12-18) — kvarterens kapital och vad som växer där.
     districtsCapital: {
       torget: { sv: 'Här växer kassan: flest gäster och flödet genom byn.', en: 'The till grows here: the most guests and the flow through the village.' },

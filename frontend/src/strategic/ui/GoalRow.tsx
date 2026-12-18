@@ -14,12 +14,11 @@
 
 import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
-import { upgradeDepositSek } from '../../sim/economy';
 import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
 import { LADDER } from '../../sim/balance';
 import { businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
-import { missingFor } from '../../sim/ladder';
+import { missingFor, stepPriceSek, maxBankLoanSek } from '../../sim/ladder';
 import { useSimSelector } from '../simulation/SimulationProvider';
 
 interface Props {
@@ -57,18 +56,20 @@ export function GoalRow({ onClick }: Props = {}) {
     );
   }
 
-  const nextSpec = stepSpec(next);
-  const depositSek = nextSpec?.businessClass ? upgradeDepositSek(nextSpec.businessClass, medals) : 0;
+  void stepSpec;  // bakåtkompat, används i final-fallet
+  // ORDER 388 F — stegets pris (deposit + purchaseLoan). Banken lånar högst
+  // maxLoanShareOfPrice × priset. Eget kapital = kassa + verksamhetens värde.
+  const price = stepPriceSek(next, medals);
+  const bank = maxBankLoanSek(next, medals);
+  const own = cash + value;
+  const left = Math.max(0, price - bank - own);
   const nextName = (m as Record<string, unknown>)[next] as string ?? next;
-  // ORDER 386 v12 (Anders 2026-12-14) — Kvar = cost − cash − value. Negativt
-  // belopp betyder att spelaren kan ta steget redan nu, då står "Du kan ta steget".
-  const left = depositSek - cash - value;
 
   return (
     <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
       <ClickableRow onClick={onClick}>
         <div className="nx nx-goal-row" data-testid="goal-row" data-next={next}>
-          {t.row(nextName, kr(depositSek), kr(cash), kr(value))}
+          {t.rowWithBank(nextName, kr(price), kr(bank), kr(cash), kr(value))}
         </div>
       </ClickableRow>
       {/* ORDER 389G.5 (Anders 2026-12-16) — "Du kan ta steget" bara när BÅDE
