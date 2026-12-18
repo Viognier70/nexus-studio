@@ -82,6 +82,16 @@ export function purchaseLoanSek(step: PlayableStep): number {
   return Math.round(weeklyRevenueSek(step) * ECONOMY.startLoanWeeksOfRevenue);
 }
 
+/** ORDER 388 F §1 — stegets pris = insats + köpelån. */
+export function stepPriceSek(step: PlayableStep, medals: SimulationState['medals']): number {
+  return depositSek(step, medals) + purchaseLoanSek(step);
+}
+
+/** ORDER 388 F §2 — banken lånar högst LADDER.maxLoanShareOfPrice × priset. */
+export function maxBankLoanSek(step: PlayableStep, medals: SimulationState['medals']): number {
+  return Math.round(stepPriceSek(step, medals) * LADDER.maxLoanShareOfPrice);
+}
+
 
 /**
  * Vid dagens slut: kommer Åsas erbjudande om nästa steg? Ett erbjudande som

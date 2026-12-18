@@ -1238,7 +1238,10 @@ export const LADDER = {
   // ORDER 341 B (Anders 2026-10-23) — bistrons ombyggnad betalas av över så många veckor, längre än säsongens åtta
   // (sim/economy.ts dailyInterestSek, settleWeek). Med RISK.amortiseDuringSeason av betalas under säsongen bara
   // räntan, och den sprids nu över de här veckorna.
-  refitPaybackWeeks: 24
+  refitPaybackWeeks: 24,
+  // ORDER 388 F (Anders 2026-12-18) — banken lånar högst halva stegets pris.
+  // Startvärde, kalibreras i harnessen.
+  maxLoanShareOfPrice: 0.5
 } as const;
 
 // ORDER 342 A (Anders 2026-11-02: "värderingen räknar det spelaren bygger") — verksamhetens värde

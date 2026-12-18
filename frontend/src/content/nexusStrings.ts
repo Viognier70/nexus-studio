@@ -3253,6 +3253,19 @@ export const TABLE = {
       campus: { sv: 'Campus och Måltidens hus', en: 'Campus and the House of the Meal' },
       sjon: { sv: 'Vid sjön', en: 'By the lake' }
     } as Record<string, { sv: string; en: string }>,
+    // ORDER 388 C (Anders 2026-12-18) — kvarterens kapital och vad som växer där.
+    districtsCapital: {
+      torget: { sv: 'Här växer kassan: flest gäster och flödet genom byn.', en: 'The till grows here: the most guests and the flow through the village.' },
+      magasinsgatan: { sv: 'Här växer trofastheten: stamgäster som kommer tillbaka och följer med dig uppåt.', en: 'Loyalty grows here: regulars who come back and follow you upwards.' },
+      prastgatan: { sv: 'Här sprids ryktet: studenterna pratar, om det som är bra och om det som inte är det.', en: 'Word spreads here: the students talk, about the good and the not so good.' },
+      campus: { sv: 'Här växer meriten: kunniga gäster ger evidens i portfolion.', en: 'Merit grows here: knowledgeable guests add evidence to your portfolio.' },
+      gastgivaregarden: { sv: 'Här väger recensionerna tyngst: kulturgästerna märker allt.', en: 'Reviews weigh most here: the cultural guests notice everything.' },
+      sjon: { sv: 'Här belönas omsorg om naturen: lite svinn ger fler gäster vid vattnet.', en: 'Care for nature pays here: little waste brings more guests to the water.' },
+      locked: { sv: (spot: string) => `${spot} · kräver bronsmedalj`, en: (spot: string) => `${spot} · requires a bronze medal` },
+      lockedSilver: { sv: (spot: string) => `${spot} · kräver silvermedalj`, en: (spot: string) => `${spot} · requires a silver medal` },
+      topUp: { sv: (sek: number) => `Du har klarat provet. Banken kan låna ut ${sek} kr till, mellanskillnaden mot kunskapsvägen.`, en: (sek: number) => `You have passed the exam. The bank can lend you SEK ${sek} more, the difference from the knowledge road.` },
+      bokslut: { sv: (spot: string, effect: string) => `${spot}: ${effect}`, en: (spot: string, effect: string) => `${spot}: ${effect}` }
+    } as Record<string, unknown>,
     // ORDER 333 F — vart kvarterets gäster gick i kväll och varför (sim/village.ts whereGuestsWent; avsnitt 8 punkt 6).
     whereWent: {
       heading: { sv: (district: string) => `Vart gästerna gick: ${district}`, en: (district: string) => `Where the guests went: ${district}` },
