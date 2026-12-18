@@ -5409,6 +5409,150 @@ export const TABLE = {
     english: { sv: 'English', en: 'English' },
     swedish: { sv: 'Svenska', en: 'Svenska' }
   },
+  // ORDER 401 (Anders 2026-12-18, beslut 16:14) — D18 inledningens fem steg,
+  // Hyttebanken och kreditnämnden, paviljongerna. Alla texter godkända av
+  // Anders. Nycklarna matchar prototypens d18Strings.js.
+  d18: {
+    // Inledningen fem steg
+    intro: {
+      skip: { sv: 'Hoppa över inledningen', en: 'Skip the introduction' },
+      next: { sv: 'Nästa', en: 'Next' },
+      start: { sv: 'Börja i Måltidens hus', en: 'Start in the House of the Meal' },
+      again: { sv: 'Se inledningen igen', en: 'Watch the introduction again' },
+      stepOf: { sv: (n: number, m: number) => `${n} av ${m}`, en: (n: number, m: number) => `${n} of ${m}` },
+      s1: {
+        kicker: { sv: 'Åsa · högst upp i Måltidens hus', en: 'Åsa · at the top of the House of the Meal' },
+        head: { sv: 'Välkommen till Grythyttan.', en: 'Welcome to Grythyttan.' },
+        text: { sv: 'Jag heter Åsa. Härifrån ser jag sjön, kyrkan, Gästgivaregården, campus, Kalastorget och alla gatorna. Någonstans där nere ligger din egen krog en dag. Vägen dit går genom det du kan.', en: 'My name is Åsa. From up here I can see the lake, the church, Gästgivaregården, the campus, Kalastorget and every street. Somewhere down there, one day, is your own restaurant. The way there goes through what you know.' }
+      },
+      s2: {
+        kicker: { sv: 'Öva och pröva', en: 'Practise and be tested' },
+        head: { sv: 'Allt börjar i Måltidens hus.', en: 'It all begins in the House of the Meal.' },
+        text: { sv: 'Fem platser: Måltidsbiblioteket, Gastronomiska teatern, Metodköket, Stensöta och Kalastorget. Här övar du så mycket du vill. När du är redo gör du prov, och examinatorn skriver en rapport.', en: 'Five places: the Meal Library, the Gastronomic Theatre, Metodköket, Stensöta and Kalastorget. Here you practise as much as you like. When you are ready you take a test, and the examiner writes a report.' }
+      },
+      s3: {
+        kicker: { sv: 'Det som prövas', en: 'What is tested' }
+        // Innehållet är de tre sätten att kunna — TABLE.treSattAttKunna
+      },
+      s4: {
+        kicker: { sv: 'Hyttebanken', en: 'Hyttebanken' },
+        head: { sv: 'Banken läser rapporterna.', en: 'The bank reads the reports.' },
+        text: { sv: 'Hyttebankens kreditnämnd har examinatorer för alla tre sätt att kunna. Nämnden väger samman dina prov och erbjuder ett lån. Du kan alltid öva mer och komma tillbaka.', en: 'The credit committee of Hyttebanken has examiners for all three ways of knowing. The committee weighs your tests together and offers a loan. You can always practise more and come back.' }
+      },
+      s5: {
+        kicker: { sv: 'Din väg', en: 'Your path' },
+        head: { sv: 'Sedan är vägen din.', en: 'Then the path is yours.' },
+        text: { sv: 'Din första verksamhet är en foodtruck på Torget. Därifrån kan du växa, mot en vinbar, en bistro och till sist en egen krog i Grythyttan. Det finns ingen klocka. Du bygger så länge du vill.', en: 'Your first business is a food truck on Torget. From there you can grow, towards a wine bar, a bistro and in the end a restaurant of your own in Grythyttan. There is no clock. You build for as long as you like.' }
+      },
+      altAsa: { sv: 'Åsa i sin breda blå hatt sitter på bröstvärnet högst upp i Måltidens hus och ser ut över Grythyttan i kvällsljus: sjön, den röda kyrkan, den gula gästgivaregården, campus och Kalastorget med ljusslingor.', en: 'Åsa in her wide blue hat sits on the parapet at the top of the House of the Meal looking out over Grythyttan in evening light: the lake, the red church, the yellow inn, the campus and Kalastorget with strings of lights.' },
+      altHus: { sv: 'Måltidens hus med de fem platserna runt gården: biblioteket, teatern, Metodköket, Stensöta och Kalastorget med stånd.', en: 'The House of the Meal with the five places around the yard: the library, the theatre, Metodköket, Stensöta and Kalastorget with stalls.' },
+      altBank: { sv: 'Hyttebankens sal där kreditnämndens fem examinatorer sitter vid ett långbord.', en: 'The hall of Hyttebanken where the five examiners of the credit committee sit at a long table.' },
+      altRoad: { sv: 'En foodtruck i förgrunden och en väg genom byn förbi en vinbar och en bistro upp till en upplyst krog.', en: 'A food truck in the foreground and a road through the village past a wine bar and a bistro up to a lit restaurant.' }
+    },
+    // Hyttebanken
+    bank: {
+      name: { sv: 'Hyttebanken', en: 'Hyttebanken' },
+      place: { sv: 'Bankgatan, Grythyttan', en: 'Bankgatan, Grythyttan' },
+      proposal: { sv: 'Förslag', en: 'Proposal' },
+      tabs: {
+        intro: { sv: 'Banken', en: 'The bank' },
+        board: { sv: 'Kreditnämnden', en: 'Credit committee' },
+        offer: { sv: 'Erbjudandet', en: 'The offer' },
+        again: { sv: 'Tillbaka', en: 'Coming back' },
+        sell: { sv: 'Sälja', en: 'Selling' }
+      },
+      // Kunskapsgrunden i bankens introduktion (ORDER 400 Del 6.5 flytt).
+      knowledgeGrounds: {
+        kicker: { sv: 'Kunskapsgrunden', en: 'The grounds of knowledge' },
+        head: { sv: 'Därför kräver banken tre sätt att kunna', en: 'Why the bank asks for three ways of knowing' },
+        text: { sv: 'En krog bärs av mer än ett recept. Den som bara vet kan förklara men inte laga. Den som bara kan laga står handfallen när kvällen tar en oväntad vändning. Och omdöme behöver något att stå på. Så har hantverket alltid lärts: genom kunskap, genom övning och genom erfarenhet av verkliga situationer. Därför vill Hyttebanken se alla tre innan den lånar ut: att du vet, att du kan göra och att du kan bedöma.', en: 'A restaurant rests on more than a recipe. Whoever only knows can explain but not cook. Whoever only cooks is lost when the evening takes an unexpected turn. And judgement needs something to stand on. This is how the craft has always been learned: through knowledge, through practice and through experience of real situations. That is why Hyttebanken wants to see all three before it lends: that you know, that you can do and that you can judge.' },
+        where: { sv: (p: string) => `prövas i ${p}`, en: (p: string) => `tested at ${p}` },
+        toBoard: { sv: 'Till kreditnämnden', en: 'To the credit committee' }
+      },
+      // Kreditnämnden med fem examinatorer
+      board: {
+        head: { sv: 'Kreditnämnden', en: 'The credit committee' },
+        sub: { sv: 'Varje examinator rapporterar hur ditt prov gick. Medaljerna är deras rapporter.', en: 'Each examiner reports how your test went. The medals are their reports.' },
+        test: { sv: 'Prov', en: 'Test' },
+        result: { sv: 'Resultat', en: 'Result' },
+        note: { sv: 'Omdöme', en: 'Assessment' },
+        none: { sv: 'Inget prov ännu', en: 'No test yet' },
+        tests: { sv: (t: string) => `Prövar: ${t}`, en: (t: string) => `Tests: ${t}` },
+        at: { sv: (p: string) => `i ${p}`, en: (p: string) => `at ${p}` },
+        ofN: { sv: (a: number, b: number) => `${a} av ${b} rätt`, en: (a: number, b: number) => `${a} of ${b} correct` },
+        toOffer: { sv: 'Se bankens erbjudande', en: 'See the bank\'s offer' }
+      },
+      // Examinatorerna (godkända 2026-12-18 16:14)
+      examiners: {
+        ljungvret: { name: 'Margit Ljungvret', job: { sv: 'måltidsforskare', en: 'meal researcher' }, test: { sv: 'Råvaror och säsonger', en: 'Produce and seasons' }, note: { sv: 'Säker på råvarorna, osäker på säsongerna.', en: 'Sure about produce, unsure about seasons.' } },
+        hyttnas: { name: 'Tobias Hyttnäs', job: { sv: 'måltidshistoriker', en: 'food historian' }, test: { sv: 'Måltidens historia och kultur', en: 'The history and culture of the meal' }, note: { sv: '[Anders text: Hyttnäs-omdöme]', en: '[Anders text: Hyttnäs note]' } },
+        grytberg: { name: 'Leila Grytberg', job: { sv: 'kökschef', en: 'head chef' }, test: { sv: 'Grundprovet i köket', en: 'The basic kitchen test' }, note: { sv: 'Rent och snabbt. Såsen bröts en gång.', en: 'Clean and quick. The sauce split once.' } },
+        sjovinge: { name: 'Oskar Sjövinge', job: { sv: 'sommelier', en: 'sommelier' }, test: { sv: 'Vin, dryck och servering', en: 'Wine, drink and service' }, note: { sv: 'Bra val till fisken, tveksam till desserten.', en: 'A good choice for the fish, unsure about the dessert.' } },
+        torvalla: { name: 'Signe Torvalla', job: { sv: 'restaurangekonom', en: 'restaurant economist' }, test: { sv: 'En kväll på torget', en: 'An evening on the square' }, note: { sv: 'Läste kön och prioriterade rätt.', en: 'Read the queue and prioritised well.' } }
+      },
+      // Erbjudandet
+      offer: {
+        kicker: { sv: 'Hyttebanken erbjuder', en: 'Hyttebanken offers' },
+        loan: { sv: 'ett lån på', en: 'a loan of' },
+        based: { sv: (a: number, b: number) => `Grundat på rapporter från ${a} av ${b} examinatorer`, en: (a: number, b: number) => `Based on reports from ${a} of ${b} examiners` },
+        take: { sv: (s: string) => `Ta lånet · ${s}`, en: (s: string) => `Take the loan · ${s}` },
+        shortHead: { sv: 'Genvägen', en: 'The shortcut' },
+        shortText: { sv: '5 000 kr. Det enda lånet utan prov.', en: '5,000 kr. The only loan without a test.' },
+        shortBtn: { sv: 'Ta genvägen · 5 000 kr', en: 'Take the shortcut · 5,000 kr' },
+        pathHead: { sv: 'Kunskapsvägen', en: 'The path of knowledge' },
+        pathText: { sv: 'Med medaljer lånar banken ut 10 000–40 000 kr, efter vad rapporterna visar.', en: 'With medals the bank lends 10,000–40,000 kr, according to what the reports show.' },
+        more: { sv: 'Öva mer och kom tillbaka', en: 'Practise more and come back' },
+        cash: { sv: 'Din kassa', en: 'Your cash' },
+        withLoan: { sv: 'Med lånet', en: 'With the loan' },
+        stake: { sv: 'Insats för foodtrucken', en: 'Stake for the food truck' }
+      },
+      // Tillbaka
+      again: {
+        kicker: { sv: 'Välkommen tillbaka', en: 'Welcome back' },
+        head: { sv: 'Summan har växt sedan sist', en: 'The amount has grown since last time' },
+        last: { sv: (d: string) => `Förra besöket · ${d}`, en: (d: string) => `Last visit · ${d}` },
+        now: { sv: (d: string) => `I dag · ${d}`, en: (d: string) => `Today · ${d}` },
+        newReport: { sv: 'Ny rapport sedan sist', en: 'New report since last time' },
+        reports: { sv: (a: number, b: number) => `${a} av ${b} examinatorer har rapporterat`, en: (a: number, b: number) => `${a} of ${b} examiners have reported` }
+      },
+      // Sälja
+      sell: {
+        kicker: { sv: 'Sälja verksamheten', en: 'Selling the business' },
+        price: { sv: 'Marknadspris', en: 'Market price' },
+        basis: { sv: 'Verksamhetens värde, som i bokslutet', en: 'The value of the business, as in the accounts' },
+        assets: { sv: 'Vagnen och utrustningen', en: 'The truck and equipment' },
+        goodwill: { sv: 'Kundkretsen och ryktet', en: 'Customers and reputation' },
+        debt: { sv: 'Kvar på lånet', en: 'Left on the loan' },
+        then: { sv: 'Vad du kan göra med pengarna', en: 'What you can do with the money' },
+        save: { sv: 'Spara kapitalet', en: 'Save the capital' },
+        saveD: { sv: 'Pengarna står kvar på kontot medan du övar och prövar mer.', en: 'The money stays in the account while you practise and take more tests.' },
+        buy: { sv: 'Köpa en större verksamhet', en: 'Buy a bigger business' },
+        sellBtn: { sv: (s: string) => `Sälj för ${s}`, en: (s: string) => `Sell for ${s}` },
+        keep: { sv: 'Behåll vagnen', en: 'Keep the truck' }
+      }
+    },
+    // Paviljongerna i Måltidens hus — alla fem syns samtidigt
+    pavilions: {
+      heading: { sv: 'Paviljongerna i Måltidens hus', en: 'The pavilions of the House of the Meal' },
+      asa: {
+        notChosen: { sv: 'Åsa: Alla fem platser är öppna. Biblioteket och teatern prövar Veta, Metodköket och Stensöta Göra, och Kalastorget Bedöma.', en: 'Åsa: All five places are open. The library and the theatre test Know, Metodköket and Stensöta test Do, and Kalastorget tests Judge.' },
+        kock: { sv: 'Åsa: Börja i Metodköket, där prövas teknik och tillagning. Biblioteket och Kalastorget väntar när du vill visa att du vet och kan bedöma.', en: 'Åsa: Start in the Method Kitchen, where technique and cooking are tested. The library and Kalastorget are there when you want to show that you know and can judge.' },
+        sommelier: { sv: 'Åsa: Börja i Stensöta, där prövas vin, dryck och servering. Biblioteket och Kalastorget väntar när du vill visa att du vet och kan bedöma.', en: 'Åsa: Start in Stensöta, where wine, drinks and service are tested. The library and Kalastorget are there when you want to show that you know and can judge.' }
+      },
+      tests: {
+        bibliotek: { sv: 'råvaror, säsonger och näring', en: 'produce, seasons and nutrition' },
+        teatern: { sv: 'måltidens historia och kultur', en: 'the history and culture of the meal' },
+        metodkoket: { sv: 'teknik och tillagning, för kock och måltidskreatör', en: 'technique and cooking, for chef and meal creator' },
+        stensota: { sv: 'vin, dryck och servering, för sommelier', en: 'wine, drink and service, for sommeliers' },
+        kalastorget: { sv: 'beslut i stunden, med gäster och kö', en: 'decisions in the moment, with guests and queues' }
+      },
+      status: {
+        noTest: { sv: 'Inget prov ännu', en: 'No test yet' },
+        go: { sv: 'Gå hit', en: 'Go here' }
+      },
+      toBank: { sv: 'Till Hyttebanken', en: 'To Hyttebanken' }
+    }
+  },
   // ORDER 308 — öppningen före första morgonen (Designs leverans
   // nexus-leverans-2026-10-04-oppningen-omtag, openingStrings.ts, ordagrant
   // för spelets nycklar opening.*; prototypens panel open.* används inte i
