@@ -35,13 +35,13 @@ export function BankBeskedPanel() {
   let action: React.ReactNode = null;
 
   if (p.bankState === 'needMedal') {
-    title = 'Banken';
+    title = 'Hyttebanken';
     body = 'Jag behöver se att du klarat bronsprovet innan jag kan låna ut till foodtrucken.';
     sub = `Med godkänt prov och en bronsmedalj lånar vi ut ${kr(FOODTRUCK_LOAN.baseSek)} kr. ` +
           `Utan medalj går genvägen med ${kr(FOODTRUCK_LOAN.shortcutSek)} kr.`;
   } else if (p.bankState === 'offerFoodtruck') {
     const loan = foodtruckLoanSek(sim);
-    title = 'Banken erbjuder';
+    title = 'Hyttebanken erbjuder';
     body = `Du har klarat provet. Jag kan låna ut ${kr(loan)} kr till foodtrucken.`;
     sub = 'Lånet står kvar till du bestämmer dig.';
   } else if (p.bankState === 'offerShortcut') {

@@ -5,7 +5,8 @@
 // opening.* är spelets text (sex nya nycklar: place, yours, empty, fill, mentor, goal). open.* är prototypens panel och kapitel.
 
 export const OPENING_STRINGS: Record<string, { sv: string; en: string }> = {
-  'opening.line1': { sv: 'En säsong. Åtta veckor.', en: 'One season. Eight weeks.' },
+  // ORDER 400 Del 4.1 — ingen fast speltid. "Åtta veckor" borttaget.
+  'opening.line1': { sv: 'En säsong i Grythyttan.', en: 'A season in Grythyttan.' },
   'opening.line2': { sv: 'Från midsommar till kräftskiva.', en: 'From midsummer to the crayfish party.' },
 
   'opening.place': { sv: 'Grythyttan', en: 'Grythyttan' },

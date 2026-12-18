@@ -5,7 +5,7 @@ export const D6_STRINGS: Record<string, { sv: string; en: string }> = {
   // ----- avsändarna -----
   'sender.asa': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
   'sender.asa.sub': { sv: 'Campus', en: 'Campus' },
-  'sender.bank': { sv: 'Banken', en: 'The bank' },
+  'sender.bank': { sv: 'Hyttebanken', en: 'Hyttebanken' },
   'sender.bank.sub': { sv: 'Lån och satsningar', en: 'Loans and investments' },
   'sender.per': { sv: 'Per', en: 'Per' },
   'sender.per.sub': { sv: 'Hovmästare', en: 'Maître d’' },

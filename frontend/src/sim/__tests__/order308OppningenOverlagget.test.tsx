@@ -57,7 +57,7 @@ describe('ORDER 308 — öppningens överlägg', () => {
     expect(tOf(ov)).toBeGreaterThanOrEqual(3);
     expect(r.getByTestId('opening-skip').textContent).toBe('Hoppa över');
     // Platsen och rad 1 står på svenska.
-    expect(r.getByTestId('opening-title').textContent).toContain('En säsong. Åtta veckor.');
+    expect(r.getByTestId('opening-title').textContent).toContain('En säsong i Grythyttan.');
     fireEvent.keyDown(window, { key: 'a' });
     advance(50);
     expect(tOf(ov)).toBeGreaterThanOrEqual(OPENING_END);

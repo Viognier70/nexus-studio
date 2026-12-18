@@ -95,7 +95,7 @@ export const STRINGS = {
   'asa.name': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
   'asa.from': { sv: 'Campus', en: 'Campus' },
   'asa.next': { sv: 'Vidare', en: 'Continue' },
-  'hud.day': { sv: '{weekday} · vecka {week} av 8', en: '{weekday} · week {week} of 8' },
+  'hud.day': { sv: '{weekday} · vecka {week}', en: '{weekday} · week {week}' },
   'hud.phase.service': { sv: 'Service', en: 'Service' },
   'hud.phase.morning': { sv: 'Morgon', en: 'Morning' },
   'hud.cash': { sv: 'Kassa', en: 'Cash' },
@@ -177,7 +177,7 @@ export const STRINGS = {
   // ── Bank ─────────────────────────────────────────────────────
   'bank.kicker': { sv: 'Söndag 11.00 · banken', en: 'Sunday 11:00 · the bank' },
   'bank.title': { sv: 'Samtal med banken', en: 'A word with the bank' },
-  'bank.banker': { sv: 'Banken', en: 'The bank' },
+  'bank.banker': { sv: 'Hyttebanken', en: 'Hyttebanken' },
   'bank.you': { sv: 'Du', en: 'You' },
   'bank.diagnosis': { sv: 'Bankens diagnos', en: 'The bank’s view' },
   'bank.offer': { sv: 'Banken kan erbjuda', en: 'The bank can offer' },
@@ -608,7 +608,7 @@ export const STRINGS = {
   'premises.walkIns': { sv: 'Folk på torget går in: omkring {n} gäster en vanlig kväll, dubbelt så många på marknadsdagarna', en: 'People on the square walk in: about {n} guests on an ordinary evening, twice as many on market days' },
   'premises.toBank': { sv: 'Till banken', en: 'To the bank' },
   'premises.back': { sv: 'Tillbaka', en: 'Back' },
-  'premises.bankKicker': { sv: 'Banken', en: 'The bank' },
+  'premises.bankKicker': { sv: 'Hyttebanken', en: 'Hyttebanken' },
   'premises.bankAsk': { sv: 'Banken lånar ut till en vinbar {at}. Vad ska den heta?', en: 'The bank will lend you enough for a wine bar {at}. What should it be called?' },
   'premises.namePlaceholder': { sv: 'Krogens namn', en: 'Name of the place' },
   'premises.at.torget': { sv: 'vid torget', en: 'on the square' },
@@ -1257,12 +1257,22 @@ export const TABLE = {
       you: { sv: 'Du', en: 'You' },
       note: { sv: 'Dricksen följer servicens kvalitet, hos dig och hos de andra.', en: 'Tips follow the quality of service, yours and theirs.' }
     },
-    // C7 kunskapsformerna — tre kort med ikon + mening + exempel
+    // C7 kunskapsformerna — tre kort med ikon + mening + exempel.
+    // ORDER 400 Del 3 — texten ska matcha TABLE.treSattAttKunna (beslut 2026-12-18).
     forms: {
       title: { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },
-      vetaLine: { sv: 'Det du kan förklara: varför något är som det är.', en: 'What you can explain: why something is the way it is.' },
-      goraLine: { sv: 'Det dina händer kan: att göra det rätt, i rätt ordning, när det gäller.', en: 'What your hands can do: getting it right, in the right order, when it counts.' },
-      bedomaLine: { sv: 'Det du väljer när reglerna inte räcker: vad som är klokt just här och nu.', en: 'What you choose when rules are not enough: what is wise here and now.' },
+      vetaLine: {
+        sv: 'Du förstår, kan förklara och resonera, även om du inte har gjort det själv.',
+        en: 'You understand, can explain and reason, even if you have not done it yourself.'
+      },
+      goraLine: {
+        sv: 'Du kan utföra det i ditt yrke, med händer och sinnen, så att det håller varje gång.',
+        en: 'You can perform it in your craft, with hands and senses, so it holds every time.'
+      },
+      bedomaLine: {
+        sv: 'I den konkreta situationen väger du samman det du vet och kan, och fattar ett klokt beslut. Här sätts omdömet på prov.',
+        en: 'In the concrete situation you weigh together what you know and can do, and reach a wise decision. Here judgement is put to the test.'
+      },
       vetaEx: { sv: 'I spelet: du vet att Barolo behöver ett stort glas och varför.', en: 'In the game: you know Barolo needs a large glass, and why.' },
       goraEx: { sv: 'I spelet: du dekanterar och slutar hälla när fällningen når halsen.', en: 'In the game: you decant and stop pouring when the sediment reaches the neck.' },
       bedomaEx: { sv: 'I spelet: gästen vill ha bord fast det är fullt, och du hittar en väg.', en: 'In the game: the guest wants a table though you are full, and you find a way.' },
@@ -1613,6 +1623,41 @@ export const TABLE = {
     },
     minutesSuffix: { sv: 'min', en: 'min' }
   },
+  // ORDER 400 Del 3 (Anders 2026-12-18) — Tre sätt att kunna, EN ENDA FÖRLAGA.
+  // Enligt BESLUT_PROVSPEL_2026-12-18.md avsnitt 1. Används överallt i spelet
+  // (inledningen, Åsa, Måltidens hus, banken, portfolion, bokslutet, frågekorten).
+  // Engelska föreslagna översättningar — markera som förslag till Anders innan lansering.
+  treSattAttKunna: {
+    heading: { sv: 'Tre sätt att kunna', en: 'Three ways of knowing' },
+    greekNote: { sv: 'De grekiska orden står i liten text.', en: 'The Greek words appear in small type.' },
+    veta: {
+      name: { sv: 'Veta', en: 'Know' },
+      greek: { sv: 'epistêmê', en: 'epistêmê' },
+      headline: { sv: 'Att kunna teoretiskt', en: 'To know in theory' },
+      description: {
+        sv: 'Du förstår, kan förklara och resonera, även om du inte har gjort det själv.',
+        en: 'You understand, can explain and reason, even if you have not done it yourself.'
+      }
+    },
+    gora: {
+      name: { sv: 'Göra', en: 'Do' },
+      greek: { sv: 'technê', en: 'technê' },
+      headline: { sv: 'Att kunna i kroppen', en: 'To know in the body' },
+      description: {
+        sv: 'Du kan utföra det i ditt yrke, med händer och sinnen, så att det håller varje gång.',
+        en: 'You can perform it in your craft, with hands and senses, so it holds every time.'
+      }
+    },
+    bedoma: {
+      name: { sv: 'Bedöma', en: 'Judge' },
+      greek: { sv: 'phronêsis', en: 'phronêsis' },
+      headline: { sv: 'Att kunna i stunden', en: 'To know in the moment' },
+      description: {
+        sv: 'I den konkreta situationen väger du samman det du vet och kan, och fattar ett klokt beslut. Här sätts omdömet på prov.',
+        en: 'In the concrete situation you weigh together what you know and can do, and reach a wise decision. Here judgement is put to the test.'
+      }
+    }
+  },
   // ORDER 263 (Nexus v1 etapp 1) — tiden och sparandet. Svenska enligt
   // speldesignen > Språk och målgrupp (CLAUDE.md regel 7, F9).
   calendar: {
@@ -1635,8 +1680,10 @@ export const TABLE = {
       sun: { sv: 'Sön', en: 'Sun' }
     },
     week: {
-      sv: (week: number, weeks: number) => `Vecka ${week} av ${weeks}`,
-      en: (week: number, weeks: number) => `Week ${week} of ${weeks}`
+      // ORDER 400 Del 4.1 — ingen fast speltid. "av N" borttaget, argumentet
+      // behålls i signaturen för bakåtkompabilitet (ignoreras).
+      sv: (week: number, _weeks: number) => `Vecka ${week}`,
+      en: (week: number, _weeks: number) => `Week ${week}`
     },
     weekShort: { sv: (week: number) => `v. ${week}`, en: (week: number) => `wk ${week}` },
     season: { sv: (season: number) => `Säsong ${season}`, en: (season: number) => `Season ${season}` },
@@ -1899,7 +1946,7 @@ export const TABLE = {
   // ORDER 313 §3 — avsändarna på meddelandena till spelaren.
   senders: {
     asa: { sv: 'Åsa', en: 'Åsa' },
-    bank: { sv: 'Banken', en: 'The bank' },
+    bank: { sv: 'Hyttebanken', en: 'Hyttebanken' },
     per: { sv: 'Per', en: 'Per' },
     byn: { sv: 'Byn', en: 'The village' },
     house: { sv: 'Måltidens hus', en: 'The House of the Meal' }
@@ -1924,8 +1971,9 @@ export const TABLE = {
     },
     morning: {
       label: {
-        sv: (weekday: string, week: number, weeks: number) => `${weekday} morgon · vecka ${week} av ${weeks}`,
-        en: (weekday: string, week: number, weeks: number) => `${weekday} morning · week ${week} of ${weeks}`
+        // ORDER 400 Del 4.1 — "av N" borttaget (ingen fast speltid).
+        sv: (weekday: string, week: number, _weeks: number) => `${weekday} morgon · vecka ${week}`,
+        en: (weekday: string, week: number, _weeks: number) => `${weekday} morning · week ${week}`
       },
       // ORDER 360C §5 — tiden syns alltid: dagens service står på morgonens radrubrik.
       labelService: {
@@ -1964,7 +2012,7 @@ export const TABLE = {
       backToSchedule: { sv: 'Tillbaka till dagens val', en: 'Back to today’s choices' }
     },
     bank: {
-      speaker: { sv: 'Banken', en: 'The bank' },
+      speaker: { sv: 'Hyttebanken', en: 'Hyttebanken' },
       diagnosis: { sv: 'Bankens diagnos', en: 'The bank’s view' },
       seen: { sv: 'Det banken ser', en: 'What the bank sees' },
       none: { sv: 'ingen än', en: 'none yet' },
@@ -2336,8 +2384,8 @@ export const TABLE = {
       toHouse: { sv: 'Till Måltidens hus', en: 'To the House of the Meal' },
       toBank: { sv: 'Gå till banken', en: 'Go to the bank' }
     },
-    bankButton: { sv: 'Banken', en: 'The bank' },
-    bankHeading: { sv: 'Banken', en: 'The bank' },
+    bankButton: { sv: 'Hyttebanken', en: 'Hyttebanken' },
+    bankHeading: { sv: 'Hyttebanken', en: 'Hyttebanken' },
     bankCurrent: { sv: (name: string) => `Du driver ${name}.`, en: (name: string) => `You run ${name}.` },
     // ORDER 294 — introduktionshyran de första veckorna. ORDER 303c — antalet
     // veckor ur balance.ts (RENT.introWeeks) och ingen hyra när den är 0.
@@ -5329,7 +5377,7 @@ export const TABLE = {
   // heter grenen prologue, eftersom opening redan är dörröppningens panel.
   prologue: {
     place: { sv: 'Grythyttan', en: 'Grythyttan' },
-    line1: { sv: 'En säsong. Åtta veckor.', en: 'One season. Eight weeks.' },
+    line1: { sv: 'En säsong i Grythyttan.', en: 'A season in Grythyttan.' },
     line2: { sv: 'Från midsommar till kräftskiva.', en: 'From midsummer to the crayfish party.' },
     // ORDER 380E (Anders 2026-12-09, provspelet) — introt visade bara vinbaren. v1:s sju verksamheter
     // visas nu i en namn-rotation under glimtarna. Scen-bilderna (Design D14a) saknas för de övriga sex;
