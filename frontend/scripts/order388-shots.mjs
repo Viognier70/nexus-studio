@@ -33,26 +33,28 @@ async function captureAll(viewport, outDir) {
     }
   }
 
-  // 388D: Genvägens sida — spelaren väljer utan medalj.
-  // Simplest: just load intro with no exam passed; GenvagsSida won't show
-  // automatically. Flagged — needs manual sim state. Skip for now and use
-  // D14c kontrollbild as reference.
-
-  // 388B: platsval + kapital-rader + låsta siluetter — via prep-overlay plats-flik.
   await page.goto(`${URL_BASE}/#playtest=1&business=foodtruck`);
   await delay(3000);
   await page.evaluate(() => { const w = window; if (w.__nxSetBusinessName) w.__nxSetBusinessName('Grillstugan'); });
   await delay(800);
+
+  // 388F: målraden med stegets pris (visas i morgonrutan).
+  await shot('388F-malraden-med-steget');
+
+  // 388B: platsval med siluetter via ForberedKvallen plats-flik.
   await page.evaluate(() => { const w = window; if (w.__nxShowPrep) w.__nxShowPrep('plats'); });
   await delay(900);
   await shot('388B-platsvalet-med-silhuetter');
+  await page.keyboard.press('Escape'); await delay(300);
 
-  // 388F: målraden med stegets pris.
-  await page.keyboard.press('Escape'); await delay(200); await page.keyboard.press('Escape'); await delay(200);
-  await shot('388F-malraden-med-steget');
+  // 388A: Bankens besked — vi har ingen URL-trigger. Flaggat som senare.
 
-  // 388C: bokslutet med platsens bidrag-rad.
-  // Kan inte triggas från en fresh state; flagga som senare.
+  // 388C: bokslutet med platsens bidrag-rad. Kräver att spelaren kört en kväll.
+  // Flagga som senare (kräver sim-progression).
+
+  // 388D: Genvägens sida — kräver tookShortcut-state. Flagga.
+
+  // 388E: inget UI (bara harness).
 
   await ctx.close();
 }
