@@ -12,6 +12,7 @@
 // En "spelare" är en plan: vad som görs på morgonen varje dag.
 
 import { ladderStep } from '../../sim/ladderStep';
+import { openFoodtruck } from '../../sim/ladder';
 import { SALVAGE_BEST, SALVAGE_OPTIONS, salvageGroup } from '../simulation/salvage';
 import { reducer } from '../simulation/reducer';
 import { makeNewGameState } from '../simulation/model';
@@ -408,13 +409,15 @@ export function startInFoodtruck(seed: number, dayNumber?: number): SimulationSt
   return reducer(s, { type: 'LADDER_TAKE' });
 }
 
-// ORDER 388 E + 396 Del 4 — genvägens startläge: ingen medalj, hjulet avgör,
-// Magasinsgatan som startplats, shortcutSek lån. `acknowledgeGenvag` sätter
-// också genvagAcknowledged så WheelGate inte blockerar i tester.
+// ORDER 388 E + 396 Del 4 + 397 Del 1 — genvägens startläge: ingen medalj,
+// hjulet avgör, Magasinsgatan som startplats, shortcutSek lån. Går direkt
+// via openFoodtruck eftersom canTakeOffer kräver att provet är avklarat
+// (firstExamPassed) vilket inte gäller genvägen.
 export function startInFoodtruckShortcut(seed: number, dayNumber?: number): SimulationState {
   let s = reducer(makeNewGameState(seed), { type: 'BEGIN_INTRODUCTION' });
   s = { ...s, introduction: { practiced: true }, medals: {}, ...(dayNumber !== undefined ? { day: { ...s.day, dayNumber } } : {}) };
-  s = reducer(s, { type: 'LADDER_TAKE' });
+  // Hoppa över takeOffer-checken och gå rakt till openFoodtruck (genvägen).
+  s = openFoodtruck(s);
   s = reducer(s, { type: 'ACKNOWLEDGE_GENVAG' });
   return s;
 }
