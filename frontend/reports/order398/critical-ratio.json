@@ -1,0 +1,19 @@
+{
+  "criticalRatios": {
+    "korv": 0.553,
+    "bread": 0.553,
+    "extras": 0.553
+  },
+  "before": {
+    "avgResult": 3289,
+    "pctSlut": 35,
+    "pctFaKvar": 29,
+    "avgWasteShare": 0.005
+  },
+  "after": {
+    "avgResult": 3095,
+    "pctSlut": 46,
+    "pctFaKvar": 21,
+    "avgWasteShare": 0.003
+  }
+}
