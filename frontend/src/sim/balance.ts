@@ -2667,8 +2667,9 @@ export const ECOLOGICAL = {
   wasteShareWindowEvenings: 6,
   // Beslut 2026-12-17, baslinje, kalibreras.
   wasteShareBest: 0.05,
-  // Beslut 2026-12-17, baslinje, kalibreras.
-  wasteShareWorst: 0.25,
+  // Beslut 2026-12-18 (ORDER 397): samma gräns som sjöns kapital (388C).
+  // Var 0,25 — för slapp när svinnandelen räknas rätt (ORDER 396 Del 1).
+  wasteShareWorst: 0.15,
   // Beslut 2026-12-17.
   approachRate: 0.2,
   // ORDER 390, behålls (tidigare SHORT_DATE.rescuedEcoPerPortion, samma värde).
