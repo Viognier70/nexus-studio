@@ -3096,6 +3096,11 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // ORDER 360R — foodtruckens svinn vid stängning: partier vars sista kväll
       // har passerat går till sopbilen (värdet skrivs i kassaboken och eventet i
       // strömmen), resten står kvar till nästa dag.
+      // ORDER 396 Del 1 (Anders 2026-12-18) — RÄTTELSE: fånga servedCostSek
+      // FÖRE settleTruckWaste, eftersom settle returnerar ny inv utan fältet.
+      // Tidigare läste wasteShare 0 i täljaren för consumed, vilket gjorde
+      // kvoten = 1 vid varje svinn (rapporterad snitt 0,39-0,60 i ORDER 394/395).
+      const consumedSekTonight = next.day.truckInventory?.servedCostSek ?? 0;
       if (next.economy.businessClass === 'foodtruck' && next.day.truckInventory) {
         // ORDER 390C (Anders 2026-12-16) — kort-datum: shortDatePurchasedPortions
         // sattes vid BUY_SHORT_DATE. Sålt = inköpt − slängt (allt kort datum
@@ -3134,7 +3139,10 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
         // approachRate av avståndet mot målnivån. Räddat kort datum +
         // shortDateRescueBonus per sålt parti, efter rörelsen. Tak 1,0.
         {
-          const consumedSek = next.day.truckInventory?.servedCostSek ?? 0;
+          // ORDER 396 Del 1 — använd consumedSekTonight (capturad före settle)
+          // för att svinnandelen ska bli rätt (var tidigare alltid ~1 pga.
+          // att settleTruckWaste droppar servedCostSek).
+          const consumedSek = consumedSekTonight;
           // ORDER 394 Del 2 — DISCARD_TRUCK_LOT lägger varukostnad på dagens
           // slängda, utöver vad settleTruckWaste sedan hittar (oftast noll då
           // partiet redan är borta). Summera båda så eko och svinnandel fångar
@@ -3206,7 +3214,12 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
       // visa köksprocent per kväll och markera kvällar med kort datum (D16 bild 08).
       {
         const tr = next.day.transfer!;
-        const consumed = next.day.truckInventory?.servedCostSek ?? tr.variableSek;
+        // ORDER 396 Del 1 — truckInventory.servedCostSek har rensats av
+        // settleTruckWaste när koden når hit; läs consumedSekTonight om
+        // det finns, annars fall tillbaka på tr.variableSek.
+        const consumed = typeof consumedSekTonight === 'number' && consumedSekTonight > 0
+          ? consumedSekTonight
+          : (next.day.truckInventory?.servedCostSek ?? tr.variableSek);
         const wasteGoods = next.lastTruckWaste?.dayNumber === day.dayNumber ? next.lastTruckWaste.wastedGoodsSek ?? 0 : 0;
         const kp = tr.revenueSek > 0 ? (consumed + wasteGoods + tr.wasteFeeSek) / tr.revenueSek : 0;
         // ORDER 391 Del 4 (D17b bild 04) — kvällens satsning + merintäkt.

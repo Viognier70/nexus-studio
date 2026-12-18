@@ -1,0 +1,113 @@
+{
+  "seed": 200,
+  "rows": [
+    {
+      "day": 1,
+      "weekday": "mon",
+      "purchasedSek": 0,
+      "consumedSek": 1677,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 2,
+      "weekday": "tue",
+      "purchasedSek": 0,
+      "consumedSek": 853,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 3,
+      "weekday": "wed",
+      "purchasedSek": 0,
+      "consumedSek": 1774,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 4,
+      "weekday": "thu",
+      "purchasedSek": 0,
+      "consumedSek": 105,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 5,
+      "weekday": "fri",
+      "purchasedSek": 0,
+      "consumedSek": 1491,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 6,
+      "weekday": "sat",
+      "purchasedSek": 0,
+      "consumedSek": 2410,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 8,
+      "weekday": "mon",
+      "purchasedSek": 0,
+      "consumedSek": 0,
+      "wastedSek": 100,
+      "discardedSek": 0,
+      "wasteShare": 0.098
+    },
+    {
+      "day": 9,
+      "weekday": "tue",
+      "purchasedSek": 0,
+      "consumedSek": 760,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 10,
+      "weekday": "wed",
+      "purchasedSek": 0,
+      "consumedSek": 1091,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 11,
+      "weekday": "thu",
+      "purchasedSek": 0,
+      "consumedSek": 1081,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 12,
+      "weekday": "fri",
+      "purchasedSek": 0,
+      "consumedSek": 1491,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    },
+    {
+      "day": 13,
+      "weekday": "sat",
+      "purchasedSek": 0,
+      "consumedSek": 100,
+      "wastedSek": 0,
+      "discardedSek": 0,
+      "wasteShare": 0
+    }
+  ]
+}
