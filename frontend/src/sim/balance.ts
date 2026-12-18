@@ -2703,8 +2703,10 @@ export const CAMPAIGNS = {
   channels: {
     // Beslut 2026-12-17 (ORDER 393): maxLyft ×3, baslinje, kalibreras.
     // Kostnaderna oförändrade.
-    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.15, deliveryDaysAfter: 0 },
-    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.45, deliveryDaysAfter: 0 },
+    // Beslut 2026-12-18 (ORDER 395), baslinje, kalibreras.
+    posters: { targets: ['student', 'middle', 'high'] as const, verkansKvallar: 4, costSek: 200, scale: 400, maxLyft: 0.25, deliveryDaysAfter: 0 },
+    // Beslut 2026-12-18 (ORDER 395), baslinje, kalibreras.
+    shortVideo: { targets: ['student'] as const, verkansKvallar: 2, costSek: 300, scale: 400, maxLyft: 0.55, deliveryDaysAfter: 0 },
     imageFeed: { targets: ['middle'] as const, verkansKvallar: 3, costSek: 400, scale: 600, maxLyft: 0.36, deliveryDaysAfter: 0 },
     dagbladet: { targets: ['high'] as const, verkansKvallar: 4, costSek: 900, scale: 1200, maxLyft: 0.54, deliveryDaysAfter: 1 }
   }

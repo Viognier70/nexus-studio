@@ -24,7 +24,7 @@ import { reducer } from '../../simulation/reducer';
 import { calendarFor } from '../../../sim/calendar';
 import { plannedPlayerDemand } from '../../../sim/villageLive';
 import { truckWeatherForecast } from '../../../sim/truckLife';
-import { DISTRICTS, TRUCK_ITEM_PACKS, TRUCK_INVENTORY } from '../../../sim/balance';
+import { DISTRICTS, FOODTRUCK, TRUCK_ITEM_PACKS, TRUCK_INVENTORY } from '../../../sim/balance';
 import type { SimulationState, SimAction } from '../../types';
 
 type Strategy391 = 'kunnigSatsningar' | 'satsarAlltidMax' | 'gastspelUtanForberedelse' | 'satsarAldrig';
@@ -94,7 +94,8 @@ function kunnigMorningBuys(s: SimulationState, campaignActions: SimAction[] = []
   const baseForecast = kunnigForecast(s);
   const forecast = forecastWithCampaigns(s, baseForecast, campaignActions);
   const korvTarget = Math.ceil(forecast * 1.15);
-  const breadTarget = Math.ceil(forecast * 1.0);
+  // ORDER 395 Del 1 — bröd × 0,9 (färskvara, shelf 1).
+  const breadTarget = Math.ceil(forecast * 0.9);
   const extrasTarget = Math.ceil(forecast * 1.1);
   const actions: SimAction[] = [];
   actions.push(...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(s, 'korv'))));
@@ -106,10 +107,17 @@ function kunnigMorningBuys(s: SimulationState, campaignActions: SimAction[] = []
 function campaignActions(strategy: Strategy391, s: SimulationState): SimAction[] {
   const cal = calendarFor(s.day.dayNumber);
   if (strategy === 'kunnigSatsningar') {
+    // ORDER 395 Del 2 — kunnig satsar med omdöme:
+    //  - marknadsför bara när prognosen utan satsning ligger UNDER kapacitet.
+    //  - välj den kanal som passar den kvällens gästtyper och väder.
     const forecast = kunnigForecast(s);
-    if (forecast >= 40 && ['mon', 'tue', 'wed', 'thu', 'fri'].includes(cal.weekday)) {
-      return [{ type: 'SPEND_ON_CAMPAIGN', channel: 'posters', amountSek: 400 }];
-    }
+    if (forecast >= FOODTRUCK.capPerEvening * 0.9) return [];  // full ändå
+    const weather = truckWeatherForecast(s.seed ?? 0, s.day.dayNumber);
+    // Enkel heuristik: regn → studenter stannar hemma, kör posters (medel+hög).
+    // Vardag + fint väder → shortVideo (studenter). Helg → imageFeed (medel).
+    if (weather === 'rain') return [{ type: 'SPEND_ON_CAMPAIGN', channel: 'posters', amountSek: 400 }];
+    if (cal.weekday === 'sat' || cal.weekday === 'fri') return [{ type: 'SPEND_ON_CAMPAIGN', channel: 'imageFeed', amountSek: 400 }];
+    if (['mon', 'tue', 'wed', 'thu'].includes(cal.weekday)) return [{ type: 'SPEND_ON_CAMPAIGN', channel: 'shortVideo', amountSek: 300 }];
     return [];
   }
   if (strategy === 'satsarAlltidMax') {
@@ -129,9 +137,17 @@ function guestChefActions(strategy: Strategy391, s: SimulationState): SimAction[
   const cal = calendarFor(s.day.dayNumber);
   const actions: SimAction[] = [];
   if (strategy === 'kunnigSatsningar' && cal.week === 3 && cal.weekday === 'mon') {
-    // Bok gästkock till lördag (week 3)
-    const bookDay = s.day.dayNumber + 5; // mon → sat
-    actions.push({ type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'Saga Lindvret', dayNumber: bookDay });
+    // ORDER 395 Del 2 — bokar bara om minst 600 kr marknadsföring har lagts
+    // de tre dagarna FÖRE bokningsdagen. Här kollar vi att kampanjrullen
+    // har minst 600 kr spenderade de senaste 3 dagarna.
+    const roll = s.economy.campaignRoll ?? [];
+    const recentSpend = roll
+      .filter((r) => r.dayNumber >= s.day.dayNumber - 3)
+      .reduce((a, r) => a + r.amountSek, 0);
+    if (recentSpend >= 600) {
+      const bookDay = s.day.dayNumber + 5;
+      actions.push({ type: 'BOOK_GUEST_CHEF', kind: 'campus', chefName: 'Saga Lindvret', dayNumber: bookDay });
+    }
   }
   if (strategy === 'satsarAlltidMax' && (cal.week === 2 || cal.week === 4) && cal.weekday === 'mon') {
     const bookDay = s.day.dayNumber + 5;
