@@ -1,0 +1,42 @@
+{
+  "amountPerCampaignSek": 400,
+  "seeds": 20,
+  "perChannel": {
+    "posters": {
+      "n": 120,
+      "meanWantedExtra": 0.5,
+      "meanSeatedExtra": 0.6,
+      "meanWalkedExtra": -0.1,
+      "meanSwitchedExtra": -4.9,
+      "meanResultExtra": -275,
+      "meanGuestsPer100Kr": 0.2
+    },
+    "shortVideo": {
+      "n": 120,
+      "meanWantedExtra": 0.3,
+      "meanSeatedExtra": 0.3,
+      "meanWalkedExtra": -0.1,
+      "meanSwitchedExtra": 1.1,
+      "meanResultExtra": -379,
+      "meanGuestsPer100Kr": 0.1
+    },
+    "imageFeed": {
+      "n": 120,
+      "meanWantedExtra": 0.5,
+      "meanSeatedExtra": 0.5,
+      "meanWalkedExtra": 0,
+      "meanSwitchedExtra": -4,
+      "meanResultExtra": -282,
+      "meanGuestsPer100Kr": 0.1
+    },
+    "dagbladet": {
+      "n": 120,
+      "meanWantedExtra": -0.1,
+      "meanSeatedExtra": 0.1,
+      "meanWalkedExtra": -0.2,
+      "meanSwitchedExtra": -0.4,
+      "meanResultExtra": -400,
+      "meanGuestsPer100Kr": 0
+    }
+  }
+}
