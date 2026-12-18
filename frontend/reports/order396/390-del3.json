@@ -1,0 +1,107 @@
+{
+  "asOf": "2026-12-18T08:42:47.499Z",
+  "note": "ORDER 394 Del 4 — kör om 390/391F med nya rykte-kalibreringen + kunnig slänger gårdagens bröd",
+  "seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319
+  ],
+  "days": 28,
+  "strategies": [
+    "kunnig",
+    "alltidMax",
+    "alltidKortDatum",
+    "ignorerande"
+  ],
+  "rows": [
+    {
+      "strategy": "kunnig",
+      "n": 480,
+      "avgResultSek": 2806,
+      "pctSlut": 33,
+      "pctFaKvar": 39,
+      "avgStaleBread": 9.594,
+      "avgWasteShare": 0.014,
+      "avgEcoEnd": 0.872,
+      "avgRepEnd": 0.443,
+      "avgPurchased": 31.854,
+      "repByWeek": {
+        "week1": 0.478,
+        "week2": 0.393,
+        "week3": 0.346,
+        "week4": 0.343
+      }
+    },
+    {
+      "strategy": "alltidMax",
+      "n": 480,
+      "avgResultSek": 2716,
+      "pctSlut": 0,
+      "pctFaKvar": 96,
+      "avgStaleBread": 26.608,
+      "avgWasteShare": 0.143,
+      "avgEcoEnd": 0.565,
+      "avgRepEnd": 0.355,
+      "avgPurchased": 27.313,
+      "repByWeek": {
+        "week1": 0.346,
+        "week2": 0.357,
+        "week3": 0.264,
+        "week4": 0.247
+      }
+    },
+    {
+      "strategy": "alltidKortDatum",
+      "n": 480,
+      "avgResultSek": 2840,
+      "pctSlut": 23,
+      "pctFaKvar": 49,
+      "avgStaleBread": 13.01,
+      "avgWasteShare": 0.044,
+      "avgEcoEnd": 0.817,
+      "avgRepEnd": 0.419,
+      "avgPurchased": 25.427,
+      "repByWeek": {
+        "week1": 0.433,
+        "week2": 0.374,
+        "week3": 0.34,
+        "week4": 0.327
+      }
+    },
+    {
+      "strategy": "ignorerande",
+      "n": 480,
+      "avgResultSek": 1285,
+      "pctSlut": 0,
+      "pctFaKvar": 100,
+      "avgStaleBread": 31.025,
+      "avgWasteShare": 0.435,
+      "avgEcoEnd": 0.272,
+      "avgRepEnd": 0.355,
+      "avgPurchased": 80,
+      "repByWeek": {
+        "week1": 0.336,
+        "week2": 0.355,
+        "week3": 0.272,
+        "week4": 0.252
+      }
+    }
+  ]
+}

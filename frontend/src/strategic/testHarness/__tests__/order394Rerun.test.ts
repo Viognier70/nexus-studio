@@ -51,10 +51,15 @@ function kunnigForecast(s: SimulationState): number {
   return base * k * 1.1;
 }
 
-// ORDER 394 Del 2 regel 4 — kunnig slänger gårdagens bröd när den köper färskt.
-function discardYesterdayBread(s: SimulationState): SimulationState {
+// ORDER 396 Del 3 — kunnig slänger gårdagens bröd BARA när det färska brödet
+// räcker för prognosen. Annars serveras gårdagens bröd först (FEFO naturligt).
+function discardYesterdayBreadIfFreshCovers(s: SimulationState, forecast: number): SimulationState {
   const day = s.day.dayNumber;
   const lots = s.day.truckInventory?.lots ?? [];
+  const freshBread = lots
+    .filter((l) => l.item === 'bread' && l.boughtOn === day)
+    .reduce((a, l) => a + l.portions, 0);
+  if (freshBread < forecast) return s;
   const stale = lots.filter((l) => l.item === 'bread' && l.boughtOn < day);
   let next = s;
   for (const l of stale) {
@@ -65,10 +70,10 @@ function discardYesterdayBread(s: SimulationState): SimulationState {
 
 function morningBuys(s: SimulationState, strategy: Strategy): { s: SimulationState; purchased: number } {
   let state = s;
-  // Kunnig slänger gårdagens bröd FÖRST (regel 4: "serverar bara när nytt saknas").
-  if (strategy === 'kunnig') state = discardYesterdayBread(state);
-
   const forecast = kunnigForecast(state);
+  // ORDER 396 Del 3 — kunnig: köp färskt FÖRST, slänga sedan bara om färskt räcker.
+  // Men eftersom vi ännu inte köpt så tittar vi på det FÖRE-fyllda lagret + prognos.
+  // Vi gör slängningen EFTER inköp.
   const boughtByItem: Record<Item, number> = { korv: 0, bread: 0, extras: 0 };
 
   let buys: SimAction[];
@@ -86,9 +91,9 @@ function morningBuys(s: SimulationState, strategy: Strategy): { s: SimulationSta
     ];
   } else {
     // kunnig / alltidKortDatum: prognos-baserat per vara.
-    // ORDER 395 Del 1 — bröd × 0,9 (färskvara, shelf 1).
+    // ORDER 396 Del 3 — bröd × 1,0 (låst).
     const korvTarget = Math.ceil(forecast * 1.15);
-    const breadTarget = Math.ceil(forecast * 0.9);
+    const breadTarget = Math.ceil(forecast * 1.0);
     const extrasTarget = Math.ceil(forecast * 1.1);
     buys = [
       ...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(state, 'korv'))),
@@ -100,6 +105,8 @@ function morningBuys(s: SimulationState, strategy: Strategy): { s: SimulationSta
     if (b.type === 'BUY_TRUCK_ITEM_PACK') boughtByItem[b.item] += TRUCK_ITEM_PACKS[b.item][b.pack];
   }
   for (const a of buys) state = reducer(state, a);
+  // ORDER 396 Del 3 — efter inköp: kunnig slänger gårdagens bröd BARA om färskt räcker.
+  if (strategy === 'kunnig') state = discardYesterdayBreadIfFreshCovers(state, forecast);
   return { s: state, purchased: Math.min(boughtByItem.korv, boughtByItem.bread, boughtByItem.extras) };
 }
 

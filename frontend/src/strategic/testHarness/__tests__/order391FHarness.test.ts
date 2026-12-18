@@ -94,8 +94,8 @@ function kunnigMorningBuys(s: SimulationState, campaignActions: SimAction[] = []
   const baseForecast = kunnigForecast(s);
   const forecast = forecastWithCampaigns(s, baseForecast, campaignActions);
   const korvTarget = Math.ceil(forecast * 1.15);
-  // ORDER 395 Del 1 — bröd × 0,9 (färskvara, shelf 1).
-  const breadTarget = Math.ceil(forecast * 0.9);
+  // ORDER 396 Del 3 — bröd × 1,0 (låst).
+  const breadTarget = Math.ceil(forecast * 1.0);
   const extrasTarget = Math.ceil(forecast * 1.1);
   const actions: SimAction[] = [];
   actions.push(...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(s, 'korv'))));

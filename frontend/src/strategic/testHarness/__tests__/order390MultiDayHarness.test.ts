@@ -110,9 +110,8 @@ function kunnigMorningBuys(s: SimulationState): SimAction[] {
   // Varje vara fylls på för sig, med det som ligger kvar i lagret inräknat.
   const forecast = kunnigForecast(s);
   const korvTarget = Math.ceil(forecast * 1.15);  // med marginal (shelf 3 → carry OK)
-  // ORDER 395 Del 1 — bröd är färskvara (shelf 1), kunnig siktar under
-  // prognos för att inte behöva slänga: prognos × 0,9.
-  const breadTarget = Math.ceil(forecast * 0.9);
+  // ORDER 396 Del 3 — bröd × 1,0 (ORDER 395 Del 1 × 0,9 gav slut 46 %).
+  const breadTarget = Math.ceil(forecast * 1.0);
   const extrasTarget = Math.ceil(forecast * 1.1); // marginal (shelf 7 → ample)
   const actions: SimAction[] = [];
   actions.push(...fillItemToTarget('korv', Math.max(0, korvTarget - existingOfItem(s, 'korv'))));
