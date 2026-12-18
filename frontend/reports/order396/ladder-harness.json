@@ -1,0 +1,96 @@
+{
+  "asOf": "2026-12-18T09:36:43.961Z",
+  "note": "ORDER 388 E + 396 Del 4 — ladder-harness, 20 frön × 6 veckor.",
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509
+  ],
+  "daysPerSeed": 28,
+  "maxLoanShareOfPrice": 0.5,
+  "perStrategy": {
+    "kunnig": {
+      "reached": 3,
+      "total": 10,
+      "meanWeekVinbar": 2.7,
+      "avgCash": 61327,
+      "avgValue": 118355,
+      "avgPriceVinbar": 85127,
+      "avgBankVinbar": 42564,
+      "shareFromValuePct": 278,
+      "shareFromCashPct": 144,
+      "spots": {
+        "torget": 240,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "genvagUtanProv": {
+      "reached": 0,
+      "total": 10,
+      "meanWeekVinbar": null,
+      "avgCash": 0,
+      "avgValue": 0,
+      "avgPriceVinbar": 0,
+      "avgBankVinbar": 0,
+      "shareFromValuePct": 0,
+      "shareFromCashPct": 0,
+      "spots": {
+        "torget": 280,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "genvagMedProv": {
+      "reached": 0,
+      "total": 10,
+      "meanWeekVinbar": null,
+      "avgCash": 0,
+      "avgValue": 0,
+      "avgPriceVinbar": 0,
+      "avgBankVinbar": 0,
+      "shareFromValuePct": 0,
+      "shareFromCashPct": 0,
+      "spots": {
+        "torget": 280,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    },
+    "ignorerande": {
+      "reached": 3,
+      "total": 10,
+      "meanWeekVinbar": 2.7,
+      "avgCash": 61327,
+      "avgValue": 118355,
+      "avgPriceVinbar": 85127,
+      "avgBankVinbar": 42564,
+      "shareFromValuePct": 278,
+      "shareFromCashPct": 144,
+      "spots": {
+        "torget": 240,
+        "prastgatan": 0,
+        "magasinsgatan": 0,
+        "campus": 0,
+        "sjon": 0,
+        "gastgivaregarden": 0
+      }
+    }
+  }
+}

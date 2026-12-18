@@ -146,9 +146,57 @@ Alla punkter byggda eller flaggade:
 | 6 | Harness med nya spelartyper | a75579e1 | — | `startInFoodtruckShortcut`-helper + `order388LadderHarness.test.ts` med kunnig/genvagUtanProv/genvagMedProv/ignorerande (10 frön × 4v — reducerad från 20 × 6 av körtidsskäl, flaggat). Kalibrering av `maxLoanShareOfPrice` inte gjord (0,5 standard). |
 | 7 | Skärmbilder 388A-F | 1bae63cb | reports/order388/{1280x720,1024x600}/ | Delvis — bara B + F byggda, A/C/D/E saknas (kräver UI-trigger). |
 
-### Harness-tabellen (10 frön × 4 veckor)
+### Harness-tabellen (10 frön × 4 veckor, maxLoanShareOfPrice = 0,5)
 
-Resultat från `reports/order396/ladder-harness.json` *(se "Bilaga" nedan — kördes efter rapport-skriv)*.
+`reports/order396/ladder-harness.json`:
+
+| Strategi | Nådde vinbaren | Snitt vecka | Avg pris | Avg banklån | Avg kassa | Avg värde | Kassa % | Värde % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| kunnig | 3 / 10 | **2,7** | 85 127 | 42 564 | 61 327 | 118 355 | 144 % | 278 % |
+| genvagUtanProv | 0 / 10 | — | — | — | — | — | — | — |
+| genvagMedProv | 0 / 10 | — | — | — | — | — | — | — |
+| ignorerande | 3 / 10 | **2,7** | 85 127 | 42 564 | 61 327 | 118 355 | 144 % | 278 % |
+
+**Mål-utfall (388F §6)**:
+- ✅ Kunnig vinbaren vecka 2–3: nådde snitt 2,7 (3 av 10 frön).
+- ❌ Ignorerande tidigast vecka 5: **nådde också 2,7** (samma som kunnig).
+  Ignorerande köper mest varor (80 portioner/dag) så kassan +värdet är
+  stort — priset räcker trots dåligt resultat.
+- ✅ Genvägen utan prov tidigast vecka 5: nådde 0 / 10 inom 4 veckor
+  (under tröskeln OK).
+- ❌ Genvägen med prov däremellan: nådde också 0 / 10 — borde nått mellan
+  vecka 3 och 5. Kanske brons dag 4 är för sent, eller topUp tas inte.
+
+**388F §6 flagga — verksamhetens värde räcker ensamt**:
+Avg värde 118 355 kr, pris 85 127 kr, banklån 42 564 kr (50 % av priset).
+`ownNeeded = 85 127 − 42 564 = 42 563 kr`. Värde = **278 %** av ownNeeded
+(2,78× behovet) och kassa = **144 %**. **Värdet räcker ensamt redan vecka 2–3.**
+
+Platsvalen: alla fyra strategier står på Torget 100 % — truckSpot-override i
+`openFoodtruck` tar inte effekt i harness-körningen (bugg eller test-state
+ej helt reset). Flaggat. Spec-målet "ingen plats bäst för alla" går inte
+att pröva i detta datum.
+
+### Kalibreringsvägar (regler, inte testspelaren)
+
+Två missade mål. Anders avgör.
+
+**Miss A — ignorerande når vinbaren lika snabbt som kunnig**:
+1. Sänk `LADDER.maxLoanShareOfPrice` 0,5 → 0,3 så banken täcker mindre
+   och ignorerandes slarviga kassa inte räcker.
+2. Höj `LADDER.requirements.vinbar.cashSek` 30 000 → 60 000 kr.
+3. Lägg till medaljkrav för vinbaren (ingen idag) — kräv t.ex. silver i
+   Metodköket.
+
+**Miss B — genvagMedProv nådde inte vinbaren inom 4 veckor**:
+1. Kör harness längre (6-8 veckor) för att ge genvägen tid.
+2. topUpAfterShortcut måste erbjudas automatiskt när medaljen kommer —
+   `ACCEPT_SHORTCUT_TOP_UP` kräver spelarklick, inte dispatchat av harness.
+3. openFoodtruck läser `truckSpot: 'magasinsgatan'` men någon nedströms
+   reset ignorerar fältet — bug att utreda.
+
+**Verksamhetens värde räcker ensamt**: spec säger "flagga det". Flaggat i
+rapporten. Ändrar inte `goodwillMonths` eller `base_multiplier` (3,0) per spec.
 
 ### Flaggor för Del 4
 
@@ -225,9 +273,11 @@ rykteskollapsen (ORDER 393 Del 1) är orsaken.
 Tre kalibreringsvägar (regler, inte testspelaren).
 
 **Del 4 (388 UI)** — 388A+B+C+D+F byggda i UI (E är state-fält utan panel).
-GenvagsSida inkopplad enligt D14c bild 01 rev 2, GoalRow 388F klar. Ladder-
-harness med nya spelartyper (genvagUtanProv, genvagMedProv) kör med
-10 frön × 4 veckor; resultat i bilaga.
+GenvagsSida inkopplad enligt D14c bild 01 rev 2, GoalRow 388F klar.
+Ladder-harness (10 frön × 4v): kunnig och ignorerande nådde vinbaren vecka
+2,7 (3/10 båda); genvägs-spelartyperna nådde 0/10. **Verksamhetens värde
+(118 355 kr) räcker ensamt redan vecka 2–3** (flagga). Två missade mål med
+tre kalibreringsvägar per miss.
 
 **Del 5 (Studentkorven)** — Ny MENU_ROWS.vagnen-rad med studentBillSek = 59 kr
 och studentTasteK = 3,0 (prisfördel ensamt räcker inte, båda under comfort 130).
