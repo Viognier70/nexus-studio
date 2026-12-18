@@ -20,6 +20,8 @@ import { NxButton } from './system/components';
 import { MENTOR_STEPS, useMentor } from './screens/mentor';
 import { AsaBubble, AsaPortrait } from './AsaBubble';
 import { rulesCardDue } from './RulesPanel';
+import { BankBeskedPanel } from '../business/BankBeskedPanel';
+import { progression } from '../business/progressionRules';
 import './screens/screens.css';
 import { SenderTag } from './SenderTag';
 import { t as tt, type StringKey } from '../../content/nexusStrings';
@@ -39,6 +41,11 @@ export function MentorPanel() {
   // räknas inte, mentor-kontexten styr själv).
   const rulesDue = useSimSelector((s) => rulesCardDue(s));
   const dayNumber = useSimSelector((s) => s.day.dayNumber);
+  // ORDER 399 Del 4 §1 — bankens besked ska synas också under introt.
+  // MentorPanel-skärmen är full-screen (position fixed, inset 0, opak bakgrund),
+  // så morgonrutans MorningBankBesked göms bakom den. Visa besked-panelen i
+  // mentor-skärmens tomma övre högra yta när banken har något att säga.
+  const showBankBesked = useSimSelector((s) => progression(s).bankState !== 'operational');
   // ORDER 389G.6 (Anders 2026-12-16) — ingen Åsa-pratbubbla under kvällen
   // (servicen). Åsas text ska bara stå i morgon/eftermiddag; under kvällen
   // täckte bubblan 'Du kan ta steget' och lämnar ingen plats för kön.
@@ -76,6 +83,11 @@ export function MentorPanel() {
       <div className="nx-label nxs-on-dark" data-testid="screen-M1">
         {strings.calendar.weekdays[cal.weekday]} · {s.mentor.campus} · {strings.calendar.week(cal.week, SEASON.weeks)}
       </div>
+      {showBankBesked && (
+        <div style={{ position: 'absolute', top: 24, right: 24, zIndex: 2 }}>
+          <BankBeskedPanel />
+        </div>
+      )}
       {/* ORDER 317 — Designs porträtt av Åsa (D6) i stället för monogrammet. */}
       {/* ORDER 330 A — namnet och rollen under porträttet, inte i ett märke ovanför repliken. */}
       <div className="nxs-mentor-portrait nx-asa-m1" data-testid="portrait-mentor">
