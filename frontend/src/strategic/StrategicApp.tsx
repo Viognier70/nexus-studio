@@ -27,6 +27,10 @@ import { WheelGate } from './business/WheelGate';
 import { MedaljOverlay } from './business/MedaljOverlay';
 import { NamnOverlay } from './business/NamnOverlay';
 import { ForberedKvallen } from './business/ForberedKvallen';
+// ORDER 401 Del 1/2/4 — D18-komponenter.
+import { D18Inledning } from './opening/D18Inledning';
+import { D18Hyttebanken } from './business/D18Hyttebanken';
+import { D18Paviljongerna } from './knowledge/ui/D18Paviljongerna';
 import { FirstEveningPrepGate } from './business/FirstEveningPrepGate';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
@@ -184,6 +188,8 @@ function StrategicShell() {
   const [medalDemo, setMedalDemo] = useState<6 | 7 | 8 | null>(null);
   const [namnDemo, setNamnDemo] = useState(false);
   const [prepDemo, setPrepDemo] = useState<null | 'lager' | 'inkop' | 'pris' | 'meny' | 'plats'>(null);
+  // ORDER 401 Del 1/2/4 dev-hook: visa inledning, bank, paviljongerna direkt.
+  const [d18Demo, setD18Demo] = useState<null | 'inledning' | 'bank' | 'paviljongerna'>(null);
   // Dev-hook: __nxOpenForms/__nxOpenAbout/__nxOpenCards för Playwright-skripten.
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __nxOpenForms?: (b: boolean) => void }).__nxOpenForms = setFormsOpen;
@@ -195,6 +201,7 @@ function StrategicShell() {
     (window as unknown as { __nxShowMedal?: (s: 6 | 7 | 8 | null) => void }).__nxShowMedal = setMedalDemo;
     (window as unknown as { __nxShowNamn?: (b: boolean) => void }).__nxShowNamn = setNamnDemo;
     (window as unknown as { __nxShowPrep?: (t: null | 'lager' | 'inkop' | 'pris' | 'meny' | 'plats') => void }).__nxShowPrep = setPrepDemo;
+    (window as unknown as { __nxShowD18?: (v: null | 'inledning' | 'bank' | 'paviljongerna') => void }).__nxShowD18 = setD18Demo;
   }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
@@ -628,6 +635,10 @@ function StrategicShell() {
       {medalDemo && <MedaljOverlay forceScore={medalDemo} onTake={() => setMedalDemo(null)} onPractice={() => setMedalDemo(null)} />}
       {namnDemo && <NamnOverlay onDone={() => setNamnDemo(false)} />}
       {prepDemo && <ForberedKvallen initialTab={prepDemo} onClose={() => setPrepDemo(null)} />}
+      {/* ORDER 401 Del 1/2/4 dev-demo av D18-flödena (inledning, bank, paviljongerna). */}
+      {d18Demo === 'inledning' && <D18Inledning onDone={() => setD18Demo(null)} onSkip={() => setD18Demo(null)} />}
+      {d18Demo === 'bank' && <D18Hyttebanken onClose={() => setD18Demo(null)} />}
+      {d18Demo === 'paviljongerna' && <D18Paviljongerna onClose={() => setD18Demo(null)} />}
       {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck. */}
       <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
       {/* ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen (lagret och kön). */}
