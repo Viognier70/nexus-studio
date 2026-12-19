@@ -1,0 +1,168 @@
+/* ORDER 401 Del 4 (D18 bild 14) — Paviljongerna. Alla fem syns samtidigt. */
+
+.nx-d18-pav {
+  position: fixed; inset: 0; z-index: 2000;
+  background: #2c1e15;
+  color: #f5ead5;
+  display: flex; flex-direction: column;
+  padding: 24px 32px;
+  gap: 16px;
+  font-family: 'Figtree', inherit;
+  overflow: hidden;
+}
+
+.nx-d18-pav-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px;
+}
+.nx-d18-pav-heading {
+  margin: 0;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 28px;
+  color: #efc75e;
+}
+.nx-d18-pav-close {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid #d7a24c;
+  background: transparent;
+  color: #f5ead5;
+  font-size: 22px; line-height: 1;
+  cursor: pointer;
+}
+
+.nx-d18-pav-asa {
+  background: rgba(239, 199, 94, 0.12);
+  border: 1px solid #d7a24c;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f5ead5;
+}
+
+.nx-d18-pav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.nx-d18-pav-card {
+  display: flex; flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #f5ead5;
+  color: #2a1c13;
+  border-radius: 10px;
+  border-top: 5px solid;
+  overflow: hidden;
+}
+.nx-d18-pav-card[data-form="veta"] { border-top-color: #2f4b6e; }
+.nx-d18-pav-card[data-form="gora"] { border-top-color: #7a4e1a; }
+.nx-d18-pav-card[data-form="bedoma"] { border-top-color: #4f6b45; }
+
+.nx-d18-pav-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: currentColor;
+  color: #f5ead5;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 18px; font-weight: 700;
+}
+.nx-d18-pav-card[data-form="veta"] .nx-d18-pav-icon { background: #2f4b6e; color: #fff; }
+.nx-d18-pav-card[data-form="gora"] .nx-d18-pav-icon { background: #7a4e1a; color: #fff; }
+.nx-d18-pav-card[data-form="bedoma"] .nx-d18-pav-icon { background: #4f6b45; color: #fff; }
+
+.nx-d18-pav-name {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 18px;
+  color: #2a1c13;
+}
+.nx-d18-pav-form {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6224;
+}
+.nx-d18-pav-test {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #4a3a2c;
+  flex: 1;
+}
+.nx-d18-pav-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a6224;
+  padding: 4px 10px;
+  background: rgba(239, 199, 94, 0.2);
+  border-radius: 999px;
+  align-self: flex-start;
+  text-transform: capitalize;
+}
+.nx-d18-pav-status[data-has-medal="true"] {
+  background: #efc75e;
+  color: #2a1c13;
+}
+.nx-d18-pav-go {
+  background: #2c1e15;
+  color: #f5ead5;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+}
+.nx-d18-pav-go:hover { background: #4a3a2c; }
+
+.nx-d18-pav-foot {
+  display: flex; justify-content: center;
+}
+.nx-d18-pav-bank {
+  background: #efc75e;
+  color: #2a1c13;
+  border: 0;
+  padding: 12px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+}
+.nx-d18-pav-bank:hover { background: #d7a24c; }
+
+/* Telefon 390x844: 5 rader staplade */
+@media (max-width: 480px) {
+  .nx-d18-pav {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .nx-d18-pav-heading {
+    font-size: 20px;
+  }
+  .nx-d18-pav-asa {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .nx-d18-pav-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 8px;
+    overflow: auto;
+  }
+  .nx-d18-pav-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .nx-d18-pav-card > .nx-d18-pav-icon { grid-row: span 3; }
+  .nx-d18-pav-name { font-size: 15px; }
+  .nx-d18-pav-form { font-size: 10px; }
+  .nx-d18-pav-test { font-size: 12px; grid-column: 2 / 4; }
+  .nx-d18-pav-status { font-size: 11px; padding: 2px 8px; }
+  .nx-d18-pav-go { padding: 6px 10px; font-size: 12px; grid-row: 1; grid-column: 3; }
+}
