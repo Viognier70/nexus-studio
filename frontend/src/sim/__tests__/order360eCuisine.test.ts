@@ -41,7 +41,7 @@ describe('ORDER 360E §3 — foodtruckens kök', () => {
 
   it('ORDER 402 — svensk-grill OCH samiskt är playable; övriga 22 är kommande', () => {
     const playable = playableTruckCuisines();
-    expect(playable.sort()).toEqual(['samiskt', 'svensk-grill']);
+    expect([...playable].sort()).toEqual(['samiskt', 'svensk-grill']);
     const notPlayable = TRUCK_CUISINES.list.filter((c) => !c.playable);
     expect(notPlayable).toHaveLength(22);
   });

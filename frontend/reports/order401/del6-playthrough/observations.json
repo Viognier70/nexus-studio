@@ -1,0 +1,212 @@
+[
+  {
+    "device": "dator-1280x720",
+    "step": "01-inledning-steg1",
+    "label": "Åsa högst upp i Måltidens hus",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-01-inledning-steg1.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "01-inledning-steg2",
+    "label": "Inledningens steg 2",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-01-inledning-steg2.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "01-inledning-steg3",
+    "label": "Inledningens steg 3",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-01-inledning-steg3.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "01-inledning-steg4",
+    "label": "Inledningens steg 4",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-01-inledning-steg4.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "01-inledning-steg5",
+    "label": "Inledningens steg 5",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-01-inledning-steg5.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "02-paviljongerna",
+    "label": "Alla fem paviljonger synliga",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-02-paviljongerna.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "03-prov-startar",
+    "label": "Prov startar i Måltidsbiblioteket (eller landar i existerande knowledge-UI)",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-03-prov-startar.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-bank-intro",
+    "label": "Hyttebanken flik 1: Banken",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-04-bank-intro.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-bank-board",
+    "label": "Hyttebanken flik: board",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-04-bank-board.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-bank-offer",
+    "label": "Hyttebanken flik: offer",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-04-bank-offer.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-bank-again",
+    "label": "Hyttebanken flik: again",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-04-bank-again.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "04-bank-sell",
+    "label": "Hyttebanken flik: sell",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-04-bank-sell.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "bankLastOffer",
+    "snapshot": {
+      "visitDay": 1,
+      "loanSek": 5000,
+      "medalCount": 0,
+      "reportsCount": 0,
+      "reportedPavilions": []
+    }
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "05-prep-forberedelser",
+    "label": "ForberedKvallen (före öppning)",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-05-prep-forberedelser.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "05-oppnade-for-kvallen",
+    "label": "Öppnade för kvällen",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-05-oppnade-for-kvallen.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "step": "05-forsta-kvallen",
+    "label": "Första kvällens service (om startad)",
+    "file": "reports/order401/del6-playthrough/dator-1280x720-05-forsta-kvallen.png"
+  },
+  {
+    "device": "dator-1280x720",
+    "pageerrors": []
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-inledning-steg1",
+    "label": "Åsa högst upp i Måltidens hus",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-01-inledning-steg1.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-inledning-steg2",
+    "label": "Inledningens steg 2",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-01-inledning-steg2.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-inledning-steg3",
+    "label": "Inledningens steg 3",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-01-inledning-steg3.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-inledning-steg4",
+    "label": "Inledningens steg 4",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-01-inledning-steg4.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "01-inledning-steg5",
+    "label": "Inledningens steg 5",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-01-inledning-steg5.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "02-paviljongerna",
+    "label": "Alla fem paviljonger synliga",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-02-paviljongerna.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "03-prov-startar",
+    "label": "Prov startar i Måltidsbiblioteket (eller landar i existerande knowledge-UI)",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-03-prov-startar.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-bank-intro",
+    "label": "Hyttebanken flik 1: Banken",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-04-bank-intro.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-bank-board",
+    "label": "Hyttebanken flik: board",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-04-bank-board.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-bank-offer",
+    "label": "Hyttebanken flik: offer",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-04-bank-offer.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-bank-again",
+    "label": "Hyttebanken flik: again",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-04-bank-again.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "04-bank-sell",
+    "label": "Hyttebanken flik: sell",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-04-bank-sell.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "bankLastOffer",
+    "snapshot": {
+      "visitDay": 1,
+      "loanSek": 5000,
+      "medalCount": 0,
+      "reportsCount": 0,
+      "reportedPavilions": []
+    }
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "05-prep-forberedelser",
+    "label": "ForberedKvallen (före öppning)",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-05-prep-forberedelser.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "05-oppnade-for-kvallen",
+    "label": "Öppnade för kvällen",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-05-oppnade-for-kvallen.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "step": "05-forsta-kvallen",
+    "label": "Första kvällens service (om startad)",
+    "file": "reports/order401/del6-playthrough/telefon-390x844-05-forsta-kvallen.png"
+  },
+  {
+    "device": "telefon-390x844",
+    "pageerrors": []
+  }
+]

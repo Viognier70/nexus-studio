@@ -1,0 +1,266 @@
+[
+  {
+    "format": "1280x720",
+    "key": "inledning-bild01",
+    "file": "reports/order401/ui/1280x720-inledning-bild01.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "inledning-bild02",
+    "file": "reports/order401/ui/1280x720-inledning-bild02.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "inledning-bild03",
+    "file": "reports/order401/ui/1280x720-inledning-bild03.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "inledning-bild04",
+    "file": "reports/order401/ui/1280x720-inledning-bild04.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "inledning-bild05",
+    "file": "reports/order401/ui/1280x720-inledning-bild05.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "bank-bild06-intro",
+    "file": "reports/order401/ui/1280x720-bank-bild06-intro.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "bank-bild07-board",
+    "file": "reports/order401/ui/1280x720-bank-bild07-board.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "bank-bild08-offer",
+    "file": "reports/order401/ui/1280x720-bank-bild08-offer.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "bank-bild09-again",
+    "file": "reports/order401/ui/1280x720-bank-bild09-again.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "bank-bild10-sell",
+    "file": "reports/order401/ui/1280x720-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
+    "key": "paviljongerna-bild14",
+    "file": "reports/order401/ui/1280x720-paviljongerna-bild14.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "inledning-bild01",
+    "file": "reports/order401/ui/1024x600-inledning-bild01.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "inledning-bild02",
+    "file": "reports/order401/ui/1024x600-inledning-bild02.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "inledning-bild03",
+    "file": "reports/order401/ui/1024x600-inledning-bild03.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "inledning-bild04",
+    "file": "reports/order401/ui/1024x600-inledning-bild04.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "inledning-bild05",
+    "file": "reports/order401/ui/1024x600-inledning-bild05.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild06-intro",
+    "file": "reports/order401/ui/1024x600-bank-bild06-intro.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild07-board",
+    "file": "reports/order401/ui/1024x600-bank-bild07-board.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild08-offer",
+    "file": "reports/order401/ui/1024x600-bank-bild08-offer.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild09-again",
+    "file": "reports/order401/ui/1024x600-bank-bild09-again.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild10-sell",
+    "file": "reports/order401/ui/1024x600-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "paviljongerna-bild14",
+    "file": "reports/order401/ui/1024x600-paviljongerna-bild14.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "inledning-bild01",
+    "file": "reports/order401/ui/1180x820-inledning-bild01.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "inledning-bild02",
+    "file": "reports/order401/ui/1180x820-inledning-bild02.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "inledning-bild03",
+    "file": "reports/order401/ui/1180x820-inledning-bild03.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "inledning-bild04",
+    "file": "reports/order401/ui/1180x820-inledning-bild04.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "inledning-bild05",
+    "file": "reports/order401/ui/1180x820-inledning-bild05.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "bank-bild06-intro",
+    "file": "reports/order401/ui/1180x820-bank-bild06-intro.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "bank-bild07-board",
+    "file": "reports/order401/ui/1180x820-bank-bild07-board.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "bank-bild08-offer",
+    "file": "reports/order401/ui/1180x820-bank-bild08-offer.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "bank-bild09-again",
+    "file": "reports/order401/ui/1180x820-bank-bild09-again.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "bank-bild10-sell",
+    "file": "reports/order401/ui/1180x820-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
+    "key": "paviljongerna-bild14",
+    "file": "reports/order401/ui/1180x820-paviljongerna-bild14.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "inledning-bild01",
+    "file": "reports/order401/ui/390x844-inledning-bild01.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "inledning-bild02",
+    "file": "reports/order401/ui/390x844-inledning-bild02.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "inledning-bild03",
+    "file": "reports/order401/ui/390x844-inledning-bild03.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "inledning-bild04",
+    "file": "reports/order401/ui/390x844-inledning-bild04.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "inledning-bild05",
+    "file": "reports/order401/ui/390x844-inledning-bild05.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild06-intro",
+    "file": "reports/order401/ui/390x844-bank-bild06-intro.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild07-board",
+    "file": "reports/order401/ui/390x844-bank-bild07-board.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild08-offer",
+    "file": "reports/order401/ui/390x844-bank-bild08-offer.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild09-again",
+    "file": "reports/order401/ui/390x844-bank-bild09-again.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild10-sell",
+    "file": "reports/order401/ui/390x844-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "paviljongerna-bild14",
+    "file": "reports/order401/ui/390x844-paviljongerna-bild14.png",
+    "errors": []
+  }
+]

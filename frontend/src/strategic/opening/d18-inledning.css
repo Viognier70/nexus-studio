@@ -1,7 +1,7 @@
 /* ORDER 401 Del 1 (D18 bild 01-05) — Inledningens tre zoner. */
 
 .nx-d18-inledning {
-  position: fixed; inset: 0; z-index: 2100;
+  position: fixed; inset: 0; z-index: 11000;
   display: grid;
   grid-template-rows: 63fr 27fr 10fr;
   background: #2c1e15;
