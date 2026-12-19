@@ -30,7 +30,8 @@ export const CZ: Array<[string, string]> = [
 ];
 
 export const CZCOL = ['#9e3b2c', '#c58a2e', '#4f6b45', '#2f4b6e', '#7a4e2a', '#6f5a74'];
-export const PLAYABLE = ['grill', 'mexiko', 'libanon', 'italien'];
+// ORDER 402 Del 3 (Anders 2026-12-19) — samiskt playable.
+export const PLAYABLE = ['grill', 'mexiko', 'libanon', 'italien', 'samiskt'];
 
 /** Hjulet, 23 fält, 900 × 900. Det valda fältet står överst under pilen och förstoras. */
 export function wheelSvgString(sel: number, nameShort: (id: string) => string): string {

@@ -1498,7 +1498,10 @@ export const TRUCK_CUISINES = {
     // ORDER 401 Del 3 (beslut 2026-12-18 16:14): finskt-samiskt delas i två kök.
     // Samiska köket får samiska flaggan, eget fält på hjulet — samma ställning som de andra.
     { id: 'finskt', name: { sv: 'finskt', en: 'Finnish' }, playable: false, flag: 'fi' },
-    { id: 'samiskt', name: { sv: 'samiskt', en: 'Sámi' }, playable: false, flag: 'sapmi' }
+    // ORDER 402 Del 3 (Anders 2026-12-19): samiska köket spelbart. Menyrader,
+    // råvaror och sex bronsfrågor i src/strategic/content/samiskaKoket.ts.
+    // Bör granskas av samisk matkunskap innan lansering (Anders uppgift).
+    { id: 'samiskt', name: { sv: 'samiskt', en: 'Sámi' }, playable: true, flag: 'sapmi' }
   ] as const,
   // Default när hjulet landar — i v1 alltid svensk grill.
   defaultCuisineId: 'svensk-grill',

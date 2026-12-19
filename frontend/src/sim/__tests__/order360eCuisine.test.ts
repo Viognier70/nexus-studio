@@ -39,11 +39,11 @@ describe('ORDER 360E §3 — foodtruckens kök', () => {
     expect(TRUCK_CUISINES.list).toHaveLength(24);
   });
 
-  it('i v1 är bara svensk-grill spelbar; de övriga 23 markeras som kommande', () => {
+  it('ORDER 402 — svensk-grill OCH samiskt är playable; övriga 22 är kommande', () => {
     const playable = playableTruckCuisines();
-    expect(playable).toEqual(['svensk-grill']);
+    expect(playable.sort()).toEqual(['samiskt', 'svensk-grill']);
     const notPlayable = TRUCK_CUISINES.list.filter((c) => !c.playable);
-    expect(notPlayable).toHaveLength(23);
+    expect(notPlayable).toHaveLength(22);
   });
 
   it('ORDER 401 Del 3 — finskt och samiskt är separata kök med egna flaggor', () => {
