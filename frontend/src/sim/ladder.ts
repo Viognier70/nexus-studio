@@ -167,6 +167,10 @@ export function openFoodtruck(state: SimulationState): SimulationState {
   // ORDER 388 B §4 — genvägen (ingen medalj) startar på Magasinsgatan;
   // med medalj startar vagnen på Torget.
   const startSpot = countMedals(state) === 0 ? 'magasinsgatan' : 'torget';
+  // ORDER 402 Del 1 (Anders 2026-12-19): insatsen dras när spelaren köper
+  // foodtrucken. Genvägens lån täcker exakt insatsen (5 000 kr), kunskaps-
+  // vägens större lån ger marginal för inköp och satsningar.
+  const depositSek = FOODTRUCK.depositSek;
   return {
     ...opened,
     // Foodtruckens lag: spelaren vid grillen (kocken) och medhjälparen.
@@ -178,7 +182,7 @@ export function openFoodtruck(state: SimulationState): SimulationState {
       // ORDER 388 A §4 — markera genvägs-spelaren för topUpAfterShortcut.
       tookShortcut: countMedals(state) === 0
     },
-    cash: opened.cash + loanSek,
+    cash: opened.cash + loanSek - depositSek,
     ladder: { step: 'foodtruck', reachedOnDay: { foodtruck: state.day.dayNumber }, offer: null }
   };
 }

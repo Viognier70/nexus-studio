@@ -115,8 +115,9 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
   const [, longName] = nameFor(CZ[sel][0], lang);
   const landedFlag = flagUrlFor(CZ[sel][0]);
 
+  // ORDER 402 — inline SVG så CSS kan dölja texten vid mobil-breakpoint (390px).
+  // Tidigare som <img src=data:...> vilket isolerade SVG:n från outer CSS.
   const svg = wheelSvgString(sel, (id) => nameFor(id, lang)[0]);
-  const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
   const takePick = (idx: number) => {
     const id = CZ[idx][0];
@@ -162,7 +163,7 @@ export function WheelOfCuisine({ choices, onDone }: Props) {
         <div className="nx-wheel-body">
           {/* Vänster: hjulet */}
           <div className="nx-wheel-stage" data-testid="wheel-stage" data-spinning={phase === 'spinning'}>
-            <img src={dataUrl} alt={w.title} className="nx-wheel-svg" />
+            <div className="nx-wheel-svg" aria-label={w.title} role="img" dangerouslySetInnerHTML={{ __html: svg }} />
             {phase === 'idle' && (
               <div className="nx-wheel-center-label" data-testid="wheel-center-idle" aria-hidden>
                 {w.centerIdle}

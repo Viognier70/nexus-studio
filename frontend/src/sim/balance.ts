@@ -1427,6 +1427,10 @@ export const FOODTRUCK = {
   section: 'Verksamhetsklasserna',
   billSek: 95,
   goodsShare: 0.35,
+  // Beslut 2026-12-19 (ORDER 402): insatsen är exakt genvägens lån.
+  // Dras vid LADDER_TAKE (openFoodtruck): genvägens 5 000 kr räcker precis,
+  // kunskapsvägens 10 000–40 000 kr ger marginal för inköp och satsningar.
+  depositSek: 5000,
   unpaidRoles: ['kock'] as readonly StaffRole[],
   pitchFeeWeeklySek: 1500,
   // ORDER 315c (Anders 2026-10-07) — erbjudandet om vinbaren kräver minst så här många klarade
