@@ -17,13 +17,16 @@ export interface OnWayGroup {
 
 // ORDER 389F.10+13 (Anders 2026-12-16) — radarns prickar är samma personer
 // som figurerna i scenen. walkerKey är walker-id i VillageLife, så pricken och
-// figuren kan matchas. groupId följer gästgruppen (student/middle/high).
+// figuren kan matchas. groupId följer gästgruppen.
+// ORDER 404 (Anders 2026-12-20, D19) — turister och bybor har egna färger:
+//  - tourist = djup teal (kepsen/solhatten);
+//  - resident (bybo) = grå (tygkassen).
 // towardPlayer = true om walker har PLAYER_VENUE som venueId.
 export interface RadarDot {
   walkerKey: string;
   x: number;
   z: number;
-  groupId: 'student' | 'middle' | 'high' | 'other';
+  groupId: 'student' | 'middle' | 'high' | 'tourist' | 'resident' | 'other';
   towardPlayer: boolean;
   metresToPlayer: number;
 }

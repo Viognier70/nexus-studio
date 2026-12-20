@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D19 – Byn som lever</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="d19Strings.js"></script>
+<script src="d19/figurer.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+  button:hover { filter: brightness(1.06); }
+  @keyframes d19In { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D19 {{ screenLabel }}" ref="{{ stageRef }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; container-type: size; overflow: hidden; display: flex; flex-direction: column; background: #f5ead5; color: #2a1c13;">
+
+        <!-- Huvudet: vad skärmen visar -->
+        <div style="flex: 0 0 auto; display: grid; grid-template-columns: {{ L.headCols }}; gap: {{ L.gapS }} {{ L.gap }}; align-items: end; padding: {{ L.headPad }}; background: #2c1e15; color: #f4e6cc; border-bottom: 0.4cqh solid #d7a24c;">
+          <div style="display: flex; flex-direction: column; gap: 0.5cqh; min-width: 0;">
+            <span style="font-size: {{ L.kick }}; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d7a24c;">{{ hd.kick }}</span>
+            <span style="font-family: 'Young Serif', Georgia, serif; font-size: {{ L.h1 }}; line-height: 1.08; text-wrap: balance;">{{ hd.head }}</span>
+          </div>
+          <span style="font-size: {{ L.lead }}; line-height: 1.4; color: #e2cfae; text-wrap: pretty;">{{ hd.lead }}</span>
+        </div>
+
+        <!-- Innehållet: kort med bild och text -->
+        <div style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: {{ L.gapS }}; padding: {{ L.pad }}; box-sizing: border-box;">
+          <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: {{ grid.cols }}; grid-template-rows: {{ grid.rows }}; gap: {{ L.gapS }};">
+            <sc-for list="{{ cells }}" as="c" hint-placeholder-count="5">
+              <div style="display: flex; flex-direction: {{ c.dir }}; gap: {{ L.cellGap }}; min-width: 0; min-height: 0; padding: {{ L.cellPad }}; border-radius: 1.4cqh; background: {{ c.bg }}; box-sizing: border-box; animation: d19In 360ms ease-out both;">
+                <div style="flex: {{ c.txtFlex }}; display: flex; flex-direction: column; gap: 0.4cqh; min-width: 0;">
+                  <span style="display: flex; align-items: center; gap: 0.8cqh;">
+                    <sc-if value="{{ c.hasDot }}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; width: {{ L.dot }}; height: {{ L.dot }}; border-radius: 50%; background: {{ c.dot }}; box-shadow: 0 0 0 0.3cqh #fffaf0, 0 0 0 0.5cqh {{ c.dot }};"></span></sc-if>
+                    <span style="font-family: 'Young Serif', Georgia, serif; font-size: {{ L.h3 }}; line-height: 1.12; color: {{ c.fg }};">{{ c.title }}</span>
+                  </span>
+                  <span style="font-size: {{ L.body }}; line-height: 1.35; color: {{ c.fg2 }}; text-wrap: pretty;">{{ c.sub }}</span>
+                  <sc-if value="{{ c.hasRadar }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; align-items: center; gap: 0.6cqh; font-size: {{ L.small }}; font-weight: 700; color: {{ c.radarFg }};"><span style="width: 1.3cqh; height: 1.3cqh; border-radius: 0.3cqh; background: {{ c.radarCol }}; border: 1px dashed {{ c.radarBorder }};"></span>{{ c.radar }}</span>
+                  </sc-if>
+                </div>
+                <div role="img" aria-label="{{ c.alt }}" style="flex: {{ c.imgFlex }}; min-width: 0; min-height: 0; border-radius: 1cqh; background-color: {{ c.imgBg }}; background-image: {{ c.img }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ legend.show }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 0.8cqh 2.4cqh; padding: 1cqh 1.6cqh; border-radius: 1.2cqh; background: #2c1e15; color: #f4e6cc; font-size: {{ L.small }};">
+              <span style="font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #d7a24c;">{{ legend.label }}</span>
+              <sc-for list="{{ legend.items }}" as="i" hint-placeholder-count="3">
+                <span style="display: flex; align-items: center; gap: 0.7cqh; font-weight: 700;"><span style="width: 1.6cqh; height: 1.6cqh; border-radius: 50%; background: {{ i.col }}; box-shadow: 0 0 0 0.25cqh #f4e6cc;"></span>{{ i.text }}</span>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside style="flex: 1 1 300px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ ui.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ ui.title }}</div>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0 10px;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'typer', lang: 'sv', fmt: 'desk', fit: 1 };
+  wrapRef = React.createRef(); stageRef = React.createRef();
+  FMT = { desk: [1280, 720], phone: [390, 844] };
+  SCREENS = ['typer', 'massa', 'kropp', 'sallskap', 'takt', 'sasong', 'avstand', 'skala', 'bygg'];
+  TYPES = ['student', 'medel', 'hog', 'turist', 'bybo'];
+
+  url(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27') + '")'; }
+  svg(w, h, body) { return this.url(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`); }
+  rnd(seed) { let a = seed; return () => { a = (a * 9301 + 49297) % 233280; return a / 233280; }; }
+
+  /* Marken: gatsten på torget, gräs, en gata. Bara för att figurerna ska stå på något. */
+  ground(w, h, kind, seed) {
+    const r = this.rnd(seed || 7); let o = `<rect width="${w}" height="${h}" fill="#cdbb97"/>`;
+    const step = kind === 'far' ? 10 : kind === 'mid' ? 18 : 34;
+    for (let y = 0; y < h; y += step) o += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#bfac86" stroke-width="${kind === 'far' ? 0.6 : 1}"/>`;
+    for (let y = 0; y < h; y += step) for (let x = (y / step) % 2 ? step / 2 : 0; x < w; x += step) o += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + step}" stroke="#bfac86" stroke-width="${kind === 'far' ? 0.6 : 1}"/>`;
+    return o;
+  }
+  grass(x, y, w, h) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8f9b62"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#7a8650" stroke-width="2"/>`; }
+  roofTop(x, y, w, h, col) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/><rect x="${x}" y="${y + h / 2 - 1}" width="${w}" height="2" fill="#5a2a1e" opacity=".5"/><rect x="${x}" y="${y}" width="${w}" height="${h / 2}" fill="#fff" opacity=".08"/>`; }
+  tree(x, y, r) { return `<circle cx="${x + r * 0.25}" cy="${y + r * 0.3}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#4a6a3c"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.55}" fill="#5c7d48"/>`; }
+  truckTop(x, y, s) {
+    return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="4" y="4" width="120" height="56" rx="8" fill="#000" opacity=".2"/><rect x="0" y="0" width="120" height="56" rx="8" fill="#efe3cc"/><rect x="0" y="0" width="30" height="56" rx="8" fill="#8e3b2a"/>
+      <rect x="40" y="56" width="70" height="16" fill="#8e3b2a"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${40 + i * 10}" y="56" width="5" height="16" fill="#efe3cc"/>`).join('')}<rect x="48" y="10" width="54" height="30" rx="3" fill="#d6c8ae"/><circle cx="60" cy="25" r="5" fill="#7a6a58"/><circle cx="78" cy="25" r="5" fill="#7a6a58"/></g>`;
+  }
+  tableTop(x, y, s) { return `<g transform="translate(${x} ${y})"><circle cx="3" cy="4" r="${15 * s}" fill="#000" opacity=".18"/><circle cx="0" cy="0" r="${15 * s}" fill="#a8713f"/><circle cx="${-5 * s}" cy="${-3 * s}" r="${3 * s}" fill="#f4ecdc"/><circle cx="${5 * s}" cy="${3 * s}" r="${3 * s}" fill="#f4ecdc"/></g>`; }
+
+  /* ---------- Bilderna per skärm. Varje bild har samma form som sin ruta, så att figurerna blir så stora som möjligt. ---------- */
+  imgTyper(t, port) {
+    const F = window.D19FIG, ps = F.people[t]; let o = '';
+    if (port) {
+      ps.forEach((p, i) => { o += F.front(p, 26 + i * 46, 122, 0.98); });
+      ps.forEach((p, i) => { o += F.top(p, 'walk', 214 + (i % 2) * 40, 38 + Math.floor(i / 2) * 56, 0.92, 0); });
+      return this.svg(270, 132, o);
+    }
+    ps.forEach((p, i) => { o += F.front(p, 58 + (i % 2) * 104, 190 + Math.floor(i / 2) * 178, 1.52); });
+    o += `<line x1="8" y1="392" x2="212" y2="392" stroke="#e2d3b6" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    ps.forEach((p, i) => { o += F.top(p, 'walk', 30 + i * 53, 440, 1.12, 0); });
+    return this.svg(220, 470, o);
+  }
+  queuePeople() { const F = window.D19FIG, P = F.people; return [P.turist[0], P.student[1], P.medel[0], P.hog[1], P.bybo[2], P.student[2], P.turist[3], P.medel[3], P.hog[0], P.bybo[1], P.student[0], P.medel[1], P.turist[1], P.hog[2], P.bybo[3], P.student[3], P.medel[2], P.hog[3], P.turist[2], P.bybo[0]]; }
+  imgCrowdFront(port) {
+    const F = window.D19FIG, q = this.queuePeople(); let o = '';
+    const W = port ? 340 : 600, H = port ? 260 : 520, n = port ? 6 : 8;
+    const rows = port ? [[0.40, 0.8, 12], [0.70, 0.92, 6], [0.99, 1.06, 0]] : [[0.36, 1.45, 14], [0.66, 1.62, 6], [0.97, 1.8, 0]];
+    o += `<rect x="0" y="${H * 0.3}" width="${W}" height="${H * 0.7}" fill="#efe2c6"/>`;
+    rows.forEach(([yy, sc, off], ri) => { for (let i = 0; i < n; i++) { const p = q[(i + ri * n + ri) % q.length]; o += F.front(p, W * 0.07 + i * (W * 0.86 / (n - 1)) + (ri % 2 ? W * 0.43 / (n - 1) : 0) - (ri === 1 ? W * 0.43 / (n - 1) : 0) * 0.5 + off, H * yy, sc); } });
+    return this.svg(W, H, o);
+  }
+  imgCrowdTop(port) {
+    const F = window.D19FIG, P = F.people, q = this.queuePeople(), r = this.rnd(11);
+    const W = port ? 340 : 600, H = port ? 320 : 520, k = port ? 0.6 : 0.95; let o = this.ground(W, H, 'mid', 3);
+    o += this.grass(W * 0.72, -4, W * 0.32, H * 0.3) + this.tree(W * 0.86, H * 0.12, 26 * k) + this.tree(W * 0.78, H * 0.25, 18 * k);
+    o += this.truckTop(W * 0.04, H * 0.04, k * 1.05);
+    for (let i = 0; i < 5; i++) o += F.top(q[i], 'queue', W * 0.1 + i * 32 * k + (i % 2) * 3, H * 0.04 + 98 * k + i * 5 * k, k, (r() - 0.5) * 24);
+    const walkers = [[0.42, 0.55, 20], [0.49, 0.58, 14], [0.62, 0.78, -160], [0.2, 0.8, 90], [0.27, 0.76, 98], [0.24, 0.9, 85], [0.86, 0.62, -100], [0.92, 0.84, -80], [0.55, 0.36, 160], [0.68, 0.48, -30], [0.36, 0.4, 60], [0.8, 0.94, 200], [0.12, 0.6, 30], [0.7, 0.66, 170]];
+    walkers.forEach(([x, y, rot], i) => { if (port && i > 10) return; o += F.top(q[(i + 6) % q.length], i === 3 || i === 4 ? 'stroll' : i === 6 ? 'rush' : 'walk', W * x, H * y, k, rot); });
+    o += F.top(F.kids[0], 'walk', W * 0.455, H * 0.64, k, 14);
+    o += F.top(P.hog[2], 'sit', W * 0.52, H * 0.16 - 27 * k, k, 180) + F.top(P.medel[1], 'sit', W * 0.52, H * 0.16 + 27 * k, k, 0) + this.tableTop(W * 0.52, H * 0.16, k * 1.2);
+    return this.svg(W, H, o);
+  }
+  imgPose(pose, port) {
+    const F = window.D19FIG, P = F.people;
+    const who = { walk: P.medel[0], rush: P.hog[0], stroll: P.bybo[1], queue: P.student[1], eat: P.bybo[2], sit: P.hog[2] }[pose];
+    const W = port ? 200 : 350, H = port ? 210 : 206, s = port ? 1.5 : 1.62, sx = port ? (pose === 'sit' ? 36 : 56) : (pose === 'sit' ? 70 : 100), tx = port ? 158 : 262, ty = port ? 56 : 104, tr = port ? 38 : 50;
+    let o = `<circle cx="${tx}" cy="${ty}" r="${tr}" fill="#efe2c6"/>`;
+    if (pose === 'sit') o += F.top(who, pose, tx, ty + (port ? 22 : 30), port ? 1.0 : 1.3, 0) + this.tableTop(tx, ty - (port ? 12 : 16), port ? 1.0 : 1.3); else o += F.top(who, pose, tx, ty + 4, port ? 1.15 : 1.5, 0);
+    o += F.side(who, pose, sx, H - 8, s);
+    return this.svg(W, H, o);
+  }
+  imgCompany(kind, port) {
+    const F = window.D19FIG, P = F.people, K = F.kids; let o = '';
+    const set = {
+      ensam: [[P.bybo[3], 0, 0, 0]],
+      par: [[P.medel[1], -16, 0, 4], [P.medel[0], 16, 3, -3]],
+      familj: [[P.medel[3], -32, 0, 3], [K[0], -12, 6, 0], [P.medel[2], 8, -2, -2], [K[1], 34, 24, 12]],
+      grupp: [[P.student[0], -34, -10, 6], [P.student[2], -12, 4, -4], [P.student[3], 14, 22, 2], [P.student[1], 36, 6, -70]]
+    }[kind];
+    const W = port ? 200 : 280, H = port ? 340 : 500, s = port ? 1.0 : 1.42, kx = port ? 1.95 : 2.75, base = port ? 150 : 222, ty = port ? 255 : 380, ts = port ? 1.05 : 1.7;
+    set.slice().sort((a, b) => a[2] - b[2]).forEach(([p, dx, dy], i, arr) => { o += F.side(p, kind === 'grupp' && p === P.student[1] ? 'stand' : 'walk', W / 2 + dx * kx * 0.82, base + dy * 0.5 * s, s); });
+    o += `<line x1="10" y1="${base + 26 * s}" x2="${W - 10}" y2="${base + 26 * s}" stroke="#e2d3b6" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    set.forEach(([p, dx, dy, rot]) => { o += F.top(p, 'walk', W / 2 + dx * kx * 0.66, ty + dy * kx * 0.75, ts, rot); });
+    return this.svg(W, H, o);
+  }
+  imgSeason(pair, port) {
+    const F = window.D19FIG; const [a, b] = pair; let o = '';
+    const W = port ? 200 : 280, H = port ? 330 : 500, s = port ? 1.12 : 1.62, base = port ? 170 : 250, ty = port ? 262 : 400, ts = port ? 1.0 : 1.4;
+    o += `<rect x="${W / 2}" y="0" width="${W / 2}" height="${H}" fill="#e9eef1"/>`;
+    const r = this.rnd(4); for (let i = 0; i < 34; i++) o += `<circle cx="${W / 2 + 4 + r() * (W / 2 - 8)}" cy="${r() * H}" r="${1 + r() * 1.5}" fill="#ffffff"/>`;
+    o += F.front(a, W * 0.25, base, s) + F.front(b, W * 0.75, base, s);
+    o += F.top(a, 'walk', W * 0.25, ty, ts, 0) + F.top(b, 'walk', W * 0.75, ty, ts, 0);
+    return this.svg(W, H, o);
+  }
+  imgDistance(d, port) {
+    const F = window.D19FIG, P = F.people, q = this.queuePeople(), r = this.rnd(d === 'byn' ? 5 : d === 'kvarteret' ? 9 : 13);
+    const W = 300, H = 300; let o = '';
+    if (d === 'byn') {
+      o += `<rect width="${W}" height="${H}" fill="#8f9b62"/>` + `<path d="M0 170 L300 140 L300 162 L0 192 Z" fill="#cdbb97"/><path d="M140 0 L160 0 L176 300 L156 300 Z" fill="#cdbb97"/><rect x="96" y="112" width="110" height="80" fill="#cdbb97"/>`;
+      [[20, 30, 40, 26, '#8e3b2a'], [70, 40, 30, 22, '#d6ad62'], [200, 30, 46, 30, '#8e3b2a'], [230, 210, 40, 28, '#efe3cc'], [30, 220, 44, 30, '#8e3b2a'], [190, 250, 30, 22, '#8e3b2a'], [90, 250, 34, 24, '#d6ad62']].forEach(([x, y, w, h, c]) => { o += this.roofTop(x, y, w, h, c); });
+      [[110, 70, 9], [250, 100, 11], [60, 130, 8], [270, 280, 9]].forEach(([x, y, rr]) => { o += this.tree(x, y, rr); });
+      for (let i = 0; i < 26; i++) o += F.top(q[i % q.length], 'walk', 100 + r() * 104, 116 + r() * 72, 0.2, r() * 360);
+      for (let i = 0; i < 9; i++) o += F.top(q[(i + 5) % q.length], 'walk', i < 5 ? 150 + r() * 22 : r() * 300, i < 5 ? r() * 110 : 150 + r() * 30, 0.2, r() * 360);
+    } else if (d === 'kvarteret') {
+      o += this.ground(W, H, 'mid', 4) + this.roofTop(-10, -10, 130, 70, '#8e3b2a') + this.roofTop(200, -10, 120, 60, '#d6ad62') + this.grass(200, 220, 110, 90) + this.tree(250, 255, 26);
+      const pts = [[70, 120, 30], [84, 124, 26], [150, 160, 200], [210, 130, -40], [120, 210, 80], [130, 222, 90], [114, 228, 86], [60, 230, -20], [180, 90, 150], [250, 170, -100], [40, 170, 10], [170, 240, 120]];
+      pts.forEach(([x, y, rot], i) => { o += F.top(q[(i * 3) % q.length], 'walk', x, y, 0.45, rot); });
+      o += F.top(P.turist[1], 'walk', 230, 104, 0.45, -30);
+    } else {
+      o += this.ground(W, H, 'near', 6) + this.truckTop(14, 8, 1.6);
+      for (let i = 0; i < 3; i++) o += F.top(q[i], 'queue', 110 + i * 38, 150 + i * 6, 0.95, (i - 1) * 8);
+      o += F.top(P.bybo[2], 'eat', 60, 236, 0.95, 20) + F.top(P.turist[0], 'eat', 98, 262, 0.95, -30);
+      o += F.top(P.hog[2], 'sit', 232, 222, 0.95, 180) + F.top(P.medel[1], 'sit', 232, 278, 0.95, 0) + this.tableTop(232, 250, 1.4);
+    }
+    return this.svg(W, H, o);
+  }
+  /* ---------- Skalan: allt i meter. 100 figurenheter = 1,75 m. ---------- */
+  imgScale(view, port) {
+    const F = window.D19FIG, P = F.people, K = F.kids, sv = this.state.lang === 'sv';
+    const m = (n) => (sv ? String(n).replace('.', ',') : String(n)) + ' m';
+    const FZ = port ? 11 : (view === 'side' ? 19 : 13), T = (x, y, t, a, c) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Figtree, Arial" font-size="${FZ}" font-weight="700" fill="${c || '#5a4535'}" text-anchor="${a || 'middle'}">${t}</text>`;
+    const dimH = (x1, x2, y, t) => `<path d="M${x1} ${y} H${x2} M${x1} ${y - 5} v10 M${x2} ${y - 5} v10" stroke="#8a6224" stroke-width="1.4" fill="none"/>` + T((x1 + x2) / 2, y - 6, t, 'middle', '#8a6224');
+    const dimV = (x, y1, y2, t, left) => `<path d="M${x} ${y1} V${y2} M${x - 5} ${y1} h10 M${x - 5} ${y2} h10" stroke="#8a6224" stroke-width="1.4" fill="none"/>` + T(x + (left ? -7 : 7), (y1 + y2) / 2 + 4, t, left ? 'end' : 'start', '#8a6224');
+    if (view === 'side') {
+      const Wm = port ? 9 : 23, W = port ? 340 : 1180, k = W / Wm, H = port ? Math.round(3.3 * W / Wm + 40) : Math.round(6.4 * W / Wm + 44), g = H - (port ? 34 : 44), X = (xm) => xm * k, Y = (ym) => g - ym * k, fs = (hm) => k * hm / 100 * 1.0;
+      const pS = (hm) => k * hm / 100; // figurskala: 100 enheter = hm meter
+      let o = `<rect width="${W}" height="${H}" fill="#f4ecdc"/><rect y="${g}" width="${W}" height="${H - g}" fill="#d8c9a8"/><line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#a8957c" stroke-width="2"/>`;
+      for (let i = 1; i < Wm; i++) o += `<line x1="${X(i)}" y1="${g}" x2="${X(i)}" y2="${g + 6}" stroke="#a8957c" stroke-width="1"/>`;
+      const off = port ? -9.2 : 0;
+      // träd 7 m och lykta 4,5 m
+      if (!port) { o += `<rect x="${X(1.15)}" y="${Y(3)}" width="${0.35 * k}" height="${3 * k}" fill="#6b4a32"/><ellipse cx="${X(1.6)}" cy="${Y(4.1)}" rx="${1.9 * k}" ry="${1.9 * k}" fill="#5c7d48"/>` + dimV(X(3.9), Y(0), Y(6), m(6));
+        o += `<rect x="${X(4.6)}" y="${Y(4.5)}" width="${0.12 * k}" height="${4.5 * k}" fill="#3a2c20"/><rect x="${X(4.45)}" y="${Y(4.6)}" width="${0.45 * k}" height="${0.3 * k}" rx="3" fill="#f0cd82"/>` + dimV(X(5.15), Y(0), Y(4.5), m(4.5));
+        // bänk
+        o += `<rect x="${X(6.2)}" y="${Y(0.47)}" width="${1.6 * k}" height="${0.07 * k}" fill="#7a4c27"/><rect x="${X(6.3)}" y="${Y(0.45)}" width="${0.08 * k}" height="${0.45 * k}" fill="#5a3a22"/><rect x="${X(7.6)}" y="${Y(0.45)}" width="${0.08 * k}" height="${0.45 * k}" fill="#5a3a22"/><rect x="${X(6.2)}" y="${Y(0.85)}" width="${1.6 * k}" height="${0.08 * k}" fill="#7a4c27"/>` + dimH(X(6.2), X(7.8), Y(0) + 32, m(1.6));
+        o += F.side(P.bybo[0], 'walk', X(9.0), g, pS(1.78)) + F.side(K[0], 'walk', X(9.8), g, pS(1.2 / 0.6 * 1.0) * 1) ;
+      }
+      // vagnen 6,5 × 3,0 m, luckan mot betraktaren
+      const tx = port ? 0.4 : 11.2, L = 6.5;
+      o += `<circle cx="${X(tx + 1.3)}" cy="${Y(0.42)}" r="${0.42 * k}" fill="#2b2622"/><circle cx="${X(tx + 5.1)}" cy="${Y(0.42)}" r="${0.42 * k}" fill="#2b2622"/>`;
+      o += `<rect x="${X(tx)}" y="${Y(3.0)}" width="${L * k}" height="${2.5 * k}" rx="${0.25 * k}" fill="#efe3cc"/><rect x="${X(tx)}" y="${Y(3.0)}" width="${1.7 * k}" height="${2.5 * k}" rx="${0.25 * k}" fill="#8e3b2a"/><rect x="${X(tx + 0.15)}" y="${Y(2.6)}" width="${1.1 * k}" height="${0.75 * k}" rx="4" fill="#9fb6c4"/>`;
+      o += `<rect x="${X(tx + 2.3)}" y="${Y(2.05)}" width="${3.4 * k}" height="${0.95 * k}" fill="#3a2c20"/><rect x="${X(tx + 2.3)}" y="${Y(2.05)}" width="${3.4 * k}" height="${0.95 * k}" fill="#f0cd82" opacity=".35"/><rect x="${X(tx + 2.15)}" y="${Y(1.12)}" width="${3.7 * k}" height="${0.1 * k}" fill="#7a4c27"/>`;
+      o += `<path d="M${X(tx + 2.1)} ${Y(2.2)} L${X(tx + 5.9)} ${Y(2.2)} L${X(tx + 5.9)} ${Y(2.5)} L${X(tx + 2.1)} ${Y(2.5)} Z" fill="#8e3b2a"/>`;
+      for (let i = 0; i < 8; i++) o += `<rect x="${X(tx + 2.1 + i * 0.475)}" y="${Y(2.5)}" width="${0.24 * k}" height="${0.3 * k}" fill="#efe3cc"/>`;
+      o += dimH(X(tx), X(tx + L), g + (port ? 22 : 32), m(6.5)) + dimV(X(tx + L) + 8, Y(0), Y(3.0), m(3)) + (port ? '' : dimV(X(tx + L + 1.1), Y(0), Y(1.1), m(1.1)) + `<line x1="${X(tx + 5.9)}" y1="${Y(1.1)}" x2="${X(tx + L + 1.1)}" y2="${Y(1.1)}" stroke="#8a6224" stroke-dasharray="4 3" stroke-width="1.2"/>`);
+      // kön framför luckan
+      const qx = port ? [3.2, 4.4, 5.8] : [14.0, 15.1, 16.4];
+      [[P.student[1], 'queue', 1.72], [P.medel[1], 'queue', 1.66], [P.hog[0], 'queue', 1.84]].forEach(([p, ps, hm], i) => { o += F.side(p, ps, X(qx[i]) + (port ? 0 : 0), g, pS(hm)); });
+      if (!port) { o += F.side(P.turist[0], 'eat', X(19.7), g, pS(1.8)) + F.side(P.turist[1], 'stand', X(20.8), g, pS(1.65)); o += dimV(X(21.6), Y(0), Y(1.75), m(1.75)); }
+      else o += dimV(X(7.9), Y(0), Y(1.75), m(1.75));
+      return this.svg(W, H, o);
+    }
+    // ovanifrån: torg, trottoar 2 m, gata 6 m, trottoar 2 m, gräs
+    const Wm = port ? 13 : 14, W = port ? 340 : 480, k = W / Wm, Hm = port ? 15.6 : 14.6, H = Hm * k, Y = (ym) => ym * k, X = (xm) => xm * k, pS = (hm) => k * hm / 100;
+    const yPl = port ? 4.5 : 3.6, ySw1 = yPl, ySt = yPl + 2, ySw2 = yPl + 8, yGr = yPl + 10;
+    let o = this.ground(W, Y(yPl), 'near', 8);
+    o += `<rect y="${Y(ySw1)}" width="${W}" height="${2 * k}" fill="#d8c9a8"/><rect y="${Y(ySt)}" width="${W}" height="${6 * k}" fill="#b9aa8a"/><rect y="${Y(ySw2)}" width="${W}" height="${2 * k}" fill="#d8c9a8"/><rect y="${Y(yGr)}" width="${W}" height="${H - Y(yGr)}" fill="#8f9b62"/>`;
+    o += `<line x1="0" y1="${Y(ySt)}" x2="${W}" y2="${Y(ySt)}" stroke="#a8957c" stroke-width="2"/><line x1="0" y1="${Y(ySw2)}" x2="${W}" y2="${Y(ySw2)}" stroke="#a8957c" stroke-width="2"/>`;
+    for (let i = 0; i < Wm; i += 2) o += `<rect x="${X(i + 0.3)}" y="${Y(ySt + 2.95)}" width="${1.2 * k}" height="${0.1 * k}" fill="#efe3cc" opacity=".7"/>`;
+    // vagnen på torget, luckan mot gatan
+    const tx = 1.2, ty = yPl - 2.4 - 0.4;
+    o += `<g transform="translate(${X(tx)} ${Y(ty)})"><rect x="4" y="4" width="${6.5 * k}" height="${2.4 * k}" rx="6" fill="#000" opacity=".2"/><rect width="${6.5 * k}" height="${2.4 * k}" rx="6" fill="#efe3cc"/><rect width="${1.7 * k}" height="${2.4 * k}" rx="6" fill="#8e3b2a"/><rect x="${2.1 * k}" y="${2.4 * k}" width="${3.8 * k}" height="${0.9 * k}" fill="#8e3b2a"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${(2.1 + i * 0.475) * k}" y="${2.4 * k}" width="${0.24 * k}" height="${0.9 * k}" fill="#efe3cc"/>`).join('')}</g>`;
+    o += dimH(X(tx), X(tx + 6.5), Y(ty) - 8, m(6.5)) + dimV(X(tx + 6.5) + 10, Y(ty), Y(ty + 2.4), m(2.4));
+    // kö på trottoaren, 0,8 m mellan
+    [P.student[1], P.medel[1], P.hog[0], P.bybo[2]].forEach((p, i) => { o += F.top(p, 'queue', X(tx + 3 + i * 0.85), Y(yPl + 0.9), pS(1.75), 0); });
+    // gående och ett sällskap på trottoaren mittemot
+    {
+      o += F.top(P.medel[3], 'walk', X(3.0), Y(ySw2 + 0.8), pS(1.7), 90) + F.top(K[0], 'walk', X(3.6), Y(ySw2 + 1.45), pS(1.1), 92) + F.top(P.medel[2], 'walk', X(4.1), Y(ySw2 + 0.75), pS(1.8), 88);
+      o += F.top(P.turist[0], 'walk', X(10.2), Y(yPl + 1.2), pS(1.8), -90) + F.top(P.student[0], 'rush', X(8.0), Y(ySw2 + 1.0), pS(1.78), 90);
+      o += this.tree(X(11.5), Y(yGr + 2.2), 2.0 * k) + `<circle cx="${X(9.0)}" cy="${Y(ySw1 + 1.75)}" r="${0.15 * k}" fill="#3a2c20"/>` + T(X(9.0), Y(ySw1 + 1.75) - 8, sv ? 'lykta' : 'lamp');
+      o += this.tableTop(X(10.5), Y(1.5), k * 0.8 / 30);
+      o += dimH(X(10.5) - 0.4 * k, X(10.5) + 0.4 * k, Y(1.5) - 0.6 * k - 4, m(0.8));
+    }
+    o += dimV(X(Wm) - 26, Y(ySt), Y(ySw2), m(6), true) + dimV(X(Wm) - 26, Y(ySw2), Y(yGr), m(2), true) + dimV(X(Wm) - 26, Y(ySw1), Y(ySt), m(2), true);
+    return this.svg(W, H, o);
+  }
+  /* ---------- Takten: samma takt blir soldater, egen takt blir en gata ---------- */
+  imgPace(kind, port) {
+    const F = window.D19FIG, P = F.people, K = F.kids, sv = this.state.lang === 'sv';
+    if (kind === 'top') {
+      const W = port ? 340 : 1180, H = port ? 300 : 300, k = port ? 0.6 : 0.85;
+      const fz = port ? 10 : 12, T = (x, y, t) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="Figtree, Arial" font-size="${fz}" font-weight="700" fill="#5a4535">${t}</text>`;
+      let o = `<rect width="${W}" height="${H}" fill="#8f9b62"/><rect y="${H * 0.14}" width="${W}" height="${H * 0.72}" fill="#d8c9a8"/><rect y="${H * 0.3}" width="${W}" height="${H * 0.4}" fill="#b9aa8a"/>`;
+      // pilen: längden är farten (m/s)
+      const arrow = (x, y, v, rot) => { const L = v * (port ? 34 : 52), r = rot * Math.PI / 180, dx = Math.cos(r) * L, dy = Math.sin(r) * L; return `<line x1="${x}" y1="${y}" x2="${x + dx}" y2="${y + dy}" stroke="#8a6224" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x + dx}" cy="${y + dy}" r="3" fill="#8a6224"/>` + T(x + dx + (dx >= 0 ? 6 : -40), y + dy + 4, (sv ? v.toFixed(1).replace('.', ',') : v.toFixed(1)) + ' m/s'); };
+      const sc = port ? 0.36 : 1;
+      const people = port ? [
+        [P.student[0], 'rush', 30, 0.2, 1.8, 0], [P.medel[1], 'walk', 150, 0.24, 1.3, 0], [P.medel[0], 'walk', 168, 0.2, 1.3, 0], [P.turist[1], 'stand', 268, 0.2, 0, 0],
+        [P.bybo[1], 'stroll', 300, 0.8, 0.8, 180], [P.hog[1], 'walk', 220, 0.76, 1.3, 180], [P.medel[3], 'walk', 120, 0.8, 1.0, 180], [K[0], 'walk', 104, 0.86, 1.0, 180]
+      ] : [
+        [P.student[0], 'rush', 60, 0.22, 1.8, 0], [P.medel[1], 'walk', 380, 0.25, 1.3, 0], [P.medel[0], 'walk', 410, 0.2, 1.3, 0], [P.turist[1], 'stand', 700, 0.21, 0, 0], [P.turist[0], 'walk', 760, 0.27, 0.9, 0], [P.student[2], 'walk', 980, 0.22, 1.4, 0],
+        [P.bybo[1], 'stroll', 1100, 0.79, 0.8, 180], [P.hog[1], 'walk', 860, 0.76, 1.3, 180], [P.medel[3], 'walk', 560, 0.79, 1.0, 180], [K[0], 'walk', 530, 0.86, 1.0, 180], [P.medel[2], 'walk', 590, 0.84, 1.0, 180], [P.bybo[3], 'walk', 230, 0.8, 1.2, 180]
+      ];
+      people.forEach(([p, ps, x, yf, v, dir]) => { const y = H * yf; if (v > 0 && p !== K[0] && p !== P.medel[2] && p !== P.medel[0]) o += arrow(x + (dir ? -14 : 14), y + 18 * (yf < 0.5 ? -1 : 1) * (p.kid ? 1.6 : 1) + (yf < 0.5 ? 0 : 0), v, dir); o += F.top(p, ps, x, y, k, dir + 90); });
+      return this.svg(W, H, o);
+    }
+    const W = port ? 340 : 1180, H = port ? 150 : 200, s = port ? 0.62 : 1.25, g = H - 12;
+    const row = [P.student[0], P.medel[1], P.medel[0], P.turist[1], P.hog[1], P.bybo[3], P.student[2]];
+    let o = `<rect y="${g - 6}" width="${W}" height="18" fill="#e6d6b8"/>`;
+    if (kind === 'wrong') {
+      const n = port ? 6 : 7, step = (W - 60) / (n - 1);
+      for (let i = 0; i < n; i++) o += F.side(row[i], 'walk', 30 + i * step, g, s, { phase: 0.25 });
+      return this.svg(W, H, `<g opacity=".9">${o}</g>`);
+    }
+    const plan = port ? [[0, 'rush', 0.1, 0.05], [1, 'walk', 0.34, 0.62], [2, 'walk', 0.42, 0.18], [3, 'stand', 0.62, 0], [5, 'walk', 0.86, 0.41]]
+      : [[0, 'rush', 0.04, 0.05], [1, 'walk', 0.22, 0.62], [2, 'walk', 0.28, 0.18], [3, 'stand', 0.47, 0], [4, 'walk', 0.62, 0.81], [5, 'walk', 0.82, 0.41], [6, 'stroll', 0.95, 0.7]];
+    plan.forEach(([i, ps, xf, ph]) => { o += F.side(row[i], ps, 20 + xf * (W - 40), g, s, { phase: ph }); });
+    return this.svg(W, H, o);
+  }
+  imgBuilding() {
+    const sil = '#5a5048';
+    return this.svg(200, 130, `<rect width="200" height="130" fill="#2e2823"/><g fill="${sil}"><rect x="40" y="58" width="120" height="58"/><polygon points="32,60 100,18 168,60"/><rect x="128" y="26" width="12" height="24"/></g><rect x="20" y="116" width="160" height="3" fill="#433a33"/><circle cx="100" cy="76" r="15" fill="none" stroke="#8a7c6e" stroke-width="3"/><path d="M93 78 h14 M96 78 v-5 a4 4 0 0 1 8 0 v5" fill="none" stroke="#8a7c6e" stroke-width="3" stroke-linecap="round"/>`);
+  }
+
+  dims() { const [w, h] = this.FMT[this.state.fmt]; return { w, h }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.005) this.setState({ fit: f }); }
+  componentDidMount() { this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); setTimeout(() => this.fitStage(), 300); window.__d19 = this; }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { if (this.fitFmt !== this.state.fmt) { this.fitFmt = this.state.fmt; this.fitStage(); } }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.setState({ fit: 1 }); }
+  shot(screen, fmt, lang, extra) { return new Promise((res) => this.setState({ screen, fmt: fmt || 'desk', lang: lang || 'sv', ...(extra || {}) }, () => setTimeout(() => res(true), 80))); }
+  S(k) { const e = (window.D19_STR || {})[k]; return e ? e[this.state.lang] : k; }
+
+  renderVals() {
+    const st = this.state, S = (k) => this.S(k), { w, h } = this.dims(), sc = st.screen, port = st.fmt === 'phone', F = window.D19FIG;
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' }, opt = (sel, label, pick) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick });
+    const v = { wrapRef: this.wrapRef, stageRef: this.stageRef, boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit, screenLabel: S('scr.' + sc), ui: { kicker: S('ui.kicker'), title: S('ui.title') } };
+    v.L = port ? { headCols: '1fr', headPad: '1.6cqh 2cqh', pad: '1.4cqh', gap: '1.6cqh', gapS: '1cqh', cellGap: '0.8cqh', cellPad: '1cqh 1.2cqh', h1: '3.1cqh', h3: '2cqh', lead: 'max(13px, 1.62cqh)', body: 'max(12px, 1.45cqh)', small: 'max(11px, 1.32cqh)', kick: 'max(10px, 1.2cqh)', dot: '1.5cqh' }
+      : { headCols: 'minmax(0, 0.9fr) minmax(0, 1.1fr)', headPad: '2.2cqh 3cqh', pad: '2.2cqh 3cqh', gap: '3cqh', gapS: '1.6cqh', cellGap: '1cqh', cellPad: '1.4cqh 1.6cqh', h1: '5.4cqh', h3: '2.9cqh', lead: 'max(13px, 2.4cqh)', body: 'max(12px, 2cqh)', small: 'max(11px, 1.8cqh)', kick: 'max(10px, 1.5cqh)', dot: '2cqh' };
+    v.hd = { kick: S({ typer: 'typer.kick', massa: 'massa.kick', kropp: 'kropp.kick', sallskap: 'sall.kick', takt: 'takt.kick', sasong: 'sas.kick', avstand: 'avs.kick', skala: 'ska.kick', bygg: 'bygg.kick' }[sc]), head: S({ typer: 'typer.head', massa: 'massa.head', kropp: 'kropp.head', sallskap: 'sall.head', takt: 'takt.head', sasong: 'sas.head', avstand: 'avs.head', skala: 'ska.head', bygg: 'bygg.head' }[sc]), lead: S({ typer: 'typer.lead', massa: 'massa.lead', kropp: 'kropp.lead', sallskap: 'sall.lead', takt: 'takt.lead', sasong: 'sas.lead', avstand: 'avs.lead', skala: 'ska.lead', bygg: 'bygg.lead' }[sc]) };
+    const cell = (o) => Object.assign({ dir: 'column', bg: '#fffaf0', fg: '#2a1c13', fg2: '#5a4535', txtFlex: '0 0 auto', imgFlex: '1 1 auto', imgBg: 'transparent', hasDot: false, dot: 'transparent', hasRadar: false, radar: '', radarCol: 'transparent', radarFg: '#5a4535', radarBorder: 'transparent', sub: '', alt: o.title }, o);
+    let cells = [], grid = { cols: '1fr', rows: '1fr' };
+    if (sc === 'typer') {
+      grid = port ? { cols: '1fr', rows: 'repeat(5, minmax(0, 1fr))' } : { cols: 'repeat(5, minmax(0, 1fr))', rows: '1fr' };
+      cells = this.TYPES.map((t) => { const rc = F.RADAR[t]; return cell({ title: S('g.' + t), sub: S('k.' + t), hasDot: !!rc, dot: rc || 'transparent', hasRadar: true, radar: S('r.' + t), radarCol: rc || 'transparent', radarBorder: rc ? rc : '#a8957c', radarFg: rc ? '#2a1c13' : '#8a7663', img: this.imgTyper(t, port), dir: port ? 'row' : 'column', txtFlex: port ? '0 0 34%' : '0 0 auto' }); });
+    } else if (sc === 'massa') {
+      grid = port ? { cols: '1fr', rows: 'minmax(0, 0.8fr) minmax(0, 1fr)' } : { cols: 'minmax(0, 1fr) minmax(0, 1fr)', rows: '1fr' };
+      cells = [cell({ title: S('massa.side'), img: this.imgCrowdFront(port) }), cell({ title: S('massa.top'), img: this.imgCrowdTop(port) })];
+    } else if (sc === 'kropp') {
+      grid = port ? { cols: '1fr 1fr', rows: 'repeat(3, minmax(0, 1fr))' } : { cols: 'repeat(3, minmax(0, 1fr))', rows: 'repeat(2, minmax(0, 1fr))' };
+      cells = ['walk', 'rush', 'stroll', 'queue', 'eat', 'sit'].map((p) => cell({ title: S('p.' + p), sub: S('pd.' + p), img: this.imgPose(p, port) }));
+    } else if (sc === 'sallskap') {
+      grid = port ? { cols: '1fr 1fr', rows: 'repeat(2, minmax(0, 1fr))' } : { cols: 'repeat(4, minmax(0, 1fr))', rows: '1fr' };
+      cells = ['ensam', 'par', 'familj', 'grupp'].map((k) => cell({ title: S('s.' + k), sub: S('sd.' + k), img: this.imgCompany(k, port) }));
+    } else if (sc === 'takt') {
+      grid = port ? { cols: '1fr', rows: 'minmax(0, 0.75fr) minmax(0, 0.75fr) minmax(0, 1.3fr)' } : { cols: '1fr', rows: 'minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.1fr)' };
+      const d = port ? 'column' : 'row', tf = port ? '0 0 auto' : '0 0 21%';
+      cells = [cell({ title: S('t.wrong'), sub: S('td.wrong'), img: this.imgPace('wrong', port), dir: d, txtFlex: tf, bg: '#efe4d2', fg: '#8e3b2a' }), cell({ title: S('t.right'), sub: S('td.right'), img: this.imgPace('right', port), dir: d, txtFlex: tf }), cell({ title: S('t.top'), sub: S('td.top'), img: this.imgPace('top', port), dir: d, txtFlex: tf })];
+    } else if (sc === 'sasong') {
+      grid = port ? { cols: '1fr 1fr', rows: 'repeat(2, minmax(0, 1fr))' } : { cols: 'repeat(4, minmax(0, 1fr))', rows: '1fr' };
+      const P = F.people, W = F.winter;
+      cells = [['student', [P.student[0], W.student0]], ['student', [P.student[1], W.student1]], ['bybo', [P.bybo[0], W.bybo0]], ['bybo', [P.bybo[1], W.bybo1]]].map(([t, pair]) => cell({ title: S('sas.' + t), sub: S('sas.summer') + ' · ' + S('sas.winter'), hasDot: t === 'student', dot: F.RADAR.student, img: this.imgSeason(pair, port) }));
+    } else if (sc === 'avstand') {
+      grid = port ? { cols: '1fr', rows: 'repeat(3, minmax(0, 1fr))' } : { cols: 'repeat(3, minmax(0, 1fr))', rows: '1fr' };
+      cells = ['byn', 'kvarteret', 'krogen'].map((d) => cell({ title: S('a.' + d), sub: S('ad.' + d), img: this.imgDistance(d, port), dir: port ? 'row' : 'column', txtFlex: port ? '0 0 36%' : '0 0 auto' }));
+    } else if (sc === 'skala') {
+      grid = port ? { cols: '1fr', rows: 'minmax(0, 0.8fr) minmax(0, 1.4fr)' } : { cols: 'minmax(0, 1.55fr) minmax(0, 1fr)', rows: '1fr' };
+      cells = [cell({ title: S('ska.side'), sub: S('ska.sideSub'), img: this.imgScale('side', port), }), cell({ title: S('ska.top'), sub: S('ska.topSub'), img: this.imgScale('top', port) })];
+    } else if (sc === 'bygg') {
+      grid = port ? { cols: '1fr 1fr', rows: 'repeat(3, minmax(0, 1fr))' } : { cols: 'repeat(3, minmax(0, 1fr))', rows: 'repeat(2, minmax(0, 1fr))' };
+      cells = ['maltid', 'kyrkan', 'gast', 'campus', 'torget', 'loka'].map((b) => cell({ title: S('b.' + b), sub: S(b === 'loka' ? 'b.need404' : 'b.need'), bg: '#2e2823', fg: '#e2d3b6', fg2: '#b3a28c', img: this.imgBuilding() }));
+    }
+    v.cells = cells; v.grid = grid;
+    v.legend = { show: sc === 'avstand', label: S('avs.legend'), items: ['student', 'medel', 'hog'].map((t) => ({ col: F.RADAR[t], text: S('g.' + t) + ' · ' + S('r.' + t).replace(/^Radar: /, '') })) };
+    v.groups = [
+      { label: S('ui.screen'), opts: this.SCREENS.map((k) => opt(sc === k, S('scr.' + k), () => this.setState({ screen: k }))) },
+      { label: S('ui.format'), opts: ['desk', 'phone'].map((k) => opt(st.fmt === k, S('fmt.' + k), () => this.setState({ fmt: k }))) },
+      { label: S('ui.lang'), opts: [['sv', 'Svenska'], ['en', 'English']].map(([k, l]) => opt(st.lang === k, l, () => this.setState({ lang: k }))) }
+    ];
+    return v;
+  }
+}
+</script>
+</body>
+</html>

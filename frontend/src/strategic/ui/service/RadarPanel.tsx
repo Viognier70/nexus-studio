@@ -32,6 +32,9 @@ const GROUP_COLOR: Record<RadarDot['groupId'], string> = {
   student: '#1f5aa8',  // mörkblå, kontrast ~5:1 mot #f5ead5
   middle: '#8a4f0a',   // mörk ockra/brun, kontrast ~5:1
   high: '#5b2a7a',     // mörk lila, kontrast ~7:1
+  // ORDER 404 (Anders 2026-12-20, D19) — turist + bybo egna färger.
+  tourist: '#1f7a63',  // djup teal (kepsen/solhatten), kontrast ~4:1
+  resident: '#6b6560', // mellangrå (kassen), kontrast ~4:1
   other: '#4a3a2c'
 };
 
@@ -180,6 +183,8 @@ export function RadarPanel() {
           <span style={{ color: GROUP_COLOR.student }}>Student</span>
           <span style={{ color: GROUP_COLOR.middle }}>Medel</span>
           <span style={{ color: GROUP_COLOR.high }}>Hög</span>
+          <span style={{ color: GROUP_COLOR.tourist }}>Turist</span>
+          <span style={{ color: GROUP_COLOR.resident }}>Bybo</span>
         </div>
       )}
     </div>
