@@ -74,10 +74,10 @@
   display: flex;
   align-items: stretch;
   gap: calc(12 * var(--nx-u));
-  /* ORDER 263 — över panelkolumnerna (z 33) så att menyns rullgardin
-     (Spara och ladda, Om denna prototyp) går att klicka. Var 10: då
-     låg högerkolumnen över rullgardinen och fångade klicken. */
-  z-index: 45;
+  /* ORDER 403 Del 0 (Anders 2026-12-20): över prep-overlayn (z 10000) så
+     sidomenyn alltid går att nå, även under första kvällens prep. Var 45:
+     då fångade `.nx-prep-overlay` alla klick överst till höger. */
+  z-index: 10050;
 }
 /* ORDER 284 — dagsmärket och klockan i en rad uppe till vänster: klockan
    står alltid efter märket och kan inte täcka dagens namn (tredje

@@ -648,9 +648,17 @@ function StrategicShell() {
           }}
         />
       )}
-      {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck. */}
+      {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck.
+          ORDER 403 Del 0 (Anders 2026-12-20) — ger spelaren vägen ut till
+          Hyttebanken (D18) och Måltidens hus så prep-overlayn inte är en
+          inlåsning. Banken öppnas i D18-läget eftersom det är den officiella
+          Hyttebanken-upplevelsen från ORDER 401/402. */}
       {!houseOpen && !bankOpen && !buyOpen && d18Demo === null && (
-        <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
+        <FirstEveningPrepGate
+          onOpenBuy={openOnly(() => setBuyOpen(true))}
+          onOpenBank={() => setD18Demo('bank')}
+          onOpenHouse={openOnly(() => setHouseOpen(true))}
+        />
       )}
       {/* ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen (lagret och kön). */}
       <TensionRow />

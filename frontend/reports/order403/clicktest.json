@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": "dator-1280x720",
+    "clicks": {
+      "sidomeny": true,
+      "satsningar": true,
+      "hyttebanken": true,
+      "maltidensHus": true,
+      "bokslut-via-verk": true
+    },
+    "topRightTopmost": {
+      "tag": "DIV",
+      "cls": "nx-prep-stage",
+      "testId": "prep-overlay"
+    }
+  },
+  {
+    "viewport": "telefon-390x844",
+    "clicks": {
+      "sidomeny": true,
+      "satsningar": true,
+      "hyttebanken": true,
+      "maltidensHus": true,
+      "bokslut-via-verk": true
+    },
+    "topRightTopmost": {
+      "tag": "BUTTON",
+      "cls": "nx-prep-tab",
+      "testId": "prep-tab-lager"
+    }
+  }
+]

@@ -1,0 +1,1527 @@
+[
+  {
+    "viewport": "dator-1280x720",
+    "probes": [
+      {
+        "label": "topRightMenu",
+        "x": 1240,
+        "y": 40,
+        "top": {
+          "tag": "BUTTON",
+          "cls": "nx-prep-tab",
+          "dataTestId": "prep-tab-plats",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-tab",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-tab-plats",
+            "rect": {
+              "x": 1053,
+              "y": 23,
+              "w": 203,
+              "h": 35
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-tabs",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 221,
+              "y": 19,
+              "w": 1040,
+              "h": 44
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-topbar",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 19,
+              "w": 1243,
+              "h": 44
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "simInfoLeft",
+        "x": 80,
+        "y": 120,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-sum-v",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-sum-v",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 34,
+              "y": 109,
+              "w": 228,
+              "h": 28
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum-row",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 34,
+              "y": 93,
+              "w": 228,
+              "h": 52
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 79,
+              "w": 259,
+              "h": 311
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 79,
+              "w": 259,
+              "h": 622
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "midCenter",
+        "x": 640,
+        "y": 360,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-stock-n",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-stock-n",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 603,
+              "y": 357,
+              "w": 72,
+              "h": 24
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stock-row",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 315,
+              "y": 348,
+              "w": 929,
+              "h": 42
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-right",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 298,
+              "y": 79,
+              "w": 963,
+              "h": 622
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomLeft",
+        "x": 80,
+        "y": 680,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-open-sub",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-open-sub",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 33,
+              "y": 676,
+              "w": 99,
+              "h": 13
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-open",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-open",
+            "rect": {
+              "x": 19,
+              "y": 632,
+              "w": 259,
+              "h": 69
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 79,
+              "w": 259,
+              "h": 622
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomCenter",
+        "x": 640,
+        "y": 680,
+        "top": {
+          "tag": "DIV",
+          "cls": "nx-paper nx-shortdate-offer",
+          "dataTestId": "shortdate-offer",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "DIV",
+            "cls": "nx-paper nx-shortdate-offer",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "shortdate-offer",
+            "rect": {
+              "x": 315,
+              "y": 543,
+              "w": 520,
+              "h": 485
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 315,
+              "y": 543,
+              "w": 929,
+              "h": 485
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-right",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 298,
+              "y": 79,
+              "w": 963,
+              "h": 622
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomRight",
+        "x": 1200,
+        "y": 680,
+        "top": {
+          "tag": "DIV",
+          "cls": "",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "DIV",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 315,
+              "y": 543,
+              "w": 929,
+              "h": 485
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-right",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 298,
+              "y": 79,
+              "w": 963,
+              "h": 622
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      },
+      {
+        "label": "topLeft",
+        "x": 80,
+        "y": 40,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-title",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-title",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 24,
+              "w": 192,
+              "h": 32
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-topbar",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 19,
+              "y": 19,
+              "w": 1243,
+              "h": 44
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720
+            }
+          }
+        ]
+      }
+    ],
+    "fixedHighZ": [
+      {
+        "tag": "DIV",
+        "cls": "nx nx-prep-overlay",
+        "dataTestId": "prep-overlay",
+        "z": 10000,
+        "pe": "auto",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        }
+      }
+    ]
+  },
+  {
+    "viewport": "telefon-390x844",
+    "probes": [
+      {
+        "label": "topRightMenu",
+        "x": 350,
+        "y": 40,
+        "top": {
+          "tag": "BUTTON",
+          "cls": "nx-prep-tab",
+          "dataTestId": "prep-tab-lager",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-tab",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-tab-lager",
+            "rect": {
+              "x": 265,
+              "y": 28,
+              "w": 87,
+              "h": 41
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-tabs",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 259,
+              "y": 22,
+              "w": 546,
+              "h": 52
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-topbar",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 22,
+              "w": 346,
+              "h": 52
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "simInfoLeft",
+        "x": 80,
+        "y": 120,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-sum-k",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-sum-k",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 40,
+              "y": 110,
+              "w": 267,
+              "h": 17
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum-row",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 40,
+              "y": 110,
+              "w": 267,
+              "h": 61
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 365
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 729
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "midCenter",
+        "x": 195,
+        "y": 422,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-sum-v",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-sum-v",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 40,
+              "y": 408,
+              "w": 267,
+              "h": 33
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum-row",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-forecast",
+            "rect": {
+              "x": 40,
+              "y": 390,
+              "w": 267,
+              "h": 51
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-sum",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 365
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 729
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomLeft",
+        "x": 80,
+        "y": 804,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-open-sub",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-open-sub",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 39,
+              "y": 792,
+              "w": 117,
+              "h": 15
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-open",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-open",
+            "rect": {
+              "x": 22,
+              "y": 742,
+              "w": 304,
+              "h": 80
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 729
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomCenter",
+        "x": 195,
+        "y": 804,
+        "top": {
+          "tag": "BUTTON",
+          "cls": "nx-prep-open",
+          "dataTestId": "prep-open",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-open",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-open",
+            "rect": {
+              "x": 22,
+              "y": 742,
+              "w": 304,
+              "h": 80
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 729
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "bottomRight",
+        "x": 310,
+        "y": 804,
+        "top": {
+          "tag": "BUTTON",
+          "cls": "nx-prep-open",
+          "dataTestId": "prep-open",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "BUTTON",
+            "cls": "nx-prep-open",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "dataTestId": "prep-open",
+            "rect": {
+              "x": 22,
+              "y": 742,
+              "w": 304,
+              "h": 80
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-left",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 93,
+              "w": 304,
+              "h": 729
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      },
+      {
+        "label": "topLeft",
+        "x": 80,
+        "y": 40,
+        "top": {
+          "tag": "SPAN",
+          "cls": "nx-prep-title",
+          "z": "auto",
+          "pos": "static",
+          "pe": "auto"
+        },
+        "chain": [
+          {
+            "tag": "SPAN",
+            "cls": "nx-prep-title",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 29,
+              "w": 225,
+              "h": 38
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-topbar",
+            "z": "auto",
+            "pos": "absolute",
+            "pe": "auto",
+            "rect": {
+              "x": 22,
+              "y": 22,
+              "w": 346,
+              "h": 52
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx-prep-stage",
+            "z": "auto",
+            "pos": "relative",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "nx nx-prep-overlay",
+            "z": "10000",
+            "pos": "fixed",
+            "pe": "auto",
+            "dataTestId": "prep-overlay",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "cls": "gb-root",
+            "z": "auto",
+            "pos": "fixed",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "z": "auto",
+            "pos": "static",
+            "pe": "auto",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            }
+          }
+        ]
+      }
+    ],
+    "fixedHighZ": [
+      {
+        "tag": "DIV",
+        "cls": "nx nx-prep-overlay",
+        "dataTestId": "prep-overlay",
+        "z": 10000,
+        "pe": "auto",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        }
+      }
+    ]
+  }
+]

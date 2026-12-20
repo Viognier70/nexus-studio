@@ -33,7 +33,11 @@
   position: absolute;
   left: 2.6cqh;
   top: 2.6cqh;
-  right: 2.6cqh;
+  /* ORDER 403 Del 0 (Anders 2026-12-20): reservera plats för .gb-topright
+     (CashCounter + SpeedToggle + ⋯) som nu ligger ovanför prep-overlayn
+     (z 10050). Utan margin hamnade `.nx-prep-nav-btn` under menu-button
+     och klickarna fångades av sidomenyn i stället. */
+  right: max(2.6cqh, 260px);
   display: flex;
   align-items: center;
   gap: 1.4cqh;
@@ -85,6 +89,28 @@
   width: 2.2cqh;
   height: 2.2cqh;
   flex-shrink: 0;
+}
+
+/* ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur prep-overlayn. */
+.nx-prep-nav {
+  display: flex;
+  gap: 0.6cqh;
+  flex-shrink: 0;
+}
+.nx-prep-nav-btn {
+  background: transparent;
+  color: #f5ead5;
+  border: 0.2cqh solid rgba(215, 162, 76, .6);
+  border-radius: 999px;
+  padding: 0.6cqh 1.4cqh;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: max(11px, 1.4cqh);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nx-prep-nav-btn:hover {
+  background: rgba(239, 199, 94, .15);
 }
 
 /* Vänster spalt */

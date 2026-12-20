@@ -158,7 +158,9 @@
  * 1280×720+ och vågrätt nederst vid smalare skärmar. Aktiv knapp lyser i guld.
  * Döljs under service (nx-stake) och i intro. */
 .nx-menu-rail {
-  position: fixed; z-index: 48; display: flex; gap: calc(6 * var(--nx-u));
+  /* ORDER 403 Del 0 (Anders 2026-12-20): menyraden ska nås även under prep-
+     overlayn (z 10000). Var 48 → `.nx-prep-overlay` fångade knapparna. */
+  position: fixed; z-index: 10050; display: flex; gap: calc(6 * var(--nx-u));
   background: rgba(20, 13, 9, 0.85); border: 1px solid rgba(201, 162, 74, 0.35);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   padding: calc(8 * var(--nx-u));

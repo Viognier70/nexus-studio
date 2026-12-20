@@ -12,9 +12,12 @@ import { useOpenGuard } from '../ui/OpenGuard';
 
 interface Props {
   onOpenBuy?: () => void;
+  // ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur prep-overlayn.
+  onOpenBank?: () => void;
+  onOpenHouse?: () => void;
 }
 
-export function FirstEveningPrepGate({ onOpenBuy }: Props) {
+export function FirstEveningPrepGate({ onOpenBuy, onOpenBank, onOpenHouse }: Props) {
   const sim = useSimState();
   const { hasName } = useBusiness();
   const guard = useOpenGuard(onOpenBuy ?? null);
@@ -25,7 +28,11 @@ export function FirstEveningPrepGate({ onOpenBuy }: Props) {
   if (!open) return null;
   return (
     <>
-      <ForberedKvallen onOpen={() => guard.request()} />
+      <ForberedKvallen
+        onOpen={() => guard.request()}
+        onOpenBank={onOpenBank}
+        onOpenHouse={onOpenHouse}
+      />
       {guard.dialog}
     </>
   );

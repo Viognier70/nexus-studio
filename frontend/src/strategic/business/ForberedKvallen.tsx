@@ -29,9 +29,14 @@ interface Props {
   initialTab?: TabKey;
   onOpen?: () => void;
   onClose?: () => void;
+  // ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur första-kvällens prep-
+  // overlay: spelaren måste kunna besöka Hyttebanken och Måltidens hus innan
+  // kvällen öppnas, inte vara inlåst i prep-vyn.
+  onOpenBank?: () => void;
+  onOpenHouse?: () => void;
 }
 
-export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props) {
+export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose, onOpenBank, onOpenHouse }: Props) {
   const lang = useLanguage();
   const sim = useSimState();
   const d14b = strings.d14b;
@@ -176,6 +181,33 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose }: Props
               </button>
             ))}
           </div>
+          {/* ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur prep-overlayn
+              till Hyttebanken och Måltidens hus. Utan dem är prep-overlayn en
+              återvändsgränd under första kvällen. */}
+          {(onOpenBank || onOpenHouse) && (
+            <div className="nx-prep-nav">
+              {onOpenHouse && (
+                <button
+                  type="button"
+                  className="nx-prep-nav-btn"
+                  onClick={onOpenHouse}
+                  data-testid="prep-nav-house"
+                >
+                  {sv ? 'Till Måltidens hus' : "To the House of the Meal"}
+                </button>
+              )}
+              {onOpenBank && (
+                <button
+                  type="button"
+                  className="nx-prep-nav-btn"
+                  onClick={onOpenBank}
+                  data-testid="prep-nav-bank"
+                >
+                  {sv ? 'Till Hyttebanken' : 'To Hyttebanken'}
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Vänster spalt: summa + Öppna för kvällen */}
