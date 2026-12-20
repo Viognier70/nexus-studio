@@ -1,0 +1,52 @@
+{
+  "bodyKeys": [
+    "pizzeria-grytan:student:17#0",
+    "pizzeria-grytan:student:17#1",
+    "torgkrogen:high:14#0",
+    "torgkrogen:high:14#1",
+    "torgkrogen:high:14#2",
+    "pizzeria-grytan:student:20#0",
+    "pizzeria-grytan:student:20#1",
+    "pizzeria-grytan:student:20#2"
+  ],
+  "radarDots": [
+    "torgkrogen:high:14",
+    "player:middle:1",
+    "hotellets-matsal:high:27"
+  ],
+  "simWalkers": [
+    {
+      "key": "torgkrogen:middle:10",
+      "type": "middle",
+      "pace": 6.722656249999999,
+      "n": 4
+    },
+    {
+      "key": "pizzeria-grytan:student:21",
+      "type": "student",
+      "pace": 6.990234374999999,
+      "n": 1
+    },
+    {
+      "key": "hotellets-matsal:high:27",
+      "type": "high",
+      "pace": 6.775390624999999,
+      "n": 1
+    },
+    {
+      "key": "player:middle:1",
+      "type": "middle",
+      "pace": 6.165039062499999,
+      "n": 3
+    },
+    {
+      "key": "player:high:4",
+      "type": "high",
+      "pace": 6.706054687499999,
+      "n": 3
+    }
+  ],
+  "simWalkerCount": 5,
+  "bodyKeyCount": 13,
+  "radarCount": 3
+}

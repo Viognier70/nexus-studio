@@ -69,7 +69,12 @@ type WalkerKind = PoolType | 'social' | 'billionaire' | 'tourist';
 // går att följa på gatans nivå, och sällskapen ger sig av tidigare.
 const WALK_M_PER_GAME_MIN = 12;
 const DRIVE_M_PER_GAME_MIN = 700;
-const TYPE_PACE: Record<WalkerKind, number> = { student: 1.2, middle: 1, high: 0.9, social: 0.95, billionaire: 0.55, tourist: 0.85 };
+// ORDER 404 Del 2 (Anders 2026-12-20, D19) — fart per typ synkad med
+// `src/sim/villageWalkers.ts` som i sin tur läser D19 PACE_RANGE. social och
+// billionaire saknar D19-motsvarighet och behåller gamla multiplikatorerna.
+// Varje walker får sedan sin egen fart via `PACE_SPREAD`-slumpen, matchande
+// D19:s intra-typ-variation (±10 %).
+const TYPE_PACE: Record<WalkerKind, number> = { student: 1.4, middle: 1.3, high: 1.3, social: 0.95, billionaire: 0.55, tourist: 0.95 };
 // Kvällens fönster för ankomsterna, i spelminuter (19.05–22.30).
 // ORDER 296 — fönstret står i balance.ts (VILLAGE), som bandet i HUD:en läser.
 const ARRIVE_FROM = VILLAGE.arriveFromMinute;
@@ -180,6 +185,10 @@ interface Walker {
   pauseFrom?: number | null;
   greeted?: boolean;
   greetSecond?: boolean;
+  // ORDER 404 Del 2 (Anders 2026-12-20, D19) — en fas per medlem så inga två
+  // sätter ner foten samtidigt (D19 Takten 2: "sällskap går i samma fart men
+  // inte i samma steg"). Slumpas när walkern skapas via keySlug(key:k).
+  memberPhases?: number[];
 }
 
 interface Car {
@@ -837,8 +846,18 @@ export function VillageLife() {
     const variant = hashKey(seed, `${p.key}|look`) < 0.5 ? 0 : 1;
     // ORDER 325 §3 — gångsättet ur nyckeln, kvällens förlopp och regnet; farten följer gångsättet.
     const gaitKind = streetGaitFor(p.key, p.type, p.n, seed, eveningProgress(simRef.current), truckRaining(simRef.current));
+    // ORDER 404 Del 2 (Anders 2026-12-20, D19) — en fas per medlem i sällskapet.
+    // Deterministisk hash av `${key}:${k}` så inga två sätter ner foten samtidigt
+    // men ordningen inte varierar per bild. Fallback till k * 0.27 om n = 1.
+    function hash01(s: string): number {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
+      return (h % 1024) / 1024;
+    }
+    const memberPhases: number[] = [];
+    for (let k = 0; k < p.n; k++) memberPhases.push(hash01(`${p.key}|m${k}`));
     L.walkers.push({
-      group, variant, gaitKind,
+      group, variant, gaitKind, memberPhases,
       key: p.key, type: p.type, n: p.n, venueId: p.venueId, route, length, s: startOffset,
       pace: TYPE_PACE[p.type] * (1 - PACE_SPREAD + 2 * PACE_SPREAD * r()), eatUntil: null, standAt: null,
       side: r() < 0.5 ? -1 : 1, offsets: sidewalkOffsets(route), pauses, pauseUntil: null, pauseKind: null, look: null, gatherUntil: null, wordAway, dueAt: p.at,
@@ -947,7 +966,11 @@ export function VillageLife() {
         if (w.pauseKind === 'talk' && w.n > 1) face = Math.atan2(p.x - x, p.z - z);
         else if (w.pauseKind === 'menu' || w.pauseKind === 'point') face = w.look ?? Math.atan2(Math.cos(h) * side, -Math.sin(h) * side);
         else if (w.pauseKind === 'greet' && k === 0) face = w.look ?? h;
-        const phase = (w.gait ?? 0) + k * 0.27;
+        // ORDER 404 Del 2 (Anders 2026-12-20, D19) — individuell stegfas per
+        // medlem (hash på walker-nyckel+k); gait advancerar med samma fart
+        // men faserna är olika så sällskapet går i egen takt, inte i steg.
+        const phaseOffset = w.memberPhases?.[k] ?? k * 0.27;
+        const phase = (w.gait ?? 0) + phaseOffset;
         const moving = w.gaitMoving ?? 0;
         const fs = scale * (w.type === 'billionaire' ? 1.1 : 1);
         const lift = gaitBob(phase, moving) * fs;
@@ -1031,6 +1054,18 @@ export function VillageLife() {
     if (typeof document !== 'undefined' && rigsOn) document.body.dataset.streetGaits = JSON.stringify(streetRigs.lastCounts);
     // ORDER 323 §6 — de gående på gatan, för bilarna vid övergångsställena.
     publishStreetWalkers('life', presence, showFigures ? fi : 0);
+    // ORDER 404 Del 2 (Anders 2026-12-20, D19) — publicera walker-nycklar
+    // på document.body så radarn och byn kan jämföras mot samma identitet.
+    // Format: `{venueId}:{type}:{index}#{k}` per medlem. Används av testerna.
+    if (typeof document !== 'undefined') {
+      const keys: string[] = [];
+      for (const w of L.walkers) {
+        if (w.standAt || w.gatherUntil != null) continue;
+        for (let k = 0; k < w.n; k++) keys.push(w.n > 1 ? `${w.key}#${k}` : w.key);
+      }
+      document.body.dataset.villageWalkerKeys = JSON.stringify(keys);
+      document.body.dataset.villageWalkerCount = String(keys.length);
+    }
     for (const mesh of [figures, legsL, legsR, heads]) {
       mesh.count = fi;
       mesh.instanceMatrix.needsUpdate = true;

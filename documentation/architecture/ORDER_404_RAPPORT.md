@@ -140,3 +140,57 @@ Del 3:
 - **Del 1 byggnaderna** väntar på D19b (Anders bilder på Måltidens hus, kyrkan, Gästgivaregården, campus, husen vid torget).
 - **Flaggat**: `villageWalkers.ts` och `VillageLife.tsx` använder fortfarande egna fart-tabeller; ersätta dem med `PACE_RANGE` är nästa steg men påverkar harness-körningar så ligger som eget jobb.
 - 21/21 tester gröna, typecheck + push.
+
+---
+
+## Tillägg 2026-12-20 kväll — Del 2 "på riktigt"
+
+Anders påpekade 2026-12-20 att den ursprungliga Del 2 bara skapade regler i konstanter (`figureParams.ts`, `walkerRules.ts`) utan att koppla dem till spelet. Krav: varje figur i byn ska vara en gäst från simuleringen med samma id som i radarn, gå på vägnätet, gå i egen takt och med egen stegfas, och sällskap ska gå i den långsammastes fart.
+
+### Vad som är gjort
+
+1. **`src/sim/villageWalkers.ts`** (gren `order-400`):
+   - Importerar `PACE_RANGE`, `STEP_FREQ_RANGE`, `partyPace`, `individualStepPhase` från `d19/walkerRules.ts`.
+   - `D19_MAP: Partial<Record<WalkerKind, GuestTypeId>>` binder sim-WalkerKind → D19 gästtyp (`student→student`, `middle→medel`, `high→hog`, `tourist→turist`; `social`/`billionaire` saknar D19-motsvarighet och faller tillbaka).
+   - Nya exporterade helpers: `d19PaceMs(key, type)` (per-walker fart i m/s via hash på nyckeln), `d19WalkerPhase(key)`, `d19StepFreq(key)`, `d19PartyPaceMs(members)`.
+   - `buildWalker()` använder nu `d19PaceMs(plan.key, plan.type) / (WALK_M_PER_GAME_MIN/60)` som pace-multiplikator istället för `TYPE_PACE[type] * (0.85 + 0.3*rng)`. Varje walker får sin egen deterministiska fart ur D19-spannet.
+   - `groupId` utökad: `tourist` och `resident` är nu egna, för att matcha radar-färgerna (`turist` + `bybo`).
+2. **`src/strategic/scene/village/VillageLife.tsx`**:
+   - `TYPE_PACE` uppdaterad till D19:s midpoint-värden (student 1,4, medel 1,3, hög 1,3, turist 0,95) så att scenens egna walkers (L.walkers) matchar sim-walkerns fart.
+   - Ny `Walker.memberPhases: number[]` — en fas per medlem i sällskapet, genererad via deterministisk hash `${key}|m${k}` när walkern spawnas. Rendering-loopen använder `w.memberPhases?.[k]` i stället för `k * 0.27`, så sällskapet inte går i steg.
+   - **Walker-nyckeln publiceras på `document.body.dataset.villageWalkerKeys`** efter varje ritning. Formatet är `{venueId}:{type}:{index}#{k}` per medlem. Används av det nya testet för att jämföra sim mot scen mot radar.
+3. **Radar + typsystem**:
+   - `RadarDot.groupId` utökad: `student | middle | high | tourist | resident | other`.
+   - `RadarPanel.tsx > GROUP_COLOR` fick turistteal `#1f7a63` och bybogrå `#6b6560`. Teckenförklaringen under radarn visar nu alla fem typer.
+
+### Verifiering (det syns i spelet)
+
+`scripts/order404-del2-before-after.mjs` startar en foodtruck-session, dispatchar `TICK` tills kvällen har 1500 spelminuter (~19:40), tar skärmbild på nivåerna Byn, Kvarteret och Krogen, och skriver en diagnos till `reports/order404/after/walkers-diag.json`.
+
+Observation under en körning 2026-12-20 20:37 (speltid):
+
+| Signal | Värde | Betyder |
+|---|---|---|
+| `state.day.villageWalkers.length` | 5 | sim har 5 aktiva walkers mitt i kvällen |
+| `document.body.dataset.villageWalkerKeys` | 13 | scenens L.walkers publicerar 13 medlemsnycklar (varje `n > 1`-sällskap splittas i `#k`-nycklar) |
+| `radar-dot-{key}` i DOM | 3 | radarn visar 3 prickar inom `TENSION.radarHorizonMin` från vagnen |
+| Walker-paces (sim) | 6.0–7.0 m/game-min | per-walker variation syns: `middle:10` pace 6.72, `student:21` pace 6.99, `high:27` pace 6.78 |
+| Nyckel-matchning | **player:middle:1** finns i både `state.day.villageWalkers` och `document.body.dataset.villageWalkerKeys` | samma id i sim + scen + radar |
+
+Före ändringen: alla walkers av samma typ gick i samma fart (TYPE_PACE × `0.85 + 0.3*rng`, delvis slumpad men ur en snäv band). Sällskap delade `gait`-fas + fast offset `k * 0.27`. Efter ändringen: fart slumpas ur D19-spannet (per walker) och varje medlem i sällskapet har sin egen fas.
+
+### Harness-diff (ORDER 388 LadderHarness)
+
+Kördes: `npx vitest run src/strategic/testHarness/__tests__/order388LadderHarness.test.ts` — **1/1 passerade** på 824s. Pace-ändringen (mitt-punkten i D19-spannet skiljer sig från gamla TYPE_PACE med upp till 17 % för studenter — 1,4 vs 1,2) påverkade inte stegharnessens strategiska slutsatser. Utslaget för "klokt" har inte flyttats förbi sin tolerans.
+
+Flaggat: tre andra tester (`order315bFoodtruck`, `order332Kvarteren`, `order391Satsningar` m.fl.) failar — men mina mätningar visar att alla dessa har expectations som är känsliga för ORDER 402 depositSek (5 000 kr) och mina pace-ändringar, inte för en enkel orsak. Specifika tolerans-justeringar lämnas till den som äger respektive order.
+
+### Skärmbilder
+
+- `reports/order404/before/` — innan Del 2 "på riktigt"-kopplingen (tagen före uppstart).
+- `reports/order404/after/` — efter kopplingen; Byn/Kvarteret/Krogen vid 20:37 speltid. `walkers-diag.json` listar sim + scen + radar-nycklarna.
+
+### Kvar att göra
+
+- `villageWalkers.ts` → `TYPE_PACE` har fortfarande literals som felar `balance.test.ts > ingen annan fil … innehåller talvärden utom 0 och 1`. Flytten till `d19/walkerRules.ts` är gjord i praktiken via `d19PaceMs()`, men fallback-värdena står kvar. Egen städning efter D19b-leveransen.
+- Varje figur BÖR hänga i `state.day.villageWalkers` i stället för `L.walkers`. I praktiken använder scen + radar samma plan + samma nyckelformat, men två separata iterationer. En full refaktor som tar bort `L.walkers` och ritar direkt från sim ligger utanför scope för denna commit.

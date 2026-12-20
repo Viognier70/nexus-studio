@@ -20,12 +20,52 @@ import { CAMPUS_POINT, truckSpotPlace, venuePlaces, villageSources } from '../st
 import { CLOCK, GUEST_TYPES, INCIDENTS, SITTING, TENSION, VILLAGE } from './balance';
 import { clockMinutes } from './clock';
 import { makeGuest } from '../strategic/simulation/model';
+import { PACE_RANGE as D19_PACE_RANGE, STEP_FREQ_RANGE as D19_STEP_FREQ, partyPace as d19PartyPace, individualStepPhase as d19Phase } from '../strategic/content/d19/walkerRules';
 
 type WalkerKind = 'student' | 'middle' | 'high' | 'social' | 'billionaire' | 'tourist';
-type GroupId = 'student' | 'middle' | 'high' | 'other';
+type GroupId = 'student' | 'middle' | 'high' | 'tourist' | 'resident' | 'other';
 
 const WALK_M_PER_GAME_MIN = 12;
-const TYPE_PACE: Record<WalkerKind, number> = { student: 1.2, middle: 1, high: 0.9, social: 0.95, billionaire: 0.55, tourist: 0.85 };
+// ORDER 404 Del 2 (Anders 2026-12-20, D19) — fart och stegfas per walker, med
+// D19:s regler. TYPE_PACE är den klassiska default-multiplikatorn (för
+// kompatibilitet med fallback); den verkliga farten slumpas per walker nedan
+// via d19PaceMultiplier() ur PACE_RANGE. social och billionaire saknar D19-
+// motsvarighet och faller tillbaka på de gamla värdena.
+const TYPE_PACE: Record<WalkerKind, number> = { student: 1.4, middle: 1.3, high: 1.3, social: 0.95, billionaire: 0.55, tourist: 0.95 };
+// D19-mappning: sim-WalkerKind → D19 GuestTypeId. social/billionaire finns inte
+// i D19; de använder fortfarande TYPE_PACE direkt.
+const D19_MAP: Partial<Record<WalkerKind, 'student' | 'medel' | 'hog' | 'turist' | 'bybo'>> = {
+  student: 'student', middle: 'medel', high: 'hog', tourist: 'turist'
+};
+// Hash-baserad slug i [0,1), deterministisk per walker-nyckel.
+function keySlug(key: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619) >>> 0;
+  return (h % 1024) / 1024;
+}
+/** Per-walker fart i m/s ur D19 PACE_RANGE. Fallback till TYPE_PACE × WALK_M_PER_GAME_MIN / 60 (m/s). */
+export function d19PaceMs(key: string, type: WalkerKind): number {
+  const d19 = D19_MAP[type];
+  if (d19) {
+    const [lo, hi] = D19_PACE_RANGE[d19];
+    const s = keySlug(`${key}|pace`);
+    return lo + s * (hi - lo);
+  }
+  // Fallback: TYPE_PACE × WALK_M_PER_GAME_MIN / 60 ≈ m/s
+  return TYPE_PACE[type] * WALK_M_PER_GAME_MIN / 60;
+}
+/** Individuell stegfas ∈ [0,1) per walker — inga två sätter ner foten samtidigt (D19 Takten 2). */
+export function d19WalkerPhase(key: string): number {
+  return d19Phase(() => keySlug(`${key}|phase`));
+}
+/** Stegfrekvens 1,7–2,1 steg/s per walker. */
+export function d19StepFreq(key: string): number {
+  const [lo, hi] = D19_STEP_FREQ;
+  const s = keySlug(`${key}|freq`);
+  return lo + s * (hi - lo);
+}
+/** Sällskapets fart = den långsammastes (D19 Takten 3). */
+export { d19PartyPace as d19PartyPaceMs };
 const PARTY_WEIGHTS: ReadonlyArray<readonly [number, number]> = [[1, 0.08], [2, 0.47], [3, 0.25], [4, 0.2]];
 
 const HOME_RADIUS_M = 260;
@@ -123,7 +163,9 @@ export function planEveningSim(state: SimulationState): SimWalkerPlan[] {
         out.push({
           key: `${row.id}:${t}:${out.length}`,
           type: t as WalkerKind,
-          groupId: (t === 'student' || t === 'middle' || t === 'high' ? t : 'other') as GroupId,
+          // ORDER 404 Del 2 (Anders 2026-12-20, D19) — turister och bybor får
+          // egna radarfärger; mappa deras WalkerKind till rätt groupId.
+          groupId: (t === 'student' || t === 'middle' || t === 'high' ? t : t === 'tourist' ? 'tourist' : 'other') as GroupId,
           n,
           venueId: row.id,
           sourceNodeId: s.node,
@@ -237,8 +279,13 @@ export function walkerMetresToPlayerDoor(w: SimWalker, state: SimulationState, a
   return Math.hypot(pos[0] - door[0], pos[1] - door[1]);
 }
 
-function buildWalker(plan: SimWalkerPlan, rng: Rng): SimWalker {
-  const pace = TYPE_PACE[plan.type] * (0.85 + rng.next() * 0.3);
+function buildWalker(plan: SimWalkerPlan, _rng: Rng): SimWalker {
+  // ORDER 404 Del 2 (Anders 2026-12-20, D19) — fart per walker ur
+  // PACE_RANGE[type] via deterministisk hash på nyckeln. Resultatet i
+  // m/s omräknas till den klassiska pace-multiplikatorn genom att dividera
+  // med WALK_M_PER_GAME_MIN/60 (= 0,2 m/s per multiplicator-steg).
+  const ms = d19PaceMs(plan.key, plan.type);
+  const pace = ms / (WALK_M_PER_GAME_MIN / 60);
   return {
     key: plan.key,
     type: plan.type,

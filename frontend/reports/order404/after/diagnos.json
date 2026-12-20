@@ -1,0 +1,16 @@
+{
+  "phase": "after",
+  "byn": {
+    "walkerCount": 0,
+    "walkerUniqueCount": 0,
+    "radarDotCount": 0,
+    "radarKeysSample": [],
+    "walkerKeysSample": [],
+    "matchedCount": 0,
+    "allRadarMatch": false
+  },
+  "krogen": {
+    "walkers": 0,
+    "radarDots": 0
+  }
+}

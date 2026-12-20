@@ -1,0 +1,14 @@
+{
+  "phase": "before",
+  "byn": {
+    "walkerCount": 0,
+    "radarDotCount": 0,
+    "walkerKeysUnique": [],
+    "radarKeysUnique": [],
+    "bothMatch": false
+  },
+  "krogen": {
+    "walkers": 0,
+    "radarDots": 0
+  }
+}
