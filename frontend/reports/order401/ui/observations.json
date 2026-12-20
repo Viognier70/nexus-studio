@@ -61,6 +61,12 @@
   },
   {
     "format": "1280x720",
+    "key": "bank-bild07-with-medals",
+    "file": "reports/order401/ui/1280x720-bank-bild07-with-medals.png",
+    "errors": []
+  },
+  {
+    "format": "1280x720",
     "key": "paviljongerna-bild14",
     "file": "reports/order401/ui/1280x720-paviljongerna-bild14.png",
     "errors": []
@@ -123,6 +129,12 @@
     "format": "1024x600",
     "key": "bank-bild10-sell",
     "file": "reports/order401/ui/1024x600-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "1024x600",
+    "key": "bank-bild07-with-medals",
+    "file": "reports/order401/ui/1024x600-bank-bild07-with-medals.png",
     "errors": []
   },
   {
@@ -193,6 +205,12 @@
   },
   {
     "format": "1180x820",
+    "key": "bank-bild07-with-medals",
+    "file": "reports/order401/ui/1180x820-bank-bild07-with-medals.png",
+    "errors": []
+  },
+  {
+    "format": "1180x820",
     "key": "paviljongerna-bild14",
     "file": "reports/order401/ui/1180x820-paviljongerna-bild14.png",
     "errors": []
@@ -255,6 +273,12 @@
     "format": "390x844",
     "key": "bank-bild10-sell",
     "file": "reports/order401/ui/390x844-bank-bild10-sell.png",
+    "errors": []
+  },
+  {
+    "format": "390x844",
+    "key": "bank-bild07-with-medals",
+    "file": "reports/order401/ui/390x844-bank-bild07-with-medals.png",
     "errors": []
   },
   {

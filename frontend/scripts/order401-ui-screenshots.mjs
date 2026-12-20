@@ -72,6 +72,29 @@ for (const fmt of FORMATS) {
     });
   }
 
+  // D18 bild 07 med seedade medaljer — matchar D18:s mixed-state kontrollbild.
+  await capture(fmt, 'bank-bild07-with-medals', async (page) => {
+    await page.evaluate(() => {
+      const w = window;
+      if (w.__nxSetSim && w.__nxSimState) {
+        const s = w.__nxSimState;
+        w.__nxSetSim({
+          ...s,
+          medals: {
+            ...(s.medals ?? {}),
+            maltidbiblioteket: 'brons',
+            metodkoket: 'silver',
+            kalastorget: 'guld'
+          }
+        });
+      }
+      if (w.__nxShowD18) w.__nxShowD18('bank');
+    });
+    await delay(700);
+    await page.evaluate(() => { const b = document.querySelector('[data-testid="d18-bank-tab-board"]'); if (b) b.click(); });
+    await delay(400);
+  });
+
   // D18 bild 11-13: hjulet (via samma pattern som tidigare)
   // Hoppas över här; redan taget i reports/order401/.
 

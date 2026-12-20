@@ -4,6 +4,8 @@
 
 import { useState } from 'react';
 import { strings } from '../../content/strings';
+import { TABLE, pickLang } from '../../content/nexusStrings';
+import { useLanguage } from '../../content/language';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import { foodtruckLoanSek, foodtruckLoanTopUpSek, countMedals } from '../../sim/ladder';
 import { FOODTRUCK, FOODTRUCK_LOAN } from '../../sim/balance';
@@ -22,10 +24,18 @@ const PORTRAIT_SLUG: Record<ExaminatorId, 'ex1' | 'ex2' | 'ex3' | 'ex4' | 'ex5'>
 };
 const PAV_BY_EXAMINATOR: Record<ExaminatorId, string> = {
   ljungvret: 'maltidbiblioteket',
-  hyttnas: 'maltidbiblioteket', // D18: Hyttnäs sitter i Gastronomiska teatern — använder maltidbiblioteket tills medaljkanalen finns
+  hyttnas: 'gastronomiskateatern', // D18 bild 07: Hyttnäs sitter i Gastronomiska teatern.
   grytberg: 'metodkoket',
   sjovinge: 'stensota',
   torvalla: 'kalastorget'
+};
+// D18 bild 07 — platsnamnet som visas i kortet (egennamn, lika sv/en).
+const PLACE_NAME: Record<ExaminatorId, string> = {
+  ljungvret: 'Måltidsbiblioteket',
+  hyttnas: 'Gastronomiska teatern',
+  grytberg: 'Metodköket',
+  sjovinge: 'Stensöta',
+  torvalla: 'Kalastorget'
 };
 const FORM_BY_EXAMINATOR: Record<ExaminatorId, 'veta' | 'gora' | 'bedoma'> = {
   ljungvret: 'veta', hyttnas: 'veta', grytberg: 'gora', sjovinge: 'gora', torvalla: 'bedoma'
@@ -38,7 +48,9 @@ function formatKr(n: number): string {
 export function D18Hyttebanken({ onClose }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
+  const lang = useLanguage();
   const b = strings.d18.bank;
+  const t3 = pickLang(TABLE, lang).treSattAttKunna;
   const [tab, setTab] = useState<TabId>('intro');
 
   // Spara snapshot när dialogen öppnas (en gång per besök).
@@ -90,40 +102,66 @@ export function D18Hyttebanken({ onClose }: Props) {
         )}
 
         {tab === 'board' && (
-          <section className="nx-d18-bank-pane" data-testid="d18-bank-pane-board">
+          <section className="nx-d18-bank-pane nx-d18-bank-pane-board" data-testid="d18-bank-pane-board">
             <h3 className="nx-d18-bank-h">{b.board.head}</h3>
             <p className="nx-d18-bank-sub">{b.board.sub}</p>
-            <ul className="nx-d18-bank-examiners">
+            <ul className="nx-d18-bank-cards">
               {EXAMINATORS.map((eid) => {
                 const ex = b.examiners[eid];
+                const form = FORM_BY_EXAMINATOR[eid];
                 const medal = medalLabel(PAV_BY_EXAMINATOR[eid]);
                 const hasMedal = !!medal;
+                const place = PLACE_NAME[eid];
+                const examinerLabel = lang === 'en' ? 'Examiner' : 'Examinator';
+                const provLabel = lang === 'en' ? 'TEST' : 'PROV';
+                const sinceDay = lang === 'en' ? `day ${sim.day.dayNumber}` : `dag ${sim.day.dayNumber}`;
                 return (
-                  <li key={eid} className="nx-d18-bank-examiner" data-has-medal={hasMedal} data-form={FORM_BY_EXAMINATOR[eid]} data-testid={`d18-bank-examiner-${eid}`}>
-                    <img
-                      className="nx-d18-bank-ex-portrait"
-                      src={`/assets/d18/${PORTRAIT_SLUG[eid]}${hasMedal ? '' : '-sil'}.svg`}
-                      alt=""
-                      aria-hidden
-                    />
-                    <div className="nx-d18-bank-ex-body">
-                      <div className="nx-d18-bank-ex-head">
-                        {hasMedal
-                          ? <strong>{ex.name}</strong>
-                          : <strong className="nx-d18-bank-ex-silhouette">{ex.job}</strong>}
-                      </div>
-                      <div className="nx-d18-bank-ex-meta">
-                        {ex.test}
-                      </div>
-                      {hasMedal ? (
-                        <div className="nx-d18-bank-ex-result">
-                          <span className="nx-d18-bank-medal" data-level={medal}>{medal}</span>
-                          <span className="nx-d18-bank-ex-note">{ex.note}</span>
-                        </div>
-                      ) : (
-                        <div className="nx-d18-bank-ex-none">{b.board.none}</div>
-                      )}
+                  <li
+                    key={eid}
+                    className="nx-d18-bank-card"
+                    data-has-medal={hasMedal}
+                    data-form={form}
+                    data-testid={`d18-bank-examiner-${eid}`}
+                  >
+                    <div className="nx-d18-bank-card-portrait-wrap">
+                      <img
+                        className="nx-d18-bank-card-portrait"
+                        src={`/assets/d18/${PORTRAIT_SLUG[eid]}${hasMedal ? '' : '-sil'}.svg`}
+                        alt=""
+                        aria-hidden
+                      />
                     </div>
+                    <div className="nx-d18-bank-card-name">
+                      {hasMedal ? ex.name : examinerLabel}
+                    </div>
+                    <div className="nx-d18-bank-card-job">{ex.job}</div>
+                    <div className="nx-d18-bank-card-form" data-form={form}>
+                      <span className="nx-d18-bank-card-form-name">{t3[form].name}</span>
+                      <span className="nx-d18-bank-card-form-greek"> · {t3[form].greek}</span>
+                    </div>
+                    <div className="nx-d18-bank-card-place">{place}</div>
+                    <div className="nx-d18-bank-card-sep" aria-hidden />
+                    {hasMedal ? (
+                      <div className="nx-d18-bank-card-report" data-testid={`d18-bank-examiner-${eid}-report`}>
+                        <div className="nx-d18-bank-card-prov-label">{provLabel}</div>
+                        <div className="nx-d18-bank-card-prov-name">{ex.test}</div>
+                        <div className="nx-d18-bank-card-result">
+                          <span className="nx-d18-bank-card-medal" data-level={medal}>● {medal[0].toUpperCase() + medal.slice(1)}</span>
+                          <span className="nx-d18-bank-card-score">{b.board.ofN(6, 8)}</span>
+                          <span className="nx-d18-bank-card-date">{sinceDay}</span>
+                        </div>
+                        <div className="nx-d18-bank-card-note">"{ex.note}"</div>
+                      </div>
+                    ) : (
+                      <div className="nx-d18-bank-card-nope" data-testid={`d18-bank-examiner-${eid}-nope`}>
+                        <div className="nx-d18-bank-card-none">
+                          <span aria-hidden>🔒</span> {b.board.none}
+                        </div>
+                        <div className="nx-d18-bank-card-prover">
+                          {b.board.tests(ex.test.toLowerCase())} {b.board.at(place)}
+                        </div>
+                      </div>
+                    )}
                   </li>
                 );
               })}
