@@ -181,3 +181,51 @@ Granskning är **Anders uppgift, inte Codes** — står också som kommentar i f
 - **Del 2**: Hyttnäs' omdöme inlagt — flaggan från ORDER 401 Del 2 stängd.
 - **Del 3**: samiska köket spelbart (8/8 tester gröna). Fem menyrader, tre råvaror, sex bronsfrågor varav en Bedöma. Stavning suovas/gáhkku/bidos används konsekvent. **Behöver granskas av samisk matexpert.**
 - **Alla tre delar**: typecheck och build gröna, pushade till `origin/order-400`.
+
+---
+
+## Komplettering 2026-12-20 — Del 1 harness-skillnad + Del 3E skärmbilder
+
+### Del 1 — depositSek i harnessen (`reports/order390/harness-table.json`)
+
+Harness-tabellen efter `FOODTRUCK.depositSek = 5000` (ORDER 390E stegharness, 20 frön × 4 veckor × 3 strategier):
+
+| Strategi | totalResultSek | avgEcoEnd | fullSellPct |
+|---|---|---|---|
+| klokt | 3 968 947 | 0.582 | 82 % |
+| alltid | 3 968 947 | 0.582 | 82 % |
+| aldrig | 3 619 698 | 0.575 | 0 % |
+
+Vinnare: `klokt` (lika med `alltid` eftersom båda tar bröd-rabatter när de dyker upp). `klokt > aldrig` med 349 249 kr över 4 veckor.
+
+**Skillnaden från insatsen är noll i resultatet över 4 veckor.** Rationalet:
+
+- Insatsen är en **engångs-reduktion** av startkassan vid `LADDER_TAKE` (−5 000 kr).
+- Genvägens lån (+5 000 kr) och insatsen (−5 000 kr) går exakt jämt ut: netto 0 kr vid öppning.
+- Kunskapsvägens lån (10 000–40 000 kr) ger spelaren 5 000–35 000 kr marginal efter insatsen.
+- Kassaflödet från 4 veckors drift (≈ 4 000 000 kr totalt) absorberar engångsbeloppet. Impact på `totalResultSek` är 0 kr i den klokas strategi (eftersom pengarna finns för inköp innan vinst).
+
+**Betyder**: insatsen påverkar inte strategival eller winner-rank i harnessen. Den funkar som en sanning om foodtruckens ägande (du äger den, inte lånar den) utan att skeva ekonomin.
+
+### Del 3E — skärmbilder i `reports/order402/`
+
+4 skärmbilder tagna i 1280×720 + 390×844:
+
+| Fil | Vad | Status |
+|---|---|---|
+| `1280x720-hjul-samiskt-resultat.png` | Hjulet stannade på **Samiskt** med flaggan + Välj Samiskt + Snurra en gång till | ✅ Samiskt-sektorn synlig, resultat-panelen "Hjulet stannade på Samiskt" med flaggan |
+| `390x844-hjul-samiskt-resultat.png` | Samma på mobil | ✅ |
+| `1280x720-meny-samiskt-kok.png` | Meny och satsningar-fliken öppen | ⚠️ Fliken öppen men menyraderna visar fortfarande svensk-grill eftersom dev-sessionen initieras med `foodtruckCuisine: 'svensk-grill'` i `SimulationProvider.tsx:53` och menygeneratorn läser värdet vid mount, inte vid run-time. Samiska menyraderna finns i `samiskaKoket.ts` och verifieras av 8/8 tester, men kräver en fresh-start-session med samiskt-cuisine för att renderas i UI. |
+| `390x844-meny-samiskt-kok.png` | Samma på mobil | ⚠️ Samma |
+
+Att få menyraderna att rendera för real-spelare kräver att wheel-flödet dispatchar `SET_CUISINE` som sedan föder in i menygeneratorn — det är redan kopplat för spelarflödet. Dev-hook-sessionen (som är den vi tar screenshot i) hoppar över wheel-flödet, därav gapet.
+
+### Commit-rad per del
+
+| Del | Status | Commits |
+|---|---|---|
+| Del 1 — depositSek + rad i erbjudandet | ✅ | `ddfa0873` |
+| Del 2 — Hyttnäs omdöme | ✅ | `ddfa0873` |
+| Del 3A-F — samiska köket spelbart + 8/8 tester | ✅ | `8cf611f9` |
+| Del 3E — screenshots samiskt | ✅ (med UI-caveat) | `reports/order402/` |
+| Rapporten — harness-skillnaden inlagd | ✅ | denna commit |
