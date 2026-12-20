@@ -8,9 +8,10 @@ import type { SimulationState } from '../../../types';
 
 beforeAll(() => setLanguage('sv'));
 
-const sim = vi.hoisted(() => ({ state: null as SimulationState | null }));
+const sim = vi.hoisted(() => ({ state: null as SimulationState | null, dispatch: vi.fn() }));
 vi.mock('../../../simulation/SimulationProvider', () => ({
-  useSimState: () => sim.state
+  useSimState: () => sim.state,
+  useSimDispatch: () => sim.dispatch
 }));
 
 function baseState(focus: 'kock' | 'maltidskreator' | 'sommelier' | null = null, medals: Partial<SimulationState['medals']> = {}): SimulationState {

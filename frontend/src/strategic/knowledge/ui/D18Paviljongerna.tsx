@@ -4,13 +4,25 @@
 // Åsas rad överst (per playerFocus). Längst ned: Till Hyttebanken.
 
 import { strings } from '../../../content/strings';
-import { useSimState } from '../../simulation/SimulationProvider';
-import type { PlayerFocus } from '../../types';
+import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider';
+import type { PavilionKey, PlayerFocus } from '../../types';
 import './d18-paviljongerna.css';
 
-interface Props { onClose: () => void }
+interface Props {
+  onClose: () => void;
+  /** Öppna respektive paviljong i Måltidens hus (prov-UI). */
+  onOpenPavilion?: (pav: PavilionKey) => void;
+}
 
 type PavId = 'bibliotek' | 'teatern' | 'metodkoket' | 'stensota' | 'kalastorget';
+
+const PAV_TO_KEY: Record<PavId, PavilionKey> = {
+  bibliotek: 'maltidbiblioteket',
+  teatern: 'gastronomiskateatern',
+  metodkoket: 'metodkoket',
+  stensota: 'stensota',
+  kalastorget: 'kalastorget'
+};
 
 const PAVS: readonly PavId[] = ['bibliotek', 'teatern', 'metodkoket', 'stensota', 'kalastorget'];
 const PAV_FORM: Record<PavId, 'veta' | 'gora' | 'bedoma'> = {
@@ -24,9 +36,21 @@ const PAV_NAME: Record<PavId, string> = {
   kalastorget: 'Kalastorget'
 };
 
-export function D18Paviljongerna({ onClose }: Props) {
+export function D18Paviljongerna({ onClose, onOpenPavilion }: Props) {
   const sim = useSimState();
+  const dispatch = useSimDispatch();
   const p = strings.d18.pavilions;
+
+  const goTo = (id: PavId) => {
+    const key = PAV_TO_KEY[id];
+    if (onOpenPavilion) {
+      onOpenPavilion(key);
+    } else {
+      // Fallback: starta övning direkt i paviljongen.
+      dispatch({ type: 'VISIT_PAVILION', pavilion: key, mode: 'practice' });
+    }
+    onClose();
+  };
   const focus: PlayerFocus | null = sim.player?.focus ?? null;
   const asaLine = focus === 'kock' || focus === 'maltidskreator'
     ? p.asa.kock
@@ -64,7 +88,12 @@ export function D18Paviljongerna({ onClose }: Props) {
               <div className="nx-d18-pav-status" data-has-medal={!!medal}>
                 {medal ? medal : p.status.noTest}
               </div>
-              <button type="button" className="nx-d18-pav-go" data-testid={`d18-pav-go-${id}`}>
+              <button
+                type="button"
+                className="nx-d18-pav-go"
+                data-testid={`d18-pav-go-${id}`}
+                onClick={() => goTo(id)}
+              >
                 {p.status.go}
               </button>
             </div>

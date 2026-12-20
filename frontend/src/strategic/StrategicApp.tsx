@@ -638,9 +638,20 @@ function StrategicShell() {
       {/* ORDER 401 Del 1/2/4 dev-demo av D18-flödena (inledning, bank, paviljongerna). */}
       {d18Demo === 'inledning' && <D18Inledning onDone={() => setD18Demo(null)} onSkip={() => setD18Demo(null)} />}
       {d18Demo === 'bank' && <D18Hyttebanken onClose={() => setD18Demo(null)} />}
-      {d18Demo === 'paviljongerna' && <D18Paviljongerna onClose={() => setD18Demo(null)} />}
+      {d18Demo === 'paviljongerna' && (
+        <D18Paviljongerna
+          onClose={() => setD18Demo(null)}
+          onOpenPavilion={(pav) => {
+            setD18Demo(null);
+            setHouseOpen(true);
+            simDispatch({ type: 'VISIT_PAVILION', pavilion: pav, mode: 'practice' });
+          }}
+        />
+      )}
       {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck. */}
-      <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
+      {!houseOpen && !bankOpen && !buyOpen && d18Demo === null && (
+        <FirstEveningPrepGate onOpenBuy={openOnly(() => setBuyOpen(true))} />
+      )}
       {/* ORDER 389 (Anders 2026-12-16) — spänningen vid vagnen (lagret och kön). */}
       <TensionRow />
       {/* ORDER 389C — spelarens drag när kön är längre än lagret. */}

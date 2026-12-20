@@ -90,12 +90,6 @@
   },
   {
     "device": "dator-1280x720",
-    "step": "05-oppnade-for-kvallen",
-    "label": "Öppnade för kvällen",
-    "file": "reports/order401/del6-playthrough/dator-1280x720-05-oppnade-for-kvallen.png"
-  },
-  {
-    "device": "dator-1280x720",
     "step": "05-forsta-kvallen",
     "label": "Första kvällens service (om startad)",
     "file": "reports/order401/del6-playthrough/dator-1280x720-05-forsta-kvallen.png"
@@ -192,12 +186,6 @@
     "step": "05-prep-forberedelser",
     "label": "ForberedKvallen (före öppning)",
     "file": "reports/order401/del6-playthrough/telefon-390x844-05-prep-forberedelser.png"
-  },
-  {
-    "device": "telefon-390x844",
-    "step": "05-oppnade-for-kvallen",
-    "label": "Öppnade för kvällen",
-    "file": "reports/order401/del6-playthrough/telefon-390x844-05-oppnade-for-kvallen.png"
   },
   {
     "device": "telefon-390x844",

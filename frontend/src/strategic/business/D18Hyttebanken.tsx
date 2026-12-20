@@ -16,6 +16,10 @@ const TABS: readonly TabId[] = ['intro', 'board', 'offer', 'again', 'sell'];
 
 type ExaminatorId = 'ljungvret' | 'hyttnas' | 'grytberg' | 'sjovinge' | 'torvalla';
 const EXAMINATORS: readonly ExaminatorId[] = ['ljungvret', 'hyttnas', 'grytberg', 'sjovinge', 'torvalla'];
+// D18 porträtt: ex1=Ljungvret, ex2=Hyttnäs, ex3=Grytberg, ex4=Sjövinge, ex5=Torvalla.
+const PORTRAIT_SLUG: Record<ExaminatorId, 'ex1' | 'ex2' | 'ex3' | 'ex4' | 'ex5'> = {
+  ljungvret: 'ex1', hyttnas: 'ex2', grytberg: 'ex3', sjovinge: 'ex4', torvalla: 'ex5'
+};
 const PAV_BY_EXAMINATOR: Record<ExaminatorId, string> = {
   ljungvret: 'maltidbiblioteket',
   hyttnas: 'maltidbiblioteket', // D18: Hyttnäs sitter i Gastronomiska teatern — använder maltidbiblioteket tills medaljkanalen finns
@@ -96,7 +100,12 @@ export function D18Hyttebanken({ onClose }: Props) {
                 const hasMedal = !!medal;
                 return (
                   <li key={eid} className="nx-d18-bank-examiner" data-has-medal={hasMedal} data-form={FORM_BY_EXAMINATOR[eid]} data-testid={`d18-bank-examiner-${eid}`}>
-                    <div className="nx-d18-bank-ex-portrait" aria-hidden>{hasMedal ? '✓' : '?'}</div>
+                    <img
+                      className="nx-d18-bank-ex-portrait"
+                      src={`/assets/d18/${PORTRAIT_SLUG[eid]}${hasMedal ? '' : '-sil'}.svg`}
+                      alt=""
+                      aria-hidden
+                    />
                     <div className="nx-d18-bank-ex-body">
                       <div className="nx-d18-bank-ex-head">
                         {hasMedal
