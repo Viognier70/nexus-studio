@@ -55,28 +55,47 @@ function winGlassMat(): THREE.MeshStandardMaterial {
 
 // ---------- Box ----------
 // bygg.js box: [x..x+w] i x, [y..y+d] i y (norr), [z..z+h] i z (upp). Fasad = söder (y).
-// Three.js: BoxGeometry(w, h, d_three). D19b d (y-dim) blir Three.js z-dim.
+// Vi ritar fyra separata vägg-plan + valfritt platt tak. En BoxGeometry
+// skulle rendera topp-ansiktet i väggfärgen; när ett sadeltak sitter ovanpå
+// stack boxens topp fram som en röd/beige skiva tvärs igenom takytorna.
+// ORDER 404 Del 3 (Anders 2026-12-21, iterering 2).
 function makeBox(p: BoxPart): THREE.Group {
   const g = new THREE.Group();
   const z = p.z ?? 0;
   const mat = wallMat(p.col || '#bcb6a8', p.unknown);
-  const topMat = p.noTop ? null : (p.top ? roofMat(p.top, p.unknown || p.topUnknown) : roofMat(p.col || '#bcb6a8', p.unknown || p.topUnknown));
+  // Söder-vägg (fasad mot gatan): x-breddar, y vid p.y, normal (-z i Three.js).
+  const south = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat);
+  south.position.set(p.x + p.w / 2, z + p.h / 2, -p.y);
+  south.rotation.y = 0;
+  g.add(south);
+  // Norra vägg: y vid p.y + p.d, normal (+z).
+  const north = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat);
+  north.position.set(p.x + p.w / 2, z + p.h / 2, -(p.y + p.d));
+  north.rotation.y = Math.PI;
+  g.add(north);
+  // Östra vägg: x vid p.x + p.w, normal (+x).
+  const east = new THREE.Mesh(new THREE.PlaneGeometry(p.d, p.h), mat);
+  east.position.set(p.x + p.w, z + p.h / 2, -(p.y + p.d / 2));
+  east.rotation.y = -Math.PI / 2;
+  g.add(east);
+  // Västra vägg: x vid p.x, normal (-x).
+  const west = new THREE.Mesh(new THREE.PlaneGeometry(p.d, p.h), mat);
+  west.position.set(p.x, z + p.h / 2, -(p.y + p.d / 2));
+  west.rotation.y = Math.PI / 2;
+  g.add(west);
 
-  // Väggar: en BoxGeometry räcker, men vi vill inte få synligt tak om noTop.
-  const geo = new THREE.BoxGeometry(p.w, p.h, p.d);
-  // Dela upp i 6 ytor via 6 separata plan är overkill. Enkelt: en Mesh med
-  // vägmaterial + eventuell takpatch ovanpå om top-färgen skiljer.
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(p.x + p.w / 2, z + p.h / 2, -(p.y + p.d / 2));
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  g.add(mesh);
-
-  if (topMat && (p.top || p.topUnknown)) {
+  // Platt tak bara om `noTop` inte satt. När ett sadeltak/valmat tak sitter
+  // ovanpå sätts `noTop: true` inte i bygg.js — däremot är takets primitiv en
+  // egen part som ligger högre. Vi låter boxen ha tak alltid utom när
+  // `noTop` säger annat; takets färg är `p.top` om satt, annars samma som
+  // väggen (= en plåtbyggnad med platt tak).
+  if (!p.noTop) {
+    const topCol = p.top || p.col || '#bcb6a8';
+    const topMat = roofMat(topCol, p.unknown || p.topUnknown);
     const topGeo = new THREE.PlaneGeometry(p.w, p.d);
     const top = new THREE.Mesh(topGeo, topMat);
     top.rotation.x = -Math.PI / 2;
-    top.position.set(p.x + p.w / 2, z + p.h + 0.01, -(p.y + p.d / 2));
+    top.position.set(p.x + p.w / 2, z + p.h, -(p.y + p.d / 2));
     g.add(top);
   }
 

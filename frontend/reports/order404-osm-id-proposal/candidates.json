@@ -1,0 +1,145 @@
+[
+  {
+    "id": "w611766157",
+    "note": "Nära Måltidens hus",
+    "group": "campus",
+    "center": [
+      608.46,
+      60.775000000000006
+    ],
+    "size": [
+      "16.8",
+      "14.5"
+    ]
+  },
+  {
+    "id": "w611766156",
+    "note": "Nära Måltidens hus",
+    "group": "campus",
+    "center": [
+      583.575,
+      72.35
+    ],
+    "size": [
+      "10.8",
+      "9.3"
+    ]
+  },
+  {
+    "id": "w611766155",
+    "note": "Nära Måltidens hus",
+    "group": "campus",
+    "center": [
+      629.815,
+      51.53
+    ],
+    "size": [
+      "14.1",
+      "12.3"
+    ]
+  },
+  {
+    "id": "vw-qvarn",
+    "note": "Grythytte Qvarn, nära Måltidens hus",
+    "group": "campus",
+    "center": [
+      547.71,
+      38.9
+    ],
+    "size": [
+      "12.0",
+      "9.0"
+    ]
+  },
+  {
+    "id": "w869907962",
+    "note": "Långhuset Guldkringlan+Cornelis+Antikvariat",
+    "group": "torget",
+    "center": [
+      14.875,
+      32.21
+    ],
+    "size": [
+      "50.9",
+      "16.8"
+    ]
+  },
+  {
+    "id": "w869907963",
+    "note": "Mitt på torget, 10×38 m",
+    "group": "torget",
+    "center": [
+      45.305,
+      46.855
+    ],
+    "size": [
+      "10.8",
+      "38.5"
+    ]
+  },
+  {
+    "id": "w869907965",
+    "note": "Nordöst om torget",
+    "group": "torget",
+    "center": [
+      95.69,
+      24.505000000000003
+    ],
+    "size": [
+      "38.8",
+      "20.3"
+    ]
+  },
+  {
+    "id": "w869907977",
+    "note": "Söder om torget",
+    "group": "torget",
+    "center": [
+      54.31,
+      -5.155
+    ],
+    "size": [
+      "14.0",
+      "34.8"
+    ]
+  },
+  {
+    "id": "w869907976",
+    "note": "Öster om torget",
+    "group": "torget",
+    "center": [
+      66.155,
+      6.275
+    ],
+    "size": [
+      "12.4",
+      "9.9"
+    ]
+  },
+  {
+    "id": "w193810973",
+    "note": "Öster om torget",
+    "group": "torget",
+    "center": [
+      88.41499999999999,
+      0.355
+    ],
+    "size": [
+      "12.2",
+      "9.1"
+    ]
+  },
+  {
+    "id": "w193810935",
+    "note": "Öster om torget",
+    "group": "torget",
+    "center": [
+      75.72999999999999,
+      -2.7300000000000004
+    ],
+    "size": [
+      "10.1",
+      "18.3"
+    ]
+  }
+]
