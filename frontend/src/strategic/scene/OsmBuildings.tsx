@@ -227,7 +227,8 @@ const D19B_HANDCRAFTED_HEIGHT: Record<string, number> = {
 export const D19B_HANDCRAFTED_IDS = new Set<string>([
   'w193810975', // Måltidens hus / Sevillapaviljongen
   'w869907964', // Gästgivaregården
-  'w869907961'  // Grythyttans Kyrka
+  'w869907961', // Grythyttans Kyrka
+  'w869907962'  // Torgets långhus (kaféhuset Guldkringlan + Cornelis + Antikvariat)
 ]);
 
 function heightFor(b: RawBuilding, kind: string): number {
@@ -1297,6 +1298,18 @@ export function drawnOsmBuildings(): RawBuilding[] {
         // ORDER 404 Del 3 — hus som ritas av D19bBuildings.tsx får inte
         // dubbelritas av box-renderingen.
         .filter((b) => !D19B_HANDCRAFTED_IDS.has(b.id));
+}
+
+// ORDER 404 Del 3 (Anders 2026-12-21, kvällsljus-iterering) — husen som
+// VillageWindows ska tända fönster på vid kvällen. Innehåller både OSM-
+// ritade hus (drawnOsmBuildings) OCH D19b-ritade hus, så Måltid, Gast och
+// Kyrka också får kvällsljus. Kyrkan + torgets stängda verksamheter filtreras
+// bort i VillageWindows via D19B_DARK_IDS + kind-reglerna.
+export function lightingOsmBuildings(): RawBuilding[] {
+  return WORLD.buildings
+    .filter((b) => !LANDMARK_BUILDING_IDS.has(b.id))
+    .filter((b) => !SKIP_PROCEDURAL_IDS.has(b.id))
+    .filter((b) => !BUILDINGS_ON_ROADS.has(b.id));
 }
 
 type OsmWindow = FacadeWindow & { id: string };

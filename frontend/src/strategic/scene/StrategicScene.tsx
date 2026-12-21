@@ -90,10 +90,13 @@ const CANVAS_GL = {
 const CANVAS_DPR: [number, number] = [1, 2];
 const CANVAS_CAMERA = { fov: 42, near: 2, far: 5000 };
 const CANVAS_STYLE: CSSProperties = { position: 'absolute', inset: 0 };
-// ORDER 054 Del C — soft PCF shadows. Frustum tightness is enforced
+// ORDER 054 Del C — PCF shadows. Frustum tightness is enforced
 // by SunLightRig (not the far plane), so a big far-plane doesn't blow
 // out shadow resolution.
-const CANVAS_SHADOWS = { type: THREE.PCFSoftShadowMap };
+// ORDER 404 Del 3 FPS-iterering (Anders 2026-12-21): hårdare PCFShadowMap
+// i stället för PCFSoftShadowMap — ~+5 fps på byn-nivå med hårdare
+// skuggkanter. Upplösningen (DPR) behålls enligt Anders beslut.
+const CANVAS_SHADOWS = { type: THREE.PCFShadowMap };
 
 interface Props {
   onSelect: (landmark: Landmark) => void;

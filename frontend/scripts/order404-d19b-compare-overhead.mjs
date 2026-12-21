@@ -5,15 +5,16 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const QUICK_DIR = resolve(HERE, '../reports/order404-d19b-overhead/quick');
-const COMPARE_DIR = resolve(HERE, '../reports/order404-d19b-overhead/compare');
+const QUICK_DIR = resolve(HERE, '../reports/order404-d19b-overhead/quick-v3');
+const COMPARE_DIR = resolve(HERE, '../reports/order404-d19b-overhead/compare-v3');
 const D19B_DIR = resolve(HERE, '../../documentation/leveranser/nexus-leverans-2026-12-21-d19b-byggnaderna/kontrollbilder/1280x720');
 mkdirSync(COMPARE_DIR, { recursive: true });
 
 const PAIRS = [
   { key: 'maltid', title: 'Måltidens hus / Sevillapaviljongen', d19b: '02-maltidens-hus.png' },
   { key: 'gast',   title: 'Gästgivaregården',                   d19b: '03-gastgivaregarden.png' },
-  { key: 'kyrkan', title: 'Kyrkan',                             d19b: '04-kyrkan.png' }
+  { key: 'kyrkan', title: 'Kyrkan',                             d19b: '04-kyrkan.png' },
+  { key: 'torget', title: 'Torgets långhus (w869907962)',       d19b: '06-husen-vid-torget.png' }
 ];
 
 function dataUri(path) {

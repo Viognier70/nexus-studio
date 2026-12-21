@@ -55,47 +55,50 @@ function winGlassMat(): THREE.MeshStandardMaterial {
 
 // ---------- Box ----------
 // bygg.js box: [x..x+w] i x, [y..y+d] i y (norr), [z..z+h] i z (upp). Fasad = söder (y).
-// Vi ritar fyra separata vägg-plan + valfritt platt tak. En BoxGeometry
-// skulle rendera topp-ansiktet i väggfärgen; när ett sadeltak sitter ovanpå
-// stack boxens topp fram som en röd/beige skiva tvärs igenom takytorna.
-// ORDER 404 Del 3 (Anders 2026-12-21, iterering 2).
+// Vi slår ihop fyra väggar + valfritt platt tak till en enda BufferGeometry
+// per box (ORDER 404 Del 3 Anders 2026-12-21 FPS-iterering): färre draw calls.
+// Fönster är separata plan (annan färg, PANE_PROUD-offset från väggen).
 function makeBox(p: BoxPart): THREE.Group {
   const g = new THREE.Group();
   const z = p.z ?? 0;
   const mat = wallMat(p.col || '#bcb6a8', p.unknown);
-  // Söder-vägg (fasad mot gatan): x-breddar, y vid p.y, normal (-z i Three.js).
-  const south = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat);
-  south.position.set(p.x + p.w / 2, z + p.h / 2, -p.y);
-  south.rotation.y = 0;
-  g.add(south);
-  // Norra vägg: y vid p.y + p.d, normal (+z).
-  const north = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat);
-  north.position.set(p.x + p.w / 2, z + p.h / 2, -(p.y + p.d));
-  north.rotation.y = Math.PI;
-  g.add(north);
-  // Östra vägg: x vid p.x + p.w, normal (+x).
-  const east = new THREE.Mesh(new THREE.PlaneGeometry(p.d, p.h), mat);
-  east.position.set(p.x + p.w, z + p.h / 2, -(p.y + p.d / 2));
-  east.rotation.y = -Math.PI / 2;
-  g.add(east);
-  // Västra vägg: x vid p.x, normal (-x).
-  const west = new THREE.Mesh(new THREE.PlaneGeometry(p.d, p.h), mat);
-  west.position.set(p.x, z + p.h / 2, -(p.y + p.d / 2));
-  west.rotation.y = Math.PI / 2;
-  g.add(west);
 
-  // Platt tak bara om `noTop` inte satt. När ett sadeltak/valmat tak sitter
-  // ovanpå sätts `noTop: true` inte i bygg.js — däremot är takets primitiv en
-  // egen part som ligger högre. Vi låter boxen ha tak alltid utom när
-  // `noTop` säger annat; takets färg är `p.top` om satt, annars samma som
-  // väggen (= en plåtbyggnad med platt tak).
+  // Hörn i världskoord (D19b x,y → Three.js x,-z; D19b z → Three.js y).
+  const x0 = p.x, x1 = p.x + p.w;
+  const z0 = -p.y, z1 = -(p.y + p.d); // z0 > z1 (z1 norr, längre bort)
+  const y0 = z, y1 = z + p.h;
+  // Fyra väggar. CCW vertex-order från utsidan.
+  const verts: number[] = [];
+  const pushQuad = (a: [number, number, number], b: [number, number, number], c: [number, number, number], d: [number, number, number]) => {
+    verts.push(...a, ...b, ...c, ...a, ...c, ...d);
+  };
+  // Söder: y=p.y (z=z0, nära kameran vid overhead view)
+  pushQuad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]);
+  // Norr: y=p.y+p.d (z=z1, bortre)
+  pushQuad([x1, y0, z1], [x0, y0, z1], [x0, y1, z1], [x1, y1, z1]);
+  // Öster: x=p.x+p.w
+  pushQuad([x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]);
+  // Väster: x=p.x
+  pushQuad([x0, y0, z1], [x0, y0, z0], [x0, y1, z0], [x0, y1, z1]);
+  // Tak (om inte noTop)
   if (!p.noTop) {
-    const topCol = p.top || p.col || '#bcb6a8';
-    const topMat = roofMat(topCol, p.unknown || p.topUnknown);
+    pushQuad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts), 3));
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, mat);
+  g.add(mesh);
+
+  // Om toppen har annan färg än väggen, lägg en separat tak-skiva (annan
+  // materialfärg). Boxens inbyggda topp är i väggfärg; lägg skivan precis
+  // ovanpå så takfärgen syns.
+  if (!p.noTop && p.top && p.top !== p.col) {
+    const topMat = roofMat(p.top, p.unknown || p.topUnknown);
     const topGeo = new THREE.PlaneGeometry(p.w, p.d);
     const top = new THREE.Mesh(topGeo, topMat);
     top.rotation.x = -Math.PI / 2;
-    top.position.set(p.x + p.w / 2, z + p.h, -(p.y + p.d / 2));
+    top.position.set(p.x + p.w / 2, z + p.h + 0.005, -(p.y + p.d / 2));
     g.add(top);
   }
 
@@ -422,7 +425,8 @@ function makeTiles(p: TilesPart): THREE.Group {
       const y0 = p.y + (p.d * j) / ny, y1 = p.y + (p.d * (j + 1)) / ny;
       const z0 = p.z0 + ((p.z1 - p.z0) * j) / ny;
       const z1 = p.z0 + ((p.z1 - p.z0) * (j + 1)) / ny;
-      const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+      // Glastaket halvtransparent så det runda tornet syns under (Anders 2026-12-21).
+      const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
       g.add(makeQuadMesh(
         [x0, z0, -y0], [x1, z0, -y0], [x1, z1, -y1], [x0, z1, -y1], mat
       ));

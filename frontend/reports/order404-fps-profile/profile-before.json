@@ -1,0 +1,798 @@
+{
+  "1280x720": {
+    "format": "1280x720",
+    "baseline": {
+      "fps": 32,
+      "calls": 1973,
+      "tris": 1912132
+    },
+    "perPart": {
+      "OsmTerrain": {
+        "fps": 33,
+        "calls": 1972,
+        "tris": 1883332,
+        "fpsDelta": 1,
+        "callsDelta": -1,
+        "trisDelta": -28800
+      },
+      "OsmDistricts": {
+        "fps": 33,
+        "calls": 1968,
+        "tris": 1912092,
+        "fpsDelta": 1,
+        "callsDelta": -5,
+        "trisDelta": -40
+      },
+      "OsmWater": {
+        "fps": 33,
+        "calls": 1969,
+        "tris": 1902440,
+        "fpsDelta": 1,
+        "callsDelta": -4,
+        "trisDelta": -9692
+      },
+      "HorizonForest": {
+        "fps": 34,
+        "calls": 1971,
+        "tris": 1884796,
+        "fpsDelta": 2,
+        "callsDelta": -2,
+        "trisDelta": -27336
+      },
+      "OsmForest": {
+        "fps": 33,
+        "calls": 1967,
+        "tris": 1787726,
+        "fpsDelta": 1,
+        "callsDelta": -6,
+        "trisDelta": -124406
+      },
+      "OsmMeadowVegetation": {
+        "fps": 37,
+        "calls": 1967,
+        "tris": 713062,
+        "fpsDelta": 5,
+        "callsDelta": -6,
+        "trisDelta": -1199070
+      },
+      "OsmRoads": {
+        "fps": 33,
+        "calls": 1343,
+        "tris": 1895403,
+        "fpsDelta": 1,
+        "callsDelta": -630,
+        "trisDelta": -16729
+      },
+      "OsmDriveways": {
+        "fps": 35,
+        "calls": 1277,
+        "tris": 1892576,
+        "fpsDelta": 3,
+        "callsDelta": -696,
+        "trisDelta": -19556
+      },
+      "TorgetPlaza": {
+        "fps": 35,
+        "calls": 1097,
+        "tris": 1888960,
+        "fpsDelta": 3,
+        "callsDelta": -876,
+        "trisDelta": -23172
+      },
+      "OsmYardSurfaces": {
+        "fps": 36,
+        "calls": 1088,
+        "tris": 1885824,
+        "fpsDelta": 4,
+        "callsDelta": -885,
+        "trisDelta": -26308
+      },
+      "RetainingWalls": {
+        "fps": 36,
+        "calls": 1090,
+        "tris": 1884324,
+        "fpsDelta": 4,
+        "callsDelta": -883,
+        "trisDelta": -27808
+      },
+      "OsmBuildings": {
+        "fps": 40,
+        "calls": 836,
+        "tris": 1850404,
+        "fpsDelta": 8,
+        "callsDelta": -1137,
+        "trisDelta": -61728
+      },
+      "ProceduralFacades": {
+        "fps": 39,
+        "calls": 1026,
+        "tris": 1887737,
+        "fpsDelta": 7,
+        "callsDelta": -947,
+        "trisDelta": -24395
+      },
+      "OsmFences": {
+        "fps": 38,
+        "calls": 1081,
+        "tris": 1874302,
+        "fpsDelta": 6,
+        "callsDelta": -892,
+        "trisDelta": -37830
+      },
+      "StreetTrees": {
+        "fps": 38,
+        "calls": 1085,
+        "tris": 1582794,
+        "fpsDelta": 6,
+        "callsDelta": -888,
+        "trisDelta": -329338
+      },
+      "PublicRealm": {
+        "fps": 37,
+        "calls": 1087,
+        "tris": 1888898,
+        "fpsDelta": 5,
+        "callsDelta": -886,
+        "trisDelta": -23234
+      },
+      "OsmOutbuildings": {
+        "fps": 38,
+        "calls": 1085,
+        "tris": 1887698,
+        "fpsDelta": 6,
+        "callsDelta": -888,
+        "trisDelta": -24434
+      },
+      "OsmParcelBoundaries": {
+        "fps": 37,
+        "calls": 1087,
+        "tris": 1885466,
+        "fpsDelta": 5,
+        "callsDelta": -886,
+        "trisDelta": -26666
+      },
+      "OsmPropertyDetail": {
+        "fps": 35,
+        "calls": 1089,
+        "tris": 1886630,
+        "fpsDelta": 3,
+        "callsDelta": -884,
+        "trisDelta": -25502
+      },
+      "OsmYards": {
+        "fps": 36,
+        "calls": 1090,
+        "tris": 1884218,
+        "fpsDelta": 4,
+        "callsDelta": -883,
+        "trisDelta": -27914
+      },
+      "CraftedLandmarks": {
+        "fps": 36,
+        "calls": 825,
+        "tris": 1883774,
+        "fpsDelta": 4,
+        "callsDelta": -1148,
+        "trisDelta": -28358
+      },
+      "CraftedLandmarksD2": {
+        "fps": 37,
+        "calls": 1090,
+        "tris": 1889118,
+        "fpsDelta": 5,
+        "callsDelta": -883,
+        "trisDelta": -23014
+      },
+      "D19bBuildings": {
+        "fps": 37,
+        "calls": 900,
+        "tris": 1888231,
+        "fpsDelta": 5,
+        "callsDelta": -1073,
+        "trisDelta": -23901
+      },
+      "PlayerBusiness": {
+        "fps": 37,
+        "calls": 1088,
+        "tris": 1888982,
+        "fpsDelta": 5,
+        "callsDelta": -885,
+        "trisDelta": -23150
+      },
+      "RestaurantScene": {
+        "fps": 35,
+        "calls": 1000,
+        "tris": 1886806,
+        "fpsDelta": 3,
+        "callsDelta": -973,
+        "trisDelta": -25326
+      },
+      "BrewpubScene": {
+        "fps": 32,
+        "calls": 1089,
+        "tris": 1889144,
+        "fpsDelta": 0,
+        "callsDelta": -884,
+        "trisDelta": -22988
+      },
+      "WineBarScene": {
+        "fps": 36,
+        "calls": 1090,
+        "tris": 1889262,
+        "fpsDelta": 4,
+        "callsDelta": -883,
+        "trisDelta": -22870
+      },
+      "InteriorGuests": {
+        "fps": 38,
+        "calls": 1089,
+        "tris": 1889250,
+        "fpsDelta": 6,
+        "callsDelta": -884,
+        "trisDelta": -22882
+      },
+      "InteriorStaff": {
+        "fps": 37,
+        "calls": 1093,
+        "tris": 1889298,
+        "fpsDelta": 5,
+        "callsDelta": -880,
+        "trisDelta": -22834
+      },
+      "EntranceDoorPulse": {
+        "fps": 36,
+        "calls": 1093,
+        "tris": 1889248,
+        "fpsDelta": 4,
+        "callsDelta": -880,
+        "trisDelta": -22884
+      },
+      "DeliveryVan": {
+        "fps": 37,
+        "calls": 1093,
+        "tris": 1889248,
+        "fpsDelta": 5,
+        "callsDelta": -880,
+        "trisDelta": -22884
+      },
+      "MentorComment": {
+        "fps": 37,
+        "calls": 1093,
+        "tris": 1889242,
+        "fpsDelta": 5,
+        "callsDelta": -880,
+        "trisDelta": -22890
+      },
+      "IncidentOutcomeBubble": {
+        "fps": 37,
+        "calls": 1091,
+        "tris": 1889218,
+        "fpsDelta": 5,
+        "callsDelta": -882,
+        "trisDelta": -22914
+      },
+      "OsmLandmarks": {
+        "fps": 34,
+        "calls": 1084,
+        "tris": 1889084,
+        "fpsDelta": 2,
+        "callsDelta": -889,
+        "trisDelta": -23048
+      },
+      "OsmTraffic": {
+        "fps": 38,
+        "calls": 1089,
+        "tris": 1889200,
+        "fpsDelta": 6,
+        "callsDelta": -884,
+        "trisDelta": -22932
+      },
+      "OsmPedestrians": {
+        "fps": 34,
+        "calls": 1080,
+        "tris": 1818542,
+        "fpsDelta": 2,
+        "callsDelta": -893,
+        "trisDelta": -93590
+      },
+      "StreetLamps": {
+        "fps": 36,
+        "calls": 1085,
+        "tris": 1869378,
+        "fpsDelta": 4,
+        "callsDelta": -888,
+        "trisDelta": -42754
+      },
+      "VillageWindows": {
+        "fps": 36,
+        "calls": 1088,
+        "tris": 1883306,
+        "fpsDelta": 4,
+        "callsDelta": -885,
+        "trisDelta": -28826
+      },
+      "VillageVenues": {
+        "fps": 38,
+        "calls": 1086,
+        "tris": 1889208,
+        "fpsDelta": 6,
+        "callsDelta": -887,
+        "trisDelta": -22924
+      },
+      "DistrictLabels": {
+        "fps": 35,
+        "calls": 1089,
+        "tris": 1889244,
+        "fpsDelta": 3,
+        "callsDelta": -884,
+        "trisDelta": -22888
+      },
+      "VillageLife": {
+        "fps": 36,
+        "calls": 1089,
+        "tris": 1889288,
+        "fpsDelta": 4,
+        "callsDelta": -884,
+        "trisDelta": -22844
+      },
+      "StreetArrivals": {
+        "fps": 36,
+        "calls": 1090,
+        "tris": 1889380,
+        "fpsDelta": 4,
+        "callsDelta": -883,
+        "trisDelta": -22752
+      },
+      "LandmarkGatherers": {
+        "fps": 36,
+        "calls": 1072,
+        "tris": 1880600,
+        "fpsDelta": 4,
+        "callsDelta": -901,
+        "trisDelta": -31532
+      },
+      "OsmBoats": {
+        "fps": 36,
+        "calls": 1089,
+        "tris": 1889194,
+        "fpsDelta": 4,
+        "callsDelta": -884,
+        "trisDelta": -22938
+      },
+      "ChimneySmoke": {
+        "fps": 35,
+        "calls": 1071,
+        "tris": 1887686,
+        "fpsDelta": 3,
+        "callsDelta": -902,
+        "trisDelta": -24446
+      },
+      "StreetLabels": {
+        "fps": 36,
+        "calls": 1089,
+        "tris": 1889194,
+        "fpsDelta": 4,
+        "callsDelta": -884,
+        "trisDelta": -22938
+      },
+      "OpeningMentor": {
+        "fps": 35,
+        "calls": 1089,
+        "tris": 1889306,
+        "fpsDelta": 3,
+        "callsDelta": -884,
+        "trisDelta": -22826
+      }
+    },
+    "shadowsOff": {
+      "fps": 37,
+      "calls": 1089,
+      "tris": 1889194,
+      "fpsDelta": 5
+    },
+    "dpr1": {
+      "fps": 36,
+      "calls": 1089,
+      "tris": 1889194,
+      "fpsDelta": 4
+    }
+  },
+  "390x844": {
+    "format": "390x844",
+    "baseline": {
+      "fps": 38,
+      "calls": 1014,
+      "tris": 1887511
+    },
+    "perPart": {
+      "OsmTerrain": {
+        "fps": 37,
+        "calls": 1014,
+        "tris": 1858723,
+        "fpsDelta": -1,
+        "callsDelta": 0,
+        "trisDelta": -28788
+      },
+      "OsmDistricts": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887523,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 12
+      },
+      "OsmWater": {
+        "fps": 38,
+        "calls": 1011,
+        "tris": 1877831,
+        "fpsDelta": 0,
+        "callsDelta": -3,
+        "trisDelta": -9680
+      },
+      "HorizonForest": {
+        "fps": 37,
+        "calls": 1013,
+        "tris": 1860187,
+        "fpsDelta": -1,
+        "callsDelta": -1,
+        "trisDelta": -27324
+      },
+      "OsmForest": {
+        "fps": 37,
+        "calls": 1011,
+        "tris": 1763141,
+        "fpsDelta": -1,
+        "callsDelta": -3,
+        "trisDelta": -124370
+      },
+      "OsmMeadowVegetation": {
+        "fps": 42,
+        "calls": 1011,
+        "tris": 688477,
+        "fpsDelta": 4,
+        "callsDelta": -3,
+        "trisDelta": -1199034
+      },
+      "OsmRoads": {
+        "fps": 40,
+        "calls": 893,
+        "tris": 1883701,
+        "fpsDelta": 2,
+        "callsDelta": -121,
+        "trisDelta": -3810
+      },
+      "OsmDriveways": {
+        "fps": 35,
+        "calls": 1014,
+        "tris": 1886377,
+        "fpsDelta": -3,
+        "callsDelta": 0,
+        "trisDelta": -1134
+      },
+      "TorgetPlaza": {
+        "fps": 37,
+        "calls": 1014,
+        "tris": 1887411,
+        "fpsDelta": -1,
+        "callsDelta": 0,
+        "trisDelta": -100
+      },
+      "OsmYardSurfaces": {
+        "fps": 38,
+        "calls": 1012,
+        "tris": 1884435,
+        "fpsDelta": 0,
+        "callsDelta": -2,
+        "trisDelta": -3076
+      },
+      "RetainingWalls": {
+        "fps": 38,
+        "calls": 1014,
+        "tris": 1882935,
+        "fpsDelta": 0,
+        "callsDelta": 0,
+        "trisDelta": -4576
+      },
+      "OsmBuildings": {
+        "fps": 43,
+        "calls": 767,
+        "tris": 1849107,
+        "fpsDelta": 5,
+        "callsDelta": -247,
+        "trisDelta": -38404
+      },
+      "ProceduralFacades": {
+        "fps": 40,
+        "calls": 972,
+        "tris": 1886698,
+        "fpsDelta": 2,
+        "callsDelta": -42,
+        "trisDelta": -813
+      },
+      "OsmFences": {
+        "fps": 39,
+        "calls": 1008,
+        "tris": 1872933,
+        "fpsDelta": 1,
+        "callsDelta": -6,
+        "trisDelta": -14578
+      },
+      "StreetTrees": {
+        "fps": 41,
+        "calls": 1011,
+        "tris": 1581317,
+        "fpsDelta": 3,
+        "callsDelta": -3,
+        "trisDelta": -306194
+      },
+      "PublicRealm": {
+        "fps": 41,
+        "calls": 1013,
+        "tris": 1887309,
+        "fpsDelta": 3,
+        "callsDelta": -1,
+        "trisDelta": -202
+      },
+      "OsmOutbuildings": {
+        "fps": 40,
+        "calls": 1011,
+        "tris": 1886109,
+        "fpsDelta": 2,
+        "callsDelta": -3,
+        "trisDelta": -1402
+      },
+      "OsmParcelBoundaries": {
+        "fps": 38,
+        "calls": 1011,
+        "tris": 1883853,
+        "fpsDelta": 0,
+        "callsDelta": -3,
+        "trisDelta": -3658
+      },
+      "OsmPropertyDetail": {
+        "fps": 37,
+        "calls": 1011,
+        "tris": 1884987,
+        "fpsDelta": -1,
+        "callsDelta": -3,
+        "trisDelta": -2524
+      },
+      "OsmYards": {
+        "fps": 38,
+        "calls": 1012,
+        "tris": 1882575,
+        "fpsDelta": 0,
+        "callsDelta": -2,
+        "trisDelta": -4936
+      },
+      "CraftedLandmarks": {
+        "fps": 40,
+        "calls": 749,
+        "tris": 1882077,
+        "fpsDelta": 2,
+        "callsDelta": -265,
+        "trisDelta": -5434
+      },
+      "CraftedLandmarksD2": {
+        "fps": 38,
+        "calls": 1015,
+        "tris": 1887467,
+        "fpsDelta": 0,
+        "callsDelta": 1,
+        "trisDelta": -44
+      },
+      "D19bBuildings": {
+        "fps": 41,
+        "calls": 870,
+        "tris": 1887055,
+        "fpsDelta": 3,
+        "callsDelta": -144,
+        "trisDelta": -456
+      },
+      "PlayerBusiness": {
+        "fps": 38,
+        "calls": 1014,
+        "tris": 1887673,
+        "fpsDelta": 0,
+        "callsDelta": 0,
+        "trisDelta": 162
+      },
+      "RestaurantScene": {
+        "fps": 39,
+        "calls": 926,
+        "tris": 1885285,
+        "fpsDelta": 1,
+        "callsDelta": -88,
+        "trisDelta": -2226
+      },
+      "BrewpubScene": {
+        "fps": 22,
+        "calls": 1015,
+        "tris": 1887623,
+        "fpsDelta": -16,
+        "callsDelta": 1,
+        "trisDelta": 112
+      },
+      "WineBarScene": {
+        "fps": 40,
+        "calls": 1015,
+        "tris": 1887623,
+        "fpsDelta": 2,
+        "callsDelta": 1,
+        "trisDelta": 112
+      },
+      "InteriorGuests": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887623,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 112
+      },
+      "InteriorStaff": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887779,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 268
+      },
+      "EntranceDoorPulse": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887773,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 262
+      },
+      "DeliveryVan": {
+        "fps": 36,
+        "calls": 1015,
+        "tris": 1887773,
+        "fpsDelta": -2,
+        "callsDelta": 1,
+        "trisDelta": 262
+      },
+      "MentorComment": {
+        "fps": 37,
+        "calls": 1015,
+        "tris": 1887773,
+        "fpsDelta": -1,
+        "callsDelta": 1,
+        "trisDelta": 262
+      },
+      "IncidentOutcomeBubble": {
+        "fps": 36,
+        "calls": 1015,
+        "tris": 1887773,
+        "fpsDelta": -2,
+        "callsDelta": 1,
+        "trisDelta": 262
+      },
+      "OsmLandmarks": {
+        "fps": 35,
+        "calls": 1009,
+        "tris": 1887653,
+        "fpsDelta": -3,
+        "callsDelta": -5,
+        "trisDelta": 142
+      },
+      "OsmTraffic": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887811,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 300
+      },
+      "OsmPedestrians": {
+        "fps": 38,
+        "calls": 1006,
+        "tris": 1817047,
+        "fpsDelta": 0,
+        "callsDelta": -8,
+        "trisDelta": -70464
+      },
+      "StreetLamps": {
+        "fps": 34,
+        "calls": 1011,
+        "tris": 1867883,
+        "fpsDelta": -4,
+        "callsDelta": -3,
+        "trisDelta": -19628
+      },
+      "VillageWindows": {
+        "fps": 36,
+        "calls": 1013,
+        "tris": 1881545,
+        "fpsDelta": -2,
+        "callsDelta": -1,
+        "trisDelta": -5966
+      },
+      "VillageVenues": {
+        "fps": 36,
+        "calls": 1012,
+        "tris": 1887663,
+        "fpsDelta": -2,
+        "callsDelta": -2,
+        "trisDelta": 152
+      },
+      "DistrictLabels": {
+        "fps": 37,
+        "calls": 1015,
+        "tris": 1887817,
+        "fpsDelta": -1,
+        "callsDelta": 1,
+        "trisDelta": 306
+      },
+      "VillageLife": {
+        "fps": 35,
+        "calls": 1015,
+        "tris": 1887817,
+        "fpsDelta": -3,
+        "callsDelta": 1,
+        "trisDelta": 306
+      },
+      "StreetArrivals": {
+        "fps": 33,
+        "calls": 1015,
+        "tris": 1887991,
+        "fpsDelta": -5,
+        "callsDelta": 1,
+        "trisDelta": 480
+      },
+      "LandmarkGatherers": {
+        "fps": 35,
+        "calls": 1002,
+        "tris": 1879637,
+        "fpsDelta": -3,
+        "callsDelta": -12,
+        "trisDelta": -7874
+      },
+      "OsmBoats": {
+        "fps": 36,
+        "calls": 1015,
+        "tris": 1887947,
+        "fpsDelta": -2,
+        "callsDelta": 1,
+        "trisDelta": 436
+      },
+      "ChimneySmoke": {
+        "fps": 35,
+        "calls": 1000,
+        "tris": 1886747,
+        "fpsDelta": -3,
+        "callsDelta": -14,
+        "trisDelta": -764
+      },
+      "StreetLabels": {
+        "fps": 37,
+        "calls": 1015,
+        "tris": 1888059,
+        "fpsDelta": -1,
+        "callsDelta": 1,
+        "trisDelta": 548
+      },
+      "OpeningMentor": {
+        "fps": 39,
+        "calls": 1015,
+        "tris": 1887947,
+        "fpsDelta": 1,
+        "callsDelta": 1,
+        "trisDelta": 436
+      }
+    },
+    "shadowsOff": {
+      "fps": 45,
+      "calls": 1015,
+      "tris": 1887947,
+      "fpsDelta": 7
+    },
+    "dpr1": {
+      "fps": 39,
+      "calls": 1015,
+      "tris": 1887991,
+      "fpsDelta": 1
+    }
+  }
+}

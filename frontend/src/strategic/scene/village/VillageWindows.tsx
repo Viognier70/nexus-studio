@@ -27,7 +27,7 @@ import { eveningProgress } from '../../../sim/clock';
 import { useOpeningEvening } from '../../opening/openingStage';
 import { venuesTonight, PLAYER_VENUE } from '../../../sim/village';
 import { COLOURS, LIGHTS } from '../../village/villageEvening';
-import { drawnOsmBuildings, FACADE_WINDOW, facadeWindowsOf, osmBuildingVolume } from '../OsmBuildings';
+import { lightingOsmBuildings, FACADE_WINDOW, facadeWindowsOf, osmBuildingVolume } from '../OsmBuildings';
 import { villageLive } from './villageLive';
 import { venueLightTargets } from './venueLight';
 
@@ -73,12 +73,15 @@ const PANE_PROUD_M = FACADE_WINDOW.depth / 2 + 0.012;
 export function buildWindows(): Win[] {
   const list: Win[] = [];
   const venueOf = new Map(Object.entries(VENUE_BUILDINGS).map(([id, bid]) => [bid, id]));
-  for (const b of drawnOsmBuildings()) {
+  for (const b of lightingOsmBuildings()) {
     if (b.poly.length < 4) continue;
     const baseId = b.id.split('#')[0];
     const venue = venueOf.get(baseId);
     if (venue === PLAYER_VENUE) continue; // vårt rum har sitt skal och sina fönster
     if (D19B_DARK_IDS.has(baseId)) continue; // stängd verksamhet — mörk på kvällen
+    // Kyrkan ska vara mörk (ingen kind-matchning normalt, men vi filtrerar
+    // explicit här för tydlighet).
+    if (b.kind === 'church') continue;
     const kind = b.kind ?? '';
     const poly = b.poly as Vec2[];
     const home = HOME_KINDS.has(kind) || (kind === 'yes' && area(poly) >= YES_HOME_M2[0] && area(poly) <= YES_HOME_M2[1]);

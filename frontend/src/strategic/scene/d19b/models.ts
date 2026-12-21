@@ -327,3 +327,45 @@ export const TORGET_ROTT: Model = {
     { t: 'box', x: 80, y: 5.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' }
   ]
 };
+
+// ---------- Torgets långhus (w869907962) ----------
+// Anders beslut 2026-12-21: bygg hela långhuset (50,9 × 16,8 m per OSM-OBB)
+// med kaféhusets fasad (rött, tre plan, vita lister) över hela längden.
+// Utan skyltar, utan påhittade detaljer. D19b `TORGET_GULDKRINGLAN`-mönstret
+// upprepas över 51 m istället för att repeteras för en 16 m-sektion.
+const TORGET_LONGHOUSE_LEN = 50.9;
+const TORGET_LONGHOUSE_DEPTH = 16.8;
+const TORGET_LONGHOUSE_STEP = 3.1;
+const TORGET_LONGHOUSE_WINS = Math.floor((TORGET_LONGHOUSE_LEN - 2) / TORGET_LONGHOUSE_STEP);
+const TORGET_LONGHOUSE_RED = '#9a3328';
+
+const longhouseSouthWins: WinSpec[] = [];
+// Rad 1 (bottenvåning, z=1.2): regelbundna fönster
+for (let i = 0; i < TORGET_LONGHOUSE_WINS; i++) {
+  longhouseSouthWins.push([1.2 + i * TORGET_LONGHOUSE_STEP, 1.2, 1.4, 2.0]);
+}
+// Dörrar (2 st, jämnt fördelade)
+longhouseSouthWins.push([TORGET_LONGHOUSE_LEN * 0.33 - 0.8, 0.6, 1.6, 2.8, 'door']);
+longhouseSouthWins.push([TORGET_LONGHOUSE_LEN * 0.66 - 0.8, 0.6, 1.6, 2.8, 'door']);
+// Rad 2 (andra våningen, z=4.3)
+for (let i = 0; i < TORGET_LONGHOUSE_WINS; i++) {
+  longhouseSouthWins.push([1.0 + i * TORGET_LONGHOUSE_STEP, 4.3, 1.4, 1.8]);
+}
+// Rad 3 (översta våningen, z=7.5 — små fönster)
+for (let i = 0; i < TORGET_LONGHOUSE_WINS; i++) {
+  longhouseSouthWins.push([1.0 + i * TORGET_LONGHOUSE_STEP, 7.5, 1.1, 1.2]);
+}
+
+export const TORGET_LONGHOUSE: Model = {
+  parts: [
+    // Huvudkroppen: 50,9 × 16,8 × 9,4m, röd, tre plan
+    { t: 'box', x: 0, y: 0, w: TORGET_LONGHOUSE_LEN, d: TORGET_LONGHOUSE_DEPTH, h: 9.4,
+      col: TORGET_LONGHOUSE_RED, win: { S: longhouseSouthWins }, frame: '#f4efe6' },
+    // Vit horisontell lister på z=3.6 (skiljer plan 1 från plan 2)
+    { t: 'box', x: 0, y: -0.06, z: 3.6, w: TORGET_LONGHOUSE_LEN, d: 0.06, h: 0.25,
+      col: '#f4efe6', noTop: true },
+    // Sadeltak på taket (streckat/unknown i D19b — kaféhusets tak saknar foto)
+    { t: 'gable', x: 0, y: 0, z: 9.4, w: TORGET_LONGHOUSE_LEN, d: TORGET_LONGHOUSE_DEPTH, h: 2.6,
+      axis: 'x', col: '#7d7a76', wall: TORGET_LONGHOUSE_RED, unknown: true }
+  ]
+};
