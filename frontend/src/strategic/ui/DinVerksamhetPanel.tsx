@@ -14,6 +14,7 @@ import { numberLocale } from '../../content/language';
 import { BUSINESS_CLASSES, ECONOMY, type BusinessClassId } from '../../sim/balance';
 import { classSpec, startLoanSek, upgradeDepositSek, weeklyRentSek } from '../../sim/economy';
 import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
+import { stepPriceSek } from '../../sim/ladder';
 import { LADDER } from '../../sim/balance';
 import { businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
@@ -90,13 +91,19 @@ function ValueTab() {
 
   const buildCard = (id: BusinessClassId, state: CardData['state']): CardData => {
     const spec = list.find((c) => c.id === id)!;
+    // ORDER 403 Del 6 (Anders 2026-12-20) — stegets pris ska läsas från EN
+    // funktion (ORDER 388 F §1: pris = insats + köpelån). Samma värde som
+    // GoalRow visar. Före detta gav upgradeDepositSek(vinbar) 158 kr
+    // medan GoalRow via stepPriceSek gav 84 338 kr — olika siffror.
+    const priceSek = state === 'owned'
+      ? startLoanSek(id)
+      : LADDER.playable.includes(id as (typeof LADDER.playable)[number])
+        ? stepPriceSek(id as (typeof LADDER.playable)[number], medals)
+        : (upgradeDepositSek(id, medals) || startLoanSek(id));
     return {
       id,
       state,
-      // ORDER 386 forts. (Anders 2026-12-14) — pris = startLoanSek + ev.
-      // upgradeDepositSek. För foodtruck visas startLoanSek direkt; för nästa
-      // steg visas upgradeDepositSek (det spelaren betalar för att ta steget).
-      priceSek: state === 'owned' ? startLoanSek(id) : (upgradeDepositSek(id, medals) || startLoanSek(id)),
+      priceSek,
       weeklyFixedSek: weeklyRentSek(id),
       seats: spec.seats,
       possibleTakeSek: Math.round(ECONOMY.normalWeeklyRevenueSek[id] / 6),

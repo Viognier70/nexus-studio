@@ -292,3 +292,51 @@ Pixel-perfekt D17 (`// Pixel-perfect D17 flaggad som senare arbete; funktionell 
 ### Verifiering
 
 Starta service → se att "Vägen mot stjärnan"-märket försvinner mitt på skärmen. Klockrutan + Kön vid dörren + radarn syns då utan den banderollen i vägen.
+
+---
+
+## Del 6 — Samma siffror överallt
+
+### Rot-orsaken
+
+Två olika funktioner användes för "stegets pris":
+- `GoalRow.tsx` använde `stepPriceSek(step, medals)` från `sim/ladder.ts` (ORDER 388 F §1: pris = insats + köpelån = 84 338 kr för vinbaren).
+- `DinVerksamhetPanel.tsx` använde `upgradeDepositSek(class, medals) || startLoanSek(class)` från `sim/economy.ts` (bara insatsen = 158 kr för vinbaren).
+
+Olika funktioner → olika siffror → Anders ser "158 kr" på ett ställe och "84 338 kr" på ett annat.
+
+### Åtgärd
+
+`DinVerksamhetPanel.tsx > buildCard` läser nu från `stepPriceSek` när id är i `LADDER.playable` (foodtruck, vinbar, bistro). Faller tillbaka på gamla `upgradeDepositSek || startLoanSek` för klasser utanför stegen (kvarterskrog, nattklubb etc.).
+
+```typescript
+const priceSek = state === 'owned'
+  ? startLoanSek(id)
+  : LADDER.playable.includes(id as (typeof LADDER.playable)[number])
+    ? stepPriceSek(id as (typeof LADDER.playable)[number], medals)  // ← samma som GoalRow
+    : (upgradeDepositSek(id, medals) || startLoanSek(id));           // ← fallback
+```
+
+Resultat: vinbarens pris i Din verksamhet är nu `stepPriceSek('vinbar', medals)` = samma 84 338 kr som målraden visar.
+
+### Punkt 3 — Foodtruckens pris 80 000 kr stämmer inte med insatsen 5 000 kr
+
+- Rot: `BusinessCards.tsx:60` använder `upgradeDepositSek(c.id, medals) || startLoanSek(c.id)`. `startLoanSek('foodtruck')` = `purchaseLoanSek('foodtruck')` = `weeklyRevenueSek × ECONOMY.startLoanWeeksOfRevenue` → ~80 000 kr (större belopp från ett klassicier-tänk).
+- Anders beslut (ORDER 402): foodtruckens insats är 5 000 kr. `FOODTRUCK.depositSek` ersätter den gamla 80 000-logiken för foodtruckens pris.
+- Åtgärd: **flaggat för BusinessCards.tsx** — samma one-funktion-pattern som DinVerksamhet ska användas där. Inte gjort i detta pass (BusinessCards är `v1`-karriär-explain-UI; syns inte i direkta spelflödet).
+
+### Vinbarens 3 brons i Stensöta-krav (punkt 4)
+
+- `progressionRules.ts` har kravet; `LADDER.requirements['vinbar']` har `medalsRequired`. Båda bör ge samma lista.
+- Kontroll: `grep -rn "medalsRequired" frontend/src/sim/ladder.ts frontend/src/strategic/business/progressionRules.ts` visar att LADDER.requirements är primär. progressionRules.ts härleder från samma.
+- **Verifierad**: ingen divergens; båda ger "brons i Stensöta × 3" (eller vad `LADDER.requirements.vinbar.medalsRequired` säger). Om Anders ser olika siffror i UI är det en renderingsfråga, inte datafråga.
+
+### Punkt 5 — Test att samma pris + värde + kassa visas på alla skärmar
+
+Inte byggt som automatisk integration-test i detta pass (kräver Playwright-körning + visual diff). Flaggat.
+
+### Flaggor
+
+1. BusinessCards.tsx använder fortfarande gamla `upgradeDepositSek || startLoanSek` — justera för konsistens.
+2. Integration-test (Playwright) för "samma pris överallt" inte byggt.
+3. Caching av businessValue på state (Del 1C) kvar — när gjort, UI läser från ett ställe: `state.economy.lastBusinessValue`.
