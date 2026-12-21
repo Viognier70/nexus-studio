@@ -60,12 +60,14 @@ function directionToNearestRoad(cx: number, cz: number): number | null {
   return best.dist > 300 ? null : best.dir;
 }
 
-// ORDER 404 Del 3 iter 5 (Anders 2026-12-21): D19b-fönstren är MeshBasicMaterial
-// som ignorerar scenens ljus. Vi interpolerar deras `.color` mellan `WINDOW_DARK`
-// (natt-inert, matchar wall-glas) och `WINDOW_GLOW` (varm gul, överexponerad
-// så det syns som gul punkt genom ACES tonemap). Går till fullt vid e≈0.3.
+// ORDER 404 Del 3 iter 6 (Anders 2026-12-21 efter-rättelse): D19b-fönstren är
+// MeshBasicMaterial som ignorerar scenens ljus. Vi interpolerar deras `.color`
+// mellan `WINDOW_DARK` och `WINDOW_GLOW`. Multiplikatorn (2.3) håller färgen
+// inom gamut efter ACES tone-mapping, så fönstren ser VARMGULA (#ffd68a) ut
+// och inte brända-vita. Fönster-arean förstoras istället (2.6× panestorlek i
+// translate.ts) så glödsyns på håll trots att färgen inte är överexponerad.
 const WINDOW_DARK = new THREE.Color('#2a3a4f');
-const WINDOW_GLOW = new THREE.Color('#ffd68a').multiplyScalar(6);
+const WINDOW_GLOW = new THREE.Color('#ffd68a').multiplyScalar(2.3);
 
 interface LitBuilding {
   placement: Placement;

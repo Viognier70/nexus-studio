@@ -29,7 +29,12 @@ const HIDE_UI = () => {
 // Spelets gatan-vy (CAMERA.cityDistance ≈ 95 m, pitch ~0.4) men från rätt
 // håll för att visa Måltidens södra fasad där de flesta fönstren sitter.
 // Fasadens normal pekar SW (145°) → kameran står till SW av centroid.
-const POSE = { fx: 575, fz: -70, dist: 95, yaw: -0.85, pitch: 0.45 };
+// Kameran står på riktigt frontalt läge mot Måltids södra fasad (y=0).
+// Fasaden pekar efter orientering mot närmaste gata (OSM-dir 145°, så fasad-
+// normalens komponenter i Three.js xz är ca (-0.82, +0.57) = SW). Kameran
+// måste stå NE av focus (positiv sin(yaw), negativ cos(yaw)) för att se fasaden.
+// yaw ≈ 2.11 rad (121°): sin=0.86, cos=-0.52.
+const POSE = { fx: 575, fz: -70, dist: 70, yaw: 2.11, pitch: 0.40 };
 
 const { chromium } = await import('playwright');
 const browser = await chromium.launch({ headless: false });

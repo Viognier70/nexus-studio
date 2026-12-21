@@ -140,10 +140,13 @@ function makeBox(p: BoxPart): THREE.Group {
       else if (kind === 'silver') mat = silverMat();
       else if (kind === 'round' || kind === 'arch' || !kind) { mat = winGlassMat(); lit = true; }
       else { mat = winGlassMat(); lit = true; }
-      // ORDER 404 Del 3 iter 5 (Anders 2026-12-21): lit-fönster får en 30 %
-      // större pane + en 2.2× bredare "halo"-plane bakom med samma emissive
-      // material så ljusspillet syns som gula punkter från byns vinkel.
-      const paneGeo = lit ? new THREE.PlaneGeometry(b * 1.3, h * 1.3) : pg;
+      // ORDER 404 Del 3 iter 6 (Anders 2026-12-21 efter-rättelse): lit-fönster
+      // får en 2.6× större pane (var 1.3×). Större area kompenserar för att
+      // vi sänker emissive-multiplikatorn (nu 2.3, var 6), så färgen inte
+      // bränns ut till vitt. Större gula fält syns från byns vinkel.
+      // Lit-fönster skalas upp 1.4× för synlighet på håll utan att
+      // grannfönster överlappar (Måltids rad: w=2.4m @ step=3.9m → 1.4×=3.4 < 3.9).
+      const paneGeo = lit ? new THREE.PlaneGeometry(b * 1.4, h * 1.4) : pg;
       pane = new THREE.Mesh(paneGeo, mat);
       if (lit) pane.userData.d19bLitWindow = true;
       const yCentre = z + v + h / 2;
@@ -343,10 +346,11 @@ function makeCyl(p: CylPart): THREE.Group {
         let litCyl = false;
         if (kind === 'silver') mat = silverMat();
         else { mat = winGlassMat(); litCyl = true; }
-        // Samma 30 %-upscaling för lit cyl-fönster som för box-fönster.
-        const pg = litCyl
-          ? new THREE.PlaneGeometry(b * 1.3, hh * 1.3)
-          : new THREE.PlaneGeometry(b, hh);
+        // Cyl-fönster (drum-rader) hålls på original-storlek. 2.6× som
+        // för box skulle få grannar att överlappa — segArc=20°, seg-bredd
+        // ≈2.8m → 2.6× pane 5m kolliderar in i båda granssegment; vertikala
+        // rader står 0.4-0.9 m isär. Panes står orörda; glödfärgen räcker.
+        const pg = new THREE.PlaneGeometry(b, hh);
         const pane = new THREE.Mesh(pg, mat);
         if (litCyl) pane.userData.d19bLitWindow = true;
         pane.position.set(
@@ -354,8 +358,12 @@ function makeCyl(p: CylPart): THREE.Group {
           z + v + hh / 2,
           -p.y - (p.r + 0.04) * Math.sin(a) // y norr → -z söderut; Math.sin ger norra riktningar
         );
-        // Rotera så normalen pekar ut från cylindern
-        pane.rotation.y = -a + Math.PI / 2;
+        // Rotera så normalen pekar UT från cylindern. OSM-pane normal
+        // (cos(a), sin(a)) blir i Three.js (cos(a), 0, -sin(a)). För att
+        // PlaneGeometry default normal (0,0,1) ska nå dit: rotateY(π/2+a).
+        // Tidigare -a+π/2 var felaktig (normalen inåt — fönsterna renderade
+        // back-face culled från utsidan, synliga bara från cylinderns insida).
+        pane.rotation.y = Math.PI / 2 + a;
         g.add(pane);
         if (frameCol) { /* frame is drawn as material color — skip stroke */ }
       }
