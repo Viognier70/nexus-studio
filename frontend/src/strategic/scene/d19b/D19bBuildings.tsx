@@ -64,8 +64,9 @@ function directionToNearestRoad(cx: number, cz: number): number | null {
 // än väggen så den syns på håll genom ACES tone-mapping — multiplicera redan
 // här (HDR-färg) utan att ändra ram-uppdateringens multiplikator.
 const WINDOW_GLOW = new THREE.Color('#ffc880').multiplyScalar(4);
-// Intensitet 8 vid full kväll — klar glöd på 130 m distance.
-const EMISSIVE_PEAK = 8;
+// ORDER 404 Del 3 iter 4 (Anders 2026-12-21): peak 20 så fönstren syns som
+// gula punkter från byns vinkel (130 m avstånd) mot den mörkare scenen.
+const EMISSIVE_PEAK = 20;
 
 interface LitBuilding {
   placement: Placement;

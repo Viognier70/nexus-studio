@@ -179,16 +179,16 @@ export const MALTID: Model = {
     { t: 'box', x: -2, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
     { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
     { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
-    // Runda mörka tornet. Högre än i D19b-ritningen så det syns UNDER
-    // takkanten från spelets snett-ovanifrån-kamera trots att glastaket är
-    // ogenomskinligt (Anders beslut 2026-12-21 iter 3). Drum-cylindern når
-    // nu 16,5 m — direkt under glastakets södra kant (18 m). Trumma + cone
-    // sträcker sig upp genom glaset och sticker upp 2 m ovanför nocken (19,6).
-    { t: 'cyl', x: 50, y: 6, r: 8, h: 16.5, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
-      rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5], [14.0, 1.6, 0.5]] },
-    { t: 'cyl', x: 50, y: 6, r: 8.1, z: 16.5, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
-    { t: 'cyl', x: 50, y: 6, r: 4.2, z: 16.5, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
-    { t: 'cone', x: 50, y: 6, z: 19.1, r: 3.2, h: 3.4, n: 16, col: '#d0a743' },
+    // Runda mörka tornet. Som i D19b-ritningen: står helt under glastaket
+    // (Anders beslut 2026-12-21 iter 4). Alla tre torndelarna + konen stannar
+    // under z=18 (glastakets södra kant). Syns under takkanten från spelets
+    // kamera — glastaket slutar vid y=-12 i söder, tornet står vid y=6 och
+    // glasets takkant döljer det inte helt.
+    { t: 'cyl', x: 50, y: 6, r: 8, h: 11.6, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
+      rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5]] },
+    { t: 'cyl', x: 50, y: 6, r: 8.1, z: 11.6, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
+    { t: 'cyl', x: 50, y: 6, r: 4.2, z: 11.6, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
+    { t: 'cone', x: 50, y: 6, z: 14.2, r: 3.2, h: 3.2, n: 16, col: '#d0a743' },
     // Glastaket (flackt sadeltak med färgade rutor) — ogenomskinligt.
     { t: 'slab', x: 30, y: -12, w: 40, d: 18, z0: 18.0, z1: 19.6, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
     { t: 'slab', x: 30, y: 6,   w: 40, d: 18, z0: 19.6, z1: 18.0, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },

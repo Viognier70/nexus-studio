@@ -53,7 +53,10 @@ const D19B_DARK_IDS = new Set<string>([
   'w869907963'  // Guldkringlan-husets del — stängt
 ]);
 const RAMP_PER_S = 2.2;
-const LIT_GAIN = { home: 2.2, venue: 2.8 };
+// ORDER 404 Del 3 iter 4 (Anders 2026-12-21): dubblat LIT_GAIN så bostadshus
+// och krogar syns tydligt som gula punkter från byns vinkel när scenen är
+// mörkare (nya SKY-kurvan). Tidigare 2.2 / 2.8.
+const LIT_GAIN = { home: 4.5, venue: 5.5 };
 
 const hash = (i: number, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;

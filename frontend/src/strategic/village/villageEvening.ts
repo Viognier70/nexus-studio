@@ -96,11 +96,18 @@ export const PHASES: { id: PhaseId; from: number; nameKey: string }[] = [
 
 /** Himlen och ljuset utomhus, interpolerat mellan nycklarna. */
 export interface SkyKey { e: number; bg: string; hemiSky: string; hemiGround: string; hemi: number; moon: string; moonI: number; lake: string; exposure: number }
+// ORDER 404 Del 3 iter 4 (Anders 2026-12-21): Mörkare kurva så scenen blir
+// tydligt blå och mörk från ~e=0.3 och framåt. Tidigare värden höll scenen
+// alltför ljus kl 20-21 (kvällen såg ut som dag för spelaren). Hemi + moon
+// intensitet halverade efter skymningen; hemiGround går mot mörkblått
+// istället för brunt; exposure sänkt så solens värme ersätts av blått
+// månljus. Fönstren (via emissive-boost i D19bBuildings och gain-mult i
+// VillageWindows) syns som varma punkter mot den mörka scenen.
 export const SKY: SkyKey[] = [
-  { e: 0, bg: '#7482a8', hemiSky: '#c8c4e2', hemiGround: '#6a5844', hemi: 4.4, moon: '#f0c090', moonI: 1.8, lake: '#5a7090', exposure: 1.35 },
-  { e: 0.14, bg: '#3a4870', hemiSky: '#94a4dc', hemiGround: '#4a3e32', hemi: 3.6, moon: '#b8c4f2', moonI: 2.0, lake: '#33507a', exposure: 1.4 },
-  { e: 0.32, bg: '#26304c', hemiSky: '#8494d2', hemiGround: '#3e3428', hemi: 3.1, moon: '#aebcf0', moonI: 2.0, lake: '#25395e', exposure: 1.45 },
-  { e: 1, bg: '#161d2e', hemiSky: '#6c7cb4', hemiGround: '#2e281e', hemi: 2.3, moon: '#9aa8e0', moonI: 1.6, lake: '#1a2840', exposure: 1.45 }
+  { e: 0,    bg: '#7482a8', hemiSky: '#c8c4e2', hemiGround: '#6a5844', hemi: 3.8, moon: '#f0c090', moonI: 1.6, lake: '#5a7090', exposure: 1.30 },
+  { e: 0.14, bg: '#3a4870', hemiSky: '#94a4dc', hemiGround: '#352e30', hemi: 2.4, moon: '#b8c4f2', moonI: 1.4, lake: '#33507a', exposure: 1.20 },
+  { e: 0.32, bg: '#26304c', hemiSky: '#6472b0', hemiGround: '#22283a', hemi: 1.4, moon: '#aebcf0', moonI: 1.0, lake: '#25395e', exposure: 1.00 },
+  { e: 1,    bg: '#0f1626', hemiSky: '#3a4880', hemiGround: '#141a2a', hemi: 0.9, moon: '#9aa8e0', moonI: 0.8, lake: '#141d30', exposure: 0.95 }
 ];
 
 /**

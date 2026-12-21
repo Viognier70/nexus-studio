@@ -14,10 +14,16 @@ import type { SkyKey } from './villageEvening';
  * solnedgången mot slutet (e 0,6) och slutar i en ljus sommarnatt (e 1), ljusare än höstens skymning (SKY e 0).
  * "moon" är solen och sedan nattens ljus, som i SKY.
  */
+// ORDER 404 Del 3 iter 4 (Anders 2026-12-21): Mörkare sommarkväll så scenen
+// tydligt går mot blått och mörkt kl 20-21 i stället för att se ut som dag
+// hela kvällen. Solen går ned omkring 21.30 i Grythyttan på midsommaren;
+// mellanläget kl 20-21 är fortfarande ljus men inte DAG. e=0.6 ska redan
+// visa en gyllene skymning som tippar över i blått, inte en ljus dag med
+// lite varmare toner.
 export const SUMMER_SKY: SkyKey[] = [
-  { e: 0, bg: '#a7c0dc', hemiSky: '#f6efe0', hemiGround: '#5f6c44', hemi: 6.4, moon: '#ffe6b8', moonI: 3.0, lake: '#4f7fae', exposure: 1.25 },
-  { e: 0.6, bg: '#d9b994', hemiSky: '#ffe0c0', hemiGround: '#55613c', hemi: 5.6, moon: '#ffc488', moonI: 2.6, lake: '#6a84b0', exposure: 1.28 },
-  { e: 1, bg: '#93a2c8', hemiSky: '#d4d2ee', hemiGround: '#4a5438', hemi: 4.9, moon: '#f4d2a8', moonI: 2.0, lake: '#4f6a98', exposure: 1.32 }
+  { e: 0,   bg: '#a7c0dc', hemiSky: '#f6efe0', hemiGround: '#5f6c44', hemi: 4.4, moon: '#ffe6b8', moonI: 2.4, lake: '#4f7fae', exposure: 1.20 },
+  { e: 0.6, bg: '#5a6d8c', hemiSky: '#889ab8', hemiGround: '#3a4530', hemi: 1.8, moon: '#ffa070', moonI: 1.2, lake: '#3a5078', exposure: 1.00 },
+  { e: 1,   bg: '#1b2740', hemiSky: '#4458a0', hemiGround: '#1f2632', hemi: 0.8, moon: '#8ea5d8', moonI: 0.8, lake: '#1c2940', exposure: 0.90 }
 ];
 
 /** Markens färger på sommaren (OsmTerrain.tsx): grönare bete, torrt hö i stället för bar jord. Höstens står där. */
