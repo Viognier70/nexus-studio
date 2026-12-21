@@ -17,12 +17,14 @@ import { bestVenueForGuestType, PLAYER_VENUE, POOL_TYPES, venuesTonight } from '
 import { plannedVillage } from './villageLive';
 import { routeBetween, routeLength, walkNetwork } from '../strategic/content/villageNetwork';
 import { CAMPUS_POINT, truckSpotPlace, venuePlaces, villageSources } from '../strategic/content/villagePlaces';
-import { CLOCK, GUEST_TYPES, INCIDENTS, SITTING, TENSION, VILLAGE } from './balance';
+import { CLOCK, GUEST_TYPES, INCIDENTS, SITTING, TENSION, VILLAGE, ECONOMY } from './balance';
 import { clockMinutes } from './clock';
 import { makeGuest } from '../strategic/simulation/model';
 import { PACE_RANGE as D19_PACE_RANGE, STEP_FREQ_RANGE as D19_STEP_FREQ, partyPace as d19PartyPace, individualStepPhase as d19Phase } from '../strategic/content/d19/walkerRules';
 
-type WalkerKind = 'student' | 'middle' | 'high' | 'social' | 'billionaire' | 'tourist';
+// ORDER 403 (Anders 2026-12-20) — 'resident' (bybo) tillagd: walkers som
+// går i byn men inte materialiseras som gäster hos spelaren.
+type WalkerKind = 'student' | 'middle' | 'high' | 'social' | 'billionaire' | 'tourist' | 'resident';
 type GroupId = 'student' | 'middle' | 'high' | 'tourist' | 'resident' | 'other';
 
 const WALK_M_PER_GAME_MIN = 12;
@@ -31,11 +33,11 @@ const WALK_M_PER_GAME_MIN = 12;
 // kompatibilitet med fallback); den verkliga farten slumpas per walker nedan
 // via d19PaceMultiplier() ur PACE_RANGE. social och billionaire saknar D19-
 // motsvarighet och faller tillbaka på de gamla värdena.
-const TYPE_PACE: Record<WalkerKind, number> = { student: 1.4, middle: 1.3, high: 1.3, social: 0.95, billionaire: 0.55, tourist: 0.95 };
+const TYPE_PACE: Record<WalkerKind, number> = { student: 1.4, middle: 1.3, high: 1.3, social: 0.95, billionaire: 0.55, tourist: 0.95, resident: 1.15 };
 // D19-mappning: sim-WalkerKind → D19 GuestTypeId. social/billionaire finns inte
 // i D19; de använder fortfarande TYPE_PACE direkt.
 const D19_MAP: Partial<Record<WalkerKind, 'student' | 'medel' | 'hog' | 'turist' | 'bybo'>> = {
-  student: 'student', middle: 'medel', high: 'hog', tourist: 'turist'
+  student: 'student', middle: 'medel', high: 'hog', tourist: 'turist', resident: 'bybo'
 };
 // Hash-baserad slug i [0,1), deterministisk per walker-nyckel.
 function keySlug(key: string): number {
@@ -205,6 +207,59 @@ export function planEveningSim(state: SimulationState): SimWalkerPlan[] {
       byCar: false
     });
   }
+
+  // ORDER 403 (Anders 2026-12-20) — turister + bybor.
+  // Turister: GUEST_TYPES.touristShare.<businessClass> (null → 0 tills Anders ger värde).
+  // Bybor: GUEST_TYPES.residentShare.<businessClass>; de materialiseras ALDRIG
+  // som gäster (bybo-walkern har venueId = 'resident-walk' som ingen venue
+  // matchar — de passerar byn utan att äta). Fart från D19 via d19PaceMs().
+  const touristShare = GUEST_TYPES.touristShare[state.economy.businessClass ?? 'default'] ?? GUEST_TYPES.touristShare.default;
+  const residentShare = GUEST_TYPES.residentShare.default;
+  const cap = ECONOMY.normalWeeklyRevenueSek[state.economy.businessClass ?? 'foodtruck'] / 20; // Grov proxy för kvällens cap
+  if (touristShare && touristShare > 0) {
+    // Turister: läggs till vid spelaren venue, som gäster.
+    const turistCount = Math.round(cap * touristShare);
+    for (let i = 0; i < turistCount; i++) {
+      const srcInfo = startNodeFor('tourist', rng, doorPointOf(PLAYER_VENUE, venues));
+      const sourcePoint = g.nodes[srcInfo.node] as Vec2;
+      const at = ARRIVE_FROM_MIN + rng.next() * (ARRIVE_UNTIL_MIN - ARRIVE_FROM_MIN);
+      const route = routeBetween(g, srcInfo.node, doorNodeFor(PLAYER_VENUE, venues));
+      const length = route.length >= 2 ? routeLength(route) : 100;
+      const travel = length / (WALK_M_PER_GAME_MIN * d19PaceMs(`tourist:${i}`, 'tourist') / (WALK_M_PER_GAME_MIN / 60));
+      out.push({
+        key: `tourist:${i}`,
+        type: 'tourist',
+        groupId: 'tourist',
+        n: 1, venueId: PLAYER_VENUE, sourceNodeId: srcInfo.node, sourcePoint,
+        straightLineToVenueM: Math.hypot(sourcePoint[0] - doorPointOf(PLAYER_VENUE, venues)[0], sourcePoint[1] - doorPointOf(PLAYER_VENUE, venues)[1]),
+        bornAtMin: at - travel, arrivesAtMin: at, homeId: srcInfo.homeId, byCar: false
+      });
+    }
+  }
+  if (residentShare && residentShare > 0) {
+    // Bybor: walkers-only, venueId pekar inte på någon riktig venue —
+    // reducern materialiserar aldrig dem som sim.guests. De syns i radarn
+    // (groupId 'resident', ORDER 404 Del 2) och i scenen (via L.walkers).
+    const residentCount = Math.round(cap * residentShare);
+    for (let i = 0; i < residentCount; i++) {
+      const srcInfo = startNodeFor('resident', rng, doorPointOf(PLAYER_VENUE, venues));
+      const sourcePoint = g.nodes[srcInfo.node] as Vec2;
+      const at = ARRIVE_FROM_MIN + rng.next() * (ARRIVE_UNTIL_MIN - ARRIVE_FROM_MIN);
+      // Bybon går förbi vagnen men stannar inte — travel till "resident-walk" markör.
+      const travel = 300 / (d19PaceMs(`resident:${i}`, 'resident') * 60); // 300 m i game-minuter
+      out.push({
+        key: `resident:${i}`,
+        type: 'resident',
+        groupId: 'resident',
+        n: 1,
+        venueId: 'resident-walk', // Flaggvärde — reducern materialiserar inte
+        sourceNodeId: srcInfo.node, sourcePoint,
+        straightLineToVenueM: 300,
+        bornAtMin: at - travel, arrivesAtMin: at, homeId: srcInfo.homeId, byCar: false
+      });
+    }
+  }
+
   return out.sort((a, b) => a.bornAtMin - b.bornAtMin);
 }
 

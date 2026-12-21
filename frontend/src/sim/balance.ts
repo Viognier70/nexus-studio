@@ -2920,6 +2920,12 @@ export const GUEST_TYPES = {
     default: { student: 0.2, middle: 0.55, high: 0.25 },
     ölkrogen: { student: 0.4, middle: 0.45, high: 0.15 }
   } as Record<string, { student: number; middle: number; high: number }>,
+  // ORDER 403 (Anders 2026-12-20) — tourist och resident ligger UTANFÖR share-
+  // tabellen. Turister är gäster men har NULL-andel tills Anders ger värde
+  // (D19 lämnade frågan öppen). Bybor materialiseras ALDRIG som gäster;
+  // de genereras som walkers-only i villageWalkers.ts.
+  touristShare: { default: null as number | null, ölkrogen: null as number | null } as Record<string, number | null>,
+  residentShare: { default: null as number | null } as Record<string, number | null>,
   walkInShare: 0.15,
   // När typen brukar komma, i spelminuter efter att servicen börjat
   // (18.00). Före den tiden kommer inga bokade gäster av typen.

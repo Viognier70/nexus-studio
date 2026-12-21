@@ -38,8 +38,16 @@ import { calendarFor } from './calendar';
 import { hashKey, signedKey } from '../strategic/util/hash';
 import type { SimulationState } from '../strategic/types';
 
+// POOL_TYPES är gäst-pool:en (typer som materialiseras som gäster hos spelaren).
+// Behålls på 3 typer (student/middle/high) för att inte bryta API:er överallt.
 export type PoolType = 'student' | 'middle' | 'high';
 export const POOL_TYPES: readonly PoolType[] = ['student', 'middle', 'high'];
+// ORDER 403 (Anders 2026-12-20) — WALKER_TYPES är den större listan som
+// villageWalkers.ts använder för att generera walkers. Turister är gäster
+// (har PoolType-rad för materialisation om share > 0). Bybor är walkers-only
+// (de går i byn men äter inte — flaggat i villageWalkers.ts).
+export type WalkerType = PoolType | 'tourist' | 'resident';
+export const WALKER_TYPES: readonly WalkerType[] = ['student', 'middle', 'high', 'tourist', 'resident'];
 export type RivalId = (typeof VILLAGE.rivals)[number]['id'];
 export type TruckSpot = (typeof VILLAGE.truckSpots)[number];
 export type RivalControl = 'computer' | 'human';

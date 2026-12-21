@@ -20,6 +20,9 @@ export function plannedVillage(state: SimulationState): VenueEvening[] {
   const capRaw = dailyGuestCap(state);
   const cap = Number.isFinite(capRaw) ? capRaw : 0;
   const shares = GUEST_TYPES.share[state.businessClass] ?? GUEST_TYPES.share.default;
+  // ORDER 403 (Anders 2026-12-20) — tourist och resident ligger utanför
+  // typeGuests här eftersom PoolType har bara 3 kategorier. Tourister är
+  // gäster men utan andel; läggs till när Anders ger värde.
   const playerTypes = { student: cap * shares.student, middle: cap * shares.middle, high: cap * shares.high };
   return villageEvening(state, { guests: cap, revenueSek: 0, typeGuests: playerTypes });
 }

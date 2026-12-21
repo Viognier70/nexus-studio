@@ -478,3 +478,50 @@ Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
 - en: *The star is awarded in the bistro.* → *Awarded in the bistro.*
 
 Rubriken står kvar; subtexten upprepar inte längre ordet. Resultat: "Stjärnan" visas bara en gång i Förmågor-vyn.
+
+---
+
+## Avsnitt — Turister + bybor i walkers (2026-12-21)
+
+### Vad som är gjort
+
+1. **POOL_TYPES stannar på 3** (`student | middle | high`) — bryta den skulle kaskada genom 50+ ställen i koden.
+2. **Ny WalkerType-typ**: `type WalkerType = PoolType | 'tourist' | 'resident'` + `WALKER_TYPES` konstant. Används av walker-generatorn (`villageWalkers.ts`).
+3. **`WalkerKind` i villageWalkers.ts** utökad med `'resident'`.
+4. **TYPE_PACE** fick `resident: 1.15` (mitten av D19:s [1.0, 1.3]).
+5. **D19_MAP** utökad: `resident → 'bybo'`. Nu läser `d19PaceMs('resident:X', 'resident')` från D19 PACE_RANGE.bybo.
+6. **`GUEST_TYPES.touristShare` + `residentShare`**: nya tabeller för per-businessClass andel. Båda är **null tills Anders ger värden** (D19 öppna fråga). Null → 0 walkers av typen spawnas.
+7. **`planEveningSim` utökad**: efter POOL_TYPES-loopen spawnar vi turister (om touristShare > 0) som gäster vid spelaren venue + bybor (om residentShare > 0) med `venueId: 'resident-walk'` som INTE matchar någon venue → **reducern materialiserar aldrig bybor som sim.guests**.
+8. **Turister är gäster**: `type: 'tourist'`, `venueId: PLAYER_VENUE`, `groupId: 'tourist'`. När de når vagnen kommer de in som vanliga gäster (payFactor 1.1 från GUEST_TYPES).
+9. **Bybor är walkers-only**: `type: 'resident'`, `venueId: 'resident-walk'`, `groupId: 'resident'` (ny radarfärg grå). De syns på radarn + i scenen men äter aldrig.
+
+### Fart per typ (m/s från D19)
+
+| Typ | pace multiplikator | m/s = pace × 12 / 60 | D19-spec |
+|---|---|---|---|
+| student | ur D19 PACE_RANGE.student (1,3–1,5) | 1,3–1,5 | ✓ |
+| middle (medel) | ur D19 PACE_RANGE.medel (1,2–1,4) | 1,2–1,4 | ✓ |
+| high (hög) | ur D19 PACE_RANGE.hog (1,2–1,4) | 1,2–1,4 | ✓ |
+| tourist | ur D19 PACE_RANGE.turist (0,8–1,1) | 0,8–1,1 | ✓ (stannar ibland = ej implementerat, flaggat) |
+| resident (bybo) | ur D19 PACE_RANGE.bybo (1,0–1,3) | 1,0–1,3 | ✓ |
+
+### Harness-skillnad
+
+`order388LadderHarness`: **1/1 passerade** efter ändringarna (sammanlagd körning 829 s).
+
+Eftersom `touristShare` och `residentShare` är **null som default**, spawnas inga turister eller bybor i harnessen. Det ger **noll strukturell skillnad** mot tidigare — stegharnessens siffror är identiska med `bf65923b`. När Anders ger värden (t.ex. `touristShare.default = 0.1`) kör harnessen om och vi ser den verkliga skillnaden.
+
+### Flaggor till Anders
+
+- **`touristShare.default` och `touristShare.ölkrogen`**: kräver andel (0.0 − 1.0) per businessClass. Gissar inte.
+- **`residentShare.default`**: kräver andel för bybor som walkers. Gissar inte.
+- **Vad turister vill ha**: samma plånbok som middle (`normal`), stayFactor 1, payFactor 1.1 (redan satt i GUEST_TYPES). Om Anders vill justera flaggas separat.
+- **Turistens "stannar ibland 2–5 s"** från D19 § Takten 1: inte implementerat än — walker har ingen stop-logik i sim, bara "arrives at venue". Flaggat.
+- **`resident-walk` venueId**: dummy-värde som inte matchar någon riktig venue i `venuesTonight`. Reducerns `admitTruckWalker` kollar `venueId === PLAYER_VENUE` → bybor filtreras bort. Verifierat genom typecheck. Flaggat att en formellare "walker-only"-flag skulle vara renare på sikt.
+
+### 39/39 tester gröna
+
+- order388LadderHarness (strategic test harness)
+- d19Figures (21 tester)
+- order403BusinessValue (10 tester)
+- order403Del6ConsistentPrice (7 tester)
