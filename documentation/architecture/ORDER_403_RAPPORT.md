@@ -462,3 +462,19 @@ Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
 ### Flaggor kvar
 
 - Kvällens insats mot kön (punkt 2) — behöver riktad analys av `.nxs-kvallsinsats` + `.nx-queue` positioner. Flaggat.
+
+---
+
+## Del 7 (fortsatt) — Stjärnan bara en gång (2026-12-21)
+
+### Rot
+
+`ShopScreen.tsx:168-170` renderar `<Star /> Stjärnan` (rubrik) + `<span>Stjärnan delas ut i bistron.</span>` (subtext). Ordet "Stjärnan" dubbleras.
+
+### Åtgärd
+
+`strings.ladder.starInBistro`:
+- sv: *Stjärnan delas ut i bistron.* → *Delas ut i bistron.*
+- en: *The star is awarded in the bistro.* → *Awarded in the bistro.*
+
+Rubriken står kvar; subtexten upprepar inte längre ordet. Resultat: "Stjärnan" visas bara en gång i Förmågor-vyn.

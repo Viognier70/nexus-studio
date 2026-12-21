@@ -705,7 +705,10 @@ export const TABLE = {
     notYet: { sv: 'Inte än', en: 'Not yet' },
     notYetNote: { sv: 'Erbjudandet står kvar. Det kostar inget att vänta.', en: 'The offer stands. Waiting costs nothing.' },
     standing: { sv: (t: string) => `Åsas erbjudande står kvar: ${t}`, en: (t: string) => `Åsa’s offer still stands: ${t}` },
-    starInBistro: { sv: 'Stjärnan delas ut i bistron.', en: 'The star is awarded in the bistro.' },
+    // ORDER 403 Del 7 punkt 2 (Anders 2026-12-20) — "Stjärnan" ska bara visas
+    // en gång i Förmågor-vyn. Rubriken "Stjärnan" står ovanför; subtexten
+    // behöver inte upprepa ordet.
+    starInBistro: { sv: 'Delas ut i bistron.', en: 'Awarded in the bistro.' },
     yourWay: { sv: 'Din väg', en: 'Your way' },
     steps: {
       sv: { foodtruck: 'Foodtruck', kvarterskrog: 'Kvarterskrog', vinbar: 'Vinbar', olhall: 'Ölhall', bistro: 'Bistro', nattklubb: 'Nattklubb med matsal och dans', soigne: 'Soigné', gastgiveri: 'Gästgiveri med hotell' } as Record<string, string>,
