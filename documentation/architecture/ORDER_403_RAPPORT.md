@@ -240,3 +240,22 @@ Anders rapporterade 7 problem på morgonen. Jag har fixat de tre med tydlig rot-
 `reports/order402/1280x720-hjul-samiskt-resultat.png` + 390×844: flaggorna syns ytterst i varje fält, inklusive samiskt (sapmi-flaggan). Samiskt landar som resultat (`pickPartySize`-stub gör det i script). Listan höger visar också samiskt som valbar (fjärde i PLAYABLE).
 
 Samiskt valbarhet (ORDER 402 kvar sedan dess): `PLAYABLE.includes('samiskt')` → `true`. Verifierat visuellt och i `order402` screenshot-bevis.
+
+---
+
+## Del 4 — Meny och satsningar-panelen
+
+### Rot-orsaken
+
+`SatsningarPanel.tsx` (D17-panelen inuti ForberedKvallens Meny-flik) hade:
+- 3-kolumners-grid utan `alignItems: start` → en kolumn med färre kort sträcker ut tomrummet under (Marknadsföring under Små).
+- `noPrognosis`-texten i headern utan `maxWidth` → den flödar in i menykolumnen i smalare viewports.
+- `gridTemplateColumns: 'repeat(3, 1fr)'` utan `minmax(0, 1fr)` → innehåll som inte vill krympa pushar kolumn-bredden och skär av (Gästkock-färgrutan).
+
+### Åtgärder
+
+1. `gridTemplateColumns: 'repeat(3, minmax(0, 1fr))'` — kolumner krymper och innehåll klipps/wrappar i stället för att skjuta ut.
+2. `alignItems: 'start'` — kort hamnar i toppen av sin kolumn, inget tomt sträckande.
+3. Header-texten `noPrognosis` fick `maxWidth: '240px'` + `textAlign: 'right'`; header fick `flexWrap: 'wrap'` + `gap: '8px'` för smala vyer.
+
+Pixel-perfekt D17 (`// Pixel-perfect D17 flaggad som senare arbete; funktionell nu.` ur ForberedKvallen) är fortfarande flaggad; de här fixarna löser Anders primära rapport (ur-led, överlapp).

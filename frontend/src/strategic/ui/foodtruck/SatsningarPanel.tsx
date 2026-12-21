@@ -210,15 +210,21 @@ export function SatsningarPanel() {
       padding: '16px', display: 'grid', gap: '12px',
       background: '#ede1c8', color: '#2c1e15', maxWidth: '100%'
     }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <div>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ minWidth: 0 }}>
           <div className="nx-label" style={{ color: '#9e3b2c' }}>{s.tab}</div>
           <h2 style={{ margin: 0, fontFamily: 'Young Serif, serif' }}>{s.heading}</h2>
         </div>
-        <span style={{ fontSize: '0.8em', opacity: 0.7 }}>{s.noPrognosis}</span>
+        {/* ORDER 403 Del 4 (Anders 2026-12-20) — noPrognosis-texten höll ingen
+            maxbredd och flödade in i menykolumnen i smalare viewports. */}
+        <span style={{ fontSize: '0.8em', opacity: 0.7, maxWidth: '240px', textAlign: 'right' }}>{s.noPrognosis}</span>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+      {/* ORDER 403 Del 4 (Anders 2026-12-20) — tre JÄMNA kolumner, varje kort
+          inom sin kolumn. alignItems: start så en kolumn med färre kort inte
+          sträcker ut tomrummet under. minWidth: 0 så cellinnehåll kan krympa
+          i smala viewports i stället för att flöda över menykolumnen. */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '12px', alignItems: 'start' }}>
         {/* KOLUMN: Små */}
         <div data-testid="satsningar-col-small" style={{ display: 'grid', gap: '8px' }}>
           <div className="nx-label" style={{ textAlign: 'center', letterSpacing: '0.1em' }}>{s.cols.small}</div>
