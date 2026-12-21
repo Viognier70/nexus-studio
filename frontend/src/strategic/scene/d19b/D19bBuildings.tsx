@@ -60,17 +60,16 @@ function directionToNearestRoad(cx: number, cz: number): number | null {
   return best.dist > 300 ? null : best.dir;
 }
 
-// Varm gul glöd för tända fönster på kvällen. Måste vara BRA mycket ljusare
-// än väggen så den syns på håll genom ACES tone-mapping — multiplicera redan
-// här (HDR-färg) utan att ändra ram-uppdateringens multiplikator.
-const WINDOW_GLOW = new THREE.Color('#ffc880').multiplyScalar(4);
-// ORDER 404 Del 3 iter 4 (Anders 2026-12-21): peak 20 så fönstren syns som
-// gula punkter från byns vinkel (130 m avstånd) mot den mörkare scenen.
-const EMISSIVE_PEAK = 20;
+// ORDER 404 Del 3 iter 5 (Anders 2026-12-21): D19b-fönstren är MeshBasicMaterial
+// som ignorerar scenens ljus. Vi interpolerar deras `.color` mellan `WINDOW_DARK`
+// (natt-inert, matchar wall-glas) och `WINDOW_GLOW` (varm gul, överexponerad
+// så det syns som gul punkt genom ACES tonemap). Går till fullt vid e≈0.3.
+const WINDOW_DARK = new THREE.Color('#2a3a4f');
+const WINDOW_GLOW = new THREE.Color('#ffd68a').multiplyScalar(6);
 
 interface LitBuilding {
   placement: Placement;
-  materials: THREE.MeshStandardMaterial[]; // alla fönster-material med userData.d19bLitWindow
+  materials: THREE.MeshBasicMaterial[]; // alla fönster-material med userData.d19bLitWindow
 }
 
 export function D19bBuildings() {
@@ -97,10 +96,10 @@ export function D19bBuildings() {
       root.add(outer);
       // Samla alla fönster-material för kvällsljuset.
       if (place.litAtEvening) {
-        const mats: THREE.MeshStandardMaterial[] = [];
+        const mats: THREE.MeshBasicMaterial[] = [];
         outer.traverse((o) => {
-          if (o.userData?.d19bLitWindow && (o as THREE.Mesh).material instanceof THREE.MeshStandardMaterial) {
-            mats.push((o as THREE.Mesh).material as THREE.MeshStandardMaterial);
+          if (o.userData?.d19bLitWindow && (o as THREE.Mesh).material instanceof THREE.MeshBasicMaterial) {
+            mats.push((o as THREE.Mesh).material as THREE.MeshBasicMaterial);
           }
         });
         litList.push({ placement: place, materials: mats });
@@ -111,27 +110,29 @@ export function D19bBuildings() {
 
   // Kvällsljuset: tänd fönstren när eveningProgress är inom hemmens tändintervall.
   const sim = useSimState();
+  const tmp = useMemo(() => new THREE.Color(), []);
   useFrame(() => {
     const e = eveningProgress(sim);
-    // Målintensitet per e: 0 på dagen, ramp upp från e=0.05 till e=0.25,
-    // platå tills e=0.75, ramp ned till 0 vid e=0.95 (när hemmen går och
-    // lägger sig). EMISSIVE_PEAK = 8 ger klar glöd genom ACES tone-mapping.
-    let intensity = 0;
+    // Faktor 0 (dag) → 1 (full kväll). Ramp upp från e=0.05 till e=0.25
+    // (nästan omedelbart när skymningen börjar), platå till e=0.8, ramp
+    // ned till 0 vid e=0.95 (hemmen släcks för natten).
+    let k = 0;
     if (e !== null) {
-      if (e < 0.05) intensity = 0;
-      else if (e < 0.25) intensity = ((e - 0.05) / 0.2) * EMISSIVE_PEAK;
-      else if (e < 0.75) intensity = EMISSIVE_PEAK;
-      else if (e < 0.95) intensity = ((0.95 - e) / 0.2) * EMISSIVE_PEAK;
-      else intensity = 0;
+      if (e < 0.05) k = 0;
+      else if (e < 0.25) k = (e - 0.05) / 0.2;
+      else if (e < 0.8) k = 1;
+      else if (e < 0.95) k = (0.95 - e) / 0.15;
+      else k = 0;
     }
     for (const lb of litList) {
       for (const m of lb.materials) {
-        if (m.emissiveIntensity !== intensity) {
-          m.emissive.copy(WINDOW_GLOW);
-          m.emissiveIntensity = intensity;
-          m.needsUpdate = false; // standardMaterial emissive-ändring kräver inte recompile
-        }
+        tmp.copy(WINDOW_DARK).lerp(WINDOW_GLOW, k);
+        m.color.copy(tmp);
       }
+    }
+    if (typeof document !== 'undefined' && litList.length > 0 && litList[0].materials.length > 0) {
+      const m = litList[0].materials[0];
+      document.body.dataset.d19bSampleColor = `${m.color.r.toFixed(2)},${m.color.g.toFixed(2)},${m.color.b.toFixed(2)}`;
     }
   });
 

@@ -5,8 +5,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const QUICK_DIR = resolve(HERE, '../reports/order404-d19b-overhead/quick-v5');
-const COMPARE_DIR = resolve(HERE, '../reports/order404-d19b-overhead/compare-v5');
+const QUICK_DIR = resolve(HERE, '../reports/order404-d19b-overhead/quick-v7');
+const COMPARE_DIR = resolve(HERE, '../reports/order404-d19b-overhead/compare-v7');
 const D19B_DIR = resolve(HERE, '../../documentation/leveranser/nexus-leverans-2026-12-21-d19b-byggnaderna/kontrollbilder/1280x720');
 mkdirSync(COMPARE_DIR, { recursive: true });
 

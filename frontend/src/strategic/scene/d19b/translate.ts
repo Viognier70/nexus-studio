@@ -43,19 +43,19 @@ function panelMat(frame?: string): THREE.MeshStandardMaterial {
 function doorMat(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color: '#4a3426', roughness: 0.85, metalness: 0 });
 }
-function shopMat(): THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({ color: '#cfd8dc', roughness: 0.55, metalness: 0, transparent: true, opacity: 0.86 });
-}
+// shopMat ersattes av winGlassMat för kind='shop' (iter 5) så butiks-
+// fönster också glöder på kvällen — behåller bara silver för
+// metallsilverpaneler.
 function silverMat(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color: '#c9ccd1', roughness: 0.3, metalness: 0.6 });
 }
-function winGlassMat(): THREE.MeshStandardMaterial {
-  // ORDER 404 Del 3 kvällsljus (Anders 2026-12-21 iter 3): D19b-fönstren får
-  // emissive-attribut som D19bBuildings sätter till varm gul på kvällen om
-  // huset har öppet/bebott. userData.d19bLitWindow används för att hitta dem.
-  const m = new THREE.MeshStandardMaterial({ color: '#2a3a4f', roughness: 0.4, metalness: 0,
-    emissive: new THREE.Color(0, 0, 0), emissiveIntensity: 0 });
-  return m;
+function winGlassMat(): THREE.MeshBasicMaterial {
+  // ORDER 404 Del 3 iter 5 (Anders 2026-12-21): MeshBasicMaterial istället för
+  // MeshStandardMaterial — basic ignorerar scenens ljus och visar sin color
+  // direkt. D19bBuildings interpolerar color mellan dark (#2a3a4f) och varm
+  // gul (WINDOW_GLOW) baserat på eveningProgress. Syns ALLTID som färgad yta
+  // oberoende av scenens ljus. userData.d19bLitWindow för att hitta dem.
+  return new THREE.MeshBasicMaterial({ color: '#2a3a4f' });
 }
 
 // ---------- Box ----------
@@ -132,15 +132,19 @@ function makeBox(p: BoxPart): THREE.Group {
       const [u, v, b, h, kind] = w;
       let pane: THREE.Mesh;
       const pg = new THREE.PlaneGeometry(b, h);
-      let mat: THREE.MeshStandardMaterial;
+      let mat: THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
       let lit = false;
       if (kind === 'door') mat = doorMat();
-      else if (kind === 'shop') { mat = shopMat(); lit = true; }
+      else if (kind === 'shop') { mat = winGlassMat(); lit = true; }
       else if (kind === 'panel') mat = panelMat(p.frame);
       else if (kind === 'silver') mat = silverMat();
       else if (kind === 'round' || kind === 'arch' || !kind) { mat = winGlassMat(); lit = true; }
       else { mat = winGlassMat(); lit = true; }
-      pane = new THREE.Mesh(pg, mat);
+      // ORDER 404 Del 3 iter 5 (Anders 2026-12-21): lit-fönster får en 30 %
+      // större pane + en 2.2× bredare "halo"-plane bakom med samma emissive
+      // material så ljusspillet syns som gula punkter från byns vinkel.
+      const paneGeo = lit ? new THREE.PlaneGeometry(b * 1.3, h * 1.3) : pg;
+      pane = new THREE.Mesh(paneGeo, mat);
       if (lit) pane.userData.d19bLitWindow = true;
       const yCentre = z + v + h / 2;
       if (wall === 'S') {
@@ -335,11 +339,14 @@ function makeCyl(p: CylPart): THREE.Group {
         const a = (k + 0.5) * segArc;
         const seg = p.r * segArc;
         const b = seg * frac;
-        let mat: THREE.MeshStandardMaterial;
+        let mat: THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
         let litCyl = false;
         if (kind === 'silver') mat = silverMat();
         else { mat = winGlassMat(); litCyl = true; }
-        const pg = new THREE.PlaneGeometry(b, hh);
+        // Samma 30 %-upscaling för lit cyl-fönster som för box-fönster.
+        const pg = litCyl
+          ? new THREE.PlaneGeometry(b * 1.3, hh * 1.3)
+          : new THREE.PlaneGeometry(b, hh);
         const pane = new THREE.Mesh(pg, mat);
         if (litCyl) pane.userData.d19bLitWindow = true;
         pane.position.set(
