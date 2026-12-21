@@ -169,7 +169,9 @@ export const STRINGS = {
   'lesson.next': { sv: 'Till kvällsberättelsen', en: 'Tonight’s story' },
 
   // ── Practice (Måltidens hus) ─────────────────────────────────
-  'house.name': { sv: 'Måltidens hus', en: 'The House of the Meal' },
+  // D19b v4 (Anders 2026-12-21 18:24): "Måltidens hus, campus" — campus är Måltidens hus,
+  // ingen separat byggnad finns.
+  'house.name': { sv: 'Måltidens hus, campus', en: 'The House of the Meal, campus' },
   'practice.kicker': { sv: 'Övning · ingen medalj står på spel', en: 'Practice · no medal at stake' },
   'practice.exam': { sv: 'Prov', en: 'Exam' },
   'practice.again': { sv: 'Frågan kommer tillbaka senare i övningen.', en: 'This question comes back later in the practice.' },

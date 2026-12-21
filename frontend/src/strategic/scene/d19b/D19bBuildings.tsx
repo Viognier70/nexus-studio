@@ -5,22 +5,28 @@
 
 import { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
 import { WORLD } from '../../content/world';
 import type { Vec2Tuple } from '../../content/world';
+import { useSimState } from '../../simulation/SimulationProvider';
+import { eveningProgress } from '../../../sim/clock';
 import { translateModel, modelXYBounds } from './translate';
 import { MALTID, KYRKAN, GAST, TORGET_LONGHOUSE, type Model } from './models';
 
 interface Placement {
   id: string;
   model: Model;
+  // Om huset ska lysa på kvällen (öppet/bebott). Mörka hus (kyrkan,
+  // kaféhuset-stängt) står kvar med släckta fönster.
+  litAtEvening: boolean;
 }
 
 // Mappning OSM-id → D19b-modell. Håller ihop med OsmBuildings.D19B_HANDCRAFTED_IDS.
 const PLACEMENTS: Placement[] = [
-  { id: 'w193810975', model: MALTID },         // Måltidens hus / Sevillapaviljongen
-  { id: 'w869907961', model: KYRKAN },         // Grythyttans Kyrka
-  { id: 'w869907964', model: GAST },           // Grythyttans Gästgivaregård
-  { id: 'w869907962', model: TORGET_LONGHOUSE } // Torgets långhus (Guldkringlan-husen)
+  { id: 'w193810975', model: MALTID,          litAtEvening: true  }, // Måltidens hus — öppet på kvällen
+  { id: 'w869907961', model: KYRKAN,          litAtEvening: false }, // Kyrkan — mörk
+  { id: 'w869907964', model: GAST,            litAtEvening: true  }, // Gästgivaregården — restaurang + hotell
+  { id: 'w869907962', model: TORGET_LONGHOUSE, litAtEvening: false } // Torgets långhus (kafé stängt)
 ];
 
 function polygonCentre(poly: readonly (readonly [number, number])[]): [number, number] {
@@ -34,7 +40,6 @@ function polygonCentre(poly: readonly (readonly [number, number])[]): [number, n
 }
 
 // Riktning från (cx, cz) till närmaste punkt på närmaste väg (radianer, atan2).
-// Returnerar null om inga vägar finns inom 300 m.
 function directionToNearestRoad(cx: number, cz: number): number | null {
   let best = { dist: Infinity, dir: 0 };
   for (const r of WORLD.roads) {
@@ -55,16 +60,28 @@ function directionToNearestRoad(cx: number, cz: number): number | null {
   return best.dist > 300 ? null : best.dir;
 }
 
+// Varm gul glöd för tända fönster på kvällen. Måste vara BRA mycket ljusare
+// än väggen så den syns på håll genom ACES tone-mapping — multiplicera redan
+// här (HDR-färg) utan att ändra ram-uppdateringens multiplikator.
+const WINDOW_GLOW = new THREE.Color('#ffc880').multiplyScalar(4);
+// Intensitet 8 vid full kväll — klar glöd på 130 m distance.
+const EMISSIVE_PEAK = 8;
+
+interface LitBuilding {
+  placement: Placement;
+  materials: THREE.MeshStandardMaterial[]; // alla fönster-material med userData.d19bLitWindow
+}
+
 export function D19bBuildings() {
-  const buildings = useMemo(() => {
+  const { buildings, litList } = useMemo(() => {
     const byId = new Map(WORLD.buildings.map((b) => [b.id, b]));
     const root = new THREE.Group();
     root.name = 'd19b-buildings';
+    const litList: LitBuilding[] = [];
     for (const place of PLACEMENTS) {
       const osm = byId.get(place.id);
       if (!osm) continue;
       const modelGroup = translateModel(place.model);
-      // Centrera modellens xy-bbox på OSM-polygonens centroid.
       const bounds = modelXYBounds(place.model);
       const mCx = (bounds.minX + bounds.maxX) / 2;
       const mCy = (bounds.minY + bounds.maxY) / 2;
@@ -73,27 +90,57 @@ export function D19bBuildings() {
       outer.name = `d19b-${place.id}`;
       const [ccx, ccz] = polygonCentre(osm.poly as [number, number][]);
       outer.position.set(ccx, 0, ccz);
-      // Orienteringsregel (Anders 2026-12-21): modellens fasad (y=0 i D19b,
-      // +z i Three.js efter konvertering) vänds mot närmaste gata. Vi räknar
-      // riktningen från centroid till närmaste road-segment och roterar
-      // gruppen så modellens +z-lokal (fasadens normal) pekar åt det hållet.
-      //
-      // Three.js rotateY(θ) applicerat på (0, 0, 1) → (sin(θ), 0, cos(θ)).
-      // Vi vill att det ska matcha (cos(dir), 0, sin(dir)). Alltså θ = π/2 − dir.
       const dir = directionToNearestRoad(ccx, ccz);
       outer.rotation.y = dir !== null ? Math.PI / 2 - dir : 0;
       outer.add(modelGroup);
       root.add(outer);
+      // Samla alla fönster-material för kvällsljuset.
+      if (place.litAtEvening) {
+        const mats: THREE.MeshStandardMaterial[] = [];
+        outer.traverse((o) => {
+          if (o.userData?.d19bLitWindow && (o as THREE.Mesh).material instanceof THREE.MeshStandardMaterial) {
+            mats.push((o as THREE.Mesh).material as THREE.MeshStandardMaterial);
+          }
+        });
+        litList.push({ placement: place, materials: mats });
+      }
     }
-    return root;
+    return { buildings: root, litList };
   }, []);
+
+  // Kvällsljuset: tänd fönstren när eveningProgress är inom hemmens tändintervall.
+  const sim = useSimState();
+  useFrame(() => {
+    const e = eveningProgress(sim);
+    // Målintensitet per e: 0 på dagen, ramp upp från e=0.05 till e=0.25,
+    // platå tills e=0.75, ramp ned till 0 vid e=0.95 (när hemmen går och
+    // lägger sig). EMISSIVE_PEAK = 8 ger klar glöd genom ACES tone-mapping.
+    let intensity = 0;
+    if (e !== null) {
+      if (e < 0.05) intensity = 0;
+      else if (e < 0.25) intensity = ((e - 0.05) / 0.2) * EMISSIVE_PEAK;
+      else if (e < 0.75) intensity = EMISSIVE_PEAK;
+      else if (e < 0.95) intensity = ((0.95 - e) / 0.2) * EMISSIVE_PEAK;
+      else intensity = 0;
+    }
+    for (const lb of litList) {
+      for (const m of lb.materials) {
+        if (m.emissiveIntensity !== intensity) {
+          m.emissive.copy(WINDOW_GLOW);
+          m.emissiveIntensity = intensity;
+          m.needsUpdate = false; // standardMaterial emissive-ändring kräver inte recompile
+        }
+      }
+    }
+  });
 
   const ref = useRef<THREE.Group>(null);
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.body.dataset.d19bBuildings = String(PLACEMENTS.length);
+      document.body.dataset.d19bLitMaterials = String(litList.reduce((s, b) => s + b.materials.length, 0));
     }
-  }, []);
+  }, [litList]);
 
   return <primitive ref={ref} object={buildings} />;
 }

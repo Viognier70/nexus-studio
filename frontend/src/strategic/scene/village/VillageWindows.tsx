@@ -45,7 +45,9 @@ const YES_HOME_M2: [number, number] = [40, 320];
 // (ingen kind-matchning). Måltidens hus (w193810975) står kvar som skol-
 // lysande — restaurangen har öppet på kvällen.
 const D19B_DARK_IDS = new Set<string>([
-  'w193810921', // Campus-paviljongen (university) — stängt på kvällen
+  // ORDER 404 Del 3 iter 3 (Anders 2026-12-21): campus-paviljongen slopas
+  // som egen enhet — campus ÄR Måltidens hus. w193810921 (Kärnhuset) är
+  // kind=university → skol-lysande enligt inventeringen (ingen mörkläggning).
   'w1250001245', // Lanthandeln (Skolgatan 4, yes-kind Tempo) — stängt
   'w869907962', // Torgets långhus (kaféhuset Guldkringlan ligger här) — stängt
   'w869907963'  // Guldkringlan-husets del — stängt

@@ -87,9 +87,9 @@ class Component extends DCLogic {
   state = { screen: 'oversikt', lang: 'sv', fmt: 'desk', fit: 1 };
   wrapRef = React.createRef(); stageRef = React.createRef();
   FMT = { desk: [1280, 720], phone: [390, 844] };
-  B = ['maltid', 'gast', 'kyrkan', 'campus', 'torget', 'swedecote'];
-  SCREENS = ['oversikt', 'maltid', 'gast', 'kyrkan', 'campus', 'torget', 'swedecote'];
-  STATUS = { maltid: 'ok', gast: 'ok', kyrkan: 'ok', campus: 'ok', torget: 'ok', swedecote: 'none' };
+  B = ['maltid', 'gast', 'kyrkan', 'torget', 'swedecote'];
+  SCREENS = ['oversikt', 'maltid', 'gast', 'kyrkan', 'torget', 'swedecote'];
+  STATUS = { maltid: 'ok', gast: 'ok', kyrkan: 'ok', torget: 'ok', swedecote: 'none' };
   cache = {};
   url(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27') + '")'; }
   img(b, mode, opt) { const k = b + mode + JSON.stringify(opt || {}); if (!this.cache[k]) this.cache[k] = this.url(window.D19B.render(window.D19B.M[b], mode, opt).svg); return this.cache[k]; }
@@ -117,7 +117,7 @@ class Component extends DCLogic {
       cells = this.B.map((b) => { const s = this.STATUS[b]; return cell({ title: S('b.' + b), sub: S('st.' + s), hasDot: true, dot: stCol[s], hasRadar: true, radar: S('src.' + b), radarCol: 'transparent', radarBorder: 'transparent', radarFg: '#8a7663', img: this.img(b, 'day', { pad: 10 }), bg: s === 'none' ? '#efe4d2' : '#fffaf0' }); });
     } else {
       const b = sc, s = this.STATUS[b];
-      v.hd = { kick: S('bk.kick') + ' · ' + (this.B.indexOf(b) + 1) + ' / 6', head: S('b.' + b), lead: S('lead.' + b) };
+      v.hd = { kick: S('bk.kick') + ' · ' + (this.B.indexOf(b) + 1) + ' / ' + this.B.length, head: S('b.' + b), lead: S('lead.' + b) };
       grid = port ? { cols: '1fr', rows: 'minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1fr)' } : { cols: 'minmax(0, 1.35fr) minmax(0, 1fr)', rows: 'minmax(0, 1fr) minmax(0, 1fr)' };
       cells = [
         cell({ title: S('v.day'), sub: S('miss.' + b), img: this.img(b, 'day', { pad: 12 }), gridRow: port ? 'auto' : 'span 2', hasDot: true, dot: stCol[s] }),

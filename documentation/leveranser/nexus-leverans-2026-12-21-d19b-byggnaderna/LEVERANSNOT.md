@@ -1,4 +1,25 @@
-# Leverans 2026-12-21 · D19b – Byggnaderna (version 3)
+# Leverans 2026-12-21 · D19b – Byggnaderna (version 4)
+
+## Rättelse 2026-12-21 18:24 (Anders) – inlagd
+- **Campus är Måltidens hus med Sevillapaviljongen.** Någon separat campus-paviljong finns inte. Måltidens hus heter nu *Måltidens hus, campus*.
+- **Den låga byggnaden med mörka valmade tak** på gatubilden från Kvarnvägen (07-26 15.56.59) är ett annat hus. Den är struken som egen byggnad och står på listan *Foto saknas* som "den låga byggnaden vid Kvarnvägen". Den ritas när Anders har fotograferat den och sagt vad den är.
+- **Modellen `M.campus` är borttagen** ur `bygg.js`, och strängarna för den är borttagna ur `d19bStrings.js`.
+
+## Bildlista, version 4 (båda formaten, svenska och engelska)
+| Nr | Bild |
+|---|---|
+| 01 | Översikt: fem byggnader och listan *Foto saknas* |
+| 02 | Måltidens hus, campus (med Sevillapaviljongen) |
+| 03 | Gästgivaregården |
+| 04 | Kyrkan |
+| 05 | Husen vid torget |
+| 06 | Industribyggnaden vid Lokavägen (foto saknas, bara fotavtrycket) |
+
+Bildlistan och campusraden längre ned gäller version 2 och är ersatta av den här.
+
+---
+
+## Version 3
 
 ## Beslut 2026-12-21 11:02 (Anders) – inlagda
 Version 2 är godkänd med en rättelse:
@@ -19,7 +40,6 @@ Svar på de öppna frågorna:
    | Måltidens hus | lyser (öppet på kvällen) |
    | Gästgivaregården | lyser (restaurang och hotell) |
    | Kyrkan | mörk |
-   | Campus-paviljongen | mörk (stängt) |
    | Industribyggnaden | mörk |
    | Torget, bostäderna (det vita huset och det långa röda huset) | lyser |
    | Torget, kaféhuset och lanthandeln | mörka (stängt) |

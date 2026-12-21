@@ -20,6 +20,7 @@ import { TASK_BASE_TICKS } from './economics';
 import { effectiveSpeed } from './consequence';
 import { openFoodtruck } from '../../sim/ladder';
 import { openFirstBusiness } from '../../sim/economy';
+import { clockMinutes, eveningProgress } from '../../sim/clock';
 
 // ORDER 260 — dev-only tempo-övergång. Skriv om greet/order/serve till
 // förr-ORDER-253-värden (ORDER 251-tempot) när `#playtest=1&tempo=251`.
@@ -246,6 +247,10 @@ export function SimulationProvider({ children, seed = DEFAULT_SEED, startIntrodu
     // ORDER 390 k5 §5 — dev-only state replace så Playwright-skriptet kan
     // injicera bokslutet direkt (utan att behöva köra en hel service).
     (window as unknown as { __nxSetSim?: unknown }).__nxSetSim = (next: SimulationState) => dispatch({ type: 'DEV_SET_STATE', state: next });
+    // ORDER 404 Del 3 (iter 3 kvällsbilder): exponera klocka + eveningProgress
+    // så Playwright-skriptet kan skriva "19:35" i rapporten.
+    (window as unknown as { __nxClockMinutes?: unknown }).__nxClockMinutes = () => clockMinutes(state);
+    (window as unknown as { __nxEveningProgress?: unknown }).__nxEveningProgress = () => eveningProgress(state);
   }
 
   useEffect(() => {

@@ -50,7 +50,12 @@ function silverMat(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color: '#c9ccd1', roughness: 0.3, metalness: 0.6 });
 }
 function winGlassMat(): THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({ color: '#3a4a5c', roughness: 0.55, metalness: 0 });
+  // ORDER 404 Del 3 kvällsljus (Anders 2026-12-21 iter 3): D19b-fönstren får
+  // emissive-attribut som D19bBuildings sätter till varm gul på kvällen om
+  // huset har öppet/bebott. userData.d19bLitWindow används för att hitta dem.
+  const m = new THREE.MeshStandardMaterial({ color: '#2a3a4f', roughness: 0.4, metalness: 0,
+    emissive: new THREE.Color(0, 0, 0), emissiveIntensity: 0 });
+  return m;
 }
 
 // ---------- Box ----------
@@ -128,13 +133,15 @@ function makeBox(p: BoxPart): THREE.Group {
       let pane: THREE.Mesh;
       const pg = new THREE.PlaneGeometry(b, h);
       let mat: THREE.MeshStandardMaterial;
+      let lit = false;
       if (kind === 'door') mat = doorMat();
-      else if (kind === 'shop') mat = shopMat();
+      else if (kind === 'shop') { mat = shopMat(); lit = true; }
       else if (kind === 'panel') mat = panelMat(p.frame);
       else if (kind === 'silver') mat = silverMat();
-      else if (kind === 'round' || kind === 'arch' || !kind) mat = winGlassMat();
-      else mat = winGlassMat();
+      else if (kind === 'round' || kind === 'arch' || !kind) { mat = winGlassMat(); lit = true; }
+      else { mat = winGlassMat(); lit = true; }
       pane = new THREE.Mesh(pg, mat);
+      if (lit) pane.userData.d19bLitWindow = true;
       const yCentre = z + v + h / 2;
       if (wall === 'S') {
         // söder: fasad vid y=0, pekar mot -y (söder = -z i Three.js, +z av oss)
@@ -329,10 +336,12 @@ function makeCyl(p: CylPart): THREE.Group {
         const seg = p.r * segArc;
         const b = seg * frac;
         let mat: THREE.MeshStandardMaterial;
+        let litCyl = false;
         if (kind === 'silver') mat = silverMat();
-        else mat = winGlassMat();
+        else { mat = winGlassMat(); litCyl = true; }
         const pg = new THREE.PlaneGeometry(b, hh);
         const pane = new THREE.Mesh(pg, mat);
+        if (litCyl) pane.userData.d19bLitWindow = true;
         pane.position.set(
           p.x + (p.r + 0.04) * Math.cos(a),
           z + v + hh / 2,
@@ -425,8 +434,10 @@ function makeTiles(p: TilesPart): THREE.Group {
       const y0 = p.y + (p.d * j) / ny, y1 = p.y + (p.d * (j + 1)) / ny;
       const z0 = p.z0 + ((p.z1 - p.z0) * j) / ny;
       const z1 = p.z0 + ((p.z1 - p.z0) * (j + 1)) / ny;
-      // Glastaket halvtransparent så det runda tornet syns under (Anders 2026-12-21).
-      const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+      // ORDER 404 Del 3 iter 3 (Anders 2026-12-21): glastaket ogenomskinligt
+      // igen med fotonas färger. Tornet syns genom att det är placerat så
+      // det syns under takkanten (modellsändring i models.ts MALTID).
+      const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.1, side: THREE.DoubleSide });
       g.add(makeQuadMesh(
         [x0, z0, -y0], [x1, z0, -y0], [x1, z1, -y1], [x0, z1, -y1], mat
       ));

@@ -372,24 +372,6 @@
     ]
   };
 
-  // Campus, låg paviljong vid Kvarnvägen (07-26 15.56.59). Ett plan i vinkel, mörka valmade tak med små lanterniner,
-  // ljus fasad med mörka stolpar och röda fönsterpartier. Vilken byggnad i OSM det är (Kärnhuset?) är inte bekräftat.
-  M.campus = {
-    A: -24, dark: true,
-    ground: [{ pts: [[-10, -14], [72, -14], [72, 34], [-10, 34]], col: '#8f9b62' }, { pts: [[-10, -14], [72, -14], [72, -6], [-10, -6]], col: '#a39a8c' }],
-    parts: [
-      { t: 'box', x: 0, y: 0, w: 34, d: 11, h: 3.6, col: '#e2ddd3',
-        win: { S: row(11, 1, 3.05, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 1 ? [r[0], r[1], r[2], r[3], 'panel'] : r)) }, frame: '#9c4a34' },
-      { t: 'hip', x: 0, y: 0, z: 3.6, w: 34, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
-      { t: 'box', x: 36, y: 0, w: 26, d: 11, h: 3.6, col: '#e2ddd3', win: { S: row(8, 1, 3.1, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 2 ? [r[0], r[1], r[2], r[3], 'panel'] : r)) }, frame: '#9c4a34' },
-      { t: 'hip', x: 36, y: 0, z: 3.6, w: 26, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
-      { t: 'box', x: 50, y: 11, w: 12, d: 18, h: 3.6, col: '#e2ddd3', win: { E: row(5, 1, 3.3, 0.3, 1.8, 2.6) }, frame: '#9c4a34' },
-      { t: 'hip', x: 50, y: 11, z: 3.6, w: 12, d: 18, h: 2.6, col: '#4f5156', o: 1.2 },
-      { t: 'pyr', x: 14.5, y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' }, { t: 'pyr', x: 47, y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' },
-      { t: 'tree', x: -6, y: 0, r: 2.6, h: 12, col: '#46663a' }, { t: 'tree', x: -4, y: 12, r: 2.4, h: 13, col: '#46663a' }, { t: 'tree', x: 30, y: 24, r: 2.8, h: 12, col: '#46663a' }, { t: 'lamp', x: 34, y: -9 }
-    ]
-  };
-
   // Husen vid torget. Bilder: torget.jpeg, torget2.jpeg, torget 3.jpg (museum och vykort, förlaga), guldkringlan2.jpg,
   // guldkringlan vid torget.jpg, gatubilder 07-26 16.10.00, 16.10.10, 16.00.38. Inga skyltar eller namn i spelet.
   // Husens ordning runt torget ska följa kartdatan; här står de i en rad mot torget.

@@ -179,19 +179,24 @@ export const MALTID: Model = {
     { t: 'box', x: -2, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
     { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
     { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
-    // Runda mörka tornet
-    { t: 'cyl', x: 50, y: 6, r: 8, h: 11.6, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
-      rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5]] },
-    { t: 'cyl', x: 50, y: 6, r: 8.1, z: 11.6, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
-    { t: 'cyl', x: 50, y: 6, r: 4.2, z: 11.6, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
-    { t: 'cone', x: 50, y: 6, z: 14.2, r: 3.2, h: 3.2, n: 16, col: '#d0a743' },
-    // Glastaket (flackt sadeltak med färgade rutor)
+    // Runda mörka tornet. Högre än i D19b-ritningen så det syns UNDER
+    // takkanten från spelets snett-ovanifrån-kamera trots att glastaket är
+    // ogenomskinligt (Anders beslut 2026-12-21 iter 3). Drum-cylindern når
+    // nu 16,5 m — direkt under glastakets södra kant (18 m). Trumma + cone
+    // sträcker sig upp genom glaset och sticker upp 2 m ovanför nocken (19,6).
+    { t: 'cyl', x: 50, y: 6, r: 8, h: 16.5, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
+      rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5], [14.0, 1.6, 0.5]] },
+    { t: 'cyl', x: 50, y: 6, r: 8.1, z: 16.5, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
+    { t: 'cyl', x: 50, y: 6, r: 4.2, z: 16.5, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
+    { t: 'cone', x: 50, y: 6, z: 19.1, r: 3.2, h: 3.4, n: 16, col: '#d0a743' },
+    // Glastaket (flackt sadeltak med färgade rutor) — ogenomskinligt.
     { t: 'slab', x: 30, y: -12, w: 40, d: 18, z0: 18.0, z1: 19.6, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
     { t: 'slab', x: 30, y: 6,   w: 40, d: 18, z0: 19.6, z1: 18.0, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
     { t: 'tiles', x: 30.5, y: -11.5, w: 39, d: 17.5, z0: 18.0, z1: 19.6, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
     { t: 'tiles', x: 30.5, y: 6,     w: 39, d: 17.5, z0: 19.6, z1: 18.0, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
-    // Trädlika pelare (v3: utspärrade som träd)
-    ...([[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]] as const).flatMap(([x, y]) => postCluster(x, y, 0, 17.6))
+    // Trädlika pelare (v3: utspärrade som träd). Slutar vid z=17,4 — precis
+    // under glastakets södra kant (18 m), ger inget stick-upp genom taket.
+    ...([[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]] as const).flatMap(([x, y]) => postCluster(x, y, 0, 17.4))
   ]
 };
 
@@ -267,22 +272,9 @@ export const KYRKAN: Model = {
   ]
 };
 
-// ---------- Campus-paviljongen ----------
-export const CAMPUS: Model = {
-  parts: [
-    { t: 'box', x: 0, y: 0, w: 34, d: 11, h: 3.6, col: '#e2ddd3',
-      win: { S: row(11, 1, 3.05, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 1 ? [r[0], r[1], r[2], r[3], 'panel'] as WinSpec : r)) }, frame: '#9c4a34' },
-    { t: 'hip', x: 0, y: 0, z: 3.6, w: 34, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
-    { t: 'box', x: 36, y: 0, w: 26, d: 11, h: 3.6, col: '#e2ddd3',
-      win: { S: row(8, 1, 3.1, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 2 ? [r[0], r[1], r[2], r[3], 'panel'] as WinSpec : r)) }, frame: '#9c4a34' },
-    { t: 'hip', x: 36, y: 0, z: 3.6, w: 26, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
-    { t: 'box', x: 50, y: 11, w: 12, d: 18, h: 3.6, col: '#e2ddd3',
-      win: { E: row(5, 1, 3.3, 0.3, 1.8, 2.6) }, frame: '#9c4a34' },
-    { t: 'hip', x: 50, y: 11, z: 3.6, w: 12, d: 18, h: 2.6, col: '#4f5156', o: 1.2 },
-    { t: 'pyr', x: 14.5, y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' },
-    { t: 'pyr', x: 47,   y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' }
-  ]
-};
+// Campus-paviljongen slopas (D19b v4, Anders 2026-12-21 18:24): campus ÄR
+// Måltidens hus med Sevillapaviljongen. Ingen separat modell behövs.
+// Byggnaden vid Kvarnvägen (07-26 15.56.59) väntar på foto innan den ritas.
 
 // ---------- Husen vid torget ----------
 const ROOF = '#4b4744';
