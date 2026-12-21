@@ -448,3 +448,17 @@ Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
 ### Skärmbilder
 
 `reports/order403/del2-before/` + `del2-after/` — 4 format. Diagnos-skript visar `dinVag=1` (var 2) efter.
+
+---
+
+## Del 5 (fortsatt) — överlapp under kvällen (2026-12-21)
+
+### Vad som är gjort
+
+1. **Klockan + målraden**: GoalRow dold under service (fix från commit `e23274cb`). Klockan skuggar inte längre märket under service.
+2. **Stämningen vid aktiv kö (punkt 5)**: `RivalBand.tsx` visar nu `noContentYet` ("inga nöjda gäster än") i stället för "Väntar på gäster" så fort `sim.guests.length > 0` (walkers har materialiserats vid vagnen), även om `me.guests` (villageLive räknat) ännu är 0.
+3. **Kameraraden + radarn (punkt 6)**: `.nx-levels` har nu `position: fixed; bottom: 14*nx-u; left: 50%; z-index: 70` så LevelBar alltid syns bottom-center OVER radarpanelen (z 60, bottom-right). Både syns utan att klippa varandra.
+
+### Flaggor kvar
+
+- Kvällens insats mot kön (punkt 2) — behöver riktad analys av `.nxs-kvallsinsats` + `.nx-queue` positioner. Flaggat.

@@ -103,6 +103,10 @@ function RivalBandInService() {
   const me = now.find((r) => r.player);
   // Ingen placering utan nöjda gäster (ORDER 298: inte 1:a med 0).
   const rank = playerPlace(now);
+  // ORDER 403 Del 5 punkt 5 (Anders 2026-12-20) — "Väntar på gäster" ska INTE
+  // visas när gäster står vid vagnen (sim.guests.length > 0, oavsett om de
+  // sitter eller köar). Används i rival-rank nedan som alternativ-signal.
+  const queueOrSeated = sim.guests.length;
   const rep = Math.round(sim.reputation * REPUTATION.scale);
   const repDelta = rep - Math.round((sim.day.reputationAtDayStart ?? sim.reputation) * REPUTATION.scale);
   const [overtook, setOvertook] = useState<string | null>(null);
@@ -126,7 +130,7 @@ function RivalBandInService() {
       <div className="nx-rival-head">
         <button type="button" className="nx-rival-toggle" data-testid="rival-toggle" aria-expanded={expanded} aria-controls="village-now" title={expanded ? v.close : v.open} onClick={toggleVillageNow}>
           <span className="nx-label">{tt(lang, 'rival.title')}</span>
-          <span className="nx-rival-rank" data-testid="rival-rank">{rank !== null ? v.place(ordinal(lang, rank), now.length) : me && me.guests > 0 ? v.noContentYet : tt(lang, 'rival.noGuests')}</span>
+          <span className="nx-rival-rank" data-testid="rival-rank">{rank !== null ? v.place(ordinal(lang, rank), now.length) : (me && me.guests > 0) || queueOrSeated > 0 ? v.noContentYet : tt(lang, 'rival.noGuests')}</span>
           {rank !== null && me && <TrendArrow trend={me.trend} />}
           <span className="nx-rival-chevron" aria-hidden>{expanded ? '▴' : '▾'}</span>
         </button>

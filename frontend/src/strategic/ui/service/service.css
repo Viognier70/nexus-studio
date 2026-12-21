@@ -678,7 +678,15 @@ body:has(.nx-agency) .nx-queue { max-height: calc(100vh - max(150px, calc(230 * 
 
 /* ORDER 288 — byn och konkurrensen: nivåraden (byn, kvarteret, gatan,
    krogen), byns aviseringar, krogarnas etiketter och gatans etiketter. */
-.nx-levels { display: flex; align-items: center; gap: calc(6 * var(--nx-u)); padding: calc(5 * var(--nx-u)); background: rgba(38, 25, 17, 0.9); border: 1px solid rgba(216, 184, 119, 0.5); border-radius: 999px; }
+/* ORDER 403 Del 5 punkt 6 (Anders 2026-12-20) — kameraraden (LevelBar) klipptes
+   av radarpanelen (z 60, bottom-right). Höj LevelBar till z 70 och ge den
+   position fixed i botten mitten så båda syns. */
+.nx-levels {
+  position: fixed; bottom: calc(14 * var(--nx-u)); left: 50%; transform: translateX(-50%);
+  z-index: 70;
+  display: flex; align-items: center; gap: calc(6 * var(--nx-u)); padding: calc(5 * var(--nx-u));
+  background: rgba(38, 25, 17, 0.9); border: 1px solid rgba(216, 184, 119, 0.5); border-radius: 999px;
+}
 .nx-level { white-space: nowrap; display: inline-flex; align-items: center; gap: calc(8 * var(--nx-u)); min-height: 36px; padding: 0 calc(14 * var(--nx-u)); border: 0; border-radius: 999px; background: transparent; color: var(--w-cream, #f4e6cc); font: inherit; font-size: max(12px, calc(18 * var(--nx-u))); font-weight: 700; cursor: pointer; }
 .nx-level:hover { background: rgba(244, 230, 204, 0.08); }
 .nx-level.is-on { background: var(--w-gold, #e8b93a); color: var(--w-ink, #2a1c13); }
