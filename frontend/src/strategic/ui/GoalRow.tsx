@@ -16,7 +16,7 @@ import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
 import { LADDER } from '../../sim/balance';
-import { businessValue } from '../economy/businessValue';
+import { cachedBusinessValue as businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
 import { missingFor, stepPriceSek, maxBankLoanSek } from '../../sim/ladder';
 import { useSimSelector } from '../simulation/SimulationProvider';

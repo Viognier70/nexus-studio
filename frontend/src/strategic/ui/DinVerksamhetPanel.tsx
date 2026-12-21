@@ -16,7 +16,7 @@ import { classSpec, startLoanSek, upgradeDepositSek, weeklyRentSek } from '../..
 import { ladderStep, nextStep, stepSpec } from '../../sim/ladderStep';
 import { stepPriceSek } from '../../sim/ladder';
 import { LADDER } from '../../sim/balance';
-import { businessValue } from '../economy/businessValue';
+import { cachedBusinessValue as businessValue } from '../economy/businessValue';
 import { progression } from '../business/progressionRules';
 import { useSimSelector } from '../simulation/SimulationProvider';
 

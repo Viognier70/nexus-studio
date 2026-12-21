@@ -9,6 +9,7 @@ import { useLanguage } from '../../content/language';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import { foodtruckLoanSek, foodtruckLoanTopUpSek, countMedals } from '../../sim/ladder';
 import { FOODTRUCK, FOODTRUCK_LOAN } from '../../sim/balance';
+import { cachedBusinessValue } from '../economy/businessValue';
 import './d18-hyttebanken.css';
 
 interface Props { onClose: () => void }
@@ -248,37 +249,50 @@ export function D18Hyttebanken({ onClose }: Props) {
           </section>
         )}
 
-        {tab === 'sell' && (
-          <section className="nx-d18-bank-pane" data-testid="d18-bank-pane-sell">
-            <div className="nx-d18-bank-offer-kicker">{b.sell.kicker}</div>
-            <h3 className="nx-d18-bank-h">{b.sell.price}</h3>
-            <p className="nx-d18-bank-sub">{b.sell.basis}</p>
-            <ul className="nx-d18-bank-sell-list">
-              <li><span>{b.sell.assets}</span><strong>— kr</strong></li>
-              <li><span>{b.sell.goodwill}</span><strong>— kr</strong></li>
-              <li><span>{b.sell.debt}</span><strong>— kr</strong></li>
-            </ul>
-            <h3 className="nx-d18-bank-h">{b.sell.then}</h3>
-            <div className="nx-d18-bank-sell-options">
-              <button type="button" className="nx-d18-bank-sell-btn" data-testid="d18-bank-sell-save">
-                <strong>{b.sell.save}</strong>
-                <span>{b.sell.saveD}</span>
-              </button>
-              <button type="button" className="nx-d18-bank-sell-btn" data-testid="d18-bank-sell-buy">
-                <strong>{b.sell.buy}</strong>
-                <span>Vinbaren: 30 000 kr · Bistron: 60 000 kr (låst)</span>
-              </button>
-            </div>
-            <div className="nx-d18-bank-sell-foot">
-              <button type="button" className="nx-d18-bank-primary" data-testid="d18-bank-sell-btn-main" disabled>
-                {b.sell.sellBtn('— kr')}
-              </button>
-              <button type="button" className="nx-d18-bank-ghost" onClick={onClose} data-testid="d18-bank-sell-keep">
-                {b.sell.keep}
-              </button>
-            </div>
-          </section>
-        )}
+        {tab === 'sell' && (() => {
+          // ORDER 403 Del 1C/D (Anders 2026-12-20) — Sälja-fliken visar
+          // cachad businessValue + lånet. Vid försäljning: marknadsvärde −
+          // kvarvarande lån = det spelaren får.
+          const v = cachedBusinessValue(sim);
+          const loan = sim.economy.loan;
+          const debtSek = loan ? (loan.principalSek ?? 0) + (loan.longPrincipalSek ?? 0) : 0;
+          const payoutSek = Math.max(0, v.totalSek - debtSek);
+          return (
+            <section className="nx-d18-bank-pane" data-testid="d18-bank-pane-sell">
+              <div className="nx-d18-bank-offer-kicker">{b.sell.kicker}</div>
+              <h3 className="nx-d18-bank-h">{b.sell.price}</h3>
+              <p className="nx-d18-bank-sub">{b.sell.basis}</p>
+              <ul className="nx-d18-bank-sell-list">
+                <li><span>{b.sell.assets}</span><strong data-testid="d18-sell-assets">{formatKr(v.assetsSek)}</strong></li>
+                <li><span>{b.sell.goodwill}</span><strong data-testid="d18-sell-goodwill">{formatKr(v.goodwillSek)}</strong></li>
+                <li><span>{b.sell.debt}</span><strong data-testid="d18-sell-debt">−{formatKr(debtSek)}</strong></li>
+                <li style={{ borderTop: '1px solid rgba(215,162,76,.3)', paddingTop: 8 }}>
+                  <span><strong>Du får ut</strong></span>
+                  <strong data-testid="d18-sell-payout">{formatKr(payoutSek)}</strong>
+                </li>
+              </ul>
+              <h3 className="nx-d18-bank-h">{b.sell.then}</h3>
+              <div className="nx-d18-bank-sell-options">
+                <button type="button" className="nx-d18-bank-sell-btn" data-testid="d18-bank-sell-save">
+                  <strong>{b.sell.save}</strong>
+                  <span>{b.sell.saveD}</span>
+                </button>
+                <button type="button" className="nx-d18-bank-sell-btn" data-testid="d18-bank-sell-buy">
+                  <strong>{b.sell.buy}</strong>
+                  <span>Vinbaren: 30 000 kr · Bistron: 60 000 kr (låst)</span>
+                </button>
+              </div>
+              <div className="nx-d18-bank-sell-foot">
+                <button type="button" className="nx-d18-bank-primary" data-testid="d18-bank-sell-btn-main" disabled={payoutSek <= 0}>
+                  {b.sell.sellBtn(formatKr(payoutSek))}
+                </button>
+                <button type="button" className="nx-d18-bank-ghost" onClick={onClose} data-testid="d18-bank-sell-keep">
+                  {b.sell.keep}
+                </button>
+              </div>
+            </section>
+          );
+        })()}
       </div>
     </div>
   );

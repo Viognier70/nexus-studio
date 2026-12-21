@@ -15,7 +15,7 @@
 import { strings } from '../../content/strings';
 import { BUSINESS_CLASSES, MEDAL_LEVELS, RENT, RISK, type BusinessClassId, type MedalRequirement } from '../../sim/balance';
 import { ALL_PAVILIONS, canChangeClassToday, classOptions, classSpec, isIntroRentWeek, meetsRequirement, requirementsFor, upgradeDepositSek, weeklyRentSek, weeklyTargetSek, type ClassOption } from '../../sim/economy';
-import { businessValue } from './businessValue';
+import { cachedBusinessValue as businessValue } from './businessValue';
 import { t as tt } from '../../content/nexusStrings';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import type { PavilionKey, SimulationState } from '../types';

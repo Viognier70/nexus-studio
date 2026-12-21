@@ -287,6 +287,11 @@ export interface EconomyState {
   consecutiveNegativeDayEnds: number;
   downgradePending: boolean;
   lastSettlement: SettlementRecord | null;
+  // ORDER 403 Del 1C (Anders 2026-12-20) — verksamhetens värde cachas efter
+  // varje service. UI läser från detta fält i stället för att räkna om.
+  // Fältet sätts av reducern i CLOSE_SERVICE; null innan första kvällen.
+  // Typen anges som unknown så vi slipper cirkulär import mot economy/businessValue.
+  lastBusinessValue?: unknown;
   // Senaste dagsavslutets varning, för kvällsberättelsen.
   warning: 'first' | 'second' | 'downgrade' | null;
   // ORDER 268 — sedan när spelaren står utan verksamhet och hur många

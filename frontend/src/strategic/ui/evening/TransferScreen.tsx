@@ -29,6 +29,7 @@ import { weeklyTargetSek } from '../../../sim/economy';
 import { formatClock } from '../../../sim/incidents';
 import { CLOCK, ECOLOGICAL, INCIDENTS, SITTING, TRUCK_WASTE, SHORT_DATE } from '../../../sim/balance';
 import { kitchenPercent, truckPackDetails } from '../../../sim/truckInventory';
+import { cachedBusinessValue, type BusinessValue } from '../../economy/businessValue';
 import { play } from '../sound/sound';
 import '../service/service.css';
 
@@ -251,6 +252,7 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
               <span className="nx-num nx-settle-sek">{formatSek(tr.coursesSek)}</span>
             </div>
           )}
+          <BusinessValueRow sim={sim} />
         </section>
         <section className="nx-panel nx-settle-transfer" data-testid="transfer-move" data-value={tr.transferSek} data-done={!!done}>
           <div className="nx-label">{tt(lang, 'settle.transfer.kicker')}</div>
@@ -305,5 +307,53 @@ export function TransferScreen({ sim, onContinue }: { sim: SimulationState; onCo
         </section>
       </div>
     </NxScreen>
+  );
+}
+
+/**
+ * ORDER 403 Del 1C (Anders 2026-12-20) — bokslutets rad för verksamhetens
+ * värde. Räknas en gång efter servicekvällen (cachad i state.economy.
+ * lastBusinessValue från reducer CLOSE_SERVICE). Klick öppnar uppdelningen:
+ * tillgångar, goodwill, normal veckovinst, multipeln + fyra delar, samt
+ * kvällens TB/TG/rörelseresultat.
+ */
+function BusinessValueRow({ sim }: { sim: SimulationState }) {
+  const [open, setOpen] = useState(false);
+  const v: BusinessValue = cachedBusinessValue(sim);
+  // Diff mot i går: hitta senaste cachade värde före detta (ej enkel i state —
+  // visas som absolut tal nu; +/− mot i går kräver ytterligare history).
+  const kr = (n: number) => formatSek(n);
+  return (
+    <div
+      className="nx-settle-row nx-settle-row-small"
+      data-pop
+      data-testid="transfer-business-value"
+      data-value={v.totalSek}
+      style={{ background: '#f5ead5', padding: '8px 10px', borderRadius: '4px', cursor: 'pointer' }}
+      onClick={() => setOpen(!open)}
+      role="button"
+      aria-expanded={open}
+    >
+      <span className="nx-settle-sign" />
+      <span>
+        <strong>Verksamhetens värde i kväll</strong>{' '}
+        <span className="nx-num nx-accent-text" data-testid="transfer-bv-total">{kr(v.totalSek)}</span>
+        {open && (
+          <div style={{ marginTop: 8, fontSize: '0.9em', display: 'grid', gap: 2 }} data-testid="transfer-bv-detail">
+            <div>Tillgångar: <span className="nx-num">{kr(v.assetsSek)}</span></div>
+            <div>Goodwill: <span className="nx-num">{kr(v.goodwillSek)}</span></div>
+            <div>Normal veckovinst: <span className="nx-num">{kr(v.normalWeeklyResultSek)}</span></div>
+            <div>Multipel: <span className="nx-num">{v.multiplier.toFixed(2)} veckor</span></div>
+            <div style={{ paddingLeft: 12, fontSize: '0.9em', opacity: 0.8 }}>
+              Bas: {v.multiplierParts.base} · rykte: {v.multiplierParts.reputation} · TG: {v.multiplierParts.tg} · stabilitet: {v.multiplierParts.stability}
+            </div>
+            <div style={{ marginTop: 4 }}>
+              Kvällen: TB {kr(sim.day.transfer?.contributionSek ?? 0)} · TG {((sim.day.transfer?.contributionRatio ?? 0) * 100).toFixed(1)} % · resultat {kr(sim.day.transfer?.resultSek ?? 0)}
+            </div>
+          </div>
+        )}
+      </span>
+      <span className="nx-small">{open ? '▲' : '▼'}</span>
+    </div>
   );
 }

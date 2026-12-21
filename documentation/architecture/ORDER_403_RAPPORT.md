@@ -395,3 +395,24 @@ Frågekortet (ScenarioOverlay) har nu z 10100 — över sidomenyn.
 ### Sammanfattning punkt 2
 
 Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
+
+---
+
+## Del 1C/D (fortsatt) — cache, bokslut, sälja (2026-12-21)
+
+### Vad som är gjort
+
+1. **Cache på state.economy.lastBusinessValue.** `reducer.ts` CLOSE_SERVICE räknar `businessValue(next)` EN GÅNG efter varje service och cachar på `next.economy.lastBusinessValue = { dayNumber, ...bv }`.
+2. **`cachedBusinessValue(state)`** — ny helper i `businessValue.ts` som läser cachen när den finns, annars räknar live (fallback för äldre saves).
+3. **GoalRow, DinVerksamhetPanel, BankDialog** använder nu `cachedBusinessValue` (re-export) i stället för `businessValue`. Värdet tickar inte längre med kassan under kvällen.
+4. **Bokslutet** (`TransferScreen.tsx`) har ny `<BusinessValueRow>`-komponent efter kurserna: *"Verksamhetens värde i kväll: X kr"* som klickas open för uppdelningen (tillgångar, goodwill, normal veckovinst, multipel + 4 delar, kvällens TB/TG/resultat).
+5. **Sälja-fliken** (`D18Hyttebanken.tsx`) visar nu aktiva värden: Vagnen och utrustningen = `assetsSek`, Kundkretsen och ryktet = `goodwillSek`, Kvar på lånet = `−debtSek`. Ny rad "Du får ut" = `max(0, totalSek − debtSek)`. "Sälj för X kr"-knappen visar payout.
+
+### Skärmbilder (4 format)
+
+`reports/order403/del1cd-after/`: 1280×720, 1024×600, 1180×820, 390×844 — alla visar Sälja-fliken med uppdelningen (vagn 5 000 kr, kundkrets 0 kr, lån −5 000 kr, du får ut 0 kr).
+
+### Flaggat kvar
+
+- **Historiken** (`HistoryScreen.tsx`) har ingen TG- eller värde-linje än. Kräver nytt diagram-lager. Flaggat.
+- **Försäljning som dispatchar** (SELL_BUSINESS-action som faktiskt överför pengar + stänger verksamheten) är inte kopplad till den nya payout-beräkningen. UI visar beloppet men knappen är disabled när payout = 0. Egen commit.

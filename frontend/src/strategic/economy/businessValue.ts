@@ -240,3 +240,18 @@ export function businessValue(state: SimulationState): BusinessValue {
 export const MULTIPLIER_MIN = BUSINESS_VALUE.multipleFloorWeeks;
 export const MULTIPLIER_MAX = BUSINESS_VALUE.multipleCapWeeks;
 export const AVG_WINDOW_DAYS = 7;
+
+/**
+ * ORDER 403 Del 1C (Anders 2026-12-20) — läser verksamhetens värde ur
+ * state.economy.lastBusinessValue om den finns (räknas en gång efter varje
+ * service i CLOSE_SERVICE). Faller tillbaka på att räkna om live om cachen
+ * saknas (äldre saves, innan första servicekvällen).
+ *
+ * UI och target-row ska kalla den här istället för businessValue() direkt,
+ * så att värdet inte tickar med kassan under kvällen.
+ */
+export function cachedBusinessValue(state: SimulationState): BusinessValue {
+  const cached = state.economy.lastBusinessValue as BusinessValue | undefined;
+  if (cached && typeof cached === 'object' && 'totalSek' in cached) return cached;
+  return businessValue(state);
+}

@@ -202,6 +202,8 @@ import { drawNextTheme } from './themeSelection';
 import { chargeDayEnd, chargeWages } from './dayEnd';
 import { tickRush } from './rush';
 import { coursesSekToday, eveningStake, eveningTransfer, passedStake, tillSek } from './eveningEconomy';
+// ORDER 403 Del 1C (Anders 2026-12-20) — cachar verksamhetens värde efter varje service.
+import { businessValue } from '../economy/businessValue';
 import { assignGuestTypes, billionaireTreat, maybeBillionaireArrives, bookingFor, recordTypeRevenue, settleSocialGuest, settleSocialGuestAtClose } from './guestTypes';
 import { sustainabilityLevelsFor } from '../../sim/sustainabilityLevels';
 import { incidentBankFor } from '../../sim/incidentBank';
@@ -3331,6 +3333,12 @@ export function tickDayTransitions(state: SimulationState): SimulationState {
           guestChefArticle
         };
         next.economy = { ...next.economy, eveningResults: [...(next.economy.eveningResults ?? []), record].slice(-EVENING_ECONOMY.forecastEvenings) };
+        // ORDER 403 Del 1C (Anders 2026-12-20) — verksamhetens värde räknas
+        // EN GÅNG efter varje servicekväll och cachas på state. UI läser från
+        // cachen i stället för att räkna om under kvällen (då skulle värdet
+        // tickat med kassan).
+        const bv = businessValue(next);
+        next.economy = { ...next.economy, lastBusinessValue: { dayNumber: next.day.dayNumber, ...bv } };
       }
       // ORDER 391 beslut 2 (Anders 2026-12-16) — per-kväll-historik för
       // "samma dag förra veckan"-raden i förberedelsen. seatedTonight = servade,
