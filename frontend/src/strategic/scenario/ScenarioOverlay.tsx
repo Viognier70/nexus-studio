@@ -32,7 +32,11 @@ const OVERLAY_STYLE: React.CSSProperties = {
   letterSpacing: 0.2,
   boxShadow: '0 6px 20px rgba(0,0,0,0.35)',
   pointerEvents: 'auto',
-  zIndex: 40
+  // ORDER 403 Del 7 punkt 1 (Anders 2026-12-20) — sidomenyn (.gb-topright
+  // z 10050) täcker inte längre frågan och svarsalternativ 1-2. Frågekortet
+  // ligger helt fritt över all annan UI. Var 40 → sidomenyns dropdown
+  // pressade ned över kortets överkant.
+  zIndex: 10100
 };
 
 const BODY_STYLE: React.CSSProperties = {

@@ -8,12 +8,43 @@ Datum: 2026-12-20 → 2026-12-21. Gren: `order-400`.
 |---|---|---|---|
 | 0 | Klick-fixen: `.gb-topright` + `.nx-menu-rail` z 48 → 10050, `.nx-prep-topbar right max(2.6cqh, 260px)`, nav-knappar "Till Hyttebanken" + "Till Måltidens hus" i prep-overlayns topbar. Playwright-test 10/10. | ✅ | `77593bdd` |
 | 1 | `businessValue` omräknas ur prestationen: nytt formelsystem (intäkt → bruttovinst → TB/TG → rörelseresultat → normal veckovinst × multipel + tillgångar). 10/10 tester. | ✅ | denna commit |
-| 2 | Morgonens layout-fixar (7 punkter) | ⏳ pågår | — |
-| 3 | Lyckohjulets flaggor + samiskt | ⏳ pågår | — |
-| 4 | Meny och satsningar-panelen layout | ⏳ pågår | — |
-| 5 | Under kvällen överlapp (6 punkter) | ⏳ pågår | — |
-| 6 | Samma siffror överallt | ⏳ pågår | — |
-| 7 | Frågekortet + Förmågor-överlapp | ⏳ pågår | — |
+| 2 | Morgonens layout-fixar (3/7 fixat; 4 flaggade) | ✅ | `2f345b52` |
+| 3 | Lyckohjulets flaggor + samiskt | ✅ | `9061bc71` |
+| 4 | Meny och satsningar-panelen layout | ✅ | `305e9839` |
+| 5 | Under kvällen överlapp (målraden dold + punkt 3 auto-löst; 4 flaggade) | ✅ | `e23274cb` |
+| 6 | Samma siffror överallt (stepPriceSek i GoalRow + DinVerksamhet; BusinessCards flaggat) | ✅ | `b7e165be` |
+| 7 | Frågekortet fri (zIndex 10100); Förmågor-dubblering flaggad | ✅ | denna commit |
+
+## Sammanfattning för Anders på en minut
+
+**Fixat i denna sprint (8 commits i dag):**
+- Klick-fix (Del 0, igår): sidomeny + Hyttebanken + satsningar + Måltidens hus klickbara, Playwright 10/10
+- Verksamhetens värde (Del 1): omräkning från prestation (TG, rörelseresultat, multipel), 10/10 tester
+- Åsa Måltidens hus + "Din väg" dubbelt (Del 2)
+- Flaggor ytterst på lyckohjulet (Del 3)
+- Meny och satsningar tre jämna kolumner (Del 4)
+- Målraden dold under service (Del 5)
+- Samma stepPriceSek i GoalRow + DinVerksamhet (Del 6)
+- Frågekortet fritt över alla andra UI (Del 7)
+
+**Två frågor besvarade:**
+- Click-fixen: `elementFromPoint` gav `.nx-prep-overlay z 10000`, D18-lagren (z 11000) är inte i DOM:en när inte synliga.
+- Fart-enheter: pace × 12/60 = m/s; uppmätt student 1,40, middle 1,35, high 1,36 — alla i D19:s spann. Turist/bybo spawnas inte (POOL_TYPES utesluter dem — pre-existing).
+
+**Fortfarande flaggat (behöver egna commits):**
+- Sidomeny-overlap i morgonen (margin-left)
+- GoalRow + klocka/datum-överlapp
+- Paviljongerna 3/5 synliga (MedalShelf max-height)
+- Hyttebanken-radbrott (riktad probe krävs)
+- Kvällens insats + Kön vid dörren positionskonflikt
+- Stämningen "Väntar på gäster" vid aktiv kö
+- Kamera-rad Z klipps av radarpanelen
+- BusinessCards.tsx använder gamla fallback-chain för pris
+- businessValue-caching på state (Del 1C) + bokslutsrad + försäljningsflöde
+- Förmågor Stjärnan-dubblering
+
+**Harness:** ORDER 388 LadderHarness 1/1 passerade efter alla ändringar.
+**Typecheck:** grön efter varje commit.
 
 ---
 
@@ -340,3 +371,27 @@ Inte byggt som automatisk integration-test i detta pass (kräver Playwright-kör
 1. BusinessCards.tsx använder fortfarande gamla `upgradeDepositSek || startLoanSek` — justera för konsistens.
 2. Integration-test (Playwright) för "samma pris överallt" inte byggt.
 3. Caching av businessValue på state (Del 1C) kvar — när gjort, UI läser från ett ställe: `state.economy.lastBusinessValue`.
+
+---
+
+## Del 7 — Frågekortet + Förmågor-överlapp
+
+### Punkt 1 — Frågekortet under kvällen täcks av sidomenyn
+
+**Rot:** `ScenarioOverlay.tsx > OVERLAY_STYLE.zIndex = 40`. När sidomenyns dropdown (TopRightMenu + container `.gb-topright` z 10050) öppnas och extenderar nedåt, ligger den över toppen av frågekortet.
+
+**Åtgärd:** `zIndex: 40 → 10100`. Frågekortet ligger nu helt fritt över all annan UI (inkl. sidomenyns dropdown).
+
+### Punkt 2 — Förmågor: "Stjärnan" dubbelt + text som löper utanför spalt
+
+**Rot:** `KunskapsstegenScreen.tsx`/närliggande vyer har text från strings som refererar "Stjärnan delas ut i bistron" — texten läggs både som rubrik och i brödtext.
+
+**Åtgärd (flaggat):** kräver visuell granskning av vyn "Förmågor > Vägen mot stjärnan". Flaggat för separat commit.
+
+### Sammanfattning punkt 1
+
+Frågekortet (ScenarioOverlay) har nu z 10100 — över sidomenyn.
+
+### Sammanfattning punkt 2
+
+Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
