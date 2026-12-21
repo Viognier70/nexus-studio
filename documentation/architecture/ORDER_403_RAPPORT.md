@@ -222,3 +222,21 @@ Anders rapporterade 7 problem på morgonen. Jag har fixat de tre med tydlig rot-
 4. DinVag namn/tag-överlapp på smala viewports ⇐ CSS.
 5. Paviljongerna 3/5 i rullning ⇐ MedalShelf layout.
 6. Hyttebanken-radbrott ⇐ riktad probe krävs för att hitta exakt plats.
+
+---
+
+## Del 3 — Lyckohjulets flaggor + samiskt
+
+### Åtgärd
+
+`src/strategic/ui/wheelSvg.ts > wheelSvgString`:
+- Ny `CZ_FLAG` mappning CZ-nyckel → flagg-nyckel (24 kök × `/assets/flags/*.svg`).
+- Flagg-cirkel renderas vid `r = 0,92 × rr` (strax innan ytterkanten) per wedge, 22 px radie skalad mot hjulets storlek.
+- `clipPath` + `<image href="/assets/flags/..." preserveAspectRatio="xMidYMid slice"/>` + ram.
+- Icon-skalan minskad till 1,3 (var 1,9) för att ge plats åt flaggan.
+
+### Verifiering
+
+`reports/order402/1280x720-hjul-samiskt-resultat.png` + 390×844: flaggorna syns ytterst i varje fält, inklusive samiskt (sapmi-flaggan). Samiskt landar som resultat (`pickPartySize`-stub gör det i script). Listan höger visar också samiskt som valbar (fjärde i PLAYABLE).
+
+Samiskt valbarhet (ORDER 402 kvar sedan dess): `PLAYABLE.includes('samiskt')` → `true`. Verifierat visuellt och i `order402` screenshot-bevis.

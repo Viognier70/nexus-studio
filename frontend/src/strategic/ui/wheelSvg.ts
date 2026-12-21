@@ -33,6 +33,18 @@ export const CZCOL = ['#9e3b2c', '#c58a2e', '#4f6b45', '#2f4b6e', '#7a4e2a', '#6
 // ORDER 402 Del 3 (Anders 2026-12-19) — samiskt playable.
 export const PLAYABLE = ['grill', 'mexiko', 'libanon', 'italien', 'samiskt'];
 
+// ORDER 403 Del 3 (Anders 2026-12-20) — flagg-mappning per CZ-nyckel.
+// D18 bild 11-13 vill ha flaggan ytterst i varje fält på hjulet.
+const CZ_FLAG: Record<string, string> = {
+  grill: 'se', balkan: 'region-balkan', nordafrika: 'region-nordafrika',
+  mexiko: 'mx', brasilien: 'br', thai: 'th', smorrebrod: 'dk',
+  pinchos: 'basque', libanon: 'lb', indisk: 'in', vietnam: 'vn',
+  japan: 'jp', korea: 'kr', grekland: 'gr', turkiet: 'tr',
+  etiopien: 'et', peru: 'pe', karibien: 'region-karibien',
+  italien: 'it', bbq: 'us', dumplings: 'cn', georgien: 'ge',
+  finskt: 'fi', samiskt: 'sapmi'
+};
+
 /** Hjulet, 23 fält, 900 × 900. Det valda fältet står överst under pilen och förstoras. */
 export function wheelSvgString(sel: number, nameShort: (id: string) => string): string {
   const N = CZ.length, C = 450, R = 400, step = 360 / N, rot = -sel * step, INK = '#4a4036';
@@ -52,10 +64,21 @@ export function wheelSvgString(sel: number, nameShort: (id: string) => string): 
     const am = rot + i * step;
     const [ix, iy] = pt(am, rr * 0.82);
     const [tx, ty] = pt(am, rr * 0.55);
+    // ORDER 403 Del 3 (Anders 2026-12-20) — flaggan ytterst i varje fält
+    // enligt D18 bild 11-13. Flagga som cirkel-mask vid rr*0.92 (strax innan
+    // fältets ytterkant). Faller tillbaka på icon om flagga saknas.
+    const flagKey = CZ_FLAG[id];
+    const flagR = rr / R * 22; // Skala flaggan efter hjulets storlek
+    const [fx, fy] = pt(am, rr * 0.92);
     const nm = nameShort(id);
+    const iconScale = (rr / R * 1.3).toFixed(2); // Mindre ikon för att ge plats åt flaggan
     return (
       `<g ${extra || ''}><path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${col}" stroke="#fbf4e6" stroke-width="3"/>` +
-      `<g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${am.toFixed(1)}) scale(${(rr / R * 1.9).toFixed(2)}) translate(-12 -12)"><path d="${CZ[i][1]}" fill="none" stroke="#fbf4e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+      // Flagga ytterst
+      (flagKey ? `<defs><clipPath id="fc${i}"><circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${flagR.toFixed(1)}"/></clipPath></defs>` +
+        `<image href="/assets/flags/${flagKey}.svg" x="${(fx - flagR).toFixed(1)}" y="${(fy - flagR).toFixed(1)}" width="${(flagR * 2).toFixed(1)}" height="${(flagR * 2).toFixed(1)}" clip-path="url(#fc${i})" preserveAspectRatio="xMidYMid slice"/>` +
+        `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${flagR.toFixed(1)}" fill="none" stroke="#fbf4e6" stroke-width="1.5"/>` : '') +
+      `<g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${am.toFixed(1)}) scale(${iconScale}) translate(-12 -12)"><path d="${CZ[i][1]}" fill="none" stroke="#fbf4e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>` +
       `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${(((am % 360) + 360) % 360 > 180 ? am + 90 : am - 90).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" font-family="Figtree, Arial" font-size="${(rr / R * 21).toFixed(1)}" font-weight="800" fill="#fbf4e6" text-anchor="middle" dominant-baseline="middle">${nm}</text></g>`
     );
   };
