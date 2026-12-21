@@ -158,18 +158,32 @@ const row = (n: number, start: number, step: number, v: number, b: number, h: nu
 const GLASS = ['#d8352a', '#2a4fb8', '#2f8f4e', '#f2c33a', '#f08a2a', '#f4efe6', '#1d1d22', '#6aa0d8', '#e45a8a'];
 const WOOD = ['#b5532a', '#c4662c', '#a9472a', '#cf7a34'];
 
-// En pelargrupp: fyra lutande stolpar från gemensam fot spärrar ut sig uppåt
-// (D19b v3 — Sevillapaviljongens träd-pelare). `cx/cy` är gruppens mitt i xy.
+// En pelargrupp: fyra raka stammar av röd/orange trä står parallellt på
+// betongfot, med sex gula strävor från stammens topp ut mot glastaket
+// (D19b v5 — ORDER 405 Del 1, Anders beslut 2026-12-21). `cx/cy` är
+// gruppens mitt. Stammen slutar 4.2 m under takets z1; från den punkten
+// går sex strävor diagonalt upp till glastakets underkant.
 const postCluster = (cx: number, cy: number, z0: number, z1: number): Part[] => {
-  const beams: BeamPart[] = ([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sy], k): BeamPart => ({
-    t: 'beam',
-    x0: cx + sx * 0.35, y0: cy + sy * 0.35, z0,
-    x1: cx + sx * 3.6,  y1: cy + sy * 3.6,  z1,
-    wd: 0.5,
-    col: WOOD[k % WOOD.length]
+  const zt = z1 - 4.2;
+  const trunk: BoxPart[] = ([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sy], k): BoxPart => ({
+    t: 'box',
+    x: cx + sx * 0.32 - 0.24,
+    y: cy + sy * 0.32 - 0.24,
+    z: z0 + 0.5,
+    w: 0.48, d: 0.48,
+    h: zt - z0 - 0.5,
+    col: WOOD[k % WOOD.length],
+    noTop: true
   }));
-  const fot: BoxPart = { t: 'box', x: cx - 0.7, y: cy - 0.7, z: z0, w: 1.4, d: 1.4, h: 0.5, col: '#6f6a64' };
-  return [...beams, fot];
+  const struts: BeamPart[] = ([[-4.2, -3.2], [4.2, -3.2], [-4.2, 3.2], [4.2, 3.2], [0, -4.6], [0, 4.6]] as const).map(([dx, dy]): BeamPart => ({
+    t: 'beam',
+    x0: cx, y0: cy, z0: zt,
+    x1: cx + dx, y1: cy + dy, z1: z1 - 0.2,
+    wd: 0.3,
+    col: '#e2b83c'
+  }));
+  const fot: BoxPart = { t: 'box', x: cx - 0.8, y: cy - 0.8, z: z0, w: 1.6, d: 1.6, h: 0.5, col: '#8f8a83' };
+  return [...trunk, ...struts, fot];
 };
 
 export const MALTID: Model = {
@@ -194,9 +208,9 @@ export const MALTID: Model = {
     { t: 'slab', x: 30, y: 6,   w: 40, d: 18, z0: 19.6, z1: 18.0, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
     { t: 'tiles', x: 30.5, y: -11.5, w: 39, d: 17.5, z0: 18.0, z1: 19.6, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
     { t: 'tiles', x: 30.5, y: 6,     w: 39, d: 17.5, z0: 19.6, z1: 18.0, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
-    // Trädlika pelare (v3: utspärrade som träd). Slutar vid z=17,4 — precis
-    // under glastakets södra kant (18 m), ger inget stick-upp genom taket.
-    ...([[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]] as const).flatMap(([x, y]) => postCluster(x, y, 0, 17.4))
+    // Pelargrupper (D19b v5): raka stammar + gula strävor upp mot glastaket.
+    // z1=17.6 slutar precis under glastakets södra kant (18 m).
+    ...([[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]] as const).flatMap(([x, y]) => postCluster(x, y, 0, 17.6))
   ]
 };
 

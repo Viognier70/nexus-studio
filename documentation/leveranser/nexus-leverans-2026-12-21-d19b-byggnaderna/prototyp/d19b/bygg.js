@@ -179,7 +179,7 @@
       else if (p.t === 'cone') F = F.concat(cone(p));
       else if (p.t === 'mansard') F = F.concat(mansard(p));
       else if (p.t === 'tiles') F = F.concat(tiles(p));
-      else if (['tree', 'stone', 'lamp', 'parasol', 'ball'].includes(p.t)) items.push(p);
+      else if (['tree', 'stone', 'lamp', 'parasol', 'ball', 'table', 'hedge'].includes(p.t)) items.push(p);
     });
     return { F, items };
   }
@@ -226,6 +226,8 @@
           if (wdef.kind === 'door') body += poly(wp, `fill="${eve ? '#1c1714' : '#4a3426'}"`);
           else if (wdef.kind === 'shop') { const on = eve && wdef.lit !== false && !model.dark; body += poly(wp, `fill="${on ? '#f6cf7a' : (eve ? '#1b2030' : '#cfd8dc')}" ${eve ? '' : 'fill-opacity=".85"'}`); }
           else if (wdef.kind === 'panel') body += poly(wp, `fill="${eve ? mul(wdef.frame || '#8e3b2a', 0.5) : (wdef.frame || '#8e3b2a')}"`);
+          else if (wdef.kind === 'xtrim') { body += poly(wp, `fill="none" stroke="${eve ? '#8d8574' : '#f4efe6'}" stroke-width="1.2"`); body += `<path d="M${f1(wp[0][0])} ${f1(wp[0][1])} L${f1(wp[2][0])} ${f1(wp[2][1])} M${f1(wp[1][0])} ${f1(wp[1][1])} L${f1(wp[3][0])} ${f1(wp[3][1])}" stroke="${eve ? '#8d8574' : '#f4efe6'}" stroke-width="1.2"/>`; }
+          else if (wdef.kind === 'clock') body += poly(wp, `fill="${eve ? '#8d8574' : '#f6f2ea'}" stroke="#2b2622" stroke-width="1"`);
           else if (wdef.kind === 'silver') body += poly(wp, `fill="${eve ? '#55585e' : '#c9ccd1'}" stroke="${eve ? '#6c6f75' : '#e6e8eb'}" stroke-width="0.8"`);
           else {
             const lit = eve && (wdef.lit !== false) && !model.dark;
@@ -247,6 +249,9 @@
         ring.forEach((q) => grow(q[0], q[1]));
         body += `<line x1="${f1(c[0])}" y1="${f1(c[1])}" x2="${f1(topc[0])}" y2="${f1(topc[1])}" stroke="#6b5a48" stroke-width="1.6"/>` + poly(ring, `fill="${eve ? '#8a8478' : '#f4f1ea'}" stroke="${eve ? '#6d685f' : '#d9d3c6'}" stroke-width="1"`) + `<circle cx="${f1(topc[0])}" cy="${f1(topc[1])}" r="1.6" fill="#8a7663"/>`;
         if (it.table) { const t = pr([it.x, it.y, 0.75]); body += `<ellipse cx="${f1(t[0])}" cy="${f1(t[1] + 8)}" rx="9" ry="4" fill="${eve ? '#4a3a2c' : '#a8713f'}"/>`; }
+      } else if (dobj.k === 'table') {
+        const it = dobj.it, q = pr([it.x, it.y, 0.75]); grow(q[0], q[1]);
+        body += `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="6" ry="3" fill="${eve ? '#4a3a2c' : (it.col || '#6f8da0')}"/><line x1="${f1(q[0])}" y1="${f1(q[1])}" x2="${f1(q[0])}" y2="${f1(q[1] + 7)}" stroke="#4a4038" stroke-width="1"/>`;
       } else if (dobj.k === 'ball') {
         const q = pr([dobj.it.x, dobj.it.y, dobj.it.z]); grow(q[0], q[1] - 6);
         body += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1((dobj.it.r || 0.4) * S)}" fill="${eve ? '#8a7530' : '#d7a24c'}"/>` + (dobj.it.spike ? `<line x1="${f1(q[0])}" y1="${f1(q[1])}" x2="${f1(q[0])}" y2="${f1(q[1] - 14)}" stroke="${eve ? '#8a7530' : '#d7a24c'}" stroke-width="1.6"/>` : '');
@@ -277,8 +282,12 @@
   // gatubilder 07-26 15.57.24, 15.56.43, 15.57.12. Den vita flygeln behålls (Anders 21 december).
   const GLASS = ['#d8352a', '#2a4fb8', '#2f8f4e', '#f2c33a', '#f08a2a', '#f4efe6', '#1d1d22', '#6aa0d8', '#e45a8a'];
   const WOOD = ['#b5532a', '#c4662c', '#a9472a', '#cf7a34'];
-  const postCluster = (cx, cy, z0, z1) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], k) => ({ t: 'beam', x0: cx + sx * 0.35, y0: cy + sy * 0.35, z0, x1: cx + sx * 3.6, y1: cy + sy * 3.6, z1, wd: 0.5, col: WOOD[k % WOOD.length] }))
-    .concat([{ t: 'box', x: cx - 0.7, y: cy - 0.7, z: z0, w: 1.4, d: 1.4, h: 0.5, col: '#6f6a64' }]);
+  const postCluster = (cx, cy, z0, z1) => {
+    const zt = z1 - 4.2; // där stammen slutar och strävorna börjar
+    const trunk = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], k) => ({ t: 'box', x: cx + sx * 0.32 - 0.24, y: cy + sy * 0.32 - 0.24, z: z0 + 0.5, w: 0.48, d: 0.48, h: zt - z0 - 0.5, col: WOOD[k % WOOD.length], noTop: true }));
+    const struts = [[-4.2, -3.2], [4.2, -3.2], [-4.2, 3.2], [4.2, 3.2], [0, -4.6], [0, 4.6]].map(([dx, dy]) => ({ t: 'beam', x0: cx, y0: cy, z0: zt, x1: cx + dx, y1: cy + dy, z1: z1 - 0.2, wd: 0.3, col: '#e2b83c' }));
+    return trunk.concat(struts, [{ t: 'box', x: cx - 0.8, y: cy - 0.8, z: z0, w: 1.6, d: 1.6, h: 0.5, col: '#8f8a83' }]);
+  };
   M.maltid = {
     A: -34, elevE: -9,
     ground: [{ pts: [[-34, -30], [84, -30], [84, 30], [-34, 30]], col: '#8f9b62' }, { pts: [[-34, -30], [84, -30], [84, -22], [-34, -22]], col: '#bfb3a0' }],
@@ -402,6 +411,104 @@
       // torgets allé: två rader stora lövträd
       ...[4, 16, 28, 40, 52, 64, 76, 88].flatMap((x) => [{ t: 'tree', x, y: -14, r: 3.6, h: 11 }, { t: 'tree', x: x + 3, y: -30, r: 3.6, h: 11 }]),
       { t: 'lamp', x: 10, y: -5 }, { t: 'lamp', x: 58, y: -5 }
+    ]
+  };
+
+  // Kvarnen vid älven. Bilder (förlaga): grythytteqwarn40.jpg, cafe-galleri-og-gardsbutikk.jpg, 4f1bd136…webp (bron).
+  // Kvarnen ligger på södra stranden, kaféhuset mittemot på norra (Anders 21 december). Att det vita huset på bild 4 är kaféhuset är inte bekräftat.
+  M.kvarnen = {
+    A: -32, dark: true,
+    ground: [{ pts: [[-14, -14], [46, -14], [46, 46], [-14, 46]], col: '#8f9b62' }, { pts: [[-14, -14], [-6, -14], [-6, 14], [-14, 14]], col: '#c9bda6' }, { pts: [[-14, 18], [46, 18], [46, 28], [-14, 28]], col: '#5f7f95' }],
+    parts: [
+      // kvarnen: putsad ljus bottenvåning, röd stående panel ovanpå, sadeltak med gavlarna mot gården och älven
+      { t: 'box', x: 0, y: 0, w: 11, d: 15, h: 3.4, col: '#e6d9b4', win: { S: [[3.6, 0, 3.0, 2.7, 'door']], E: [[2.5, 1.0, 1.0, 1.2], [11, 1.0, 1.0, 1.2]], W: [[4, 1.0, 1.0, 1.2]] }, frame: '#f4efe6' },
+      { t: 'box', x: 0, y: 0, z: 3.4, w: 11, d: 15, h: 3.6, col: '#a3362a', win: { S: [[4.6, 1.0, 1.6, 1.8]], E: [[3, 1.0, 0.9, 1.2], [10, 1.0, 0.9, 1.2]], N: [[4.6, 1.0, 1.6, 1.8]] }, frame: '#f4efe6' },
+      { t: 'gable', x: 0, y: 0, z: 7.0, w: 11, d: 15, h: 4.6, axis: 'y', col: '#5a3a32', wall: '#a3362a', o: 0.6 },
+      // dammluckan med stålram mot älven
+      { t: 'box', x: 12, y: 15, w: 6, d: 3, h: 1.4, col: '#9aa1a6' },
+      { t: 'box', x: 13, y: 16, w: 0.3, d: 0.3, h: 8, col: '#c9ced2', noTop: true }, { t: 'box', x: 17, y: 16, w: 0.3, d: 0.3, h: 8, col: '#c9ced2', noTop: true },
+      { t: 'box', x: 13, y: 16, z: 7.8, w: 4.3, d: 0.3, h: 0.3, col: '#3a4a7a' },
+      // gångbron över älven med gröna räcken
+      { t: 'box', x: 22, y: 14, z: 0.9, w: 3, d: 18, h: 0.25, col: '#9c8f7c' },
+      { t: 'box', x: 22, y: 14, z: 1.15, w: 0.15, d: 18, h: 1.0, col: '#8fa894', noTop: true }, { t: 'box', x: 24.85, y: 14, z: 1.15, w: 0.15, d: 18, h: 1.0, col: '#8fa894', noTop: true },
+      // kaféhuset på norra stranden: vitputsat, två plan, mörkt tak med röda vindskivor (identiteten ska bekräftas)
+      { t: 'box', x: 2, y: 32, w: 18, d: 10, h: 6.4, col: '#ece6d8', win: { S: row(5, 1.4, 3.4, 1.0, 1.2, 1.6).concat(row(5, 1.4, 3.4, 4.0, 1.2, 1.5)) }, frame: '#f4efe6' },
+      { t: 'gable', x: 2, y: 32, z: 6.4, w: 18, d: 10, h: 3.6, axis: 'x', col: '#4f4f52', wall: '#a3362a', o: 0.5 },
+      { t: 'box', x: 26, y: 32, w: 2.4, d: 2.4, h: 2.8, col: '#a3362a', win: { S: [[0.6, 0, 1.2, 2.1, 'door']] } },
+      { t: 'gable', x: 26, y: 32, z: 2.8, w: 2.4, d: 2.4, h: 0.8, axis: 'x', col: '#4f4f52', wall: '#a3362a', o: 0.2 },
+      // uteserveringen på gräset vid kvarnen
+      { t: 'table', x: 14, y: 4 }, { t: 'table', x: 17, y: 8 }, { t: 'table', x: 15, y: 11 },
+      { t: 'tree', x: -10, y: 2, r: 4, h: 12 }, { t: 'tree', x: 36, y: 6, r: 3.6, h: 12 }, { t: 'tree', x: 34, y: 40, r: 4.2, h: 13 }, { t: 'tree', x: -8, y: 38, r: 4, h: 12 }
+    ]
+  };
+
+  // Herrgården: vit, från 1800-talet (Anders). Bilder (förlaga): herrgarden-i-grythyttan.jpg, moteslokaler-boende-grythyttan.jpg.
+  // Framsidan syns. Gaveln och baksidan syns inte.
+  M.herrgarden = {
+    A: -24,
+    ground: [{ pts: [[-12, -18], [48, -18], [48, 26], [-12, 26]], col: '#8f9b62' }, { pts: [[15, -18], [19, -18], [19, 0], [15, 0]], col: '#d2c7b2' }],
+    parts: [
+      { t: 'box', x: 0, y: 0, w: 34, d: 13, h: 7.8, col: '#f1eee6', corner: '#ffffff',
+        win: { S: [1.6, 5.0, 8.4, 11.8, 20.8, 24.2, 27.6, 31.0].map((u) => [u, 1.1, 1.4, 2.1]).concat([1.6, 5.0, 8.4, 11.8, 20.8, 24.2, 27.6, 31.0].map((u) => [u, 4.6, 1.4, 2.1])), W: row(3, 2.4, 3.6, 1.1, 1.4, 2.1) }, frame: '#4d6157' },
+      // mittpartiet med fronton, urtavla, balkong och grön dörr
+      { t: 'box', x: 13.6, y: -0.6, w: 6.8, d: 0.6, h: 7.8, col: '#f4f1ea', win: { S: [[2.7, 0, 1.4, 2.6, 'door'], [2.6, 4.6, 1.6, 2.1]] }, frame: '#4d6157' },
+      { t: 'gable', x: 13.6, y: -0.6, z: 7.8, w: 6.8, d: 3, h: 1.8, axis: 'y', col: '#6d655d', wall: '#f4f1ea', o: 0.25 },
+      { t: 'box', x: 16.4, y: -0.64, z: 8.15, w: 1.2, d: 0.04, h: 1.2, col: '#f4f1ea', noTop: true, win: { S: [[0, 0, 1.2, 1.2, 'round']] }, frame: '#2b2622' },
+      { t: 'box', x: 15.1, y: -1.9, z: 3.2, w: 3.8, d: 1.3, h: 0.25, col: '#e9e5dc' },
+      { t: 'box', x: 15.1, y: -1.95, z: 3.45, w: 3.8, d: 0.08, h: 0.9, col: '#ffffff', noTop: true },
+      { t: 'box', x: 15.3, y: -1.9, w: 3.4, d: 1.3, h: 0.6, col: '#bdb6aa' },
+      { t: 'hip', x: 0, y: 0, z: 7.8, w: 34, d: 13, h: 4.2, col: '#6d655d', o: 0.6 },
+      { t: 'box', x: 9, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' }, { t: 'box', x: 24, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' },
+      // häcken framför, med en öppning mot gången
+      { t: 'box', x: -2, y: -10, w: 16.5, d: 1.2, h: 1.4, col: '#6f8a4e' }, { t: 'box', x: 19.5, y: -10, w: 16.5, d: 1.2, h: 1.4, col: '#6f8a4e' },
+      { t: 'tree', x: -8, y: -6, r: 4.6, h: 13 }, { t: 'tree', x: -9, y: 14, r: 4.2, h: 12 }, { t: 'tree', x: 42, y: 4, r: 4.4, h: 13 }
+    ]
+  };
+
+  // Gamla stationen. Bilder (förlaga): 019EGHiJQzdJL.webp (gammalt svartvitt foto), 49351808…jpg (skylten och röda hus i dag).
+  // Byggnaden ritas som på det gamla fotot. Färgen syns inte på ett svartvitt foto; röd är antagen och flaggad.
+  const ST = '#94392c';
+  M.stationen = {
+    A: -30, dark: true,
+    ground: [{ pts: [[-12, -22], [56, -22], [56, 22], [-12, 22]], col: '#cfc5b3' }, { pts: [[-12, -22], [56, -22], [56, -9], [-12, -9]], col: '#a39a8c' }, { pts: [[-12, -18.5], [56, -18.5], [56, -18], [-12, -18]], col: '#4a4038' }, { pts: [[-12, -15.5], [56, -15.5], [56, -15], [-12, -15]], col: '#4a4038' }],
+    parts: [
+      { t: 'box', x: -12, y: -7, w: 68, d: 4, h: 0.5, col: '#b9b2a6' },
+      // huvudbyggnaden i två plan med mittgavel mot spåren, fris med kryss mellan våningarna
+      { t: 'box', x: 10, y: 0, w: 20, d: 11, h: 7.2, col: ST, corner: '#f1ece2',
+        win: { S: [[1.4, 0, 1.6, 2.7, 'door'], [5.2, 0.9, 1.3, 2.1], [8.3, 0, 1.6, 2.7, 'door'], [11.3, 0, 1.6, 2.7, 'door'], [14.4, 0.9, 1.3, 2.1], [17.4, 0.9, 1.3, 2.1]].concat(row(6, 1.4, 3.1, 4.6, 1.2, 1.8)).concat(row(12, 0.4, 1.6, 3.4, 1.4, 0.8, 'xtrim')) }, frame: '#f1ece2' },
+      { t: 'box', x: 14.6, y: -0.5, w: 7, d: 0.5, h: 7.2, col: ST, noTop: true, win: { S: [[2.9, 3.0, 1.2, 1.2, 'clock']] } },
+      { t: 'gable', x: 14.6, y: -0.5, z: 7.2, w: 7, d: 6, h: 3.4, axis: 'y', col: '#55504b', wall: ST, gableWin: true, frame: '#f1ece2', o: 0.6 },
+      { t: 'gable', x: 10, y: 0, z: 7.2, w: 20, d: 11, h: 3.8, axis: 'x', col: '#55504b', wall: ST, o: 0.6 },
+      { t: 'box', x: 22, y: 5, z: 10, w: 1.0, d: 1.0, h: 2.2, col: '#7a4a36' },
+      // flyglarna i ett och ett halvt plan
+      { t: 'box', x: 0, y: 1, w: 10, d: 9, h: 4.4, col: ST, corner: '#f1ece2', win: { S: [[1.2, 0.9, 1.3, 2.0], [4.2, 0.9, 1.3, 2.0], [7.2, 0, 1.6, 2.6, 'door']] }, frame: '#f1ece2' },
+      { t: 'hip', x: 0, y: 1, z: 4.4, w: 10, d: 9, h: 3.0, col: '#55504b', o: 0.6 },
+      { t: 'box', x: 30, y: 1, w: 12, d: 9, h: 4.4, col: ST, corner: '#f1ece2', win: { S: [[1.2, 0, 1.6, 2.6, 'door'], [4.6, 0.9, 1.3, 2.0], [8.0, 0.9, 1.3, 2.0]] }, frame: '#f1ece2' },
+      { t: 'gable', x: 30, y: 1, z: 4.4, w: 12, d: 9, h: 3.0, axis: 'y', col: '#55504b', wall: ST, gableWin: true, frame: '#f1ece2', o: 0.5 },
+      { t: 'tree', x: -8, y: 12, r: 4.6, h: 13 }, { t: 'tree', x: 50, y: 12, r: 4, h: 12 }, { t: 'lamp', x: 6, y: -6 }, { t: 'lamp', x: 36, y: -6 }
+    ]
+  };
+
+  // Den låga byggnaden vid Kvarnvägen. Bilder (förlaga): 2.jpg (entrén) och gatubild 07-26 15.56.59.
+  // Ett plan, grå panel, röda fönster och dörrar, mörkgrå valmade tak med stort utsprång och en glasad takkupol. Ingen skylt i spelet.
+  M.lagbyggnad = {
+    A: -24, dark: true,
+    ground: [{ pts: [[-10, -14], [72, -14], [72, 34], [-10, 34]], col: '#8f9b62' }, { pts: [[-10, -14], [72, -14], [72, -6], [-10, -6]], col: '#a39a8c' }, { pts: [[18, -6], [44, -6], [44, 0], [18, 0]], col: '#c9c1b2' }],
+    parts: [
+      { t: 'box', x: 0, y: 0, w: 34, d: 11, h: 3.6, col: '#c9c8c2',
+        win: { S: row(11, 1, 3.05, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 1 ? [r[0], 0, r[2], 2.6, 'panel'] : r)) }, frame: '#a8352b' },
+      { t: 'hip', x: 0, y: 0, z: 3.6, w: 34, d: 11, h: 2.6, col: '#5a5c60', o: 1.4 },
+      { t: 'box', x: 36, y: 0, w: 26, d: 11, h: 3.6, col: '#c9c8c2', win: { S: [[1, 0, 2.2, 2.7, 'panel'], [1.2, 0.2, 1.8, 2.4, 'shop'], [4.4, 0.3, 1.8, 2.6], [7.5, 0.3, 1.8, 2.6], [10.6, 0, 2.2, 2.7, 'panel'], [14, 0.3, 1.8, 2.6], [17.1, 0.3, 1.8, 2.6], [20.2, 0.3, 1.8, 2.6]] }, frame: '#a8352b' },
+      { t: 'hip', x: 36, y: 0, z: 3.6, w: 26, d: 11, h: 2.6, col: '#5a5c60', o: 1.4 },
+      { t: 'box', x: 50, y: 11, w: 12, d: 18, h: 3.6, col: '#c9c8c2', win: { E: row(5, 1, 3.3, 0.3, 1.8, 2.6) }, frame: '#a8352b' },
+      { t: 'hip', x: 50, y: 11, z: 3.6, w: 12, d: 18, h: 2.6, col: '#5a5c60', o: 1.4 },
+      // entrén med skärmtak
+      { t: 'slab', x: 30, y: -2.6, w: 9, d: 2.6, z0: 3.3, z1: 3.5, th: 0.4, col: '#6e7074' },
+      { t: 'box', x: 30.2, y: -2.5, w: 0.3, d: 0.3, h: 3.1, col: '#6e7074', noTop: true }, { t: 'box', x: 38.6, y: -2.5, w: 0.3, d: 0.3, h: 3.1, col: '#6e7074', noTop: true },
+      // glasad takkupol på nocken
+      { t: 'pyr', x: 52, y: 3, z: 6.0, w: 5, d: 5, h: 1.6, col: '#b9cdd8' },
+      { t: 'table', x: 8, y: -4, col: '#4a3a2c' }, { t: 'table', x: 14, y: -4, col: '#4a3a2c' },
+      { t: 'tree', x: -6, y: 0, r: 2.6, h: 12, col: '#46663a' }, { t: 'tree', x: -4, y: 12, r: 2.4, h: 13, col: '#46663a' }, { t: 'tree', x: 30, y: 24, r: 2.8, h: 12, col: '#46663a' }, { t: 'tree', x: 26, y: -9, r: 2.6, h: 7 }
     ]
   };
 

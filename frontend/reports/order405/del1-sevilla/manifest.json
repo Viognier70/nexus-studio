@@ -1,0 +1,18 @@
+{
+  "gata-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
+  },
+  "gata-kvall": {
+    "clock": "20:47",
+    "clockMinutes": 1247
+  },
+  "narbild-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
+  },
+  "narbild-kvall": {
+    "clock": "20:47",
+    "clockMinutes": 1247
+  }
+}

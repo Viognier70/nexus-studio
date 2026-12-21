@@ -1,4 +1,67 @@
-# Leverans 2026-12-21 · D19b – Byggnaderna (version 4)
+# Leverans 2026-12-21 · D19b – Byggnaderna (version 5: andra omgången)
+
+**Underlag:** Anders bilder 21 december kl. 20.17, gatubilder och webbfoton. De används bara som förlagor. Allt är ritat från grunden, och inga foton finns i paketet. Interiörbilderna (från Herrgården och kvarnen) är inte använda.
+
+**Anders anvisningar:**
+- Herrgården är vit och från 1800-talet.
+- Kvarnen ligger på södra sidan av älven, med kaféhuset mittemot.
+- Kärnhuset ligger på Sörälgsvägen 1.
+- Industribyggnaden vid Lokavägen visas i spelet utan namn.
+- Det som inte syns streckas.
+
+## Nytt i den här omgången
+| Byggnad | Bilder | Ritat | Okänt eller flaggat |
+|---|---|---|---|
+| **Herrgården** | herrgarden-i-grythyttan.jpg, moteslokaler-boende-grythyttan.jpg | Vit, två våningar och åtta fönsteraxlar. Mittparti med fronton och urtavla, balkong med vitt räcke, grön dörr och trappa. Valmat tak, två skorstenar, häck framför | Gavlarna och baksidan. Armillarsfären och skulpturen är utelämnade |
+| **Kvarnen och kaféhuset** | grythytteqwarn40.jpg, cafe-galleri-og-gardsbutikk.jpg, 4f1bd136…webp | **Kvarnen** på södra stranden: ljus putsad bottenvåning med dubbeldörr, röd stående panel ovanpå, fönster med vit dekorram i gaveln, sadeltak, dammlucka med stålram och uteservering. **Mittemot:** det vita kaféhuset i två plan med mörkt tak och röda vindskivor, gångbron med gröna räcken och den lilla röda boden vid bron | **Att det vita huset är kaféhuset är inte bekräftat.** Kvarnens baksida mot älven |
+| **Gamla stationen** | 019EGHiJQzdJL.webp (svartvitt, gammalt), 49351808…jpg (skylten och röda hus i dag) | Som på det gamla fotot: två våningar med mittgavel mot spåren, kryssfris, urtavla, flyglar i ett och ett halvt plan, skorsten, plattform och två spår. Ingen skylt eller text | **Färgen syns inte på ett svartvitt foto. Röd är antagen.** Om huset står kvar och hur det ser ut i dag |
+| **Den låga byggnaden vid Kvarnvägen** | 2.jpg, gatubild 07-26 15.56.59 | Ett plan i vinkel, grå panel, röda fönster och dörrar, mörkgrå valmade tak med stort utsprång, skärmtak över entrén, glasad takkupol, uteplats. **Ingen skylt** (fotot visar en verklig organisations skylt) | Baksidan. Vad huset är, se öppen fråga 3 |
+
+## Rättat: Sevillapaviljongens pelare
+Det nya fotot (campus_grythyttan…webp) visar pelarna tydligt. Varje pelare är en **rak stam** av hoplimmat trä, och från stammens topp **grenar gula strävor ut sig** mot glastaket som en trädkrona. Version 3 lät i stället själva stolparna luta utåt från foten. Nu:
+- stammen är fyra raka stolpar i rött och orange trä på en betongfot;
+- sex gula strävor går från stammens topp ut till taket.
+
+## Kvällsljus (enligt Anders regel)
+| Byggnad | På kvällen |
+|---|---|
+| Herrgården | Lyser (rum och möteslokaler) |
+| Kvarnen och kaféhuset | Mörka (stängt) |
+| Gamla stationen | Mörk (ingen verksamhet känd) |
+| Den låga byggnaden | Mörk (stängt) |
+
+## Bildlista, version 5 (båda formaten, svenska och engelska)
+| Nr | Bild |
+|---|---|
+| 01 | Översikt: nio byggnader och listan *Foto saknas* |
+| 02 | Måltidens hus, campus |
+| 03 | Gästgivaregården |
+| 04 | Kyrkan |
+| 05 | Husen vid torget |
+| 06 | Herrgården |
+| 07 | Kvarnen och kaféhuset |
+| 08 | Gamla stationen |
+| 09 | Den låga byggnaden vid Kvarnvägen |
+| 10 | Industribyggnaden vid Lokavägen (fasaden saknas, bara fotavtrycket) |
+
+Bildlistorna längre ned gäller tidigare versioner.
+
+## Foto saknas fortfarande
+- Reningsverket
+- Pizzerian
+- Länsmansgården
+- **Kärnhuset** (Sörälgsvägen 1, minst två våningar). Inget av fotona visar det.
+- **Industribyggnaden vid Lokavägen:** ingen bild kom med. Den är fortfarande bara fotavtrycket och visas utan namn i spelet.
+
+## Öppna frågor
+1. **Kvarnen:** är det vita putsade huset på bilden med bron kaféhuset mittemot kvarnen?
+2. **Gamla stationen:** vilken färg har den, och står den kvar i dag? Om den är riven eller ombyggd behövs ett nytt foto.
+3. **Den låga byggnaden vid Kvarnvägen:** fotot 2.jpg visar en universitetsskylt vid entrén. Är det rätt hus, och vad ska det heta i spelet (utan organisationens namn)?
+4. **Sevillapaviljongens pelare:** på det nya fotot ser stammarna ljusa och naturligt gråbruna ut. Tidigare beslut var rött och orange trä. Ska färgen ändras till ljust trä?
+
+---
+
+## Version 4
 
 ## Rättelse 2026-12-21 18:24 (Anders) – inlagd
 - **Campus är Måltidens hus med Sevillapaviljongen.** Någon separat campus-paviljong finns inte. Måltidens hus heter nu *Måltidens hus, campus*.
