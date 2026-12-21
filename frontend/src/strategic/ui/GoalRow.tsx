@@ -28,6 +28,7 @@ interface Props {
 export function GoalRow({ onClick }: Props = {}) {
   // ORDER 384 prestanda — bara det target-raden läser.
   const phase = useSimSelector((s) => progression(s).phase);
+  const period = useSimSelector((s) => s.day.period);
   const cash = useSimSelector((s) => s.cash);
   const value = useSimSelector((s) => businessValue(s).totalSek);
   const currentStep = useSimSelector((s) => ladderStep(s));
@@ -39,6 +40,10 @@ export function GoalRow({ onClick }: Props = {}) {
   });
 
   if (phase === 'beforeExam') return null;
+  // ORDER 403 Del 5 punkt 1 (Anders 2026-12-20) — målraden hör hemma i
+  // morgonrutan, i bokslutet och i banken. Under servicen (lunch/dinner)
+  // ligger den som en banderoll mitt över kvällens insats. Göm.
+  if (period === 'lunch' || period === 'dinner') return null;
   const t = strings.d14a.goal;
   const m = strings.d14a.map;
   const kr = (n: number) => Math.round(n).toLocaleString(numberLocale());

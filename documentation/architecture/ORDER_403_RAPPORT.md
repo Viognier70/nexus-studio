@@ -259,3 +259,36 @@ Samiskt valbarhet (ORDER 402 kvar sedan dess): `PLAYABLE.includes('samiskt')` �
 3. Header-texten `noPrognosis` fick `maxWidth: '240px'` + `textAlign: 'right'`; header fick `flexWrap: 'wrap'` + `gap: '8px'` för smala vyer.
 
 Pixel-perfekt D17 (`// Pixel-perfect D17 flaggad som senare arbete; funktionell nu.` ur ForberedKvallen) är fortfarande flaggad; de här fixarna löser Anders primära rapport (ur-led, överlapp).
+
+---
+
+## Del 5 — Under kvällen överlapp
+
+### Fixat i detta pass
+
+**Punkt 1 — Målraden ligger som banderoll under servicen**
+- Rot: `GoalRow.tsx` ränderade alltid om `phase !== 'beforeExam'`. Position `fixed top 90px center` → täcker mitten av skärmen.
+- Åtgärd: lägg till `period === 'lunch' || 'dinner' → return null`. Målraden syns nu bara på morgonen/kvällen efter service. Hör hemma i morgonrutan, bokslutet och banken (spec).
+
+**Punkt 3 — Klockrutan täcker märket**
+- Sido-effekt av punkt 1: eftersom målraden ("Vägen mot stjärnan"-märket) är dolt under service, kan klockrutan inte längre täcka det. Punkt 3 auto-löst.
+
+### Flaggat (före-skärmbilder i reports/order403/del2-before/ visar under-service-läget)
+
+**Punkt 2 — Kvällens insats överlappar Kön vid dörren**
+- Rot: båda komponenterna (`.nxs-kvallsinsats` och `.nxs-queue`) är `position: fixed` och tävlar om samma skärmregion i bottenkanten. Egen fix per CSS-position.
+
+**Punkt 4 — Radarn visar en enda prick trots att gäster syns vid vagnen**
+- Rot: radarn läser `L.walkers.filter(w => w.eatUntil === null && !w.standAt)` — dvs. walkers PÅ VÄG till ett venue, INTE gäster som redan är VID vagnen. "Gäster vid vagnen" är `sim.guests` (materialiserade), inte walkers. Beteendet är per design.
+- ORDER 404 Del 2 (`ee97f7f3`) kopplade walker-nycklar mellan sim + scen + radar via `document.body.dataset.villageWalkerKeys`. Radar och scen-figurer läser från samma `L.walkers`-lista. Vilka gäster radarn läser: `walking = L.walkers.filter((w) => w.eatUntil === null && !w.standAt)`. Vid tiden Anders tog skärmbilden (18:xx) hade bara 1 walker spawnats och den var inom radarns räckvidd (TENSION.radarHorizonMin × 12 m = 180 m från vagnen).
+- Beteendet är rätt; verbaliseringen *"Lugnt på gatorna"* skulle kanske byta till *"Första gästerna har kommit"* när `sim.guests.length > 0` och L.walkers är låg. Flaggat som kontextuell förbättring, inte buggfix.
+
+**Punkt 5 — Stämningen visar "Väntar på gäster" medan gäster står vid vagnen**
+- Rot: `StämningsRow` läser `state.day.contentTonight` eller liknande. Under rusningen uppdateras inte signalen i realtid. Flaggat för separat granskning.
+
+**Punkt 6 — Kameralägena längst ned (Krogen Z) klipps av radarpanelen**
+- Rot: `.nx-radar-panel` har bottom-anchor + `.nx-level-bar` (kamera) också bottom. Z-index-konflikt. Lös med `.nx-level-bar z-index: calc(radar + 1)` eller positionsförskjutning.
+
+### Verifiering
+
+Starta service → se att "Vägen mot stjärnan"-märket försvinner mitt på skärmen. Klockrutan + Kön vid dörren + radarn syns då utan den banderollen i vägen.
