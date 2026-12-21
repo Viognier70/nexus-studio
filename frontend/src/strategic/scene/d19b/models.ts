@@ -1,0 +1,329 @@
+// ORDER 404 Del 3 (Anders 2026-12-21, D19b v3) — modell-definitioner ur
+// `documentation/leveranser/nexus-leverans-2026-12-21-d19b-byggnaderna/prototyp/d19b/bygg.js`.
+// Direktport till TypeScript så Three.js-översättaren (`translate.ts`) kan
+// bygga en Group per modell och placera den på OSM-fotavtrycket.
+//
+// Koordinatsystem i bygg.js: `x` öster, `y` norr, `z` upp (meter). Fasaden
+// mot gatan är alltid modellens södra sida (y=0). `unknown: true` ritas
+// streckat — i vår översättare blir det en neutral lätt grå yta.
+
+export interface PartBase {
+  t: string;
+  col?: string;
+  unknown?: boolean;
+}
+
+export interface BoxPart extends PartBase {
+  t: 'box';
+  x: number; y: number; z?: number;
+  w: number; d: number; h: number;
+  top?: string;
+  topUnknown?: boolean;
+  noTop?: boolean;
+  corner?: string;
+  frame?: string;
+  win?: { S?: WinSpec[]; N?: WinSpec[]; E?: WinSpec[]; W?: WinSpec[] };
+}
+
+export interface GablePart extends PartBase {
+  t: 'gable';
+  x: number; y: number; z: number;
+  w: number; d: number; h: number;
+  axis?: 'x' | 'y';
+  wall?: string;
+  frame?: string;
+  gableWin?: boolean;
+  o?: number;
+}
+
+export interface HipPart extends PartBase {
+  t: 'hip';
+  x: number; y: number; z: number;
+  w: number; d: number; h: number;
+  o?: number;
+}
+
+export interface PyrPart extends PartBase {
+  t: 'pyr';
+  x: number; y: number; z: number;
+  w: number; d: number; h: number;
+}
+
+export interface SlabPart extends PartBase {
+  t: 'slab';
+  x: number; y: number;
+  w: number; d: number;
+  z0: number; z1: number;
+  th?: number;
+  under?: string;
+  hideTop?: boolean;
+}
+
+export interface CylPart extends PartBase {
+  t: 'cyl';
+  x: number; y: number; z?: number;
+  r: number; h: number;
+  n?: number;
+  top?: string;
+  noTop?: boolean;
+  frame?: string;
+  rows?: Array<[number, number, number, string?]>;
+  skip?: number[];
+}
+
+export interface ConePart extends PartBase {
+  t: 'cone';
+  x: number; y: number; z: number;
+  r: number; h: number;
+  n?: number;
+}
+
+export interface MansardPart extends PartBase {
+  t: 'mansard';
+  x: number; y: number; z: number;
+  w: number; d: number;
+  h1: number; h2: number;
+  i?: number; o?: number;
+  wall?: string;
+}
+
+export interface TilesPart extends PartBase {
+  t: 'tiles';
+  x: number; y: number;
+  w: number; d: number;
+  z0: number; z1: number;
+  th?: number;
+  nx?: number; ny?: number;
+  cols: string[];
+  glass?: string;
+  topTiles?: boolean;
+}
+
+export interface BeamPart extends PartBase {
+  t: 'beam';
+  x0: number; y0: number; z0: number;
+  x1: number; y1: number; z1: number;
+  wd: number;
+}
+
+export interface TreePart extends PartBase {
+  t: 'tree';
+  x: number; y: number;
+  r: number; h: number;
+}
+
+export interface LampPart extends PartBase {
+  t: 'lamp';
+  x: number; y: number;
+}
+
+export interface ParasolPart extends PartBase {
+  t: 'parasol';
+  x: number; y: number;
+  r: number;
+  table?: number;
+}
+
+export interface StonePart extends PartBase {
+  t: 'stone';
+  x: number; y: number;
+  w: number; h: number;
+}
+
+export interface BallPart extends PartBase {
+  t: 'ball';
+  x: number; y: number; z: number;
+  r: number;
+  spike?: number;
+}
+
+export type Part =
+  | BoxPart | GablePart | HipPart | PyrPart | SlabPart | CylPart
+  | ConePart | MansardPart | TilesPart | BeamPart | TreePart
+  | LampPart | ParasolPart | StonePart | BallPart;
+
+// Fönsterspec: [u, v, w, h, kind]. u/v från väggens vänstra nedre hörn sett
+// utifrån (meter). kind: 'round', 'arch', 'door', 'shop', 'panel', 'silver', undef.
+export type WinSpec = [number, number, number, number, string?];
+
+export interface Model {
+  parts: Part[];
+}
+
+// ---------- Fönsterrader (hjälpare från bygg.js) ----------
+const row = (n: number, start: number, step: number, v: number, b: number, h: number, kind?: string): WinSpec[] =>
+  Array.from({ length: n }, (_, i): WinSpec => [start + i * step, v, b, h, kind]);
+
+// ---------- Måltidens hus / Sevillapaviljongen ----------
+const GLASS = ['#d8352a', '#2a4fb8', '#2f8f4e', '#f2c33a', '#f08a2a', '#f4efe6', '#1d1d22', '#6aa0d8', '#e45a8a'];
+const WOOD = ['#b5532a', '#c4662c', '#a9472a', '#cf7a34'];
+
+// En pelargrupp: fyra lutande stolpar från gemensam fot spärrar ut sig uppåt
+// (D19b v3 — Sevillapaviljongens träd-pelare). `cx/cy` är gruppens mitt i xy.
+const postCluster = (cx: number, cy: number, z0: number, z1: number): Part[] => {
+  const beams: BeamPart[] = ([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sy], k): BeamPart => ({
+    t: 'beam',
+    x0: cx + sx * 0.35, y0: cy + sy * 0.35, z0,
+    x1: cx + sx * 3.6,  y1: cy + sy * 3.6,  z1,
+    wd: 0.5,
+    col: WOOD[k % WOOD.length]
+  }));
+  const fot: BoxPart = { t: 'box', x: cx - 0.7, y: cy - 0.7, z: z0, w: 1.4, d: 1.4, h: 0.5, col: '#6f6a64' };
+  return [...beams, fot];
+};
+
+export const MALTID: Model = {
+  parts: [
+    { t: 'box', x: -6, y: 0, w: 38, d: 14, h: 7.4, col: '#ebe7df', top: '#d9d3c7', topUnknown: true,
+      win: { S: [...row(9, 2, 3.9, 1.0, 2.4, 1.7), ...row(12, 1.6, 3.0, 4.4, 1.2, 1.5)], W: row(3, 2, 4, 4.4, 1.2, 1.5) } },
+    { t: 'box', x: -2, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
+    { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
+    { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
+    // Runda mörka tornet
+    { t: 'cyl', x: 50, y: 6, r: 8, h: 11.6, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
+      rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5]] },
+    { t: 'cyl', x: 50, y: 6, r: 8.1, z: 11.6, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
+    { t: 'cyl', x: 50, y: 6, r: 4.2, z: 11.6, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
+    { t: 'cone', x: 50, y: 6, z: 14.2, r: 3.2, h: 3.2, n: 16, col: '#d0a743' },
+    // Glastaket (flackt sadeltak med färgade rutor)
+    { t: 'slab', x: 30, y: -12, w: 40, d: 18, z0: 18.0, z1: 19.6, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
+    { t: 'slab', x: 30, y: 6,   w: 40, d: 18, z0: 19.6, z1: 18.0, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
+    { t: 'tiles', x: 30.5, y: -11.5, w: 39, d: 17.5, z0: 18.0, z1: 19.6, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
+    { t: 'tiles', x: 30.5, y: 6,     w: 39, d: 17.5, z0: 19.6, z1: 18.0, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
+    // Trädlika pelare (v3: utspärrade som träd)
+    ...([[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]] as const).flatMap(([x, y]) => postCluster(x, y, 0, 17.6))
+  ]
+};
+
+// ---------- Gästgivaregården ----------
+const RED = '#94392c', WHITE = '#f1ece2';
+
+export const GAST: Model = {
+  parts: [
+    // Gavelhuset mot gatan: två våningar, runt fönster i gaveln
+    { t: 'box', x: 0, y: 0, w: 10, d: 15, h: 6.6, col: RED, corner: WHITE,
+      win: { S: [[1.4, 1.0, 1.4, 1.9], [7.2, 1.0, 1.4, 1.9], [1.4, 4.0, 1.4, 1.8], [7.2, 4.0, 1.4, 1.8], [4.3, 0, 1.5, 2.5, 'door']],
+             W: [...row(4, 1.5, 3.4, 1.0, 1.3, 1.8), ...row(4, 1.5, 3.4, 4.0, 1.3, 1.7)] } },
+    { t: 'gable', x: 0, y: 0, z: 6.6, w: 10, d: 15, h: 4.4, axis: 'y', col: '#8d8a85', wall: RED, frame: WHITE },
+    { t: 'box', x: 4.5, y: -0.05, z: 8.0, w: 1.0, d: 0.05, h: 1.0, col: RED, noTop: true, win: { S: [[0, 0, 1.0, 1.0, 'round']] }, frame: WHITE },
+    // Långa delen mot Prästgatan: två våningar, vita lister
+    { t: 'box', x: 10, y: 0, w: 28, d: 10, h: 6.4, col: RED, corner: WHITE,
+      win: { S: [...row(7, 1.4, 3.9, 1.0, 1.2, 1.7), ...row(7, 1.4, 3.9, 4.0, 1.1, 1.6)] } },
+    { t: 'gable', x: 10, y: 0, z: 6.4, w: 28, d: 10, h: 3.0, axis: 'x', col: '#8d8a85', wall: RED },
+    // Skorsten
+    { t: 'box', x: 18, y: 4.5, z: 8.2, w: 1.0, d: 1.0, h: 2.0, col: '#7a6a5c' },
+    // Gårdslängan: mörkgrått brutet tak + takkupor + skorstenar
+    { t: 'box', x: 2, y: 26, w: 38, d: 9, h: 3.4, col: RED, corner: WHITE,
+      win: { S: [[2, 0.5, 1.3, 2.2], [6, 0, 1.6, 2.7, 'door'], [10, 0.5, 1.3, 2.2], [14, 0, 2.6, 2.8, 'door'],
+                 [19, 0.5, 1.3, 2.2], [23, 0.5, 1.3, 2.2], [27, 0, 1.6, 2.7, 'door'], [31, 0.5, 1.3, 2.2], [35, 0.5, 1.3, 2.2]] } },
+    { t: 'mansard', x: 2, y: 26, z: 3.4, w: 38, d: 9, h1: 2.2, h2: 1.4, i: 1.4, col: '#4b4a4a', wall: RED },
+    // Takkupor: två runda + en rundbågad
+    ...([[9, 'round'], [21, 'round'], [31, 'arch']] as const).flatMap(([x, k]) => ([
+      { t: 'box' as const, x: x as number, y: 26.6, z: 4.0, w: 2.6, d: 1.6, h: 2.0, col: WHITE,
+        win: { S: k === 'round' ? [[0.55, 0.3, 1.5, 1.5, 'round'] as WinSpec] : [[0.4, 0.2, 1.8, 1.6, 'arch'] as WinSpec] }, frame: '#9a9690' },
+      { t: 'gable' as const, x: x as number, y: 26.6, z: 6.0, w: 2.6, d: 1.6, h: 1.1, axis: 'y' as const, col: '#4b4a4a', wall: WHITE, o: 0.15 }
+    ])),
+    { t: 'box', x: 6,  y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' },
+    { t: 'box', x: 17, y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' },
+    { t: 'box', x: 28, y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' },
+    // Uteservering på innergården
+    { t: 'parasol', x: 10, y: 18, r: 1.8, table: 1 },
+    { t: 'parasol', x: 18, y: 21, r: 1.8, table: 1 },
+    { t: 'parasol', x: 27, y: 18, r: 1.8, table: 1 }
+  ]
+};
+
+// ---------- Kyrkan ----------
+const CH = '#9b3426', CROOF = '#4f5d53';
+
+export const KYRKAN: Model = {
+  parts: [
+    // Stenmuren runt kyrkogården
+    { t: 'box', x: -12, y: -10, w: 54, d: 0.9, h: 0.9, col: '#9c958a' },
+    // Långhuset
+    { t: 'box', x: 6, y: 0, w: 24, d: 12, h: 6.4, col: CH,
+      win: { S: [[3, 1.4, 2.0, 3.8, 'arch'], [9.5, 1.4, 2.0, 3.8, 'arch'], [19, 1.4, 2.0, 3.8, 'arch']],
+             N: [[3, 1.4, 2.0, 3.8, 'arch'], [12, 1.4, 2.0, 3.8, 'arch'], [19, 1.4, 2.0, 3.8, 'arch']] }, frame: '#f4efe6' },
+    { t: 'hip', x: 6, y: 0, z: 6.4, w: 24, d: 12, h: 4.8, col: CROOF, o: 0.6 },
+    // Korsarmen
+    { t: 'box', x: 18, y: -5, w: 9, d: 22, h: 6.4, col: CH,
+      win: { S: [[3.4, 0, 2.2, 3.2, 'arch'], [3.5, 4.0, 2.0, 1.2, 'round']],
+             E: [[3, 1.4, 2.0, 3.8, 'arch'], [16, 1.4, 2.0, 3.8, 'arch']] }, frame: '#f4efe6' },
+    { t: 'hip', x: 18, y: -5, z: 6.4, w: 9, d: 22, h: 4.8, col: CROOF, o: 0.6 },
+    // Takkupor
+    ...([[10, 0.2], [24.5, -5.3]] as const).flatMap(([x, y]) => ([
+      { t: 'box' as const, x: x as number, y: (y as number) + 1.2, z: 7.0, w: 1.8, d: 1.4, h: 1.6, col: '#f1ece2',
+        win: { S: [[0.35, 0.25, 1.1, 1.1] as WinSpec] }, frame: '#9a9690' },
+      { t: 'gable' as const, x: x as number, y: (y as number) + 1.2, z: 8.6, w: 1.8, d: 1.4, h: 0.9, axis: 'y' as const, col: CROOF, wall: '#f1ece2', o: 0.12 }
+    ])),
+    // Tornet i väster med spetsig huv, urtavlor och kula
+    { t: 'box', x: 0, y: 3, w: 6, d: 6, h: 15.5, col: CH,
+      win: { S: [[2.2, 11.5, 1.6, 1.8]], W: [[2.2, 11.5, 1.6, 1.8]], E: [[2.2, 11.5, 1.6, 1.8]] }, frame: '#4a3426' },
+    { t: 'hip', x: 0, y: 3, z: 15.5, w: 6, d: 6, h: 1.0, col: CROOF, o: 0.5 },
+    { t: 'box', x: 1.3, y: 4.3, z: 16.5, w: 3.4, d: 3.4, h: 1.8, col: CROOF,
+      win: { S: [[0.95, 0.25, 1.5, 1.5, 'round']], W: [[0.95, 0.25, 1.5, 1.5, 'round']] }, frame: '#f4efe6' },
+    { t: 'pyr', x: 1.3, y: 4.3, z: 18.3, w: 3.4, d: 3.4, h: 4.6, col: CROOF },
+    { t: 'ball', x: 3, y: 6, z: 23.1, r: 0.35, spike: 1 }
+  ]
+};
+
+// ---------- Campus-paviljongen ----------
+export const CAMPUS: Model = {
+  parts: [
+    { t: 'box', x: 0, y: 0, w: 34, d: 11, h: 3.6, col: '#e2ddd3',
+      win: { S: row(11, 1, 3.05, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 1 ? [r[0], r[1], r[2], r[3], 'panel'] as WinSpec : r)) }, frame: '#9c4a34' },
+    { t: 'hip', x: 0, y: 0, z: 3.6, w: 34, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
+    { t: 'box', x: 36, y: 0, w: 26, d: 11, h: 3.6, col: '#e2ddd3',
+      win: { S: row(8, 1, 3.1, 0.3, 1.8, 2.6).map((r, i) => (i % 3 === 2 ? [r[0], r[1], r[2], r[3], 'panel'] as WinSpec : r)) }, frame: '#9c4a34' },
+    { t: 'hip', x: 36, y: 0, z: 3.6, w: 26, d: 11, h: 2.6, col: '#4f5156', o: 1.2 },
+    { t: 'box', x: 50, y: 11, w: 12, d: 18, h: 3.6, col: '#e2ddd3',
+      win: { E: row(5, 1, 3.3, 0.3, 1.8, 2.6) }, frame: '#9c4a34' },
+    { t: 'hip', x: 50, y: 11, z: 3.6, w: 12, d: 18, h: 2.6, col: '#4f5156', o: 1.2 },
+    { t: 'pyr', x: 14.5, y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' },
+    { t: 'pyr', x: 47,   y: 3.5, z: 6.2, w: 4, d: 4, h: 1.6, col: '#6c6e74' }
+  ]
+};
+
+// ---------- Husen vid torget ----------
+const ROOF = '#4b4744';
+
+// Torget är flera byggnader i rad — vi styckar upp dem per hus så att varje
+// bit kan placeras på rätt OSM-polygon via separata overrides.
+export const TORGET_VITA: Model = {
+  parts: [
+    { t: 'box', x: 0, y: 2, w: 14, d: 10, h: 6.4, col: '#e6ebee', corner: '#ffffff',
+      win: { S: [...row(4, 1.4, 3.2, 1.1, 1.3, 1.8), ...row(4, 1.4, 3.2, 4.2, 1.3, 1.6), [6.2, 0, 1.6, 2.5, 'door']],
+             W: row(2, 2, 4.5, 1.1, 1.3, 1.8) }, frame: '#ffffff' },
+    { t: 'gable', x: 0, y: 2, z: 6.4, w: 14, d: 10, h: 3.6, axis: 'x', col: '#8d8c8a', wall: '#e6ebee' },
+    { t: 'box', x: 4, y: 6.5, z: 8.4, w: 1, d: 1, h: 2.2, col: '#8e4a36' }
+  ]
+};
+
+export const TORGET_GULDKRINGLAN: Model = {
+  parts: [
+    { t: 'box', x: 18, y: 2, w: 16, d: 11, h: 9.4, col: '#9a3328',
+      win: { S: [[1.2, 1.2, 1.8, 2.2], [5.0, 1.2, 1.4, 2.0], [7.4, 0.6, 1.6, 2.8, 'door'], [10.2, 1.2, 1.4, 2.0], [13.2, 1.2, 1.6, 2.0],
+                 ...row(5, 1.0, 3.1, 4.3, 1.4, 1.8), ...row(5, 1.0, 3.1, 7.5, 1.1, 1.2)] }, frame: '#f4efe6' },
+    { t: 'box', x: 18, y: 1.94, z: 3.6, w: 16, d: 0.06, h: 0.25, col: '#f4efe6', noTop: true },
+    { t: 'gable', x: 18, y: 2, z: 9.4, w: 16, d: 11, h: 2.6, axis: 'x', col: '#7d7a76', wall: '#9a3328', unknown: true }
+  ]
+};
+
+export const TORGET_LANTHANDEL: Model = {
+  parts: [
+    { t: 'box', x: 40, y: 6, w: 14, d: 9, h: 6.2, col: '#8a3a30', win: { S: row(3, 2, 4, 4.0, 1.3, 1.4) } },
+    { t: 'gable', x: 40, y: 6, z: 6.2, w: 14, d: 9, h: 3.4, axis: 'x', col: ROOF, wall: '#8a3a30' },
+    { t: 'box', x: 38, y: 0, w: 22, d: 6, h: 3.4, col: '#8a3a30', top: '#55524f',
+      win: { S: [[1.6, 0, 3.6, 2.6, 'panel'], [2.0, 0, 2.8, 2.4, 'shop'], [6.2, 0.6, 3.4, 2.0, 'shop'], [12, 0.8, 1.4, 1.4], [16, 0.8, 1.4, 1.4]] }, frame: '#2f6b4f' }
+  ]
+};
+
+export const TORGET_ROTT: Model = {
+  parts: [
+    { t: 'box', x: 64, y: 2, w: 24, d: 8, h: 3.4, col: RED, corner: WHITE,
+      win: { S: row(6, 2, 3.7, 0.9, 1.2, 1.5), W: [[3.4, 0.9, 1.2, 1.5]] } },
+    { t: 'gable', x: 64, y: 2, z: 3.4, w: 24, d: 8, h: 3.0, axis: 'x', col: '#55524f', wall: RED, gableWin: true, frame: WHITE },
+    { t: 'box', x: 71, y: 5.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' },
+    { t: 'box', x: 80, y: 5.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' }
+  ]
+};

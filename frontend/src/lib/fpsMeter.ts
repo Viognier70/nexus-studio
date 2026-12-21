@@ -36,5 +36,9 @@ export function fpsMeterTick(now: number): void {
     state.fps = Math.round((state.frames * 1000) / elapsed);
     state.frames = 0;
     state.windowStart = now;
+    // ORDER 404 Del 3 — bildhastigheten läsbar från screenshot-skript.
+    if (typeof document !== 'undefined') {
+      document.body.dataset.fps = String(state.fps);
+    }
   }
 }

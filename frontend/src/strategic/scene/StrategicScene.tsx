@@ -17,6 +17,7 @@ import { CalibrationQuad } from './CalibrationQuad';
 import { CraftedLandmarks } from './CraftedLandmarks';
 import { EntranceDoorPulse } from './EntranceDoorPulse';
 import { CraftedLandmarksD2 } from './CraftedLandmarksD2';
+import { D19bBuildings } from './d19b/D19bBuildings';
 import { LandmarkGatherers } from './LandmarkGatherers';
 import { OsmBoats } from './OsmBoats';
 import { OsmBuildings } from './OsmBuildings';
@@ -145,6 +146,7 @@ export const StrategicScene = memo(function StrategicScene({ onSelect, selectedI
         <group name="part:OsmYards"><OsmYards /></group>
         <group name="part:CraftedLandmarks"><CraftedLandmarks /></group>
         <group name="part:CraftedLandmarksD2"><CraftedLandmarksD2 /></group>
+        <group name="part:D19bBuildings"><D19bBuildings /></group>
         <group name="part:PlayerBusiness"><PlayerBusiness /></group>
         <group name="part:RestaurantScene"><RestaurantScene /></group>
         <group name="part:BrewpubScene"><BrewpubScene /></group>

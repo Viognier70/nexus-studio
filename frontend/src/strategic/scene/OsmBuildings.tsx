@@ -209,27 +209,26 @@ function idHash(id: string): number {
 // ORDER 404 Del 3 (Anders 2026-12-21, D19b v2) — ritade hus med handlagda höjder
 // ur `d19b/bygg.js`. Streckade/okända delar ger neutrala tak och inga
 // påhittade detaljer. Nycklarna är OSM way-ids från grythyttan-world.json.
+// ORDER 404 Del 3 (Anders 2026-12-21, D19b v3 efter skarpt påpekande):
+// Ritade hus (Måltidens hus, Kyrkan, Gästgivaregården, Torgets hus) renderas
+// via D19bBuildings.tsx — inte här. OsmBuildings hoppar över dem via
+// D19B_HANDCRAFTED_IDS så att de inte dubbelritas. Kärnhuset (w193810921)
+// står kvar som vanlig OSM-låda — det är INTE ritat i D19b (foton saknas).
+// Industribyggnaden (unknown: true) stannar också som enkel neutral låda
+// i denna renderaren, med fotavtrycket från OSM och 8 m höjd.
 const D19B_HANDCRAFTED_HEIGHT: Record<string, number> = {
-  // Måltidens hus / Sevillapaviljongen (v2) — vita flygeln 7,4 m, flyglarna
-  // 10,5 m, cylindertornet med kon 17,4 m, glastaket 19,6 m. Dominanta
-  // silhuetten är glastaket — vi tar 14 m som OSM-boxrepresentation; den
-  // specifika skissen (torn, glas, pelare) renderas via bygg.js, inte här.
-  'w193810975': 14.0,
-  // Gästgivaregården (v2) — gavelhuset 6,6 m + sadeltak 4,4 m = 11 m. Mansard-
-  // gårdslängan är lägre (3,4 + 3,6 = 7 m). Vi tar 11 m (gavelhuset dominerar
-  // mot Prästgatan).
-  'w869907964': 11.0,
-  // Kyrkan (v2) — långhuset 6,4 m + valmat tak 4,8 m = 11,2 m. Tornet går upp
-  // till ~23 m men står som en separat pyramid i ritningen. OSM-polygonen
-  // täcker långhuset + korsarmen; 11 m är representativt för kroppen.
-  'w869907961': 11.0,
-  // Campus-paviljongen (v2) — låg paviljong, 3,6 m kropp + 2,6 m valmat tak = 6,2 m.
-  // Namn: "campus-paviljongen" (inte Kärnhuset — identiteten är inte bekräftad).
-  'w193810921': 6.2,
-  // Industribyggnaden vid Lokavägen (v2) — unknown: true. Platshållare 8 m
+  // Industribyggnaden vid Lokavägen — unknown: true i D19b. Platshållare 8 m
   // tills fotona finns. Fotavtrycket 117,6 × 76,1 m kommer från OSM-polygonen.
   'w1239628613': 8.0
 };
+
+// IDs där D19bBuildings.tsx tar över renderingen fullständigt — OsmBuildings
+// hoppar över dem så inte box-renderingen ligger ovanpå ritningen.
+export const D19B_HANDCRAFTED_IDS = new Set<string>([
+  'w193810975', // Måltidens hus / Sevillapaviljongen
+  'w869907964', // Gästgivaregården
+  'w869907961'  // Grythyttans Kyrka
+]);
 
 function heightFor(b: RawBuilding, kind: string): number {
   // ORDER 404 Del 3 — handritade hus från D19b har fastlagda höjder.
@@ -486,15 +485,12 @@ function toExtruded(b: RawBuilding): Extruded | null {
   let wallColour = wobbleColour(base.wall, hash, 0.08);
   let roofColour = wobbleColour(base.roof, hash, 0.06);
 
-  // ORDER 404 Del 3 (Anders 2026-12-21, D19b v2) — ritade hus med D19b-färger.
-  // Streckade/okända delar (Swedecote, kaféets tak m.fl.) får neutral yta —
-  // inget påhittat, ingen skylt, inga företagsnamn.
+  // ORDER 404 Del 3 (Anders 2026-12-21, D19b v3) — ritade hus renderas av
+  // D19bBuildings.tsx. Här får bara Industribyggnaden (unknown: true) sin
+  // neutrala grå ton tills fotona finns. Kärnhuset lämnas åt den vanliga
+  // procedurella renderingen eftersom D19b inte ritar den.
   const d19bOverride: Record<string, { wall: string; roof: string }> = {
-    'w193810975': { wall: '#dcdcd6', roof: '#b8b4aa' }, // Måltidens hus/Sevilla: ljus plåt + glastakets ljusa balk
-    'w869907964': { wall: '#94392c', roof: '#4b4a4a' }, // Gästgivaregården: röd + mörkgrått brutet tak
-    'w869907961': { wall: '#9b3426', roof: '#4f5d53' }, // Kyrkan: röd träkyrka + mörkt grågrönt tak (LEVERANSNOT öppen fråga 1)
-    'w193810921': { wall: '#e2ddd3', roof: '#4f5156' }, // Campus-paviljongen: ljus fasad + mörkt valmat tak
-    'w1239628613': { wall: '#9a948c', roof: '#9a948c' }  // Industribyggnaden vid Lokavägen: neutral grå (unknown: true i D19b)
+    'w1239628613': { wall: '#9a948c', roof: '#9a948c' }  // Industribyggnaden vid Lokavägen: neutral grå
   };
   if (d19bOverride[b.id]) {
     wallColour = d19bOverride[b.id].wall;
@@ -1276,7 +1272,8 @@ export const facadeWindowsOf: (b: Extruded) => FacadeWindow[] = windowsFor;
 // kameraprov med grannhusen (wineBarRoom.checkCameraView `extra`).
 export function isRenderedByOsmBuildings(b: RawBuilding): boolean {
   return !LANDMARK_BUILDING_IDS.has(b.id) && b.kind !== 'church' &&
-    !SKIP_PROCEDURAL_IDS.has(b.id) && !BUILDINGS_ON_ROADS.has(b.id);
+    !SKIP_PROCEDURAL_IDS.has(b.id) && !BUILDINGS_ON_ROADS.has(b.id) &&
+    !D19B_HANDCRAFTED_IDS.has(b.id);
 }
 export type OsmBuildingVolume = Extruded;
 export const osmBuildingVolume: (b: RawBuilding) => OsmBuildingVolume | null = toExtruded;
@@ -1296,7 +1293,10 @@ export function drawnOsmBuildings(): RawBuilding[] {
         // vägs mittlinje (≥ 2 sample-punkter inuti polygonen) skippas.
         // Löser "väg går in i gaveln och slutar" som ORDER 158-guarden
         // producerar när OSM har byggnaden felplacerad över korsning.
-        .filter((b) => !BUILDINGS_ON_ROADS.has(b.id));
+        .filter((b) => !BUILDINGS_ON_ROADS.has(b.id))
+        // ORDER 404 Del 3 — hus som ritas av D19bBuildings.tsx får inte
+        // dubbelritas av box-renderingen.
+        .filter((b) => !D19B_HANDCRAFTED_IDS.has(b.id));
 }
 
 type OsmWindow = FacadeWindow & { id: string };

@@ -2,12 +2,29 @@
 
 Datum: 2026-12-20, uppdaterad 2026-12-21 efter D19b-leveransen. Gren: `order-400`.
 
-**Uppdatering 2026-12-21 (D19b v2-leveransen efter Anders foton):**
-- Fem ritade hus från D19b v2 (`d19b/bygg.js`) har kopplats in i 3D-renderingen via `OsmBuildings.tsx > D19B_HANDCRAFTED_HEIGHT + d19bOverride`: Måltidens hus/Sevillapaviljongen (`w193810975`, 14 m, ljus plåt + glastakbalk), Gästgivaregården (`w869907964`, 11 m, röd + mörkgrått brutet tak), Kyrkan (`w869907961`, 11 m, röd träkyrka + mörkt grågrönt tak `#4f5d53` per LEVERANSNOT öppen fråga 1), Campus-paviljongen (`w193810921`, 6,2 m, ljus fasad + mörkt valmat tak), Industribyggnaden vid Lokavägen (`w1239628613`, 8 m neutral grå — `unknown: true`).
-- Fotavtrycket för Industribyggnaden vid Lokavägen respekteras via den existerande OBB-logiken (`orientedBbox(poly)` i `OsmBuildings.tsx:430`), som ger ≈117,6 × 76,1 m enligt ORDER 164:s mätning.
-- **Kvällsljus** (`VillageWindows.tsx`): fönstren tänds bara i hus som är öppna eller där någon bor. Kyrkan och Industribyggnaden (ingen `HOME_KINDS`/`VENUE_BUILDINGS`/skol-matchning) har inga kvällsfönster; Måltidens hus och Campus-paviljongen (kind=`university`) lyser som skol-/campuskök; Gästgivaregården (hotellets matsal + rum) lyser som venue + rum.
-- Företagsnamn i visible UI-text: inga. OSM-namn (Swedecote, Icopal, Takskifferspecialisten, Tempo, Ingo, Pizzans Hus) finns i `grythyttan-world.json` som rådata; de renderas INTE som labels i spelet (verifierat: ingen `b.name`-rendering i `strategic/` bortsett från `Hyttebanken` som är ett egennamn för ett påhittat företag).
-- Hus vid torget (`vw-torget-*` eller Skolgatan 4/5 + Torget 4) är ritade i D19b v2 men inte kopplade till specifika OSM-id:er i denna commit — ligger kvar som flaggat för D19c.
+**Uppdatering 2026-12-21 (D19b v3 — ritningen i 3D, inte lådorna):**
+
+Tidigare commits bytte bara höjd och fasadfärg på OSM-lådorna. Det räknas inte som att "bygga D19b". Den här revideringen ersätter lådorna med en Three.js-översättare av `bygg.js`-primitiverna (`src/strategic/scene/d19b/`):
+
+- **`models.ts`** — port av `M.maltid`, `M.gast`, `M.kyrkan` till TypeScript (samma siffror som leveransens `bygg.js`, inte gissade).
+- **`translate.ts`** — varje primitiv har sin Three.js-motsvarighet: `box` → `BoxGeometry` + per-vägg fönster, `gable` → takfall + gavlar via `BufferGeometry`, `hip` → fyra takytor, `pyr` → spetsigt torntak, `cyl` → `CylinderGeometry` med fönsterrader, `cone` → spire, `slab` → lutande skiva, `mansard` → brutet tak, `tiles` → mosaik för glastaket, `beam` → lutande stolpar (Sevillapaviljongens träd-pelare), plus `tree`/`lamp`/`parasol`/`stone`/`ball` som enkla formelprops.
+- **`D19bBuildings.tsx`** — React-komponent som monteras i `StrategicScene.tsx`. Varje modell översätts till en `THREE.Group`, centreras på OSM-polygonens centroid och roteras efter polygonens längsta kant (OBB-vinkeln). Fotavtrycket följer alltid kartdatan.
+- **Kärnhuset** (`w193810921`) är inte ritat i D19b (foton saknas), så den ligger kvar som `KarnhusetD2Pass5` i `CraftedLandmarksD2.tsx`. Tidigare kommits höjdoverride är ångrad.
+- **Industribyggnaden vid Lokavägen** (`w1239628613`) — `unknown: true` i D19b v3. Renderas som en neutral grå box via `OsmBuildings.tsx > d19bOverride` tills fotona finns. Fotavtrycket 117,6 × 76,1 m följer OSM.
+
+**Mappning OSM-id → D19b-modell (i D19bBuildings `PLACEMENTS`):**
+| OSM-id | Byggnad | Fil |
+|---|---|---|
+| `w193810975` | Måltidens hus / Sevillapaviljongen | `models.ts > MALTID` |
+| `w869907964` | Gästgivaregården | `models.ts > GAST` |
+| `w869907961` | Kyrkan | `models.ts > KYRKAN` |
+
+De tidigare `ChurchLandmark`, `MaltidensHusPass2` och `GastgivaregardPass2` (i `CraftedLandmarks.tsx`) är inte längre monterade — D19b ersätter dem.
+
+**Campus-paviljongen och husen vid torget** är ritade i `bygg.js` men inte mappade till specifika OSM-id:er än. LEVERANSNOT v3 öppen fråga: "Campus-paviljongen heter *campus-paviljongen* tills den är bekräftad. Den är inte Kärnhuset." Torgets fyra hus ska enligt LEVERANSNOT "följa kartdatan"; mappningen kräver att vi plockar OSM-id:erna per hus. Flaggat för D19c.
+
+- **Kvällsljus** (`VillageWindows.tsx`): fönstren tänds bara i hus som är öppna eller där någon bor. `D19B_DARK_IDS` släcker campus-paviljongen (w193810921), lanthandeln (w1250001245), torgets långhus (w869907962) och Guldkringlans del (w869907963). Kyrkan (kind=church) och Industribyggnaden (kind=industrial) är redan automatiskt mörka — de saknar `HOME_KINDS`/`VENUE_BUILDINGS`/skol-matchning. Måltidens hus (university) och Gästgivaregården (hotellets-matsal-venue + rum) lyser.
+- Företagsnamn i visible UI-text: inga. OSM-namn (Swedecote, Icopal, Takskifferspecialisten, Tempo, Ingo, Pizzans Hus) finns i `grythyttan-world.json` som rådata; de renderas INTE som labels i spelet.
 
 
 

@@ -2611,19 +2611,16 @@ export function CraftedLandmarks() {
 
   return (
     <group>
-      {/* Grythyttans kyrka — full ORDER-003A reconstruction (walls, roof,
-          transepts, dormers, bell tower, spire, cross, clock, windows,
-          porch) from three verified reference photographs. Sits ahead of
-          the rest of District 1 on the pass ladder. */}
-      {kyrka && <ChurchLandmark landmark={kyrka} />}
+      {/* ORDER 404 Del 3 (Anders 2026-12-21, D19b v3) — Kyrkan, Måltidens
+          hus och Gästgivaregården ritas numera av D19bBuildings.tsx. De
+          tidigare ORDER-003A/004-rekonstruktionerna (ChurchLandmark,
+          MaltidensHusPass2, GastgivaregardPass2) renderas inte längre. */}
+      {false && kyrka && <ChurchLandmark landmark={kyrka} />}
+      {false && campus && <MaltidensHusPass2 landmark={campus} />}
+      {false && gastgivaregard && <GastgivaregardPass2 landmark={gastgivaregard} />}
 
       {/* ORDER-004 PASS 1: footprint-only extrusion at the correct frame
-          for each landmark backed by an OSM way. Silhouette detail (roof
-          forms, towers, chimneys, annexes) is intentionally absent —
-          those are the domain of PASS 2. Wall heights and colours are
-          approximation values documented in APPROXIMATION_REGISTER.md. */}
-      {campus && <MaltidensHusPass2 landmark={campus} />}
-      {gastgivaregard && <GastgivaregardPass2 landmark={gastgivaregard} />}
+          för de övriga landmärkena. */}
       {pizzans && <PizzansHusPass2 landmark={pizzans} />}
       {herrgard && <HerrgardPass2 landmark={herrgard} />}
       {station && <OldStationPass2 landmark={station} />}
