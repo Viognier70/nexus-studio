@@ -63,7 +63,9 @@ export function DinVag({ sim }: { sim: SimulationState }) {
   ] : [];
   return (
     <section className="nx-paper nx-dinvag" data-testid="din-vag" aria-label={S('path.title')}>
-      <div className="nx-label">{S('path.title')}</div>
+      {/* ORDER 403 Del 2 punkt 3 (Anders 2026-12-20) — "Din väg"-rubriken ligger
+          på DayActionBar:s nxs-list-head över komponenten (pathTitle). Den
+          dubblerades här — borttagen; sub-texten står kvar. */}
       <div className="nx-small nx-dinvag-sub">{S('path.sub')}</div>
       <ol className="nx-dinvag-line">
         {pathStates(here).map(({ id, state }) => (

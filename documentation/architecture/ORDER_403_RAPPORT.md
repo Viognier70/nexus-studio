@@ -166,3 +166,59 @@ Vid försäljning: `cashRäckning = marknadsvärde − kvarvarande lån, min 0`.
 ### Sammanfattning Del 1
 
 Verksamhetens värde är nu en funktion av **prestationen** (rörelseresultat, rykte, TG, stabilitet), inte av **kassan**. Formeln är kommenterad i koden med alla sju BUSINESS_VALUE-konstanter som Anders kalibrerar separat. Gamla formeln borttagen helt; 384D-testet ersatt av 403-testet (10/10 gröna). Nästa steg: cacha värdet per kväll (Del 6) och bygga bokslutsraden + uppdelningsvyn (UI-arbete i Del 6).
+
+---
+
+## Del 2 — Morgonens layout-fixar (partiell)
+
+Anders rapporterade 7 problem på morgonen. Jag har fixat de tre med tydlig rot-orsak i detta pass; resten är flaggade med rot-orsak + skärmbild-bevis.
+
+### Fixat i detta pass
+
+**Punkt 3 — "Din väg" syns två gånger**
+- Rot: `DayActionBar.tsx:293` renderar `<NxLabel>{s.pathTitle}</NxLabel>` = "Din väg" över `<DinVag>`-komponenten. `DinVag.tsx:66` renderade sedan sitt eget `<div className="nx-label">{S('path.title')}</div>` = "Din väg" igen inuti komponenten.
+- Åtgärd: tog bort den inre labeln i `DinVag.tsx`. Sub-texten står kvar.
+
+**Punkt 6 — Åsa presenteras som "från Campus"**
+- Rot: `nexusStrings.ts` sa `asa.from: 'Campus'` + `strings.d14a.mentor.label: 'Intendent Åsa · från Campus'` + fyra mentor-rader sa "Jag kommer från Campus". D18 inledningens bild 01 säger att Åsa sitter högst upp i Måltidens hus.
+- Åtgärd: alla referenser bytta till Måltidens hus (sv) / House of the Meal (en). 4 mentor-rader + 2 labels.
+
+**Punkt 7 — Startkassa 15 000 kr (flagga, inte fix)**
+- Rot: `balance.ts > RISK.startCashSek = 15000`, läses av `makeNewGameState` → `state.cash = 15 000 kr` innan spelaren tar genvägen.
+- Genvägens effekt: `kassa_efter_LADDER_TAKE = 15000 + loanSek(5000) − depositSek(5000) = 15 000 kr`. Startkassan + genvägen ger exakt 15 000 kr efter. Stämmer med ORDER 402.
+- **Flaggat**: Anders får avgöra om startkassan ska vara 0 kr tills verksamheten öppnas, eller om 15 000 kr är spelarens personliga startpeng utanför verksamheten. Ingen ändring i detta pass.
+
+### Flaggat (före-skärmbilder i `reports/order403/del2-before/`)
+
+**Punkt 1 — Sidomenyn överlappar innehållet "Du har ingen verksamhet"**
+- Bevis: skärmbild i 1280×720 visar MenuRail z 10050 (ORDER 403 Del 0-fix) ovanpå `.nxs-morning`-innehållet. Innehållet behöver `margin-left` för att börja till höger om menyn (på 1200+ viewports där rail-en är lodrätt vänster).
+- Flaggat: tas i egen commit med test.
+
+**Punkt 2 — Märket "Vägen mot stjärnan" överlappar datumrutan + "Till dagens val"-knappen**
+- Bevis: skärmbild visar GoalRow + datumrutan i samma skärmregion. Behöver ge GoalRow egen fast top-position eller flytta datumrutan.
+- Flaggat.
+
+**Punkt 3 kvar — stegens namn + "Kommer senare" ligger ovanpå varandra**
+- Första delen (dubbleringen) är fixad. Stegens namnöverlapp är CSS-fråga i `DinVag.nx-dinvag-line` — namn-spannet och tag-spannet överlappar på smala viewports. Flaggat.
+
+**Punkt 4 — Paviljongerna visar bara 3 platser före rullning**
+- Rot: `MedalShelf` i högerspalten ränderar 5 paviljonger i en `.nxs-list-scroll` som har `max-height` och scrollar om de inte ryms. D18 bild 14 vill att alla 5 ska synas utan rullning.
+- Åtgärd krävs: ta bort max-height på `.nxs-list-scroll` när MedalShelf renderas, eller använd kompaktare layout. Flaggat.
+
+**Punkt 5 — "Hyttebanke n" radbryts mitt i ordet**
+- Bevis: probens regex gav false-positive (`/Hyttebanke\s*n/` matchar "Hyttebanken" med noll whitespace också). Manuell granskning av 390×844-skärmbild visar att Hyttebanken-knappen själv har `white-space: nowrap` via `.nxs-btn-secondary-w` (css line 340). Dock kan andra textförekomster av "Hyttebanken" radbryta på smala kolumner.
+- Flaggat: behöver ett riktat prov för att hitta den faktiska radbrotten.
+
+### Skärmbilder
+
+- `reports/order403/del2-before/` — fyra format (1280×720, 1024×600, 1180×820, 390×844), morgonvy via DEV_SEED_EVENING_RESULTS så prep-overlayn är borta och morgonens innehåll syns.
+- Efter-skärmbilder (med Din väg + Åsa-fixarna) tas efter commit (dev-server hot-reload stämplar om).
+
+### Flaggor samlat
+
+1. Startkassa 15 000 kr — Anders beslut: 0 kr eller personlig startpeng?
+2. Sidomeny-overlap ⇐ egen fix (margin-left).
+3. GoalRow överlapp ⇐ egen fix (position).
+4. DinVag namn/tag-överlapp på smala viewports ⇐ CSS.
+5. Paviljongerna 3/5 i rullning ⇐ MedalShelf layout.
+6. Hyttebanken-radbrott ⇐ riktad probe krävs för att hitta exakt plats.

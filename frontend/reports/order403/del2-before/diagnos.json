@@ -1,0 +1,166 @@
+[
+  {
+    "format": "1280x720",
+    "menuRail": {
+      "rect": {
+        "x": 8,
+        "y": 236,
+        "w": 98,
+        "h": 249
+      },
+      "z": "10050",
+      "pos": "fixed",
+      "text": "KartanMåltidens husDin verksamhetBynPortfolion"
+    },
+    "goalRow": {
+      "rect": {
+        "x": 221,
+        "y": 90,
+        "w": 837,
+        "h": 39
+      },
+      "z": "48",
+      "pos": "static",
+      "text": "Vinbar: 84 180 kr · banken lånar 42 090 kr · du har 15 000 k"
+    },
+    "dinVag": null,
+    "noBusiness": null,
+    "maltidensHusRef": {
+      "rect": {
+        "x": 14,
+        "y": 290,
+        "w": 85,
+        "h": 44
+      },
+      "z": "auto",
+      "pos": "static",
+      "text": "Måltidens hus"
+    },
+    "dinVagCount": 2,
+    "pavCount": 0,
+    "bankWrapIssue": true
+  },
+  {
+    "format": "1024x600",
+    "menuRail": {
+      "rect": {
+        "x": 356,
+        "y": 539,
+        "w": 311,
+        "h": 55
+      },
+      "z": "10050",
+      "pos": "fixed",
+      "text": "KartanMåltidens husDin verksamhetBynPortfolion"
+    },
+    "goalRow": {
+      "rect": {
+        "x": 177,
+        "y": 90,
+        "w": 670,
+        "h": 31
+      },
+      "z": "48",
+      "pos": "static",
+      "text": "Vinbar: 84 180 kr · banken lånar 42 090 kr · du har 15 000 k"
+    },
+    "dinVag": null,
+    "noBusiness": null,
+    "maltidensHusRef": {
+      "rect": {
+        "x": 407,
+        "y": 544,
+        "w": 75,
+        "h": 44
+      },
+      "z": "auto",
+      "pos": "static",
+      "text": "Måltidens hus"
+    },
+    "dinVagCount": 2,
+    "pavCount": 0,
+    "bankWrapIssue": true
+  },
+  {
+    "format": "1180x820",
+    "menuRail": {
+      "rect": {
+        "x": 427,
+        "y": 757,
+        "w": 326,
+        "h": 56
+      },
+      "z": "10050",
+      "pos": "fixed",
+      "text": "KartanMåltidens husDin verksamhetBynPortfolion"
+    },
+    "goalRow": {
+      "rect": {
+        "x": 204,
+        "y": 90,
+        "w": 772,
+        "h": 36
+      },
+      "z": "48",
+      "pos": "static",
+      "text": "Vinbar: 84 180 kr · banken lånar 42 090 kr · du har 15 000 k"
+    },
+    "dinVag": null,
+    "noBusiness": null,
+    "maltidensHusRef": {
+      "rect": {
+        "x": 480,
+        "y": 763,
+        "w": 76,
+        "h": 44
+      },
+      "z": "auto",
+      "pos": "static",
+      "text": "Måltidens hus"
+    },
+    "dinVagCount": 2,
+    "pavCount": 0,
+    "bankWrapIssue": true
+  },
+  {
+    "format": "390x844",
+    "menuRail": {
+      "rect": {
+        "x": 66,
+        "y": 792,
+        "w": 258,
+        "h": 49
+      },
+      "z": "10050",
+      "pos": "fixed",
+      "text": "KartanMåltidens husDin verksamhetBynPortfolion"
+    },
+    "goalRow": {
+      "rect": {
+        "x": 67,
+        "y": 90,
+        "w": 256,
+        "h": 13
+      },
+      "z": "48",
+      "pos": "static",
+      "text": "Vinbar: 84 180 kr · banken lånar 42 090 kr · du har 15 000 k"
+    },
+    "dinVag": null,
+    "noBusiness": null,
+    "maltidensHusRef": {
+      "rect": {
+        "x": 104,
+        "y": 795,
+        "w": 67,
+        "h": 44
+      },
+      "z": "auto",
+      "pos": "static",
+      "text": "Måltidens hus"
+    },
+    "dinVagCount": 2,
+    "pavCount": 0,
+    "bankWrapIssue": true
+  }
+]
