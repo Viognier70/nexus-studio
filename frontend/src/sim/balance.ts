@@ -2673,6 +2673,22 @@ export const TRUCK_WASTE = {
   kitchenPercentTarget: 0.35
 } as const;
 
+// ORDER 403 Del 1 (Anders 2026-12-20) — verksamhetens värde räknas efter
+// servicen, utifrån prestationen (rörelseresultat, rykte, TG, stabilitet).
+// Ersätter 384D-formeln (kassa + 7-dagars snitt × multiplikator). Konstanter
+// här med kommentaren "// Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras".
+export const BUSINESS_VALUE = {
+  section: 'Verksamhetens värde',
+  // Multipeln uttrycks i veckor — "hur många veckors vinst en köpare betalar för".
+  multipleBaseWeeks: 4, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  reputationWeightWeeks: 4, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  tgWeightWeeks: 10, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  stabilityWeightWeeks: 2, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  multipleFloorWeeks: 2, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  multipleCapWeeks: 12, // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+  historyWeeks: 4 // Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras
+} as const;
+
 // ORDER 392 del 1 (Anders 2026-12-17) — ekologiska poäng följer svinnandelen.
 // Ersätter TRUCK_WASTE.ecologicalDropPer5Portions och
 // TRUCK_WASTE.ecologicalLiftPerCleanEvening. Målsvinnandel ≤ 5 % → 1,0,

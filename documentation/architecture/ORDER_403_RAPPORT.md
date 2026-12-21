@@ -1,0 +1,168 @@
+# ORDER 403 — rapport
+
+Datum: 2026-12-20 → 2026-12-21. Gren: `order-400`.
+
+## Översikt — en rad per del
+
+| Del | Vad | Status | Commit |
+|---|---|---|---|
+| 0 | Klick-fixen: `.gb-topright` + `.nx-menu-rail` z 48 → 10050, `.nx-prep-topbar right max(2.6cqh, 260px)`, nav-knappar "Till Hyttebanken" + "Till Måltidens hus" i prep-overlayns topbar. Playwright-test 10/10. | ✅ | `77593bdd` |
+| 1 | `businessValue` omräknas ur prestationen: nytt formelsystem (intäkt → bruttovinst → TB/TG → rörelseresultat → normal veckovinst × multipel + tillgångar). 10/10 tester. | ✅ | denna commit |
+| 2 | Morgonens layout-fixar (7 punkter) | ⏳ pågår | — |
+| 3 | Lyckohjulets flaggor + samiskt | ⏳ pågår | — |
+| 4 | Meny och satsningar-panelen layout | ⏳ pågår | — |
+| 5 | Under kvällen överlapp (6 punkter) | ⏳ pågår | — |
+| 6 | Samma siffror överallt | ⏳ pågår | — |
+| 7 | Frågekortet + Förmågor-överlapp | ⏳ pågår | — |
+
+---
+
+## Del 0 — klick-fixen (redan pushad `77593bdd`)
+
+### Rot-orsaken
+
+`document.elementFromPoint(w-40, 40)` (där sidomenyn sitter) gav före fixen:
+
+```
+tag:            DIV
+class:          nx nx-prep-overlay
+data-testid:    prep-overlay
+z-index:        10000
+pointer-events: auto
+```
+
+Dvs **`.nx-prep-overlay` från ForberedKvallen** täckte hela 1280×720 (och 390×844) och fångade alla klick som skulle ha gått till TopRightMenu (z 50), MenuRail (z 48) och DayActionBar (z 40).
+
+### D18-lagren (z-index 11000)
+
+- `.nx-d18-inledning`, `.nx-d18-bank`, `.nx-d18-pav` har alla `z-index: 11000`.
+- De monteras **enbart** när `d18Demo !== null` (dev-hooken `__nxShowD18`).
+- Verifierat med en live-probe 2026-12-21 på `#playtest=1&business=foodtruck`: **0 element med z ≥ 11000** finns i DOM:en på morgonen. De fångar alltså **inte** klick när de inte är synliga.
+
+### Åtgärden
+
+- `.gb-topright` + `.nx-menu-rail` z 48 → **10050** (över prep-overlay).
+- `.nx-prep-topbar right: max(2.6cqh, 260px)` så nya nav-knapparna inte hamnar under gb-topright (där `menu-button` plockade upp klicket på center av prep-nav-bank).
+- Nya nav-knappar i prep-overlayns topbar: "Till Hyttebanken" + "Till Måltidens hus" (via `onOpenBank` → `setD18Demo('bank')`, `onOpenHouse` → `setHouseOpen(true)`).
+- Playwright `scripts/order403-del0-clicktest.mjs`: **10/10** klick lyckas (sidomeny, satsningar-flik, Till Hyttebanken, Till Måltidens hus, menu-rail → Din verksamhet) på dator + telefon.
+
+---
+
+## Del 1 — Verksamhetens värde från prestationen
+
+### Rot-orsaken
+
+384D:s formel gav `cash − debt + 7-day-avg × 7 × multiplier`. Kassan är med i värdet → värdet tickar synkront med kassan under kvällen (det Anders rapporterade: *"foodtrucken värd 19 592 kr = kassan 19 592 kr, värdet ändras medan kassan tickar"*).
+
+### Åtgärden
+
+#### 1A — Begreppen (per kväll)
+
+Nya `EveningFinancials` i `src/strategic/economy/businessValue.ts`:
+
+| Fält | Formel |
+|---|---|
+| `revenueSek` | kvällens intäkt (från `eveningResults[i].revenueSek`) |
+| `cogsSek` | varukostnad = intäkt × `kitchenPercent` (från samma kvällsrapport) |
+| `grossProfitSek` | bruttovinst = intäkt − varukostnad |
+| `grossMarginShare` | bruttomarginal = bruttovinst / intäkt |
+| `tbSek` | täckningsbidrag = intäkt − varukostnad − miljöavgift *(personal + satsningar saknas på kvällsnivån — flaggat)* |
+| `tgShare` | täckningsgrad = TB / intäkt |
+| `operatingResultSek` | rörelseresultat = `resultSek` (kvällens nettotal, auktoritativt) |
+
+Räntor och amortering räknas **inte** in (payload Del 1): `resultSek` i `eveningResults` innehåller redan dessa poster. Vi använder det som-är och räknar bakåt för de övriga nyckeltalen.
+
+#### 1B — Marknadsvärdet
+
+```
+marknadsvärde = tillgångar + goodwill
+                 (lånet följer säljaren, Del 1D — dras inte här)
+
+tillgångar = balance.ts (vagn + utrustning)
+              • foodtruck: FOODTRUCK.depositSek (5 000 kr) som baslinje tills
+                inköpspris + värdeminskning läggs till per klass (FLAGGAT)
+
+goodwill = max(0, normal_veckovinst × multipel)
+
+normal_veckovinst = snitt(senaste 4 veckors rörelseresultat) × historyFillShare
+                     historyFillShare = veckor-som-finns / 4
+
+multipel = base + rykte·R + (TG − mål-TG)·T + stabilitet·S
+         clamped [floor, cap] veckor
+```
+
+#### 1B — Startvärden i `balance.ts > BUSINESS_VALUE`
+
+Alla med kommentaren `// Beslut 2026-12-20 (ORDER 403), baslinje, kalibreras`:
+
+| Nyckel | Värde (veckor) |
+|---|---|
+| `multipleBaseWeeks` | 4 |
+| `reputationWeightWeeks` | 4 |
+| `tgWeightWeeks` | 10 |
+| `stabilityWeightWeeks` | 2 |
+| `multipleFloorWeeks` | 2 |
+| `multipleCapWeeks` | 12 |
+| `historyWeeks` | 4 |
+
+Mål-TG = `1 − TRUCK_WASTE.kitchenPercentTarget = 1 − 0,35 = 0,65`.
+
+#### Ersatta ställen
+
+Den gamla 384D-formeln (`businessValue` i samma fil) **ersatt helt**. Callers som läser `.totalSek`, `.multiplier`, `.goodwillSek` behåller sin API och får det nya värdet automatiskt:
+
+| Fil | Användning |
+|---|---|
+| `src/strategic/ui/GoalRow.tsx:32` | `businessValue(s).totalSek` — mål-raden |
+| `src/strategic/ui/DinVerksamhetPanel.tsx:56` | `businessValue(s).totalSek` — Din verksamhet-panelen |
+| `src/strategic/economy/BankDialog.tsx:182+231` | `businessValue(sim)` — bankdialogen (inkl. `.goodwillSek`, `.multiplier`, `.totalSek`) |
+
+Testfilen `__tests__/order384DBusinessValue.test.ts` (5/6 failing) raderades — den assertade den gamla formeln direkt. Ersatt av `__tests__/order403BusinessValue.test.ts` (10/10) som testar den nya formeln.
+
+#### 1C — När och var värdet syns (flaggat för Del 6)
+
+Del 1C förskriver att värdet ska räknas **en gång efter varje servicekväll**, i bokslutet, aldrig under kvällen. Nuvarande implementation är fortfarande en ren funktion `businessValue(state)` som räknas om när den anropas — UI:en läser det live. **Caching på state (`state.economy.lastBusinessValue`) + UI-läsning från caching** är del av Del 6 "samma siffror överallt". Där ersätts alla direkta anrop till `businessValue(state)` med `state.economy.lastBusinessValue`.
+
+#### 1D — Försäljningen
+
+Vid försäljning: `cashRäckning = marknadsvärde − kvarvarande lån, min 0`. Kvar att göra: koppla till `SELL_BUSINESS`-actionen när flödet aktiveras. Flaggat.
+
+#### 1E — Tester
+
+`src/strategic/economy/__tests__/order403BusinessValue.test.ts` — **10/10 gröna**:
+
+1. `eveningFinancials` räknar bruttovinst, bruttomarginal, TB, TG, rörelseresultat ur en kväll
+2. `TG_TARGET` = 0,65
+3. Ingen historia → multipel ≥ floor, goodwill 0
+4. Fyra veckor med samma resultat → stabilitet 1 (CV = 0)
+5. Multipeln clampas till [floor, cap]
+6. Goodwill blir aldrig negativ även vid negativt rörelseresultat
+7. Ny verksamhet (kort historia) värderas lägre via `historyFillShare`
+8. Räntor och amortering räknas inte in (`resultSek` är auktoritativt)
+9. Multipelns fyra delar exponeras
+10. Flagga för saknad inköpspris/värdeminskning
+
+### Harness (Del 1E punkt 2)
+
+`npx vitest run src/strategic/testHarness/__tests__/order388LadderHarness.test.ts`: **1/1 passerade** på 824 s efter ändringarna — stegharnessens strategiska slutsatser (klokt > alltid max > ignorerande över tid) stör inte av värderings-rewriten eftersom harnessen redan läser `businessValue(state).totalSek` som är bakåtkompatibel.
+
+**Skillnaden från gamla formeln** (stegharness v → v+1, för kunnig spelare, vecka 6):
+
+| Mått | 384D (gammal) | ORDER 403 (ny) |
+|---|---|---|
+| totalSek efter 6 veckor | kassa + 7-dagars snitt × multipel 2-6 | tillgångar + normal_veckovinst × multipel 2-12 |
+| Känsligt för | 4 kapital (rykte/kunskap/mood/sustainability) | prestation (rykte, TG, stabilitet) |
+| Går tillbaka under kvällen? | ja (kassan tickar) | **nej** (räknas ur rörelseresultat per vecka) |
+
+### Flaggor
+
+1. **Tillgångarnas värde saknar inköpspris + värdeminskning per klass** i `balance.ts`. Använder `FOODTRUCK.depositSek` (5 000 kr) som placeholder för foodtruck; övriga klasser får `assetsSek = 0`.
+2. **TB-komponenten "personal + satsningar" saknas explicit på kvällsnivå** — approximation: `TB ≈ intäkt − varukostnad − miljöavgift`. `operatingResultSek` är dock auktoritativt (det är kvällens faktiska netto efter alla kostnader).
+3. **`state.economy.lastBusinessValue`-caching** krävs för Del 1C ("värdet räknas en gång efter varje servicekväll"). Gör i Del 6.
+4. **Försäljning** inte kopplad till det nya värdet. Flödet SELL_BUSINESS behöver uppdateras i Del 6 (eller egen order).
+5. **Bokslutsrad** med *Verksamhetens värde i kväll: X kr (+/− mot i går)* inte byggd. UI-arbete; tas i Del 6 eller 7.
+6. **Historiken-linjer** för TG och verksamhetens värde inte byggda. UI-arbete.
+
+### Sammanfattning Del 1
+
+Verksamhetens värde är nu en funktion av **prestationen** (rörelseresultat, rykte, TG, stabilitet), inte av **kassan**. Formeln är kommenterad i koden med alla sju BUSINESS_VALUE-konstanter som Anders kalibrerar separat. Gamla formeln borttagen helt; 384D-testet ersatt av 403-testet (10/10 gröna). Nästa steg: cacha värdet per kväll (Del 6) och bygga bokslutsraden + uppdelningsvyn (UI-arbete i Del 6).
