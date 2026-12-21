@@ -11,7 +11,8 @@ import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { BUSINESS_CLASSES, type BusinessClassId } from '../../sim/balance';
 import { startLoanSek, upgradeDepositSek, weeklyRentSek } from '../../sim/economy';
-import { ECONOMY } from '../../sim/balance';
+import { stepPriceSek } from '../../sim/ladder';
+import { ECONOMY, LADDER } from '../../sim/balance';
 import { useSimSelector } from '../simulation/SimulationProvider';
 
 interface Props {
@@ -54,10 +55,19 @@ export function BusinessCards({ open, onClose }: Props) {
     else if (i === currentIdx + 1) state = 'next';
     else if (i > currentIdx + 1) state = 'hidden';
     else state = 'later';
+    // ORDER 403 Del 6 (Anders 2026-12-20) — stegets pris läses från stepPriceSek
+    // (= insats + köpelån, ORDER 388 F §1). Samma funktion som GoalRow och
+    // DinVerksamhetPanel använder. Fallback-chain `upgradeDepositSek || startLoanSek`
+    // tagen bort — gav 158 kr för vinbaren medan GoalRow visade 84 338 kr.
+    const priceSek = c.id === current
+      ? 0
+      : LADDER.playable.includes(c.id as (typeof LADDER.playable)[number])
+        ? stepPriceSek(c.id as (typeof LADDER.playable)[number], medals)
+        : upgradeDepositSek(c.id, medals) || startLoanSek(c.id);
     return {
       id: c.id,
       state,
-      priceSek: c.id === current ? 0 : upgradeDepositSek(c.id, medals) || startLoanSek(c.id),
+      priceSek,
       weeklyFixedSek: weeklyRentSek(c.id),
       seats: c.seats,
       possibleTakeSek: Math.round(ECONOMY.normalWeeklyRevenueSek[c.id] / 6)

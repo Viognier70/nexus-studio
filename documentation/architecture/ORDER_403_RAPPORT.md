@@ -416,3 +416,21 @@ Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
 
 - **Historiken** (`HistoryScreen.tsx`) har ingen TG- eller värde-linje än. Kräver nytt diagram-lager. Flaggat.
 - **Försäljning som dispatchar** (SELL_BUSINESS-action som faktiskt överför pengar + stänger verksamheten) är inte kopplad till den nya payout-beräkningen. UI visar beloppet men knappen är disabled när payout = 0. Egen commit.
+
+---
+
+## Del 6 (fortsatt) — BusinessCards pris + test (2026-12-21)
+
+### Vad som är gjort
+
+1. **BusinessCards.tsx** läser nu `stepPriceSek(c.id, medals)` för klasser i LADDER.playable (foodtruck/vinbar/bistro). Fallback `upgradeDepositSek || startLoanSek` bara för icke-playable klasser (kvarterskrog, olhall osv.).
+2. **Integration-test** `order403Del6ConsistentPrice.test.ts` — **7/7 gröna**:
+   - Vinbarens pris är EN funktion (stepPriceSek), = depositSek + purchaseLoanSek
+   - Foodtruckens pris är EN funktion, med FOODTRUCK.depositSek = 5 000 kr
+   - Kraven är i EN funktion: requirementFor()
+   - Vinbarens pris är EJ den gamla 158 kr-buggen (nu > 10 000 kr)
+   - Grep-verifiering att BusinessCards.tsx, DinVerksamhetPanel.tsx och GoalRow.tsx alla importerar `stepPriceSek`
+
+### Flaggor
+
+- `LadderOfferCard` använder `offer.depositSek` + `offer.loanSek` som räknas i reducern via `offerAtNight()`. Konsistens: `offer.depositSek = depositSek(step)` och `offer.loanSek = purchaseLoanSek(step)` — samma funktioner. Verifierat via grep. Inget att göra.
