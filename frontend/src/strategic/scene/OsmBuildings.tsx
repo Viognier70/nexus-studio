@@ -206,7 +206,28 @@ function idHash(id: string): number {
 // stands at exactly the same height. OSM `height` / `building:levels`
 // override the derivation when present so a tagged 5-storey block is
 // not squashed into the same ~8 m default as every other apartment.
+// ORDER 404 Del 3 (Anders 2026-12-21, D19b) — ritade hus med handlagda höjder
+// ur `d19b/bygg.js`. Streckade/okända delar ger neutrala tak och inga
+// påhittade detaljer. Nycklarna är OSM way-ids från grythyttan-world.json.
+const D19B_HANDCRAFTED_HEIGHT: Record<string, number> = {
+  // Måltidens hus — vita långa flygeln 7,4 m + ockragul påbyggnad till 10,2 m +
+  // mörk 3-vånings paviljong 11,2 m + lutande skivtak upp till 18,6 m.
+  // Vi tar det högsta av flygeln: 11,2 m (paviljongen dominerar silhuetten).
+  'w193810975': 11.2,
+  // Gästgivaregården — 2 våningar + vind: 7,2 m kropp + 4,2 m sadeltak = 11,4.
+  'w869907964': 11.4,
+  // Kyrkan — vägg 7,5 m + sadeltak 5 m = 12,5 m (tornet 19,5+7=26,5 högre,
+  // men vi börjar med ett neutralt sadeltak tills tornet läggs till separat).
+  'w869907961': 12.5,
+  // Campus (Kärnhuset) — låg paviljong, 3,6 m kropp + 2,6 m valmat tak = 6,2 m.
+  'w193810921': 6.2,
+  // Swedecote — "låg neutral höjd tills fotona finns". bygg.js h=8 m, unknown.
+  'w1239628613': 8.0
+};
+
 function heightFor(b: RawBuilding, kind: string): number {
+  // ORDER 404 Del 3 — handritade hus från D19b har fastlagda höjder.
+  if (D19B_HANDCRAFTED_HEIGHT[b.id] != null) return D19B_HANDCRAFTED_HEIGHT[b.id];
   // Direct OSM height (metres). Tagged on ~0/274 buildings in the
   // current Grythyttan dataset but honoured for the future refetch
   // when it becomes populated.
@@ -458,6 +479,21 @@ function toExtruded(b: RawBuilding): Extruded | null {
   const hash = idHash(b.id);
   let wallColour = wobbleColour(base.wall, hash, 0.08);
   let roofColour = wobbleColour(base.roof, hash, 0.06);
+
+  // ORDER 404 Del 3 (Anders 2026-12-21, D19b) — ritade hus med D19b-färger.
+  // Streckade/okända delar har neutralt tak (inget påhittat). Swedecote får
+  // neutral grå ton tills fotona finns.
+  const d19bOverride: Record<string, { wall: string; roof: string }> = {
+    'w193810975': { wall: '#ebe7df', roof: '#8f8778' }, // Måltidens hus: vit flygel + mörk paviljong (medel grå)
+    'w869907964': { wall: '#94392c', roof: '#4b4744' }, // Gästgivaregården: röd med mörkt tak
+    'w869907961': { wall: '#8e3a2d', roof: '#55504b' }, // Kyrkan: röd vägg, pyramidtak
+    'w193810921': { wall: '#e2ddd3', roof: '#4f5156' }, // Campus-paviljongen: ljus med mörkt valmat tak
+    'w1239628613': { wall: '#9a948c', roof: '#7a756e' } // Swedecote: neutral grå (foto saknas)
+  };
+  if (d19bOverride[b.id]) {
+    wallColour = d19bOverride[b.id].wall;
+    roofColour = d19bOverride[b.id].roof;
+  }
 
   // Neighbourhood coherence: pull each building's palette a small
   // amount toward the local residential polygon's assigned tint.

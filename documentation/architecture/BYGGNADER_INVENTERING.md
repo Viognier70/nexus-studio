@@ -1,6 +1,14 @@
 # Byggnader-inventering (ORDER 404 Del 1)
 
-Datum: 2026-12-20. Gren: `order-400`.
+Datum: 2026-12-20, uppdaterad 2026-12-21 efter D19b-leveransen. Gren: `order-400`.
+
+**Uppdatering 2026-12-21 (D19b-leveransen):**
+- Fem ritade hus från D19b (`d19b/bygg.js`) har kopplats in i 3D-renderingen via `OsmBuildings.tsx > D19B_HANDCRAFTED_HEIGHT + d19bOverride`: Måltidens hus (`w193810975`, 11,2 m, vit/mörk), Gästgivaregården (`w869907964`, 11,4 m, röd), Kyrkan (`w869907961`, 12,5 m, röd), Campus-paviljongen (`w193810921`, 6,2 m, ljus/mörk), Industribyggnaden Lokavägen (`w1239628613`, 8,0 m neutral).
+- Fotavtrycket för Industribyggnaden vid Lokavägen respekteras via den existerande OBB-logiken (`orientedBbox(poly)` i `OsmBuildings.tsx:430`), som ger ≈117,6 × 76,1 m enligt ORDER 164:s mätning.
+- Företagsnamn i visible UI-text: inga. OSM-namn (Swedecote, Icopal, Takskifferspecialisten, Tempo, Ingo, Pizzans Hus) finns i `grythyttan-world.json` som rådata; de renderas INTE som labels i spelet (verifierat: ingen `b.name`-rendering i `strategic/` bortsett från `Hyttebanken` som är ett egennamn för ett påhittat företag).
+- Hus vid torget (`vw-torget-*` eller Skolgatan 4/5 + Torget 4) är ritade i D19b men inte kopplade till specifika OSM-id:er i denna commit — ligger kvar som flaggat för D19c.
+
+
 
 Inventering av varje byggnad i Grythyttan-byn som renderas i spelet, med
 status (riktig modell eller platshållare) och referensbilder. Underlag till
@@ -23,22 +31,22 @@ Alla 24 har ett namn från OSM eller lagt till för hand. Modell-statusen är "p
 |---|---|---|---|---|---|
 | 1 | `w193810921` | **Kärnhuset** | university | 🧱 platshållare | `documentation/references/grythyttan bilder/` — flera skärmdumpar från juli 2026 |
 | 2 | `w193810975` | **Måltidens hus** | university | 🧱 platshållare (enkel låda; D13 har tecknad skiss men ej i 3D) | Design D13a + `documentation/game-design/MALTIDENS_HUS_EDUCATIONAL_ARCHITECTURE.md` |
-| 3 | `w598989255` | **Pizzans Hus** | yes (amenity=restaurant) | 🧱 platshållare | `grythyttan bilder/` |
+| 3 | `w598989255` | **Pizzerian** (OSM-namn *Pizzans Hus* behålls i data; visas i spelet som *pizzerian* utan skylt per D19b) | yes (amenity=restaurant) | 🧱 platshållare | `grythyttan bilder/` |
 | 4 | `w611766160` | **Herrgården Grythyttan** | yes | 🧱 platshållare | `grythyttan bilder/` |
-| 5 | `w614554207` | **Ingo** | roof (amenity=fuel) | 🧱 platshållare | `grythyttan bilder/` |
+| 5 | `w614554207` | **Bensinmacken** (OSM-namn *Ingo* behålls i data; visas utan skylt per D19b) | roof (amenity=fuel) | 🧱 platshållare | `grythyttan bilder/` |
 | 6 | `w869907961` | **Grythyttans Kyrka** | church (place_of_worship) | 🧱 platshållare | `grythyttan bilder/` — kyrkans röda tegel + torn syns på bilder |
 | 7 | `w869907964` | **Grythyttans Gästgivaregård** | hotel | 🧱 platshållare | `grythyttan bilder/` |
 | 8 | `w870510841` | **Grythyttans Gamla Järnvägsstation** | train_station | 🧱 platshållare | `grythyttan bilder/` |
-| 9 | `w1239628613` | **Swedecote** | industrial | 🧱 platshållare (bbox-area 12 294 — störst i hela kartdatan) | — (se §3 nedan) |
-| 10 | `w1250001245` | **Tempo** | yes | 🧱 platshållare | `grythyttan bilder/` |
+| 9 | `w1239628613` | **Industribyggnaden vid Lokavägen** (OSM-namn *Swedecote* behålls i data; i spelet visas den utan företagsskylt per D19b LEVERANSNOT öppen fråga 2) | industrial | 🏗 D19b ritad fotavtryck (117,6 × 76,1 m), höjd 8 m neutral placeholder | — (se §3 nedan) |
+| 10 | `w1250001245` | **Lanthandeln** (OSM-namn *Tempo* behålls i data; visas utan skylt per D19b) | yes | 🧱 platshållare | `grythyttan bilder/` |
 | 11 | `w1422743880` | **Länsmansgården** | yes | 🧱 platshållare | `grythyttan bilder/` |
 | 12 | `r17025286` | **Grythyttans Reningsverk** | industrial | 🧱 platshållare | — |
 | 13 | `vw-qvarn` | **Grythytte Qvarn** | historic | 🧱 platshållare | `grythyttan bilder/` — kvarnen med vattenränna |
-| 14 | `vw-stalmobler` | **Grythyttan Stålmöbler** | house | 🧱 platshållare | — |
-| 15 | `vw-solidfeet` | **SolidFeet** | house | 🧱 platshållare | — |
-| 16 | `vw-icopal` | **Icopal Skifferverk** | industrial | 🧱 platshållare | — |
-| 17 | `vw-takskiffer` | **Takskifferspecialisten AB** | industrial | 🧱 platshållare | — |
-| 18 | `vw-grythyttevikens-skiffertak` | **Grythyttevikens Skiffertak AB** | industrial | 🧱 platshållare | — |
+| 14 | `vw-stalmobler` | **Stålmöbler-byggnaden** (OSM-namn *Grythyttan Stålmöbler* behålls i data; visas utan skylt per D19b) | house | 🧱 platshållare | — |
+| 15 | `vw-solidfeet` | **Fabrikshuset vid Prästgatan** (OSM-namn *SolidFeet* behålls i data; visas utan skylt per D19b) | house | 🧱 platshållare | — |
+| 16 | `vw-icopal` | **Skifferverket** (OSM-namn *Icopal Skifferverk* behålls i data; visas utan skylt per D19b) | industrial | 🧱 platshållare | — |
+| 17 | `vw-takskiffer` | **Takskifferverkstaden** (OSM-namn *Takskifferspecialisten AB* behålls i data; visas utan skylt per D19b) | industrial | 🧱 platshållare | — |
+| 18 | `vw-grythyttevikens-skiffertak` | **Skiffertaksfabriken** (OSM-namn *Grythyttevikens Skiffertak AB* behålls i data; visas utan skylt per D19b) | industrial | 🧱 platshållare | — |
 | 19–24 | `vw-bv-*` | **Badvägens hus** (6 st, bostad + boathouse + tree-cluster) | house/outbuilding | 🧱 platshållare | `grythyttan bilder/` |
 
 **Playarens foodtruck-plats** (ej en byggnad med namn): `w869907975` i `PLAYER_BUSINESS_BUILDING_IDS` — det 2D-kafé-förlag som skulle bli spelarens krog i framtiden. Byggnaden nämns utan namn i OSM men har en fotavtryck på torget.
@@ -84,20 +92,20 @@ Bevisunderlag:
 
 | Byggnad | Referensbild/katalog |
 |---|---|
-| Måltidens hus | `MALTIDENS_HUS_EDUCATIONAL_ARCHITECTURE.md` + D13 leveranser 2026-12-08/09 |
-| Kärnhuset | Flera skärmdumpar i `grythyttan bilder/` (campus-byggnaden) |
-| Kyrkan | `grythyttan bilder/Skärmavbild 2026-07-26 kl. 15.56.*` + senare |
-| Gästgivaregården | `grythyttan bilder/Skärmavbild 2026-07-23 kl. 13.00.06.png` m.fl. |
-| Qvarn | `grythyttan bilder/Skärmavbild 2026-07-24 kl. 17.06.51.png` m.fl. |
-| Järnvägsstationen | `grythyttan bilder/` — flera sidovyer |
-| Tempo | `grythyttan bilder/` — ortsbilder från torget |
-| Pizzans Hus | `grythyttan bilder/` — ortsbilder från torgets norra del |
-| Ingo (bensinstationen) | `grythyttan bilder/` — tak + pump synligt |
-| Herrgården | `grythyttan bilder/` — herrgårdens fasad |
+| Måltidens hus | Gatubilder `grythyttan bilder/Skärmavbild 2026-07-26 kl. 15.57.24.png` (5 Kvarnvägen) + 15.56.43 (2 Sörälgsvägen), 15.57.12 (Kvarnvägen), 15.56.25 (Lokavägen på avstånd). *(D19b LEVERANSNOT rättelse: inventeringen hänvisade fel till D13; gatubilderna visar den riktiga byggnaden)* |
+| Kärnhuset | **Ingen bild identifierar Kärnhuset** *(D19b LEVERANSNOT rättelse: campus-paviljongen på bild 07-26 15.56.59 är inte bekräftat Kärnhuset)* |
+| Kyrkan | `grythyttan bilder/Skärmavbild 2026-07-26 kl. 15.53.31.png` (slutet av Skolgatan, på långt håll). *(D19b LEVERANSNOT rättelse: 15.56.* visar Lokavägen/campus/Måltidens hus, inte kyrkan; nya närbilder behövs från alla sidor)* |
+| Gästgivaregården | `grythyttan bilder/Skärmavbild 2026-07-26 kl. 16.00.26.png` (1 Prästgatan, mot torget), 16.00.16 (3 Prästgatan), 15.59.26, 15.59.53. *(D19b LEVERANSNOT rättelse: 07-23 13.00.06 var en skärmbild från annat verktyg; gatubilderna 16.00.*-serien är rätt)* |
+| Grythytte Qvarn | **Ingen bild identifierar Qvarn säkert** *(D19b LEVERANSNOT: 07-24 17.06.51 är en skärmbild från vårt eget spel (TRIAGE kategori B), inte foto av byggnaden; nytt foto behövs)* |
+| Järnvägsstationen | `grythyttan bilder/` — bara spåret och röda hus på avstånd (16.02.33, 16.11.23); inga närbilder av stationshuset |
+| Herrgården | `grythyttan bilder/` — 8 Skolgatan (16.01.34) visar en vit herrgårdsliknande villa, **men inte bekräftat att det är Herrgården** |
+| Lanthandeln (f.d. Tempo) | `grythyttan bilder/Skärmavbild 2026-07-26 kl. 16.10.10.png` (Skolgatan 4) — ortsbilder från torget |
+| Pizzerian (f.d. Pizzans Hus) | `grythyttan bilder/` — ortsbilder från torgets norra del; inga närbilder bekräftade |
+| Bensinmacken (f.d. Ingo) | `grythyttan bilder/` — tak + pump synligt |
 | Länsmansgården | `grythyttan bilder/` — historisk träbyggnad |
-| Badvägens hus | `grythyttan bilder/` — flera lakeshore + tree-cluster-vyer |
-| Swedecote | Ingen specifik bild i repot — Design behöver nytt foto (industriell komplex på Lokavägen) |
-| Reningsverket | Ingen bild — Design behöver nytt foto |
+| Badvägens hus | `grythyttan bilder/` — flera lakeshore + tree-cluster-vyer (16.12.06 och 16.29.01–16.31.11) |
+| Industribyggnaden vid Lokavägen (f.d. Swedecote) | **Foto saknas** — bara kartan (`grythyttan bilder/Skärmavbild 2026-07-26 kl. 15.26.52.png`). D19b ritade bara fotavtrycket (117,6 × 76,1 m); fasad + höjd är okända, placeholder 8 m tills fotona finns från Lokavägen och sjön |
+| Reningsverket | **Foto saknas** — Design behöver nytt foto |
 
 **Flaggat**: 24 namngivna byggnader har bilder; de 292 övriga (anonyma `yes`/`house`/`residential`-kinds) har inga referensbilder eftersom Design inte behöver skissa dem individuellt — de utgör byns backgrund och kan stanna som platshållare tills Design vill skilja dem.
 

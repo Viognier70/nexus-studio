@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D19b – Byggnaderna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="d19bStrings.js"></script>
+<script src="d19b/bygg.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+  button:hover { filter: brightness(1.06); }
+  @keyframes d19In { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D19b {{ screenLabel }}" ref="{{ stageRef }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; container-type: size; overflow: hidden; display: flex; flex-direction: column; background: #f5ead5; color: #2a1c13;">
+
+        <!-- Huvudet: vad skärmen visar -->
+        <div style="flex: 0 0 auto; display: grid; grid-template-columns: {{ L.headCols }}; gap: {{ L.gapS }} {{ L.gap }}; align-items: end; padding: {{ L.headPad }}; background: #2c1e15; color: #f4e6cc; border-bottom: 0.4cqh solid #d7a24c;">
+          <div style="display: flex; flex-direction: column; gap: 0.5cqh; min-width: 0;">
+            <span style="font-size: {{ L.kick }}; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d7a24c;">{{ hd.kick }}</span>
+            <span style="font-family: 'Young Serif', Georgia, serif; font-size: {{ L.h1 }}; line-height: 1.08; text-wrap: balance;">{{ hd.head }}</span>
+          </div>
+          <span style="font-size: {{ L.lead }}; line-height: 1.4; color: #e2cfae; text-wrap: pretty;">{{ hd.lead }}</span>
+        </div>
+
+        <!-- Innehållet: kort med bild och text -->
+        <div style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: {{ L.gapS }}; padding: {{ L.pad }}; box-sizing: border-box;">
+          <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: {{ grid.cols }}; grid-template-rows: {{ grid.rows }}; gap: {{ L.gapS }};">
+            <sc-for list="{{ cells }}" as="c" hint-placeholder-count="5">
+              <div style="grid-row: {{ c.gridRow }}; display: flex; flex-direction: {{ c.dir }}; gap: {{ L.cellGap }}; min-width: 0; min-height: 0; padding: {{ L.cellPad }}; border-radius: 1.4cqh; background: {{ c.bg }}; box-sizing: border-box; animation: d19In 360ms ease-out both;">
+                <div style="flex: {{ c.txtFlex }}; display: flex; flex-direction: column; gap: 0.4cqh; min-width: 0;">
+                  <span style="display: flex; align-items: center; gap: 0.8cqh;">
+                    <sc-if value="{{ c.hasDot }}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; width: {{ L.dot }}; height: {{ L.dot }}; border-radius: 50%; background: {{ c.dot }}; box-shadow: 0 0 0 0.3cqh #fffaf0, 0 0 0 0.5cqh {{ c.dot }};"></span></sc-if>
+                    <span style="font-family: 'Young Serif', Georgia, serif; font-size: {{ L.h3 }}; line-height: 1.12; color: {{ c.fg }};">{{ c.title }}</span>
+                  </span>
+                  <span style="font-size: {{ L.body }}; line-height: 1.35; color: {{ c.fg2 }}; text-wrap: pretty;">{{ c.sub }}</span>
+                  <sc-if value="{{ c.hasRadar }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; align-items: center; gap: 0.6cqh; font-size: {{ L.small }}; font-weight: 700; color: {{ c.radarFg }};"><span style="width: 1.3cqh; height: 1.3cqh; border-radius: 0.3cqh; background: {{ c.radarCol }}; border: 1px dashed {{ c.radarBorder }};"></span>{{ c.radar }}</span>
+                  </sc-if>
+                </div>
+                <div role="img" aria-label="{{ c.alt }}" style="flex: {{ c.imgFlex }}; min-width: 0; min-height: 0; border-radius: 1cqh; background-color: {{ c.imgBg }}; background-image: {{ c.img }}; background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ legend.show }}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 0.8cqh 2.4cqh; padding: 1cqh 1.6cqh; border-radius: 1.2cqh; background: #2c1e15; color: #f4e6cc; font-size: {{ L.small }};">
+              <span style="font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #d7a24c;">{{ legend.label }}</span>
+              <sc-for list="{{ legend.items }}" as="i" hint-placeholder-count="3">
+                <span style="display: flex; align-items: center; gap: 0.7cqh; font-weight: 700;"><span style="width: 1.6cqh; height: 1.6cqh; border-radius: 50%; background: {{ i.col }}; box-shadow: 0 0 0 0.25cqh #f4e6cc;"></span>{{ i.text }}</span>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside style="flex: 1 1 300px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ ui.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ ui.title }}</div>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0 10px;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'oversikt', lang: 'sv', fmt: 'desk', fit: 1 };
+  wrapRef = React.createRef(); stageRef = React.createRef();
+  FMT = { desk: [1280, 720], phone: [390, 844] };
+  B = ['maltid', 'gast', 'kyrkan', 'campus', 'torget', 'swedecote'];
+  SCREENS = ['oversikt', 'maltid', 'gast', 'kyrkan', 'campus', 'torget', 'swedecote'];
+  STATUS = { maltid: 'ok', gast: 'ok', kyrkan: 'part', campus: 'ok', torget: 'ok', swedecote: 'none' };
+  cache = {};
+  url(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27') + '")'; }
+  img(b, mode, opt) { const k = b + mode + JSON.stringify(opt || {}); if (!this.cache[k]) this.cache[k] = this.url(window.D19B.render(window.D19B.M[b], mode, opt).svg); return this.cache[k]; }
+  dims() { const [w, h] = this.FMT[this.state.fmt]; return { w, h }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.005) this.setState({ fit: f }); }
+  componentDidMount() { this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); setTimeout(() => this.fitStage(), 300); window.__d19b = this; }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { if (this.fitFmt !== this.state.fmt) { this.fitFmt = this.state.fmt; this.fitStage(); } }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.setState({ fit: 1 }); }
+  shot(screen, fmt, lang, extra) { return new Promise((res) => this.setState({ screen, fmt: fmt || 'desk', lang: lang || 'sv', ...(extra || {}) }, () => setTimeout(() => res(true), 80))); }
+  S(k) { const e = (window.D19B_STR || {})[k]; return e ? e[this.state.lang] : k; }
+
+  renderVals() {
+    const st = this.state, S = (k) => this.S(k), { w, h } = this.dims(), sc = st.screen, port = st.fmt === 'phone';
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' }, opt = (sel, label, pick) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick });
+    const v = { wrapRef: this.wrapRef, stageRef: this.stageRef, boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit, screenLabel: S('scr.' + sc), ui: { kicker: S('ui.kicker'), title: S('ui.title') } };
+    v.L = port ? { headCols: '1fr', headPad: '1.6cqh 2cqh', pad: '1.4cqh', gap: '1.6cqh', gapS: '1cqh', cellGap: '0.6cqh', cellPad: '1cqh 1.2cqh', h1: '3.1cqh', h3: '1.95cqh', lead: 'max(12px, 1.5cqh)', body: 'max(11px, 1.38cqh)', small: 'max(11px, 1.3cqh)', kick: 'max(10px, 1.2cqh)', dot: '1.5cqh' }
+      : { headCols: 'minmax(0, 0.8fr) minmax(0, 1.2fr)', headPad: '2.2cqh 3cqh', pad: '2.2cqh 3cqh', gap: '3cqh', gapS: '1.6cqh', cellGap: '0.8cqh', cellPad: '1.4cqh 1.6cqh', h1: '5.2cqh', h3: '2.8cqh', lead: 'max(13px, 2.2cqh)', body: 'max(12px, 1.95cqh)', small: 'max(11px, 1.8cqh)', kick: 'max(10px, 1.5cqh)', dot: '1.8cqh' };
+    const stCol = { ok: '#4f6b45', part: '#b87333', none: '#8e3b2a' };
+    const cell = (o) => Object.assign({ dir: 'column', bg: '#fffaf0', fg: '#2a1c13', fg2: '#5a4535', txtFlex: '0 0 auto', imgFlex: '1 1 auto', imgBg: 'transparent', hasDot: false, dot: 'transparent', hasRadar: false, radar: '', radarCol: 'transparent', radarFg: '#5a4535', radarBorder: 'transparent', sub: '', alt: o.title, gridRow: 'auto' }, o);
+    let cells = [], grid = { cols: '1fr', rows: '1fr' };
+    if (sc === 'oversikt') {
+      v.hd = { kick: S('ov.kick'), head: S('ov.head'), lead: S('ov.lead') };
+      grid = port ? { cols: '1fr 1fr', rows: 'repeat(3, minmax(0, 1fr))' } : { cols: 'repeat(3, minmax(0, 1fr))', rows: 'repeat(2, minmax(0, 1fr))' };
+      cells = this.B.map((b) => { const s = this.STATUS[b]; return cell({ title: S('b.' + b), sub: S('st.' + s), hasDot: true, dot: stCol[s], hasRadar: true, radar: S('src.' + b), radarCol: 'transparent', radarBorder: 'transparent', radarFg: '#8a7663', img: this.img(b, 'day', { pad: 10 }), bg: s === 'none' ? '#efe4d2' : '#fffaf0' }); });
+    } else {
+      const b = sc, s = this.STATUS[b];
+      v.hd = { kick: S('bk.kick') + ' · ' + (this.B.indexOf(b) + 1) + ' / 6', head: S('b.' + b), lead: S('lead.' + b) };
+      grid = port ? { cols: '1fr', rows: 'minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1fr)' } : { cols: 'minmax(0, 1.35fr) minmax(0, 1fr)', rows: 'minmax(0, 1fr) minmax(0, 1fr)' };
+      cells = [
+        cell({ title: S('v.day'), sub: S('miss.' + b), img: this.img(b, 'day', { pad: 12 }), gridRow: port ? 'auto' : 'span 2', hasDot: true, dot: stCol[s] }),
+        cell({ title: S('v.elev'), sub: S('elev.' + b), img: this.img(b, 'elev', { pad: 12 }), dir: port ? 'row' : 'column', txtFlex: port ? '0 0 34%' : '0 0 auto' }),
+        cell({ title: S('v.eve'), sub: S('eve.sub'), img: this.img(b, 'eve', { pad: 0 }), dir: port ? 'row' : 'column', txtFlex: port ? '0 0 34%' : '0 0 auto' })
+      ];
+    }
+    v.cells = cells; v.grid = grid;
+    v.legend = { show: sc === 'oversikt', label: S('ov.missing'), items: [{ col: '#8e3b2a', text: S('ov.missingList') }] };
+    v.groups = [
+      { label: S('ui.screen'), opts: this.SCREENS.map((k) => opt(sc === k, S('scr.' + k), () => this.setState({ screen: k }))) },
+      { label: S('ui.format'), opts: ['desk', 'phone'].map((k) => opt(st.fmt === k, S('fmt.' + k), () => this.setState({ fmt: k }))) },
+      { label: S('ui.lang'), opts: [['sv', 'Svenska'], ['en', 'English']].map(([k, l]) => opt(st.lang === k, l, () => this.setState({ lang: k }))) }
+    ];
+    return v;
+  }
+}
+</script>
+</body>
+</html>
