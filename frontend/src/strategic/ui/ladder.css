@@ -40,3 +40,14 @@
 @media (max-width: 1100px) { .nx-dinvag-line { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; } .nx-dinvag-line::before { display: none; } }
 @media (max-width: 520px) { .nx-dinvag-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .nx-ladder-offer .nx-btn { white-space: nowrap; }
+
+/* ORDER 403 Del 2 punkt 5 (Anders 2026-12-20) — "Hyttebanken" ska aldrig
+   brytas mitt i ordet (ex. "Hyttebanke n") i smala kolumner. Gäller alla
+   komponenter som visar bank-strängen som label eller rubrik. */
+.nx-dinvag-name,
+.nx-dinvag-tag,
+.nx-biz-row dd,
+.nx-prep-nav-btn {
+  word-break: keep-all;
+  hyphens: manual;
+}

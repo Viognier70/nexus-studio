@@ -348,6 +348,12 @@ body:has(.nx-stake) .nx-roadmap-btn { display: none; }
   display: grid; grid-template-columns: minmax(0, calc(1026 * var(--nx-u))) minmax(0, calc(576 * var(--nx-u)));
   justify-content: space-between; column-gap: calc(48 * var(--nx-u)); padding-top: calc(32 * var(--nx-u)); flex: 1;
 }
+/* ORDER 403 Del 2 punkt 1 (Anders 2026-12-20) — på bredare skärmar står
+   .nx-menu-rail lodrätt vänster med ~160 px bredd. Innehållet ("Du har
+   ingen verksamhet" m.fl.) ska börja TILL HÖGER om menyraden, inte under. */
+@media (min-width: 1200px) {
+  .nx-screen.nxs-morning { padding-left: max(180px, calc(240 * var(--nx-u))); }
+}
 .nxs-slots { display: grid; grid-template-columns: 1fr 1fr; gap: calc(20 * var(--nx-u)); }
 .nxs-slot {
   min-height: calc(132 * var(--nx-u)); padding: calc(28 * var(--nx-u)) calc(24 * var(--nx-u));
@@ -683,6 +689,12 @@ body:has(.nx-stake) .nx-roadmap-btn { display: none; }
   .nxs-list-scroll, .nxs-morning-right { scrollbar-width: thin; scrollbar-color: rgba(216, 184, 119, 0.6) transparent; }
   .nxs-morning .nxs-list-head { min-height: max(36px, calc(48 * var(--nx-u))); padding-bottom: calc(6 * var(--nx-u)); }
   .nxs-shelf-list .nxs-list-row { min-height: max(38px, calc(60 * var(--nx-u))); padding-top: calc(6 * var(--nx-u)); padding-bottom: calc(6 * var(--nx-u)); }
+  /* ORDER 403 Del 2 punkt 4 (Anders 2026-12-20): alla 5 paviljonger ska
+     synas utan rullning (D18 bild 14). nxs-list-scroll runt MedalShelf
+     tillåter rullning när det inte ryms; shelf-list ska i stället krympa
+     sina rader så att 5 får plats i höjden. Rader ~48 px × 5 = 240 px. */
+  .nxs-shelf-list { overflow: visible; max-height: none; }
+  .nxs-shelf-list .nxs-list-row { min-height: max(32px, calc(44 * var(--nx-u))); }
   .nxs-morning > .nxs-foot { position: static; margin-top: calc(12 * var(--nx-u)); padding-top: calc(12 * var(--nx-u)); padding-bottom: calc(20 * var(--nx-u)); }
 }
 .nxs-mentor-box { margin-bottom: calc(20 * var(--nx-u)); padding: calc(20 * var(--nx-u)) calc(24 * var(--nx-u)); }

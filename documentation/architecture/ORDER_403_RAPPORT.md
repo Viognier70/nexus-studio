@@ -434,3 +434,17 @@ Flaggat. Kräver DOM-granskning av Kunskapsstegen-skärmen.
 ### Flaggor
 
 - `LadderOfferCard` använder `offer.depositSek` + `offer.loanSek` som räknas i reducern via `offerAtNight()`. Konsistens: `offer.depositSek = depositSek(step)` och `offer.loanSek = purchaseLoanSek(step)` — samma funktioner. Verifierat via grep. Inget att göra.
+
+---
+
+## Del 2 (fortsatt) — morgonens layout (2026-12-21)
+
+### Vad som är gjort
+
+1. **Sidomeny-overlap (punkt 1)**: `.nx-screen.nxs-morning` fick `padding-left: max(180px, calc(240 * var(--nx-u)))` på `@media (min-width: 1200px)` — morgnens innehåll börjar nu TILL HÖGER om MenuRail i lodrätt läge.
+2. **5 paviljonger utan scroll (punkt 4)**: `.nxs-shelf-list` fick `overflow: visible; max-height: none` + mindre rad-höjd (`max(32px, 44*nx-u)` istället för 60*nx-u). Fem rader ≈ 220 px i höjden ryms utan att listan rullar.
+3. **Hyttebanken radbrott (punkt 5)**: nya CSS-regler för `.nx-dinvag-name`, `.nx-dinvag-tag`, `.nx-biz-row dd`, `.nx-prep-nav-btn`: `word-break: keep-all; hyphens: manual`. Förhindrar att ordet bryts mitt itu i smala kolumner.
+
+### Skärmbilder
+
+`reports/order403/del2-before/` + `del2-after/` — 4 format. Diagnos-skript visar `dinVag=1` (var 2) efter.
