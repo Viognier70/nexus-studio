@@ -17,7 +17,11 @@
     const out = [];
     (list || []).forEach(([u, v, b, h, kind]) => {
       const P = (a, c) => face(u + a, v + c);
-      out.push({ pts: [P(0, 0), P(b, 0), P(b, h), P(0, h)], kind: kind || opts.kind || 'win', frame: opts.frame });
+      let pts;
+      if (kind === 'arch') { const r = b / 2; pts = [P(0, 0), P(b, 0), P(b, h - r)]; for (let i = 1; i < 9; i++) { const t = Math.PI * i / 9; pts.push(P(r + r * Math.cos(t), h - r + r * Math.sin(t))); } pts.push(P(0, h - r)); kind = 'win'; }
+      else if (kind === 'round') { const r = Math.min(b, h) / 2; pts = []; for (let i = 0; i < 14; i++) { const t = Math.PI * 2 * i / 14; pts.push(P(b / 2 + r * Math.cos(t), h / 2 + r * Math.sin(t))); } kind = 'win'; }
+      else pts = [P(0, 0), P(b, 0), P(b, h), P(0, h)];
+      out.push({ pts, kind: kind || opts.kind || 'win', frame: opts.frame, lit: opts.dark ? false : undefined });
     });
     return out;
   }
@@ -95,11 +99,71 @@
     const { x, y, w, d, z0, z1 } = p, t = p.th || 0.6, F = [];
     const tp = [[x, y, z0], [x + w, y, z0], [x + w, y + d, z1], [x, y + d, z1]];
     const n = norm([0, -(z1 - z0), d]);
-    F.push({ pts: tp, n, col: p.col });
+    if (!p.hideTop) F.push({ pts: tp, n, col: p.col });
     F.push({ pts: tp.slice().reverse().map((q) => [q[0], q[1], q[2] - t]), n: n.map((v) => -v), col: p.under || shade(p.col, -0.3) });
     F.push({ pts: [[x, y, z0 - t], [x + w, y, z0 - t], [x + w, y, z0], [x, y, z0]], n: [0, -1, 0], col: shade(p.col, -0.15) });
     F.push({ pts: [[x + w, y, z0 - t], [x + w, y + d, z1 - t], [x + w, y + d, z1], [x + w, y, z0]], n: [1, 0, 0], col: shade(p.col, -0.15) });
     F.push({ pts: [[x, y + d, z1 - t], [x, y, z0 - t], [x, y, z0], [x, y + d, z1]], n: [-1, 0, 0], col: shade(p.col, -0.15) });
+    return F;
+  }
+  // cylinder (det runda tornet): fönsterrader läggs mitt på varje segment
+  function cyl(p) {
+    const { x, y, z = 0, r, h, n = 16 } = p, F = [];
+    for (let k = 0; k < n; k++) {
+      const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2, am = (a0 + a1) / 2, seg = r * (a1 - a0);
+      const face = (u, v) => { const a = a0 + (u / seg) * (a1 - a0); return [x + (r + 0.03) * Math.cos(a), y + (r + 0.03) * Math.sin(a), z + v]; };
+      const wins = [];
+      (p.rows || []).forEach(([v, hh, frac, kind]) => { if (p.skip && p.skip.includes(k)) return; const b = seg * frac; wins.push(...wallWins(face, [[(seg - b) / 2, v, b, hh, kind]], 0, seg, p)); });
+      F.push({ pts: [[x + r * Math.cos(a0), y + r * Math.sin(a0), z], [x + r * Math.cos(a1), y + r * Math.sin(a1), z], [x + r * Math.cos(a1), y + r * Math.sin(a1), z + h], [x + r * Math.cos(a0), y + r * Math.sin(a0), z + h]], n: [Math.cos(am), Math.sin(am), 0], col: p.col, wins, unknown: p.unknown });
+    }
+    if (!p.noTop) F.push({ pts: Array.from({ length: n }, (_, k) => [x + r * Math.cos(k / n * Math.PI * 2), y + r * Math.sin(k / n * Math.PI * 2), z + h]), n: [0, 0, 1], col: p.top || p.col });
+    return F;
+  }
+  function cone(p) {
+    const { x, y, z, r, h, n = 16 } = p, F = [], apex = [x, y, z + h];
+    for (let k = 0; k < n; k++) { const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2, am = (a0 + a1) / 2; F.push({ pts: [[x + r * Math.cos(a0), y + r * Math.sin(a0), z], [x + r * Math.cos(a1), y + r * Math.sin(a1), z], apex], n: norm([Math.cos(am) * h, Math.sin(am) * h, r]), col: p.col, unknown: p.unknown }); }
+    return F;
+  }
+  // brutet tak (mansardtak) med nock längs x: brant nedre del, flack övre del
+  function mansard(p) {
+    const { x, y, z, w, d, h1, h2, i = 1.2, o = 0.4 } = p, X0 = x - o, X1 = x + w + o, Y0 = y - o, Y1 = y + d + o, ym = y + d / 2, zb = z + h1, zt = zb + h2, F = [];
+    F.push({ pts: [[X0, Y0, z], [X1, Y0, z], [X1, Y0 + i, zb], [X0, Y0 + i, zb]], n: norm([0, -h1, i]), col: p.col });
+    F.push({ pts: [[X0, Y0 + i, zb], [X1, Y0 + i, zb], [X1, ym, zt], [X0, ym, zt]], n: norm([0, -h2, ym - Y0 - i]), col: shade(p.col, 0.08) });
+    F.push({ pts: [[X1, Y1, z], [X0, Y1, z], [X0, Y1 - i, zb], [X1, Y1 - i, zb]], n: norm([0, h1, i]), col: p.col });
+    F.push({ pts: [[X1, Y1 - i, zb], [X0, Y1 - i, zb], [X0, ym, zt], [X1, ym, zt]], n: norm([0, h2, Y1 - i - ym]), col: shade(p.col, 0.08) });
+    F.push({ pts: [[x, y + d, z], [x, y, z], [x, y + i, zb], [x, ym, zt], [x, y + d - i, zb]], n: [-1, 0, 0], col: p.wall });
+    F.push({ pts: [[x + w, y, z], [x + w, y + d, z], [x + w, y + d - i, zb], [x + w, ym, zt], [x + w, y + i, zb]], n: [1, 0, 0], col: p.wall });
+    return F;
+  }
+  // mönster på en skiva (det färgade glastaket): rutor ovanpå och under
+  function tiles(p) {
+    const { x, y, w, d, z0, z1, nx = 12, ny = 10, cols } = p, F = [], th = p.th || 0.6;
+    let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const n = norm([0, -(z1 - z0), d]);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const c = cols[Math.floor(rnd() * cols.length)];
+      const X = (a) => x + (w * a) / nx, Y = (b) => y + (d * b) / ny, Z = (b) => z0 + ((z1 - z0) * b) / ny;
+      const q = [[X(i), Y(j), Z(j)], [X(i + 1), Y(j), Z(j)], [X(i + 1), Y(j + 1), Z(j + 1)], [X(i), Y(j + 1), Z(j + 1)]];
+      if (p.topTiles) F.push({ pts: q.map((v) => [v[0], v[1], v[2] + 0.03]), n, col: mixGlass(c, p.glass), noEdge: true });
+      F.push({ pts: q.slice().reverse().map((v) => [v[0], v[1], v[2] - th - 0.03]), n: n.map((t) => -t), col: c, noEdge: true });
+    }
+    return F;
+  }
+  const mixGlass = (c, g) => { if (!g) return c; const a = hex(c), b = hex(g); return toHex(a.map((v, k) => v * 0.55 + b[k] * 0.45)); };
+  // lutande stolpe från bas till topp, kvadratiskt tvärsnitt
+  function beam(p) {
+    const b = [p.x0, p.y0, p.z0], t = [p.x1, p.y1, p.z1], hw = (p.wd || 0.45) / 2, F = [];
+    const c = [(b[0] + t[0]) / 2, (b[1] + t[1]) / 2, (b[2] + t[2]) / 2];
+    const corners = (q) => [[q[0] - hw, q[1] - hw, q[2]], [q[0] + hw, q[1] - hw, q[2]], [q[0] + hw, q[1] + hw, q[2]], [q[0] - hw, q[1] + hw, q[2]]];
+    const B = corners(b), T = corners(t);
+    for (let k = 0; k < 4; k++) {
+      const pts = [B[k], B[(k + 1) % 4], T[(k + 1) % 4], T[k]];
+      const e1 = pts[1].map((v, i) => v - pts[0][i]), e2 = pts[3].map((v, i) => v - pts[0][i]);
+      let n = norm([e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]);
+      const mid = pts.reduce((a, q) => a.map((v, i) => v + q[i] / 4), [0, 0, 0]);
+      if ((mid[0] - c[0]) * n[0] + (mid[1] - c[1]) * n[1] < 0) n = n.map((v) => -v);
+      F.push({ pts, n, col: p.col });
+    }
     return F;
   }
   function parts(model) {
@@ -110,7 +174,12 @@
       else if (p.t === 'hip') F = F.concat(hip(p));
       else if (p.t === 'pyr') F = F.concat(pyramid(p));
       else if (p.t === 'slab') F = F.concat(slab(p));
-      else if (p.t === 'tree' || p.t === 'stone' || p.t === 'lamp') items.push(p);
+      else if (p.t === 'cyl') F = F.concat(cyl(p));
+      else if (p.t === 'beam') F = F.concat(beam(p));
+      else if (p.t === 'cone') F = F.concat(cone(p));
+      else if (p.t === 'mansard') F = F.concat(mansard(p));
+      else if (p.t === 'tiles') F = F.concat(tiles(p));
+      else if (['tree', 'stone', 'lamp', 'parasol', 'ball'].includes(p.t)) items.push(p);
     });
     return { F, items };
   }
@@ -129,7 +198,7 @@
   function render(model, mode, opt) {
     opt = opt || {};
     const eve = mode === 'eve', elev = mode === 'elev';
-    const C = elev ? cam(0, 0) : cam(opt.A !== undefined ? opt.A : (model.A !== undefined ? model.A : -32), opt.E || 40);
+    const C = elev ? cam(0, model.elevE || 0) : cam(opt.A !== undefined ? opt.A : (model.A !== undefined ? model.A : -32), opt.E || 40);
     const S = 10; // 10 enheter per meter
     const { F, items } = parts(model);
     const light = (col, n) => { const b = 0.68 + 0.36 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]); return eve ? mul(col, b * 0.42, [6, 8, 26]) : mul(col, Math.min(1.08, b)); };
@@ -144,22 +213,23 @@
     // ytor och föremål sorteras efter avstånd
     const draw = [];
     F.forEach((f) => { if (!C.vis(f.n)) return; const pts = f.pts.map(pr); const dist = pts.reduce((s, q) => s + q[2], 0) / pts.length; draw.push({ k: 'f', f, pts, dist }); });
-    items.forEach((it) => { const c = pr([it.x, it.y, 0]); draw.push({ k: it.t, it, c, dist: c[2] - 0.5 }); });
+    items.forEach((it) => { if (elev && model.elevHideTrees && it.t === 'tree') return; const c = pr([it.x, it.y, 0]); draw.push({ k: it.t, it, c, dist: c[2] - 0.5 }); });
     draw.sort((a, b) => b.dist - a.dist);
     draw.forEach((dobj) => {
       if (dobj.k === 'f') {
         const { f, pts } = dobj; pts.forEach((q) => grow(q[0], q[1]));
         if (f.unknown) { body += poly(pts, `fill="${eve ? '#2c2a33' : '#eee6d6'}" fill-opacity=".9" stroke="${eve ? '#8d7f6c' : '#8a7663'}" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"`); return; }
         const c = light(f.col, f.n);
-        body += poly(pts, `fill="${c}" stroke="${shade(c, -0.2)}" stroke-width="0.9" stroke-linejoin="round"`);
+        body += poly(pts, f.noEdge ? `fill="${c}" stroke="${c}" stroke-width="0.6"` : `fill="${c}" stroke="${shade(c, -0.2)}" stroke-width="0.9" stroke-linejoin="round"`);
         (f.wins || []).forEach((wdef) => {
           const wp = wdef.pts.map(pr);
           if (wdef.kind === 'door') body += poly(wp, `fill="${eve ? '#1c1714' : '#4a3426'}"`);
-          else if (wdef.kind === 'shop') body += poly(wp, `fill="${eve ? '#f6cf7a' : '#cfd8dc'}" ${eve ? '' : 'fill-opacity=".85"'}`);
+          else if (wdef.kind === 'shop') { const on = eve && wdef.lit !== false && !model.dark; body += poly(wp, `fill="${on ? '#f6cf7a' : (eve ? '#1b2030' : '#cfd8dc')}" ${eve ? '' : 'fill-opacity=".85"'}`); }
           else if (wdef.kind === 'panel') body += poly(wp, `fill="${eve ? mul(wdef.frame || '#8e3b2a', 0.5) : (wdef.frame || '#8e3b2a')}"`);
+          else if (wdef.kind === 'silver') body += poly(wp, `fill="${eve ? '#55585e' : '#c9ccd1'}" stroke="${eve ? '#6c6f75' : '#e6e8eb'}" stroke-width="0.8"`);
           else {
-            const lit = eve && (wdef.lit !== false);
-            if (lit) body += poly(wp.map((q, i, arr) => { const cx = arr.reduce((s, r) => s + r[0], 0) / 4, cy = arr.reduce((s, r) => s + r[1], 0) / 4; return [cx + (q[0] - cx) * 1.9, cy + (q[1] - cy) * 1.9]; }), 'fill="#f0cd82" fill-opacity=".16"');
+            const lit = eve && (wdef.lit !== false) && !model.dark;
+            if (lit) body += poly(wp.map((q, i, arr) => { const cx = arr.reduce((s, r) => s + r[0], 0) / arr.length, cy = arr.reduce((s, r) => s + r[1], 0) / arr.length; return [cx + (q[0] - cx) * 1.9, cy + (q[1] - cy) * 1.9]; }), 'fill="#f0cd82" fill-opacity=".16"');
             body += poly(wp, `fill="${lit ? '#f6d27e' : (eve ? '#1b2030' : '#3a4a5c')}" stroke="${wdef.frame || (eve ? '#5b5348' : '#f4efe6')}" stroke-width="${elev ? 1.6 : 1.1}"`);
           }
         });
@@ -172,6 +242,14 @@
         const { it, c } = dobj, top = C.P([it.x, it.y, it.h]).map((v, i) => (i < 2 ? v * S : v)), wd = (it.w || 0.6) * S;
         grow(c[0] - wd, top[1]); grow(c[0] + wd, c[1]);
         body += `<path d="M${f1(c[0] - wd / 2)} ${f1(c[1])} L${f1(top[0] - wd * 0.35)} ${f1(top[1] + wd * 0.3)} Q${f1(top[0])} ${f1(top[1] - wd * 0.2)} ${f1(top[0] + wd * 0.35)} ${f1(top[1] + wd * 0.3)} L${f1(c[0] + wd / 2)} ${f1(c[1])} Z" fill="${eve ? '#3a3836' : '#8c8780'}"/>`;
+      } else if (dobj.k === 'parasol') {
+        const it = dobj.it, c = dobj.c, R = it.r || 1.4, zt = 2.4, ring = Array.from({ length: 10 }, (_, k) => pr([it.x + R * Math.cos(k / 10 * Math.PI * 2), it.y + R * Math.sin(k / 10 * Math.PI * 2), zt])), topc = pr([it.x, it.y, zt + 0.5]);
+        ring.forEach((q) => grow(q[0], q[1]));
+        body += `<line x1="${f1(c[0])}" y1="${f1(c[1])}" x2="${f1(topc[0])}" y2="${f1(topc[1])}" stroke="#6b5a48" stroke-width="1.6"/>` + poly(ring, `fill="${eve ? '#8a8478' : '#f4f1ea'}" stroke="${eve ? '#6d685f' : '#d9d3c6'}" stroke-width="1"`) + `<circle cx="${f1(topc[0])}" cy="${f1(topc[1])}" r="1.6" fill="#8a7663"/>`;
+        if (it.table) { const t = pr([it.x, it.y, 0.75]); body += `<ellipse cx="${f1(t[0])}" cy="${f1(t[1] + 8)}" rx="9" ry="4" fill="${eve ? '#4a3a2c' : '#a8713f'}"/>`; }
+      } else if (dobj.k === 'ball') {
+        const q = pr([dobj.it.x, dobj.it.y, dobj.it.z]); grow(q[0], q[1] - 6);
+        body += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1((dobj.it.r || 0.4) * S)}" fill="${eve ? '#8a7530' : '#d7a24c'}"/>` + (dobj.it.spike ? `<line x1="${f1(q[0])}" y1="${f1(q[1])}" x2="${f1(q[0])}" y2="${f1(q[1] - 14)}" stroke="${eve ? '#8a7530' : '#d7a24c'}" stroke-width="1.6"/>` : '');
       } else if (dobj.k === 'lamp') {
         const { c } = dobj, top = C.P([dobj.it.x, dobj.it.y, 4.2]).map((v, i) => (i < 2 ? v * S : v));
         grow(c[0], top[1] - 6);
@@ -179,7 +257,7 @@
       }
     });
     if (elev) { // marklinje för fasaden
-      const gy = pr([0, 0, 0])[1];
+      let gy = -1e9; F.forEach((f) => f.pts.forEach((q) => { if (q[2] <= 0.01) gy = Math.max(gy, pr(q)[1]); })); if (gy < -1e8) gy = pr([0, 0, 0])[1];
       ground = `<rect x="${f1(minx - 40)}" y="${f1(gy)}" width="${f1(maxx - minx + 80)}" height="30" fill="${eve ? '#2a2620' : (model.elevGround || '#cdbb97')}"/>`;
       grow(minx, gy + 26);
     }
@@ -195,69 +273,109 @@
   const RED = '#94392c', WHITE = '#f1ece2', ROOF = '#4b4744';
   const M = {};
 
-  // Måltidens hus, 5 Kvarnvägen. Bilder: 07-26 15.57.24, 15.56.43, 15.57.12, 15.56.25.
-  // Sett från väster och sydväst. Baksidan och taket på den långa flygeln syns inte.
+  // Måltidens hus med Sevillapaviljongen. Bilder: Anders foton maltidens-hus-i-norden 1–3 (förlaga, inte för spelet),
+  // gatubilder 07-26 15.57.24, 15.56.43, 15.57.12. Den vita flygeln behålls (Anders 21 december).
+  const GLASS = ['#d8352a', '#2a4fb8', '#2f8f4e', '#f2c33a', '#f08a2a', '#f4efe6', '#1d1d22', '#6aa0d8', '#e45a8a'];
+  const WOOD = ['#b5532a', '#c4662c', '#a9472a', '#cf7a34'];
+  const postCluster = (cx, cy, z0, z1) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], k) => ({ t: 'beam', x0: cx + sx * 0.35, y0: cy + sy * 0.35, z0, x1: cx + sx * 3.6, y1: cy + sy * 3.6, z1, wd: 0.5, col: WOOD[k % WOOD.length] }))
+    .concat([{ t: 'box', x: cx - 0.7, y: cy - 0.7, z: z0, w: 1.4, d: 1.4, h: 0.5, col: '#6f6a64' }]);
   M.maltid = {
-    A: -38,
-    ground: [{ pts: [[-30, -24], [70, -24], [70, 28], [-30, 28]], col: '#8f9b62' }, { pts: [[-30, -24], [70, -24], [70, -16], [-30, -16]], col: '#bfb3a0' }],
+    A: -34, elevE: -9,
+    ground: [{ pts: [[-34, -30], [84, -30], [84, 30], [-34, 30]], col: '#8f9b62' }, { pts: [[-34, -30], [84, -30], [84, -22], [-34, -22]], col: '#bfb3a0' }],
     parts: [
-      { t: 'box', x: 0, y: 0, w: 46, d: 14, h: 7.4, col: '#ebe7df', top: '#d9d3c7', topUnknown: true,
-        win: { S: row(11, 2, 3.9, 1.0, 2.4, 1.7).concat(row(14, 1.6, 3.1, 4.4, 1.2, 1.5)), W: row(3, 2, 4, 4.4, 1.2, 1.5) } },
-      { t: 'box', x: 4, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
-      { t: 'box', x: 46, y: -2, w: 16, d: 17, h: 11.2, col: '#3a3d42', top: '#4a4d52',
-        win: { S: row(5, 1.2, 3, 1.0, 2.2, 2.4).concat(row(5, 1.2, 3, 4.6, 2.2, 2.2), row(5, 1.2, 3, 8.0, 2.2, 2.2)), W: row(5, 1.2, 3, 8.0, 2.2, 2.2), E: row(5, 1.2, 3, 4.6, 2.2, 2.2) }, frame: '#9aa3ad' },
-      ...[[44.5, -4.5], [49, -5], [55, -5], [60.5, -4.5], [63, 3], [63, 10], [44.5, 15.5], [63, 15.5]].map(([x, y]) => ({ t: 'box', x, y, w: 0.7, d: 0.7, h: 15.6, col: '#eeeae2', noTop: true })),
-      { t: 'slab', x: 41, y: -8, w: 26, d: 27, z0: 16.2, z1: 18.6, th: 0.7, col: '#c9c2b5', under: '#8f8778' },
-      { t: 'stone', x: 20, y: -12, h: 2.6, w: 0.8 }, { t: 'stone', x: 33, y: -14, h: 2.0, w: 0.7 },
-      { t: 'lamp', x: 8, y: -17 }, { t: 'lamp', x: 26, y: -17 },
-      { t: 'tree', x: -14, y: 6, r: 3.4, h: 9 }, { t: 'tree', x: -20, y: 18, r: 4, h: 10 }, { t: 'tree', x: 68, y: 20, r: 4, h: 11, col: '#4a6a3c' }
+      // den vita flygeln, som förut
+      { t: 'box', x: -6, y: 0, w: 38, d: 14, h: 7.4, col: '#ebe7df', top: '#d9d3c7', topUnknown: true,
+        win: { S: row(9, 2, 3.9, 1.0, 2.4, 1.7).concat(row(12, 1.6, 3.0, 4.4, 1.2, 1.5)), W: row(3, 2, 4, 4.4, 1.2, 1.5) } },
+      { t: 'box', x: -2, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
+      // flyglarna på var sin sida om tornet: ljusa plåtväggar, gul takfot
+      { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
+      { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
+      // det runda mörka tornet: glas nederst, höga fönster med silverpaneler, kvadratiska fönster överst
+      { t: 'cyl', x: 50, y: 6, r: 8, h: 11.6, n: 18, col: '#2d2826', top: '#3a3532', frame: '#f1ece2',
+        rows: [[0.2, 2.8, 0.7], [3.4, 2.0, 0.66, 'silver'], [5.6, 2.8, 0.62], [9.3, 1.3, 0.5]] },
+      { t: 'cyl', x: 50, y: 6, r: 8.1, z: 11.6, h: 1.0, n: 18, col: '#d9d9d4', noTop: true },
+      { t: 'cyl', x: 50, y: 6, r: 4.2, z: 11.6, h: 2.6, n: 16, col: '#eee7d6', top: '#e6dcc6' },
+      { t: 'cone', x: 50, y: 6, z: 14.2, r: 3.2, h: 3.2, n: 16, col: '#d0a743' },
+      // glastaket: flackt sadeltak, färgade glasrutor, gula kantbalkar
+      { t: 'slab', x: 30, y: -12, w: 40, d: 18, z0: 18.0, z1: 19.6, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
+      { t: 'slab', x: 30, y: 6, w: 40, d: 18, z0: 19.6, z1: 18.0, th: 0.5, col: '#b8b4aa', under: '#cf9b3d', hideTop: true },
+      { t: 'tiles', x: 30.5, y: -11.5, w: 39, d: 17.5, z0: 18.0, z1: 19.6, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
+      { t: 'tiles', x: 30.5, y: 6, w: 39, d: 17.5, z0: 19.6, z1: 18.0, th: 0.5, nx: 16, ny: 7, cols: GLASS, topTiles: true, glass: '#c9cdd2' },
+      // trädlika pelare i röd och orange trä, fyra i varje grupp
+      ...[[33, -9], [44, -9], [56, -9], [67, -9], [33, 21], [67, 21]].flatMap(([x, y]) => postCluster(x, y, 0, 17.6)),
+      { t: 'stone', x: 12, y: -16, h: 2.6, w: 0.8 }, { t: 'stone', x: 22, y: -19, h: 2.0, w: 0.7 },
+      { t: 'parasol', x: 38, y: -17, r: 1.2, table: 1 }, { t: 'parasol', x: 60, y: -17, r: 1.2, table: 1 },
+      { t: 'lamp', x: 2, y: -24 }, { t: 'lamp', x: 20, y: -24 },
+      { t: 'tree', x: -20, y: 8, r: 3.6, h: 10 }, { t: 'tree', x: -26, y: 20, r: 4, h: 11 }, { t: 'tree', x: 78, y: 22, r: 4, h: 12, col: '#4a6a3c' }
     ]
   };
 
-  // Gästgivaregården, Prästgatan mot torget. Bilder: 07-26 16.00.26 (1 Prästgatan), 16.00.16 (3 Prästgatan).
-  // Huset vid torget och den långa längan, med det lilla huset mittemot. Takens färg syns bara vid takfoten.
+  // Gästgivaregården: huvudbyggnaden är tvåvåningshuset på Prästgatan (Anders 21 december), utan skylt.
+  // Bilder: gästgiveriet.jpeg, gästgiveriet 4.jpeg, gästgiveriet3.jpeg (innergården), gästgibveriet på prästgatan.jpeg (vinter).
   M.gast = {
-    A: -28,
-    ground: [{ pts: [[-12, -16], [52, -16], [52, 26], [-12, 26]], col: '#cfc5b3' }, { pts: [[-12, -8], [52, -8], [52, -1], [-12, -1]], col: '#bdb3a2' }],
+    A: -30,
+    ground: [{ pts: [[-12, -14], [52, -14], [52, 42], [-12, 42]], col: '#cfc5b3' }, { pts: [[-12, -14], [52, -14], [52, -1], [-12, -1]], col: '#bfb6a6' }, { pts: [[2, 10], [40, 10], [40, 26], [2, 26]], col: '#d9d2c4' }],
     parts: [
-      // huset vid torget: två våningar och vind, vita knutar, skyltar utelämnade
-      { t: 'box', x: 0, y: 0, w: 18, d: 11, h: 7.2, col: RED, corner: WHITE,
-        win: { S: row(5, 1.6, 3.3, 1.1, 1.3, 1.8).concat(row(5, 1.6, 3.3, 4.4, 1.3, 1.8)).concat([[8.2, 0, 1.6, 2.4, 'door']]), W: row(3, 1.6, 3.4, 1.1, 1.3, 1.8).concat(row(3, 1.6, 3.4, 4.4, 1.3, 1.8)) } },
-      { t: 'gable', x: 0, y: 0, z: 7.2, w: 18, d: 11, h: 4.2, axis: 'x', col: ROOF, wall: RED, gableWin: true, frame: WHITE, unknown: true },
-      // den långa längan längs Prästgatan
-      { t: 'box', x: 20, y: 1, w: 28, d: 9, h: 6.4, col: RED, corner: WHITE,
-        win: { S: row(7, 1.6, 3.9, 0.9, 1.2, 1.6).concat(row(7, 1.6, 3.9, 3.9, 1.1, 1.5)), W: row(2, 1.5, 4.5, 3.9, 1.1, 1.5) } },
-      { t: 'gable', x: 20, y: 1, z: 6.4, w: 28, d: 9, h: 3.0, axis: 'x', col: ROOF, wall: RED, unknown: true },
-      // fönsterluckorna på bottenvåningen
-      ...Array.from({ length: 7 }, (_, i) => ({ t: 'box', x: 20 + 1.6 + i * 3.9 + 1.25, y: 0.86, w: 0.5, d: 0.12, h: 1.6, z: 0.9, col: '#ece6da', noTop: true })),
-      // det lilla huset mittemot (1½ plan, vita knutar)
-      { t: 'box', x: 30, y: 15, w: 10, d: 7, h: 3.6, col: RED, corner: WHITE, win: { S: row(3, 1.2, 3.2, 1.0, 1.1, 1.4) } },
-      { t: 'gable', x: 30, y: 15, z: 3.6, w: 10, d: 7, h: 2.6, axis: 'y', col: '#6b6560', wall: RED, gableWin: true, frame: WHITE },
-      { t: 'tree', x: 52, y: 20, r: 4, h: 11 }, { t: 'tree', x: -8, y: 18, r: 3.6, h: 10 }, { t: 'lamp', x: -4, y: -4 }
+      // gavelhuset mot gatan: två våningar, runt fönster i gaveln
+      { t: 'box', x: 0, y: 0, w: 10, d: 15, h: 6.6, col: RED, corner: WHITE,
+        win: { S: [[1.4, 1.0, 1.4, 1.9], [7.2, 1.0, 1.4, 1.9], [1.4, 4.0, 1.4, 1.8], [7.2, 4.0, 1.4, 1.8], [4.3, 0, 1.5, 2.5, 'door']], W: row(4, 1.5, 3.4, 1.0, 1.3, 1.8).concat(row(4, 1.5, 3.4, 4.0, 1.3, 1.7)) } },
+      { t: 'gable', x: 0, y: 0, z: 6.6, w: 10, d: 15, h: 4.4, axis: 'y', col: '#8d8a85', wall: RED, frame: WHITE },
+      { t: 'box', x: 4.5, y: -0.05, z: 8.0, w: 1.0, d: 0.05, h: 1.0, col: RED, noTop: true, win: { S: [[0, 0, 1.0, 1.0, 'round']] }, frame: WHITE },
+      // huvudbyggnadens långa del längs Prästgatan: två våningar, vita lister
+      { t: 'box', x: 10, y: 0, w: 28, d: 10, h: 6.4, col: RED, corner: WHITE,
+        win: { S: row(7, 1.4, 3.9, 1.0, 1.2, 1.7).concat(row(7, 1.4, 3.9, 4.0, 1.1, 1.6)) } },
+      { t: 'gable', x: 10, y: 0, z: 6.4, w: 28, d: 10, h: 3.0, axis: 'x', col: '#8d8a85', wall: RED },
+      ...[16, 25, 33].map((x) => ({ t: 'box', x, y: -0.06, w: 0.25, d: 0.06, h: 6.4, col: WHITE, noTop: true })),
+      { t: 'box', x: 18, y: 4.5, z: 8.2, w: 1.0, d: 1.0, h: 2.0, col: '#7a6a5c' },
+      // gården: den låga längan med mörkgrått brutet tak, takkupor med runda fönster och skorstenar
+      { t: 'box', x: 2, y: 26, w: 38, d: 9, h: 3.4, col: RED, corner: WHITE,
+        win: { S: [[2, 0.5, 1.3, 2.2], [6, 0, 1.6, 2.7, 'door'], [10, 0.5, 1.3, 2.2], [14, 0, 2.6, 2.8, 'door'], [19, 0.5, 1.3, 2.2], [23, 0.5, 1.3, 2.2], [27, 0, 1.6, 2.7, 'door'], [31, 0.5, 1.3, 2.2], [35, 0.5, 1.3, 2.2]] } },
+      { t: 'mansard', x: 2, y: 26, z: 3.4, w: 38, d: 9, h1: 2.2, h2: 1.4, i: 1.4, col: '#4b4a4a', wall: RED },
+      ...[[9, 'round'], [21, 'round'], [31, 'arch']].flatMap(([x, k]) => [
+        { t: 'box', x, y: 26.6, z: 4.0, w: 2.6, d: 1.6, h: 2.0, col: WHITE, win: { S: k === 'round' ? [[0.55, 0.3, 1.5, 1.5, 'round']] : [[0.4, 0.2, 1.8, 1.6, 'arch']] }, frame: '#9a9690' },
+        { t: 'gable', x, y: 26.6, z: 6.0, w: 2.6, d: 1.6, h: 1.1, axis: 'y', col: '#4b4a4a', wall: WHITE, o: 0.15 }]),
+      { t: 'box', x: 6, y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' }, { t: 'box', x: 17, y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' }, { t: 'box', x: 28, y: 30, z: 6.4, w: 0.9, d: 0.9, h: 2.2, col: '#8e4a36' },
+      // uteserveringen på innergården
+      { t: 'parasol', x: 10, y: 18, r: 1.8, table: 1 }, { t: 'parasol', x: 18, y: 21, r: 1.8, table: 1 }, { t: 'parasol', x: 27, y: 18, r: 1.8, table: 1 },
+      { t: 'tree', x: 46, y: 30, r: 4, h: 11 }, { t: 'tree', x: -8, y: 30, r: 3.6, h: 10 }, { t: 'lamp', x: -4, y: -4 }, { t: 'lamp', x: 24, y: -4 }
     ]
   };
 
-  // Kyrkan: bara på långt håll (07-26 15.53.31, slutet av Skolgatan). Synligt: röd vägg med vita rundbågade fönster,
-  // en vit dörr och ett högt rött torn bakom. Taket, tornets topp och mått syns inte och ritas streckade.
+  // Kyrkan: röd träkyrka med takkupor, vita rundbågade fönster och rött torn med spetsig huv.
+  // Bilder: kyrkan.jpg, kyrkan.jpeg, kyrkan2.jpeg (förlaga). Takets färg: fotona visar mörkt grågrönt (se LEVERANSNOT).
+  const CH = '#9b3426', CROOF = '#4f5d53';
   M.kyrkan = {
-    A: -30,
-    ground: [{ pts: [[-14, -14], [40, -14], [40, 30], [-14, 30]], col: '#8f9b62' }],
+    A: -36, dark: true,
+    ground: [{ pts: [[-14, -16], [44, -16], [44, 30], [-14, 30]], col: '#8f9b62' }, { pts: [[-14, -16], [44, -16], [44, -11], [-14, -11]], col: '#b9aa8a' }],
     parts: [
-      { t: 'box', x: 0, y: 0, w: 22, d: 12, h: 7.5, col: '#8e3a2d', corner: '#f1ece2',
-        win: { S: [[2.4, 2.2, 1.6, 3.6], [7.2, 2.2, 1.6, 3.6], [13.2, 2.2, 1.6, 3.6], [18, 2.2, 1.6, 3.6], [10.2, 0, 1.6, 2.6, 'door']] }, frame: '#f4efe6' },
-      { t: 'gable', x: 0, y: 0, z: 7.5, w: 22, d: 12, h: 5, axis: 'x', col: '#8e3a2d', wall: '#8e3a2d', unknown: true },
-      { t: 'box', x: 4, y: 3, w: 6, d: 6, z: 7.5, h: 12, col: '#7e3226', top: '#7e3226', topUnknown: true },
-      { t: 'pyr', x: 4, y: 3, z: 19.5, w: 6, d: 6, h: 7, col: '#55504b' },
-      { t: 'tree', x: 30, y: -4, r: 4, h: 11 }, { t: 'tree', x: -8, y: 4, r: 4, h: 12 }
-    ],
-    unknownParts: ['tak', 'tornets topp']
+      // stenmuren runt kyrkogården
+      { t: 'box', x: -12, y: -10, w: 54, d: 0.9, h: 0.9, col: '#9c958a' },
+      // långhuset
+      { t: 'box', x: 6, y: 0, w: 24, d: 12, h: 6.4, col: CH,
+        win: { S: [[3, 1.4, 2.0, 3.8, 'arch'], [9.5, 1.4, 2.0, 3.8, 'arch'], [19, 1.4, 2.0, 3.8, 'arch']], N: [[3, 1.4, 2.0, 3.8, 'arch'], [12, 1.4, 2.0, 3.8, 'arch'], [19, 1.4, 2.0, 3.8, 'arch']] }, frame: '#f4efe6' },
+      { t: 'hip', x: 6, y: 0, z: 6.4, w: 24, d: 12, h: 4.8, col: CROOF, o: 0.6 },
+      // korsarmen
+      { t: 'box', x: 18, y: -5, w: 9, d: 22, h: 6.4, col: CH,
+        win: { S: [[3.4, 0, 2.2, 3.2, 'arch'], [3.5, 4.0, 2.0, 1.2, 'round']], E: [[3, 1.4, 2.0, 3.8, 'arch'], [16, 1.4, 2.0, 3.8, 'arch']] }, frame: '#f4efe6' },
+      { t: 'hip', x: 18, y: -5, z: 6.4, w: 9, d: 22, h: 4.8, col: CROOF, o: 0.6 },
+      // takkupor
+      ...[[10, 0.2], [24.5, -5.3]].flatMap(([x, y]) => [
+        { t: 'box', x, y: y + 1.2, z: 7.0, w: 1.8, d: 1.4, h: 1.6, col: '#f1ece2', win: { S: [[0.35, 0.25, 1.1, 1.1]] }, frame: '#9a9690' },
+        { t: 'gable', x, y: y + 1.2, z: 8.6, w: 1.8, d: 1.4, h: 0.9, axis: 'y', col: CROOF, wall: '#f1ece2', o: 0.12 }]),
+      // tornet i väster med spetsig huv, urtavlor och kula
+      { t: 'box', x: 0, y: 3, w: 6, d: 6, h: 15.5, col: CH, win: { S: [[2.2, 11.5, 1.6, 1.8]], W: [[2.2, 11.5, 1.6, 1.8]], E: [[2.2, 11.5, 1.6, 1.8]] }, frame: '#4a3426' },
+      { t: 'hip', x: 0, y: 3, z: 15.5, w: 6, d: 6, h: 1.0, col: CROOF, o: 0.5 },
+      { t: 'box', x: 1.3, y: 4.3, z: 16.5, w: 3.4, d: 3.4, h: 1.8, col: CROOF, win: { S: [[0.95, 0.25, 1.5, 1.5, 'round']], W: [[0.95, 0.25, 1.5, 1.5, 'round']] }, frame: '#f4efe6' },
+      { t: 'pyr', x: 1.3, y: 4.3, z: 18.3, w: 3.4, d: 3.4, h: 4.6, col: CROOF },
+      { t: 'ball', x: 3, y: 6, z: 23.1, r: 0.35, spike: 1 },
+      { t: 'tree', x: -9, y: 14, r: 4.2, h: 13, col: '#3f5d36' }, { t: 'tree', x: 38, y: 4, r: 4, h: 12 }, { t: 'tree', x: 36, y: 22, r: 3.6, h: 11 }
+    ]
   };
-  M.kyrkan.parts[3].unknown = true;
 
   // Campus, låg paviljong vid Kvarnvägen (07-26 15.56.59). Ett plan i vinkel, mörka valmade tak med små lanterniner,
   // ljus fasad med mörka stolpar och röda fönsterpartier. Vilken byggnad i OSM det är (Kärnhuset?) är inte bekräftat.
   M.campus = {
-    A: -24,
+    A: -24, dark: true,
     ground: [{ pts: [[-10, -14], [72, -14], [72, 34], [-10, 34]], col: '#8f9b62' }, { pts: [[-10, -14], [72, -14], [72, -6], [-10, -6]], col: '#a39a8c' }],
     parts: [
       { t: 'box', x: 0, y: 0, w: 34, d: 11, h: 3.6, col: '#e2ddd3',
@@ -272,34 +390,42 @@
     ]
   };
 
-  // Husen vid torget: det långa röda huset på Skolgatan 5 (07-26 16.10.00), lanthandeln på Skolgatan 4 (16.10.10) utan skylt,
-  // och det vita hörnhuset på Torget 4 (16.00.38), där bara hörnet syns.
+  // Husen vid torget. Bilder: torget.jpeg, torget2.jpeg, torget 3.jpg (museum och vykort, förlaga), guldkringlan2.jpg,
+  // guldkringlan vid torget.jpg, gatubilder 07-26 16.10.00, 16.10.10, 16.00.38. Inga skyltar eller namn i spelet.
+  // Husens ordning runt torget ska följa kartdatan; här står de i en rad mot torget.
   M.torget = {
-    A: -30,
-    ground: [{ pts: [[-12, -16], [72, -16], [72, 30], [-12, 30]], col: '#cfc5b3' }, { pts: [[-12, -12], [72, -12], [72, -4], [-12, -4]], col: '#b9aa8a' }],
+    A: -26, elevHideTrees: true,
+    ground: [{ pts: [[-12, -40], [92, -40], [92, 26], [-12, 26]], col: '#cfc5b3' }, { pts: [[-12, -34], [92, -34], [92, -4], [-12, -4]], col: '#d6ccb8' }, { pts: [[-12, -40], [92, -40], [92, -36], [-12, -36]], col: '#b9aa8a' }],
     parts: [
-      // Skolgatan 5: ett plan, sadeltak, två skorstenar, vita knutar
-      { t: 'box', x: 0, y: 0, w: 24, d: 8, h: 3.4, col: RED, corner: WHITE, win: { S: row(6, 2, 3.7, 0.9, 1.2, 1.5), W: [[3.4, 0.9, 1.2, 1.5]] } },
-      { t: 'gable', x: 0, y: 0, z: 3.4, w: 24, d: 8, h: 3.0, axis: 'x', col: '#55524f', wall: RED, gableWin: true, frame: WHITE },
-      { t: 'box', x: 7, y: 3.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' }, { t: 'box', x: 16, y: 3.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' },
-      // Skolgatan 4: två plan med en låg butiksdel framför, grön butiksfront, ingen skylt
-      { t: 'box', x: 30, y: 6, w: 14, d: 9, h: 6.2, col: '#8a3a30', win: { S: row(3, 2, 4, 4.0, 1.3, 1.4) } },
-      { t: 'gable', x: 30, y: 6, z: 6.2, w: 14, d: 9, h: 3.4, axis: 'x', col: ROOF, wall: '#8a3a30' },
-      { t: 'box', x: 37, y: 9.5, z: 8, w: 0.9, d: 0.9, h: 2.2, col: '#a5533c' },
-      { t: 'box', x: 28, y: 0, w: 24, d: 6, h: 3.4, col: '#8a3a30', top: '#55524f',
-        win: { S: [[1.6, 0, 3.6, 2.6, 'panel'], [2.0, 0, 2.8, 2.4, 'shop'], [6.2, 0.6, 3.4, 2.0, 'shop'], [12, 0.8, 1.4, 1.4], [16, 0.8, 1.4, 1.4], [20, 0.8, 1.4, 1.4]] }, frame: '#2f6b4f' },
-      { t: 'box', x: 28.8, y: -0.3, z: 2.9, w: 5.2, d: 0.3, h: 0.9, col: '#2f6b4f', noTop: true },
-      { t: 'slab', x: 41, y: -1.8, w: 6, d: 1.8, z0: 2.6, z1: 3.1, th: 0.15, col: '#8b8a86' },
-      // Torget 4: vitt hörnhus i två plan; taket syns inte på bilden
-      { t: 'box', x: 56, y: 2, w: 13, d: 10, h: 6.6, col: '#eceae4', win: { S: row(4, 1.4, 3.1, 1.2, 1.3, 1.8).concat(row(4, 1.4, 3.1, 4.3, 1.3, 1.7)), W: row(3, 1.4, 3, 1.2, 1.3, 1.8) } },
-      { t: 'gable', x: 56, y: 2, z: 6.6, w: 13, d: 10, h: 3.2, axis: 'x', col: '#7a756e', wall: '#eceae4', unknown: true },
-      { t: 'tree', x: 26, y: -9, r: 3.6, h: 11 }, { t: 'tree', x: 54, y: -9, r: 3.4, h: 11 }, { t: 'lamp', x: 12, y: -6 }
+      // det vita huset i två plan med grått sadeltak och skorsten
+      { t: 'box', x: 0, y: 2, w: 14, d: 10, h: 6.4, col: '#e6ebee', corner: '#ffffff', win: { S: row(4, 1.4, 3.2, 1.1, 1.3, 1.8).concat(row(4, 1.4, 3.2, 4.2, 1.3, 1.6)).concat([[6.2, 0, 1.6, 2.5, 'door']]), W: row(2, 2, 4.5, 1.1, 1.3, 1.8) }, frame: '#ffffff' },
+      { t: 'gable', x: 0, y: 2, z: 6.4, w: 14, d: 10, h: 3.6, axis: 'x', col: '#8d8c8a', wall: '#e6ebee' },
+      { t: 'box', x: 4, y: 6.5, z: 8.4, w: 1, d: 1, h: 2.2, col: '#8e4a36' },
+      // huset med kaféet (Guldkringlan): rött, tre plan, vita lister, ingång mitt på med ramp och räcke, ingen skylt
+      { t: 'box', x: 18, y: 2, w: 16, d: 11, h: 9.4, col: '#9a3328', dark: true,
+        win: { S: [[1.2, 1.2, 1.8, 2.2], [5.0, 1.2, 1.4, 2.0], [7.4, 0.6, 1.6, 2.8, 'door'], [10.2, 1.2, 1.4, 2.0], [13.2, 1.2, 1.6, 2.0]].concat(row(5, 1.0, 3.1, 4.3, 1.4, 1.8), row(5, 1.0, 3.1, 7.5, 1.1, 1.2)) }, frame: '#f4efe6' },
+      { t: 'box', x: 18, y: 1.94, z: 3.6, w: 16, d: 0.06, h: 0.25, col: '#f4efe6', noTop: true },
+      { t: 'gable', x: 18, y: 2, z: 9.4, w: 16, d: 11, h: 2.6, axis: 'x', col: '#7d7a76', wall: '#9a3328', unknown: true },
+      { t: 'box', x: 17, y: -1.4, w: 18, d: 3.2, h: 0.6, col: '#b7b2aa' },
+      { t: 'box', x: 17, y: -1.45, z: 0.6, w: 18, d: 0.08, h: 0.9, col: '#2b2622', noTop: true },
+      // lanthandeln (Skolgatan 4): två plan, låg butiksdel med grön front, ingen skylt
+      { t: 'box', x: 40, y: 6, w: 14, d: 9, h: 6.2, col: '#8a3a30', dark: true, win: { S: row(3, 2, 4, 4.0, 1.3, 1.4) } },
+      { t: 'gable', x: 40, y: 6, z: 6.2, w: 14, d: 9, h: 3.4, axis: 'x', col: ROOF, wall: '#8a3a30' },
+      { t: 'box', x: 38, y: 0, w: 22, d: 6, h: 3.4, col: '#8a3a30', top: '#55524f', dark: true,
+        win: { S: [[1.6, 0, 3.6, 2.6, 'panel'], [2.0, 0, 2.8, 2.4, 'shop'], [6.2, 0.6, 3.4, 2.0, 'shop'], [12, 0.8, 1.4, 1.4], [16, 0.8, 1.4, 1.4]] }, frame: '#2f6b4f' },
+      // det långa röda huset (Skolgatan 5)
+      { t: 'box', x: 64, y: 2, w: 24, d: 8, h: 3.4, col: RED, corner: WHITE, win: { S: row(6, 2, 3.7, 0.9, 1.2, 1.5), W: [[3.4, 0.9, 1.2, 1.5]] } },
+      { t: 'gable', x: 64, y: 2, z: 3.4, w: 24, d: 8, h: 3.0, axis: 'x', col: '#55524f', wall: RED, gableWin: true, frame: WHITE },
+      { t: 'box', x: 71, y: 5.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' }, { t: 'box', x: 80, y: 5.2, z: 5.2, w: 1, d: 1, h: 2.4, col: '#a5533c' },
+      // torgets allé: två rader stora lövträd
+      ...[4, 16, 28, 40, 52, 64, 76, 88].flatMap((x) => [{ t: 'tree', x, y: -14, r: 3.6, h: 11 }, { t: 'tree', x: x + 3, y: -30, r: 3.6, h: 11 }]),
+      { t: 'lamp', x: 10, y: -5 }, { t: 'lamp', x: 58, y: -5 }
     ]
   };
 
   // Swedecote: ingen bild. Bara fotavtrycket från kartan (Codes inventering: 117,6 × 76,1 m), höjd och fasad okända.
   M.swedecote = {
-    A: -30,
+    A: -30, dark: true,
     ground: [{ pts: [[-12, -14], [132, -14], [132, 90], [-12, 90]], col: '#8f9b62' }, { pts: [[0, 0], [117.6, 0], [117.6, 76.1], [0, 76.1]], col: '#bdb2a0', dash: true }, { pts: [[-12, -14], [132, -14], [132, -6], [-12, -6]], col: '#b9aa8a' }],
     parts: [{ t: 'box', x: 0, y: 0, w: 117.6, d: 76.1, h: 8, col: '#9a948c', unknown: true }]
   };

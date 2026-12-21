@@ -1,7 +1,8 @@
-// Före/efter-skärmbilder av byn från samma kameravinkel.
+// Före/efter-skärmbilder av byn från samma kameravinkel, i fyra format.
 // Använder start=dinner15 + business=restaurant så service startas direkt
 // — ingen prep/morgon-skärm blockerar scenen. Kamera-nivåerna V/C/X är
-// deterministiska (se CLAUDE.md "Tangentkommandon").
+// deterministiska (se CLAUDE.md "Tangentkommandon"). `period=evening` tvingar
+// kvällsljuset så Villagewindows kan jämföras före/efter D19B_DARK_IDS.
 import { setTimeout as delay } from 'node:timers/promises';
 import { mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -9,20 +10,26 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PHASE = process.argv[2] || 'before';
-const OUT = resolve(HERE, `../reports/order404-del3/${PHASE}`);
+const OUT = resolve(HERE, `../reports/order404-del3-v3/${PHASE}`);
 mkdirSync(OUT, { recursive: true });
 const URL_BASE = `http://localhost:${process.env.PORT ?? 5173}`;
 
 const FORMATS = [
-  { name: '1280x720', w: 1280, h: 720 }
+  { name: '1280x720', w: 1280, h: 720 },
+  { name: '1024x600', w: 1024, h: 600 },
+  { name: '1180x820', w: 1180, h: 820 },
+  { name: '390x844',  w: 390,  h: 844 }
 ];
 
-// Tre fasta kameranivåer från CLAUDE.md. Samma tangent före/efter
-// = samma kameravinkel. D19b-husen ligger inom scenen oavsett nivå.
+// Tre kamerakompositioner som tillsammans visar D19b-husen:
+//   - byn (V) på dagen: hela byn, ljusa färger
+//   - kvarteret (C) i kvällsljus: ser om campus/kafé/lanthandel är mörka
+//   - gatan (X) på dagen: närheten till spelarens krog + torgets färger
 const SHOTS = [
-  { key: 'byn',       keypress: 'v' },  // 660 m, hela byn
-  { key: 'kvarteret', keypress: 'c' },  // 210 m, kvarteret
-  { key: 'gatan',     keypress: 'x' }   //  95 m, gatan vid din krog
+  { key: 'byn',        keypress: 'v', period: null },
+  { key: 'kvarteret',  keypress: 'c', period: null },
+  { key: 'byn-kvall',  keypress: 'v', period: 'evening' },
+  { key: 'gatan-kvall', keypress: 'x', period: 'evening' }
 ];
 
 const { chromium } = await import('playwright');
@@ -39,7 +46,8 @@ for (const fmt of FORMATS) {
       } catch {}
     });
     const page = await ctx.newPage();
-    const url = `${URL_BASE}/#playtest=1&business=restaurant&start=dinner15&seed=42`;
+    const periodParam = shot.period ? `&period=${shot.period}` : '';
+    const url = `${URL_BASE}/#playtest=1&business=restaurant&start=dinner15&seed=42${periodParam}`;
     await page.goto(url);
     await delay(2000);
     try {
@@ -52,7 +60,7 @@ for (const fmt of FORMATS) {
     } catch {}
     await delay(4000);
     await page.keyboard.press(shot.keypress);
-    await delay(2500); // kamera-damp-in
+    await delay(2500);
     await page.screenshot({ path: resolve(OUT, `${fmt.name}-${shot.key}.png`) });
     console.log(`  ✓ ${fmt.name}-${shot.key}.png`);
     await ctx.close();

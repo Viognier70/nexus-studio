@@ -206,22 +206,28 @@ function idHash(id: string): number {
 // stands at exactly the same height. OSM `height` / `building:levels`
 // override the derivation when present so a tagged 5-storey block is
 // not squashed into the same ~8 m default as every other apartment.
-// ORDER 404 Del 3 (Anders 2026-12-21, D19b) — ritade hus med handlagda höjder
+// ORDER 404 Del 3 (Anders 2026-12-21, D19b v2) — ritade hus med handlagda höjder
 // ur `d19b/bygg.js`. Streckade/okända delar ger neutrala tak och inga
 // påhittade detaljer. Nycklarna är OSM way-ids från grythyttan-world.json.
 const D19B_HANDCRAFTED_HEIGHT: Record<string, number> = {
-  // Måltidens hus — vita långa flygeln 7,4 m + ockragul påbyggnad till 10,2 m +
-  // mörk 3-vånings paviljong 11,2 m + lutande skivtak upp till 18,6 m.
-  // Vi tar det högsta av flygeln: 11,2 m (paviljongen dominerar silhuetten).
-  'w193810975': 11.2,
-  // Gästgivaregården — 2 våningar + vind: 7,2 m kropp + 4,2 m sadeltak = 11,4.
-  'w869907964': 11.4,
-  // Kyrkan — vägg 7,5 m + sadeltak 5 m = 12,5 m (tornet 19,5+7=26,5 högre,
-  // men vi börjar med ett neutralt sadeltak tills tornet läggs till separat).
-  'w869907961': 12.5,
-  // Campus (Kärnhuset) — låg paviljong, 3,6 m kropp + 2,6 m valmat tak = 6,2 m.
+  // Måltidens hus / Sevillapaviljongen (v2) — vita flygeln 7,4 m, flyglarna
+  // 10,5 m, cylindertornet med kon 17,4 m, glastaket 19,6 m. Dominanta
+  // silhuetten är glastaket — vi tar 14 m som OSM-boxrepresentation; den
+  // specifika skissen (torn, glas, pelare) renderas via bygg.js, inte här.
+  'w193810975': 14.0,
+  // Gästgivaregården (v2) — gavelhuset 6,6 m + sadeltak 4,4 m = 11 m. Mansard-
+  // gårdslängan är lägre (3,4 + 3,6 = 7 m). Vi tar 11 m (gavelhuset dominerar
+  // mot Prästgatan).
+  'w869907964': 11.0,
+  // Kyrkan (v2) — långhuset 6,4 m + valmat tak 4,8 m = 11,2 m. Tornet går upp
+  // till ~23 m men står som en separat pyramid i ritningen. OSM-polygonen
+  // täcker långhuset + korsarmen; 11 m är representativt för kroppen.
+  'w869907961': 11.0,
+  // Campus-paviljongen (v2) — låg paviljong, 3,6 m kropp + 2,6 m valmat tak = 6,2 m.
+  // Namn: "campus-paviljongen" (inte Kärnhuset — identiteten är inte bekräftad).
   'w193810921': 6.2,
-  // Swedecote — "låg neutral höjd tills fotona finns". bygg.js h=8 m, unknown.
+  // Industribyggnaden vid Lokavägen (v2) — unknown: true. Platshållare 8 m
+  // tills fotona finns. Fotavtrycket 117,6 × 76,1 m kommer från OSM-polygonen.
   'w1239628613': 8.0
 };
 
@@ -480,15 +486,15 @@ function toExtruded(b: RawBuilding): Extruded | null {
   let wallColour = wobbleColour(base.wall, hash, 0.08);
   let roofColour = wobbleColour(base.roof, hash, 0.06);
 
-  // ORDER 404 Del 3 (Anders 2026-12-21, D19b) — ritade hus med D19b-färger.
-  // Streckade/okända delar har neutralt tak (inget påhittat). Swedecote får
-  // neutral grå ton tills fotona finns.
+  // ORDER 404 Del 3 (Anders 2026-12-21, D19b v2) — ritade hus med D19b-färger.
+  // Streckade/okända delar (Swedecote, kaféets tak m.fl.) får neutral yta —
+  // inget påhittat, ingen skylt, inga företagsnamn.
   const d19bOverride: Record<string, { wall: string; roof: string }> = {
-    'w193810975': { wall: '#ebe7df', roof: '#8f8778' }, // Måltidens hus: vit flygel + mörk paviljong (medel grå)
-    'w869907964': { wall: '#94392c', roof: '#4b4744' }, // Gästgivaregården: röd med mörkt tak
-    'w869907961': { wall: '#8e3a2d', roof: '#55504b' }, // Kyrkan: röd vägg, pyramidtak
-    'w193810921': { wall: '#e2ddd3', roof: '#4f5156' }, // Campus-paviljongen: ljus med mörkt valmat tak
-    'w1239628613': { wall: '#9a948c', roof: '#7a756e' } // Swedecote: neutral grå (foto saknas)
+    'w193810975': { wall: '#dcdcd6', roof: '#b8b4aa' }, // Måltidens hus/Sevilla: ljus plåt + glastakets ljusa balk
+    'w869907964': { wall: '#94392c', roof: '#4b4a4a' }, // Gästgivaregården: röd + mörkgrått brutet tak
+    'w869907961': { wall: '#9b3426', roof: '#4f5d53' }, // Kyrkan: röd träkyrka + mörkt grågrönt tak (LEVERANSNOT öppen fråga 1)
+    'w193810921': { wall: '#e2ddd3', roof: '#4f5156' }, // Campus-paviljongen: ljus fasad + mörkt valmat tak
+    'w1239628613': { wall: '#9a948c', roof: '#9a948c' }  // Industribyggnaden vid Lokavägen: neutral grå (unknown: true i D19b)
   };
   if (d19bOverride[b.id]) {
     wallColour = d19bOverride[b.id].wall;

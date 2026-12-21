@@ -1,72 +1,103 @@
-# Leverans 2026-12-21 · D19b – Byggnaderna
+# Leverans 2026-12-21 · D19b – Byggnaderna (version 3)
 
-**Brief:** `BRIEF_DESIGN_D19_BYN_SOM_LEVER.md`, del 2.
+## Beslut 2026-12-21 11:02 (Anders) – inlagda
+Version 2 är godkänd med en rättelse:
+- **Sevillapaviljongens pelare spärrar ut sig uppåt som träd**, så som på fotona.
+  - Varje grupp är fyra lutande stolpar i rött och orange trä från en gemensam fot.
+  - Stolparna lutar ut till 3,6 m från mitten under glastaket.
+  - Ny del i `bygg.js`: `beam` (lutande stolpe mellan två punkter).
+
+Svar på de öppna frågorna:
+1. **Kyrkans tak:** mörkt grågrönt `#4f5d53`. Behålls.
+2. **Glastakets mönster:** det egna mönstret behålls.
+3. **Kaféhusets tak:** förblir streckat tills det finns ett foto.
+4. **Gästgivaregården:** behåller tre takkupor.
+5. **Kvällsljus:** fönstren lyser bara i hus som är öppna på kvällen eller där någon bor. Kyrkan, industrin och stängda verksamheter är mörka. I bilderna:
+
+   | Byggnad | Kväll |
+   |---|---|
+   | Måltidens hus | lyser (öppet på kvällen) |
+   | Gästgivaregården | lyser (restaurang och hotell) |
+   | Kyrkan | mörk |
+   | Campus-paviljongen | mörk (stängt) |
+   | Industribyggnaden | mörk |
+   | Torget, bostäderna (det vita huset och det långa röda huset) | lyser |
+   | Torget, kaféhuset och lanthandeln | mörka (stängt) |
+
+   I `bygg.js` styrs det av `dark: true`, på en hel modell eller på en enskild del. I spelet bör öppettiderna avgöra det, så att ett kafé som har öppet sent lyser.
+
+**Nästa omgång** väntar på Anders foton av industribyggnaden, reningsverket, pizzerian, herrgården, kvarnen, stationen, Länsmansgården och Kärnhuset.
+
+---
+
+## Version 2, efter Anders foton
+
+Brief: `BRIEF_DESIGN_D19_BYN_SOM_LEVER.md`, del 2.
 
 **Underlag:**
-- Codes `BYGGNADER_INVENTERING.md` (ORDER 404 del 1);
-- referensbilderna i `documentation/references/grythyttan bilder/` på `main`: gatuvybilder från juli 2026, sorterade i `TRIAGE.md`;
-- Anders anvisning (21 december): börja med de byggnader som syns mest i spelet, den stora bruna lådan är Swedecote, och gissa inte där foton saknas utan flagga det.
+- Anders foton i `documentation/references/district-1/`: Måltidens hus, kyrkan, Gästgivaregården, torget och Guldkringlan. Dessutom `district-2/karnhuset/` (bara text, inga foton).
+- Gatubilderna i `documentation/references/grythyttan bilder/`.
+- Codes `BYGGNADER_INVENTERING.md`.
 
-**De nio bilderna som kom med meddelandet** är skärmbilder från spelet, inte foton av husen. De visar hur det ser ut nu och har inte använts som förlaga.
+**Anders rättelser och beslut 21 december är följda:**
+1. Måltidens hus är Sevillapaviljongen: färgat glastak på trädlika pelare i rött och orange trä, och ett runt mörkt torn. Den vita flygeln behålls.
+2. Kyrkan ritas helt.
+3. Gästgivaregårdens huvudbyggnad är tvåvåningshuset på Prästgatan, utan skylt. Mörkgrått brutet tak med runda fönster i takkuporna, skorstenar och innergård med uteservering.
+4. Husen vid torget är jämförda med fotona av torget och Guldkringlan. Inga skyltar eller namn.
+5. Campus-paviljongen heter *campus-paviljongen* tills den är bekräftad. Den är inte Kärnhuset.
 
-Samma palett, typografi och `.dc.html`-format som D14–D19.
+**Museibilder och vykort** (torget.jpeg, torget 3.jpg och de andra fotona från museer och vykort) är bara förlagor. Inga foton finns i paketet eller i prototypen. Allt är ritat från grunden.
 
-## Grundregel i bilderna
-**Det som inte syns på referensbilderna är streckat, inte gissat.** Streckade delar har en ljus fyllning och en streckad kant. Tak som bara syns vid takfoten är också streckade.
+Samma palett, typografi och `.dc.html`-format som D14–D19. **Det som inte syns på någon bild är streckat, inte gissat.**
 
 ## Innehåll
 - **Prototypen:** `prototyp/D19b - Byggnaderna.dc.html`, med `support.js`, `d19bStrings.js` (svenska och engelska) och `d19b/bygg.js`.
 - **Ritmotorn `bygg.js`:**
-  - Varje byggnad är en modell i meter med lådor, sadeltak, valmade tak, pyramidtak, lutande skivor och fönster per vägg. `unknown: true` betyder att delen inte syns på bilderna.
-  - Samma modell ritas på tre sätt: snett ovanifrån som i spelet, fasaden rakt framifrån och kvällsljus.
-  - Modellerna kan användas som underlag för 3D-modellerna.
-- **Kontrollbilder:** `kontrollbilder/1280x720/` och `kontrollbilder/390x844/` med 7 bilder var på svenska. Samma bilder på engelska finns i `kontrollbilder/engelska/`.
+  - Varje byggnad är en modell i meter.
+  - Delarna är lådor, sadeltak, valmade tak, brutna tak, pyramider, cylindrar, koner, lutande skivor och rutmönster för glastaket.
+  - Fönster kan vara raka, rundbågade, runda eller silverpaneler.
+  - Delar som inte syns på någon bild har `unknown: true`.
+  - Samma modell ritas snett ovanifrån, som fasad och i kvällsljus.
+- **Kontrollbilder:** `kontrollbilder/1280x720/` och `kontrollbilder/390x844/`, 7 bilder var på svenska. Samma bilder på engelska finns i `kontrollbilder/engelska/`.
 
 ## Bildlista (båda formaten)
 | Nr | Bild |
 |---|---|
-| 01 | Översikt: de sex byggnaderna, deras status och listan över det som saknar foto |
-| 02 | Måltidens hus |
+| 01 | Översikt: sex byggnader med status och listan över det som saknar foto |
+| 02 | Måltidens hus med Sevillapaviljongen |
 | 03 | Gästgivaregården |
-| 04 | Kyrkan (delvis) |
-| 05 | Campus, den låga paviljongen |
+| 04 | Kyrkan |
+| 05 | Campus-paviljongen |
 | 06 | Husen vid torget |
 | 07 | Industribyggnaden vid Lokavägen (foto saknas, bara fotavtrycket) |
 
-Bild 02–07 visar samma tre vyer av byggnaden: snett ovanifrån, fasaden mot gatan och kvällsljus.
+Bild 02–07 visar var och en tre vyer: snett ovanifrån som i spelet, fasaden mot gatan och kvällsljus.
 
 ## Byggnaderna och vilka bilder som använts
-Ordningen följer briefen och hur mycket byggnaden syns i läget Byn. Måtten är uppskattade från bilderna. **Fotavtrycket i spelet ska följa kartdatan (OSM)**, inte mina mått.
+Måtten är uppskattade från bilderna. Fotavtrycket i spelet ska följa kartdatan (OSM).
 
-| Byggnad | Referensbilder | Ritat | Streckat eller okänt |
+| Byggnad | Bilder | Ritat | Streckat, okänt eller eget |
 |---|---|---|---|
-| **Måltidens hus** | 07-26 15.57.24 (5 Kvarnvägen), 15.56.43 (2 Sörälgsvägen), 15.57.12 (Kvarnvägen), 15.56.25 (Lokavägen, på avstånd) | Den vita långa flygeln i två våningar med fönsterband och en ockragul påbyggnad. Paviljongen är mörk och glasad i tre våningar. Det lutande skivtaket vilar på höga vita pelare. Gräsplan med två resta stenar | Den långa flygelns tak. Baksidan och norra sidan. Skivtakets form ovanifrån (ritad som rektangel) |
-| **Gästgivaregården** | 07-26 16.00.26 (1 Prästgatan, mot torget), 16.00.16 (3 Prästgatan) | Huset vid torget: rött, två våningar och vind, vita knutar och fönster. Den långa längan: röd, två våningar, vita luckor på bottenvåningen. Det lilla huset mittemot: 1½ plan med vit gavel. Skyltarna är utelämnade | Taken (de syns bara vid takfoten), gårdssidan, längans gavlar |
-| **Kyrkan** | 07-26 15.53.31 (slutet av Skolgatan, på långt håll) | Röd vägg, vita rundbågade fönster (ritade raka), vit dörr, högt rött torn | Taket och tornets topp. Tornets plats och höjd är uppskattade. Långsidorna och koret |
-| **Campus, den låga paviljongen** | 07-26 15.56.59 (2 Sörälgsvägen, Kvarnvägen) | Ett plan i vinkel, mörka valmade tak med små lanterniner, ljus fasad med mörka stolpar och röda fönsterpartier | Baksidan. Byggnadens namn (se öppen fråga 3) |
-| **Husen vid torget** | 07-26 16.10.00 (5 Skolgatan), 16.10.10 (4 Skolgatan), 16.00.38 (4 Torget) | Skolgatan 5: långt rött hus i ett plan med sadeltak, två skorstenar och vita knutar. Skolgatan 4: lanthandel i två plan med låg butiksdel och grön butiksfront, utan skylt. Torget 4: vitt hörnhus i två plan | Hörnhusets tak och baksidor |
-| **Industribyggnaden vid Lokavägen** (Swedecote) | Bara kartan: 07-26 15.26.52 och Codes inventering (117,6 × 76,1 m) | Fotavtrycket | **Allt annat.** Höjden 8 m är en platshållare. Fasad och tak är okända |
+| **Måltidens hus / Sevillapaviljongen** | maltidens-hus-i-norden 1, 2, 3; gatubilder 07-26 15.57.24, 15.56.43, 15.57.12 | **Det runda tornet:** mörkt, med glas nederst, höga fönster med silverpaneler och kvadratiska fönster överst, räcke, ljus trumma och gyllene kon. **Glastaket:** flackt sadeltak med färgade rutor (rött, blått, grönt, gult, orange, vitt, svart) och gul kant. **Pelarna:** grupper om fyra i rött och orange trä, sex grupper. **Övrigt:** ljusa flyglar på var sin sida om tornet med gul takfot, och den vita flygeln med gul påbyggnad. Fasadvyn ses lite underifrån så att takets färger syns | Den vita flygelns tak. **Glastakets mönster är eget** (slumpade rutor i fotonas färger), inte en kopia av konstverket. Pelarna är raka, inte utspärrade som i verkligheten. De triangulära stålfästena är utelämnade |
+| **Gästgivaregården** | gästgiveriet.jpeg, gästgiveriet 4.jpeg, gästgiveriet3.jpeg (gården), gästgibveriet på prästgatan.jpeg (vinter) | **Huvudbyggnaden:** gavelhuset mot Prästgatan med runt fönster i gaveln, och den långa delen i två våningar med vita lister. **Gårdslängan:** mörkgrått brutet tak, tre takkupor (två med runda fönster och en med rundbåge), tre skorstenar. **Innergården:** grus och uteservering med vita parasoller | Huvudbyggnadens gårdssida. Tegelskorstenarnas exakta platser |
+| **Kyrkan** | kyrkan.jpg, kyrkan.jpeg, kyrkan2.jpeg; gatubild 07-26 15.53.31 | **Kroppen:** röd träkyrka med långhus och korsarm, valmade tak, takkupor med vit gavel och vita rundbågade fönster. **Tornet:** rött i väster med spetsig huv, runda urtavlor och förgylld kula med spira. **Runt om:** stenmur kring kyrkogården | Koret i öster. Takets färg, se öppen fråga 1 |
+| **Campus-paviljongen** | gatubild 07-26 15.56.59 | Oförändrad från version 1. Bara namnet är ändrat | Baksidan |
+| **Husen vid torget** | torget.jpeg, torget2.jpeg, torget 3.jpg (museum och vykort), guldkringlan2.jpg, guldkringlan vid torget.jpg; gatubilder 07-26 16.10.00, 16.10.10, 16.00.38 | **Torget:** grustorg med allé i två rader stora lövträd. **Det vita huset:** två plan, grått sadeltak, skorsten. **Kaféhuset (Guldkringlan):** rött, tre plan med vita lister, ingång mitt på med betongramp och räcke, ingen skylt. **Övriga hus:** lanthandeln utan skylt och det långa röda huset | Kaféhusets tak (streckat). Husens ordning runt torget följer kartdatan, inte bilden. Baksidorna. Det mörka trähuset med valmat tak på de gamla vykorten är inte ritat: det är oklart om det står kvar |
+| **Industribyggnaden vid Lokavägen** (Swedecote) | Bara kartan | Fotavtrycket, 117,6 × 76,1 m | Allt annat. Höjden 8 m är en platshållare |
 
 ## Foto saknas (flaggat, inte ritat)
-- **Kyrkan på nära håll:** behövs från alla sidor, med tak och torn.
-- **Industribyggnaden vid Lokavägen (Swedecote):** behöver foto från Lokavägen och från sjön.
-- **Grythyttans reningsverk.**
-- **Pizzans hus:** bara kartan.
-- **Herrgården:** på 8 Skolgatan (16.01.34) syns en vit herrgårdsliknande villa, men ingen bild bekräftar att det är Herrgården.
-- **Grythytte Qvarn:** inventeringen hänvisar till 07-24 17.06.51, men den är en skärmbild från vårt eget spel (TRIAGE kategori B).
-- **Gamla järnvägsstationen:** bara spåret och röda hus på avstånd (16.02.33, 16.11.23).
-- **Länsmansgården.**
-- **Badvägens hus** har bilder (16.12.06 och 16.29.01–16.31.11) men kommer efter de sex prioriterade.
+- Industribyggnaden vid Lokavägen (Swedecote)
+- Reningsverket
+- Pizzerian (Pizzans hus)
+- Herrgården
+- Kvarnen
+- Gamla järnvägsstationen
+- Länsmansgården
+- **Kärnhuset:** `district-2/karnhuset/` har text men inga foton. Fasad, färg och tak saknas. Jag följer anteckningarna och gissar inte, så Kärnhuset är inte ritat.
 
-## Avvikelser i inventeringen (för Code)
-1. **Kyrkan:** inventeringen hänvisar till 07-26 15.56.\*. Enligt TRIAGE och bilderna visar de Lokavägen, campus och Måltidens hus. Den enda bilden av kyrkan är 15.53.31, på långt håll.
-2. **Gästgivaregården:** inventeringen hänvisar till 07-23 13.00.06. Den är en skärmbild från ett annat verktyg (TRIAGE kategori C). Rätt bilder är 16.00.26 och 16.00.16 (och 15.59.26, 15.59.53).
-3. **Kärnhuset:** ingen bild identifierar Kärnhuset.
-4. **Måltidens hus:** inventeringen hänvisar till D13. Gatubilderna (15.57.24 m.fl.) visar den riktiga byggnaden.
-
-## Öppna frågor
-1. **Gästgivaregårdens huvudbyggnad:** vilket hus är det? Jag har ritat huset vid torget (1 Prästgatan) och längan på 3 Prästgatan. Det långa vita huset med takkupor på 8 Prästgatan (16.00.08) är inte ritat, eftersom bilderna inte säger om det hör till gården.
-2. **Verkliga namn i spelet:** Swedecote, Pizzans hus, Tempo och Ingo är verkliga företag. I texterna heter de *industribyggnaden vid Lokavägen*, *pizzerian* och *lanthandeln*, och skyltarna är utelämnade. Ska Ingo-macken med? Den har inte ritats.
-3. **Campus:** är den låga paviljongen vid Kvarnvägen Kärnhuset, eller en annan byggnad i OSM?
-4. **Kyrkan:** tills nya foton finns visas den i spelet som i bild 04, med streckat tak och torn. Eller ska den stå kvar som den är i dag?
-5. **Kvällsljus:** alla fönster lyser i bilderna. Ska bara de byggnader som är öppna på kvällen ha tända fönster, och övriga släckta?
+## Öppna frågor i version 2 (besvarade ovan)
+1. **Kyrkans tak:** du skrev grönt. På alla tre fotona ser taket mörkt grått ut, med en svag dragning åt grönt i solen. Jag har valt mörkt grågrönt `#4f5d53`. Ska det vara tydligt grönt?
+2. **Glastakets mönster:** jag har gjort ett eget mönster i fotonas färger, eftersom glastaket är ett konstverk. Är det rätt nivå, eller ska mönstret vara ännu enklare?
+3. **Kaféhuset vid torget:** taket syns inte på fotona och är streckat. Har du ett foto av taket?
+4. **Gästgivaregården:** har gårdslängan fler takkupor än de tre som syns på gården-fotot?
+5. **Kvällsljus:** ska bara byggnader som är öppna på kvällen ha tända fönster?

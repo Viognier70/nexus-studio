@@ -38,6 +38,18 @@ interface Win { x: number; y: number; z: number; ry: number; w: number; h: numbe
 const HOME_KINDS = new Set(['house', 'residential', 'apartments', 'detached', 'terrace']);
 // Byggnader av sorten 'yes' räknas som bostadshus på 40–320 m² (Designs byKvallPlats.js).
 const YES_HOME_M2: [number, number] = [40, 320];
+// ORDER 404 Del 3 (Anders 2026-12-21, D19b v3 LEVERANSNOT kvällsljuset):
+// stängda verksamheter är mörka på kvällen, oavsett kind-matchning. Listan
+// följer tabellen i LEVERANSNOT v3: campus-paviljongen, kaféhuset och
+// lanthandeln har stängt; kyrkan och industrin är redan mörka automatiskt
+// (ingen kind-matchning). Måltidens hus (w193810975) står kvar som skol-
+// lysande — restaurangen har öppet på kvällen.
+const D19B_DARK_IDS = new Set<string>([
+  'w193810921', // Campus-paviljongen (university) — stängt på kvällen
+  'w1250001245', // Lanthandeln (Skolgatan 4, yes-kind Tempo) — stängt
+  'w869907962', // Torgets långhus (kaféhuset Guldkringlan ligger här) — stängt
+  'w869907963'  // Guldkringlan-husets del — stängt
+]);
 const RAMP_PER_S = 2.2;
 const LIT_GAIN = { home: 2.2, venue: 2.8 };
 
@@ -66,6 +78,7 @@ export function buildWindows(): Win[] {
     const baseId = b.id.split('#')[0];
     const venue = venueOf.get(baseId);
     if (venue === PLAYER_VENUE) continue; // vårt rum har sitt skal och sina fönster
+    if (D19B_DARK_IDS.has(baseId)) continue; // stängd verksamhet — mörk på kvällen
     const kind = b.kind ?? '';
     const poly = b.poly as Vec2[];
     const home = HOME_KINDS.has(kind) || (kind === 'yes' && area(poly) >= YES_HOME_M2[0] && area(poly) <= YES_HOME_M2[1]);
