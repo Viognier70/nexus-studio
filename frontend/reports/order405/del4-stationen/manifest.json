@@ -1,0 +1,26 @@
+{
+  "orbit-n": {
+    "clock": "18:47",
+    "clockMinutes": 1127
+  },
+  "orbit-e": {
+    "clock": "18:47",
+    "clockMinutes": 1127
+  },
+  "orbit-s": {
+    "clock": "18:47",
+    "clockMinutes": 1127
+  },
+  "orbit-w": {
+    "clock": "18:47",
+    "clockMinutes": 1127
+  },
+  "orbit-n-kvall": {
+    "clock": "20:45",
+    "clockMinutes": 1245
+  },
+  "orbit-s-kvall": {
+    "clock": "20:45",
+    "clockMinutes": 1245
+  }
+}
