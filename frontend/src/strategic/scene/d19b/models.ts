@@ -375,3 +375,142 @@ export const TORGET_LONGHOUSE: Model = {
       axis: 'x', col: '#7d7a76', wall: TORGET_LONGHOUSE_RED, unknown: true }
   ]
 };
+
+// ---------- Herrgården (ORDER 405 Del 2, D19b v5) ----------
+// Vit, två våningar, 8 fönsteraxlar, mittparti med fronton + urtavla,
+// balkong med vitt räcke, grön dörr + trappa, valmat tak, 2 skorstenar,
+// häck framför. Gavlar + baksida får neutral form (unknown).
+const HERR_AXLAR = [1.6, 5.0, 8.4, 11.8, 20.8, 24.2, 27.6, 31.0];
+
+export const HERRGARDEN: Model = {
+  parts: [
+    // Huvudkropp: vit, 2 våningar, 8 fönsteraxlar (S), 3 wins (W)
+    { t: 'box', x: 0, y: 0, w: 34, d: 13, h: 7.8, col: '#f1eee6', corner: '#ffffff', frame: '#4d6157',
+      win: { S: [...HERR_AXLAR.map((u): WinSpec => [u, 1.1, 1.4, 2.1]),
+                 ...HERR_AXLAR.map((u): WinSpec => [u, 4.6, 1.4, 2.1])],
+             W: row(3, 2.4, 3.6, 1.1, 1.4, 2.1) } },
+    // Mittpartiet: fronton, urtavla, balkong, grön dörr
+    { t: 'box', x: 13.6, y: -0.6, w: 6.8, d: 0.6, h: 7.8, col: '#f4f1ea', frame: '#4d6157',
+      win: { S: [[2.7, 0, 1.4, 2.6, 'door'], [2.6, 4.6, 1.6, 2.1]] } },
+    { t: 'gable', x: 13.6, y: -0.6, z: 7.8, w: 6.8, d: 3, h: 1.8, axis: 'y',
+      col: '#6d655d', wall: '#f4f1ea', o: 0.25 },
+    // Urtavla (rund som egen box)
+    { t: 'box', x: 16.4, y: -0.64, z: 8.15, w: 1.2, d: 0.04, h: 1.2, col: '#f4f1ea', noTop: true,
+      win: { S: [[0, 0, 1.2, 1.2, 'round']] }, frame: '#2b2622' },
+    // Balkong (platta + vitt räcke + trappa)
+    { t: 'box', x: 15.1, y: -1.9, z: 3.2, w: 3.8, d: 1.3, h: 0.25, col: '#e9e5dc' },
+    { t: 'box', x: 15.1, y: -1.95, z: 3.45, w: 3.8, d: 0.08, h: 0.9, col: '#ffffff', noTop: true },
+    { t: 'box', x: 15.3, y: -1.9, w: 3.4, d: 1.3, h: 0.6, col: '#bdb6aa' },
+    // Valmat tak
+    { t: 'hip', x: 0, y: 0, z: 7.8, w: 34, d: 13, h: 4.2, col: '#6d655d', o: 0.6 },
+    // Två skorstenar
+    { t: 'box', x: 9, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' },
+    { t: 'box', x: 24, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' },
+    // Häcken framför (med öppning mot mittpartiet)
+    { t: 'box', x: -2, y: -10, w: 16.5, d: 1.2, h: 1.4, col: '#6f8a4e' },
+    { t: 'box', x: 19.5, y: -10, w: 16.5, d: 1.2, h: 1.4, col: '#6f8a4e' },
+    // Träd runt
+    { t: 'tree', x: -8, y: -6, r: 4.6, h: 13 },
+    { t: 'tree', x: -9, y: 14, r: 4.2, h: 12 },
+    { t: 'tree', x: 42, y: 4, r: 4.4, h: 13 }
+  ]
+};
+
+// ---------- Kvarnen (ORDER 405 Del 3, D19b v5) ----------
+// Södra stranden av älven. Ljus putsad bottenvåning, röd stående panel
+// ovanpå, sadeltak, dammlucka med stålram, uteservering. Mörk på kvällen.
+export const KVARNEN: Model = {
+  parts: [
+    // Bottenvåning (puts)
+    { t: 'box', x: 0, y: 0, w: 14, d: 10, h: 3.2, col: '#e9e1d2', corner: '#f4efe6',
+      win: { S: [[1.2, 0.8, 1.2, 1.6], [4.2, 0.8, 1.2, 1.6], [6.5, 0, 2.4, 2.4, 'door'],
+                 [9.2, 0.8, 1.2, 1.6], [11.6, 0.8, 1.2, 1.6]] } },
+    // Övre våning (röd panel)
+    { t: 'box', x: 0, y: 0, z: 3.2, w: 14, d: 10, h: 3.4, col: '#8a3a2c', corner: '#f4efe6',
+      win: { S: [[1.2, 0.5, 1.2, 1.6], [4.2, 0.5, 1.2, 1.6], [7.0, 0.5, 1.2, 1.6],
+                 [9.6, 0.5, 1.2, 1.6], [12.0, 0.5, 1.2, 1.6]] }, frame: '#f4efe6' },
+    // Sadeltak
+    { t: 'gable', x: 0, y: 0, z: 6.6, w: 14, d: 10, h: 3.2, axis: 'x',
+      col: '#4a3a2c', wall: '#8a3a2c', frame: '#f4efe6', gableWin: true, o: 0.5 },
+    // Dammlucka (stålram + luckan) norr om kvarnen vid älven
+    { t: 'box', x: 3, y: 10, w: 8, d: 1.2, h: 2.4, col: '#8d8a85' },
+    { t: 'box', x: 3.6, y: 10.4, w: 6.8, d: 0.4, h: 1.6, col: '#3a3836' },
+    // Uteservering på gräset (söder om kvarnen)
+    { t: 'parasol', x: 3, y: -4, r: 1.2, table: 1 },
+    { t: 'parasol', x: 10, y: -4, r: 1.2, table: 1 },
+    { t: 'tree', x: -4, y: 2, r: 3.6, h: 10 },
+    { t: 'tree', x: 20, y: 4, r: 3.4, h: 10 }
+  ]
+};
+
+// ---------- Kaféhuset mittemot kvarnen (ORDER 405 Del 3, D19b v5) ----------
+// Vitputsat, två plan, mörkt tak med röda vindskivor. Identitet
+// obekräftad (Anders öppen fråga 1). Mörk på kvällen.
+export const KAFEHUSET: Model = {
+  parts: [
+    // Huvudkropp: 2 plan, vit puts
+    { t: 'box', x: 0, y: 0, w: 14, d: 9, h: 6.4, col: '#f1ece2', corner: '#8a3a2c',
+      win: { S: [[1.4, 0.8, 1.3, 1.6], [4.6, 0.8, 1.3, 1.6], [7.8, 0.8, 1.3, 1.6], [11.0, 0.8, 1.3, 1.6],
+                 [1.4, 3.6, 1.3, 1.6], [4.6, 3.6, 1.3, 1.6], [7.8, 3.6, 1.3, 1.6], [11.0, 3.6, 1.3, 1.6],
+                 [6.5, 0, 1.8, 2.4, 'door']] } },
+    // Sadeltak (mörkt tak, röda vindskivor)
+    { t: 'gable', x: 0, y: 0, z: 6.4, w: 14, d: 9, h: 2.8, axis: 'x',
+      col: '#3a3832', wall: '#f1ece2', frame: '#8a3a2c', o: 0.4 },
+    // Skorsten
+    { t: 'box', x: 10, y: 4.5, z: 8.6, w: 0.9, d: 0.9, h: 1.6, col: '#7a6a5c' },
+    // Gångbron med gröna räcken (söder om kaféhuset, över älven)
+    { t: 'box', x: 0, y: -4, w: 4, d: 10, h: 0.3, col: '#8a7a62' },
+    { t: 'box', x: 0.2, y: -4, w: 0.2, d: 10, h: 1.0, col: '#4d6157', noTop: true },
+    { t: 'box', x: 3.6, y: -4, w: 0.2, d: 10, h: 1.0, col: '#4d6157', noTop: true },
+    // Lilla röda boden vid bron
+    { t: 'box', x: 6, y: -14, w: 3, d: 3, h: 2.4, col: '#8a3a2c', corner: '#f4efe6' },
+    { t: 'gable', x: 6, y: -14, z: 2.4, w: 3, d: 3, h: 1.2, axis: 'x',
+      col: '#3a3832', wall: '#8a3a2c' },
+    { t: 'tree', x: -4, y: 4, r: 3.2, h: 9 }
+  ]
+};
+
+// ---------- Gamla stationen (ORDER 405 Del 4, D19b v5) ----------
+// Röd, 2 våningar med mittgavel mot spåren, fris med kryss, urtavla,
+// flyglar i 1,5 plan, plattform + 2 spår. Mörk på kvällen (ingen
+// verksamhet känd). Färg röd är antagen (bygg.js: `// FLAGGAD`).
+const ST = '#94392c';
+
+export const STATIONEN: Model = {
+  parts: [
+    // Plattform framför (längs spåren)
+    { t: 'box', x: -12, y: -7, w: 68, d: 4, h: 0.5, col: '#b9b2a6' },
+    // Huvudbyggnad: 2 plan + mittgavel
+    { t: 'box', x: 10, y: 0, w: 20, d: 11, h: 7.2, col: ST, corner: '#f1ece2', frame: '#f1ece2',
+      win: { S: [[1.4, 0, 1.6, 2.7, 'door'], [5.2, 0.9, 1.3, 2.1], [8.3, 0, 1.6, 2.7, 'door'],
+                 [11.3, 0, 1.6, 2.7, 'door'], [14.4, 0.9, 1.3, 2.1], [17.4, 0.9, 1.3, 2.1],
+                 ...row(6, 1.4, 3.1, 4.6, 1.2, 1.8)] } },
+    // Mittgavel-utsprång + urtavla
+    { t: 'box', x: 14.6, y: -0.5, w: 7, d: 0.5, h: 7.2, col: ST, noTop: true,
+      win: { S: [[2.9, 3.0, 1.2, 1.2, 'round']] } },
+    // Mittgavel-triangeln (mot spåren)
+    { t: 'gable', x: 14.6, y: -0.5, z: 7.2, w: 7, d: 6, h: 3.4, axis: 'y',
+      col: '#55504b', wall: ST, gableWin: true, frame: '#f1ece2', o: 0.6 },
+    // Huvudtak (gavel längs x)
+    { t: 'gable', x: 10, y: 0, z: 7.2, w: 20, d: 11, h: 3.8, axis: 'x',
+      col: '#55504b', wall: ST, o: 0.6 },
+    // Skorsten
+    { t: 'box', x: 22, y: 5, z: 10, w: 1.0, d: 1.0, h: 2.2, col: '#7a4a36' },
+    // Västra flygeln (1,5 plan, valmat)
+    { t: 'box', x: 0, y: 1, w: 10, d: 9, h: 4.4, col: ST, corner: '#f1ece2', frame: '#f1ece2',
+      win: { S: [[1.2, 0.9, 1.3, 2.0], [4.2, 0.9, 1.3, 2.0], [7.2, 0, 1.6, 2.6, 'door']] } },
+    { t: 'hip', x: 0, y: 1, z: 4.4, w: 10, d: 9, h: 3.0, col: '#55504b', o: 0.6 },
+    // Östra flygeln (1,5 plan, gavel)
+    { t: 'box', x: 30, y: 1, w: 12, d: 9, h: 4.4, col: ST, corner: '#f1ece2', frame: '#f1ece2',
+      win: { S: [[1.2, 0, 1.6, 2.6, 'door'], [4.6, 0.9, 1.3, 2.0], [8.0, 0.9, 1.3, 2.0]] } },
+    { t: 'gable', x: 30, y: 1, z: 4.4, w: 12, d: 9, h: 3.0, axis: 'y',
+      col: '#55504b', wall: ST, gableWin: true, frame: '#f1ece2', o: 0.5 },
+    // Spåren (två mörka streck framför plattformen)
+    { t: 'box', x: -12, y: -14.5, w: 68, d: 0.5, h: 0.2, col: '#4a4038' },
+    { t: 'box', x: -12, y: -11.5, w: 68, d: 0.5, h: 0.2, col: '#4a4038' },
+    { t: 'tree', x: -8, y: 12, r: 4.6, h: 13 },
+    { t: 'tree', x: 50, y: 12, r: 4, h: 12 },
+    { t: 'lamp', x: 6, y: -6 },
+    { t: 'lamp', x: 36, y: -6 }
+  ]
+};

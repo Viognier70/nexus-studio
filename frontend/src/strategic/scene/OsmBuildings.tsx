@@ -228,7 +228,12 @@ export const D19B_HANDCRAFTED_IDS = new Set<string>([
   'w193810975', // Måltidens hus / Sevillapaviljongen
   'w869907964', // Gästgivaregården
   'w869907961', // Grythyttans Kyrka
-  'w869907962'  // Torgets långhus (kaféhuset Guldkringlan + Cornelis + Antikvariat)
+  'w869907962', // Torgets långhus (kaféhuset Guldkringlan + Cornelis + Antikvariat)
+  // ORDER 405 (D19b v5) — andra omgången
+  'w611766160', // Herrgården Grythyttan
+  'vw-qvarn',   // Grythytte Qvarn
+  'w611766156', // Kaféhuset mittemot kvarnen (identitet obekräftad — Anders öppen fråga 1)
+  'w870510841'  // Grythyttans Gamla Järnvägsstation
 ]);
 
 function heightFor(b: RawBuilding, kind: string): number {

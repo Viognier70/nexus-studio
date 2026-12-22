@@ -11,7 +11,7 @@ import type { Vec2Tuple } from '../../content/world';
 import { useSimState } from '../../simulation/SimulationProvider';
 import { eveningProgress } from '../../../sim/clock';
 import { translateModel, modelXYBounds } from './translate';
-import { MALTID, KYRKAN, GAST, TORGET_LONGHOUSE, type Model } from './models';
+import { MALTID, KYRKAN, GAST, TORGET_LONGHOUSE, HERRGARDEN, KVARNEN, KAFEHUSET, STATIONEN, type Model } from './models';
 
 interface Placement {
   id: string;
@@ -26,7 +26,11 @@ const PLACEMENTS: Placement[] = [
   { id: 'w193810975', model: MALTID,          litAtEvening: true  }, // Måltidens hus — öppet på kvällen
   { id: 'w869907961', model: KYRKAN,          litAtEvening: false }, // Kyrkan — mörk
   { id: 'w869907964', model: GAST,            litAtEvening: true  }, // Gästgivaregården — restaurang + hotell
-  { id: 'w869907962', model: TORGET_LONGHOUSE, litAtEvening: false } // Torgets långhus (kafé stängt)
+  { id: 'w869907962', model: TORGET_LONGHOUSE, litAtEvening: false }, // Torgets långhus (kafé stängt)
+  { id: 'w611766160', model: HERRGARDEN,      litAtEvening: true  }, // Herrgården Grythyttan — rum + möteslokaler
+  { id: 'vw-qvarn',   model: KVARNEN,         litAtEvening: false }, // Grythytte Qvarn — stängt
+  { id: 'w611766156', model: KAFEHUSET,       litAtEvening: false }, // Kaféhuset mittemot kvarnen (identitet obekräftad) — stängt
+  { id: 'w870510841', model: STATIONEN,       litAtEvening: false }  // Gamla stationen — mörk
 ];
 
 function polygonCentre(poly: readonly (readonly [number, number])[]): [number, number] {
