@@ -23,13 +23,16 @@ const HIDE_UI = () => {
   walk(document.body);
 };
 
-// Herrgården centroid ≈ (688, 108). yaw=π/2 visar fasaden med fronton +
-// balkong + urtavla (fasaden pekar västerut efter nearest-road-rotation).
+// Herrgården centroid ≈ (688, 108). yaw=π/2 visar fasaden.
+// ORDER 406 Del 2: högre pitch (0.42) så kameran ser över granen i
+// mittfoten + offset fokus bakom trädet så granens topp hamnar under
+// fasaden snarare än mitt framför.
 const POSES = [
-  { key: 'fasad-dag',   light: 'dag',   fx: 688, fz: 108, dist: 85, yaw: Math.PI / 2, pitch: 0.22 },
-  { key: 'fasad-kvall', light: 'kvall', fx: 688, fz: 108, dist: 85, yaw: Math.PI / 2, pitch: 0.22 },
-  { key: 'snett-dag',   light: 'dag',   fx: 688, fz: 108, dist: 90, yaw: Math.PI / 2 - 0.5, pitch: 0.28 },
-  { key: 'snett-kvall', light: 'kvall', fx: 688, fz: 108, dist: 90, yaw: Math.PI / 2 - 0.5, pitch: 0.28 }
+  // Fasad: focus offset norrut + högre pitch så granens topp hamnar utanför frame
+  { key: 'fasad-dag',   light: 'dag',   fx: 688, fz: 120, dist: 90, yaw: Math.PI / 2, pitch: 0.50 },
+  { key: 'fasad-kvall', light: 'kvall', fx: 688, fz: 120, dist: 90, yaw: Math.PI / 2, pitch: 0.50 },
+  { key: 'snett-dag',   light: 'dag',   fx: 688, fz: 115, dist: 95, yaw: Math.PI / 2 - 0.75, pitch: 0.42 },
+  { key: 'snett-kvall', light: 'kvall', fx: 688, fz: 115, dist: 95, yaw: Math.PI / 2 - 0.75, pitch: 0.42 }
 ];
 
 const { chromium } = await import('playwright');

@@ -148,9 +148,12 @@ function makeBox(p: BoxPart): THREE.Group {
       // får en 2.6× större pane (var 1.3×). Större area kompenserar för att
       // vi sänker emissive-multiplikatorn (nu 2.3, var 6), så färgen inte
       // bränns ut till vitt. Större gula fält syns från byns vinkel.
-      // Lit-fönster skalas upp 1.4× för synlighet på håll utan att
-      // grannfönster överlappar (Måltids rad: w=2.4m @ step=3.9m → 1.4×=3.4 < 3.9).
-      const paneGeo = lit ? new THREE.PlaneGeometry(b * 1.4, h * 1.4) : pg;
+      // Lit-fönster skalas upp 1.8× för synlighet på håll utan att
+      // grannfönster överlappar (Herrgårdens S-rad: w=1.4 @ step=3.4 →
+      // 1.8×=2.52 < 3.4 OK; Måltid plåtvägg: w=1.4 @ step=4.0 → OK).
+      // ORDER 406 Del 2 (Anders 2026-12-22): höjt från 1.4 till 1.8 för
+      // bättre glöd mot vita Herrgårdens fasad.
+      const paneGeo = lit ? new THREE.PlaneGeometry(b * 1.8, h * 1.8) : pg;
       pane = new THREE.Mesh(paneGeo, mat);
       if (lit) pane.userData.d19bLitWindow = true;
       const yCentre = z + v + h / 2;

@@ -1306,15 +1306,18 @@ export function drawnOsmBuildings(): RawBuilding[] {
 }
 
 // ORDER 404 Del 3 (Anders 2026-12-21, kvällsljus-iterering) — husen som
-// VillageWindows ska tända fönster på vid kvällen. Innehåller både OSM-
-// ritade hus (drawnOsmBuildings) OCH D19b-ritade hus, så Måltid, Gast och
-// Kyrka också får kvällsljus. Kyrkan + torgets stängda verksamheter filtreras
-// bort i VillageWindows via D19B_DARK_IDS + kind-reglerna.
+// VillageWindows ska tända fönster på vid kvällen. Enbart OSM-ritade hus.
+// ORDER 406 Del 2 (Anders 2026-12-22): D19b-ritade hus (D19B_HANDCRAFTED_IDS)
+// äger sina egna fönster via D19b-pane-geometri och D19B_LIT_WINDOW_MAT —
+// VillageWindows OSM-polygon-fönster hamnade fel på de hus vars OSM-polygon
+// är orienterad annorlunda än D19b-modellen (Herrgården fick "dormer"-ljus
+// på taket). Skippa D19b-hus här.
 export function lightingOsmBuildings(): RawBuilding[] {
   return WORLD.buildings
     .filter((b) => !LANDMARK_BUILDING_IDS.has(b.id))
     .filter((b) => !SKIP_PROCEDURAL_IDS.has(b.id))
-    .filter((b) => !BUILDINGS_ON_ROADS.has(b.id));
+    .filter((b) => !BUILDINGS_ON_ROADS.has(b.id))
+    .filter((b) => !D19B_HANDCRAFTED_IDS.has(b.id));
 }
 
 type OsmWindow = FacadeWindow & { id: string };
