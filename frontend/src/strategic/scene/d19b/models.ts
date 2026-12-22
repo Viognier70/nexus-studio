@@ -491,11 +491,15 @@ export const STATIONEN: Model = {
   parts: [
     // Plattform framför (längs spåren)
     { t: 'box', x: -12, y: -7, w: 68, d: 4, h: 0.5, col: '#b9b2a6' },
-    // Huvudbyggnad: 2 plan + mittgavel
+    // Huvudbyggnad: 2 plan + mittgavel. Kryssfrisen mellan våningarna
+    // representeras som 12 smala mörka rutor på z=3.4-4.2 (v5 bygg.js
+    // `xtrim`-kind). Översättaren renderar dem som vanliga rutor i dark
+    // material (huset är `litAtEvening:false` så alla rutor förblir mörka).
     { t: 'box', x: 10, y: 0, w: 20, d: 11, h: 7.2, col: ST, corner: '#f1ece2', frame: '#f1ece2',
       win: { S: [[1.4, 0, 1.6, 2.7, 'door'], [5.2, 0.9, 1.3, 2.1], [8.3, 0, 1.6, 2.7, 'door'],
                  [11.3, 0, 1.6, 2.7, 'door'], [14.4, 0.9, 1.3, 2.1], [17.4, 0.9, 1.3, 2.1],
-                 ...row(6, 1.4, 3.1, 4.6, 1.2, 1.8)] } },
+                 ...row(6, 1.4, 3.1, 4.6, 1.2, 1.8),
+                 ...row(12, 0.4, 1.6, 3.4, 1.4, 0.8)] } },
     // Mittgavel-utsprång + urtavla
     { t: 'box', x: 14.6, y: -0.5, w: 7, d: 0.5, h: 7.2, col: ST, noTop: true,
       win: { S: [[2.9, 3.0, 1.2, 1.2, 'round']] } },

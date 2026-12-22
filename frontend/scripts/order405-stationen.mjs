@@ -23,14 +23,16 @@ const HIDE_UI = () => {
   walk(document.body);
 };
 
-// Stationen centroid ≈ (-463, -178). Orbit för att hitta fasaden.
+// Stationen centroid ≈ (-463, -178). Kontrollbild 08 visar 3 vinklar:
+// "snett ovanfrån" (3/4 från spåren), "fasaden mot gatan" (rakt framifrån),
+// "kvällsljus" (snett från spåren, mörka fönster).
 const POSES = [
-  { key: 'orbit-n',        light: 'dag',   fx: -463, fz: -178, dist: 85, yaw: 0,          pitch: 0.22 },
-  { key: 'orbit-e',        light: 'dag',   fx: -463, fz: -178, dist: 85, yaw: Math.PI/2,  pitch: 0.22 },
-  { key: 'orbit-s',        light: 'dag',   fx: -463, fz: -178, dist: 85, yaw: Math.PI,    pitch: 0.22 },
-  { key: 'orbit-w',        light: 'dag',   fx: -463, fz: -178, dist: 85, yaw: -Math.PI/2, pitch: 0.22 },
-  { key: 'orbit-n-kvall',  light: 'kvall', fx: -463, fz: -178, dist: 85, yaw: 0,          pitch: 0.22 },
-  { key: 'orbit-s-kvall',  light: 'kvall', fx: -463, fz: -178, dist: 85, yaw: Math.PI,    pitch: 0.22 }
+  // Snett ovanfrån från spåren (orbit-e visade sig vara rätt sida)
+  { key: 'snett-dag',     light: 'dag',   fx: -463, fz: -178, dist: 95, yaw: Math.PI / 2, pitch: 0.42 },
+  { key: 'snett-kvall',   light: 'kvall', fx: -463, fz: -178, dist: 95, yaw: Math.PI / 2, pitch: 0.42 },
+  // Fasaden rakt framifrån (lägre pitch, kvällsvinkel hjälper se form)
+  { key: 'fasad-dag',     light: 'dag',   fx: -463, fz: -178, dist: 60, yaw: Math.PI / 2, pitch: 0.18 },
+  { key: 'fasad-kvall',   light: 'kvall', fx: -463, fz: -178, dist: 60, yaw: Math.PI / 2, pitch: 0.18 }
 ];
 
 const { chromium } = await import('playwright');
