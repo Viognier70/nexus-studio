@@ -1,0 +1,83 @@
+{
+  "dator-byn": {
+    "width": 1280,
+    "height": 720,
+    "dist": 900,
+    "pitch": 1,
+    "samples": [
+      15,
+      15,
+      15,
+      15,
+      14,
+      15
+    ],
+    "avg": 14.8,
+    "min": 14,
+    "info": {
+      "d19b": {
+        "buildings": 8,
+        "litMaterials": 175,
+        "sampleColor": "0.02,0.04,0.08"
+      },
+      "renderer": {
+        "calls": 2399,
+        "triangles": 1926279
+      }
+    }
+  },
+  "mobil-byn": {
+    "width": 390,
+    "height": 844,
+    "dist": 900,
+    "pitch": 1,
+    "samples": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "avg": 15,
+    "min": 15,
+    "info": {
+      "d19b": {
+        "buildings": 8,
+        "litMaterials": 175,
+        "sampleColor": "0.39,0.29,0.16"
+      },
+      "renderer": {
+        "calls": 1220,
+        "triangles": 1895326
+      }
+    }
+  },
+  "dator-gatan": {
+    "width": 1280,
+    "height": 720,
+    "dist": 95,
+    "pitch": 0.4,
+    "samples": [
+      17,
+      16,
+      17,
+      16,
+      16,
+      17
+    ],
+    "avg": 16.5,
+    "min": 16,
+    "info": {
+      "d19b": {
+        "buildings": 8,
+        "litMaterials": 175,
+        "sampleColor": "0.42,0.31,0.17"
+      },
+      "renderer": {
+        "calls": 887,
+        "triangles": 1894203
+      }
+    }
+  }
+}

@@ -49,13 +49,17 @@ function doorMat(): THREE.MeshStandardMaterial {
 function silverMat(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color: '#c9ccd1', roughness: 0.3, metalness: 0.6 });
 }
+// ORDER 406 Del 1 (Anders 2026-12-22): två delade material för D19b-fönster
+// — ett "lit"-singleton som D19bBuildings uppdaterar en gång per speltimme
+// (inte 175 gånger per bildruta), och ett "dark"-singleton för hus som
+// aldrig lyser (kyrkan, kvarnen, kaféhuset, stationen, torgets kafé).
+export const D19B_LIT_WINDOW_MAT = new THREE.MeshBasicMaterial({ color: '#2a3a4f' });
+export const D19B_DARK_WINDOW_MAT = new THREE.MeshBasicMaterial({ color: '#2a3a4f' });
+// Module-level tillstånd: `_currentLitMode` avgör vilket material
+// winGlassMat() returnerar. Sätts av translateModel() innan rekursion.
+let _currentLitMode = true;
 function winGlassMat(): THREE.MeshBasicMaterial {
-  // ORDER 404 Del 3 iter 5 (Anders 2026-12-21): MeshBasicMaterial istället för
-  // MeshStandardMaterial — basic ignorerar scenens ljus och visar sin color
-  // direkt. D19bBuildings interpolerar color mellan dark (#2a3a4f) och varm
-  // gul (WINDOW_GLOW) baserat på eveningProgress. Syns ALLTID som färgad yta
-  // oberoende av scenens ljus. userData.d19bLitWindow för att hitta dem.
-  return new THREE.MeshBasicMaterial({ color: '#2a3a4f' });
+  return _currentLitMode ? D19B_LIT_WINDOW_MAT : D19B_DARK_WINDOW_MAT;
 }
 
 // ---------- Box ----------
@@ -614,12 +618,52 @@ function makePolyMesh(pts: [number, number, number][], mat: THREE.Material): THR
 }
 
 // ---------- Hela modellen ----------
-export function translateModel(model: Model): THREE.Group {
+export function translateModel(model: Model, lit: boolean = true): THREE.Group {
+  _currentLitMode = lit;
   const g = new THREE.Group();
   for (const p of model.parts) {
     const obj = translatePart(p);
     if (obj) g.add(obj);
   }
+  return g;
+}
+
+// ORDER 406 Del 1 (Anders 2026-12-22): LOD-byggnad. Returnerar en enkel
+// extruderad box för modellen att visa på avstånd. Håller ned trianglarna
+// drastiskt på byns 900 m-vy (där D19b-fönstren är sub-pixel ändå).
+export function modelHeightBounds(model: Model): { minZ: number; maxZ: number } {
+  let minZ = 0, maxZ = 0;
+  for (const p of model.parts) {
+    const z0 = ('z' in p && (p as { z?: number }).z != null) ? (p as { z: number }).z : 0;
+    if (p.t === 'box') { const bh = (p as BoxPart).h; const zt = z0 + bh; if (zt > maxZ) maxZ = zt; }
+    else if (p.t === 'gable' || p.t === 'hip' || p.t === 'pyr') { const ph = (p as { h: number }).h; const zt = z0 + ph; if (zt > maxZ) maxZ = zt; }
+    else if (p.t === 'cyl') { const ch = (p as CylPart).h; const zt = z0 + ch; if (zt > maxZ) maxZ = zt; }
+    else if (p.t === 'cone') { const ch = (p as ConePart).h; const zt = z0 + ch; if (zt > maxZ) maxZ = zt; }
+    else if (p.t === 'slab') { const zt = Math.max((p as SlabPart).z0, (p as SlabPart).z1); if (zt > maxZ) maxZ = zt; }
+  }
+  return { minZ, maxZ };
+}
+
+export function buildLodProxy(model: Model, mainCol: string, roofCol: string): THREE.Group {
+  const bounds = modelXYBounds(model);
+  const hbounds = modelHeightBounds(model);
+  const w = bounds.maxX - bounds.minX;
+  const d = bounds.maxY - bounds.minY;
+  const h = Math.max(0.5, hbounds.maxZ - hbounds.minZ);
+  const g = new THREE.Group();
+  g.name = 'd19b-lod-proxy';
+  const wallHeight = Math.min(h * 0.75, h - 1.5);
+  const wallGeo = new THREE.BoxGeometry(w, Math.max(0.5, wallHeight), d);
+  const wallMesh = new THREE.Mesh(wallGeo, wallMat(mainCol));
+  wallMesh.position.y = wallHeight / 2;
+  g.add(wallMesh);
+  // Enkel pyramidtak så silhuetten syns på håll
+  const roofH = Math.max(0.5, h - wallHeight);
+  const roofGeo = new THREE.ConeGeometry(Math.hypot(w, d) / 2 * 0.7, roofH, 4);
+  const roofMesh = new THREE.Mesh(roofGeo, roofMat(roofCol));
+  roofMesh.position.y = wallHeight + roofH / 2;
+  roofMesh.rotation.y = Math.PI / 4;
+  g.add(roofMesh);
   return g;
 }
 

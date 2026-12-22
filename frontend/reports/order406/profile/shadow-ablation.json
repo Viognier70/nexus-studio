@@ -1,0 +1,38 @@
+{
+  "byn-with-shadows": {
+    "shadows": true,
+    "samples": [
+      15,
+      14,
+      14,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "avg": 14.8,
+    "info": {
+      "calls": 2657,
+      "triangles": 1928169
+    }
+  },
+  "byn-no-shadows": {
+    "shadows": false,
+    "samples": [
+      15,
+      15,
+      15,
+      15,
+      14,
+      15,
+      15,
+      18
+    ],
+    "avg": 15.3,
+    "info": {
+      "calls": 2659,
+      "triangles": 1928153
+    }
+  }
+}
