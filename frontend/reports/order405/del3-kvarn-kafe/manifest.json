@@ -1,0 +1,26 @@
+{
+  "oversikt-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
+  },
+  "kvarn-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
+  },
+  "kafe-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
+  },
+  "oversikt-kvall": {
+    "clock": "20:46",
+    "clockMinutes": 1246
+  },
+  "kvarn-kvall": {
+    "clock": "20:46",
+    "clockMinutes": 1246
+  },
+  "kafe-kvall": {
+    "clock": "20:46",
+    "clockMinutes": 1246
+  }
+}
