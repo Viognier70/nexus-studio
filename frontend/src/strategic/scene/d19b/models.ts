@@ -191,8 +191,17 @@ export const MALTID: Model = {
     { t: 'box', x: -6, y: 0, w: 38, d: 14, h: 7.4, col: '#ebe7df', top: '#d9d3c7', topUnknown: true,
       win: { S: [...row(9, 2, 3.9, 1.0, 2.4, 1.7), ...row(12, 1.6, 3.0, 4.4, 1.2, 1.5)], W: row(3, 2, 4, 4.4, 1.2, 1.5) } },
     { t: 'box', x: -2, y: 3, w: 13, d: 8, z: 7.4, h: 2.8, col: '#d8b45a', top: '#c9a650', win: { S: row(4, 1.2, 3, 0.8, 1.6, 1.2) } },
-    { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
-    { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c' },
+    // Flyglarna på var sin sida om tornet. v5 bygg.js lät dem vara ljusa
+    // plåtväggar utan fönster, men Anders Del 6-rättelse 2026-12-22: dessa
+    // flyglar är närmast kameran från Sevilla-gatuvinkeln och såg ut som
+    // släta lådor — de ska ha sina fönsterrader och lysa på kvällen.
+    // 3 våningar × 2 S-axlar + 4 W/E-axlar.
+    { t: 'box', x: 32, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c',
+      win: { S: [...row(2, 1.5, 4.0, 1.2, 1.4, 1.7), ...row(2, 1.5, 4.0, 4.5, 1.4, 1.6), ...row(2, 1.5, 4.0, 7.8, 1.4, 1.6)],
+             W: [...row(4, 1.5, 3.4, 1.2, 1.2, 1.6), ...row(4, 1.5, 3.4, 4.5, 1.2, 1.5), ...row(4, 1.5, 3.4, 7.8, 1.2, 1.5)] } },
+    { t: 'box', x: 59, y: 0, w: 9, d: 16, h: 10.5, col: '#dcdcd6', top: '#e0b63c',
+      win: { S: [...row(2, 1.5, 4.0, 1.2, 1.4, 1.7), ...row(2, 1.5, 4.0, 4.5, 1.4, 1.6), ...row(2, 1.5, 4.0, 7.8, 1.4, 1.6)],
+             E: [...row(4, 1.5, 3.4, 1.2, 1.2, 1.6), ...row(4, 1.5, 3.4, 4.5, 1.2, 1.5), ...row(4, 1.5, 3.4, 7.8, 1.2, 1.5)] } },
     // Runda mörka tornet. Som i D19b-ritningen: står helt under glastaket
     // (Anders beslut 2026-12-21 iter 4). Alla tre torndelarna + konen stannar
     // under z=18 (glastakets södra kant). Syns under takkanten från spelets

@@ -1,0 +1,82 @@
+{
+  "mobil-byn": {
+    "width": 390,
+    "height": 844,
+    "pose": {
+      "fx": 0,
+      "fz": 0,
+      "dist": 900,
+      "yaw": 0,
+      "pitch": 1
+    },
+    "samples": [
+      16,
+      15,
+      16,
+      16,
+      15,
+      16
+    ],
+    "avg": "15.7"
+  },
+  "mobil-gatan": {
+    "width": 390,
+    "height": 844,
+    "pose": {
+      "fx": 575,
+      "fz": -70,
+      "dist": 95,
+      "yaw": 0,
+      "pitch": 0.4
+    },
+    "samples": [
+      18,
+      16,
+      17,
+      17,
+      17,
+      17
+    ],
+    "avg": "17.0"
+  },
+  "dator-byn": {
+    "width": 1280,
+    "height": 720,
+    "pose": {
+      "fx": 0,
+      "fz": 0,
+      "dist": 900,
+      "yaw": 0,
+      "pitch": 1
+    },
+    "samples": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "avg": "14.0"
+  },
+  "dator-gatan": {
+    "width": 1280,
+    "height": 720,
+    "pose": {
+      "fx": 575,
+      "fz": -70,
+      "dist": 95,
+      "yaw": 0,
+      "pitch": 0.4
+    },
+    "samples": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "avg": "16.0"
+  }
+}

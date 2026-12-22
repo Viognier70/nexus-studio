@@ -24,10 +24,11 @@ const HIDE_UI = () => {
   walk(document.body);
 };
 
-// 2 vinklar × 2 ljus = 4 bilder
+// Del 6-rättelse: gatubilden lägre och längre bort så glastaket + strävorna
+// möter varandra tydligt. Dist 130 (var 80), pitch 0.18 (var 0.25).
 const POSES = [
-  { key: 'gata-dag',    light: 'dag',   fx: 575, fz: -70, dist: 80, yaw: 2.0, pitch: 0.25 },
-  { key: 'gata-kvall',  light: 'kvall', fx: 575, fz: -70, dist: 80, yaw: 2.0, pitch: 0.25 },
+  { key: 'gata-dag',    light: 'dag',   fx: 575, fz: -70, dist: 130, yaw: 2.0, pitch: 0.18 },
+  { key: 'gata-kvall',  light: 'kvall', fx: 575, fz: -70, dist: 130, yaw: 2.0, pitch: 0.18 },
   { key: 'narbild-dag',   light: 'dag',   fx: 605, fz: -92, dist: 40, yaw: 1.3, pitch: 0.18 },
   { key: 'narbild-kvall', light: 'kvall', fx: 605, fz: -92, dist: 40, yaw: 1.3, pitch: 0.18 }
 ];
