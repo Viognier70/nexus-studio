@@ -5,7 +5,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = resolve(HERE, '../reports/order406/jamforelser');
+const OUT = resolve(HERE, '../reports/order407/jamforelser');
 mkdirSync(OUT, { recursive: true });
 
 const KONTROLL = resolve(HERE, '../../documentation/leveranser/nexus-leverans-2026-12-21-d19b-byggnaderna/kontrollbilder/1280x720');
@@ -50,7 +50,7 @@ for (const c of COMPARES) {
   .label { font-size: 14px; color: #c8c5bb; text-align: center; }
   img { width: 100%; height: auto; display: block; border: 1px solid #333; }
 </style></head><body>
-  <h1>${c.title} — ORDER 406 Del 5 jämförelse</h1>
+  <h1>${c.title} — ORDER 407 Del 4 jämförelse</h1>
   <div class="row">
     <div class="panel"><div class="label">D19b kontrollbild</div><img src="${toDataURL(c.kontroll)}"></div>
     <div class="panel"><div class="label">Spelbild dag (18:48)</div><img src="${toDataURL(c.dag)}"></div>
