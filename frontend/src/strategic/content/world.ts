@@ -195,9 +195,45 @@ const BUILDINGS_SPLIT: RawBuilding[] = (() => {
 // same corrected geometry. Raw OSM buildings remain available via
 // `WORLD_RAW_BUILDINGS` for anything that specifically needs the
 // original vertex list.
+// ORDER 407 Del 3 (Anders 2026-12-23): Grythytteälven (lokalt kallad
+// "Hyttälven" eller "Dammen") mellan Torrvarpen och Sör-Älgen förbi Qvarnen.
+// Källa: OpenStreetMap waterway=stream + Lantmäteriets fastighetskarta
+// (verklig sträckning utanför vår Overpass-bbox). Våtmarksgränsen är
+// handritad ~10 m bred för att synas från spelets vinkel; faktisk bredd
+// varierar med flödet. Prefixet `vw-` markerar manuellt tillagt (ej OSM).
+const VW_WATERWAYS: RawPolygon[] = [
+  {
+    id: 'vw-grythytteälven',
+    poly: [
+      // SE-änden: mynning i Sör-Älgen, öster om Qvarnen (bredd ~18 m)
+      [612, 2], [570, 45], [445, 160], [305, 240],
+      // NW-änden: mynning i Torrvarpen (vänd tillbaka med 18 m offset)
+      [295, 258], [435, 180], [560, 65], [598, 20],
+      // Stängning
+      [612, 2]
+    ],
+    provenance: 'vw',
+    name: 'Grythytteälven',
+    kind: null,
+    amenity: null,
+    tourism: null,
+    religion: null,
+    historic: null,
+    roofShape: null,
+    roofLevels: null,
+    buildingLevels: null,
+    height: null,
+    roofMaterial: null,
+    roofColour: null,
+    wallMaterial: null,
+    wallColour: null
+  } as unknown as RawPolygon
+];
+
 export const WORLD: WorldData = {
   ...WORLD_RAW,
-  buildings: BUILDINGS_SPLIT
+  buildings: BUILDINGS_SPLIT,
+  water: [...WORLD_RAW.water, ...VW_WATERWAYS]
 };
 export const WORLD_RAW_BUILDINGS: RawBuilding[] = WORLD_RAW.buildings;
 
