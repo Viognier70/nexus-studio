@@ -488,8 +488,10 @@ const ST = '#94392c';
 
 export const STATIONEN: Model = {
   parts: [
-    // Plattform framför (längs spåren)
-    { t: 'box', x: -12, y: -7, w: 68, d: 4, h: 0.5, col: '#b9b2a6' },
+    // Plattform framför (längs spåren). ORDER 407 Del 2 (Anders 2026-12-23):
+    // höjd från 0.5 → 0.9 m och förskjuten södra kant -8.5 så den syns som
+    // tydligt upphöjd avsats i kontrollbild 08-stil.
+    { t: 'box', x: -12, y: -8.5, w: 68, d: 4, h: 0.9, col: '#b9b2a6' },
     // Huvudbyggnad: 2 plan + mittgavel. Kryssfrisen mellan våningarna
     // representeras som 12 smala mörka rutor på z=3.4-4.2 (v5 bygg.js
     // `xtrim`-kind). Översättaren renderar dem som vanliga rutor i dark
@@ -519,9 +521,18 @@ export const STATIONEN: Model = {
       win: { S: [[1.2, 0, 1.6, 2.6, 'door'], [4.6, 0.9, 1.3, 2.0], [8.0, 0.9, 1.3, 2.0]] } },
     { t: 'gable', x: 30, y: 1, z: 4.4, w: 12, d: 9, h: 3.0, axis: 'y',
       col: '#55504b', wall: ST, gableWin: true, frame: '#f1ece2', o: 0.5 },
-    // Spåren (två mörka streck framför plattformen)
-    { t: 'box', x: -12, y: -14.5, w: 68, d: 0.5, h: 0.2, col: '#4a4038' },
-    { t: 'box', x: -12, y: -11.5, w: 68, d: 0.5, h: 0.2, col: '#4a4038' },
+    // Spåren. ORDER 407 Del 2: tydligare som i kontrollbild 08. Varje spår
+    // har en gruvgrind-bädd (grus, brun) + 2 stålräl (ljusgrå) på topp.
+    // Spår 1 centrerad y=-11.5 (gauge 1.5 m), spår 2 centrerad y=-14.5.
+    // Bädd-bredd 2.4 m (1.5 gauge + 0.9 sleepers), räl-bredd 0.14 m.
+    // Spår 1
+    { t: 'box', x: -12, y: -12.7, w: 68, d: 2.4, h: 0.3, col: '#4a3a2c' },  // grusbädd
+    { t: 'box', x: -12, y: -12.1, w: 68, d: 0.14, h: 0.45, col: '#9a9088' }, // räl norr
+    { t: 'box', x: -12, y: -10.6, w: 68, d: 0.14, h: 0.45, col: '#9a9088' }, // räl söder
+    // Spår 2
+    { t: 'box', x: -12, y: -15.7, w: 68, d: 2.4, h: 0.3, col: '#4a3a2c' },
+    { t: 'box', x: -12, y: -15.1, w: 68, d: 0.14, h: 0.45, col: '#9a9088' },
+    { t: 'box', x: -12, y: -13.6, w: 68, d: 0.14, h: 0.45, col: '#9a9088' },
     { t: 'tree', x: -8, y: 12, r: 4.6, h: 13 },
     { t: 'tree', x: 50, y: 12, r: 4, h: 12 },
     { t: 'lamp', x: 6, y: -6 },
