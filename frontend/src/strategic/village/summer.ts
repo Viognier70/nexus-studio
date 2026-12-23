@@ -20,10 +20,15 @@ import type { SkyKey } from './villageEvening';
 // mellanläget kl 20-21 är fortfarande ljus men inte DAG. e=0.6 ska redan
 // visa en gyllene skymning som tippar över i blått, inte en ljus dag med
 // lite varmare toner.
+// ORDER 407 Del 1 (Anders 2026-12-23): SUMMER_SKY hemiGround flyttad från
+// mättad olivgrön till neutral varmgrå (`#5f6c44` → `#7c7466` vid e=0,
+// `#3a4530` → `#50483d` vid e=0.6, `#1f2632` → `#28272a` vid e=1) så vita
+// material inte får grönt tint från hemisphere-ljuset. Scenen är fortfarande
+// sommar men marken reflekterar neutralt, inte som ett klart gräsfält.
 export const SUMMER_SKY: SkyKey[] = [
-  { e: 0,   bg: '#a7c0dc', hemiSky: '#f6efe0', hemiGround: '#5f6c44', hemi: 4.4, moon: '#ffe6b8', moonI: 2.4, lake: '#4f7fae', exposure: 1.20 },
-  { e: 0.6, bg: '#5a6d8c', hemiSky: '#889ab8', hemiGround: '#3a4530', hemi: 1.8, moon: '#ffa070', moonI: 1.2, lake: '#3a5078', exposure: 1.00 },
-  { e: 1,   bg: '#1b2740', hemiSky: '#4458a0', hemiGround: '#1f2632', hemi: 0.8, moon: '#8ea5d8', moonI: 0.8, lake: '#1c2940', exposure: 0.90 }
+  { e: 0,   bg: '#a7c0dc', hemiSky: '#f6efe0', hemiGround: '#7c7466', hemi: 4.4, moon: '#ffe6b8', moonI: 2.4, lake: '#4f7fae', exposure: 1.20 },
+  { e: 0.6, bg: '#5a6d8c', hemiSky: '#889ab8', hemiGround: '#50483d', hemi: 1.8, moon: '#ffa070', moonI: 1.2, lake: '#3a5078', exposure: 1.00 },
+  { e: 1,   bg: '#1b2740', hemiSky: '#4458a0', hemiGround: '#28272a', hemi: 0.8, moon: '#8ea5d8', moonI: 0.8, lake: '#1c2940', exposure: 0.90 }
 ];
 
 /** Markens färger på sommaren (OsmTerrain.tsx): grönare bete, torrt hö i stället för bar jord. Höstens står där. */

@@ -27,12 +27,17 @@ const HIDE_UI = () => {
 // ORDER 406 Del 2: högre pitch (0.42) så kameran ser över granen i
 // mittfoten + offset fokus bakom trädet så granens topp hamnar under
 // fasaden snarare än mitt framför.
+// ORDER 407 Del 1 (Anders 2026-12-23): matcha D19b kontrollbild 06 — snett
+// ovanfrån (hög 3/4) + fasad rakt framifrån. Höjer pitch till 0.72 för att
+// se över konerna, offset focus söderut så husen är tydligt i mitten och
+// granarna hamnar vid sidan.
 const POSES = [
-  // Fasad: focus offset norrut + högre pitch så granens topp hamnar utanför frame
-  { key: 'fasad-dag',   light: 'dag',   fx: 688, fz: 120, dist: 90, yaw: Math.PI / 2, pitch: 0.50 },
-  { key: 'fasad-kvall', light: 'kvall', fx: 688, fz: 120, dist: 90, yaw: Math.PI / 2, pitch: 0.50 },
-  { key: 'snett-dag',   light: 'dag',   fx: 688, fz: 115, dist: 95, yaw: Math.PI / 2 - 0.75, pitch: 0.42 },
-  { key: 'snett-kvall', light: 'kvall', fx: 688, fz: 115, dist: 95, yaw: Math.PI / 2 - 0.75, pitch: 0.42 }
+  // Snett ovanfrån (kontrollbild 06 Panel 1 "Snett ovanfrån, som i spelet")
+  { key: 'snett-dag',   light: 'dag',   fx: 688, fz: 108, dist: 90, yaw: Math.PI / 2 - 0.55, pitch: 0.72 },
+  { key: 'snett-kvall', light: 'kvall', fx: 688, fz: 108, dist: 90, yaw: Math.PI / 2 - 0.55, pitch: 0.72 },
+  // Fasad rakt framifrån (kontrollbild 06 Panel 2 "Fasaden mot gatan")
+  { key: 'fasad-dag',   light: 'dag',   fx: 688, fz: 108, dist: 110, yaw: Math.PI / 2, pitch: 0.28 },
+  { key: 'fasad-kvall', light: 'kvall', fx: 688, fz: 108, dist: 110, yaw: Math.PI / 2, pitch: 0.28 }
 ];
 
 const { chromium } = await import('playwright');

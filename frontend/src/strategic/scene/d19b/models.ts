@@ -410,10 +410,9 @@ export const HERRGARDEN: Model = {
     { t: 'box', x: 15.1, y: -1.9, z: 3.2, w: 3.8, d: 1.3, h: 0.25, col: '#e9e5dc' },
     { t: 'box', x: 15.1, y: -1.95, z: 3.45, w: 3.8, d: 0.08, h: 0.9, col: '#ffffff', noTop: true },
     { t: 'box', x: 15.3, y: -1.9, w: 3.4, d: 1.3, h: 0.6, col: '#bdb6aa' },
-    // Valmat tak. ORDER 406 Del 2: färgen ska vara mörkgrått som i D19b
-    // kontrollbilden (sett som grafit/skiffer), inte brun. Sänkt från
-    // #6d655d (varmbrun) till #4a4844 (neutralt mörkgrått).
-    { t: 'hip', x: 0, y: 0, z: 7.8, w: 34, d: 13, h: 4.2, col: '#4a4844', o: 0.6 },
+    // Valmat tak. ORDER 407 Del 1 (Anders 2026-12-23): mörkgrått som i D19b,
+    // Anders anger `#5a5a5a` (ljusare än min tidigare `#4a4844`, inte brun).
+    { t: 'hip', x: 0, y: 0, z: 7.8, w: 34, d: 13, h: 4.2, col: '#5a5a5a', o: 0.6 },
     // Två skorstenar
     { t: 'box', x: 9, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' },
     { t: 'box', x: 24, y: 5.8, z: 10.2, w: 1.1, d: 1.1, h: 2.2, col: '#3a3836' },

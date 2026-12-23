@@ -2622,8 +2622,12 @@ export function CraftedLandmarks() {
       {/* ORDER-004 PASS 1: footprint-only extrusion at the correct frame
           för de övriga landmärkena. */}
       {pizzans && <PizzansHusPass2 landmark={pizzans} />}
-      {herrgard && <HerrgardPass2 landmark={herrgard} />}
-      {station && <OldStationPass2 landmark={station} />}
+      {/* ORDER 407 Del 1 (Anders 2026-12-23): Herrgården (w611766160) och
+          Gamla stationen (w870510841) ritas numera av D19bBuildings.tsx —
+          den gamla ORDER-004-rekonstruktionen lade dormers + skorstenar
+          ovanpå D19b-modellens hip-tak. Avaktiverad. */}
+      {false && herrgard && <HerrgardPass2 landmark={herrgard} />}
+      {false && station && <OldStationPass2 landmark={station} />}
 
       {/* SkolaLandmark and IpLandmark are outside the ORDER-004 District 1
           scope and are left in their previous state. They will be re-

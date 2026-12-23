@@ -1,18 +1,18 @@
 {
-  "fasad-dag": {
-    "clock": "18:48",
-    "clockMinutes": 1128
-  },
   "snett-dag": {
     "clock": "18:48",
     "clockMinutes": 1128
   },
-  "fasad-kvall": {
-    "clock": "20:46",
-    "clockMinutes": 1246
+  "fasad-dag": {
+    "clock": "18:48",
+    "clockMinutes": 1128
   },
   "snett-kvall": {
-    "clock": "20:46",
-    "clockMinutes": 1246
+    "clock": "20:47",
+    "clockMinutes": 1247
+  },
+  "fasad-kvall": {
+    "clock": "20:47",
+    "clockMinutes": 1247
   }
 }

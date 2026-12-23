@@ -59,8 +59,13 @@ const SUN_COLOUR_HIGH    = new THREE.Color('#fbe6c4');
 // surfaces fill toward sky, not brown. Old #8fa5b8 was too neutral
 // and pulled toward the ground colour under strong sun; #6f8fb6 has
 // more saturation in the blue channel and reads as sky.
+// ORDER 407 Del 1 (Anders 2026-12-23): HEMI_GROUND_DAY höjd från mörk brun
+// `#4e4132` till neutral varmgrå `#787068` så vita material läses som vita i
+// dagsljus (Herrgården + Måltid-flygel såg grågröna ut mot gräsgrön mark).
+// Behåller en varm ton så det inte blir kallt neutralgrått; bara mindre
+// brunmättning.
 const HEMI_SKY_DAY    = new THREE.Color('#6f8fb6');
-const HEMI_GROUND_DAY = new THREE.Color('#4e4132');
+const HEMI_GROUND_DAY = new THREE.Color('#787068');
 // ORDER 057 Del B — bumped night hemi values up so shaded surfaces
 // don't render as pure black. Sky reads as deep dusk-blue overhead;
 // ground reads as a slightly warmed near-charcoal from below. Nothing
