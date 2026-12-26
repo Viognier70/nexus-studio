@@ -1,0 +1,293 @@
+// ORDER 409 Del 1 (Anders 2026-12-26) — datamodellen för övning + prov.
+//
+// Övning och prov är två olika spelformer:
+//   - Övning sker per UNDERKATEGORI, i rundor om 5 uppgifter, ger evidens
+//     men INGA krediter. Övning är alltid öppen.
+//   - Prov BLANDAR underkategorierna. Godkänt = 6 av 8. Ger krediter +
+//     medalj. Låses vid <6 rätt tills spelaren har klarat övningsrunda med
+//     ≥4 av 5 i varje underkategori där hen svarade fel. Ett klarat prov
+//     kan inte göras om.
+//
+// Underkategorierna för alla fem paviljonger läggs in, även om bara
+// Stensöta och Gastronomiska teatern får innehåll i första omgången.
+// Övriga visas som silhuetter.
+
+import type { PavilionId } from '../../knowledge/pavilions';
+
+/**
+ * Spelformerna F1–F10 enligt D21 del 2.
+ * - F1 Para ihop, F2 Sortera, F3 Lägg i ordning, F4 Jordgloben (sommelier),
+ * - F5 Lägg på plats, F6 Det blinda glaset, F7 Räkna, F8 Vad är fel?,
+ * - F9 Rusningen, F10 Dilemmat.
+ */
+export type FormId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'F9' | 'F10';
+
+/** De tre kunskapsformerna enligt ORDER 400 (kanon). */
+export type KnowledgeForm = 'veta' | 'gora' | 'bedoma';
+
+/**
+ * Krav på upplåsning av provet. Vid <6 rätt låses provet; det låses upp
+ * när spelaren har klarat en övningsrunda med ≥4 av 5 i varje underkategori
+ * där hen svarade fel. `wrongSubcategoryIds` fylls vid låsning av provet.
+ */
+export interface ExamLockRequirement {
+  /** Underkategorier som spelaren svarade fel på i senaste prov-försöket. */
+  wrongSubcategoryIds: string[];
+}
+
+/** En underkategori under en paviljong. */
+export interface Subcategory {
+  id: string;
+  pavilionId: PavilionId;
+  nameSv: string;
+  nameEn: string;
+  /** Spelformerna som används i denna underkategori (ORDER 409 Del 3). */
+  forms: FormId[];
+  /** Om underkategorin är låst med krav. Sätts bara för specialfall; de
+   * flesta underkategorier är öppna från början. */
+  lockedUntil?: ExamLockRequirement;
+}
+
+/**
+ * Resultat per underkategori som lagras i SimulationState och används för
+ * portföljens evidens och för prov-upplåsningen.
+ */
+export interface PracticeResult {
+  subcategoryId: string;
+  /** Antal genomförda rundor (en runda = 5 uppgifter). */
+  rounds: number;
+  /** Totalt antal rätt och fel över alla rundor. */
+  correct: number;
+  wrong: number;
+  /** Senaste rundans resultat: antal rätt av 5. Används för låsnings-
+   * upplåsningen (≥4 = godkänd runda). */
+  lastRoundCorrect: number;
+  /** Datum för senaste rundan (ISO-sträng), null om ingen genomförd. */
+  lastRoundAt: string | null;
+}
+
+/** Status för ett prov. */
+export type ExamStatus =
+  | { kind: 'open' }
+  | { kind: 'locked'; lock: ExamLockRequirement }
+  | { kind: 'passed'; medal: 'brons' | 'silver' | 'guld' | 'platina'; passedAt: string };
+
+/**
+ * Prov-tillstånd per paviljong + nivå. Nyckeln `${pavilionId}:${level}`
+ * används i SimulationState.exams.
+ */
+export interface ExamState {
+  key: string; // `${pavilionId}:${level}`
+  pavilionId: PavilionId;
+  level: 'brons' | 'silver' | 'guld' | 'platina';
+  status: ExamStatus;
+}
+
+/**
+ * Grundkatalog över underkategorier per paviljong. Fylls på i takt med att
+ * Design och Anders godkänner innehållet. Alla fem paviljonger finns med;
+ * de utan innehåll visas som "Kommer snart"-silhuetter.
+ */
+export const SUBCATEGORIES: Subcategory[] = [
+  // ---------- Stensöta (sommelier) ----------
+  // Första omgångens innehåll. Underkategorierna är det stora dragen i
+  // sommelierens värld: vinländer/druvor (vinkartan + jordgloben F4),
+  // provningsteknik (F6 det blinda glaset), glas och bestick (F5 lägg
+  // på plats), dryckerna utanför vinet (öl/sprit/alkoholfritt).
+  {
+    id: 'stensota.vinlander',
+    pavilionId: 'stensota',
+    nameSv: 'Vinländer och druvor',
+    nameEn: 'Wine countries and grapes',
+    forms: ['F1', 'F2', 'F4']
+  },
+  {
+    id: 'stensota.provning',
+    pavilionId: 'stensota',
+    nameSv: 'Provningsteknik',
+    nameEn: 'Tasting technique',
+    forms: ['F6', 'F1']
+  },
+  {
+    id: 'stensota.glas',
+    pavilionId: 'stensota',
+    nameSv: 'Glas och bestick',
+    nameEn: 'Glasses and cutlery',
+    forms: ['F5', 'F1']
+  },
+  {
+    id: 'stensota.ovriga-drycker',
+    pavilionId: 'stensota',
+    nameSv: 'Övriga drycker',
+    nameEn: 'Other beverages',
+    forms: ['F1', 'F8']
+  },
+
+  // ---------- Gastronomiska teatern (service) ----------
+  // Brons-provet enligt PROV_SERVICE_BRONS_UTKAST.md. Underkategorierna
+  // speglar servicens stora kompetenser.
+  {
+    id: 'gastteater.dukning',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Dukning och mise en place',
+    nameEn: 'Table setting and mise en place',
+    forms: ['F5', 'F8']
+  },
+  {
+    id: 'gastteater.bestick',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Besticken till rätten',
+    nameEn: 'Cutlery to the dish',
+    forms: ['F5']
+  },
+  {
+    id: 'gastteater.vinservering',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Vinservering',
+    nameEn: 'Wine service',
+    forms: ['F3', 'F1']
+  },
+  {
+    id: 'gastteater.gastbemotande',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Gästbemötande',
+    nameEn: 'Guest handling',
+    forms: ['F10', 'F9']
+  },
+
+  // ---------- Metodköket (kock) — silhuetter tills innehåll kommer ----------
+  {
+    id: 'metodkoket.teknik',
+    pavilionId: 'metodkoket',
+    nameSv: 'Tekniker',
+    nameEn: 'Techniques',
+    forms: ['F1', 'F8']
+  },
+  {
+    id: 'metodkoket.ravara',
+    pavilionId: 'metodkoket',
+    nameSv: 'Råvaran',
+    nameEn: 'The ingredient',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'metodkoket.metod',
+    pavilionId: 'metodkoket',
+    nameSv: 'Metoden',
+    nameEn: 'The method',
+    forms: ['F3', 'F8']
+  },
+
+  // ---------- Måltidbiblioteket (teori) — silhuetter ----------
+  {
+    id: 'maltidbib.historia',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Måltidens historia',
+    nameEn: 'History of the meal',
+    forms: ['F1', 'F3']
+  },
+  {
+    id: 'maltidbib.kulturer',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Måltidens kulturer',
+    nameEn: 'Food cultures',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'maltidbib.ravaror',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Råvaror och säsong',
+    nameEn: 'Produce and seasons',
+    forms: ['F1', 'F2']
+  },
+
+  // ---------- Kalastorget (bedöma) — silhuetter ----------
+  {
+    id: 'kalastorget.matbedomning',
+    pavilionId: 'kalastorget',
+    nameSv: 'Matbedömning',
+    nameEn: 'Judging food',
+    forms: ['F8', 'F10']
+  },
+  {
+    id: 'kalastorget.vinbedomning',
+    pavilionId: 'kalastorget',
+    nameSv: 'Vinbedömning',
+    nameEn: 'Judging wine',
+    forms: ['F8', 'F6']
+  },
+  {
+    id: 'kalastorget.omdome',
+    pavilionId: 'kalastorget',
+    nameSv: 'Omdömet',
+    nameEn: 'Judgement',
+    forms: ['F10']
+  }
+];
+
+/** Map för snabb lookup. */
+export const SUBCATEGORIES_BY_ID: Record<string, Subcategory> = Object.fromEntries(
+  SUBCATEGORIES.map((s) => [s.id, s])
+);
+
+export function subcategoriesFor(pavilionId: PavilionId): Subcategory[] {
+  return SUBCATEGORIES.filter((s) => s.pavilionId === pavilionId);
+}
+
+/** Vilken kunskapsform en paviljong tilldelar (ORDER 400 kanon). */
+export const PAVILION_KNOWLEDGE_FORM: Record<PavilionId, KnowledgeForm[]> = {
+  maltidbiblioteket: ['veta'],
+  gastronomiskateatern: ['veta'],
+  metodkoket: ['gora'],
+  stensota: ['gora'],
+  kalastorget: ['bedoma']
+};
+
+/** En övningsrunda = 5 uppgifter. Godkänd runda = ≥4 rätt. */
+export const PRACTICE_ROUND_SIZE = 5;
+export const PRACTICE_ROUND_PASS_THRESHOLD = 4;
+
+/** Provet = 8 frågor. Godkänt = ≥6 rätt. */
+export const EXAM_SIZE = 8;
+export const EXAM_PASS_THRESHOLD = 6;
+
+/**
+ * Räkna om provets status utifrån ett nytt provresultat.
+ * - ≥6 rätt → provet är klarat.
+ * - <6 rätt → provet låses, kraven lagras så att upplåsningen kan verifieras.
+ */
+export function examStatusAfterResult(
+  wrongSubcategoryIds: string[],
+  correctCount: number,
+  level: 'brons' | 'silver' | 'guld' | 'platina',
+  passedAt: string
+): ExamStatus {
+  if (correctCount >= EXAM_PASS_THRESHOLD) {
+    return {
+      kind: 'passed',
+      medal: level,
+      passedAt
+    };
+  }
+  return {
+    kind: 'locked',
+    lock: { wrongSubcategoryIds }
+  };
+}
+
+/**
+ * Är provet upplåst givet nuvarande resultat? Provet låses upp när varje
+ * fel-besvarad underkategori har en godkänd rundrunda (lastRoundCorrect ≥ 4).
+ */
+export function isExamUnlocked(
+  lock: ExamLockRequirement,
+  results: PracticeResult[]
+): boolean {
+  const byId = new Map(results.map((r) => [r.subcategoryId, r]));
+  for (const subId of lock.wrongSubcategoryIds) {
+    const r = byId.get(subId);
+    if (!r) return false;
+    if (r.lastRoundCorrect < PRACTICE_ROUND_PASS_THRESHOLD) return false;
+  }
+  return true;
+}
