@@ -1,14 +1,19 @@
-// ORDER 409 Del 4 (Anders 2026-12-22, iter 5) — Jordgloben i 3D.
+// ORDER 409 Del 4 + iter 6 (Anders 2026-12-26) — Jordgloben i 3D + zoom
+// + G4-frågeflödet.
 //
-// Three.js-sfär, ländernas konturer projiceras på sfärens yta. Datan kommer
-// från `public/assets/jordglob/globdata.json` (Natural Earth 1:110m, CC0 +
-// OIV vinländer, se LICENSES_JORDGLOB.md). D21 del 3 v3 har 78 vinländer
-// inklusive Sverige/Norge/Finland och tre små-landspunkter (Malta,
-// Mauritius, Luxemburg).
+// Tre vyer:
+//   1. Globe (3D) — Three.js-sfär med alla 78 vinländer, snurra med drag.
+//   2. Zoom (2D SVG, d3-geo ortografisk) — när spelaren klickar ett land
+//      zoomas det in. För Frankrike finns hela zoom-vägen
+//      land → distrikt → underdistrikt → by enligt D21 del 3 v3.
+//   3. G4-frågor — tre frågor om platsen (platsen/ursprung/servering).
+//      Visar "Kommer snart" tills Anders har godkänt frågorna.
 //
-// Design (D21 del 3) använder d3-geo ortografisk projektion i 2D-SVG;
-// här återskapar vi samma vy i riktig 3D med en sfärmesh. Spelaren drar
-// för att rotera. Småländer är sfärmarkörer. Färger följer D21 LEVERANSNOT.
+// Zoomdjupet per nivå (ORDER 409 beslut 5):
+//   brons — stannar på distrikt.
+//   silver — går en nivå till (underdistrikt).
+//   guld — går till by.
+// Nivån tas ur `playerLevel`-prop; default 'brons'.
 
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -16,6 +21,9 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { PracticeResult } from '../../../content/practice/types';
 import { subcategoryStatus } from '../../../content/practice/portfolioEvidence';
+import { JordglobZoomView, type ZoomLevel } from './JordglobZoomView';
+import { JordglobQuestions } from './JordglobQuestions';
+import type { Globdata, GeoJsonGeom } from './globdataTypes';
 import './jordglob.css';
 
 const OCEAN_COLOR = '#1f3a4a';
@@ -29,46 +37,35 @@ const STATUS_FILL: Record<string, string> = {
 };
 const LIT_COLOR = '#f0cd82';
 
-interface Country {
-  id: string;
-  n: [string, string]; // [sv, en]
-  w: 0 | 1;
-  st: string;
-  g: GeoJsonGeom;
+type Mode = 'globe' | 'zoom' | 'questions';
+
+interface ZoomState {
+  country: string; // 'FRA' etc.
+  level: ZoomLevel;
+  litKey: string | null;
+  regionId: string | null;
+  regionNameSv: string | null;
+  regionNameEn: string | null;
 }
-interface Point {
-  id: string;
-  n: [string, string];
-  p: [number, number];
-  st: string;
-}
-interface GlobeData {
-  points: Point[];
-  nWine: number;
-  world: Country[];
-}
-type GeoJsonGeom =
-  | { type: 'Polygon'; coordinates: number[][][] }
-  | { type: 'MultiPolygon'; coordinates: number[][][][] };
 
 export interface JordglobViewProps {
   lang: 'sv' | 'en';
-  /** Resultat per vinregion-id. Mappar landstatus på globen. Om tom
-   * visas 'ny' för alla vinländer. */
   practiceResults?: PracticeResult[];
-  /** Spelaren klickade ett land. */
+  playerLevel?: 'brons' | 'silver' | 'guld';
   onPick?: (countryId: string, countryName: string) => void;
   onClose: () => void;
 }
 
-export function JordglobView({ lang, practiceResults, onPick, onClose }: JordglobViewProps) {
-  const [data, setData] = useState<GlobeData | null>(null);
+export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onPick, onClose }: JordglobViewProps) {
+  const [data, setData] = useState<Globdata | null>(null);
   const [litId, setLitId] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>('globe');
+  const [zoom, setZoom] = useState<ZoomState | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     fetch('/assets/jordglob/globdata.json')
-      .then((r) => r.json() as Promise<GlobeData>)
+      .then((r) => r.json() as Promise<Globdata>)
       .then((d) => { if (!cancelled) setData(d); })
       .catch((e) => console.error('Globdata load failed', e));
     return () => { cancelled = true; };
@@ -77,8 +74,6 @@ export function JordglobView({ lang, practiceResults, onPick, onClose }: Jordglo
   const statusById = useMemo(() => {
     const m = new Map<string, string>();
     if (!practiceResults) return m;
-    // Convention: practiceResult.subcategoryId == country id prefixed "wine.<id>"
-    // isn't bound yet; use result.st in data as fallback.
     for (const r of practiceResults) {
       const match = r.subcategoryId.match(/^wine\.([A-Z]{3})/);
       if (match) m.set(match[1], subcategoryStatus(r));
@@ -96,6 +91,42 @@ export function JordglobView({ lang, practiceResults, onPick, onClose }: Jordglo
 
   const lit = litId ? data.world.find((c) => c.id === litId) ?? null : null;
 
+  function handleCountryPick(countryId: string, countryName: string) {
+    setLitId(countryId);
+    if (onPick) onPick(countryId, countryName);
+    // Just nu finns bara Frankrike med full distrikt-data i globdata.json.
+    // Om landet har distrikt → gå in i zoom-vyn.
+    const d = data;
+    if (d && countryId === 'FRA' && d.districts && Object.keys(d.districts).length > 0) {
+      setZoom({ country: 'FRA', level: 'land', litKey: null, regionId: 'fr', regionNameSv: 'Frankrike', regionNameEn: 'France' });
+      setMode('zoom');
+    }
+  }
+
+  function zoomPickDistrict(key: string, nameSv: string, nameEn: string) {
+    if (!zoom) return;
+    // Brons stannar vid distrikt; högre nivå går vidare.
+    const maxLevel = levelCap(playerLevel);
+    const nextLevel = nextZoomLevel(zoom.level);
+    if (!nextLevel || levelRank(nextLevel) > levelRank(maxLevel)) {
+      // Spelaren klickade ett distrikt på sin maxnivå → gå till frågor.
+      setZoom({ ...zoom, litKey: key, regionId: `fr.${key}`, regionNameSv: nameSv, regionNameEn: nameEn });
+      setMode('questions');
+    } else {
+      setZoom({ ...zoom, level: nextLevel, litKey: key, regionId: `fr.${key}`, regionNameSv: nameSv, regionNameEn: nameEn });
+    }
+  }
+
+  function goBackCrumbs(target: 'globe' | ZoomLevel) {
+    if (target === 'globe') {
+      setZoom(null);
+      setMode('globe');
+    } else {
+      setZoom(zoom ? { ...zoom, level: target, litKey: null } : null);
+      setMode('zoom');
+    }
+  }
+
   return (
     <div
       className="nx nx-screen nx-safe-area nx-jordglob"
@@ -103,6 +134,7 @@ export function JordglobView({ lang, practiceResults, onPick, onClose }: Jordglo
       aria-modal="true"
       aria-label={lang === 'sv' ? 'Jordgloben' : 'The globe'}
       data-testid="jordglob"
+      data-mode={mode}
     >
       <header className="nx-jordglob-head">
         <div className="nx-practice-kick">
@@ -111,66 +143,107 @@ export function JordglobView({ lang, practiceResults, onPick, onClose }: Jordglo
         <h1 className="nx-practice-title">
           {lang === 'sv' ? 'Vinvärlden' : 'The wine world'}
         </h1>
-        <p className="nx-practice-lead">
-          {lang === 'sv'
-            ? `Alla ${data.nWine} vinländer enligt OIV, även Oceanien och Norden. Dra för att snurra, klicka ett land för att se namnet.`
-            : `All ${data.nWine} wine countries per OIV, including Oceania and the Nordics. Drag to spin, click a country to see its name.`}
-        </p>
+        {mode === 'globe' && (
+          <p className="nx-practice-lead">
+            {lang === 'sv'
+              ? `Alla ${data.nWine} vinländer enligt OIV, även Oceanien och Norden. Dra för att snurra, klicka ett land för att välja.`
+              : `All ${data.nWine} wine countries per OIV, including Oceania and the Nordics. Drag to spin, click a country to select.`}
+          </p>
+        )}
+        {mode !== 'globe' && zoom && (
+          <Crumbs zoom={zoom} lang={lang} onGo={goBackCrumbs} playerLevel={playerLevel} />
+        )}
       </header>
 
-      <div className="nx-jordglob-stage">
-        <Canvas
-          camera={{ position: [0, 0, 3.6], fov: 35 }}
-          gl={{ antialias: true, alpha: true }}
-          dpr={[1, 2]}
-          data-testid="jordglob-canvas"
-        >
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[2, 2, 4]} intensity={0.45} />
-          <Suspense fallback={null}>
-            <GlobeMesh
-              data={data}
-              statusById={statusById}
-              litId={litId}
-              onPick={(id, name) => {
-                setLitId(id);
-                if (onPick) onPick(id, name);
-              }}
-              lang={lang}
+      {mode === 'globe' && (
+        <div className="nx-jordglob-stage">
+          <Canvas
+            camera={{ position: [0, 0, 3.6], fov: 35 }}
+            gl={{ antialias: true, alpha: true }}
+            dpr={[1, 2]}
+            data-testid="jordglob-canvas"
+          >
+            <ambientLight intensity={0.85} />
+            <directionalLight position={[2, 2, 4]} intensity={0.45} />
+            <Suspense fallback={null}>
+              <GlobeMesh
+                data={data}
+                statusById={statusById}
+                litId={litId}
+                onPick={handleCountryPick}
+                lang={lang}
+              />
+            </Suspense>
+            <OrbitControls
+              enablePan={false}
+              enableZoom
+              zoomSpeed={0.6}
+              minDistance={2.2}
+              maxDistance={6}
+              rotateSpeed={0.5}
+              autoRotate={false}
             />
-          </Suspense>
-          <OrbitControls
-            enablePan={false}
-            enableZoom
-            zoomSpeed={0.6}
-            minDistance={2.2}
-            maxDistance={6}
-            rotateSpeed={0.5}
-            autoRotate={false}
-          />
-        </Canvas>
+          </Canvas>
 
-        <aside className="nx-jordglob-panel">
-          <Legend lang={lang} />
-          {lit && (
-            <div className="nx-jordglob-lit" data-testid="jordglob-lit">
-              <span className="nx-practice-exam-cap">
-                {lang === 'sv' ? 'Valt land' : 'Selected'}
-              </span>
-              <h2 className="nx-practice-exam-title">{lit.n[lang === 'sv' ? 0 : 1]}</h2>
-              <p>
-                {lit.w
-                  ? lang === 'sv'
-                    ? 'Vinland. Status: ' + statusLabel(statusById.get(lit.id) || 'ny', lang)
-                    : 'Wine country. Status: ' + statusLabel(statusById.get(lit.id) || 'ny', lang)
-                  : lang === 'sv'
-                  ? 'Inget vinland.'
-                  : 'Not a wine country.'}
-              </p>
+          <aside className="nx-jordglob-panel">
+            <Legend lang={lang} />
+            {lit && (
+              <div className="nx-jordglob-lit" data-testid="jordglob-lit">
+                <span className="nx-practice-exam-cap">
+                  {lang === 'sv' ? 'Valt land' : 'Selected'}
+                </span>
+                <h2 className="nx-practice-exam-title">{lit.n[lang === 'sv' ? 0 : 1]}</h2>
+                <p>
+                  {lit.w
+                    ? lang === 'sv'
+                      ? 'Vinland. Status: ' + statusLabel(statusById.get(lit.id) || 'ny', lang)
+                      : 'Wine country. Status: ' + statusLabel(statusById.get(lit.id) || 'ny', lang)
+                    : lang === 'sv'
+                    ? 'Inget vinland.'
+                    : 'Not a wine country.'}
+                </p>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {mode === 'zoom' && zoom && (
+        <div className="nx-jordglob-stage">
+          <div className="nx-jordglob-zoom-host">
+            <JordglobZoomView
+              data={data}
+              level={zoom.level}
+              lang={lang}
+              litKey={zoom.litKey}
+              onPick={zoomPickDistrict}
+              width={900}
+              height={500}
+            />
+          </div>
+          <aside className="nx-jordglob-panel">
+            <div className="nx-jordglob-lit">
+              <span className="nx-practice-exam-cap">{levelLabel(zoom.level, lang)}</span>
+              <h2 className="nx-practice-exam-title">{zoomTitle(zoom, lang)}</h2>
+              <p>{zoomHelp(zoom.level, playerLevel, lang)}</p>
             </div>
-          )}
-        </aside>
-      </div>
+          </aside>
+        </div>
+      )}
+
+      {mode === 'questions' && zoom && zoom.regionId && (
+        <JordglobQuestions
+          regionId={zoom.regionId}
+          regionNameSv={zoom.regionNameSv ?? ''}
+          regionNameEn={zoom.regionNameEn ?? ''}
+          lang={lang}
+          onFinished={() => {
+            // Framtida: spara resultat per plats i state. Nu: gå tillbaka.
+            setMode('zoom');
+          }}
+          onClose={() => setMode('zoom')}
+        />
+      )}
 
       <div className="nx-practice-foot">
         <button type="button" onClick={onClose} data-testid="jordglob-close">
@@ -179,6 +252,79 @@ export function JordglobView({ lang, practiceResults, onPick, onClose }: Jordglo
       </div>
     </div>
   );
+}
+
+function Crumbs({ zoom, lang, onGo, playerLevel }: { zoom: ZoomState; lang: 'sv' | 'en'; onGo: (t: 'globe' | ZoomLevel) => void; playerLevel: 'brons' | 'silver' | 'guld' }) {
+  const parts: Array<{ target: 'globe' | ZoomLevel; label: string; current: boolean }> = [
+    { target: 'globe', label: lang === 'sv' ? 'Jordgloben' : 'Globe', current: false },
+    { target: 'land', label: lang === 'sv' ? 'Frankrike' : 'France', current: zoom.level === 'land' },
+    { target: 'dist', label: lang === 'sv' ? 'Bourgogne' : 'Burgundy', current: zoom.level === 'dist' },
+    { target: 'sub', label: 'Côte de Nuits', current: zoom.level === 'sub' },
+    { target: 'vil', label: 'Gevrey-Chambertin', current: zoom.level === 'vil' }
+  ];
+  const upto = levelRank(zoom.level);
+  const cap = levelRank(levelCap(playerLevel));
+  return (
+    <div className="nx-jordglob-crumbs" data-testid="jordglob-crumbs">
+      {parts.slice(0, Math.max(upto + 2, 2)).slice(0, cap + 2).map((p, i, arr) => (
+        <span key={p.target as string}>
+          <button
+            type="button"
+            aria-current={p.current}
+            onClick={() => !p.current && onGo(p.target)}
+            data-testid={`jordglob-crumb-${p.target}`}
+          >
+            {p.label}
+          </button>
+          {i < arr.length - 1 && <span className="sep">›</span>}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function levelRank(level: ZoomLevel): number {
+  return { land: 0, dist: 1, sub: 2, vil: 3 }[level];
+}
+
+function levelCap(playerLevel: 'brons' | 'silver' | 'guld'): ZoomLevel {
+  if (playerLevel === 'brons') return 'dist';
+  if (playerLevel === 'silver') return 'sub';
+  return 'vil';
+}
+
+function nextZoomLevel(level: ZoomLevel): ZoomLevel | null {
+  if (level === 'land') return 'dist';
+  if (level === 'dist') return 'sub';
+  if (level === 'sub') return 'vil';
+  return null;
+}
+
+function levelLabel(level: ZoomLevel, lang: 'sv' | 'en'): string {
+  if (level === 'land') return lang === 'sv' ? 'Nivå · Brons' : 'Level · Bronze';
+  if (level === 'dist') return lang === 'sv' ? 'Nivå · Brons' : 'Level · Bronze';
+  if (level === 'sub') return lang === 'sv' ? 'Nivå · Silver' : 'Level · Silver';
+  return lang === 'sv' ? 'Nivå · Guld' : 'Level · Gold';
+}
+
+function zoomTitle(zoom: ZoomState, lang: 'sv' | 'en'): string {
+  if (zoom.level === 'land') return lang === 'sv' ? 'Frankrike' : 'France';
+  if (zoom.level === 'dist') return lang === 'sv' ? 'Frankrike · Bourgogne' : 'France · Burgundy';
+  if (zoom.level === 'sub') return 'Bourgogne · Côte de Nuits';
+  return 'Côte de Nuits · Gevrey-Chambertin';
+}
+
+function zoomHelp(level: ZoomLevel, playerLevel: 'brons' | 'silver' | 'guld', lang: 'sv' | 'en'): string {
+  const cap = levelCap(playerLevel);
+  if (level === cap) {
+    return lang === 'sv'
+      ? 'Klicka ett område för att öppna frågorna om platsen.'
+      : 'Click an area to open the questions for the place.';
+  }
+  if (level === 'land') return lang === 'sv' ? 'Distrikten tänds. Klicka ett distrikt för att zooma in.' : 'The districts light up. Click a district to zoom in.';
+  if (level === 'dist') return lang === 'sv' ? 'Underdistrikten tänds. På silver går zoomen en nivå till.' : 'The sub-districts light up. At silver the zoom goes one more step.';
+  if (level === 'sub') return lang === 'sv' ? 'Byarna tänds. På guld går zoomen in på en by.' : 'The villages light up. At gold the zoom goes into a village.';
+  return '';
 }
 
 function Legend({ lang }: { lang: 'sv' | 'en' }) {
@@ -212,7 +358,7 @@ function statusLabel(s: string, lang: 'sv' | 'en'): string {
 }
 
 interface GlobeMeshProps {
-  data: GlobeData;
+  data: Globdata;
   statusById: Map<string, string>;
   litId: string | null;
   onPick: (countryId: string, countryName: string) => void;
@@ -226,25 +372,21 @@ function GlobeMesh({ data, statusById, litId, onPick, lang }: GlobeMeshProps) {
 
   return (
     <group>
-      {/* Sfär: havet */}
       <mesh>
         <sphereGeometry args={[R, 64, 64]} />
         <meshStandardMaterial color={OCEAN_COLOR} roughness={0.9} />
       </mesh>
 
-      {/* Vinländerna som konturer */}
       <lineSegments geometry={linesGeom}>
         <lineBasicMaterial vertexColors transparent opacity={0.95} linewidth={1} />
       </lineSegments>
 
-      {/* Markerat land */}
       {litLinesGeom && (
         <lineSegments geometry={litLinesGeom}>
           <lineBasicMaterial color={LIT_COLOR} linewidth={2} />
         </lineSegments>
       )}
 
-      {/* Klickbara mesh-ytor per vinland (osynlig, bara för raycasting) */}
       <group>
         {data.world
           .filter((c) => c.w)
@@ -258,7 +400,6 @@ function GlobeMesh({ data, statusById, litId, onPick, lang }: GlobeMeshProps) {
           ))}
       </group>
 
-      {/* Små vinländer: markör-sfärer */}
       <group>
         {data.points.map((pt) => (
           <PointMarker
@@ -274,18 +415,7 @@ function GlobeMesh({ data, statusById, litId, onPick, lang }: GlobeMeshProps) {
   );
 }
 
-function CountryPicker({
-  country,
-  radius,
-  onClick
-}: {
-  country: Country;
-  radius: number;
-  onClick: () => void;
-}) {
-  // Centroid-sfär med liten radie för klick-raycast. Att triangulera hela
-  // landspolygonen på sfärens yta är komplex nog att skjutas till en senare
-  // iteration; centroid räcker för att välja ett land på klick.
+function CountryPicker({ country, radius, onClick }: { country: Globdata['world'][number]; radius: number; onClick: () => void }) {
   const centroid = useMemo(() => geomCentroid(country.g), [country.g]);
   const pos = lonLatToVec3(centroid[0], centroid[1], radius);
   return (
@@ -296,17 +426,7 @@ function CountryPicker({
   );
 }
 
-function PointMarker({
-  point,
-  radius,
-  onClick,
-  lit
-}: {
-  point: Point;
-  radius: number;
-  onClick: () => void;
-  lit: boolean;
-}) {
+function PointMarker({ point, radius, onClick, lit }: { point: Globdata['points'][number]; radius: number; onClick: () => void; lit: boolean }) {
   const pos = lonLatToVec3(point.p[0], point.p[1], radius);
   const color = lit ? LIT_COLOR : STATUS_FILL[point.st] || STATUS_FILL.ny;
   return (
@@ -317,7 +437,6 @@ function PointMarker({
   );
 }
 
-/** Projicera (lon, lat) till en punkt på sfärens yta. */
 function lonLatToVec3(lon: number, lat: number, r: number): THREE.Vector3 {
   const phi = ((90 - lat) * Math.PI) / 180;
   const theta = ((lon + 180) * Math.PI) / 180;
@@ -328,7 +447,6 @@ function lonLatToVec3(lon: number, lat: number, r: number): THREE.Vector3 {
   );
 }
 
-/** Centroid av ett (Multi)Polygon: medelvärde av alla yttre-ring-punkter. */
 function geomCentroid(g: GeoJsonGeom): [number, number] {
   let sx = 0, sy = 0, n = 0;
   const polys: number[][][] = g.type === 'Polygon' ? [g.coordinates[0]] : g.coordinates.map((p) => p[0]);
@@ -343,14 +461,7 @@ function geomCentroid(g: GeoJsonGeom): [number, number] {
   return [sx / n, sy / n];
 }
 
-/** Bygg alla ländernas konturer till ett LineSegments-geometri med färger
- * per land-status. Returnerar BufferGeometry med `position` + `color`. */
-function buildLineSegments(
-  data: GlobeData,
-  statusById: Map<string, string>,
-  litId: string | null,
-  r: number
-): THREE.BufferGeometry {
+function buildLineSegments(data: Globdata, statusById: Map<string, string>, litId: string | null, r: number): THREE.BufferGeometry {
   const positions: number[] = [];
   const colors: number[] = [];
   const litCol = new THREE.Color(LIT_COLOR);
@@ -389,11 +500,7 @@ function buildLineSegments(
   return geom;
 }
 
-function buildLitLines(
-  data: GlobeData,
-  litId: string | null,
-  r: number
-): THREE.BufferGeometry | null {
+function buildLitLines(data: Globdata, litId: string | null, r: number): THREE.BufferGeometry | null {
   if (!litId) return null;
   const country = data.world.find((c) => c.id === litId);
   if (!country) return null;
@@ -411,7 +518,6 @@ function buildLitLines(
   return geom;
 }
 
-/** Extrahera alla yttre ringar ur GeoJSON-geometri. */
 function geomRings(g: GeoJsonGeom): number[][][] {
   if (g.type === 'Polygon') return g.coordinates;
   return g.coordinates.flat();

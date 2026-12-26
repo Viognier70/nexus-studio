@@ -57,6 +57,56 @@ dokumenterar borttagningen).
 Verifierat: `npm run typecheck` grön; `vitest run practice/__tests__/`
 26/26 grön.
 
+## ORDER 409 iter 6 — Del B: d3-geo + zoomen + G4-frågeflödet (2026-12-26)
+
+Anders beslut 2026-12-26: *"d3-geo: ja, lägg till det och bygg zoomen
+land → distrikt → underdistrikt → by, och frågeflödet G4 enligt D21
+del 3 version 3. Redovisa licensen i LICENSES_JORDGLOB.md."*
+
+**Levererat:**
+
+- `d3-geo ^3.1.2` + `d3-array ^3.2.5` + `@types/d3-geo` installerade
+  (ISC-licens). Krediterad i `LICENSES_JORDGLOB.md` §JavaScript-bibliotek.
+- `ui/practice/jordglob/globdataTypes.ts` — typer för
+  `public/assets/jordglob/globdata.json` (78 vinländer, 3 småland-punkter,
+  Frankrikes landsgräns, 8 distrikt, 5 underdistrikt, 9 byar).
+- `ui/practice/jordglob/JordglobZoomView.tsx` — 2D SVG ortografisk
+  projektion via `geoOrthographic()`/`geoPath()`. Fyra zoomnivåer
+  (`land`, `dist`, `sub`, `vil`) med centrum+skala per D21 v3-prototypen.
+  Zoom-animation: 1,2 s med `easeOutCubic`, gradvis ur blur 2,2→0 px;
+  namn tonas in först när animationen är klar (`data-settled`). Om
+  `reducedMotion` är satt → ingen interpolation.
+- `ui/practice/jordglob/JordglobQuestions.tsx` — G4-frågeflöde,
+  tre ämnen per plats (plats / ursprung / servering + fem till).
+  Visar "Kommer snart"-skärm tills Anders har godkänt frågorna.
+- `content/practice/jordglob/questionRegistry.ts` +
+  `data/fr-bourgogne.json` — mall för tre frågor om Bourgogne,
+  `approved: false, flagged: true` (Anders granskar innan de visas).
+- `JordglobView.tsx` uppdaterad: 3D-globe är kvar; klick på Frankrike
+  öppnar zoom-vyn. Zoomdjup styrs av `playerLevel` (brons→distrikt,
+  silver→underdistrikt, guld→by). Klick på en region i botten av
+  nivåstegen öppnar `JordglobQuestions`.
+- Brödsmula (`Crumbs`) för att hoppa tillbaka till tidigare zoom-nivå
+  eller globen; klickbara knappar följer medaljnivåns tak.
+- Test `order409JordglobQuestions.test.ts` — 4 fall. Totalt 30/30 grön.
+
+**Begränsningar (medvetet skjutet till senare):**
+
+- **Bara Frankrike har distrikt-data.** `globdata.json` (från D21 v3)
+  innehåller bara Frankrikes underindelningar. När Code hämtar Candiago-
+  databasen + Natural Earth admin-1 för fler länder läggs de till i
+  samma struktur utan kodändring. Spelaren som klickar ett annat
+  vinland får i dag bara landet markerat på globen.
+- **Inga frågor godkända.** Alla tre G4-frågor om Bourgogne är
+  `approved: false`. `JordglobQuestions` visar "Kommer snart"-skärm
+  tills Anders svarar.
+- **FPS-mätning** på zoom-vyn är inte gjord — samma verifiering som
+  Del 4 (3D-globen) ligger kvar.
+
+Verifierat: `npm run typecheck` grön; `npm run build` grön
+(5,06 MB bundle, inkl. d3-geo + 122 KB globdata); `vitest run
+practice/__tests__/` 30/30 grön.
+
 ## ORDER 409 iter 5 — Del 3 klar (2026-12-22)
 
 Anders instruktion: "fortsätt utan att stanna mellan delarna, pusha efter

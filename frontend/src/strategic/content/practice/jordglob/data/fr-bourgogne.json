@@ -1,0 +1,72 @@
+{
+  "regionId": "fr.bourgogne",
+  "note": "ORDER 409 iter 6 (Anders 2026-12-26) — MALL för G4-frågorna på Bourgogne, en fråga per ämne (platsen / ursprung och regler / servering och provning) enligt D21 del 3 v3. INTE godkänt innehåll: approved=false, flagged=true. Claude skriver, Anders granskar. Platser/druvor får nämnas som geografiska fakta; inga varumärken (validatorn söker). Ingen text kopieras från vinskolornas utbildningsmaterial.",
+  "questions": [
+    {
+      "id": "fr-bourgogne-plats-1",
+      "regionId": "fr.bourgogne",
+      "topic": "plats",
+      "prompt": {
+        "sv": "Vilken jord är vanligast i Côte d'Or?",
+        "en": "Which soil is most common in the Côte d'Or?"
+      },
+      "options": [
+        { "id": "a", "label": { "sv": "Kalksten och märgel", "en": "Limestone and marl" } },
+        { "id": "b", "label": { "sv": "Skiffer", "en": "Slate" } },
+        { "id": "c", "label": { "sv": "Granit", "en": "Granite" } },
+        { "id": "d", "label": { "sv": "Sand", "en": "Sand" } }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": {
+        "sv": "Côte d'Or ligger på kalksten och märgel från juratiden.",
+        "en": "The Côte d'Or lies on Jurassic limestone and marl."
+      },
+      "approved": false,
+      "flagged": true
+    },
+    {
+      "id": "fr-bourgogne-ursprung-1",
+      "regionId": "fr.bourgogne",
+      "topic": "ursprung",
+      "prompt": {
+        "sv": "Hur många nivåer har Bourgognes ursprungsbeteckningar?",
+        "en": "How many levels do Burgundy's appellations have?"
+      },
+      "options": [
+        { "id": "a", "label": { "sv": "Två", "en": "Two" } },
+        { "id": "b", "label": { "sv": "Tre", "en": "Three" } },
+        { "id": "c", "label": { "sv": "Fyra", "en": "Four" } },
+        { "id": "d", "label": { "sv": "Fem", "en": "Five" } }
+      ],
+      "correctOptionIds": ["c"],
+      "explanation": {
+        "sv": "Fyra: regional, by, premier cru och grand cru.",
+        "en": "Four: regional, village, premier cru and grand cru."
+      },
+      "approved": false,
+      "flagged": true
+    },
+    {
+      "id": "fr-bourgogne-servering-1",
+      "regionId": "fr.bourgogne",
+      "topic": "servering",
+      "prompt": {
+        "sv": "Vilken serveringstemperatur passar en röd bourgogne av pinot noir?",
+        "en": "Which serving temperature suits a red Burgundy from pinot noir?"
+      },
+      "options": [
+        { "id": "a", "label": { "sv": "8–10 °C", "en": "8–10 °C" } },
+        { "id": "b", "label": { "sv": "14–16 °C", "en": "14–16 °C" } },
+        { "id": "c", "label": { "sv": "18–20 °C", "en": "18–20 °C" } },
+        { "id": "d", "label": { "sv": "22–24 °C", "en": "22–24 °C" } }
+      ],
+      "correctOptionIds": ["b"],
+      "explanation": {
+        "sv": "Röd bourgogne av pinot noir serveras ofta vid 14–16 °C, svalare än kraftigare röda viner.",
+        "en": "Red Burgundy made from pinot noir is often served at 14–16 °C, cooler than fuller red wines."
+      },
+      "approved": false,
+      "flagged": true
+    }
+  ]
+}

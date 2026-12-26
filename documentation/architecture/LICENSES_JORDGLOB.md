@@ -12,6 +12,16 @@ Anders beslut i ORDER 409 Del 5:
 > vilken licens. Där inga öppna geodata finns ritas områdena in efter de
 > officiella dokument som definierar dem."
 
+## JavaScript-bibliotek (iter 6, Anders 2026-12-26: `d3-geo: ja`)
+
+| Bibliotek | Version | Licens | Notering |
+|---|---|---|---|
+| `d3-geo` | ^3.1.2 | ISC — © Mike Bostock, 2010-2024 | Används för ortografisk projektion i zoom-vyn (D21 del 3 v3 följer samma projektion). Prototypen använde `d3-geo.min.js` direkt; vi använder npm-paketet. |
+| `d3-array` | ^3.2.5 | ISC — © Mike Bostock, 2010-2024 | Dependency via `d3-geo`. |
+| `@types/d3-geo` | ^3.1.1 | MIT | TypeScript-typer, DefinitelyTyped. |
+
+ISC-licensen återges i `node_modules/d3-geo/LICENSE` + `node_modules/d3-array/LICENSE`. Båda är i praktiken ekvivalenta med 2-clause BSD och är kompatibla med spelets övriga licenser. Krediteringen görs i spelets "Om"-panel (ORDER 101) tillsammans med övriga tredjeparts-bibliotek.
+
 ## Dataset — status och licens
 
 | Källa | Täcker | Licens | Hämtat? | Noteringar |
