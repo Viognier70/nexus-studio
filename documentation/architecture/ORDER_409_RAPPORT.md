@@ -7,6 +7,59 @@
 `PROV_SERVICE_BRONS_UTKAST.md` (godkända av Anders 2026-12-26); Design levererar
 D21 under arbetets gång.
 
+## ORDER 409 iter 4 — fortsättning efter Designs D20/D21-leveranser (2026-12-26)
+
+Anders bekräftade beslut:
+1. **Ingen platinanivå.** Bara brons, silver, guld. Rättad i types + tester.
+2. **`smallCountry`** gäller BARA fysiskt små länder (Malta, Mauritius), inte
+   "låg produktion". Rättad i `world-skeleton.json`.
+3. **Senaste versionerna av varje leverans** i `documentation/leveranser/d20-d21/`:
+   D20 omg 1-2, D21 del 1-2 version 2 (Stensötas tio + Teaterns nio
+   underkategorier), D21 del 3 version 3 (78 vinländer).
+
+Nu levererat (iter 4):
+
+**Del 5 klar** — värden för övad/säker/svag i `balance.ts PRACTICE`:
+- `roundSize: 5`, `rundorPassThreshold: 4`, `sakerLookback: 2`, `svagMaxRatt: 3`,
+  `examPassThreshold: 6`, `examSize: 8`.
+- `content/practice/types.ts` importerar nu från balance.ts (sim/ och
+  strategic/ läser samma källa).
+
+**Del 1 klar (minimum viable)** — koppla in i spelet:
+- `SimulationState.practice?: { results, exams }` tillagd (valfri → äldre
+  sparfiler fungerar). Reducer-handlers `PRACTICE_RECORD_ROUND` + `EXAM_RECORD_RESULT`.
+- `D18Paviljongerna` har en "Öva"-knapp per paviljong (`d18-pav-practice-${id}`).
+- `StrategicApp` monterar `<PracticeRoom>` när `practiceOpen` är satt.
+  Läser `sim.practice.results/exams` och mappar till PracticeRoom-props.
+  Default: bronsprov-kortet är alltid synligt även om ingen exam-state finns.
+- Språkval från `useLanguage()`.
+
+**Routing** från PracticeRoom.onStartRound/onStartExam → faktiska
+spelformsrundor hanteras när spelformsroutern byggs (Del 3).
+
+### Kvarstår i iter 4
+
+- **Del 2 — Övningsrummet enligt D21 del 1 styling.** PracticeRoom
+  renderar innehållet inom säker yta (92 px uppifrån), men final
+  Design-styling från D21 LEVERANSNOT v2 behöver klickas in: layout
+  1110×475 px i 1200×650, specifika färger/ikoner/typsnitt per paviljong.
+- **Del 3 — 7 spelformer F2/F3/F5/F6/F7/F9/F10.** Typerna är definierade
+  i `forms/types.ts`; F1 + F8 finns redan. F3/F4/F9/F10 reglerna behålls
+  per Anders (iter 2 beslut 5). F5 använder D20 omg 1-2 bilder.
+- **Del 4 — Jordgloben i 3D (Three.js sphere + Natural Earth + AVA).**
+  V3-globdata i `leveranser/d20-d21/D21 - del 3 - jordgloben/` är
+  grunden för kartdatan (78 länder). Natural Earth (CC0) + AVA (CC0) +
+  licenser för Candiago 2022 + Wine Australia/NZ GIs/SA WofO ska
+  verifieras och redovisas i LICENSES_JORDGLOB.md + i spelets Om-panel.
+- **Skärmbilder i fem format** av övningsrummet + varje spelform +
+  jordgloben — görs efter att Del 2-4 är klara.
+
+Spelbarhet idag: Anders kan öppna Måltidens hus → välja en paviljong →
+klicka "Öva" → se övningsrummets översikt med kort per underkategori.
+Rundor och prov faller i tomma callbacks tills Del 3 bygger routern.
+
+---
+
 ## ORDER 409 iter 2 — Anders beslut 2026-12-26 efter D21-godkännandet
 
 1. **Det dubbla greppet tas bort ur jordgloben och provningen.** Fråga 3 i det
