@@ -1,0 +1,143 @@
+{
+  "note": "ORDER 409 Del 5 — skelett-data för jordgloben. Bara ett urval länder som placeholder tills Natural Earth + Candiago m.fl. + UC Davis AVA + myndighets-kartor är hämtade. Riktiga polygoner läggs in i etapper med källa dokumenterad i LICENSES_JORDGLOB.md.",
+  "regions": [
+    {
+      "id": "fr",
+      "level": "country",
+      "nameSv": "Frankrike",
+      "nameEn": "France",
+      "nameLocal": "France",
+      "parentId": null,
+      "point": { "lat": 46.2, "lon": 2.2 },
+      "sources": ["natural-earth-admin-0 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "fr.bourgogne",
+      "level": "district",
+      "nameSv": "Bourgogne",
+      "nameEn": "Burgundy",
+      "nameLocal": "Bourgogne",
+      "parentId": "fr",
+      "point": { "lat": 47.2, "lon": 4.5 },
+      "sources": ["candiago-2022 (placeholder: hämtas, licens kontrolleras)"],
+      "denomination": { "kind": "DOP", "id": "DOP-Bourgogne" },
+      "analogTasting": null
+    },
+    {
+      "id": "fr.bourgogne.cote-de-nuits",
+      "level": "subdistrict",
+      "nameSv": "Côte de Nuits",
+      "nameEn": "Côte de Nuits",
+      "nameLocal": "Côte de Nuits",
+      "parentId": "fr.bourgogne",
+      "point": { "lat": 47.14, "lon": 4.98 },
+      "sources": ["candiago-2022 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "fr.bourgogne.cote-de-nuits.gevrey-chambertin",
+      "level": "village",
+      "nameSv": "Gevrey-Chambertin",
+      "nameEn": "Gevrey-Chambertin",
+      "nameLocal": "Gevrey-Chambertin",
+      "parentId": "fr.bourgogne.cote-de-nuits",
+      "point": { "lat": 47.231, "lon": 4.966 },
+      "sources": ["placeholder — officiell ursprungsbeteckning"],
+      "denomination": { "kind": "DOP", "id": "DOP-Gevrey-Chambertin" },
+      "analogTasting": null
+    },
+    {
+      "id": "us",
+      "level": "country",
+      "nameSv": "USA",
+      "nameEn": "United States",
+      "nameLocal": "United States",
+      "parentId": null,
+      "point": { "lat": 39.5, "lon": -98.35 },
+      "sources": ["natural-earth-admin-0 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "us.napa-valley",
+      "level": "district",
+      "nameSv": "Napa Valley AVA",
+      "nameEn": "Napa Valley AVA",
+      "nameLocal": "Napa Valley",
+      "parentId": "us",
+      "point": { "lat": 38.5, "lon": -122.3 },
+      "sources": ["uc-davis-ava (CC0)"],
+      "denomination": { "kind": "AVA", "id": "AVA-Napa-Valley", "url": "https://avaproject.ucdavis.edu/" },
+      "analogTasting": null
+    },
+    {
+      "id": "au",
+      "level": "country",
+      "nameSv": "Australien",
+      "nameEn": "Australia",
+      "nameLocal": "Australia",
+      "parentId": null,
+      "point": { "lat": -25.0, "lon": 134.0 },
+      "sources": ["natural-earth-admin-0 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "au.barossa",
+      "level": "district",
+      "nameSv": "Barossa",
+      "nameEn": "Barossa",
+      "nameLocal": "Barossa",
+      "parentId": "au",
+      "point": { "lat": -34.5, "lon": 138.95 },
+      "sources": ["wine-australia-gi-maps (licens kontrolleras)"],
+      "denomination": { "kind": "GI", "id": "GI-Barossa" },
+      "analogTasting": null
+    },
+    {
+      "id": "nz",
+      "level": "country",
+      "nameSv": "Nya Zeeland",
+      "nameEn": "New Zealand",
+      "nameLocal": "Aotearoa New Zealand",
+      "parentId": null,
+      "point": { "lat": -41.0, "lon": 174.0 },
+      "sources": ["natural-earth-admin-0 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "nz.marlborough",
+      "level": "district",
+      "nameSv": "Marlborough",
+      "nameEn": "Marlborough",
+      "nameLocal": "Marlborough",
+      "parentId": "nz",
+      "point": { "lat": -41.5, "lon": 173.8 },
+      "sources": ["nz-geographical-indications-register (licens kontrolleras)"],
+      "denomination": { "kind": "GI", "id": "GI-Marlborough" },
+      "analogTasting": null
+    },
+    {
+      "id": "za",
+      "level": "country",
+      "nameSv": "Sydafrika",
+      "nameEn": "South Africa",
+      "nameLocal": "South Africa",
+      "parentId": null,
+      "point": { "lat": -30.56, "lon": 22.94 },
+      "sources": ["natural-earth-admin-0 (placeholder)"],
+      "analogTasting": null
+    },
+    {
+      "id": "za.stellenbosch",
+      "level": "district",
+      "nameSv": "Stellenbosch",
+      "nameEn": "Stellenbosch",
+      "nameLocal": "Stellenbosch",
+      "parentId": "za",
+      "point": { "lat": -33.93, "lon": 18.86 },
+      "sources": ["za-wine-of-origin-register (licens kontrolleras)"],
+      "denomination": { "kind": "WofO", "id": "WofO-Stellenbosch" },
+      "analogTasting": null
+    }
+  ]
+}
