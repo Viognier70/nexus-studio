@@ -98,6 +98,11 @@ function AxisSummary({ visit }: { visit: PavilionVisitState }) {
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** ORDER 409c (Anders 2026-12-26) — öppnar ORDER 409:s PracticeRoom för
+   * en paviljong. När prop:en är satt visas en "Öva"-knapp per paviljong
+   * i medaljerna-vyn (MD1) som tar spelaren direkt in i övningsrummet.
+   * Utan prop:en döljs knappen (så gamla tester fortfarande passerar). */
+  onOpenPractice?: (pavilion: PavilionKey) => void;
 }
 
 // En nyckel per besök, så att ögonblicket (MD2) visas en gång per medalj.
@@ -105,7 +110,7 @@ function visitKey(v: PavilionVisitState): string {
   return `${v.pavilion}:${v.level}:${v.questionIds.join(',')}`;
 }
 
-export function MaltidensHusDialog({ open, onClose }: Props) {
+export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
   const still = usePrefersReducedMotion();
@@ -185,7 +190,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     if (visit.mode === 'exam' && !r.passed) lines.push(h.need(numberWord(EXAM.correctToPass), numberWord(r.total)));
     const shown: MedalLevelId | undefined = r.passed ? visit.level : sim.medals[visit.pavilion];
     return (
-      <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+      <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
         <div data-testid="visit-result" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
           <header className="nxs-head" data-testid="screen-O2">
             <div>
@@ -259,7 +264,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
     const pavilionName = k.pavilions[visit.pavilion];
     const ps = strings.screens.house.practiceStart;
     return (
-      <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+      <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
         <div data-testid="practice-start" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
           <header className="nxs-head">
             <div>
@@ -454,7 +459,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
   // MD1 — medaljerna, och vägen till övning och prov.
   const slotsLeft = scheduleSlotsLeft(sim);
   return (
-    <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+    <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
       <div className="nxs-mtable-row" style={{ borderBottom: '1px solid var(--nx-rule)', alignItems: 'end', minHeight: 0, paddingBottom: 'calc(24 * var(--nx-u))' }} data-testid="screen-MD1">
         <div>
           <div className="nx-label nx-accent-text">{k.houseHeading}</div>
@@ -501,13 +506,27 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
                   {p === 'maltidbiblioteket' && (
                     <NxButton kind="quiet" testId="open-knowledge-foundation" onClick={openKnowledgeFoundation}>{strings.knowledgeBase.open}</NxButton>
                   )}
+                  {/* ORDER 409c (Anders 2026-12-26) — "Öva" öppnar ORDER 409:s
+                   * övningsrum (PracticeRoom) med underkategorier, F1–F10 och
+                   * (för Stensöta) jordgloben. Alltid öppen; ger evidens men
+                   * inga krediter. Visas bara när StrategicApp sätter
+                   * onOpenPractice. */}
+                  {onOpenPractice && (
+                    <NxButton
+                      kind="quiet"
+                      testId={`md1-practice-${p}`}
+                      onClick={() => onOpenPractice(p)}
+                    >
+                      {k.practice}
+                    </NxButton>
+                  )}
                   <NxButton
                     kind="quiet"
                     testId={`practice-${p}`}
                     disabled={!canVisit(sim, p, 'practice')}
                     onClick={() => dispatch({ type: 'VISIT_PAVILION', pavilion: p, mode: 'practice' })}
                   >
-                    {k.practice}
+                    {onOpenPractice ? strings.knowledge.practiceOld : k.practice}
                   </NxButton>
                   <NxButton
                     kind="quiet"

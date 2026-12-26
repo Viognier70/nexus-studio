@@ -307,7 +307,7 @@ export function BankDialog({ open, onClose }: Props) {
   // introOffer); banken lånar ut först vid köpet av vinbaren.
   if (sim.introduction && current === null) {
     return (
-      <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={e.bankHeading} data-testid="bank-dialog">
+      <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={e.bankHeading} data-testid="bank-dialog">
         <div data-testid="screen-B0-truck">
           <Header label={sb.firstLabel(weekday)} heading={sb.firstHeading} />
         </div>
@@ -332,7 +332,7 @@ export function BankDialog({ open, onClose }: Props) {
     ? `${weekday} · ${e.settlement.heading} · ${e.bankHeading}`
     : `${weekday} · ${e.bankHeading}`;
   return (
-    <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={e.bankHeading} data-testid="bank-dialog">
+    <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={e.bankHeading} data-testid="bank-dialog">
       <div data-testid="screen-B1">
         <Header label={label} heading={sb.heading} />
       </div>

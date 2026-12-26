@@ -76,7 +76,7 @@ export function HistoryScreen({ onClose }: Props) {
   const maxWs = Math.max(0.3, ...kitchenRows.map((r) => r.wasteShare));
 
   return (
-    <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={h.heading} data-testid="history-screen" style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={h.heading} data-testid="history-screen" style={{ display: 'flex', flexDirection: 'column' }}>
       <header className="nxs-head">
         <div>
           <div className="nx-label nx-accent-text">{h.kicker}</div>

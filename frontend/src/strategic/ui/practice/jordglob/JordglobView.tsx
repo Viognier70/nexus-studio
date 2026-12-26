@@ -39,6 +39,12 @@ const LIT_COLOR = '#f0cd82';
 
 type Mode = 'globe' | 'zoom' | 'questions';
 
+/** Länder som kan väljas direkt via knapp i stället för att snurras fram i
+ * 3D. Lägg till fler här när globdata.json har distrikt-data för dem. */
+const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
+  { id: 'FRA' }
+];
+
 interface ZoomState {
   country: string; // 'FRA' etc.
   level: ZoomLevel;
@@ -187,6 +193,31 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
 
           <aside className="nx-jordglob-panel">
             <Legend lang={lang} />
+            {/* ORDER 409c (Anders 2026-12-26) — "Välj plats själv" per D21
+             * del 3 v3: en lista med de vinländer som har zoom-data, så
+             * spelaren kan välja plats utan att behöva snurra fram den i
+             * 3D. Just nu är bara Frankrike med i globdata.json; när fler
+             * länder har distrikt-data läggs de till här. */}
+            <div className="nx-jordglob-picks" data-testid="jordglob-picks">
+              <span className="nx-practice-exam-cap">
+                {lang === 'sv' ? 'Välj plats själv' : 'Choose a place'}
+              </span>
+              {CHOOSABLE_COUNTRIES.map((cc) => {
+                const country = data.world.find((c) => c.id === cc.id);
+                if (!country) return null;
+                return (
+                  <button
+                    key={cc.id}
+                    type="button"
+                    className="nx-jordglob-pick-btn"
+                    onClick={() => handleCountryPick(cc.id, country.n[lang === 'sv' ? 0 : 1])}
+                    data-testid={`jordglob-pick-${cc.id}`}
+                  >
+                    {country.n[lang === 'sv' ? 0 : 1]}
+                  </button>
+                );
+              })}
+            </div>
             {lit && (
               <div className="nx-jordglob-lit" data-testid="jordglob-lit">
                 <span className="nx-practice-exam-cap">

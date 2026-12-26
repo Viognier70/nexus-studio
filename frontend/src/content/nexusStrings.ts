@@ -1819,6 +1819,9 @@ export const TABLE = {
     medalsHeading: { sv: 'Medaljer', en: 'Medals' },
     noMedalsYet: { sv: 'Inga medaljer ännu', en: 'No medals yet' },
     practice: { sv: 'Öva', en: 'Practise' },
+    /** ORDER 409c (Anders 2026-12-26) — den gamla frågebanksövningen, kvar
+     * som "Öva · fråga" medan ORDER 409:s nya övningsrum rullar ut. */
+    practiceOld: { sv: 'Öva · fråga', en: 'Practise · q&a' },
     exam: { sv: (level: string) => `Prov: ${level}`, en: (level: string) => `Exam: ${level}` },
     examDone: { sv: 'Platina är taget', en: 'Platinum earned' },
     theatreLocked: {

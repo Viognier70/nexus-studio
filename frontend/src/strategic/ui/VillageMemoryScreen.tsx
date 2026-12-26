@@ -22,7 +22,7 @@ export function VillageMemoryScreen({ onClose }: Props) {
   const signature = hasSignatureDish(sim);
 
   return (
-    <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={m.heading} data-testid="village-memory-screen" style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={m.heading} data-testid="village-memory-screen" style={{ display: 'flex', flexDirection: 'column' }}>
       <header className="nxs-head">
         <div>
           <div className="nx-label nx-accent-text">{m.kicker}</div>

@@ -599,7 +599,16 @@ function StrategicShell() {
       <HudBottom />
       {/* ORDER 380C §3 (Anders 2026-12-10) — stängning av Måltidens hus rensar också
           en kvarglömd inspektion så D14d-köket inte skymtar bakom morgonpanelerna. */}
-      <MaltidensHusDialog open={houseOpen} onClose={() => { simDispatch({ type: 'INSPEKTION_CLOSE' }); setHouseOpen(false); }} />
+      {/* ORDER 409c (Anders 2026-12-26) — "Öva" per paviljong öppnar ORDER
+          409:s nya övningsrum (PracticeRoom). Vägen är: morgonen →
+          Måltidens hus → medaljerna-raden (MD1) → Öva → PracticeRoom. För
+          Stensöta öppnar "Snurra jordgloben" i övningsrummet jordgloben;
+          klick på Frankrike zoomar in enligt D21 del 3 v3. */}
+      <MaltidensHusDialog
+        open={houseOpen}
+        onClose={() => { simDispatch({ type: 'INSPEKTION_CLOSE' }); setHouseOpen(false); }}
+        onOpenPractice={(pavilion) => { setHouseOpen(false); setPracticeOpen(pavilion); }}
+      />
       {/* ORDER 271 — mentorn (M1/M2) inne i .gb-root, så att banken, huset och tidningen ligger över den. */}
       <MentorPanel />
       {/*

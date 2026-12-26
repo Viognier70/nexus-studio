@@ -1,0 +1,158 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Preview-sidan laddade startskärmen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "new-game",
+        "label": "Klickade Nytt spel; namnregistreringen är öppen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register",
+        "label": "Fyllde i namn och signerade",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "OpeningSequence hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-house",
+        "label": "Klickade Måltidens hus i MenuRail",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "house-open",
+        "label": "Måltidens hus är öppet (medaljerna-sidan MD1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "md1-practice",
+        "label": "Klickade Öva vid Stensöta (md1-practice-stensota)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice-room",
+        "label": "Övningsrummet för Stensöta är öppet",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "snurra",
+        "label": "Klickade Snurra jordgloben",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "jordglob",
+        "label": "Jordgloben är monterad med canvas",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "pick-france",
+        "label": "Klickade Frankrike; zoom-vyn är igång",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "zoom-mounted",
+        "label": "Zoom-vyn är monterad (data-level=land)",
+        "ok": true,
+        "detail": "land"
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Preview-sidan laddade startskärmen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "new-game",
+        "label": "Klickade Nytt spel; namnregistreringen är öppen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register",
+        "label": "Fyllde i namn och signerade",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "OpeningSequence hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-house",
+        "label": "Klickade Måltidens hus i MenuRail",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "house-open",
+        "label": "Måltidens hus är öppet (medaljerna-sidan MD1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "md1-practice",
+        "label": "Klickade Öva vid Stensöta (md1-practice-stensota)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice-room",
+        "label": "Övningsrummet för Stensöta är öppet",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "snurra",
+        "label": "Klickade Snurra jordgloben",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "jordglob",
+        "label": "Jordgloben är monterad med canvas",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "pick-france",
+        "label": "Klickade Frankrike; zoom-vyn är igång",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "zoom-mounted",
+        "label": "Zoom-vyn är monterad (data-level=land)",
+        "ok": true,
+        "detail": "land"
+      }
+    ]
+  }
+]

@@ -135,7 +135,7 @@ export function InspektionScreen({ onClose }: Props) {
     // syntes i stället för inspektionsköket. Före fixet gav DOM-probe inspektion-screen:true
     // men skärmbilden visade morgonen. Tysta fixet: lägg till `nx-screen`.
     <div
-      className="nx nx-screen nxs-over"
+      className="nx nx-screen nxs-over nx-safe-area"
       role="dialog"
       aria-modal="true"
       aria-label={t.heading}
