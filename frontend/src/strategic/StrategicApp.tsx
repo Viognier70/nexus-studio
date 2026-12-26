@@ -33,6 +33,7 @@ import { D18Inledning } from './opening/D18Inledning';
 import { D18Hyttebanken } from './business/D18Hyttebanken';
 import { D18Paviljongerna } from './knowledge/ui/D18Paviljongerna';
 import { PracticeRoom } from './ui/practice/PracticeRoom';
+import { JordglobView } from './ui/practice/jordglob/JordglobView';
 import { PracticeRunner } from './ui/practice/PracticeRunner';
 import { subcategoriesFor as practiceSubcategoriesFor } from './content/practice/types';
 import { tasksFor as practiceTasksFor } from './content/practice/taskRegistry';
@@ -172,6 +173,7 @@ function StrategicShell() {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   // ORDER 409 Del 1 (Anders 2026-12-26) — övningsrummet öppnas för en paviljong.
   const [practiceOpen, setPracticeOpen] = useState<PavilionKey | null>(null);
+  const [jordglobOpen, setJordglobOpen] = useState<boolean>(false);
   // ORDER 409 Del 3 (Anders 2026-12-26) — rundan eller provet i gång.
   const [practiceRound, setPracticeRound] = useState<null | import('./content/practice/types').Subcategory>(null);
   const [practiceExam, setPracticeExam] = useState<null | import('./content/practice/types').ExamState>(null);
@@ -696,10 +698,19 @@ function StrategicShell() {
             practiceResults={practiceState.results as unknown as import('./content/practice/types').PracticeResult[]}
             onStartRound={(sub) => setPracticeRound(sub)}
             onStartExam={(exam) => setPracticeExam(exam)}
+            onOpenJordglob={pav === 'stensota' ? () => setJordglobOpen(true) : undefined}
             onClose={() => setPracticeOpen(null)}
           />
         );
       })()}
+      {/* ORDER 409 Del 4 — Jordgloben, 3D-vy över vinvärlden. */}
+      {jordglobOpen && (
+        <JordglobView
+          lang={strategicLang === 'en' ? 'en' : 'sv'}
+          practiceResults={sim.practice?.results as unknown as import('./content/practice/types').PracticeResult[] | undefined}
+          onClose={() => setJordglobOpen(false)}
+        />
+      )}
       {/* ORDER 409 Del 3 — en övningsrunda i gång. Tar uppgifter från
           tasksFor(subcategory.id); om tom visas "Kommer snart". */}
       {practiceRound && (() => {

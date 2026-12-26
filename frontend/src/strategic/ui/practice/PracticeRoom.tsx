@@ -25,6 +25,8 @@ export interface PracticeRoomProps {
   practiceResults: PracticeResult[];
   onStartRound: (subcategory: Subcategory) => void;
   onStartExam: (exam: ExamState) => void;
+  /** Stensöta: öppna jordgloben för F4-rundan. */
+  onOpenJordglob?: () => void;
   onClose: () => void;
 }
 
@@ -55,6 +57,7 @@ export function PracticeRoom({
   practiceResults,
   onStartRound,
   onStartExam,
+  onOpenJordglob,
   onClose
 }: PracticeRoomProps) {
   const subs = subcategoriesFor(pavilionId);
@@ -117,6 +120,15 @@ export function PracticeRoom({
       </div>
 
       <div className="nx-practice-foot">
+        {pavilionId === 'stensota' && onOpenJordglob && (
+          <button
+            type="button"
+            onClick={onOpenJordglob}
+            data-testid="practice-open-jordglob"
+          >
+            {lang === 'sv' ? 'Snurra jordgloben' : 'Spin the globe'}
+          </button>
+        )}
         <button type="button" onClick={onClose} data-testid="practice-close">
           {lang === 'sv' ? 'Stäng' : 'Close'}
         </button>
