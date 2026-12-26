@@ -1,11 +1,57 @@
 # ORDER 409 Rapport — Övningsspelen och jordgloben
 
-**Datum:** 2026-12-26 (iter 1), uppdaterad 2026-12-26 (iter 2)
+**Datum:** 2026-12-26 (iter 1), uppdaterad 2026-12-26 (iter 2, 3, 4), 2026-12-22 (iter 5)
 **Gren:** `order-409` (från `order-400` när ORDER 408 var klar)
 **Ordern:** `documentation/orders/ORDER_409_OVNINGSSPEL_OCH_JORDGLOBEN.md`
 **Underlag:** `FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md`, `VINVARLDEN_JORDGLOBEN.md`,
 `PROV_SERVICE_BRONS_UTKAST.md` (godkända av Anders 2026-12-26); Design levererar
-D21 under arbetets gång.
+D20/D21 under arbetets gång.
+
+## ORDER 409 iter 5 — Del 3 klar (2026-12-22)
+
+Anders instruktion: "fortsätt utan att stanna mellan delarna, pusha efter
+varje del, ändra ordningen så att Del 3 görs först (så provet fungerar på
+riktigt), sedan Del 2 (styling), sedan Del 4 (jordgloben)".
+
+**Del 3 klar** — router + sju spelformer + prov + portfolio-evidens.
+Commit `596868cf` pushat till `origin/order-409`.
+
+- `PracticeRunner.tsx` routar till rätt spelform utifrån `task.form`,
+  samlar rundresultat (5 uppgifter) eller provresultat (8 uppgifter).
+- Sju nya formulärkomponenter:
+  - `SorteraForm` (F2) — flytta rader upp/ner till rätt ordning.
+  - `OrdningForm` (F3) — samma mekanik men processens steg.
+  - `LaggPaPlatsForm` (F5) — klicka föremål → klicka zon. Använder
+    `task.imageId` som placeholder tills D20-bilder knyts in i Del 2.
+  - `BlindaGlasetForm` (F6) — avslöjar ledtrådar en i taget; ingen
+    scoring utan "ledtrådar använda"-mätare (grepp-logg senare).
+  - `RaknaForm` (F7) — numerisk inmatning, rätt inom `tolerance`.
+  - `RusningenForm` (F9) — tidspressat händelseflöde med nedräkning.
+  - `DilemmaForm` (F10) — per Anders: inget rätt svar visas, bara
+    "Det här hände" efter inlämning.
+- Simulering sparar resultat: `PRACTICE_RECORD_ROUND` / `EXAM_RECORD_RESULT`
+  i reducern uppdaterar `SimulationState.practice.results/exams`.
+  `prevRoundCorrect` roteras så "säker"-statusen fungerar.
+- Prov låses om <6 av 8 rätt; `wrongSubcategoryIds` sparas; låser upp
+  när varje fel har ≥4 av 5 i senaste rundan.
+- `PortfolioScreen` fick ny "Övning"-sektion per axel (veta/göra/bedöma)
+  som visar `practiceEvidence(sim.practice.results)`.
+- Fem nya uppgiftsfiler med `approved:false, flagged:true` tills Anders
+  godkänner: `stensota-provning`, `stensota-ovriga-drycker`,
+  `stensota-glas`, `gastteater-dukning`, `gastteater-gastbemotande`.
+
+Verifierat: `npm run typecheck` grön. Spelbarhet idag: Anders kan
+öppna Måltidens hus → välja en paviljong → "Öva" → välja underkategori
+→ spela runda (5 uppgifter) → se antal rätt / 5 → se resultatet i
+portföljen under rätt axel. Bronsprovet (8 uppgifter) fungerar också
+med låsning/upplåsning.
+
+### Kvarstår i iter 5
+
+- **Del 2 — Övningsrummet enligt D21 del 1 v2** (nästa).
+- **Del 4 — Jordgloben 3D** (efter Del 2).
+- **Skärmbilder i fem format** — efter Del 2+4.
+- **Anders godkännande av de 7 nya frågorna** i de fem datafilerna.
 
 ## ORDER 409 iter 4 — fortsättning efter Designs D20/D21-leveranser (2026-12-26)
 
