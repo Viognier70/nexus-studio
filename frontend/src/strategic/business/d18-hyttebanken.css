@@ -26,6 +26,12 @@
   font-family: 'Young Serif', Georgia, serif;
   font-size: 34px;
   color: #efc75e;
+  /* ORDER 408 Del 2 (Anders 2026-12-26): "Hyttebanken" ska aldrig brytas
+   * mitt i ordet ("Hyttebanke n") i smala kolumner. */
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: manual;
+  white-space: nowrap;
 }
 .nx-d18-bank-close {
   width: 36px; height: 36px; border-radius: 50%;

@@ -46,6 +46,16 @@
   gap: 14px;
   flex: 1 1 auto;
   min-height: 0;
+  /* ORDER 408 Del 2 (Anders 2026-12-26): alla fem paviljonger ska synas utan
+   * scroll i 1200×650. Vid trängre höjd (<700 px) läggs de i två rader
+   * (3 + 2) så kortens höjd räcker för rubrik + text. Vid mycket smalt
+   * fönster (<900 px bredd) går de till lodrät scroll i stället. */
+}
+@media (max-height: 700px) {
+  .nx-d18-pav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); overflow-y: auto; }
+}
+@media (max-width: 900px) {
+  .nx-d18-pav-grid { grid-template-columns: 1fr; overflow-y: auto; }
 }
 
 .nx-d18-pav-card {
