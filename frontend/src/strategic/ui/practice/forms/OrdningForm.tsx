@@ -21,6 +21,11 @@ export function OrdningForm({ task, lang, onSubmit }: OrdningFormProps) {
   return (
     <div className="nx nx-safe-area" data-testid="form-ordning" data-form="F3">
       <h2 className="nx-heading">{lang === 'sv' ? task.prompt.sv : task.prompt.en}</h2>
+      {/* ORDER 410 Del 2 fynd 2 (Anders 2026-12-26) — "Dra eller använd pilarna".
+          Dragstöd flaggat: pilarna fungerar; drag läggs till i egen iteration. */}
+      <p className="nx-small nx-muted" data-testid="form-ordning-hint">
+        {lang === 'sv' ? 'Dra eller använd pilarna för att flytta steget.' : 'Drag or use the arrows to move the step.'}
+      </p>
       <ol style={{ listStyle: 'none', padding: 0, margin: '16px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {order.map((it, i) => (
           <li key={it} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 10, border: '1px solid var(--nx-rule)', borderRadius: 8, background: 'var(--w-paper, #f5ead5)', color: 'var(--w-ink, #2a1c13)' }}>

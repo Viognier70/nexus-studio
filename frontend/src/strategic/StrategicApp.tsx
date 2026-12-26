@@ -255,6 +255,12 @@ function StrategicShell() {
     setHouseOpen(false);
     setBuyOpen(false);
     setBankOpen(false);
+    // ORDER 410 Del 2 fynd 1 (Anders 2026-12-26) — en panel i taget: stäng
+    // även ORDER 409:s PracticeRoom, jordgloben och pågående runda/prov.
+    setPracticeOpen(null);
+    setJordglobOpen(false);
+    setPracticeRound(null);
+    setPracticeExam(null);
     newspaper.close();
   }, [newspaper]);
   const openOnly = useCallback((open: () => void) => () => {

@@ -475,6 +475,10 @@ export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
         const unlocked = isPavilionUnlocked(sim, p);
         const isFresh = fresh?.pavilion === p;
         if (!unlocked) {
+          // Anders tillägg till ORDER 410 Del 2 (2026-12-26): alla fem
+          // paviljongerna ska finnas i listan med Öva. ORDER 409 regel 1:
+          // övningen är alltid öppen. Låset gäller provet (next exam-level),
+          // inte övningen.
           return (
             <div key={p} className="nxs-mtable-row" data-locked="true" data-testid={`pavilion-${p}`}>
               <div className="nxs-mtable-name">
@@ -482,6 +486,17 @@ export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
                 <div>
                   <div className="nx-mid">{k.pavilions[p]}</div>
                   <div className="nxs-row-sub" data-testid={`medal-${p}`}>{held ? k.medalLine(k.medals[held]) : k.noMedal}</div>
+                  <div className="nxs-mtable-actions">
+                    {onOpenPractice && (
+                      <NxButton
+                        kind="quiet"
+                        testId={`md1-practice-${p}`}
+                        onClick={() => onOpenPractice(p)}
+                      >
+                        {k.practice}
+                      </NxButton>
+                    )}
+                  </div>
                 </div>
               </div>
               <div className="nx-body" style={{ gridColumn: '2 / span 4', fontWeight: 700 }}>{k.theatreLocked}</div>
@@ -506,11 +521,11 @@ export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
                   {p === 'maltidbiblioteket' && (
                     <NxButton kind="quiet" testId="open-knowledge-foundation" onClick={openKnowledgeFoundation}>{strings.knowledgeBase.open}</NxButton>
                   )}
-                  {/* ORDER 409c (Anders 2026-12-26) — "Öva" öppnar ORDER 409:s
-                   * övningsrum (PracticeRoom) med underkategorier, F1–F10 och
-                   * (för Stensöta) jordgloben. Alltid öppen; ger evidens men
-                   * inga krediter. Visas bara när StrategicApp sätter
-                   * onOpenPractice. */}
+                  {/* ORDER 409c + Anders 2026-12-26 (tillägg Del 2): en enda
+                   * väg in — "Öva" leder till ORDER 409:s övningsrum
+                   * (PracticeRoom). Den gamla vägen (`practice-${p}` som
+                   * dispatchade VISIT_PAVILION mode=practice → gamla
+                   * questionBank-övningen) är borttagen. Prov-knappen kvar. */}
                   {onOpenPractice && (
                     <NxButton
                       kind="quiet"
@@ -520,14 +535,6 @@ export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
                       {k.practice}
                     </NxButton>
                   )}
-                  <NxButton
-                    kind="quiet"
-                    testId={`practice-${p}`}
-                    disabled={!canVisit(sim, p, 'practice')}
-                    onClick={() => dispatch({ type: 'VISIT_PAVILION', pavilion: p, mode: 'practice' })}
-                  >
-                    {onOpenPractice ? strings.knowledge.practiceOld : k.practice}
-                  </NxButton>
                   <NxButton
                     kind="quiet"
                     testId={`exam-${p}`}
