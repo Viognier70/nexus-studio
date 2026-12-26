@@ -22,11 +22,13 @@
     },
     {
       "id": "bildval-fisk-bestick",
-      "pavilion": "stensota",
-      "axis": "phronesis",
-      "spar": "sommellerie",
+      "_comment": "ORDER 408 Del 5 (Anders 2026-12-26): flyttad från sommelierens bronsprov till service. Besticken ska ritas större i rutorna, med tydliga särdrag. Ingen text under bilderna som avslöjar svaret.",
+      "pavilion": "metodkoket",
+      "axis": "techne",
+      "spar": "service",
+      "track": "service",
       "level": "brons",
-      "asker": "sommelier",
+      "asker": "hovmastare",
       "prompt": "Vilka bestick lägger du till en fiskrätt?",
       "items": [
         { "imageId": "gaffel-fisk", "correct": true },

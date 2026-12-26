@@ -39,8 +39,13 @@
 .nxs-medal[data-fresh='true'] { outline: calc(3 * var(--nx-u)) solid var(--nx-accent); outline-offset: calc(8 * var(--nx-u)); }
 
 /* Porträtten */
-/* Bilderna har en ljus rand överst; den beskärs bort. */
-.nxs-portrait { background-color: #7d6e58; background-size: auto 112%; background-position: 50% 100%; background-repeat: no-repeat; }
+/* ORDER 408 Del 5 (Anders 2026-12-26): hela figuren syns, inklusive huvudet.
+ * Tidigare `background-size: auto 112%; background-position: 50% 100%`
+ * förstorade bilden 12 % och beskar överkanten — det klippte sommelierens
+ * huvud vid halsen. `contain` håller bilden i proportion och center visar
+ * hela figuren. En ljus rand kan synas överst men det är ett pris värt
+ * att betala för att inte få en halshuggen sommelier. */
+.nxs-portrait { background-color: #7d6e58; background-size: contain; background-position: center top; background-repeat: no-repeat; }
 
 /* M1 — mentorns skärm */
 .nxs-mentor-screen {

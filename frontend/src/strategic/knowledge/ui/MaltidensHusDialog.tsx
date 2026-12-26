@@ -320,7 +320,8 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
             <div className="nx-label nx-accent-text" style={{ marginBottom: 8 }}>
               {(visit.mode === 'practice' ? h.practiceLabel : modeLabel)} · {k.questionOf(i + 1, visit.questionIds.length)}
             </div>
-            {bild.placeholder && <p className="nx-small nx-muted" style={{ marginBottom: 'calc(12 * var(--nx-u))' }}>{k.placeholderNote}</p>}
+            {/* ORDER 408 Del 5 punkt 4 (Anders 2026-12-26): placeholder-noten syns bara i testläget. */}
+            {bild.placeholder && import.meta.env.DEV && <p className="nx-small nx-muted" style={{ marginBottom: 'calc(12 * var(--nx-u))' }}>{k.placeholderNote}</p>}
             {!answer ? (
               <BildvalCard
                 key={currentId}
@@ -403,7 +404,8 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
           </div>
         </div>
         <div className="nxs-q-right" data-testid="screen-O1">
-          {question?.placeholder && <p className="nx-small nx-muted" style={{ marginBottom: 'calc(12 * var(--nx-u))' }}>{k.placeholderNote}</p>}
+          {/* ORDER 408 Del 5 punkt 4 (Anders 2026-12-26): placeholder-noten syns bara i testläget. */}
+          {question?.placeholder && import.meta.env.DEV && <p className="nx-small nx-muted" style={{ marginBottom: 'calc(12 * var(--nx-u))' }}>{k.placeholderNote}</p>}
           {question && (
             <QuestionCard
               question={question}
