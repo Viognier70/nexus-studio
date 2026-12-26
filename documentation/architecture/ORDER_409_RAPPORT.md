@@ -46,11 +46,31 @@ Verifierat: `npm run typecheck` grön. Spelbarhet idag: Anders kan
 portföljen under rätt axel. Bronsprovet (8 uppgifter) fungerar också
 med låsning/upplåsning.
 
+### Del 2 klar (2026-12-22, iter 5)
+
+Commit `ced9715c` pushat till `origin/order-409`. Styling följer D21 del 1
+version 2 LEVERANSNOT.md:
+
+- Paper-bakgrund `#f5ead5`, kort `#fffaf0`, dark provkort `#2c1e15` med
+  guld-accent `#d7a24c`.
+- Young Serif på rubriker + Figtree på brödtext (storlekar per LEVERANSNOT).
+- Rubrikrad med kick, h1, lead och rule-chip:
+  *"Övning ger evidens i portföljen, inga krediter. Krediter och medalj
+  kommer bara från provet."*
+- Underkategori-kort visar spelformsikon (dark med guld siffra), kod,
+  namn, resultat och status-chip (ny/övad/säker/svag/låst) med
+  statusfärger. "F4 är jordgloben"-markering på F4-kort.
+- Provkortet som dark panel med status-chip, text per läge och guld-knapp.
+- Rund-resultatet: dark D21-panel med stor siffra, fem prickar (gröna/
+  röda) och godkänd/ej godkänd-kaption.
+- Status använder befintlig `subcategoryStatus()` (iter 2-reglerna).
+
+Verifierat: `npm run typecheck` grön, 16/16 test grön.
+
 ### Kvarstår i iter 5
 
-- **Del 2 — Övningsrummet enligt D21 del 1 v2** (nästa).
-- **Del 4 — Jordgloben 3D** (efter Del 2).
-- **Skärmbilder i fem format** — efter Del 2+4.
+- **Del 4 — Jordgloben 3D** (nästa, med v3-data från D21 del 3 leverans).
+- **Skärmbilder i fem format** — efter Del 4.
 - **Anders godkännande av de 7 nya frågorna** i de fem datafilerna.
 
 ## ORDER 409 iter 4 — fortsättning efter Designs D20/D21-leveranser (2026-12-26)
