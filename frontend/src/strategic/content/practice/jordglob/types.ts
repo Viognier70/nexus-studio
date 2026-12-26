@@ -8,6 +8,13 @@
 // finns bara en handfull länder som exempel. Nya länder och regioner läggs
 // till utan kodändring genom att lägga JSON-filer i data/ och registrera
 // dem i jordglobRegistry.ts.
+//
+// **ORDER 409 iter 2 (Anders 2026-12-26):** det dubbla greppet och den
+// analogiska provningen tas bort ur jordgloben och provningen. Frågorna
+// på platsen är vanliga frågor. `GlobeQuestion` har inte längre
+// `analytical`/`analogical`/`action`-fält; `Grasp` + `GlobeResult` tas
+// bort; `analogTasting`-platshållaren i Region tas bort. Det dubbla
+// greppet i kvällens situationer påverkas inte och ligger kvar där.
 
 export type RegionLevel = 'country' | 'district' | 'subdistrict' | 'village';
 
@@ -46,28 +53,40 @@ export interface Region {
     id: string;
     url?: string;
   };
-  /** Analogiska provningen väntar på Anders — plats reserverad. */
-  analogTasting: null; // FLAGGAD: bestäms av Anders
+  /** Litet vinland (per OIV). Får en markering i jordgloben + listas separat. */
+  smallCountry?: boolean;
 }
+
+/** Vinets väg — åtta ämneskategorier (se VINVARLDEN_JORDGLOBEN.md). */
+export type WineTopic =
+  | 'plats'          // klimat, jord, läge, höjd
+  | 'odling'         // druvsorter, uppbindning, beskärning, hållbar odling
+  | 'kallare'        // jäsning, fat, lagring, mousserande, starkvin
+  | 'ursprung'       // beteckningar och klassificering
+  | 'historia'       // platsens vinhistoria och traditioner
+  | 'producenter'    // faktafrågor om verkliga producenter (ORDER 409 beslut 1)
+  | 'mat'            // platsens mat och vad som passar till vinerna
+  | 'servering';     // temperatur, glas, dekantering, provningsord
 
 export interface GlobeQuestion {
   id: string;
   regionId: string;
+  topic: WineTopic;
   prompt: { sv: string; en: string };
-  /** Analytisk ledtråd — säger var området ligger (ex. "nära floden"). */
-  analytical: { sv: string; en: string };
-  /** Analogisk ledtråd — liknar en annan plats spelaren lärt känna. */
-  analogical: { sv: string; en: string };
-  /** Spelarens handling: "snurra, välj plats, bekräfta". */
-  action: 'pick' | 'spin';
-  /** Rätt svar = regionens id (eller en lista av ok-kandidater). */
-  correctRegionIds: string[];
+  options: { id: string; label: { sv: string; en: string } }[];
+  correctOptionIds: string[];
+  /** Kort förklaring som visas efter svaret. */
+  explanation: { sv: string; en: string };
+  /** Källa (Måltidsbiblioteket-referens, officiell myndighetsreferens). */
+  source?: string;
+  /** Anders godkännande innan frågan får komma med i prov. */
+  approved?: boolean;
+  flagged?: boolean;
 }
 
-export type Grasp = 'full' | 'half' | 'none';
-
+/** Enkel resultat-struktur per besvarad jordglobsplats. */
 export interface GlobeResult {
   regionId: string;
   pickedRegionId: string | null;
-  grasp: Grasp;
+  correct: boolean;
 }

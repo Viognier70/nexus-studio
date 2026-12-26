@@ -40,13 +40,12 @@ Bygg spelformerna som återanvändbara komponenter. Ordning: F1 Para ihop, F2 So
 2. **Hierarkin:** land → distrikt → underdistrikt → by eller läge. Indelningen följer officiella register och de stora utbildningarnas kursplaner. Ingen text från deras material kopieras.
 3. **Snurret och zoomen** enligt D21 del 3: snurra, sakta in, stanna på ett land, zooma in på ett distrikt, och på silver och guld ett steg till. I övningen kan spelaren också välja plats genom att trycka på kartan. I provet snurrar jordgloben alltid.
 4. **Spelarens vinkarta:** varje plats färgas efter resultat. Den visas i portföljen.
-5. **Det dubbla greppet:** frågeformen med analytisk ledtråd, analogisk ledtråd och handling, med helt och halvt grepp som i situationerna. Den analogiska provningen väntar på Anders: lämna en plats för den i datamodellen (`analogTasting: null // FLAGGAD: bestäms av Anders`).
+5. **Det dubbla greppet ingår inte i jordgloben eller i övningsspelen för provning** (beslut av Anders 2026-12-26). Frågorna på platsen är vanliga frågor. Ta bort fråga 3 i det dubbla greppets form och platsen för den analogiska provningen ur D21 del 3. Anders kan senare införa en egen del för det dubbla greppet och den analogiska provningen. Bygg inget för den nu. Det dubbla greppet i kvällens situationer påverkas inte.
 6. Frågorna per plats ligger i datafiler och fylls på i omgångar.
 
 ## Del 6: Portföljen
 - En rad evidens per underkategori, till exempel *"Glas: 14 av 15 rätt i övning"*.
 - Vinkartan i liten storlek under Stensöta.
-- Andelen hela grepp i det dubbla greppet.
 
 ## Del 7: Kontroll
 - Tester för reglerna i Del 1: låsning och upplåsning, att ett klarat prov inte kan göras om, att övning inte ger krediter.

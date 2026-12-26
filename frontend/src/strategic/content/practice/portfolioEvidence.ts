@@ -3,11 +3,15 @@
 // För varje underkategori som har genomförda rundor skapas en evidens-rad:
 //   "Glas: 14 av 15 rätt i övning" (X rätt av Y totalt genom alla rundor)
 // Vinkartan visas i liten storlek under Stensöta (jordglobs-regioner som
-// spelaren har mött). Andelen hela grepp redovisas för dubbla greppet
-// (F4 Jordgloben) när frågor har besvarats.
+// spelaren har mött).
+//
+// **ORDER 409 iter 2 (Anders 2026-12-26):** andelen hela grepp tas bort
+// ur vinkartan och ur portföljen. Det dubbla greppet återkommer senare
+// i egen del. `graspSummary` + `GraspSummary` tas bort.
 
 import {
   SUBCATEGORIES_BY_ID,
+  PRACTICE_ROUND_PASS_THRESHOLD,
   type PracticeResult
 } from './types';
 
@@ -53,25 +57,19 @@ export function practiceEvidence(results: PracticeResult[]): PracticeEvidenceRow
   return rows;
 }
 
-export interface GraspSummary {
-  total: number;
-  full: number;
-  half: number;
-  /** Andel hela grepp i det dubbla greppet. */
-  shareFull: number;
-}
+/** ORDER 409 iter 2 (Anders 2026-12-26) — status på underkategori efter
+ * runda(rundor) för portföljens evidens och övningsrummets färger:
+ *   - 'ny'    : ingen runda genomförd
+ *   - 'ovad'  : minst en runda (men inte säker ännu)
+ *   - 'saker' : två senaste rundor ≥4 av 5
+ *   - 'svag'  : senaste rundan <3 av 5
+ * Säker + Svag överlappar aldrig eftersom Svag kräver senaste <3 och Säker
+ * kräver senaste ≥4. Prioritet om båda kunde vara sanna: Svag > Säker. */
+export type SubcategoryStatus = 'ny' | 'ovad' | 'saker' | 'svag';
 
-/**
- * Räknar fullständiga och halva grepp över alla besvarade F4-jordglob-
- * frågor. Används under Stensöta-sektionen i Portföljen.
- */
-export function graspSummary(grasps: ('full' | 'half' | 'none')[]): GraspSummary {
-  let full = 0;
-  let half = 0;
-  for (const g of grasps) {
-    if (g === 'full') full++;
-    else if (g === 'half') half++;
-  }
-  const total = grasps.length;
-  return { total, full, half, shareFull: total === 0 ? 0 : full / total };
+export function subcategoryStatus(r: PracticeResult | null | undefined): SubcategoryStatus {
+  if (!r || r.rounds === 0) return 'ny';
+  if (r.lastRoundCorrect < 3) return 'svag';
+  if (r.rounds >= 2 && r.lastRoundCorrect >= PRACTICE_ROUND_PASS_THRESHOLD && (r.prevRoundCorrect ?? -1) >= PRACTICE_ROUND_PASS_THRESHOLD) return 'saker';
+  return 'ovad';
 }

@@ -60,8 +60,12 @@ export interface PracticeResult {
   correct: number;
   wrong: number;
   /** Senaste rundans resultat: antal rätt av 5. Används för låsnings-
-   * upplåsningen (≥4 = godkänd runda). */
+   * upplåsningen (≥4 = godkänd runda) och för status 'svag'/'säker'. */
   lastRoundCorrect: number;
+  /** Näst-senaste rundans antal rätt. ORDER 409 iter 2 (Anders 2026-12-26):
+   * används för status 'säker' (två senaste rundor ≥4 av 5). `null` tills
+   * två rundor finns. */
+  prevRoundCorrect: number | null;
   /** Datum för senaste rundan (ISO-sträng), null om ingen genomförd. */
   lastRoundAt: string | null;
 }
@@ -290,4 +294,25 @@ export function isExamUnlocked(
     if (r.lastRoundCorrect < PRACTICE_ROUND_PASS_THRESHOLD) return false;
   }
   return true;
+}
+
+/** ORDER 409 iter 2 (Anders 2026-12-26) — medaljprogression per paviljong:
+ * - Brons är öppet från start.
+ * - Silver öppnas när bronsprovet är klarat.
+ * - Guld öppnas när silverprovet är klarat.
+ * - Platina öppnas när guldprovet är klarat.
+ * Används både för att visa låssymbol i övningsrummet och för att hindra
+ * `ExamStatus.open` på högre nivåer tills underkravet är uppfyllt. */
+export const LEVEL_ORDER: Array<'brons' | 'silver' | 'guld' | 'platina'> = ['brons', 'silver', 'guld', 'platina'];
+
+export function isLevelAvailable(
+  level: 'brons' | 'silver' | 'guld' | 'platina',
+  pavilionExams: ExamState[]
+): boolean {
+  if (level === 'brons') return true;
+  const idx = LEVEL_ORDER.indexOf(level);
+  if (idx < 0) return false;
+  const prev = LEVEL_ORDER[idx - 1];
+  const prevExam = pavilionExams.find((e) => e.level === prev);
+  return prevExam != null && prevExam.status.kind === 'passed';
 }

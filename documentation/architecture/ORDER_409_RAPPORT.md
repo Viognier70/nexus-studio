@@ -1,11 +1,29 @@
 # ORDER 409 Rapport — Övningsspelen och jordgloben
 
-**Datum:** 2026-12-26
+**Datum:** 2026-12-26 (iter 1), uppdaterad 2026-12-26 (iter 2)
 **Gren:** `order-409` (från `order-400` när ORDER 408 var klar)
 **Ordern:** `documentation/orders/ORDER_409_OVNINGSSPEL_OCH_JORDGLOBEN.md`
 **Underlag:** `FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md`, `VINVARLDEN_JORDGLOBEN.md`,
 `PROV_SERVICE_BRONS_UTKAST.md` (godkända av Anders 2026-12-26); Design levererar
 D21 under arbetets gång.
+
+## ORDER 409 iter 2 — Anders beslut 2026-12-26 efter D21-godkännandet
+
+1. **Det dubbla greppet tas bort ur jordgloben och provningen.** Fråga 3 i det
+   dubbla greppets form, skärmarna för helt/halvt grepp och platsen för den
+   analogiska provningen är borta. Andelen hela grepp är borta ur vinkartan i
+   portföljen. Anders kan komma tillbaka till det dubbla greppet i en egen del
+   senare. Det dubbla greppet i kvällens situationer påverkas inte.
+2. **Vinländerna följer OIV:s statistik** — alla vinproducerande länder är med
+   från början. Små länder (ca <1 Mhl) som Malta, Luxemburg, Cypern, Slovenien,
+   Slovakien m.fl. får `smallCountry: true` och en markering i jordgloben.
+3. **Medaljprogression:** Silver öppnas när bronsprovet i paviljongen är klarat,
+   guld när silver, platina när guld. `isLevelAvailable(level, exams)`.
+4. **Status på underkategori** efter rundor: `ny` (ingen runda), `ovad` (en
+   runda), `säker` (två senaste rundor ≥4 av 5), `svag` (senaste <3 av 5).
+   `svag` går före `säker`. Används i portföljen och övningsrummets korg.
+5. **F3, F4, F9, F10 regler behålls tills vidare.** Anders ser över dem när han
+   provspelar.
 
 ---
 
