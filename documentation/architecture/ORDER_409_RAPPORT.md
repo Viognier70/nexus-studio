@@ -67,11 +67,44 @@ version 2 LEVERANSNOT.md:
 
 Verifierat: `npm run typecheck` grön, 16/16 test grön.
 
+### Del 4 klar (2026-12-22, iter 5)
+
+Commit `a9173248` pushat till `origin/order-409`. Jordgloben i 3D:
+
+- `JordglobView.tsx` renderar en 3D-sfär via `@react-three/fiber`:
+  havet som `MeshStandardMaterial`, ländernas konturer som
+  `LineSegments` med färger per vinstatus (ny/övad/säker/svag) och
+  "ej vinland"-grå för icke-vinländer.
+- Småländer (Malta, Mauritius, Luxemburg) renderas som markör-sfärer
+  strax ovanför ytan.
+- Kamera via `OrbitControls` (drei) — dra för att snurra, scrolla för zoom.
+- Osynliga centroid-sfärer per land för klick-raycasting; klick markerar
+  landet med guld-kontur och visar namn + status i sidopanelen.
+- Datan ligger i `frontend/public/assets/jordglob/globdata.json` (122 KB,
+  176 länder + 3 småland-punkter, extraherat ur D21 del 3 v3).
+- Legend-rutan i D21-paletten enligt LEVERANSNOT v3.
+- Kopplad in från Stensötas övningsrum via "Snurra jordgloben"-knappen.
+
+**Flagga 1:** Zoomnivåerna (land → distrikt → underdistrikt → by) finns
+inte än — prototypens d3-geo zoom-vyer skulle kräva vendor-import av d3
+(ny dep, Anders ok först). Del 5 scaffold (region-hierarki i
+`jordglob/types.ts` + `data/world-skeleton.json`) står kvar som grund.
+
+**Flagga 2:** Frågeflödet (G4a–c) finns inte än — spelaren klickar ett
+land men får bara se landsnamnet, inga frågor. Hör ihop med Flagga 1.
+
+**Flagga 3:** Licenser för distriktsdata (Candiago m.fl. 2022, Wine
+Australia, NZ GIs, SA WofO) är fortfarande FLAGGADE i
+`LICENSES_JORDGLOB.md` — gäller när distrikten byggs.
+
+Verifierat: `npm run typecheck` grön + `npm run build` grön (5 MB
+bundle, inkl. 122 KB globdata).
+
 ### Kvarstår i iter 5
 
-- **Del 4 — Jordgloben 3D** (nästa, med v3-data från D21 del 3 leverans).
-- **Skärmbilder i fem format** — efter Del 4.
+- **Skärmbilder i fem format** av övningsrummet + spelformer + jordgloben.
 - **Anders godkännande av de 7 nya frågorna** i de fem datafilerna.
+- **Flagga 1-2 ovan**: zoom-nivåerna och frågeflödet när Anders vill.
 
 ## ORDER 409 iter 4 — fortsättning efter Designs D20/D21-leveranser (2026-12-26)
 
