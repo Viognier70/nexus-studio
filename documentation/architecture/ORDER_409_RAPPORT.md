@@ -1,11 +1,61 @@
 # ORDER 409 Rapport — Övningsspelen och jordgloben
 
-**Datum:** 2026-12-26 (iter 1), uppdaterad 2026-12-26 (iter 2, 3, 4), 2026-12-22 (iter 5)
+**Datum:** 2026-12-26 (iter 1), uppdaterad 2026-12-26 (iter 2, 3, 4), 2026-12-22 (iter 5), 2026-12-26 (iter 6)
 **Gren:** `order-409` (från `order-400` när ORDER 408 var klar)
 **Ordern:** `documentation/orders/ORDER_409_OVNINGSSPEL_OCH_JORDGLOBEN.md`
 **Underlag:** `FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md`, `VINVARLDEN_JORDGLOBEN.md`,
 `PROV_SERVICE_BRONS_UTKAST.md` (godkända av Anders 2026-12-26); Design levererar
 D20/D21 under arbetets gång.
+
+## ORDER 409 iter 6 — Anders beslut 2026-12-26 (del A av iter 6 klar)
+
+Anders beslut 2026-12-26 efter provspel:
+
+1. **De sju frågor Claude tidigare skrev i datafilerna godkänns inte.**
+   Claude skriver, Anders granskar. Underkategorierna visar "Kommer snart"
+   tills godkännande. **Behåll datafilernas format som mall.**
+2. **F10 Dilemmat får inte ha `correctOptionId`.** Varje val har egna
+   följder som visas under "Det här hände". Validator + test
+   underkänner F10 med rätt svar.
+3. **Inga varumärken i någon uppgift.** Validator söker kända märkesnamn.
+4. **Ingen platinanivå.** **Det dubbla greppet ingår inte i jordgloben.**
+   Inga frågor mellan delarna; pusha efter varje del.
+5. **d3-geo: ja, bygg zoom land → distrikt → underdistrikt → by och
+   frågeflödet G4 enligt D21 del 3 v3.** Licens i `LICENSES_JORDGLOB.md`.
+   (Del B av iter 6, kommer efter denna push.)
+
+**Del A — rättelser klara (denna commit):**
+
+- `taskRegistry.tasksFor()` returnerar nu bara `approved === true`. Nytt
+  `hasApprovedContent()` ersätter `hasContent()` som styrning för "Kommer
+  snart"-silhuetten. PracticeRoom.SubcategoryCard disablar kortet när
+  innehåll saknas; "Kommer snart" visas som status.
+- `forms/types.ts`: `DilemmaTask` har INTE `correctOptionId` längre.
+  I stället har `DilemmaOption.consequence: { sv, en }` — obligatoriskt.
+- `forms/DilemmaForm.tsx`: rapporterar `correct = 1` alltid (ett dilemma
+  har inget fel) och visar följden för det valda alternativet under
+  "Det här hände".
+- Ny `content/practice/taskValidator.ts`: `validateTasks()` + `KNOWN_BRANDS`.
+  Kontrollerar (a) F10-regeln med tre bannade fält (`correctOptionId`,
+  `correctSolution`, `correctAnswer`) + obligatoriska `consequence` per
+  option, (b) varumärken via diakritika-normaliserad ord-boundary-match
+  (fångar "Moët"/"Moet"/"WSET" men inte platser som Bordeaux/Chablis).
+- Nytt test `order409TaskValidator.test.ts` — 10 fall. Kör också
+  `validateTasks(allTasks())` över hela registret som regressionsskydd.
+  26/26 test grön (8 Del 1 + 4 Del 6 + 10 nya Del 4-validator + 4
+  övriga). Varumärket "Guinness" tvingades bort ur den dåvarande
+  `stensota-ovriga-drycker.vad-ar-fel-ol-F8`-mallen.
+- Data-filen `gastteater-gastbemotande.json` uppdaterad till nya F10-
+  formen (consequence per option, inget `correctOptionId`) — fortsatt
+  `approved: false` som mall.
+
+Ingen platinanivå i ORDER 409-koden; `LEVEL_ORDER` har bara
+`['brons', 'silver', 'guld']`. Det dubbla greppet existerar inte i
+`practice/` eller `practice/jordglob/` (bara i kommentarer som
+dokumenterar borttagningen).
+
+Verifierat: `npm run typecheck` grön; `vitest run practice/__tests__/`
+26/26 grön.
 
 ## ORDER 409 iter 5 — Del 3 klar (2026-12-22)
 

@@ -1,7 +1,8 @@
-// ORDER 409 Del 3 — F10 Dilemmat. Ett dilemma med 2-4 alternativ. Enligt
-// Anders iter 2: inget rätt svar visas, bara vad som hände och varför.
-// Vi behåller `correctOptionId` i data-modellen (används för prov-poäng),
-// men UI:n efter svar visar bara explanation.
+// ORDER 409 Del 3 — F10 Dilemmat. Anders 2026-12-26: inget rätt svar.
+// Varje val har sina följder, och de visas efteråt under "Det här hände".
+// Formen bär därför inget `correctOptionId`; i stället har varje option
+// en egen `consequence`. Scoringen räknar alltid `correct = 1` — ett
+// dilemma har inget fel.
 import { useState } from 'react';
 import type { DilemmaTask, FormResult } from './types';
 
@@ -11,11 +12,10 @@ export function DilemmaForm({ task, lang, onSubmit }: DilemmaFormProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const submit = () => {
-    const correct = picked === task.correctOptionId ? 1 : 0;
     setSubmitted(true);
-    // Efter kort paus går vi vidare (så rundan rullar); alternativt klickar spelaren vidare.
-    window.setTimeout(() => onSubmit({ correct, selected: picked, correctSolution: task.correctOptionId }), 800);
+    window.setTimeout(() => onSubmit({ correct: 1, selected: picked, correctSolution: null }), 900);
   };
+  const chosen = picked ? task.options.find((o) => o.id === picked) ?? null : null;
   return (
     <div className="nx nx-safe-area" data-testid="form-dilemma" data-form="F10">
       <h2 className="nx-heading">{lang === 'sv' ? task.prompt.sv : task.prompt.en}</h2>
@@ -45,7 +45,9 @@ export function DilemmaForm({ task, lang, onSubmit }: DilemmaFormProps) {
       ) : (
         <div data-testid="form-dilemma-feedback" style={{ padding: 16, borderRadius: 8, background: 'var(--w-paper, #f5ead5)', color: 'var(--w-ink, #2a1c13)' }}>
           <div className="nx-label">{lang === 'sv' ? 'Det här hände' : 'Here is what happened'}</div>
-          <p style={{ margin: '8px 0 0 0' }}>{lang === 'sv' ? task.explanation.sv : task.explanation.en}</p>
+          <p style={{ margin: '8px 0 0 0' }}>
+            {chosen ? (lang === 'sv' ? chosen.consequence.sv : chosen.consequence.en) : ''}
+          </p>
         </div>
       )}
     </div>

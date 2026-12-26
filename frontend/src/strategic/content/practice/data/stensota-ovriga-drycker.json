@@ -1,6 +1,6 @@
 {
   "subcategoryId": "stensota.ovriga-drycker",
-  "note": "ORDER 409 Del 3 — övriga drycker (öl, sprit, alkoholfritt).",
+  "note": "ORDER 409 Del 3 — övriga drycker (öl, sprit, alkoholfritt). Anders 2026-12-26 (iter 6): MALL för F7/F8, inte godkänt innehåll. Inga varumärken.",
   "tasks": [
     {
       "id": "rakna-chanpagne-tempC-F7",
@@ -20,7 +20,7 @@
       "approved": false, "flagged": true,
       "sceneImageId": "placeholder.fatol",
       "errors": [
-        { "id": "fel-glas", "label": { "sv": "Fel glas (pilsner i en Guinness-tulip)", "en": "Wrong glass (pilsner in a Guinness tulip)" }, "x": 0.3, "y": 0.5 },
+        { "id": "fel-glas", "label": { "sv": "Fel glas (pilsnerglas till en stout)", "en": "Wrong glass (pilsner glass for a stout)" }, "x": 0.3, "y": 0.5 },
         { "id": "halvt-skum", "label": { "sv": "Skumkronan saknas helt", "en": "The foam head is missing" }, "x": 0.5, "y": 0.3 },
         { "id": "ratt-avstang", "label": { "sv": "Kranen är helt uppsläppt (ok)", "en": "Tap fully open (ok)" }, "x": 0.7, "y": 0.6 }
       ]

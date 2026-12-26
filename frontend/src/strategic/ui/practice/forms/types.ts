@@ -87,13 +87,21 @@ export interface RusningenTask extends BaseTask {
   // TBD — D21 del 2 levererar specifikationen.
 }
 
-/** F10 Dilemmat — en etisk/praktisk fråga med 2-4 svarsalternativ.
- * Rätt svar baseras på Anders beslut i KunskapsstegenScreen. */
+/** F10 Dilemmat — en etisk/praktisk fråga. Anders 2026-12-26: inget rätt
+ * svar. Varje val har sina följder, och de visas efteråt under "Det här
+ * hände". F10 får därför inte ha `correctOptionId`; varje option bär sin
+ * egen `consequence` (sv/en). `consequence` är obligatoriskt för alla
+ * alternativ. Validatorn (`validateTasks`) underkänner uppgifter som
+ * innehåller `correctOptionId` eller `correctSolution` på F10. */
+export interface DilemmaOption {
+  id: string;
+  label: { sv: string; en: string };
+  consequence: { sv: string; en: string };
+}
+
 export interface DilemmaTask extends BaseTask {
   form: 'F10';
-  options: { id: string; label: { sv: string; en: string } }[];
-  correctOptionId: string;
-  explanation: { sv: string; en: string };
+  options: DilemmaOption[];
 }
 
 /** F4 Jordgloben — sommelierens vinvärld. Egen komponent i Del 5

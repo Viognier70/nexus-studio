@@ -14,6 +14,7 @@ import {
   type Subcategory
 } from '../../content/practice/types';
 import { subcategoryStatus, type SubcategoryStatus } from '../../content/practice/portfolioEvidence';
+import { hasApprovedContent } from '../../content/practice/taskRegistry';
 import './practiceRoom.css';
 
 export interface PracticeRoomProps {
@@ -95,7 +96,7 @@ export function PracticeRoom({
             const r = resultsById.get(sub.id) ?? null;
             const locked = sub.lockedUntil != null;
             const status: SubcategoryStatus | 'last' = locked ? 'last' : subcategoryStatus(r);
-            const empty = sub.forms.length === 0;
+            const empty = sub.forms.length === 0 || !hasApprovedContent(sub.id);
             return (
               <SubcategoryCard
                 key={sub.id}
@@ -104,7 +105,7 @@ export function PracticeRoom({
                 status={status}
                 empty={empty}
                 lang={lang}
-                onStart={() => !locked && onStartRound(sub)}
+                onStart={() => !locked && !empty && onStartRound(sub)}
               />
             );
           })}
@@ -293,7 +294,7 @@ function SubcategoryCard({
       data-status={status}
       data-empty={String(empty)}
       data-testid={`practice-sub-${subcategory.id}`}
-      disabled={status === 'last'}
+      disabled={status === 'last' || empty}
       onClick={onStart}
     >
       <div className="nx-practice-forms">
