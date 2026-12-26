@@ -219,6 +219,8 @@ function StrategicShell() {
     (window as unknown as { __nxShowNamn?: (b: boolean) => void }).__nxShowNamn = setNamnDemo;
     (window as unknown as { __nxShowPrep?: (t: null | 'lager' | 'inkop' | 'pris' | 'meny' | 'plats') => void }).__nxShowPrep = setPrepDemo;
     (window as unknown as { __nxShowD18?: (v: null | 'inledning' | 'bank' | 'paviljongerna') => void }).__nxShowD18 = setD18Demo;
+    (window as unknown as { __nxOpenPractice?: (p: PavilionKey | null) => void }).__nxOpenPractice = setPracticeOpen;
+    (window as unknown as { __nxOpenJordglob?: (b: boolean) => void }).__nxOpenJordglob = setJordglobOpen;
   }
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // ORDER 264 — Måltidens hus öppnas från morgonens rad.
@@ -755,7 +757,12 @@ function StrategicShell() {
           Hyttebanken (D18) och Måltidens hus så prep-overlayn inte är en
           inlåsning. Banken öppnas i D18-läget eftersom det är den officiella
           Hyttebanken-upplevelsen från ORDER 401/402. */}
-      {!houseOpen && !bankOpen && !buyOpen && d18Demo === null && (
+      {/* ORDER 409 iter 5 (Anders 2026-12-22): prep-gate döljs när övnings-
+          rummet eller jordgloben är öppet — höj inte deras z-index, dölj det
+          underliggande lagret så inget osynligt lager fångar klick. När
+          spelaren går tillbaka (practiceOpen/jordglobOpen = null) återuppstår
+          villkoret och prep-gaten visas igen. */}
+      {!houseOpen && !bankOpen && !buyOpen && d18Demo === null && !practiceOpen && !jordglobOpen && !practiceRound && !practiceExam && (
         <FirstEveningPrepGate
           onOpenBuy={openOnly(() => setBuyOpen(true))}
           onOpenBank={() => setD18Demo('bank')}

@@ -1,0 +1,54 @@
+[
+  {
+    "viewport": "dator-1280x720",
+    "clicks": {
+      "practice-open-stensota": {
+        "topmost": {
+          "tag": "BUTTON",
+          "cls": "nx-practice-sub-card",
+          "testId": "practice-sub-stensota.glas"
+        },
+        "inside": true
+      },
+      "practice-close-click": true,
+      "practice-subcategory-click": true,
+      "jordglob-open": {
+        "topmost": {
+          "tag": "DIV",
+          "cls": "",
+          "testId": "jordglob-canvas"
+        },
+        "inside": true
+      },
+      "jordglob-close-click": true,
+      "morgon-efter-practice-close": true,
+      "morgon-efter-jordglob-close": true
+    }
+  },
+  {
+    "viewport": "telefon-390x844",
+    "clicks": {
+      "practice-open-stensota": {
+        "topmost": {
+          "tag": "DIV",
+          "cls": "nx-practice-grid",
+          "testId": "practice-subcategory-grid"
+        },
+        "inside": true
+      },
+      "practice-close-click": true,
+      "practice-subcategory-click": true,
+      "jordglob-open": {
+        "topmost": {
+          "tag": "DIV",
+          "cls": "",
+          "testId": "jordglob-canvas"
+        },
+        "inside": true
+      },
+      "jordglob-close-click": true,
+      "morgon-efter-practice-close": true,
+      "morgon-efter-jordglob-close": true
+    }
+  }
+]
