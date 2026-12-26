@@ -1,0 +1,34 @@
+{
+  "subcategoryId": "stensota.provning",
+  "note": "ORDER 409 Del 3 — provningsteknikens övningar (F6 Det blinda glaset, F2 Sortera).",
+  "tasks": [
+    {
+      "id": "provning-ljus-till-mork-F2",
+      "form": "F2",
+      "subcategoryId": "stensota.provning",
+      "prompt": { "sv": "Sortera vintyperna från ljusast till mörkast.", "en": "Sort the wine types from lightest to darkest." },
+      "approved": false, "flagged": true,
+      "items": ["Rosévin", "Lätt rödvin", "Medelfyllig rött", "Fylligt rött"],
+      "correctOrder": ["Rosévin", "Lätt rödvin", "Medelfyllig rött", "Fylligt rött"]
+    },
+    {
+      "id": "blind-nebbiolo-F6",
+      "form": "F6",
+      "subcategoryId": "stensota.provning",
+      "prompt": { "sv": "Vilket vin är det blinda glaset?", "en": "Which wine is in the blind glass?" },
+      "approved": false, "flagged": true,
+      "clues": [
+        { "sv": "Hög syra, fin tannin, torra blommor och tjära.", "en": "High acidity, fine tannin, dried flowers and tar." },
+        { "sv": "Blek röd färg som åldras mot orange.", "en": "Pale red colour aging towards orange." },
+        { "sv": "Noshörningens druva från Piemonte.", "en": "The rhino's grape from Piedmont." }
+      ],
+      "options": [
+        { "id": "pinot", "label": { "sv": "Pinot Noir", "en": "Pinot Noir" } },
+        { "id": "nebb", "label": { "sv": "Nebbiolo", "en": "Nebbiolo" } },
+        { "id": "cs", "label": { "sv": "Cabernet Sauvignon", "en": "Cabernet Sauvignon" } },
+        { "id": "syrah", "label": { "sv": "Syrah", "en": "Syrah" } }
+      ],
+      "correctOptionId": "nebb"
+    }
+  ]
+}

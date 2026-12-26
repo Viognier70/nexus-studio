@@ -33,6 +33,9 @@ import { D18Inledning } from './opening/D18Inledning';
 import { D18Hyttebanken } from './business/D18Hyttebanken';
 import { D18Paviljongerna } from './knowledge/ui/D18Paviljongerna';
 import { PracticeRoom } from './ui/practice/PracticeRoom';
+import { PracticeRunner } from './ui/practice/PracticeRunner';
+import { subcategoriesFor as practiceSubcategoriesFor } from './content/practice/types';
+import { tasksFor as practiceTasksFor } from './content/practice/taskRegistry';
 import type { PavilionKey } from './types';
 import { FirstEveningPrepGate } from './business/FirstEveningPrepGate';
 import { MentorPanel } from './ui/MentorPanel';
@@ -169,6 +172,9 @@ function StrategicShell() {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   // ORDER 409 Del 1 (Anders 2026-12-26) — övningsrummet öppnas för en paviljong.
   const [practiceOpen, setPracticeOpen] = useState<PavilionKey | null>(null);
+  // ORDER 409 Del 3 (Anders 2026-12-26) — rundan eller provet i gång.
+  const [practiceRound, setPracticeRound] = useState<null | import('./content/practice/types').Subcategory>(null);
+  const [practiceExam, setPracticeExam] = useState<null | import('./content/practice/types').ExamState>(null);
   // ORDER 350K — Dagens vin från menyn.
   const [dagensVinOpen, setDagensVinOpen] = useState(false);
   // ORDER 350L — Kunskapsstegen från menyn.
@@ -688,9 +694,48 @@ function StrategicShell() {
             lang={practiceLang}
             exams={examsForRoom as unknown as import('./content/practice/types').ExamState[]}
             practiceResults={practiceState.results as unknown as import('./content/practice/types').PracticeResult[]}
-            onStartRound={() => { /* Routing till en spelform-runda kommer i Del 3 */ }}
-            onStartExam={() => { /* Routing till provet kommer i Del 3 */ }}
+            onStartRound={(sub) => setPracticeRound(sub)}
+            onStartExam={(exam) => setPracticeExam(exam)}
             onClose={() => setPracticeOpen(null)}
+          />
+        );
+      })()}
+      {/* ORDER 409 Del 3 — en övningsrunda i gång. Tar uppgifter från
+          tasksFor(subcategory.id); om tom visas "Kommer snart". */}
+      {practiceRound && (() => {
+        const practiceLang: 'sv' | 'en' = strategicLang === 'en' ? 'en' : 'sv';
+        const tasks = practiceTasksFor(practiceRound.id);
+        return (
+          <PracticeRunner
+            kind="round"
+            subcategory={practiceRound}
+            tasks={tasks}
+            lang={practiceLang}
+            onRoundDone={(correct) => {
+              simDispatch({ type: 'PRACTICE_RECORD_ROUND', subcategoryId: practiceRound.id, correct, at: new Date().toISOString() });
+            }}
+            onDone={() => setPracticeRound(null)}
+          />
+        );
+      })()}
+      {/* ORDER 409 Del 3 — provet i gång. 8 frågor blandade från paviljongens
+          underkategorier. Resultatet sparas; <6 → provet låses. */}
+      {practiceExam && (() => {
+        const practiceLang: 'sv' | 'en' = strategicLang === 'en' ? 'en' : 'sv';
+        const subs = practiceSubcategoriesFor(practiceExam.pavilionId as unknown as import('./knowledge/pavilions').PavilionId);
+        const allTasks = subs.flatMap((s) => practiceTasksFor(s.id));
+        return (
+          <PracticeRunner
+            kind="exam"
+            pavilionId={practiceExam.pavilionId}
+            level={practiceExam.level}
+            tasks={allTasks}
+            lang={practiceLang}
+            onRoundDone={() => undefined}
+            onExamDone={(correct, wrong) => {
+              simDispatch({ type: 'EXAM_RECORD_RESULT', pavilionId: practiceExam.pavilionId, level: practiceExam.level, correct, wrongSubcategoryIds: wrong, at: new Date().toISOString() });
+            }}
+            onDone={() => setPracticeExam(null)}
           />
         );
       })()}

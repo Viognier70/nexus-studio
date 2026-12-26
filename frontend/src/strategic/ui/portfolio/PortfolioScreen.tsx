@@ -11,6 +11,8 @@ import { useSimDispatch, useSimState } from '../../simulation/SimulationProvider
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion';
 import { useLanguage } from '../../../content/language';
 import { strings } from '../../../content/strings';
+// ORDER 409 Del 3 (Anders 2026-12-26) — evidens från övningsrundor i portföljen.
+import { practiceEvidence } from '../../content/practice/portfolioEvidence';
 
 const AXIS_KEYS = ['episteme', 'techne', 'phronesis'] as const;
 
@@ -27,6 +29,12 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
   const evidence = portfolioEvidence(sim);
   const level = maturityLevel(sim);
   const valuation = portfolioValuation(sim);
+  // ORDER 409 Del 3 — översätt övningsrundor till evidensrader (axel per
+  // paviljong enligt ORDER 400 kanon). Visas efter de ordinarie raderna.
+  const practiceRows = practiceEvidence((sim.practice?.results ?? []) as unknown as Parameters<typeof practiceEvidence>[0]);
+  const practiceByAxis: Record<'veta' | 'gora' | 'bedoma', typeof practiceRows> = { veta: [], gora: [], bedoma: [] };
+  for (const r of practiceRows) practiceByAxis[r.axis].push(r);
+  const axisMap = { episteme: 'veta', techne: 'gora', phronesis: 'bedoma' } as const;
   const perAxis = (axis: 'episteme' | 'techne' | 'phronesis') => evidence.filter((e) => e.axis === axis);
   const fmt = (v: number) => v.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB');
   const axisLabel = { episteme: t.axisEpisteme, techne: t.axisTechne, phronesis: t.axisPhronesis };
@@ -112,6 +120,26 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
                   </li>
                 );
               })}
+              {/* ORDER 409 Del 3 (Anders 2026-12-26) — övningsrundor som
+                * evidens per axel (Veta/Göra/Bedöma). Separerade från
+                * ordinarie evidensraderna med en liten etikett. */}
+              {practiceByAxis[axisMap[axis]].length > 0 && (
+                <>
+                  <li className="nx-label nx-small" style={{ opacity: 0.6, marginTop: 10 }} data-testid={`portfolio-practice-head-${axis}`}>
+                    {lang === 'sv' ? 'Övning' : 'Practice'}
+                  </li>
+                  {practiceByAxis[axisMap[axis]].map((pr) => (
+                    <li
+                      key={`pr-${pr.subcategoryId}`}
+                      className="nx-portfolio-row"
+                      data-testid={`portfolio-practice-${axis}-${pr.subcategoryId}`}
+                      data-subcategory={pr.subcategoryId}
+                    >
+                      <span>{lang === 'sv' ? pr.textSv : pr.textEn}</span>
+                    </li>
+                  ))}
+                </>
+              )}
             </ul>
           </section>
         ))}

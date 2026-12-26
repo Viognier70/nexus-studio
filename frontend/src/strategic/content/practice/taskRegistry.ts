@@ -7,6 +7,11 @@
 
 import stensotaVinlander from './data/stensota-vinlander.json';
 import gastteaterBestick from './data/gastteater-bestick.json';
+import stensotaProvning from './data/stensota-provning.json';
+import stensotaOvrigaDrycker from './data/stensota-ovriga-drycker.json';
+import stensotaGlas from './data/stensota-glas.json';
+import gastteaterDukning from './data/gastteater-dukning.json';
+import gastteaterGastbemotande from './data/gastteater-gastbemotande.json';
 import type { AnyTask } from '../../ui/practice/forms/types';
 
 /** Shape of a JSON data file. */
@@ -17,8 +22,13 @@ interface TaskDataFile {
 }
 
 const FILES: TaskDataFile[] = [
-  stensotaVinlander as TaskDataFile,
-  gastteaterBestick as TaskDataFile
+  stensotaVinlander as unknown as TaskDataFile,
+  gastteaterBestick as unknown as TaskDataFile,
+  stensotaProvning as unknown as TaskDataFile,
+  stensotaOvrigaDrycker as unknown as TaskDataFile,
+  stensotaGlas as unknown as TaskDataFile,
+  gastteaterDukning as unknown as TaskDataFile,
+  gastteaterGastbemotande as unknown as TaskDataFile
 ];
 
 const BY_SUBCATEGORY = new Map<string, AnyTask[]>();

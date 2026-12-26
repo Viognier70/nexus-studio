@@ -1,0 +1,23 @@
+{
+  "subcategoryId": "gastteater.gastbemotande",
+  "note": "ORDER 409 Del 3 — gästbemötande (F10 Dilemmat).",
+  "tasks": [
+    {
+      "id": "dilemma-korkad-F10",
+      "form": "F10",
+      "subcategoryId": "gastteater.gastbemotande",
+      "prompt": { "sv": "Gästen säger att vinet smakar korkat, men du tycker inte att det är det. Vad gör du?", "en": "The guest says the wine is corked, but you don't think so. What do you do?" },
+      "approved": false, "flagged": true,
+      "options": [
+        { "id": "byt", "label": { "sv": "Hämta en ny flaska utan diskussion.", "en": "Bring a new bottle without arguing." } },
+        { "id": "forklara", "label": { "sv": "Förklara att vinet inte är korkat och ber dem fortsätta.", "en": "Explain that the wine isn't corked and ask them to continue." } },
+        { "id": "smakom", "label": { "sv": "Be att få smaka ur glaset och sedan avgöra.", "en": "Ask to taste from their glass and then decide." } }
+      ],
+      "correctOptionId": "byt",
+      "explanation": {
+        "sv": "Branschstandarden är att gästen alltid har rätt om korkning. Vinet byts, oavsett vad du själv tycker. Du noterar incidenten och diskuterar med hovmästaren efteråt.",
+        "en": "Industry standard is that the guest is always right about corking. Replace the wine regardless of your own opinion. Note the incident and discuss with the head waiter afterwards."
+      }
+    }
+  ]
+}

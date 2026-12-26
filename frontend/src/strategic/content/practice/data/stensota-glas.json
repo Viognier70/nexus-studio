@@ -1,0 +1,19 @@
+{
+  "subcategoryId": "stensota.glas",
+  "note": "ORDER 409 Del 3 — glas och bestick (F5 Lägg på plats).",
+  "tasks": [
+    {
+      "id": "glas-barolo-F1",
+      "form": "F1",
+      "subcategoryId": "stensota.glas",
+      "prompt": { "sv": "Para ihop glastypen med drycken.", "en": "Match the glass type with the drink." },
+      "approved": false, "flagged": true,
+      "pairs": [
+        { "left": "Bourgogneglas", "right": "Pinot Noir" },
+        { "left": "Bordeauxglas", "right": "Cabernet Sauvignon" },
+        { "left": "Flöjt", "right": "Champagne" },
+        { "left": "ISO-provning", "right": "Blindprovning" }
+      ]
+    }
+  ]
+}

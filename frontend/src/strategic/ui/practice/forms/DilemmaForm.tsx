@@ -1,0 +1,53 @@
+// ORDER 409 Del 3 — F10 Dilemmat. Ett dilemma med 2-4 alternativ. Enligt
+// Anders iter 2: inget rätt svar visas, bara vad som hände och varför.
+// Vi behåller `correctOptionId` i data-modellen (används för prov-poäng),
+// men UI:n efter svar visar bara explanation.
+import { useState } from 'react';
+import type { DilemmaTask, FormResult } from './types';
+
+export interface DilemmaFormProps { task: DilemmaTask; lang: 'sv' | 'en'; onSubmit: (r: FormResult) => void; }
+
+export function DilemmaForm({ task, lang, onSubmit }: DilemmaFormProps) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const submit = () => {
+    const correct = picked === task.correctOptionId ? 1 : 0;
+    setSubmitted(true);
+    // Efter kort paus går vi vidare (så rundan rullar); alternativt klickar spelaren vidare.
+    window.setTimeout(() => onSubmit({ correct, selected: picked, correctSolution: task.correctOptionId }), 800);
+  };
+  return (
+    <div className="nx nx-safe-area" data-testid="form-dilemma" data-form="F10">
+      <h2 className="nx-heading">{lang === 'sv' ? task.prompt.sv : task.prompt.en}</h2>
+      {!submitted ? (
+        <>
+          <div style={{ margin: '16px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {task.options.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                data-active={picked === o.id}
+                onClick={() => setPicked(o.id)}
+                data-testid={`form-dilemma-opt-${o.id}`}
+                className="nx-btn nx-btn-ghost"
+                style={{ textAlign: 'left', borderColor: picked === o.id ? 'var(--w-gold, #e8b93a)' : undefined }}
+              >
+                {lang === 'sv' ? o.label.sv : o.label.en}
+              </button>
+            ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <button type="button" className="nx-btn nx-btn-primary" disabled={!picked} onClick={submit} data-testid="form-dilemma-submit">
+              {lang === 'sv' ? 'Välj' : 'Choose'}
+            </button>
+          </div>
+        </>
+      ) : (
+        <div data-testid="form-dilemma-feedback" style={{ padding: 16, borderRadius: 8, background: 'var(--w-paper, #f5ead5)', color: 'var(--w-ink, #2a1c13)' }}>
+          <div className="nx-label">{lang === 'sv' ? 'Det här hände' : 'Here is what happened'}</div>
+          <p style={{ margin: '8px 0 0 0' }}>{lang === 'sv' ? task.explanation.sv : task.explanation.en}</p>
+        </div>
+      )}
+    </div>
+  );
+}

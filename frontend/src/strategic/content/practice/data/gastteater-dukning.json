@@ -1,0 +1,27 @@
+{
+  "subcategoryId": "gastteater.dukning",
+  "note": "ORDER 409 Del 3 — dukning och mise en place (F3 Lägg i ordning, F8 Vad är fel).",
+  "tasks": [
+    {
+      "id": "dukning-ordning-F3",
+      "form": "F3",
+      "subcategoryId": "gastteater.dukning",
+      "prompt": { "sv": "Lägg dukningens steg i rätt ordning.", "en": "Put the setting steps in the right order." },
+      "approved": false, "flagged": true,
+      "steps": [
+        "Lägg bestick",
+        "Rulla ut duk",
+        "Lägg tallrik",
+        "Vik servett",
+        "Ställ glas"
+      ],
+      "correctOrder": [
+        "Rulla ut duk",
+        "Lägg tallrik",
+        "Lägg bestick",
+        "Vik servett",
+        "Ställ glas"
+      ]
+    }
+  ]
+}
