@@ -799,7 +799,11 @@ export function VillageLife() {
       const street = { groups, screen, sizes, left: walking.filter((w) => (w.side ?? 1) < 0).length, right: walking.filter((w) => (w.side ?? 1) > 0).length, pausing: walking.filter((w) => w.pauseUntil != null).length, gathering: walking.filter((w) => w.gatherUntil != null).length, wordAway: L.wordAway ?? 0 };
       // ORDER 389F.10+13 — radarns prickar: en per aktiv walker, med walker-id
       // (= figurens id), position, gästgrupp och riktning (mot spelaren eller
-      // mot konkurrent). Räckvidd TENSION.radarHorizonMin × gångfart.
+      // mot konkurrent). ORDER 408 Del 6 punkt 1 (Anders 2026-12-26): radar
+      // och byn ska visa samma sak. Varje gäst på väg hit (venueId=player,
+      // !homeward) syns alltid, oavsett avstånd. Bybor (resident) + övriga
+      // bybor visas bara om de passerar nära krogen — använd `radarHorizonMin`
+      // som tidigare. Inga gäster filtreras bort på avstånd längre.
       const horizonM = TENSION.radarHorizonMin * WALK_M_PER_GAME_MIN;
       const radarDots: RadarDot[] = walking.map((w) => {
         const p = pointAlong(w.route, w.s);
@@ -807,7 +811,7 @@ export function VillageLife() {
         const toPlayer = w.venueId === PLAYER_VENUE && !w.homeward;
         const g = w.type === 'student' || w.type === 'middle' || w.type === 'high' ? w.type : 'other';
         return { walkerKey: w.key, x: p.x, z: p.z, groupId: g as RadarDot['groupId'], towardPlayer: toPlayer, metresToPlayer: metres };
-      }).filter((d) => d.metresToPlayer <= horizonM);
+      }).filter((d) => d.towardPlayer || d.metresToPlayer <= horizonM);
       publishVillageLive({ arrived: { ...L.arrived }, onWay, groupsWalking: L.walkers.length, inside: { ...L.inside }, outHomes: [...out], turnedAway: L.turnedAway, street, radarDots });
     }
   });

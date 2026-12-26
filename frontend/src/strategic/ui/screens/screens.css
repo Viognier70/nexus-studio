@@ -112,7 +112,11 @@
 }
 .nx-goal-row[data-kind='star'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }
 /* ORDER 386 v12 (Anders 2026-12-14) — "Kvar"-raden under målraden. */
-.nx-goal-row-wrap { position: fixed; top: max(90px, calc(130 * var(--nx-u))); left: 50%; transform: translateX(-50%); z-index: 48; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--nx-u)); pointer-events: none; }
+/* ORDER 408 Del 6 punkt 4 (Anders 2026-12-26): "Vägen mot stjärnan"-raden
+ * ska stå NEDANFÖR den säkra ytan (`--hud-top`) så klockan (.gb-topleft)
+ * inte täcker texten ("bara Väg syns" i 1200×650 tidigare). Använder
+ * samma CSS-variabel som i Del 1. */
+.nx-goal-row-wrap { position: fixed; top: calc(var(--hud-top) + 8px); left: 50%; transform: translateX(-50%); z-index: 48; display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--nx-u)); pointer-events: none; }
 .nx-goal-row-wrap .nx-goal-row { position: static; transform: none; left: auto; top: auto; }
 .nx-goal-row-left { font-size: max(10px, calc(13 * var(--nx-u))); color: rgba(243, 233, 214, 0.75); padding: calc(2 * var(--nx-u)) calc(10 * var(--nx-u)); letter-spacing: 0.04em; }
 .nx-goal-row-left[data-done='true'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }

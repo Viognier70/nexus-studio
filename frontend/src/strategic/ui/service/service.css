@@ -687,6 +687,13 @@ body:has(.nx-agency) .nx-queue { max-height: calc(100vh - max(150px, calc(230 * 
   display: flex; align-items: center; gap: calc(6 * var(--nx-u)); padding: calc(5 * var(--nx-u));
   background: rgba(38, 25, 17, 0.9); border: 1px solid rgba(216, 184, 119, 0.5); border-radius: 999px;
 }
+/* ORDER 408 Del 6 punkt 3 (Anders 2026-12-26): i 1200×650 hamnar LevelBar
+ * och nx-hud-tools (CameraButtons + ModeKeys) i samma botten-fält —
+ * "Krogen (Z)"-knappens högerkant krockade med vridknapparna. Lyft LevelBar
+ * högre så båda raderna står i olika höjd-band. */
+@media (max-height: 700px) {
+  .nx-levels { bottom: max(calc(130 * var(--nx-u)), 140px); }
+}
 .nx-level { white-space: nowrap; display: inline-flex; align-items: center; gap: calc(8 * var(--nx-u)); min-height: 36px; padding: 0 calc(14 * var(--nx-u)); border: 0; border-radius: 999px; background: transparent; color: var(--w-cream, #f4e6cc); font: inherit; font-size: max(12px, calc(18 * var(--nx-u))); font-weight: 700; cursor: pointer; }
 .nx-level:hover { background: rgba(244, 230, 204, 0.08); }
 .nx-level.is-on { background: var(--w-gold, #e8b93a); color: var(--w-ink, #2a1c13); }

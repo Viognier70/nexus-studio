@@ -64,8 +64,14 @@ function MoodMeterInService() {
 
   const word = shown.mood ? tt(lang, `mood.${shown.mood}` as StringKey) : tt(lang, 'rival.noGuests');
   const lostFrom = change?.dir === 'down' ? change.from : shown.fill;
+  // ORDER 408 Del 6 punkt 5 (Anders 2026-12-26): redovisa vad stämningen räknas
+  // på just nu, så Anders kan kontrollera att "Otålig" stämmer med kön. Antal
+  // gäster i rummet (seated/ordering/dining/paying/waiting) och deras medel-
+  // satisfaction publiceras som data-attribut, som också fångas i Playwright-test.
+  const guestsRoom = sim.guests.filter((g) => ['seated','ordering','dining','paying','waiting'].includes(g.state) && !g.walkAwayOnArrival);
+  const avgSat = guestsRoom.length === 0 ? 0 : guestsRoom.reduce((a, g) => a + g.satisfaction, 0) / guestsRoom.length;
   return (
-    <div className="nx-mood-meter nx-mood-panel" data-testid="mood-meter" data-mood={shown.mood ?? ''} data-fill={shown.fill.toFixed(2)} data-change={change?.dir ?? ''} data-empty-room={(sim.day.emptyRoomLift ?? 0).toFixed(3)}
+    <div className="nx-mood-meter nx-mood-panel" data-testid="mood-meter" data-mood={shown.mood ?? ''} data-fill={shown.fill.toFixed(2)} data-change={change?.dir ?? ''} data-empty-room={(sim.day.emptyRoomLift ?? 0).toFixed(3)} data-guests-in-room={guestsRoom.length} data-avg-satisfaction={avgSat.toFixed(2)} data-room-lift={(sim.day.roomMoodLift ?? 0).toFixed(3)}
       role="img" aria-label={tt(lang, 'hud.mood.a11y' as StringKey, { mood: word })}>
       <div className="nx-label">{tt(lang, 'hud.mood.title' as StringKey)}</div>
       <div className="nx-mood-head">

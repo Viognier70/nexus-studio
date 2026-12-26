@@ -177,14 +177,27 @@ export function RadarPanel() {
         })}
       </svg>
       <span style={{ fontSize: compact ? 10 : 12, fontWeight: 700, textAlign: 'center' }}>{flowLine}</span>
-      {/* Teckenförklaring — göms i kompakt variant för att spara plats. */}
+      {/* Teckenförklaring — ORDER 408 Del 6 punkt 2 (Anders 2026-12-26): tydliga
+       * mellanrum + färgprick framför varje ord så det inte läses som
+       * "StudentMedelHögTuristBybo". flex-wrap: wrap bryter till rad 2 när
+       * panelens bredd krymper. Göms i kompakt variant. */}
       {!compact && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#4a3a2c' }}>
-          <span style={{ color: GROUP_COLOR.student }}>Student</span>
-          <span style={{ color: GROUP_COLOR.middle }}>Medel</span>
-          <span style={{ color: GROUP_COLOR.high }}>Hög</span>
-          <span style={{ color: GROUP_COLOR.tourist }}>Turist</span>
-          <span style={{ color: GROUP_COLOR.resident }}>Bybo</span>
+        <div
+          data-testid="radar-legend"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 12px', justifyContent: 'center', fontSize: 10, color: '#4a3a2c' }}
+        >
+          {([
+            ['student', 'Student'],
+            ['middle', 'Medel'],
+            ['high', 'Hög'],
+            ['tourist', 'Turist'],
+            ['resident', 'Bybo']
+          ] as const).map(([key, label]) => (
+            <span key={key} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: GROUP_COLOR[key], display: 'inline-block' }} />
+              <span style={{ color: GROUP_COLOR[key] }}>{label}</span>
+            </span>
+          ))}
         </div>
       )}
     </div>
