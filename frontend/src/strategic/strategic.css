@@ -91,6 +91,37 @@
   gap: calc(20 * var(--nx-u));
   z-index: 46;
   pointer-events: none;
+  /* ORDER 408 städ (Anders 2026-12-26): följer innehållet, breder inte
+   * ut sig. Tidigare stretchade boxen till 963 px vid 1200×650 vilket
+   * drev `--hud-top` till 232 px fast dagsmärke+klocka+till+mood tillsammans
+   * bara tar ~80 px. */
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+/* "Spåret under topleft" (klocka, TillBar, MoodMeter, RivalBand, PrepHint).
+ * Egna fixed-element som inte räknas in i --hud-top-mätningen.
+ * ORDER 408 städ regel (Anders 2026-12-26): bandet syns BARA i byns vy
+ * under kvällen, alltså när inget innehåll (panel, dialog, nx-screen) ligger
+ * över scenen. På alla skärmar med innehåll är det dolt. */
+.gb-topleft-trail {
+  position: fixed;
+  top: calc(50 * var(--nx-u) + 60px);
+  left: calc(72 * var(--nx-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--nx-u));
+  z-index: 45;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+body:has(.nx-screen) .gb-topleft-trail,
+body:has([role="dialog"]) .gb-topleft-trail,
+body:has(.nx-mapsvg-backdrop) .gb-topleft-trail,
+body:has(.nx-byn-backdrop) .gb-topleft-trail,
+body:has(.nx-forms-panel) .gb-topleft-trail,
+body:has(.nx-d18-bank) .gb-topleft-trail {
+  display: none;
 }
 /* ORDER 263 — dagsmärket: kort form på smala skärmar (telefon), så att
    märket ryms på en rad bredvid kassan och fartknapparna. */

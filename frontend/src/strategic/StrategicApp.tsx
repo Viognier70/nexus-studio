@@ -477,25 +477,23 @@ function StrategicShell() {
       {/* ORDER 280 — Designs K1: dagen till vänster, klockan i mitten,
           kassan och krediterna, farten och menyn till höger. Kontot
           (PlayerPanel) står inte längre i raden; kassan är rutan. */}
+      {/* ORDER 408 städ (Anders 2026-12-26): .gb-topleft innehåller nu bara
+          DayBadge — det enda som behövs för "säker yta" i topp. Klocka,
+          TillBar, MoodMeter, RivalBand och PrepHint står i egna fixed-
+          containrar som flyter under DayBadge och räknas inte in i
+          --hud-top. Mål: under 100 px vid 1200×650. */}
       <div className="gb-topleft">
         <DayBadge />
-        {/* ORDER 296 — bandet i byn under klockan och kvällskassan, lika brett som de två. */}
-        <div className="nx-hud-stack">
-          <div className="nx-hud-row">
-            <ServiceClock />
-            {/* ORDER 290 — Designs serviceläget: kvällskassan bredvid klockan. */}
-            <TillBar />
-          </div>
-          <RivalBand />
-          {/* ORDER 300 §6 — vad spelaren kan göra före dörröppningen. */}
-          <PrepHint />
+      </div>
+      <div className="gb-topleft-trail">
+        <div className="nx-hud-row">
+          <ServiceClock />
+          <TillBar />
         </div>
-        {/* ORDER 299b — Stämningen i rummet till höger om kassan (Designs D1 §5);
-            bredvid kolumnen, så att bandet under klockan och kassan inte blir bredare. */}
         <MoodMeter />
-        {/* ORDER 360R — foodtruckens lager vid luckan under servicen.
-            ORDER 389 (Anders 2026-12-16) — ersätts av TensionRow som ligger utanför
-            gb-topleft så den kan ankras till viewportens högra kant. */}
+        <RivalBand />
+        {/* ORDER 300 §6 — vad spelaren kan göra före dörröppningen. */}
+        <PrepHint />
       </div>
       {/* ORDER 288 — fyra nivåer med egna knappar och tangenter (byn och
           tillbaka med V som i ORDER 290), och byns aviseringar. */}
