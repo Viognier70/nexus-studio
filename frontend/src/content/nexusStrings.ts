@@ -5543,6 +5543,11 @@ export const TABLE = {
         save: { sv: 'Spara kapitalet', en: 'Save the capital' },
         saveD: { sv: 'Pengarna står kvar på kontot medan du övar och prövar mer.', en: 'The money stays in the account while you practise and take more tests.' },
         buy: { sv: 'Köpa en större verksamhet', en: 'Buy a bigger business' },
+        /* ORDER 408 Del 3 (Anders 2026-12-26) — vinbarens pris läses nu via
+         * `stepPriceSek('vinbar', medals)` (samma kanoniska funktion som
+         * kartan och Sälja-fliken använder); priset tidigare hårdkodat
+         * "30 000 kr". `priceLine(kr)` ger en rad under köp-knappen. */
+        priceLine: { sv: (s: string) => `Vinbaren: ${s} · Bistron: låst`, en: (s: string) => `Wine bar: ${s} · Bistro: locked` },
         sellBtn: { sv: (s: string) => `Sälj för ${s}`, en: (s: string) => `Sell for ${s}` },
         keep: { sv: 'Behåll vagnen', en: 'Keep the truck' }
       }

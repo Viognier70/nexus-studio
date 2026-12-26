@@ -6,7 +6,7 @@
 import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { useSimSelector } from '../simulation/SimulationProvider';
-import { upgradeDepositSek } from '../../sim/economy';
+import { stepPriceSek } from '../../sim/ladder';
 import { mapSvgString } from './mapSvg';
 
 interface Props {
@@ -38,9 +38,12 @@ export function RoadMapSvg({ open, onClose }: Props) {
   const cardT = strings.d15.card as unknown as { owned: string; next: string; };
   const n = (v: number) => Math.round(v).toLocaleString(numberLocale());
 
-  // Krav för vinbaren hämtas ur balance.ts via upgradeDepositSek.
-  const vinbarDeposit = upgradeDepositSek('vinbar', medals);
-  const reqText = (lang === 'sv' ? '2 silvermedaljer' : '2 silver medals') + ' och ' + n(vinbarDeposit) + ' kr';
+  // ORDER 408 Del 3 (Anders 2026-12-26): vinbarens pris hämtas nu via samma
+  // kanoniska funktion (`stepPriceSek`) som Hyttebanken och Sälja-fliken
+  // läser. Tidigare visade kartan bara `upgradeDepositSek` (insatsen), som
+  // är 0 när silvermedaljerna ännu saknas — därför stod det "0 kr".
+  const vinbarPrice = stepPriceSek('vinbar', medals);
+  const reqText = (lang === 'sv' ? '2 silvermedaljer' : '2 silver medals') + ' och ' + n(vinbarPrice) + ' kr';
 
   const labels: Label[] = [
     // Måltidens hus — "Du är här" när spelaren inte har verksamhet

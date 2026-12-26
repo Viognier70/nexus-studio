@@ -7,7 +7,7 @@ import { strings } from '../../content/strings';
 import { TABLE, pickLang } from '../../content/nexusStrings';
 import { useLanguage } from '../../content/language';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
-import { foodtruckLoanSek, foodtruckLoanTopUpSek, countMedals } from '../../sim/ladder';
+import { foodtruckLoanSek, foodtruckLoanTopUpSek, countMedals, stepPriceSek } from '../../sim/ladder';
 import { FOODTRUCK, FOODTRUCK_LOAN } from '../../sim/balance';
 import { cachedBusinessValue } from '../economy/businessValue';
 import './d18-hyttebanken.css';
@@ -279,7 +279,7 @@ export function D18Hyttebanken({ onClose }: Props) {
                 </button>
                 <button type="button" className="nx-d18-bank-sell-btn" data-testid="d18-bank-sell-buy">
                   <strong>{b.sell.buy}</strong>
-                  <span>Vinbaren: 30 000 kr · Bistron: 60 000 kr (låst)</span>
+                  <span data-testid="d18-bank-vinbar-price">{b.sell.priceLine(formatKr(stepPriceSek('vinbar', sim.medals)))}</span>
                 </button>
               </div>
               <div className="nx-d18-bank-sell-foot">
