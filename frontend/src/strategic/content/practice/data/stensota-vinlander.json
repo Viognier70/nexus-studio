@@ -1,0 +1,42 @@
+{
+  "subcategoryId": "stensota.vinlander",
+  "note": "ORDER 409 Del 4 (Anders 2026-12-26) — bronsuppgifterna om vinländer. Fylls på med Anders godkännande i omgångar. Grundbetyg är tagna från klassisk vinutbildning (WSET/Grythyttan) i egna formuleringar; verkliga producenter får förekomma som fakta.",
+  "tasks": [
+    {
+      "id": "vinland-franska-regioner-F1",
+      "form": "F1",
+      "subcategoryId": "stensota.vinlander",
+      "prompt": {
+        "sv": "Para ihop den franska vinregionen med en typisk druva.",
+        "en": "Match the French wine region with a typical grape."
+      },
+      "approved": false,
+      "flagged": true,
+      "_flagga": "// FLAGGAD: bestäms av Anders — godkänn innan prov",
+      "pairs": [
+        { "left": "Bourgogne (röd)", "right": "Pinot Noir" },
+        { "left": "Bordeaux (höger bank)", "right": "Merlot" },
+        { "left": "Rhône (norra)", "right": "Syrah" },
+        { "left": "Loire (Sancerre)", "right": "Sauvignon Blanc" }
+      ]
+    },
+    {
+      "id": "vinland-italienska-druvor-F1",
+      "form": "F1",
+      "subcategoryId": "stensota.vinlander",
+      "prompt": {
+        "sv": "Para ihop den italienska regionen med en typisk druva.",
+        "en": "Match the Italian region with a typical grape."
+      },
+      "approved": false,
+      "flagged": true,
+      "_flagga": "// FLAGGAD: bestäms av Anders — godkänn innan prov",
+      "pairs": [
+        { "left": "Piemonte (Barolo)", "right": "Nebbiolo" },
+        { "left": "Toscana (Chianti)", "right": "Sangiovese" },
+        { "left": "Veneto (Amarone)", "right": "Corvina" },
+        { "left": "Sicilien (Etna Rosso)", "right": "Nerello Mascalese" }
+      ]
+    }
+  ]
+}
