@@ -99,6 +99,17 @@
 
 :root {
   --nx-u: min(calc(100vw / 1920), calc(100vh / 1080));
+  /* ORDER 408 Del 1 (Anders 2026-12-26) — säker yta för innehåll.
+     --hud-top: minsta övre padding så inget innehåll hamnar under
+       `.gb-topright` (kassa/krediter/hastighet/Dagbladet/menyn) eller
+       `.gb-topleft` (dagsmärke/klocka). Räknar in `top: calc(50 * --nx-u)` +
+       panelhöjd ~44-60 px + marginal; minimum 100 px för 1200×650-fönstret.
+     --rail-left: minsta vänsterpadding så inget innehåll hamnar under den
+       lodräta menyraden (`.nx-menu-rail`), som vid min-width 1200 ligger
+       vid left=calc(12*--nx-u) med breddinnehåll ~100 px. Vid smalare
+       fönster ligger menyraden vågrätt längs nederkanten — då sätter vi 0. */
+  --hud-top: max(100px, calc(170 * var(--nx-u)));
+  --rail-left: 0px;
   /* ORDER 285 — den varma formen (Designs leverans 2026-09-29, nexus-warm.css):
      det man styr med är mörkt trä med en tunn mässingskant, det man läser är
      papper (.nx-paper). Variablernas namn står kvar så att alla skärmar blir
@@ -267,3 +278,20 @@
 .nx-credits-mark { position: absolute; top: max(2px, calc(5 * var(--nx-u))); left: var(--nx-radius); right: var(--nx-radius); height: max(2px, calc(4 * var(--nx-u))); border-radius: 999px; background: var(--nx-accent); pointer-events: none; }
 /* ORDER 300 §6 — en avstängd huvudknapp är tydligt grå, inte en blek gul. */
 .nx-btn-primary:disabled { background: #5d5450; border-color: #5d5450; color: rgba(244, 230, 204, 0.78); box-shadow: none; opacity: 1; }
+
+/* ORDER 408 Del 1 — när menyraden hamnar lodrätt vänster (vid ≥1200 px bredd)
+ * reserverar vi utrymme för den via --rail-left. Vid smalare fönster ligger
+ * menyraden vågrätt längs nederkanten och behöver inte reservation.
+ * Håller sig synkat med .nx-menu-rail-regeln i screens.css. */
+@media (min-width: 1200px) {
+  :root { --rail-left: max(110px, calc(140 * var(--nx-u))); }
+}
+
+/* ORDER 408 Del 1 — gemensam utility-klass som ger säker yta. Allt innehåll
+ * med denna klass börjar under den övre panelen och till höger om menyraden.
+ * Används av Portföljen, Konkurrenstabellen, Proven, Åsas inledning, m.fl. */
+.nx-safe-area {
+  padding-top: var(--hud-top);
+  padding-left: var(--rail-left);
+  box-sizing: border-box;
+}

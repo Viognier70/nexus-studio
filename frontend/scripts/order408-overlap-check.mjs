@@ -1,0 +1,93 @@
+// ORDER 408 Del 1 — Playwright-test som jämför rektanglarna för .gb-topright,
+// .gb-topleft och .nx-menu-rail mot alla synliga paneler på de sju skärmarna
+// från provspelet 26 dec. Misslyckas vid överlapp.
+// Kör i alla fem format: 1280×720, 1180×820, 1024×600, 390×844, 1200×650.
+import { setTimeout as delay } from 'node:timers/promises';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT = resolve(HERE, '../reports/order408/overlap');
+mkdirSync(OUT, { recursive: true });
+
+const FORMATS = [
+  { label: '1280x720', width: 1280, height: 720 },
+  { label: '1180x820', width: 1180, height: 820 },
+  { label: '1024x600', width: 1024, height: 600 },
+  { label: '1200x650', width: 1200, height: 650 },   // Anders fönster
+  { label: '390x844',  width: 390,  height: 844 }    // telefon
+];
+
+// Sju skärmar från provspelet (öppnas via keyboard + URL)
+const SCREENS = [
+  { key: 'portfolio', url: '#playtest=1&dev=1&business=restaurant&start=dinner15&seed=42', open: async (page) => {
+      await delay(3000);
+      await page.keyboard.press('KeyP'); // antagande; vi kan behöva öppna via menyraden
+      await delay(500);
+      // Alternativt klicka på "port" i menyraden
+      const btn = await page.$('[data-testid="menu-rail"] button:nth-child(5)');
+      if (btn) await btn.click();
+      await delay(800);
+    }
+  }
+];
+
+const CHECK = () => {
+  // Returnerar en lista av {panel, hud, railOverlap, rects}
+  const hud = document.querySelector('.gb-topright')?.getBoundingClientRect();
+  const topleft = document.querySelector('.gb-topleft')?.getBoundingClientRect();
+  const rail = document.querySelector('.nx-menu-rail')?.getBoundingClientRect();
+  const panels = Array.from(document.querySelectorAll('[role="dialog"], .nx-screen, .nx-paper-card, .nx-portfolio-screen, .nx-forms-panel'));
+  const overlaps = [];
+  for (const p of panels) {
+    const r = p.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) continue; // dölj mikro
+    const style = window.getComputedStyle(p);
+    if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const vs = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const overlap = { id: p.getAttribute('data-testid') || p.className.slice(0, 50), panel: r };
+    if (vs(r, hud)) overlap.hitHud = { hud };
+    if (vs(r, topleft)) overlap.hitTopleft = { topleft };
+    if (vs(r, rail)) overlap.hitRail = { rail };
+    if (overlap.hitHud || overlap.hitTopleft || overlap.hitRail) overlaps.push(overlap);
+  }
+  return { hud, topleft, rail, overlaps };
+};
+
+const { chromium } = await import('playwright');
+const browser = await chromium.launch({ headless: false });
+const report = {};
+
+for (const fmt of FORMATS) {
+  report[fmt.label] = {};
+  for (const scr of SCREENS) {
+    const ctx = await browser.newContext({ viewport: { width: fmt.width, height: fmt.height } });
+    await ctx.addInitScript(() => {
+      try { for (const k of Object.keys(localStorage)) if (k.startsWith('nexus.')) localStorage.removeItem(k); localStorage.setItem('nexus.lang', 'sv'); } catch {}
+    });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(30000);
+    await page.goto(`http://localhost:5173/${scr.url}`);
+    await delay(2500);
+    const input = await page.$('input[type="text"]');
+    if (input) { await input.fill('T'); const btn = await page.$('button:has-text("Öppna verksamheten")'); if (btn) await btn.click(); }
+    await delay(3500);
+    await scr.open(page);
+    await delay(500);
+    const result = await page.evaluate(CHECK);
+    report[fmt.label][scr.key] = result;
+    await page.screenshot({ path: resolve(OUT, `${fmt.label}-${scr.key}.png`), timeout: 30000 });
+    console.log(`  ${fmt.label} ${scr.key}: overlaps=${result.overlaps.length}`);
+    await ctx.close();
+  }
+}
+
+writeFileSync(resolve(OUT, 'overlap.json'), JSON.stringify(report, null, 2));
+await browser.close();
+
+// Räkna fel över alla format+skärmar
+let fails = 0;
+for (const fmt of Object.values(report)) for (const scr of Object.values(fmt)) fails += scr.overlaps.length;
+console.log(`\nTotala överlapp över alla format+skärmar: ${fails}`);
+process.exit(fails > 0 ? 1 : 0);

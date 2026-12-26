@@ -54,7 +54,7 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="nx nx-screen nx-portfolio-screen" role="dialog" aria-modal="true" data-testid="screen-portfolio">
+    <div className="nx nx-screen nx-safe-area nx-portfolio-screen" role="dialog" aria-modal="true" data-testid="screen-portfolio">
       <header className="nx-portfolio-head">
         <h1 className="nx-heading">{t.heading}</h1>
         <div className="nx-label" data-testid="portfolio-maturity">{maturityNames[level]}</div>
