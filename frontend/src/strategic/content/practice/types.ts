@@ -247,13 +247,17 @@ export const PAVILION_KNOWLEDGE_FORM: Record<PavilionId, KnowledgeForm[]> = {
   kalastorget: ['bedoma']
 };
 
-/** En övningsrunda = 5 uppgifter. Godkänd runda = ≥4 rätt. */
-export const PRACTICE_ROUND_SIZE = 5;
-export const PRACTICE_ROUND_PASS_THRESHOLD = 4;
+/** ORDER 409 Del 5 (Anders 2026-12-26) — konstanterna läses från balance.ts
+ * så att både simuleringen (sim/) och spelets UI (strategic/) läser SAMMA
+ * värden. Dessa const-exporter är tunna wrappers över `PRACTICE` i balance.ts. */
+import { PRACTICE } from '../../../sim/balance';
 
-/** Provet = 8 frågor. Godkänt = ≥6 rätt. */
-export const EXAM_SIZE = 8;
-export const EXAM_PASS_THRESHOLD = 6;
+export const PRACTICE_ROUND_SIZE = PRACTICE.roundSize;
+export const PRACTICE_ROUND_PASS_THRESHOLD = PRACTICE.rundorPassThreshold;
+export const PRACTICE_SAKER_LOOKBACK = PRACTICE.sakerLookback;
+export const PRACTICE_SVAG_MAX_RATT = PRACTICE.svagMaxRatt;
+export const EXAM_SIZE = PRACTICE.examSize;
+export const EXAM_PASS_THRESHOLD = PRACTICE.examPassThreshold;
 
 /**
  * Räkna om provets status utifrån ett nytt provresultat.

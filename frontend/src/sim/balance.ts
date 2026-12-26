@@ -147,7 +147,16 @@ export const PAVILIONS = {
 export const PRACTICE = {
   section: 'Kunskapen > Öva och pröva',
   questions: 5,                // "Fem frågor med förklaring efter varje svar"
-  scheduleSlotsPerVisit: 1      // "Ett besök i en paviljong kostar en schemaplats"
+  scheduleSlotsPerVisit: 1,     // "Ett besök i en paviljong kostar en schemaplats"
+  // ORDER 409 Del 5 (Anders 2026-12-26) — tröskelvärden för övningsrummet.
+  // Status på en underkategori efter rundor: `svag` (senaste <3), `ovad`
+  // (en runda), `saker` (två senaste ≥4 av 5). Svag går före säker.
+  roundSize: 5,                 // uppgifter per övningsrunda
+  rundorPassThreshold: 4,       // ≥ 4 av 5 = godkänd runda
+  sakerLookback: 2,             // antalet senaste rundor för "säker"
+  svagMaxRatt: 3,               // senaste < 3 rätt = "svag"
+  examPassThreshold: 6,         // ≥ 6 av 8 på provet = godkänt
+  examSize: 8                   // 8 frågor i provet
 } as const;
 
 export const EXAM = {
