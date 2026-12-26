@@ -428,7 +428,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
   if (!sim.houseIntroSeen) {
     const t = strings.houseIntro;
     return (
-      <div className="nx nx-screen nxs-over" role="dialog" aria-modal="true" aria-label={t.heading} data-testid="house-intro">
+      <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={t.heading} data-testid="house-intro">
         <div className="nx-label nx-accent-text">{t.label}</div>
         <h1 className="nx-heading">{t.heading}</h1>
         <p className="nx-body nxs-measure" style={{ marginTop: 'calc(12 * var(--nx-u))' }}>{t.lead}</p>

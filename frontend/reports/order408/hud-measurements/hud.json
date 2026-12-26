@@ -1,0 +1,98 @@
+{
+  "1200x650": {
+    "label": "1200x650",
+    "width": 1200,
+    "height": 650,
+    "topRight": {
+      "x": 925,
+      "y": 30,
+      "w": 231,
+      "h": 26,
+      "bottom": 56,
+      "right": 1157
+    },
+    "topLeft": {
+      "x": 43,
+      "y": 30,
+      "w": 963,
+      "h": 190,
+      "bottom": 220,
+      "right": 1007
+    },
+    "menuRail": {
+      "x": 7,
+      "y": 202,
+      "w": 95,
+      "h": 246,
+      "bottom": 448,
+      "right": 102
+    },
+    "hudTopVar": "232px",
+    "railLeftVar": "115px",
+    "railBottomVar": "0px"
+  },
+  "1280x720": {
+    "label": "1280x720",
+    "width": 1280,
+    "height": 720,
+    "topRight": {
+      "x": 981,
+      "y": 33,
+      "w": 251,
+      "h": 28,
+      "bottom": 62,
+      "right": 1232
+    },
+    "topLeft": {
+      "x": 48,
+      "y": 33,
+      "w": 897,
+      "h": 208,
+      "bottom": 241,
+      "right": 945
+    },
+    "menuRail": {
+      "x": 8,
+      "y": 236,
+      "w": 98,
+      "h": 249,
+      "bottom": 484,
+      "right": 106
+    },
+    "hudTopVar": "254px",
+    "railLeftVar": "118px",
+    "railBottomVar": "0px"
+  },
+  "390x844": {
+    "label": "390x844",
+    "width": 390,
+    "height": 844,
+    "topRight": {
+      "x": 209,
+      "y": 8,
+      "w": 173,
+      "h": 24,
+      "bottom": 32,
+      "right": 382
+    },
+    "topLeft": {
+      "x": 8,
+      "y": 64,
+      "w": 217,
+      "h": 173,
+      "bottom": 237,
+      "right": 225
+    },
+    "menuRail": {
+      "x": 66,
+      "y": 792,
+      "w": 258,
+      "h": 49,
+      "bottom": 842,
+      "right": 324
+    },
+    "hudTopVar": "249px",
+    "railLeftVar": "0px",
+    "railBottomVar": "64px"
+  }
+}

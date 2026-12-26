@@ -1,5 +1,6 @@
 import type { PlayerRegistration } from './types';
 import { useBusiness } from './business/BusinessContext';
+import { useHudSafeArea } from '../lib/useHudSafeArea';
 import { ServiceCamera } from './camera/ServiceCamera';
 import { SoundDirector } from './ui/sound/SoundDirector';
 import { LevelBar } from './ui/LevelBar';
@@ -154,6 +155,10 @@ export function StrategicApp({ startIntroduction = false, onNewGame, player, ope
 
 function StrategicShell() {
   const hostRef = useRef<HTMLDivElement>(null);
+  // ORDER 408 städ (Anders 2026-12-26) — mät HUD-elementens faktiska
+  // höjd + bredd och publicera som CSS-variabler (--hud-top, --rail-left,
+  // --rail-bottom). Ersätter de tidigare hårdkodade golvet 250 px.
+  useHudSafeArea();
   // ORDER 289 — morgonen visas först när krogen har ett namn.
   const { hasName } = useBusiness();
   const [aboutOpen, setAboutOpen] = useState(false);

@@ -797,21 +797,24 @@ export function VillageLife() {
         }
       }
       const street = { groups, screen, sizes, left: walking.filter((w) => (w.side ?? 1) < 0).length, right: walking.filter((w) => (w.side ?? 1) > 0).length, pausing: walking.filter((w) => w.pauseUntil != null).length, gathering: walking.filter((w) => w.gatherUntil != null).length, wordAway: L.wordAway ?? 0 };
-      // ORDER 389F.10+13 — radarns prickar: en per aktiv walker, med walker-id
-      // (= figurens id), position, gästgrupp och riktning (mot spelaren eller
-      // mot konkurrent). ORDER 408 Del 6 punkt 1 (Anders 2026-12-26): radar
-      // och byn ska visa samma sak. Varje gäst på väg hit (venueId=player,
-      // !homeward) syns alltid, oavsett avstånd. Bybor (resident) + övriga
-      // bybor visas bara om de passerar nära krogen — använd `radarHorizonMin`
-      // som tidigare. Inga gäster filtreras bort på avstånd längre.
+      // ORDER 389F.10+13 — radarns prickar: en per aktiv walker. ORDER 408
+      // Del 6 punkt 1 + städ (Anders 2026-12-26): radar visar FLÖDET åt
+      // båda hållen. Alla gäster vars rutt går till eller från spelarens
+      // krog syns oavsett avstånd. Bybor + övriga filtreras fortfarande på
+      // `radarHorizonMin` så grå prickar bara syns när de passerar vagnen.
       const horizonM = TENSION.radarHorizonMin * WALK_M_PER_GAME_MIN;
       const radarDots: RadarDot[] = walking.map((w) => {
         const p = pointAlong(w.route, w.s);
         const metres = Math.hypot(p.x - door[0], p.z - door[1]);
-        const toPlayer = w.venueId === PLAYER_VENUE && !w.homeward;
+        const relatedToPlayer = w.venueId === PLAYER_VENUE; // både på väg hit och hem
+        const toPlayer = relatedToPlayer && !w.homeward;
         const g = w.type === 'student' || w.type === 'middle' || w.type === 'high' ? w.type : 'other';
         return { walkerKey: w.key, x: p.x, z: p.z, groupId: g as RadarDot['groupId'], towardPlayer: toPlayer, metresToPlayer: metres };
-      }).filter((d) => d.towardPlayer || d.metresToPlayer <= horizonM);
+      }).filter((d, i) => {
+        const w = walking[i];
+        const relatedToPlayer = w.venueId === PLAYER_VENUE;
+        return relatedToPlayer || d.metresToPlayer <= horizonM;
+      });
       publishVillageLive({ arrived: { ...L.arrived }, onWay, groupsWalking: L.walkers.length, inside: { ...L.inside }, outHomes: [...out], turnedAway: L.turnedAway, street, radarDots });
     }
   });

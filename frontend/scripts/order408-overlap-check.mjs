@@ -23,16 +23,51 @@ const FORMATS = argFormat && argFormat !== 'all'
   ? FORMATS_ALL.filter((f) => f.label === argFormat)
   : FORMATS_ALL;
 
-// Sju skärmar från provspelet (öppnas via keyboard + URL)
+// Sju skärmar från provspelet 26 dec (Anders rapport). Öppnas via menyrad
+// eller tangentbord beroende på vilken som ligger närmast.
+async function openViaRailIndex(page, idx) {
+  const btn = await page.$(`[data-testid="menu-rail"] button:nth-child(${idx})`);
+  if (btn) await btn.click();
+}
+const COMMON_URL = '#playtest=1&dev=1&business=restaurant&start=dinner15&seed=42';
 const SCREENS = [
-  { key: 'portfolio', url: '#playtest=1&dev=1&business=restaurant&start=dinner15&seed=42', open: async (page) => {
-      await delay(3000);
-      await page.keyboard.press('KeyP'); // antagande; vi kan behöva öppna via menyraden
-      await delay(500);
-      // Alternativt klicka på "port" i menyraden
-      const btn = await page.$('[data-testid="menu-rail"] button:nth-child(5)');
-      if (btn) await btn.click();
+  { key: 'portfolio', url: COMMON_URL, open: async (page) => {
+      await delay(2000);
+      await openViaRailIndex(page, 5);
       await delay(800);
+    }
+  },
+  { key: 'kartan', url: COMMON_URL, open: async (page) => {
+      await delay(2000);
+      await openViaRailIndex(page, 1);
+      await delay(800);
+    }
+  },
+  { key: 'husen', url: COMMON_URL, open: async (page) => {
+      await delay(2000);
+      await openViaRailIndex(page, 2);
+      await delay(800);
+    }
+  },
+  { key: 'verksamhet', url: COMMON_URL, open: async (page) => {
+      await delay(2000);
+      await openViaRailIndex(page, 3);
+      await delay(800);
+    }
+  },
+  { key: 'byn', url: COMMON_URL, open: async (page) => {
+      await delay(2000);
+      await openViaRailIndex(page, 4);
+      await delay(800);
+    }
+  },
+  { key: 'morgonen', url: COMMON_URL, open: async (page) => {
+      // Morgonen är startvyn — ingen extra navigation behövs
+      await delay(2000);
+    }
+  },
+  { key: 'kvallen', url: COMMON_URL + '&period=evening', open: async (page) => {
+      await delay(2500);
     }
   }
 ];

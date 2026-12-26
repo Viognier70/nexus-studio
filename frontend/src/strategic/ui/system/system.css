@@ -108,7 +108,10 @@
        lodräta menyraden (`.nx-menu-rail`), som vid min-width 1200 ligger
        vid left=calc(12*--nx-u) med breddinnehåll ~100 px. Vid smalare
        fönster ligger menyraden vågrätt längs nederkanten — då sätter vi 0. */
-  --hud-top: max(250px, calc(280 * var(--nx-u)));
+  /* Start-värden; `useHudSafeArea()` mäter sedan faktisk .gb-topright +
+   * .gb-topleft + .nx-menu-rail och skriver om dessa variabler per frame.
+   * Fallback-värdena här gäller tills hooken har kört första mätningen. */
+  --hud-top: max(80px, calc(170 * var(--nx-u)));
   --rail-left: 0px;
   --rail-bottom: 0px;
   /* ORDER 285 — den varma formen (Designs leverans 2026-09-29, nexus-warm.css):

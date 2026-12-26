@@ -245,7 +245,7 @@ export function DinVerksamhetPanel({ open, onClose, initialTab = 'value' }: Prop
     { key: 'equip', label: vk.tabEquip }
   ];
   return (
-    <div className="nx nx-verk-backdrop" role="dialog" aria-modal="true" aria-label={vk.title} data-testid="din-verksamhet">
+    <div className="nx nx-verk-backdrop nx-safe-area" role="dialog" aria-modal="true" aria-label={vk.title} data-testid="din-verksamhet">
       <div className="nx nx-verk-panel">
         <header className="nx-verk-head">
           <div>
