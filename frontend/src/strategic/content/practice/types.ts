@@ -74,7 +74,7 @@ export interface PracticeResult {
 export type ExamStatus =
   | { kind: 'open' }
   | { kind: 'locked'; lock: ExamLockRequirement }
-  | { kind: 'passed'; medal: 'brons' | 'silver' | 'guld' | 'platina'; passedAt: string };
+  | { kind: 'passed'; medal: 'brons' | 'silver' | 'guld'; passedAt: string };
 
 /**
  * Prov-tillstånd per paviljong + nivå. Nyckeln `${pavilionId}:${level}`
@@ -83,7 +83,7 @@ export type ExamStatus =
 export interface ExamState {
   key: string; // `${pavilionId}:${level}`
   pavilionId: PavilionId;
-  level: 'brons' | 'silver' | 'guld' | 'platina';
+  level: 'brons' | 'silver' | 'guld';
   status: ExamStatus;
 }
 
@@ -263,7 +263,7 @@ export const EXAM_PASS_THRESHOLD = 6;
 export function examStatusAfterResult(
   wrongSubcategoryIds: string[],
   correctCount: number,
-  level: 'brons' | 'silver' | 'guld' | 'platina',
+  level: 'brons' | 'silver' | 'guld',
   passedAt: string
 ): ExamStatus {
   if (correctCount >= EXAM_PASS_THRESHOLD) {
@@ -303,10 +303,10 @@ export function isExamUnlocked(
  * - Platina öppnas när guldprovet är klarat.
  * Används både för att visa låssymbol i övningsrummet och för att hindra
  * `ExamStatus.open` på högre nivåer tills underkravet är uppfyllt. */
-export const LEVEL_ORDER: Array<'brons' | 'silver' | 'guld' | 'platina'> = ['brons', 'silver', 'guld', 'platina'];
+export const LEVEL_ORDER: Array<'brons' | 'silver' | 'guld'> = ['brons', 'silver', 'guld'];
 
 export function isLevelAvailable(
-  level: 'brons' | 'silver' | 'guld' | 'platina',
+  level: 'brons' | 'silver' | 'guld',
   pavilionExams: ExamState[]
 ): boolean {
   if (level === 'brons') return true;

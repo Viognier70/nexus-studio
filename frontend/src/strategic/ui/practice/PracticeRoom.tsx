@@ -26,7 +26,7 @@ export interface PracticeRoomProps {
   titleSv: string;
   titleEn: string;
   lang: 'sv' | 'en';
-  /** Provens tillstånd per nivå (brons, silver, guld, platina). */
+  /** Provens tillstånd per nivå (brons, silver, guld). */
   exams: ExamState[];
   /** Övningsresultat per underkategori. */
   practiceResults: PracticeResult[];
@@ -273,12 +273,11 @@ function SubcategoryCard({
   );
 }
 
-function levelName(level: 'brons' | 'silver' | 'guld' | 'platina', lang: 'sv' | 'en'): string {
+function levelName(level: 'brons' | 'silver' | 'guld', lang: 'sv' | 'en'): string {
   const map = {
     brons: { sv: 'Brons', en: 'Bronze' },
     silver: { sv: 'Silver', en: 'Silver' },
-    guld: { sv: 'Guld', en: 'Gold' },
-    platina: { sv: 'Platina', en: 'Platinum' }
+    guld: { sv: 'Guld', en: 'Gold' }
   } as const;
   return map[level][lang];
 }

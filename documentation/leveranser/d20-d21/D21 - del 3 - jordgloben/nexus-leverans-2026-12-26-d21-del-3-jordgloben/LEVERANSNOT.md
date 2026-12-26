@@ -1,142 +1,150 @@
-# LEVERANSNOT – D21 del 3: jordgloben i Stensöta
+# LEVERANSNOT – D21 del 3: jordgloben i Stensöta (version 3)
 
 Datum: 2026-12-26
 Underlag:
 - briefen D21, del 3;
-- `VINVARLDEN_JORDGLOBEN.md`, med Anders beslut 1–4;
-- Anders svar 2026-12-26: panelerna är 175 och 90 px.
+- `VINVARLDEN_JORDGLOBEN.md`;
+- Anders svar 2026-12-26: panelerna är 175 och 90 px, del 1–3 är godkända, och ändringarna nedan.
+
+## Ändrat i version 3
+
+**Norden är med där det produceras vin** (Anders beslut 2026-12-26).
+- **Sverige, Norge och Finland** är tillagda och syns som vinländer. Danmark fanns redan med i OIV-listan.
+- **Island** är inte med, eftersom jag inte hittade någon vinproduktion där.
+- **Antalet** är nu 78 vinländer.
+- **Texten på skärm 1** säger "även Oceanien och Norden" i stället för "enligt OIV".
+
+| Land | Källa |
+|---|---|
+| Sverige | ett 40-tal kommersiella vingårdar (Företagarna 2020). OIV redovisar 0 för 2023, avrundat |
+| Norge | 18 kommersiella druvodlare enligt odlarnas förening (inlaga till regeringen, regjeringen.no). Norge finns inte i OIV-listan |
+| Finland | mycket småskaligt. En odlare säljer druvvin via Alko, och ingen region är godkänd för kommersiell vinproduktion i EU (Wine Business International). Finland finns inte i OIV-listan |
+
+## Ändrat i version 2
+
+- **Det dubbla greppet är borttaget** ur jordgloben:
+  - fråga 3 i greppets form, skärmarna för helt och halvt grepp och platsen för den analogiska provningen finns inte längre;
+  - andelen dubbla grepp är borta ur vinkartan i portföljen;
+  - de tre frågorna på platsen är vanliga frågor.
+- **Vinländerna kommer från OIV:s statistik.** Alla 75 länder som har en vinproduktion över 0 år 2023 är med, se "Vinländerna" nedan. Malta och Mauritius har ingen yta i kartans skala och får en markering, en prick med en ring.
+- **Nivåerna:**
+  - silver öppnas när bronsprovet i Stensöta är klarat;
+  - guld öppnas när silverprovet är klarat;
+  - silhuetterna säger "Kräver: klarat bronsprov i Stensöta" och "Kräver: klarat silverprov i Stensöta".
+- **Statusarna på vinkartan** följer de nya reglerna:
+  - ej prövad;
+  - övad efter en runda;
+  - säker när de två senaste rundorna har 4 av 5 eller bättre;
+  - svag när den senaste rundan har färre än 3 av 5.
+
+  Övad är en ny färg på kartan.
 
 ## Innehåll
 
 | Mapp | Innehåll |
 |---|---|
-| prototyp | Hela D21-prototypen, del 1–3. Jordgloben ligger under "Del 3 · Jordgloben" i menyn. På skärm 1 snurrar jordgloben på riktigt när man trycker på "Tryck på jordgloben för att snurra" |
-| prototyp/d21 | `globen.js` (jordglobens skärmar), `globdata.js` (kartdata) och `vendor/` (d3-geo och d3-array, ISC-licens, licenserna medföljer) |
-| kontrollbilder | 17 skärmar i 1200×650, 1280×720 och 390×844, på svenska och engelska: 102 bilder |
-| kalla | `globdata.py` (bygger kartdata från Natural Earth) och `shoot21.py` |
+| prototyp | Hela D21-prototypen, del 1–3. Jordgloben snurrar på riktigt på skärm 1 |
+| prototyp/d21 | `globen.js`, `globdata.js` och `vendor/` (d3-geo och d3-array, ISC-licens, licenserna medföljer) |
+| kontrollbilder | 15 skärmar i 1200×650, 1280×720 och 390×844, på svenska och engelska: 90 bilder |
+| kalla | `globdata.py` (bygger kartdata från Natural Earth och OIV-listan) och `shoot21.py` |
 
 ## Skärmarna
 
 | Nr | Skärm | Vad den visar |
 |---|---|---|
-| G01 | Jordgloben i vila | Alla 49 vinländer (se flagga 2) i alla världsdelar, även Australien och Nya Zeeland. Länderna är färgade efter spelarens vinkarta: ej prövad, svag och säker. Andra länder är dämpade. Där finns knappen "Tryck på jordgloben för att snurra", valet mellan Snurra och Välj plats själv, och texten "I provet snurrar jordgloben alltid" |
+| G01 | Jordgloben i vila | Alla 75 vinländer enligt OIV, i alla världsdelar, även Australien och Nya Zeeland. Länderna är färgade efter spelarens vinkarta. Där finns knappen "Tryck på jordgloben för att snurra" och valet mellan Snurra och Välj plats själv |
 | G02a–c | Snurret, tre bilder ur rörelsen | Full fart, saktar in, nästan stilla |
-| G02d | Vilobilden efter snurret | Jordgloben har stannat på Frankrike, och landet tänds med två ringar. Namnet visas inte än |
-| G03a | Zoomen: landet | Kameran går in på Frankrike. Bilden är suddig och utan namn |
-| G03b | Distriktet tänds (brons) | Bourgogne lyser och de andra huvuddistrikten är streckade. Namnen syns, eftersom zoomen är klar |
-| G03c | Underdistrikt (silver) | Bourgogne med fem underdistrikt. Côte de Nuits lyser |
-| G03d | By eller läge (guld) | Côte de Nuits indelat i byar. Gevrey-Chambertin lyser |
-| G04a–b | Fråga 1 och 2 på platsen | Distriktet ligger kvar i bakgrunden. Fråga 1 är under spel och fråga 2 är besvarad, med fakta om varför |
-| G04c | Det dubbla greppet | En analytisk ledtråd, en analogisk ledtråd, en tom streckad plats för den analogiska provningen, och handlingen (tre val) |
-| G04d | Helt grepp | Valet håller för båda ledtrådarna. Ger full effekt |
-| G04e | Halvt grepp | Valet håller för den analytiska ledtråden men inte för den analogiska. Återkopplingen visar vad som saknades. Ger mindre effekt |
-| G05 | Övningsläget | Välj plats själv: spelaren har tryckt på Italien (svag), som visar sina distrikt och knappen "Öva i Piemonte" |
+| G02d | Vilobilden efter snurret | Stannat på Frankrike. Landet tänds, men namnet visas inte än |
+| G03a | Zoomen: landet | Suddigt och utan namn |
+| G03b | Distriktet tänds (brons) | Frankrike och Bourgogne, med namn |
+| G03c | Underdistrikt (silver) | Bourgogne och Côte de Nuits |
+| G03d | By eller läge (guld) | Côte de Nuits och Gevrey-Chambertin |
+| G04a | Fråga 1 (platsen) | Under spel |
+| G04b | Fråga 2 (ursprung och regler) | Besvarad rätt, med fakta |
+| G04c | Fråga 3 (servering och provning) | Besvarad fel. Det rätta svaret och fakta visas, och knappen fyller i platsen på vinkartan |
+| G05 | Övningsläget | Spelaren har valt Italien (svag) och dess distrikt |
 | G06 | Nivåerna | Brons är öppen. Silver och guld är silhuetter med sitt krav |
-| G07 | Vinkartan i portföljen | Samma färger på en liten världskarta, en rad evidens per land, och andelen svar som höll för båda registren |
+| G07 | Vinkartan i portföljen | En liten världskarta och en rad evidens per land |
+
+## Vinländerna (OIV)
+
+**Källa:** OIV:s statistikdatabas (Data Discovery), med urvalet Wine, Production, 2023, hämtad 2026-12-26. Med är alla länder med en volym över 0, i 1000 hl, avrundat. Det är 75 länder. Till dem kommer Sverige, Norge och Finland (se version 3), så totalt är det 78.
+
+- **Norden, utanför OIV-listan:** Sverige, Norge och Finland.
+- **Europa:** Albanien, Belarus, Belgien, Bosnien och Hercegovina, Bulgarien, Cypern, Danmark, Estland, Frankrike, Grekland, Italien, Kroatien, Lettland, Litauen, Luxemburg, Malta, Moldavien, Montenegro, Nederländerna, Nordmakedonien, Polen, Portugal, Rumänien, Ryssland, Schweiz, Serbien, Slovakien, Slovenien, Spanien, Storbritannien, Tjeckien, Tyskland, Ukraina, Ungern och Österrike.
+- **Asien:** Armenien, Azerbajdzjan, Georgien, Indien, Israel, Japan, Kazakstan, Kina, Kirgizistan, Libanon, Mongoliet, Tadzjikistan, Thailand, Turkiet, Turkmenistan och Uzbekistan.
+- **Amerika:** Argentina, Bolivia, Brasilien, Chile, Colombia, Kanada, Kuba, Mexiko, Panama, Paraguay, Peru, Uruguay och USA.
+- **Afrika:** Algeriet, Egypten, Etiopien, Madagaskar, Marocko, Mauritius, Sydafrika, Tunisien och Zimbabwe.
+- **Oceanien:** Australien och Nya Zeeland.
+
+Världsdelarna följer OIV:s indelning, till exempel ligger Georgien och Turkiet i Asien. Volymerna finns i `globdata.py`, om spelet vill använda dem.
 
 ## Mått
 
-**Ytan** är densamma som i del 1 och 2. Vid 1200 × 650 är den övre panelen 175 px och sidomenyn 90 px, så ytan för D21 är 1110 × 475 px. Vid 1280 × 720 är skalan 1,072. På telefon är panelen 52 px och menyn längst ned 60 px, vilket är mitt antagande.
+**Ytan:**
+- Vid 1200 × 650 är den övre panelen 175 px och sidomenyn 90 px, så ytan för D21 är 1110 × 475 px.
+- Vid 1280 × 720 är skalan 1,072.
+- På telefon är den övre panelen 52 px och menyn längst ned 60 px, vilket är mitt antagande.
 
-**Dator (1200 × 650):**
-- Kartytan är cirka 740 × 400 px och textpanelen 330 px bred.
-- I det dubbla greppet är textpanelen 420 px bred.
-- Jordgloben fyller kartytans höjd och har en diameter på cirka 400 px.
+**Kartytan och panelerna:**
+- På dator är kartytan cirka 740 × 400 px och textpanelen 330 px bred.
+- På telefon är kartytan 330 px hög, och 150 px på frågeskärmarna.
 
-**Telefon:**
-- Kartytan är 330 px hög, och på frågeskärmarna 150 px.
-- Textpanelen ligger under kartytan.
+**Jordgloben:**
+- Diametern är cirka 400 px på dator.
+- Projektionen är ortografisk (d3-geo). Vinkartan i portföljen använder Equal Earth.
 
-**Projektioner:**
-- Jordgloben och zoomen ritas med ortografisk projektion (d3-geo).
-- Vinkartan i portföljen ritas med Equal Earth.
-- Zoomen har fyra steg: Frankrike (mitt 2,4° Ö 46,6° N), Bourgogne (4,35° Ö 47,15° N), underdistrikten och byarna (4,96° Ö 47,19° N). Skalan är ungefär 1 : 4 för varje steg.
+**Markeringen för små länder** är en prick på 4,5 px med en ring på 8 px, i statusens färg.
 
 ## Färger
 
 | Användning | Färg |
 |---|---|
-| Hav | `#1f3a4a`, med en ljusare glans uppe till vänster |
-| Rutnät | ljus, 8 % |
+| Hav | `#1f3a4a` |
 | Inget vinland | `#3e5868` |
-| Ej prövad | `#ead9b4`, kant `#b8862f` |
-| Svag | `#d98c5f`, kant `#9a5a32` |
-| Säker | `#7ea86c`, kant `#4f6b45` |
-| Det land eller distrikt som lyser | `#f0cd82`, kant `#fff4d6`, glöd 6 px |
-| Låst (silhuett) | ljus beige med 22 % täckning och 55 % kant, och kortet blir gråskala |
-| Analytisk ledtråd | `#f3ead9` |
-| Analogisk ledtråd | `#eadff0` (svagt lila, så att de två registren skiljs åt) |
-| Helt grepp | `#e3ead8` / `#2f4628` |
-| Halvt grepp | `#f3e2cf` / `#6b3f14` |
-| Nivåmärken: brons | `#e9c8a0` |
-| Nivåmärken: silver | `#dfe2e6` |
-| Nivåmärken: guld | `#f0cd82` |
-
-Typsnitten är som i del 1 och 2. Ortnamnen på kartan är Figtree 800, 20 px för det som lyser och 13 px för övriga, med en kontur i havets färg.
+| Ej prövad | `#ead9b4` / `#b8862f` |
+| Övad | `#e0b45c` / `#9a7224` |
+| Svag | `#d4715a` / `#93402c` |
+| Säker | `#7ea86c` / `#4f6b45` |
+| Det land eller distrikt som lyser | `#f0cd82` / `#fff4d6`, glöd 6 px |
+| Låst (silhuett) | gråskala, streckad kant |
+| Fel svar | `#f4dcd3` / `#a33b28` |
+| Rätt svar | `#e3ead8` / `#4f6b45` |
 
 ## Rörelser
 
-**Snurret** är 3,2 sekunder och finns i prototypen.
-- Jordgloben vrids runt sin lodräta axel, två hela varv plus vägen till landet, och lutar samtidigt från 25° till landets breddgrad.
-- Farten följer easeOutCubic, så den är högst i början och saktar in mot slutet.
-- Bilderna i kontrollbilderna motsvarar ungefär 0,4 s (G02a), 1,4 s (G02b), 2,5 s (G02c) och 3,2 s (G02d).
-- Rörelseoskärpa: vågrät suddighet, 9 px i full fart och 0 vid stopp.
-- Fartlinjer: fem guldbågar längs kanten, som kortas och tonas ut med farten.
-
-**Stoppet:**
-- Landet tänds direkt.
-- Två ringar pulserar runt landet (förslag: 0,8 s per puls, två pulser).
-
-**Zoomen:**
-- Den börjar 0,4 s efter stoppet och tar cirka 1,2 s per steg (förslag), med easeInOutCubic.
-- Under zoomen är bilden lätt suddig och inga namn syns.
-- När zoomen är klar tänds distriktet med en glöd, som tonas in under 0,3 s. Därefter tonas namnen in under 0,3 s.
-- På silver och guld kommer ett eller två steg till, med samma rytm.
-
-**Frågorna:** panelen glider in från höger (0,25 s). Kartan ligger kvar i bakgrunden under en mörk toning.
-
-Allt utom snurret är förslag, eftersom prototypen visar stillbilder av zoomen. Rörelserna stängs av för spelare som har valt minskad rörelse i sina inställningar.
+Rörelserna är oförändrade sedan version 1.
+- **Snurret** tar 3,2 s med easeOutCubic: två varv plus vägen till landet. Det har rörelseoskärpa och fartlinjer och finns i prototypen.
+- **Stoppet:** två pulserande ringar.
+- **Zoomen** tar cirka 1,2 s per steg. Namnen tonas in först när zoomen är klar.
+- Rörelserna stängs av för spelare som har valt minskad rörelse.
 
 ## Kartans källor, område för område
 
 | Område | Källa | Status |
 |---|---|---|
-| Landsgränser, hela världen | Natural Earth 1:110 m, allmän egendom. Förenklade till 0,15° | Fria data |
-| Frankrikes kust och gräns | Natural Earth 1:50 m, allmän egendom | Fria data |
-| Franska huvuddistrikt (Bourgogne, Bordeaux, Champagne, Alsace, Loire, Rhône, Languedoc-Roussillon, Provence) | **Platshållare.** Sammansatta av hela departement ur Natural Earth admin-1 1:10 m. Till exempel är Bourgogne Yonne, Côte-d'Or och Saône-et-Loire, och Bordeaux är Gironde. Den riktiga AOC-ytan är mycket mindre än departementen | **Ungefärlig.** Ersätts av EU-databasen över skyddade ursprungsbeteckningar (Candiago m.fl. 2022, byggd på eAmbrosia) när Code har den. Den gick inte att hämta härifrån |
-| Bourgognes underdistrikt (Chablis, Côte de Nuits, Côte de Beaune, Côte Chalonnaise, Mâconnais) | Ritade som förenklade band och ovaler efter var kommunerna ligger, till exempel Côte de Nuits från Marsannay-la-Côte till Corgoloin längs sluttningen | **Ungefärlig**, efter textbeskrivning |
-| Byarna i Côte de Nuits (Marsannay, Fixin, Gevrey-Chambertin, Morey-Saint-Denis, Chambolle-Musigny, Vougeot, Vosne-Romanée, Nuits-Saint-Georges, Comblanchien och Corgoloin) | Band av Côte de Nuits, skurna efter breddgraden för varje by | **Ungefärlig**, efter textbeskrivning |
+| Landsgränser | Natural Earth 1:110 m, allmän egendom | Fria data |
+| Frankrikes kust | Natural Earth 1:50 m | Fria data |
+| Franska huvuddistrikt | Platshållare: sammansatta av hela departement ur Natural Earth admin-1 1:10 m. Bourgogne är till exempel Yonne, Côte-d'Or och Saône-et-Loire | Ungefärlig. Ersätts av EU-databasen över ursprungsbeteckningar (Candiago m.fl. 2022) när Code har den |
+| Bourgognes underdistrikt | Förenklade band och ovaler efter kommunernas läge | Ungefärlig, efter textbeskrivning |
+| Byarna i Côte de Nuits | Band av Côte de Nuits, skurna efter breddgraden för varje by | Ungefärlig, efter textbeskrivning |
 
-- Ingen vinatlas och inget utbildningsföretags karta är spårad. Indelningen (vilka distrikt som finns och hur de hänger ihop) är fakta. Gränserna är antingen fria data eller mina förenklingar.
-- Alla kartvyer med ungefärliga gränser är märkta "Gränserna är ungefärliga".
+Ingen vinatlas är spårad. Alla vyer med ungefärliga gränser är märkta "Gränserna är ungefärliga".
 
-## Innehållet i exemplet (Frankrike, Bourgogne, brons)
+## Frågorna i exemplet (Frankrike, Bourgogne, brons)
 
-- **Fråga 1, Platsen:** Côte d'Or ligger på kalksten och märgel från juratiden.
-- **Fråga 2, Ursprung och regler:** Bourgogne har fyra nivåer: regional, by, premier cru och grand cru.
-- **Fråga 3, Det dubbla greppet** (servering och provning): en gäst med anka och körsbärssås vill ha ett vin från platsen.
-  - Analytisk ledtråd: "hög syra, röda bär, lätt kropp, mjuka tanniner".
-  - Analogisk ledtråd: "som en sval höstmorgon i skogen", från underlaget.
-  - Helt grepp: en röd Gevrey-Chambertin med några års lagring.
-  - Halvt grepp: en ung röd Beaujolais.
-  - Varken eller: en vit Chablis.
+1. **Platsen:** Côte d'Or ligger på kalksten och märgel från juratiden.
+2. **Ursprung och regler:** Bourgogne har fyra nivåer: regional, by, premier cru och grand cru.
+3. **Servering och provning:** röd bourgogne av pinot noir serveras ofta vid 14–16 °C. I exemplet väljer spelaren 18–20 °C, så skärmen visar ett fel svar.
 
 ## Flaggor (FLAGGAD: bestäms av Anders)
 
-1. **Distrikten i Frankrike är platshållare**, sammansatta av departement, och underdistrikten och byarna är ritade efter textbeskrivningar. Alla märks ungefärliga tills Code levererar EU-data.
-2. **Vinländerna** är 49 (mitt förslag) och följer inte OIV:s lista ännu:
-   - **Europa:** Frankrike, Italien, Spanien, Portugal, Tyskland, Österrike, Schweiz, Ungern, Grekland, Slovenien, Kroatien, Rumänien, Bulgarien, Tjeckien, Slovakien, Serbien, Nordmakedonien, Moldavien, Ukraina, Georgien, Cypern, Luxemburg, Storbritannien, Sverige, Danmark, Norge och Polen.
-   - **Asien:** Armenien, Turkiet, Libanon, Israel, Kina, Japan och Indien.
-   - **Amerika:** USA, Kanada, Mexiko, Chile, Argentina, Uruguay, Brasilien, Peru och Bolivia.
-   - **Afrika:** Sydafrika, Marocko, Tunisien och Algeriet.
-   - **Oceanien:** Australien och Nya Zeeland.
-   - Malta och andra små länder saknas i 1:110 m och får en markering när kartan byggs i större skala.
-3. **Spelarens vinkarta** i exemplet är påhittad: Frankrike, Spanien och Nya Zeeland är säkra, och Italien, Tyskland, Portugal, Australien och Sydafrika är svaga.
-4. **Kraven för silver och guld** är inte bestämda. Där står "Kräver: krav bestäms senare".
-5. **Den analogiska provningen** är inte ritad, bara en tom streckad plats med texten "Plats för den analogiska provningen · beskrivs av Anders".
-6. **Frågornas innehåll** är exempel som Anders granskar. Det gäller särskilt vad som räknas som helt och halvt grepp i fråga 3.
-7. **Effekten av helt och halvt grepp** visas bara i ord ("full effekt" och "mindre effekt i portföljen"), utan siffror och utan krediter.
-8. **Andelen dubbla grepp** i portföljen (6 av 9, 67 %) är påhittad.
-9. **Statusen svag och säker** på vinkartan har samma regel som i del 1, flagga 3.
-10. **Rörelsernas tider**, utom snurret, är förslag.
-11. **Om jordgloben också ska finnas i provet** står öppet i underlaget (punkt 4 att granska). Skärm 1 och 5 visar förslaget: i provet snurrar jordgloben alltid.
+1. **Distrikten, underdistrikten och byarna** i Frankrike är ungefärliga platshållare tills Code levererar EU-data.
+2. **Finland** är med fast produktionen är mycket liten och inte erkänd i EU. Säg till om Finland ska bort tills landet är godkänt som vinland.
+3. **Spelarens vinkarta** i exemplet är påhittad:
+   - säker: Frankrike, Spanien och Nya Zeeland;
+   - övad: Tyskland, Portugal och Australien;
+   - svag: Italien och Sydafrika.
+4. **Frågornas innehåll** är exempel som Anders granskar.
+5. **Rörelsernas tider**, utom snurret, är förslag.
+6. **Om jordgloben ska finnas i provet** står öppet i underlaget. Förslaget i skärm 1 och 5 är att den alltid snurrar i provet.

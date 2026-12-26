@@ -82,7 +82,6 @@ describe('ORDER 409 Del 1 — reglerna', () => {
       { key: 'stensota:silver', pavilionId: 'stensota', level: 'silver', status: { kind: 'passed', medal: 'silver', passedAt: '2026-12-26T19:00:00Z' } }
     ];
     expect(isLevelAvailable('guld', silverPassed)).toBe(true);
-    expect(isLevelAvailable('platina', silverPassed)).toBe(false);
   });
 
   it('konstanter stämmer med ORDER 409 beslut: 5 uppgifter per runda, ≥4 godkänd, 8 provfrågor, ≥6 godkänt', () => {

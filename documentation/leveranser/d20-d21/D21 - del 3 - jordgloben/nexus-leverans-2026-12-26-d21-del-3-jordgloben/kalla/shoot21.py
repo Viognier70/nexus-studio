@@ -17,7 +17,7 @@ FORMS = ['para-ihop','sortera','lagg-i-ordning','kartan','lagg-pa-plats','det-bl
 for i, nm in enumerate(FORMS, 1):
     for j, md in enumerate(['tom','spel','ratt','fel'], 1):
         SHOTS.append((f'F{i:02d}-{nm}-{j}-{md}', f'F{i}', md))
-GL = [('G01-vila','G1'),('G02a-snurr-full-fart','G2a'),('G02b-snurr-saktar-in','G2b'),('G02c-snurr-nastan-stilla','G2c'),('G02d-stannat','G2d'),('G03a-zoom-landet','G3a'),('G03b-distriktet-brons','G3b'),('G03c-underdistrikt-silver','G3c'),('G03d-by-guld','G3d'),('G04a-fraga-1','G4a'),('G04b-fraga-2-besvarad','G4b'),('G04c-dubbla-greppet','G4c'),('G04d-helt-grepp','G4d'),('G04e-halvt-grepp','G4e'),('G05-ovningslaget','G5'),('G06-nivaerna','G6'),('G07-vinkartan-i-portfoljen','G7')]
+GL = [('G01-vila','G1'),('G02a-snurr-full-fart','G2a'),('G02b-snurr-saktar-in','G2b'),('G02c-snurr-nastan-stilla','G2c'),('G02d-stannat','G2d'),('G03a-zoom-landet','G3a'),('G03b-distriktet-brons','G3b'),('G03c-underdistrikt-silver','G3c'),('G03d-by-guld','G3d'),('G04a-fraga-1','G4a'),('G04b-fraga-2-besvarad','G4b'),('G04c-fraga-3-fel-svar','G4c'),('G05-ovningslaget','G5'),('G06-nivaerna','G6'),('G07-vinkartan-i-portfoljen','G7')]
 import os
 if os.environ.get('ONLYG'): SHOTS = []
 SHOTS += [(n, s, 'spel') for n, s in GL]

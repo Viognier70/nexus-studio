@@ -20,12 +20,11 @@ window.D21_STR = {
     G2c: ['2c · Snurret: nästan stilla', '2c · The spin: almost still'], G2d: ['2d · Stannat på ett land', '2d · Stopped on a country'],
     G3a: ['3a · Zoomen: landet', '3a · The zoom: the country'], G3b: ['3b · Distriktet tänds (brons)', '3b · The district lights up (bronze)'],
     G3c: ['3c · Underdistrikt (silver)', '3c · Sub-district (silver)'], G3d: ['3d · By eller läge (guld)', '3d · Village or site (gold)'],
-    G4a: ['4a · Fråga 1', '4a · Question 1'], G4b: ['4b · Fråga 2, besvarad', '4b · Question 2, answered'], G4c: ['4c · Det dubbla greppet', '4c · The double grip'],
-    G4d: ['4d · Helt grepp', '4d · Full grip'], G4e: ['4e · Halvt grepp', '4e · Half grip'], G5: ['5 · Övningsläget', '5 · Practice mode'],
+    G4a: ['4a · Fråga 1', '4a · Question 1'], G4b: ['4b · Fråga 2, besvarad', '4b · Question 2, answered'], G4c: ['4c · Fråga 3, fel svar', '4c · Question 3, wrong answer'], G5: ['5 · Övningsläget', '5 · Practice mode'],
     G6: ['6 · Nivåerna', '6 · The levels'], G7: ['7 · Vinkartan i portföljen', '7 · The wine map in the portfolio']
   },
   status: {
-    ny: ['Ej påbörjad', 'Not started'], ovad: ['Övad', 'Practised'], saker: ['Säker', 'Confident'], last: ['Låst', 'Locked']
+    ny: ['Ej påbörjad', 'Not started'], ovad: ['Övad', 'Practised'], svag: ['Svag', 'Weak'], saker: ['Säker', 'Confident'], last: ['Låst', 'Locked']
   },
   form: {
     F1: ['Para ihop', 'Match'], F2: ['Sortera', 'Sort'], F3: ['Lägg i ordning', 'Put in order'], F4: ['Kartan', 'The map'],
@@ -36,7 +35,7 @@ window.D21_STR = {
     practiceRoom: ['Övningsrummet', 'The practice room'], test: ['Provet', 'The test'],
     of: ['av', 'of'], question: ['Uppgift', 'Task'], round: ['Runda', 'Round'],
     rule: ['Övning ger evidens i portföljen, inga krediter. Krediter och medalj kommer bara från provet.', 'Practice gives evidence in the portfolio, no credits. Credits and medals come only from the test.'],
-    results: ['rätt i 3 senaste rundor', 'right, last 3 rounds'],
+    results: ['rätt i 2 senaste rundor', 'right, last 2 rounds'], results1: ['rätt i en runda', 'right in one round'], resultsWeak: ['rätt i senaste rundan', 'right in the last round'],
     noResult: ['Inget resultat än', 'No result yet'],
     practise: ['Öva', 'Practise'], again: ['En runda till', 'One more round'], back: ['Till övningsrummet', 'To the practice room'],
     start: ['Starta provet', 'Start the test'], openTest: ['Till provet', 'To the test'],
@@ -50,15 +49,15 @@ window.D21_STR = {
       name: ['Stensöta', 'Stensöta'], role: ['Sommelier', 'Sommelier'],
       lead: ['Tio underkategorier. En runda är fem uppgifter.', 'Ten subcategories. A round is five tasks.'],
       subs: [
-        { id: 'prov', name: ['Provning och sensorik', 'Tasting and sensory analysis'], forms: ['F6', 'F8'], res: [9, 15], st: 'ovad' },
-        { id: 'druv', name: ['Druvsorter', 'Grape varieties'], forms: ['F1', 'F4'], res: [14, 15], st: 'saker', globe: true },
+        { id: 'prov', name: ['Provning och sensorik', 'Tasting and sensory analysis'], forms: ['F6', 'F8'], res: [7, 10], st: 'ovad' },
+        { id: 'druv', name: ['Druvsorter', 'Grape varieties'], forms: ['F1', 'F4'], res: [10, 10], st: 'saker', globe: true },
         { id: 'viti', name: ['Vitikultur och hållbarhet', 'Viticulture and sustainability'], forms: ['F3', 'F2'], res: [0, 0], st: 'ny' },
         { id: 'vinif', name: ['Vinifiering och mousserande', 'Winemaking and sparkling wine'], forms: ['F3'], res: [6, 10], st: 'ovad' },
-        { id: 'klass', name: ['Klassiska vinländer', 'Classic wine countries'], forms: ['F4', 'F1'], res: [11, 15], st: 'ovad', globe: true, level: ['Brons', 'Bronze'] },
-        { id: 'nya', name: ['Nya världen och Norden', 'The New World and the Nordics'], forms: ['F4', 'F2'], res: [9, 15], st: 'ovad', globe: true, level: ['Brons', 'Bronze'] },
-        { id: 'etik', name: ['Etiketter och ursprung', 'Labels and origin'], forms: ['F8', 'F1'], res: [3, 5], st: 'ovad' },
+        { id: 'klass', name: ['Klassiska vinländer', 'Classic wine countries'], forms: ['F4', 'F1'], res: [7, 10], st: 'ovad', globe: true, level: ['Brons', 'Bronze'] },
+        { id: 'nya', name: ['Nya världen och Norden', 'The New World and the Nordics'], forms: ['F4', 'F2'], res: [7, 10], st: 'ovad', globe: true, level: ['Brons', 'Bronze'] },
+        { id: 'etik', name: ['Etiketter och ursprung', 'Labels and origin'], forms: ['F8', 'F1'], res: [2, 5], st: 'svag', weak: true },
         { id: 'mat', name: ['Mat och dryck', 'Food and drink'], forms: ['F1', 'F10'], res: [4, 5], st: 'ovad' },
-        { id: 'serv', name: ['Vinservice och glas', 'Wine service and glasses'], forms: ['F5', 'F3', 'F8'], res: [15, 15], st: 'saker' },
+        { id: 'serv', name: ['Vinservice och glas', 'Wine service and glasses'], forms: ['F5', 'F3', 'F8'], res: [10, 10], st: 'saker' },
         { id: 'stark', name: ['Starkvin, sprit, öl och alkoholfritt', 'Fortified wine, spirits, beer and alcohol-free'], forms: ['F2', 'F6'], st: 'last', req: ['Kräver: krav bestäms senare', 'Requires: to be decided'] }
       ],
       test: {
@@ -85,13 +84,13 @@ window.D21_STR = {
       name: ['Gastronomiska teatern', 'Gastronomiska teatern'], role: ['Service och värdskap', 'Service and hospitality'],
       lead: ['Nio underkategorier. En runda är fem uppgifter.', 'Nine subcategories. A round is five tasks.'],
       subs: [
-        { id: 'best', name: ['Bestick och kuvert', 'Cutlery and cover'], forms: ['F5', 'F8'], res: [15, 15], st: 'saker' },
-        { id: 'glas', name: ['Glas på bordet', 'Glasses on the table'], forms: ['F5'], res: [8, 10], st: 'ovad' },
+        { id: 'best', name: ['Bestick och kuvert', 'Cutlery and cover'], forms: ['F5', 'F8'], res: [10, 10], st: 'saker' },
+        { id: 'glas', name: ['Glas på bordet', 'Glasses on the table'], forms: ['F5'], res: [7, 10], st: 'ovad' },
         { id: 'servs', name: ['Serveringssätt', 'Service styles'], forms: ['F1', 'F3'], res: [0, 0], st: 'ny' },
-        { id: 'uppd', name: ['Uppdukning och bord', 'Laying the table'], forms: ['F5', 'F8'], res: [11, 15], st: 'ovad' },
+        { id: 'uppd', name: ['Uppdukning och bord', 'Laying the table'], forms: ['F5', 'F8'], res: [7, 10], st: 'ovad' },
         { id: 'serv', name: ['Servettbrytning', 'Napkin folding'], forms: ['F3', 'F1'], st: 'last', req: ['Kräver: krav bestäms senare', 'Requires: to be decided'] },
         { id: 'meny', name: ['Menyns språk', 'The language of the menu'], forms: ['F1'], res: [4, 5], st: 'ovad' },
-        { id: 'aller', name: ['Specialkost och allergener', 'Special diets and allergens'], forms: ['F2', 'F8'], res: [7, 10], st: 'ovad' },
+        { id: 'aller', name: ['Specialkost och allergener', 'Special diets and allergens'], forms: ['F2', 'F8'], res: [2, 5], st: 'svag', weak: true },
         { id: 'resa', name: ['Gästens resa', "The guest's journey"], forms: ['F3'], res: [0, 0], st: 'ny' },
         { id: 'tryck', name: ['Servering under tryck', 'Service under pressure'], forms: ['F9'], res: [3, 5], st: 'ovad' }
       ],

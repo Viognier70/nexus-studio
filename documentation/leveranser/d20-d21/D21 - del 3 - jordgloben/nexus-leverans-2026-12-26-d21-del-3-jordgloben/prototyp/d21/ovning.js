@@ -58,12 +58,12 @@
 .d21 .ctitle{font-family:'Young Serif',Georgia,serif;font-size:${u(port ? 13 : 15)};line-height:1.12}
 .d21 .cres{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:${u(4)}}
 .d21 .cres > div:first-child{display:flex;flex-direction:column;min-width:0}
-.d21 .cres b{font-size:${u(port ? 16 : 19)};font-weight:800;line-height:1.1}
+.d21 .cres b{white-space:nowrap;font-size:${u(port ? 16 : 19)};font-weight:800;line-height:1.1}
 .d21 .cres span{font-size:${u(port ? 9.5 : 10.5)};color:#8a7663;line-height:1.25}
 .d21 .chip{flex:0 0 auto;align-self:flex-start;display:inline-flex;align-items:center;gap:${u(4)};padding:${u(2)} ${u(8)};border-radius:${u(20)};font-size:${u(port ? 10 : 11)};font-weight:800}
 .d21 .cres .chip{align-self:flex-end}
 .d21 .chip::before{content:'';width:${u(7)};height:${u(7)};border-radius:50%;background:currentColor}
-.d21 .st-ny .chip{background:#efe6d6;color:#7d6a57}.d21 .st-ovad .chip{background:#f3e2cf;color:#9a5c22}.d21 .st-saker .chip{background:#e3ead8;color:#3f5a37}.d21 .st-last .chip{background:#e6ded2;color:#6b5d50}
+.d21 .st-ny .chip{background:#efe6d6;color:#7d6a57}.d21 .st-svag .chip{background:#f4dcd3;color:#8a2f1f}.d21 .st-svag{border-color:#e8c1b5}.d21 .st-ovad .chip{background:#f3e2cf;color:#9a5c22}.d21 .st-saker .chip{background:#e3ead8;color:#3f5a37}.d21 .st-last .chip{background:#e6ded2;color:#6b5d50}
 .d21 .st-saker{border-color:#c8d6b9}.d21 .st-ovad{border-color:#ecd2b4}
 .d21 .card.st-last{background:repeating-linear-gradient(135deg,#efe7da 0 ${u(8)},#ebe2d3 ${u(8)} ${u(16)});border:${u(2)} dashed #b9a98f;box-shadow:none;cursor:default}
 .d21 .card.st-last .ctitle{color:#8d8070}.d21 .card.st-last .ico{background:#a89a87}
@@ -234,9 +234,11 @@
           const ics = `<span class="icos">${x.forms.map((f) => `<span class="ico">${icon(x.st === 'last' ? 'lock' : f, x.st === 'last' ? '#f5ead5' : '#d7a24c')}</span>`).join('')}</span>`;
           if (x.st === 'last') return `<div class="card st-last"><div class="ctop">${ics}<span>${esc(codes)}</span></div><div class="ctitle">${esc(L(x.name))}</div><div class="chip">${esc(L(S.status.last))}</div><div class="req"><i>${icon('lock', '#6b5d50')}</i><span>${esc(L(x.req))}</span></div></div>`;
           const res = x.res[1] ? `${x.res[0]} ${L(S.common.of)} ${x.res[1]}` : '–';
-          const resLab = x.res[1] ? (x.level && !port ? `${L(x.level)} · ${L(S.common.results)}` : L(S.common.results)) : L(S.common.noResult);
+          const rl = x.weak ? S.common.resultsWeak : x.res[1] === 5 ? S.common.results1 : S.common.results;
+          const resLab = x.res[1] ? (x.level && !port ? `${L(x.level)} · ${L(rl)}` : L(rl)) : L(S.common.noResult);
           const gnote = x.globe && !port ? `<div class="gnote"><i>${icon('globe', '#1f5aa8')}</i>${esc(L(S.common.globe))}</div>` : '';
-          return `<div class="card st-${x.st}"><div class="ctop">${ics}<span>${esc(codes)}</span></div><div class="ctitle">${esc(L(x.name))}</div>${gnote}<div class="cres"><div><b>${esc(res)}</b><span>${esc(resLab)}</span></div><div class="chip">${esc(L(S.status[x.st]))}</div></div></div>`;
+          const chip = `<div class="chip"${port ? ' style="margin-left:auto"' : ''}>${esc(L(S.status[x.st]))}</div>`;
+          return `<div class="card st-${x.st}"><div class="ctop">${ics}${port ? '' : `<span>${esc(codes)}</span>`}${port ? chip : ''}</div><div class="ctitle">${esc(L(x.name))}</div>${gnote}${port ? '' : chip}<div class="cres"><div><b>${esc(res)}</b><span>${esc(resLab)}</span></div></div></div>`;
         }).join('');
         const T = P.test;
         let pm = `<span class="cap">${esc(L(S.ov.testCard))}</span>`;

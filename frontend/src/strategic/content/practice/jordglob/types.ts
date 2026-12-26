@@ -53,7 +53,10 @@ export interface Region {
     id: string;
     url?: string;
   };
-  /** Litet vinland (per OIV). Får en markering i jordgloben + listas separat. */
+  /** Land som är för litet för att synas i jordglobens skala (Malta, Mauritius).
+   * Får en markering (till exempel ett ljust spot/pin) så spelaren hittar det.
+   * ORDER 409 iter 3 (Anders 2026-12-26): NOT för "låg produktion" — bara
+   * fysisk storlek. */
   smallCountry?: boolean;
 }
 

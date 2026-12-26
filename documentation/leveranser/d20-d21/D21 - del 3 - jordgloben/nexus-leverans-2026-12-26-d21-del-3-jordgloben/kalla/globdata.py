@@ -20,23 +20,38 @@ def rnd(geom, nd):
         return [r(x) for x in c]
     g = mapping(geom); return {'type': g['type'], 'coordinates': r(g['coordinates'])}
 
-# vinländer (förslag, FLAGGAT): ISO3 -> [svenska, engelska, världsdel]
+# vinländer: alla länder med vinproduktion över 0 (i 1000 hl, avrundat) år 2023 enligt OIV:s statistikdatabas
+# (Data Discovery: Wine, Production, 2023; hämtad 2026-12-26). ISO3 -> [svenska, engelska, OIV:s volym i 1000 hl]
 WINE = {
- 'FRA': ['Frankrike', 'France', 'eu'], 'ITA': ['Italien', 'Italy', 'eu'], 'ESP': ['Spanien', 'Spain', 'eu'], 'PRT': ['Portugal', 'Portugal', 'eu'],
- 'DEU': ['Tyskland', 'Germany', 'eu'], 'AUT': ['Österrike', 'Austria', 'eu'], 'CHE': ['Schweiz', 'Switzerland', 'eu'], 'HUN': ['Ungern', 'Hungary', 'eu'],
- 'GRC': ['Grekland', 'Greece', 'eu'], 'SVN': ['Slovenien', 'Slovenia', 'eu'], 'HRV': ['Kroatien', 'Croatia', 'eu'], 'ROU': ['Rumänien', 'Romania', 'eu'],
- 'BGR': ['Bulgarien', 'Bulgaria', 'eu'], 'CZE': ['Tjeckien', 'Czechia', 'eu'], 'SVK': ['Slovakien', 'Slovakia', 'eu'], 'SRB': ['Serbien', 'Serbia', 'eu'],
- 'MKD': ['Nordmakedonien', 'North Macedonia', 'eu'], 'MDA': ['Moldavien', 'Moldova', 'eu'], 'UKR': ['Ukraina', 'Ukraine', 'eu'], 'GEO': ['Georgien', 'Georgia', 'eu'],
- 'ARM': ['Armenien', 'Armenia', 'as'], 'CYP': ['Cypern', 'Cyprus', 'eu'], 'LUX': ['Luxemburg', 'Luxembourg', 'eu'], 'GBR': ['Storbritannien', 'United Kingdom', 'eu'],
- 'SWE': ['Sverige', 'Sweden', 'eu'], 'DNK': ['Danmark', 'Denmark', 'eu'], 'NOR': ['Norge', 'Norway', 'eu'], 'POL': ['Polen', 'Poland', 'eu'],
- 'TUR': ['Turkiet', 'Turkey', 'as'], 'LBN': ['Libanon', 'Lebanon', 'as'], 'ISR': ['Israel', 'Israel', 'as'], 'CHN': ['Kina', 'China', 'as'], 'JPN': ['Japan', 'Japan', 'as'], 'IND': ['Indien', 'India', 'as'],
- 'USA': ['USA', 'United States', 'am'], 'CAN': ['Kanada', 'Canada', 'am'], 'MEX': ['Mexiko', 'Mexico', 'am'], 'CHL': ['Chile', 'Chile', 'am'], 'ARG': ['Argentina', 'Argentina', 'am'],
- 'URY': ['Uruguay', 'Uruguay', 'am'], 'BRA': ['Brasilien', 'Brazil', 'am'], 'PER': ['Peru', 'Peru', 'am'], 'BOL': ['Bolivia', 'Bolivia', 'am'],
- 'ZAF': ['Sydafrika', 'South Africa', 'af'], 'MAR': ['Marocko', 'Morocco', 'af'], 'TUN': ['Tunisien', 'Tunisia', 'af'], 'DZA': ['Algeriet', 'Algeria', 'af'],
- 'AUS': ['Australien', 'Australia', 'oc'], 'NZL': ['Nya Zeeland', 'New Zealand', 'oc'],
+ 'ALB': ['Albanien', 'Albania', 211], 'DZA': ['Algeriet', 'Algeria', 182], 'ARG': ['Argentina', 'Argentina', 8813], 'ARM': ['Armenien', 'Armenia', 141],
+ 'AUS': ['Australien', 'Australia', 9640], 'AUT': ['Österrike', 'Austria', 2362], 'AZE': ['Azerbajdzjan', 'Azerbaijan', 111], 'BLR': ['Belarus', 'Belarus', 307],
+ 'BEL': ['Belgien', 'Belgium', 34], 'BOL': ['Bolivia', 'Bolivia', 80], 'BIH': ['Bosnien och Hercegovina', 'Bosnia and Herzegovina', 66], 'BRA': ['Brasilien', 'Brazil', 2250],
+ 'BGR': ['Bulgarien', 'Bulgaria', 711], 'CAN': ['Kanada', 'Canada', 630], 'CHL': ['Chile', 'Chile', 11030], 'COL': ['Colombia', 'Colombia', 25],
+ 'HRV': ['Kroatien', 'Croatia', 612], 'CUB': ['Kuba', 'Cuba', 125], 'CYP': ['Cypern', 'Cyprus', 50], 'CZE': ['Tjeckien', 'Czechia', 493],
+ 'DNK': ['Danmark', 'Denmark', 1], 'EGY': ['Egypten', 'Egypt', 53], 'EST': ['Estland', 'Estonia', 10], 'ETH': ['Etiopien', 'Ethiopia', 5],
+ 'FRA': ['Frankrike', 'France', 47153], 'GEO': ['Georgien', 'Georgia', 1865], 'DEU': ['Tyskland', 'Germany', 8593], 'GRC': ['Grekland', 'Greece', 1367],
+ 'HUN': ['Ungern', 'Hungary', 2438], 'IND': ['Indien', 'India', 186], 'ISR': ['Israel', 'Israel', 427], 'ITA': ['Italien', 'Italy', 38290],
+ 'JPN': ['Japan', 'Japan', 450], 'KAZ': ['Kazakstan', 'Kazakhstan', 401], 'KGZ': ['Kirgizistan', 'Kyrgyzstan', 34], 'LVA': ['Lettland', 'Latvia', 24],
+ 'LBN': ['Libanon', 'Lebanon', 9], 'LTU': ['Litauen', 'Lithuania', 42], 'LUX': ['Luxemburg', 'Luxembourg', 81], 'MDG': ['Madagaskar', 'Madagascar', 78],
+ 'MLT': ['Malta', 'Malta', 13], 'MUS': ['Mauritius', 'Mauritius', 34], 'MEX': ['Mexiko', 'Mexico', 401], 'MDA': ['Moldavien', 'Moldova', 1778],
+ 'MNG': ['Mongoliet', 'Mongolia', 3], 'MNE': ['Montenegro', 'Montenegro', 89], 'MAR': ['Marocko', 'Morocco', 427], 'NLD': ['Nederländerna', 'Netherlands', 13],
+ 'NZL': ['Nya Zeeland', 'New Zealand', 3607], 'PAN': ['Panama', 'Panama', 1], 'PRY': ['Paraguay', 'Paraguay', 18], 'CHN': ['Kina', 'China', 3167],
+ 'PER': ['Peru', 'Peru', 733], 'POL': ['Polen', 'Poland', 5], 'PRT': ['Portugal', 'Portugal', 7542], 'MKD': ['Nordmakedonien', 'North Macedonia', 893],
+ 'TUR': ['Turkiet', 'Türkiye', 697], 'ROU': ['Rumänien', 'Romania', 4590], 'RUS': ['Ryssland', 'Russia', 4498], 'SRB': ['Serbien', 'Serbia', 442],
+ 'SVK': ['Slovakien', 'Slovakia', 254], 'SVN': ['Slovenien', 'Slovenia', 418], 'ZAF': ['Sydafrika', 'South Africa', 9315], 'ESP': ['Spanien', 'Spain', 28384],
+ 'CHE': ['Schweiz', 'Switzerland', 1010], 'TJK': ['Tadzjikistan', 'Tajikistan', 2], 'THA': ['Thailand', 'Thailand', 5], 'TUN': ['Tunisien', 'Tunisia', 319],
+ 'TKM': ['Turkmenistan', 'Turkmenistan', 514], 'UKR': ['Ukraina', 'Ukraine', 673], 'GBR': ['Storbritannien', 'United Kingdom', 162], 'USA': ['USA', 'United States', 25502],
+ 'URY': ['Uruguay', 'Uruguay', 502], 'UZB': ['Uzbekistan', 'Uzbekistan', 169], 'ZWE': ['Zimbabwe', 'Zimbabwe', 15],
 }
+# Norden: med där det produceras vin av druvor, även om OIV redovisar 0 (avrundat) eller saknar landet (beslut Anders 2026-12-26).
+# Källor: Sverige ca 40 kommersiella vingårdar (Företagarna 2020); Norge 18 kommersiella odlare (Norske druedyrkere, regjeringen.no);
+# Finland mycket småskaligt, en odlare säljer druvvin via Alko (Wine Business International). Island: ingen känd produktion.
+NORDIC = {'SWE': ['Sverige', 'Sweden', None], 'NOR': ['Norge', 'Norway', None], 'FIN': ['Finland', 'Finland', None]}
+WINE.update(NORDIC)
+# små länder som saknar yta i 1:110m får en markering (lon, lat)
+POINTS = {'MLT': (14.45, 35.9), 'MUS': (57.55, -20.25), 'LUX': (6.13, 49.7)}
 # spelarens vinkarta i exemplet (FLAGGAT, påhittat): saker / svag; övriga vinländer: ej prövade
-STATUS = {'FRA': 'saker', 'ESP': 'saker', 'ITA': 'svag', 'DEU': 'svag', 'PRT': 'svag', 'NZL': 'saker', 'AUS': 'svag', 'ZAF': 'svag'}
+STATUS = {'FRA': 'saker', 'ESP': 'saker', 'NZL': 'saker', 'ITA': 'svag', 'ZAF': 'svag', 'DEU': 'ovad', 'PRT': 'ovad', 'AUS': 'ovad'}
 
 c110 = json.load(open('/tmp/ne/ne_110m_admin_0_countries.geojson'))
 world = []
@@ -47,7 +62,11 @@ for f in c110['features']:
     w = WINE.get(iso)
     world.append({'id': iso, 'n': [w[0], w[1]] if w else [p['NAME'], p['NAME']], 'w': 1 if w else 0, 'st': STATUS.get(iso, 'ny') if w else '', 'g': rnd(g, 1)})
 found = {x['id'] for x in world}
-print('vinländer utan polygon i 1:110m:', [k for k in WINE if k not in found])
+missing = [k for k in WINE if k not in found]
+print('vinländer utan polygon i 1:110m:', missing)
+assert all(k in POINTS for k in missing), [k for k in missing if k not in POINTS]
+points = [{'id': k, 'n': WINE[k][:2], 'p': list(POINTS[k]), 'st': STATUS.get(k, 'ny')} for k in POINTS]
+print('vinländer:', len(WINE))
 
 c50 = json.load(open('/tmp/ne/ne_50m_admin_0_countries.geojson'))
 fr = [f for f in c50['features'] if f['properties']['ADM0_A3'] == 'FRA'][0]
@@ -94,6 +113,6 @@ villages = {}
 for k, n, a, b in VIL:
     g = nuits.intersection(Polygon([(4.8, a), (5.1, a), (5.1, b), (4.8, b)]))
     villages[k] = {'n': [n, n], 'g': rnd(g, 4), 'c': [round(g.representative_point().x, 4), round(g.representative_point().y, 4)]}
-out = {'world': world, 'france': france, 'districts': districts, 'subs': subs, 'villages': villages}
+out = {'points': points, 'nWine': len(WINE), 'world': world, 'france': france, 'districts': districts, 'subs': subs, 'villages': villages}
 open('/home/claude/d21/proto/d21/globdata.js', 'w').write('/* D21 del 3: jordglobens data. Landsgränser: Natural Earth (allmän egendom). Franska distrikt, underdistrikt och byar: UNGEFÄRLIGA platshållare, se LEVERANSNOT. */\nwindow.D21_GLOB = ' + json.dumps(out, separators=(',', ':')) + ';\n')
 import os; print(os.path.getsize('/home/claude/d21/proto/d21/globdata.js'))
