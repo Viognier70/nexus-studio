@@ -11,7 +11,7 @@ import type { Vec2Tuple } from '../../content/world';
 import { useSimState } from '../../simulation/SimulationProvider';
 import { eveningProgress, clockMinutes } from '../../../sim/clock';
 import { translateModel, modelXYBounds, buildLodProxy, D19B_LIT_WINDOW_MAT, D19B_DARK_WINDOW_MAT } from './translate';
-import { MALTID, KYRKAN, GAST, TORGET_LONGHOUSE, HERRGARDEN, KVARNEN, KAFEHUSET, STATIONEN, type Model } from './models';
+import { MALTID, KYRKAN, GAST, TORGET_LONGHOUSE, HERRGARDEN, KVARNEN, STATIONEN, type Model } from './models';
 
 interface Placement {
   id: string;
@@ -23,6 +23,11 @@ interface Placement {
   // ORDER 406 Del 1. LOD-byggnaden ritas som en enkel box + pyramidtak.
   lodWall: string;
   lodRoof: string;
+  // ORDER 408 Del 2 (Anders 2026-12-26): manuell placering istället för
+  // OSM-centroid + nearest-road-rotation. Används när huset ska följa ett
+  // geografiskt läge som inte är en OSM-byggnadspolygon (t.ex. kvarnens
+  // dammlucka vid älven). `yaw` ersätter outer.rotation.y helt.
+  override?: { x: number; z: number; yaw: number };
 }
 
 // Mappning OSM-id → D19b-modell. Håller ihop med OsmBuildings.D19B_HANDCRAFTED_IDS.
@@ -32,8 +37,13 @@ const PLACEMENTS: Placement[] = [
   { id: 'w869907964', model: GAST,            litAtEvening: true,  lodWall: '#94392c', lodRoof: '#8d8a85' }, // Gästgivaregården
   { id: 'w869907962', model: TORGET_LONGHOUSE, litAtEvening: false, lodWall: '#8a3a2c', lodRoof: '#7d7a76' }, // Torgets långhus
   { id: 'w611766160', model: HERRGARDEN,      litAtEvening: true,  lodWall: '#f1eee6', lodRoof: '#6d655d' }, // Herrgården
-  { id: 'vw-qvarn',   model: KVARNEN,         litAtEvening: false, lodWall: '#8a3a2c', lodRoof: '#4a3a2c' }, // Grythytte Qvarn
-  { id: 'w611766156', model: KAFEHUSET,       litAtEvening: false, lodWall: '#f1ece2', lodRoof: '#3a3832' }, // Kaféhuset
+  // Kvarn-komplexet (kvarn + dammlucka + gångbro + kafé) placeras manuellt
+  // vid älvens mittlinje. Rotation sätter model lokala x-axeln längs älvens
+  // flödesriktning (ca SW), så dammluckan (model y=15) hamnar i vattnet.
+  // ORDER 408 Del 2: flyttad 36 m från OSM-centroid (547.7, 38.9) till
+  // (591, 23.5) + roterad -2.34 rad (-134°).
+  { id: 'vw-qvarn',   model: KVARNEN,         litAtEvening: false, lodWall: '#8a3a2c', lodRoof: '#4a3a2c',
+    override: { x: 591, z: 23.5, yaw: -2.34 } },
   { id: 'w870510841', model: STATIONEN,       litAtEvening: false, lodWall: '#94392c', lodRoof: '#55504b' }  // Gamla stationen
 ];
 
@@ -124,10 +134,18 @@ export function D19bBuildings() {
 
       const outer = new THREE.Group();
       outer.name = `d19b-${place.id}`;
-      const [ccx, ccz] = polygonCentre(osm.poly as [number, number][]);
-      outer.position.set(ccx, 0, ccz);
-      const dir = directionToNearestRoad(ccx, ccz);
-      outer.rotation.y = dir !== null ? Math.PI / 2 - dir : 0;
+      // ORDER 408 Del 2 (Anders 2026-12-26): override tar över OSM-centroid +
+      // nearest-road-rotation för hus vars rätta geografiska läge inte är en
+      // OSM-polygon (t.ex. kvarnen vid älven).
+      if (place.override) {
+        outer.position.set(place.override.x, 0, place.override.z);
+        outer.rotation.y = place.override.yaw;
+      } else {
+        const [ccx, ccz] = polygonCentre(osm.poly as [number, number][]);
+        outer.position.set(ccx, 0, ccz);
+        const dir = directionToNearestRoad(ccx, ccz);
+        outer.rotation.y = dir !== null ? Math.PI / 2 - dir : 0;
+      }
       outer.add(lod);
       root.add(outer);
       lods.push(lod);

@@ -231,8 +231,7 @@ export const D19B_HANDCRAFTED_IDS = new Set<string>([
   'w869907962', // Torgets långhus (kaféhuset Guldkringlan + Cornelis + Antikvariat)
   // ORDER 405 (D19b v5) — andra omgången
   'w611766160', // Herrgården Grythyttan
-  'vw-qvarn',   // Grythytte Qvarn
-  'w611766156', // Kaféhuset mittemot kvarnen (identitet obekräftad — Anders öppen fråga 1)
+  'vw-qvarn',   // Grythytte Qvarn (kaféhuset ingår i samma D19b-komplex, se KVARNEN model)
   'w870510841'  // Grythyttans Gamla Järnvägsstation
 ]);
 

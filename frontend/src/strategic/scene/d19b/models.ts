@@ -431,54 +431,52 @@ export const HERRGARDEN: Model = {
 // ovanpå, sadeltak, dammlucka med stålram, uteservering. Mörk på kvällen.
 export const KVARNEN: Model = {
   parts: [
-    // Bottenvåning (puts)
-    { t: 'box', x: 0, y: 0, w: 14, d: 10, h: 3.2, col: '#e9e1d2', corner: '#f4efe6',
-      win: { S: [[1.2, 0.8, 1.2, 1.6], [4.2, 0.8, 1.2, 1.6], [6.5, 0, 2.4, 2.4, 'door'],
-                 [9.2, 0.8, 1.2, 1.6], [11.6, 0.8, 1.2, 1.6]] } },
-    // Övre våning (röd panel)
-    { t: 'box', x: 0, y: 0, z: 3.2, w: 14, d: 10, h: 3.4, col: '#8a3a2c', corner: '#f4efe6',
-      win: { S: [[1.2, 0.5, 1.2, 1.6], [4.2, 0.5, 1.2, 1.6], [7.0, 0.5, 1.2, 1.6],
-                 [9.6, 0.5, 1.2, 1.6], [12.0, 0.5, 1.2, 1.6]] }, frame: '#f4efe6' },
-    // Sadeltak
-    { t: 'gable', x: 0, y: 0, z: 6.6, w: 14, d: 10, h: 3.2, axis: 'x',
-      col: '#4a3a2c', wall: '#8a3a2c', frame: '#f4efe6', gableWin: true, o: 0.5 },
-    // Dammlucka (stålram + luckan) norr om kvarnen vid älven
-    { t: 'box', x: 3, y: 10, w: 8, d: 1.2, h: 2.4, col: '#8d8a85' },
-    { t: 'box', x: 3.6, y: 10.4, w: 6.8, d: 0.4, h: 1.6, col: '#3a3836' },
-    // Uteservering på gräset (söder om kvarnen)
-    { t: 'parasol', x: 3, y: -4, r: 1.2, table: 1 },
-    { t: 'parasol', x: 10, y: -4, r: 1.2, table: 1 },
-    { t: 'tree', x: -4, y: 2, r: 3.6, h: 10 },
-    { t: 'tree', x: 20, y: 4, r: 3.4, h: 10 }
+    // ORDER 408 Del 2 (Anders 2026-12-26): kvarn + dammlucka + gångbro +
+    // kaféhuset portade direkt från D19b v5 `bygg.js` M.kvarnen (en samlad
+    // modell där älven löper EAST-WEST i local coords y=18..28). Model-
+    // internt: kvarn på södra stranden (y=0..15), älven (y=18..28), kafé
+    // på norra stranden (y=32..42). Dammluckan på kvarns norra gavel.
+    // Kvarnen: putsad ljus bottenvåning + röd stående panel + sadeltak
+    { t: 'box', x: 0, y: 0, w: 11, d: 15, h: 3.4, col: '#e6d9b4', frame: '#f4efe6',
+      win: { S: [[3.6, 0, 3.0, 2.7, 'door']],
+             E: [[2.5, 1.0, 1.0, 1.2], [11, 1.0, 1.0, 1.2]],
+             W: [[4, 1.0, 1.0, 1.2]] } },
+    { t: 'box', x: 0, y: 0, z: 3.4, w: 11, d: 15, h: 3.6, col: '#a3362a', frame: '#f4efe6',
+      win: { S: [[4.6, 1.0, 1.6, 1.8]],
+             E: [[3, 1.0, 0.9, 1.2], [10, 1.0, 0.9, 1.2]],
+             N: [[4.6, 1.0, 1.6, 1.8]] } },
+    { t: 'gable', x: 0, y: 0, z: 7.0, w: 11, d: 15, h: 4.6, axis: 'y',
+      col: '#5a3a32', wall: '#a3362a', o: 0.6 },
+    // Dammluckan med stålram mot älven (norra gavel, y=15..18)
+    { t: 'box', x: 12, y: 15, w: 6, d: 3, h: 1.4, col: '#9aa1a6' },
+    { t: 'box', x: 13, y: 16, w: 0.3, d: 0.3, h: 8, col: '#c9ced2', noTop: true },
+    { t: 'box', x: 17, y: 16, w: 0.3, d: 0.3, h: 8, col: '#c9ced2', noTop: true },
+    { t: 'box', x: 13, y: 16, z: 7.8, w: 4.3, d: 0.3, h: 0.3, col: '#3a4a7a' },
+    // Gångbron över älven (y=14..32) med gröna räcken
+    { t: 'box', x: 22, y: 14, z: 0.9, w: 3, d: 18, h: 0.25, col: '#9c8f7c' },
+    { t: 'box', x: 22, y: 14, z: 1.15, w: 0.15, d: 18, h: 1.0, col: '#8fa894', noTop: true },
+    { t: 'box', x: 24.85, y: 14, z: 1.15, w: 0.15, d: 18, h: 1.0, col: '#8fa894', noTop: true },
+    // Kaféhuset på norra stranden (y=32..42)
+    { t: 'box', x: 2, y: 32, w: 18, d: 10, h: 6.4, col: '#ece6d8', frame: '#f4efe6',
+      win: { S: [...row(5, 1.4, 3.4, 1.0, 1.2, 1.6), ...row(5, 1.4, 3.4, 4.0, 1.2, 1.5)] } },
+    { t: 'gable', x: 2, y: 32, z: 6.4, w: 18, d: 10, h: 3.6, axis: 'x',
+      col: '#4f4f52', wall: '#a3362a', o: 0.5 },
+    // Lilla röda boden vid bron (kaféhusets östra hörn)
+    { t: 'box', x: 26, y: 32, w: 2.4, d: 2.4, h: 2.8, col: '#a3362a',
+      win: { S: [[0.6, 0, 1.2, 2.1, 'door']] } },
+    { t: 'gable', x: 26, y: 32, z: 2.8, w: 2.4, d: 2.4, h: 0.8, axis: 'x',
+      col: '#4f4f52', wall: '#a3362a', o: 0.2 },
+    // Träd runt
+    { t: 'tree', x: -10, y: 2, r: 4, h: 12 },
+    { t: 'tree', x: 36, y: 6, r: 3.6, h: 12 },
+    { t: 'tree', x: 34, y: 40, r: 4.2, h: 13 },
+    { t: 'tree', x: -8, y: 38, r: 4, h: 12 }
   ]
 };
 
-// ---------- Kaféhuset mittemot kvarnen (ORDER 405 Del 3, D19b v5) ----------
-// Vitputsat, två plan, mörkt tak med röda vindskivor. Identitet
-// obekräftad (Anders öppen fråga 1). Mörk på kvällen.
-export const KAFEHUSET: Model = {
-  parts: [
-    // Huvudkropp: 2 plan, vit puts
-    { t: 'box', x: 0, y: 0, w: 14, d: 9, h: 6.4, col: '#f1ece2', corner: '#8a3a2c',
-      win: { S: [[1.4, 0.8, 1.3, 1.6], [4.6, 0.8, 1.3, 1.6], [7.8, 0.8, 1.3, 1.6], [11.0, 0.8, 1.3, 1.6],
-                 [1.4, 3.6, 1.3, 1.6], [4.6, 3.6, 1.3, 1.6], [7.8, 3.6, 1.3, 1.6], [11.0, 3.6, 1.3, 1.6],
-                 [6.5, 0, 1.8, 2.4, 'door']] } },
-    // Sadeltak (mörkt tak, röda vindskivor)
-    { t: 'gable', x: 0, y: 0, z: 6.4, w: 14, d: 9, h: 2.8, axis: 'x',
-      col: '#3a3832', wall: '#f1ece2', frame: '#8a3a2c', o: 0.4 },
-    // Skorsten
-    { t: 'box', x: 10, y: 4.5, z: 8.6, w: 0.9, d: 0.9, h: 1.6, col: '#7a6a5c' },
-    // Gångbron med gröna räcken (söder om kaféhuset, över älven)
-    { t: 'box', x: 0, y: -4, w: 4, d: 10, h: 0.3, col: '#8a7a62' },
-    { t: 'box', x: 0.2, y: -4, w: 0.2, d: 10, h: 1.0, col: '#4d6157', noTop: true },
-    { t: 'box', x: 3.6, y: -4, w: 0.2, d: 10, h: 1.0, col: '#4d6157', noTop: true },
-    // Lilla röda boden vid bron
-    { t: 'box', x: 6, y: -14, w: 3, d: 3, h: 2.4, col: '#8a3a2c', corner: '#f4efe6' },
-    { t: 'gable', x: 6, y: -14, z: 2.4, w: 3, d: 3, h: 1.2, axis: 'x',
-      col: '#3a3832', wall: '#8a3a2c' },
-    { t: 'tree', x: -4, y: 4, r: 3.2, h: 9 }
-  ]
-};
+// Kaféhuset mittemot kvarnen är nu del av KVARNEN-komplexet (D19b v5
+// M.kvarnen portades i sin helhet). Den tidigare separata KAFEHUSET-
+// modellen är borttagen.
 
 // ---------- Gamla stationen (ORDER 405 Del 4, D19b v5) ----------
 // Röd, 2 våningar med mittgavel mot spåren, fris med kryss, urtavla,

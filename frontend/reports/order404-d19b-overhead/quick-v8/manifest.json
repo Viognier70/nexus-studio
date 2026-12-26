@@ -1,74 +1,74 @@
 {
   "maltid-dag": {
+    "clockMinutes": 1137,
+    "eveningProgress": 0.1676470588235294,
+    "period": "dinner",
+    "windowsLit": 2330,
+    "d19bLitMaterials": 175,
+    "fps": 16,
+    "clock": "18:57"
+  },
+  "maltid-kvall": {
+    "clockMinutes": 1250,
+    "eveningProgress": 0.5,
+    "period": "dinner",
+    "windowsLit": 2294,
+    "d19bLitMaterials": 175,
+    "fps": 38,
+    "clock": "20:50"
+  },
+  "gast-dag": {
     "clockMinutes": 1136,
     "eveningProgress": 0.16470588235294117,
     "period": "dinner",
-    "windowsLit": 2338,
+    "windowsLit": 2330,
     "d19bLitMaterials": 175,
     "fps": 16,
     "clock": "18:56"
   },
-  "maltid-kvall": {
+  "gast-kvall": {
     "clockMinutes": 1249,
     "eveningProgress": 0.4970588235294118,
     "period": "dinner",
-    "windowsLit": 2302,
+    "windowsLit": 2294,
     "d19bLitMaterials": 175,
     "fps": 38,
     "clock": "20:49"
-  },
-  "gast-dag": {
-    "clockMinutes": 1135,
-    "eveningProgress": 0.16176470588235295,
-    "period": "dinner",
-    "windowsLit": 2340,
-    "d19bLitMaterials": 175,
-    "fps": 17,
-    "clock": "18:55"
-  },
-  "gast-kvall": {
-    "clockMinutes": 1248,
-    "eveningProgress": 0.49411764705882355,
-    "period": "dinner",
-    "windowsLit": 2302,
-    "d19bLitMaterials": 175,
-    "fps": 42,
-    "clock": "20:48"
   },
   "kyrkan-dag": {
     "clockMinutes": 1136,
     "eveningProgress": 0.16470588235294117,
     "period": "dinner",
-    "windowsLit": 2339,
+    "windowsLit": 2330,
     "d19bLitMaterials": 175,
-    "fps": 16,
+    "fps": 15,
     "clock": "18:56"
   },
   "kyrkan-kvall": {
-    "clockMinutes": 1248,
-    "eveningProgress": 0.49411764705882355,
-    "period": "dinner",
-    "windowsLit": 2302,
-    "d19bLitMaterials": 175,
-    "fps": 41,
-    "clock": "20:48"
-  },
-  "torget-dag": {
-    "clockMinutes": 1135,
-    "eveningProgress": 0.16176470588235295,
-    "period": "dinner",
-    "windowsLit": 2340,
-    "d19bLitMaterials": 175,
-    "fps": 16,
-    "clock": "18:55"
-  },
-  "torget-kvall": {
     "clockMinutes": 1249,
     "eveningProgress": 0.4970588235294118,
     "period": "dinner",
-    "windowsLit": 2302,
+    "windowsLit": 2294,
     "d19bLitMaterials": 175,
-    "fps": 40,
+    "fps": 39,
     "clock": "20:49"
+  },
+  "torget-dag": {
+    "clockMinutes": 1137,
+    "eveningProgress": 0.1676470588235294,
+    "period": "dinner",
+    "windowsLit": 2330,
+    "d19bLitMaterials": 175,
+    "fps": 15,
+    "clock": "18:57"
+  },
+  "torget-kvall": {
+    "clockMinutes": 1248,
+    "eveningProgress": 0.49411764705882355,
+    "period": "dinner",
+    "windowsLit": 2294,
+    "d19bLitMaterials": 175,
+    "fps": 34,
+    "clock": "20:48"
   }
 }
