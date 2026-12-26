@@ -1,121 +1,413 @@
-/* ORDER 409 Del 2 (Anders 2026-12-26) — Övningsrummet. Följer säker yta
- * (`.nx-safe-area`), paper-style från Portföljen/Hyttebanken. D21 del 1
- * levererar slutlig design — detta är den skisserade grunden som följer
- * stilen tills Design kommer. */
+/* ORDER 409 Del 2 (Anders 2026-12-22, iter 5) — Övningsrummet enligt D21
+ * del 1 version 2 (Design 2026-12-26). Färger, typografi och layout följer
+ * LEVERANSNOT.md. Säker yta hanteras av `.nx-safe-area`; Design räknar med
+ * 1110×475 px i 1200×650 (resten skalas linjärt). */
 
-.nx-practice-room,
-.nx-practice-round,
-.nx-practice-exam-locked {
-  background: var(--nx-ground);
-  color: var(--nx-ink);
+.nx-practice-room {
+  background: #f5ead5;
+  color: #2a1c13;
   overflow-y: auto;
-  padding-left: max(var(--rail-left), calc(40 * var(--nx-u)));
-  padding-right: calc(40 * var(--nx-u));
-  padding-bottom: max(var(--rail-bottom), calc(40 * var(--nx-u)));
+  padding-left: max(var(--rail-left), 18px);
+  padding-right: 18px;
+  padding-bottom: max(var(--rail-bottom), 20px);
+  font-family: Figtree, system-ui, sans-serif;
 }
 
+/* Rubrik-raden: kick (orange etikett), h1, lead + rule-chip till höger */
 .nx-practice-head {
-  margin-bottom: calc(20 * var(--nx-u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 12px 0 14px;
+}
+.nx-practice-head .nx-ph-left { min-width: 0; }
+.nx-practice-head .nx-ph-right {
+  flex: 0 0 auto;
+  text-align: right;
+  max-width: 48%;
+}
+.nx-practice-kick {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a8772a;
+}
+.nx-practice-title {
+  margin: 3px 0 0;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.08;
+  color: #2a1c13;
+}
+.nx-practice-lead {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #5a4535;
+  margin: 0;
+}
+.nx-practice-rule {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #ecdcbf;
+  color: #5a4535;
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
-.nx-practice-exam-card {
-  background: var(--w-hud, rgba(44, 30, 21, 0.94));
-  border: 1px solid var(--w-brass, #b98a3c);
-  border-radius: calc(12 * var(--nx-u));
-  padding: calc(20 * var(--nx-u)) calc(24 * var(--nx-u));
-  margin-bottom: calc(28 * var(--nx-u));
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: calc(8 * var(--nx-u)) calc(24 * var(--nx-u));
-  align-items: center;
-}
-.nx-practice-exam-card .nx-label { grid-column: 1; }
-.nx-practice-exam-card .nx-heading-2 { margin: 0; grid-column: 1; }
-.nx-practice-exam-card .nx-small { grid-column: 1; opacity: 0.85; }
-.nx-practice-exam-actions { grid-column: 2; grid-row: 1 / 4; display: flex; align-items: center; }
-
-.nx-practice-exam-card[data-status='passed'] {
-  border-color: var(--w-gold, #e8b93a);
-  background: rgba(232, 185, 58, 0.08);
-}
-.nx-practice-exam-card[data-status='locked'][data-unlocked='false'] {
-  border-color: var(--w-ember, #c74e3a);
-}
-.nx-practice-exam-card[data-status='locked'][data-unlocked='true'] {
-  border-color: var(--w-gold, #e8b93a);
+/* Huvudytan: korten + provkortet (dator: provkort till höger; smal: under) */
+.nx-practice-overview {
+  display: flex;
+  gap: 14px;
+  min-height: 0;
 }
 
 .nx-practice-grid {
+  flex: 1 1 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: calc(16 * var(--nx-u));
-  margin-bottom: calc(28 * var(--nx-u));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
 }
 
+/* Underkategori-kortet */
 .nx-practice-sub-card {
-  background: var(--w-paper, #f5ead5);
-  color: var(--w-ink, #2a1c13);
-  border-radius: calc(12 * var(--nx-u));
-  padding: calc(18 * var(--nx-u));
+  position: relative;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(10 * var(--nx-u));
-  min-height: calc(160 * var(--nx-u));
+  gap: 4px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 2px solid #e7d9c0;
+  box-shadow: 0 2px 0 rgba(90, 69, 53, 0.08);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
 }
-.nx-practice-sub-card[data-empty='true'] {
-  opacity: 0.55;
-  background: rgba(245, 234, 213, 0.5);
+.nx-practice-sub-card:hover:not([data-status='last']) {
+  border-color: #d7a24c;
 }
-.nx-practice-sub-name { margin: 0; font-family: 'Young Serif', Georgia, serif; font-size: calc(22 * var(--nx-u)); }
-.nx-practice-sub-score { margin: 0; font-weight: 600; }
+.nx-practice-sub-card:focus-visible {
+  outline: 2px solid #d7a24c;
+  outline-offset: 2px;
+}
 
-.nx-practice-foot {
+/* Spelformskoder och ikon-ruta (dark med guld) */
+.nx-practice-forms {
   display: flex;
-  justify-content: flex-end;
-  gap: calc(16 * var(--nx-u));
-  margin-top: auto;
-  padding-top: calc(24 * var(--nx-u));
-}
-
-/* Rundans skärm efter en runda */
-.nx-practice-score {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: calc(8 * var(--nx-u));
-  padding: calc(40 * var(--nx-u));
-  border-radius: calc(16 * var(--nx-u));
-  margin-bottom: calc(20 * var(--nx-u));
-  background: var(--w-paper, #f5ead5);
-  color: var(--w-ink, #2a1c13);
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a7663;
 }
-.nx-practice-score[data-passed='true'] { background: rgba(92, 184, 106, 0.18); color: var(--nx-ink); border: 2px solid var(--w-right, #5cb86a); }
-.nx-practice-score[data-passed='false'] { background: rgba(224, 83, 63, 0.14); color: var(--nx-ink); border: 2px solid var(--w-wrong, #e0533f); }
-.nx-practice-score-num { font-family: 'Young Serif', Georgia, serif; font-size: calc(72 * var(--nx-u)); line-height: 1; }
-.nx-practice-score-caption { font-weight: 700; }
-.nx-practice-round-note { opacity: 0.8; }
+.nx-practice-form-icons {
+  display: flex;
+  gap: 3px;
+}
+.nx-practice-form-icon {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 7px;
+  background: #2c1e15;
+  color: #d7a24c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: Figtree, system-ui, sans-serif;
+  letter-spacing: 0;
+}
 
-/* Låst prov */
+.nx-practice-sub-name {
+  margin: 0;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.12;
+  color: #2a1c13;
+  font-weight: 400;
+}
+
+.nx-practice-globe-note {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #1f5aa8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nx-practice-sub-result {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+}
+.nx-practice-sub-result-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nx-practice-sub-result-num {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #2a1c13;
+}
+.nx-practice-sub-result-label {
+  font-size: 10.5px;
+  color: #8a7663;
+  line-height: 1.25;
+}
+
+/* Status-chipen */
+.nx-practice-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  align-self: flex-end;
+}
+.nx-practice-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Statusfärger på kort + chip */
+.nx-practice-sub-card[data-status='ny'] .nx-practice-chip { background: #efe6d6; color: #7d6a57; }
+.nx-practice-sub-card[data-status='ovad'] { border-color: #ecd2b4; }
+.nx-practice-sub-card[data-status='ovad'] .nx-practice-chip { background: #f3e2cf; color: #9a5c22; }
+.nx-practice-sub-card[data-status='saker'] { border-color: #c8d6b9; }
+.nx-practice-sub-card[data-status='saker'] .nx-practice-chip { background: #e3ead8; color: #3f5a37; }
+.nx-practice-sub-card[data-status='svag'] { border-color: #e3b3a5; }
+.nx-practice-sub-card[data-status='svag'] .nx-practice-chip { background: #f4dcd3; color: #8a2f1f; }
+
+/* Låst kort (silhuett) */
+.nx-practice-sub-card[data-status='last'] {
+  background: repeating-linear-gradient(135deg, #efe7da 0 8px, #ebe2d3 8px 16px);
+  border: 2px dashed #b9a98f;
+  box-shadow: none;
+  cursor: default;
+}
+.nx-practice-sub-card[data-status='last'] .nx-practice-sub-name { color: #8d8070; }
+.nx-practice-sub-card[data-status='last'] .nx-practice-form-icon { background: #a89a87; color: #f5ead5; }
+.nx-practice-sub-card[data-status='last'] .nx-practice-chip { background: #e6ded2; color: #6b5d50; }
+.nx-practice-req {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6b5d50;
+  line-height: 1.3;
+}
+
+/* Provkortet (dark) */
+.nx-practice-exam-card {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 16px;
+  background: #2c1e15;
+  color: #f4e6cc;
+  border: none;
+}
+.nx-practice-exam-cap {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d7a24c;
+}
+.nx-practice-exam-title {
+  margin: 0;
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.1;
+  color: #f4e6cc;
+  font-weight: 400;
+}
+.nx-practice-exam-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2cfae;
+}
+.nx-practice-exam-pchip {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.nx-practice-exam-pchip[data-pstatus='open'] { background: #e3ead8; color: #3f5a37; }
+.nx-practice-exam-pchip[data-pstatus='locked'] { background: #f4dcd3; color: #8a2f1f; }
+.nx-practice-exam-pchip[data-pstatus='passed'] { background: #d7a24c; color: #2c1e15; }
+
+/* Provkortets knapp (guld) */
+.nx-practice-exam-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  background: #d7a24c;
+  color: #2a1c13;
+  border: 2px solid #b8862f;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nx-practice-exam-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Låstprov-listan inuti provkortet */
 .nx-practice-locked-list {
   list-style: none;
   padding: 0;
-  margin: calc(16 * var(--nx-u)) 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(8 * var(--nx-u));
+  gap: 5px;
 }
 .nx-practice-locked-list li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(12 * var(--nx-u)) calc(16 * var(--nx-u));
-  border-radius: calc(8 * var(--nx-u));
-  background: rgba(245, 234, 213, 0.1);
-  border: 1px solid var(--w-brass, #b98a3c);
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2cfae;
 }
-.nx-practice-locked-list li[data-cleared='true'] {
-  border-color: var(--w-gold, #e8b93a);
-  background: rgba(232, 185, 58, 0.14);
+.nx-practice-locked-list li[data-cleared='true']::after {
+  content: '✓';
+  color: #d7a24c;
 }
 .nx-practice-locked-name { font-weight: 700; }
-.nx-practice-locked-status { font-weight: 600; opacity: 0.85; }
+.nx-practice-locked-status { font-size: 11px; font-weight: 600; color: #a98d6b; }
+
+/* Resultat-ruta efter en runda (dark D21-panel) */
+.nx-practice-result-big {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #2c1e15;
+  color: #f4e6cc;
+  margin: 8px 0 14px;
+  max-width: 520px;
+}
+.nx-practice-result-big[data-passed='true'] { background: #3f5a37; }
+.nx-practice-result-big[data-passed='false'] { background: #8a2f1f; }
+.nx-practice-result-cap {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d7a24c;
+}
+.nx-practice-result-num {
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 44px;
+  line-height: 1;
+}
+.nx-practice-result-num em {
+  font-style: normal;
+  font-size: 18px;
+  color: #d7a24c;
+  margin-left: 6px;
+}
+.nx-practice-result-dots {
+  display: flex;
+  gap: 5px;
+}
+.nx-practice-result-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(244, 230, 204, 0.18);
+}
+.nx-practice-result-dot[data-state='ok'] { background: #8fb07f; }
+.nx-practice-result-dot[data-state='bad'] { background: #d0705a; }
+.nx-practice-result-caption {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Fotraden */
+.nx-practice-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+.nx-practice-foot .nx-btn,
+.nx-practice-foot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  background: #fffaf0;
+  color: #2a1c13;
+  border: 2px solid #d9c7a6;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Smala skärmar (telefon): provkort hamnar på topp, grid blir 2 kolumner */
+@media (max-width: 700px) {
+  .nx-practice-overview {
+    flex-direction: column;
+  }
+  .nx-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nx-practice-exam-card {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+  }
+  .nx-practice-exam-card > :where(.nx-practice-exam-cap) { display: none; }
+  .nx-practice-exam-card > :where(.nx-practice-exam-title, p) { flex: 1 1 auto; }
+  .nx-practice-exam-btn { width: auto; min-height: 38px; }
+  .nx-practice-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nx-practice-head .nx-ph-right {
+    max-width: 100%;
+    text-align: left;
+  }
+}

@@ -1,41 +1,50 @@
-// ORDER 409 Del 2 (Anders 2026-12-26) — Övningsrummet enligt D21 del 1.
-// Övningsrummet innehåller: provkortet (högst upp), kort per underkategori
-// (grid), rundskärm efter en runda (visar antal rätt + knapp "Igen"),
-// låst-prov-skärm med de underkategorier som måste klaras med ≥4 av 5.
-//
-// Design (D21) är inte levererad än; detta är den skisserade grunden som
-// följer paper-stilen från Portföljen/Hyttebanken. När Design kommer
-// klickas CSS-klasserna in utan att React-logiken behöver ändras.
+// ORDER 409 Del 2 (Anders 2026-12-22, iter 5) — Övningsrummet enligt D21
+// del 1 version 2 (Design 2026-12-26). Styling: paper-bakgrund, dark
+// provkort, statusfärgade kort med spelformskoder. D21 LEVERANSNOT.md
+// definierar paletten + typografin.
 
-import { useState } from 'react';
 import type { PavilionId } from '../../knowledge/pavilions';
 import {
   SUBCATEGORIES_BY_ID,
   isExamUnlocked,
   subcategoriesFor,
   type ExamState,
+  type FormId,
   type PracticeResult,
   type Subcategory
 } from '../../content/practice/types';
+import { subcategoryStatus, type SubcategoryStatus } from '../../content/practice/portfolioEvidence';
 import './practiceRoom.css';
-
-export type PracticeRoomMode = 'overview' | 'round-result' | 'exam-locked';
 
 export interface PracticeRoomProps {
   pavilionId: PavilionId;
   titleSv: string;
   titleEn: string;
   lang: 'sv' | 'en';
-  /** Provens tillstånd per nivå (brons, silver, guld). */
   exams: ExamState[];
-  /** Övningsresultat per underkategori. */
   practiceResults: PracticeResult[];
-  /** Spelaren klickar en underkategori — kör rundan (fem uppgifter). */
   onStartRound: (subcategory: Subcategory) => void;
-  /** Spelaren klickar provet — om öppet kör provet. */
   onStartExam: (exam: ExamState) => void;
   onClose: () => void;
 }
+
+const KICK_TEXT: Record<'sv' | 'en', string> = {
+  sv: 'Övning och prov · Övningsrummet',
+  en: 'Practice and test · The practice room'
+};
+
+const RULE_TEXT: Record<'sv' | 'en', string> = {
+  sv: 'Övning ger evidens i portföljen, inga krediter. Krediter och medalj kommer bara från provet.',
+  en: 'Practice gives evidence in the portfolio, no credits. Credits and medal come only from the test.'
+};
+
+const STATUS_TEXT: Record<SubcategoryStatus | 'last', { sv: string; en: string }> = {
+  ny: { sv: 'Ej påbörjad', en: 'Not started' },
+  ovad: { sv: 'Övad', en: 'Practised' },
+  saker: { sv: 'Säker', en: 'Confident' },
+  svag: { sv: 'Svag', en: 'Weak' },
+  last: { sv: 'Låst', en: 'Locked' }
+};
 
 export function PracticeRoom({
   pavilionId,
@@ -50,20 +59,8 @@ export function PracticeRoom({
 }: PracticeRoomProps) {
   const subs = subcategoriesFor(pavilionId);
   const title = lang === 'sv' ? titleSv : titleEn;
-  const [mode] = useState<PracticeRoomMode>('overview');
-
-  // Spelarens resultat per underkategori som map för snabb lookup.
   const resultsById = new Map(practiceResults.map((r) => [r.subcategoryId, r]));
-
-  // Provet på brons först (de andra nivåerna syns men är låsta tills bronsen är klar).
   const bronsExam = exams.find((e) => e.level === 'brons') ?? null;
-
-  if (mode !== 'overview') {
-    // Round-result och exam-locked har egna komponenter; de används av
-    // routern i StrategicApp när underkategorin är klar. Själva rutanav
-    // övningsrummet visar bara overview i första iterationen.
-    return null;
-  }
 
   return (
     <div
@@ -75,38 +72,52 @@ export function PracticeRoom({
       data-pavilion={pavilionId}
     >
       <header className="nx-practice-head">
-        <div className="nx-label nx-accent-text">
-          {lang === 'sv' ? 'Övning och prov' : 'Practice and test'}
+        <div className="nx-ph-left">
+          <div className="nx-practice-kick">{KICK_TEXT[lang]}</div>
+          <h1 className="nx-practice-title">{title}</h1>
         </div>
-        <h1 className="nx-heading">{title}</h1>
+        <div className="nx-ph-right">
+          <p className="nx-practice-lead">
+            {lang === 'sv'
+              ? 'Välj en underkategori att öva, eller gå rakt till bronsprovet.'
+              : 'Choose a subcategory to practise, or go straight to the bronze test.'}
+          </p>
+          <span className="nx-practice-rule">{RULE_TEXT[lang]}</span>
+        </div>
       </header>
 
-      {bronsExam && (
-        <ExamCard exam={bronsExam} practiceResults={practiceResults} lang={lang} onStart={onStartExam} />
-      )}
-
-      <section aria-label={lang === 'sv' ? 'Underkategorier' : 'Subcategories'}>
-        <div className="nx-label">
-          {lang === 'sv' ? 'Välj en underkategori att öva' : 'Choose a subcategory to practise'}
-        </div>
+      <div className="nx-practice-overview">
         <div className="nx-practice-grid" data-testid="practice-subcategory-grid">
           {subs.map((sub) => {
-            const r = resultsById.get(sub.id);
+            const r = resultsById.get(sub.id) ?? null;
+            const locked = sub.lockedUntil != null;
+            const status: SubcategoryStatus | 'last' = locked ? 'last' : subcategoryStatus(r);
+            const empty = sub.forms.length === 0;
             return (
               <SubcategoryCard
                 key={sub.id}
                 subcategory={sub}
-                result={r ?? null}
+                result={r}
+                status={status}
+                empty={empty}
                 lang={lang}
-                onStart={() => onStartRound(sub)}
+                onStart={() => !locked && onStartRound(sub)}
               />
             );
           })}
         </div>
-      </section>
+        {bronsExam && (
+          <ExamCard
+            exam={bronsExam}
+            practiceResults={practiceResults}
+            lang={lang}
+            onStart={onStartExam}
+          />
+        )}
+      </div>
 
       <div className="nx-practice-foot">
-        <button type="button" className="nx-btn nx-btn-ghost" onClick={onClose} data-testid="practice-close">
+        <button type="button" onClick={onClose} data-testid="practice-close">
           {lang === 'sv' ? 'Stäng' : 'Close'}
         </button>
       </div>
@@ -130,6 +141,16 @@ function ExamCard({
     status === 'open' ||
     (exam.status.kind === 'locked' && isExamUnlocked(exam.status.lock, practiceResults));
   const passed = status === 'passed';
+  const pchip =
+    status === 'passed'
+      ? { key: 'passed', sv: 'Klarat', en: 'Passed' }
+      : status === 'locked'
+      ? { key: 'locked', sv: 'Låst', en: 'Locked' }
+      : { key: 'open', sv: 'Öppet', en: 'Open' };
+  const titleText =
+    lang === 'sv'
+      ? `Prov · ${levelName(exam.level, lang)}`
+      : `Test · ${levelName(exam.level, lang)}`;
   return (
     <div
       className="nx-practice-exam-card"
@@ -138,53 +159,47 @@ function ExamCard({
       data-testid="practice-exam-card"
       data-level={exam.level}
     >
-      <div className="nx-label">{lang === 'sv' ? `Prov · ${levelName(exam.level, lang)}` : `Test · ${levelName(exam.level, lang)}`}</div>
-      <h2 className="nx-heading-2">
-        {status === 'passed'
-          ? lang === 'sv'
-            ? `Klarat (${levelName(exam.level, lang)})`
-            : `Passed (${levelName(exam.level, lang)})`
-          : status === 'locked'
-          ? lang === 'sv'
-            ? 'Provet är låst'
-            : 'The test is locked'
-          : lang === 'sv'
-          ? 'Provet är öppet'
-          : 'The test is open'}
-      </h2>
-      <p className="nx-small">
+      <span className="nx-practice-exam-cap">
+        {lang === 'sv' ? 'Provkortet' : 'Test card'}
+      </span>
+      <h2 className="nx-practice-exam-title">{titleText}</h2>
+      <span
+        className="nx-practice-exam-pchip"
+        data-pstatus={pchip.key}
+      >
+        {lang === 'sv' ? pchip.sv : pchip.en}
+      </span>
+      <p>
         {status === 'passed'
           ? lang === 'sv'
             ? 'Ett klarat prov kan inte göras om.'
             : 'A passed test cannot be retaken.'
           : status === 'locked'
           ? lang === 'sv'
-            ? `Övningsrunda med minst 4 av 5 krävs i varje underkategori du svarade fel på.`
-            : 'A practice round with at least 4 of 5 is required in each subcategory you answered wrong on.'
+            ? 'Öva igen i underkategorierna du svarade fel på (≥4 av 5 i varje).'
+            : 'Practise again in the subcategories you answered wrong on (≥4 of 5 each).'
           : lang === 'sv'
-          ? 'Åtta frågor. Godkänt är 6 av 8. Övning är alltid öppen och ger inga krediter.'
-          : 'Eight questions. Pass is 6 of 8. Practice is always open and gives no credits.'}
+          ? 'Åtta frågor. Godkänt är 6 av 8. Övning är alltid öppen.'
+          : 'Eight questions. Pass is 6 of 8. Practice is always open.'}
       </p>
       {exam.status.kind === 'locked' && (
         <LockedList lock={exam.status.lock} practiceResults={practiceResults} lang={lang} />
       )}
-      <div className="nx-practice-exam-actions">
-        <button
-          type="button"
-          className="nx-btn nx-btn-primary"
-          disabled={!unlocked || passed}
-          onClick={() => onStart(exam)}
-          data-testid="practice-exam-start"
-        >
-          {status === 'passed'
-            ? lang === 'sv'
-              ? 'Klarat'
-              : 'Passed'
-            : lang === 'sv'
-            ? 'Starta provet'
-            : 'Start the test'}
-        </button>
-      </div>
+      <button
+        type="button"
+        className="nx-practice-exam-btn"
+        disabled={!unlocked || passed}
+        onClick={() => onStart(exam)}
+        data-testid="practice-exam-start"
+      >
+        {status === 'passed'
+          ? lang === 'sv'
+            ? 'Klarat'
+            : 'Passed'
+          : lang === 'sv'
+          ? 'Starta provet'
+          : 'Start the test'}
+      </button>
     </div>
   );
 }
@@ -208,18 +223,16 @@ function LockedList({
         const cleared = r != null && r.lastRoundCorrect >= 4;
         return (
           <li key={subId} data-cleared={String(cleared)} data-subcategory={subId}>
-            <span className="nx-practice-locked-name">{lang === 'sv' ? sub.nameSv : sub.nameEn}</span>
+            <span className="nx-practice-locked-name">
+              {lang === 'sv' ? sub.nameSv : sub.nameEn}
+            </span>
             <span className="nx-practice-locked-status">
-              {cleared
+              {r
                 ? lang === 'sv'
-                  ? `${r?.lastRoundCorrect} av 5 ✓`
-                  : `${r?.lastRoundCorrect} of 5 ✓`
+                  ? `${r.lastRoundCorrect} av 5`
+                  : `${r.lastRoundCorrect} of 5`
                 : lang === 'sv'
-                ? r
-                  ? `${r.lastRoundCorrect} av 5 — kör en runda till`
-                  : 'kör en runda'
-                : r
-                ? `${r.lastRoundCorrect} of 5 — run another round`
+                ? 'kör en runda'
                 : 'run a round'}
             </span>
           </li>
@@ -232,45 +245,82 @@ function LockedList({
 function SubcategoryCard({
   subcategory,
   result,
+  status,
+  empty,
   lang,
   onStart
 }: {
   subcategory: Subcategory;
   result: PracticeResult | null;
+  status: SubcategoryStatus | 'last';
+  empty: boolean;
   lang: 'sv' | 'en';
   onStart: () => void;
 }) {
-  const noContent = subcategory.forms.length === 0;
   const name = lang === 'sv' ? subcategory.nameSv : subcategory.nameEn;
+  const codes = subcategory.forms.join(' · ');
+  const hasGlobe = subcategory.forms.includes('F4');
+  const total = result ? result.correct + result.wrong : 0;
+  const resultNum = result && total > 0 ? `${result.correct} ${lang === 'sv' ? 'av' : 'of'} ${total}` : '–';
+  const resultLabel = empty
+    ? lang === 'sv'
+      ? 'Kommer snart'
+      : 'Coming soon'
+    : result
+    ? lang === 'sv'
+      ? `Senast: ${result.lastRoundCorrect} av 5`
+      : `Last: ${result.lastRoundCorrect} of 5`
+    : lang === 'sv'
+    ? 'Ingen runda än'
+    : 'No round yet';
+
   return (
     <button
       type="button"
       className="nx-practice-sub-card"
-      data-empty={String(noContent)}
+      data-status={status}
+      data-empty={String(empty)}
       data-testid={`practice-sub-${subcategory.id}`}
+      disabled={status === 'last'}
       onClick={onStart}
     >
+      <div className="nx-practice-forms">
+        <span className="nx-practice-form-icons">
+          {subcategory.forms.map((f) => (
+            <FormIcon key={f} form={f} />
+          ))}
+        </span>
+        <span>{codes || '—'}</span>
+      </div>
       <h3 className="nx-practice-sub-name">{name}</h3>
-      <p className="nx-practice-sub-score">
-        {result
-          ? lang === 'sv'
-            ? `${result.correct} rätt av ${result.correct + result.wrong} (senast: ${result.lastRoundCorrect} av 5)`
-            : `${result.correct} correct of ${result.correct + result.wrong} (last: ${result.lastRoundCorrect} of 5)`
-          : lang === 'sv'
-          ? 'Ingen runda genomförd än'
-          : 'No round completed yet'}
-      </p>
-      <p className="nx-practice-round-note">
-        {noContent
-          ? lang === 'sv'
-            ? 'Kommer snart'
-            : 'Coming soon'
-          : lang === 'sv'
-          ? 'Fem uppgifter per runda. Inga krediter.'
-          : 'Five tasks per round. No credits.'}
-      </p>
+      {hasGlobe && (
+        <span className="nx-practice-globe-note">
+          {lang === 'sv' ? 'F4 är jordgloben' : 'F4 is the globe'}
+        </span>
+      )}
+      {status === 'last' ? (
+        <div className="nx-practice-req">
+          {lang === 'sv'
+            ? 'Kräver: krav bestäms senare'
+            : 'Requires: requirement to be set'}
+        </div>
+      ) : (
+        <div className="nx-practice-sub-result">
+          <div className="nx-practice-sub-result-figure">
+            <span className="nx-practice-sub-result-num">{resultNum}</span>
+            <span className="nx-practice-sub-result-label">{resultLabel}</span>
+          </div>
+          <span className="nx-practice-chip">
+            {lang === 'sv' ? STATUS_TEXT[status].sv : STATUS_TEXT[status].en}
+          </span>
+        </div>
+      )}
     </button>
   );
+}
+
+function FormIcon({ form }: { form: FormId }) {
+  return <span className="nx-practice-form-icon">{form.replace('F', '')}</span>;
 }
 
 function levelName(level: 'brons' | 'silver' | 'guld', lang: 'sv' | 'en'): string {
