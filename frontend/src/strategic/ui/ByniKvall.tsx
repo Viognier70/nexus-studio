@@ -69,7 +69,7 @@ export function ByniKvall({ open, onClose }: Props) {
   const maxGuests = Math.max(1, ...rows.map((r) => r.guests));
 
   return (
-    <div className="nx nx-byn-backdrop" role="dialog" aria-modal="true" aria-label={t.title} data-testid="byn-tonight">
+    <div className="nx nx-byn-backdrop nx-safe-area" role="dialog" aria-modal="true" aria-label={t.title} data-testid="byn-tonight">
       <div className="nx nx-byn-panel">
         <header className="nx-byn-head">
           <div>

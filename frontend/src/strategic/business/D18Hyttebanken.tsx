@@ -71,7 +71,7 @@ export function D18Hyttebanken({ onClose }: Props) {
   const topUpSek = foodtruckLoanTopUpSek(sim);
 
   return (
-    <div className="nx nx-d18-bank" role="dialog" aria-modal="true" data-testid="d18-hyttebanken">
+    <div className="nx nx-d18-bank nx-safe-area" role="dialog" aria-modal="true" data-testid="d18-hyttebanken">
       <div className="nx-d18-bank-head">
         <div>
           <div className="nx-d18-bank-kicker">{b.place}</div>

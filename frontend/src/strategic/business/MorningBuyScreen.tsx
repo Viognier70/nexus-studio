@@ -157,7 +157,7 @@ export function MorningBuyScreen({ open, onClose }: { open: boolean; onClose: ()
   const bottlesTotal = drinks.reduce((a, d) => a + d.bottles, 0);
   const base = packagesFor(sim.economy.businessClass)!.base;
   return (
-    <div className="nx nx-screen nxs-buy" role="dialog" aria-label={T.phase} data-testid="screen-M1">
+    <div className="nx nx-screen nxs-buy nx-safe-area" role="dialog" aria-label={T.phase} data-testid="screen-M1">
       <div className="nxs-buy-grid">
         <section className="nx-panel nx-paper nxs-buy-col" data-testid="buy-menu">
           <header className="nxs-buy-head"><NxLabel>{T.menu}</NxLabel><span className="nxs-row-sub">{T.menuStep}</span></header>

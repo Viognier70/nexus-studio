@@ -65,7 +65,7 @@ export function RoadMapSvg({ open, onClose }: Props) {
   const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
   return (
-    <div className="nx nx-mapsvg-backdrop" role="dialog" aria-modal="true" aria-label={mk.title} data-testid="road-map-svg">
+    <div className="nx nx-mapsvg-backdrop nx-safe-area" role="dialog" aria-modal="true" aria-label={mk.title} data-testid="road-map-svg">
       <div className="nx nx-mapsvg-panel">
         <div className="nx-mapsvg-stage">
           <img className="nx-mapsvg-bg" src={dataUrl} alt={mk.title} />

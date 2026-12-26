@@ -11,13 +11,17 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '../reports/order408/overlap');
 mkdirSync(OUT, { recursive: true });
 
-const FORMATS = [
+const argFormat = process.argv[2]; // valfri argument: "all" eller enskilt label
+const FORMATS_ALL = [
   { label: '1280x720', width: 1280, height: 720 },
   { label: '1180x820', width: 1180, height: 820 },
   { label: '1024x600', width: 1024, height: 600 },
   { label: '1200x650', width: 1200, height: 650 },   // Anders fönster
   { label: '390x844',  width: 390,  height: 844 }    // telefon
 ];
+const FORMATS = argFormat && argFormat !== 'all'
+  ? FORMATS_ALL.filter((f) => f.label === argFormat)
+  : FORMATS_ALL;
 
 // Sju skärmar från provspelet (öppnas via keyboard + URL)
 const SCREENS = [
@@ -34,22 +38,34 @@ const SCREENS = [
 ];
 
 const CHECK = () => {
-  // Returnerar en lista av {panel, hud, railOverlap, rects}
+  // ORDER 408 Del 1 (Anders 2026-12-26): mät INNEHÅLLET, inte dialog-ramen.
+  // En panel som fyller viewporten med padding-top: var(--hud-top) har
+  // själva ramen under HUD, men dess innehåll börjar inom padding. Vi hämtar
+  // panels inner content-area = getBoundingClientRect minus computed padding.
   const hud = document.querySelector('.gb-topright')?.getBoundingClientRect();
   const topleft = document.querySelector('.gb-topleft')?.getBoundingClientRect();
   const rail = document.querySelector('.nx-menu-rail')?.getBoundingClientRect();
   const panels = Array.from(document.querySelectorAll('[role="dialog"], .nx-screen, .nx-paper-card, .nx-portfolio-screen, .nx-forms-panel'));
   const overlaps = [];
+  const px = (v) => parseFloat(v) || 0;
   for (const p of panels) {
-    const r = p.getBoundingClientRect();
-    if (r.width < 10 || r.height < 10) continue; // dölj mikro
     const style = window.getComputedStyle(p);
     if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const br = p.getBoundingClientRect();
+    if (br.width < 10 || br.height < 10) continue;
+    // Innehålls-rektangeln = bounds - padding
+    const inner = {
+      left: br.left + px(style.paddingLeft),
+      top: br.top + px(style.paddingTop),
+      right: br.right - px(style.paddingRight),
+      bottom: br.bottom - px(style.paddingBottom)
+    };
+    if (inner.right <= inner.left || inner.bottom <= inner.top) continue;
     const vs = (a, b) => a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
-    const overlap = { id: p.getAttribute('data-testid') || p.className.slice(0, 50), panel: r };
-    if (vs(r, hud)) overlap.hitHud = { hud };
-    if (vs(r, topleft)) overlap.hitTopleft = { topleft };
-    if (vs(r, rail)) overlap.hitRail = { rail };
+    const overlap = { id: p.getAttribute('data-testid') || p.className.slice(0, 50), inner };
+    if (vs(inner, hud)) overlap.hitHud = { hud };
+    if (vs(inner, topleft)) overlap.hitTopleft = { topleft };
+    if (vs(inner, rail)) overlap.hitRail = { rail };
     if (overlap.hitHud || overlap.hitTopleft || overlap.hitRail) overlaps.push(overlap);
   }
   return { hud, topleft, rail, overlaps };
@@ -67,7 +83,7 @@ for (const fmt of FORMATS) {
       try { for (const k of Object.keys(localStorage)) if (k.startsWith('nexus.')) localStorage.removeItem(k); localStorage.setItem('nexus.lang', 'sv'); } catch {}
     });
     const page = await ctx.newPage();
-    page.setDefaultTimeout(30000);
+    page.setDefaultTimeout(60000);
     await page.goto(`http://localhost:5173/${scr.url}`);
     await delay(2500);
     const input = await page.$('input[type="text"]');
@@ -77,7 +93,7 @@ for (const fmt of FORMATS) {
     await delay(500);
     const result = await page.evaluate(CHECK);
     report[fmt.label][scr.key] = result;
-    await page.screenshot({ path: resolve(OUT, `${fmt.label}-${scr.key}.png`), timeout: 30000 });
+    await page.screenshot({ path: resolve(OUT, `${fmt.label}-${scr.key}.png`), timeout: 60000 });
     console.log(`  ${fmt.label} ${scr.key}: overlaps=${result.overlaps.length}`);
     await ctx.close();
   }

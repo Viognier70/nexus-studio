@@ -308,7 +308,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
       const bild = bildvalQuestionById(currentId);
       if (!bild) return null;
       return (
-        <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+        <div className="nx nxs-q nxs-q-with-room nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
           <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
           <div className="nxs-q-left">
             <div className="nxs-q-name">
@@ -350,7 +350,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
       const ord = forloppQuestionById(currentId);
       if (!ord) return null;
       return (
-        <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+        <div className="nx nxs-q nxs-q-with-room nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
           {/* ORDER 370A — rummet bakom dialogen (D13a). */}
           <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
           <div className="nxs-q-left">
@@ -392,7 +392,7 @@ export function MaltidensHusDialog({ open, onClose }: Props) {
 
     const question = bankQuestionById(currentId);
     return (
-      <div className="nx nxs-q nxs-q-with-room" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
+      <div className="nx nxs-q nxs-q-with-room nx-safe-area" role="dialog" aria-modal="true" aria-label={k.houseHeading} data-testid="maltidens-hus">
         {/* ORDER 370A — rummet bakom dialogen (D13a). */}
         <MaltidensHusRoom pavilion={visit.pavilion} mode={visit.mode} medal={sim.medals[visit.pavilion] ?? null} />
         <div className="nxs-q-left">

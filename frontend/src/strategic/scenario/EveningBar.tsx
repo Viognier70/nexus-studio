@@ -121,7 +121,7 @@ function LessonScreen({ sim, lesson, onStory, onEnd }: { sim: SimulationState; l
 
   return (
     <NxScreen testId="evening-bar" label={strings.lesson.heading}>
-      <div className="nx-evening" data-testid="screen-L1">
+      <div className="nx-evening nx-safe-area" data-testid="screen-L1">
         <header className="nx-evening-head">
           <div>
             <NxLabel>{l.label(weekday, String(SITTING.serviceEndHour))}</NxLabel>
@@ -203,7 +203,7 @@ function StoryScreen({ sim, onBack, onEnd }: { sim: SimulationState; onBack: (()
     : k.evening;
   return (
     <NxScreen testId="evening-bar" label={title}>
-      <div className="nx-evening" data-testid="screen-K1">
+      <div className="nx-evening nx-safe-area" data-testid="screen-K1">
         <header className="nx-evening-head">
           <div>
             <NxLabel>{k.label(strings.calendar.weekdays[cal.weekday], String(SITTING.serviceEndHour))}</NxLabel>

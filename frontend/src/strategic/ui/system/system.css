@@ -108,8 +108,9 @@
        lodräta menyraden (`.nx-menu-rail`), som vid min-width 1200 ligger
        vid left=calc(12*--nx-u) med breddinnehåll ~100 px. Vid smalare
        fönster ligger menyraden vågrätt längs nederkanten — då sätter vi 0. */
-  --hud-top: max(100px, calc(170 * var(--nx-u)));
+  --hud-top: max(250px, calc(280 * var(--nx-u)));
   --rail-left: 0px;
+  --rail-bottom: 0px;
   /* ORDER 285 — den varma formen (Designs leverans 2026-09-29, nexus-warm.css):
      det man styr med är mörkt trä med en tunn mässingskant, det man läser är
      papper (.nx-paper). Variablernas namn står kvar så att alla skärmar blir
@@ -286,12 +287,18 @@
 @media (min-width: 1200px) {
   :root { --rail-left: max(110px, calc(140 * var(--nx-u))); }
 }
+/* Vid smalare fönster (<1200 px) ligger menyraden vågrätt längs nederkanten
+ * — reservera utrymme där i stället. */
+@media (max-width: 1199px) {
+  :root { --rail-bottom: max(80px, calc(90 * var(--nx-u))); }
+}
 
 /* ORDER 408 Del 1 — gemensam utility-klass som ger säker yta. Allt innehåll
- * med denna klass börjar under den övre panelen och till höger om menyraden.
- * Används av Portföljen, Konkurrenstabellen, Proven, Åsas inledning, m.fl. */
+ * med denna klass börjar under den övre panelen, till höger om vänstermenyn
+ * (eller över bottenmenyn på smalare fönster). */
 .nx-safe-area {
   padding-top: var(--hud-top);
   padding-left: var(--rail-left);
+  padding-bottom: var(--rail-bottom);
   box-sizing: border-box;
 }
