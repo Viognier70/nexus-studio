@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D21 – Övningsspelen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<script src="d21Strings.js"></script>
+<script src="d21/bilder.js"></script>
+<script src="d21/spelformer.js"></script>
+<script src="d21/vendor/d3-array.min.js"></script>
+<script src="d21/vendor/d3-geo.min.js"></script>
+<script src="d21/globdata.js"></script>
+<script src="d21/globen.js"></script>
+<script src="d21/ovning.js"></script>
+<style>
+  html, body { margin: 0; background: #120b08; color: #f4e6cc; font-family: 'Figtree', system-ui, sans-serif; }
+  button:focus-visible { outline: 2px solid #f0cd82; outline-offset: 2px; }
+  button:hover { filter: brightness(1.06); }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #120b08;">
+  <div ref="{{ wrapRef }}" style="flex: 999 1 520px; min-width: 0; min-height: min(100vh, 420px); max-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; flex-shrink: 0; overflow: hidden;">
+      <div data-screen-label="D21 {{ screenLabel }}" ref="{{ stageRef }}" onClick="{{ onStage }}" style="position: absolute; left: 0; top: 0; width: {{ stageW }}px; height: {{ stageH }}px; transform: scale({{ fit }}); transform-origin: 0 0; overflow: hidden; background: #f5ead5;"></div>
+    </div>
+  </div>
+  <aside style="flex: 1 1 300px; max-width: 100%; min-height: 0; max-height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; box-sizing: border-box; background: linear-gradient(180deg, #2e2016 0%, #1f150f 100%); border-left: 1px solid rgba(215,162,76,.38);">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #d7a24c;">{{ ui.kicker }}</span>
+    <div style="font-family: 'Young Serif', Georgia, serif; font-size: 24px; line-height: 1.15;">{{ ui.title }}</div>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #cdb898;">{{ g.label }}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(245,234,213,.08);">
+          <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4">
+            <button onClick="{{ o.pick }}" style="flex: 1 1 auto; min-height: 32px; border: 0; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0 10px; opacity: {{ o.op }};">{{ o.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 's-ov', mode: 'spel', lang: 'sv', fmt: 'd1200', fit: 1 };
+  wrapRef = React.createRef(); stageRef = React.createRef();
+  dims() { const [w, h] = window.D21.FMT[this.state.fmt]; return { w, h }; }
+  fitStage() { const el = this.wrapRef.current; if (!el || el.clientWidth < 50 || el.clientHeight < 50) return; if (this.noFit) { if (this.state.fit !== 1) this.setState({ fit: 1 }); return; } const { w, h } = this.dims(); const f = Math.min(1, (el.clientWidth - 40) / w, (el.clientHeight - 40) / h); if (Math.abs(f - this.state.fit) > 0.005) this.setState({ fit: f }); }
+  paint() { const el = this.stageRef.current; if (!el || !window.D21) return; const r = window.D21.render(this.state); const key = JSON.stringify([this.state.screen, this.state.mode, this.state.lang, this.state.fmt]); if (this.painted !== key) { el.innerHTML = r.html; this.painted = key; } }
+  componentDidMount() { this.ro = new ResizeObserver(() => this.fitStage()); if (this.wrapRef.current) this.ro.observe(this.wrapRef.current); this.fitStage(); this.paint(); setTimeout(() => { this.fitStage(); this.paint(); }, 300); window.__d21 = this; }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); }
+  componentDidUpdate() { this.paint(); if (this.fitFmt !== this.state.fmt) { this.fitFmt = this.state.fmt; this.fitStage(); } }
+  capture(on) { const a = document.querySelector('aside'), w = this.wrapRef.current; if (a) a.style.display = on ? 'none' : ''; if (w) { w.style.padding = on ? '0' : '20px'; w.style.alignItems = on ? 'flex-start' : 'center'; w.style.justifyContent = on ? 'flex-start' : 'center'; } this.noFit = on; this.setState({ fit: 1 }); }
+  shot(screen, fmt, lang, mode) { return new Promise((res) => this.setState({ screen, fmt: fmt || 'd1200', lang: lang || 'sv', mode: mode || 'spel' }, () => setTimeout(() => res(true), 80))); }
+  S(x) { return Array.isArray(x) ? x[this.state.lang === 'en' ? 1 : 0] : x; }
+  onStage = (e) => { if (e.target.closest && e.target.closest('.tapme') && window.D21G) window.D21G.spin(this.stageRef.current); };
+  renderVals() {
+    const st = this.state, U = window.D21_STR, S = (x) => this.S(x), { w, h } = this.dims(), isForm = st.screen[0] === 'F';
+    const on = { bg: '#e8b93a', fg: '#2a1c13' }, off = { bg: 'transparent', fg: '#f4e6cc' };
+    const opt = (sel, label, pick, op) => ({ label, bg: sel ? on.bg : off.bg, fg: sel ? on.fg : off.fg, pick, op: op == null ? 1 : op });
+    const P1 = window.D21 ? window.D21.PART1 : [], P2 = window.D21 ? window.D21.PART2 : [], P3 = window.D21G ? window.D21G.SCR : [];
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, onStage: this.onStage,
+      boxW: Math.round(w * st.fit), boxH: Math.round(h * st.fit), stageW: w, stageH: h, fit: st.fit,
+      screenLabel: st.screen + (isForm ? ' ' + st.mode : ''),
+      ui: { kicker: S(U.ui.kicker), title: S(U.ui.title) },
+      groups: [
+        { label: S(U.ui.part1), opts: P1.map((k) => opt(st.screen === k, S(U.scr[k]), () => this.setState({ screen: k }))) },
+        { label: S(U.ui.part2), opts: P2.map((k) => opt(st.screen === k, k + ' ' + S(U.form[k]), () => this.setState({ screen: k }))) },
+        { label: S(U.ui.part3), opts: P3.map((k) => opt(st.screen === k, S(U.scr[k]).split(' · ')[0] + ' ' + S(U.scr[k]).split(' · ').slice(1).join(' · '), () => this.setState({ screen: k }))) },
+        { label: S(U.ui.mode), opts: ['tom', 'spel', 'ratt', 'fel'].map((k) => opt(st.mode === k, S(U.ui.modes[k]), () => this.setState({ mode: k }), isForm ? 1 : 0.4)) },
+        { label: S(U.ui.format), opts: ['d1200', 'd1280', 'phone'].map((k) => opt(st.fmt === k, S(U.ui.fmt[k]), () => this.setState({ fmt: k }))) },
+        { label: S(U.ui.lang), opts: [['sv', 'Svenska'], ['en', 'English']].map(([k, l]) => opt(st.lang === k, l, () => this.setState({ lang: k }))) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
