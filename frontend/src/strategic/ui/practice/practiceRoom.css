@@ -1,0 +1,121 @@
+/* ORDER 409 Del 2 (Anders 2026-12-26) — Övningsrummet. Följer säker yta
+ * (`.nx-safe-area`), paper-style från Portföljen/Hyttebanken. D21 del 1
+ * levererar slutlig design — detta är den skisserade grunden som följer
+ * stilen tills Design kommer. */
+
+.nx-practice-room,
+.nx-practice-round,
+.nx-practice-exam-locked {
+  background: var(--nx-ground);
+  color: var(--nx-ink);
+  overflow-y: auto;
+  padding-left: max(var(--rail-left), calc(40 * var(--nx-u)));
+  padding-right: calc(40 * var(--nx-u));
+  padding-bottom: max(var(--rail-bottom), calc(40 * var(--nx-u)));
+}
+
+.nx-practice-head {
+  margin-bottom: calc(20 * var(--nx-u));
+}
+
+.nx-practice-exam-card {
+  background: var(--w-hud, rgba(44, 30, 21, 0.94));
+  border: 1px solid var(--w-brass, #b98a3c);
+  border-radius: calc(12 * var(--nx-u));
+  padding: calc(20 * var(--nx-u)) calc(24 * var(--nx-u));
+  margin-bottom: calc(28 * var(--nx-u));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(8 * var(--nx-u)) calc(24 * var(--nx-u));
+  align-items: center;
+}
+.nx-practice-exam-card .nx-label { grid-column: 1; }
+.nx-practice-exam-card .nx-heading-2 { margin: 0; grid-column: 1; }
+.nx-practice-exam-card .nx-small { grid-column: 1; opacity: 0.85; }
+.nx-practice-exam-actions { grid-column: 2; grid-row: 1 / 4; display: flex; align-items: center; }
+
+.nx-practice-exam-card[data-status='passed'] {
+  border-color: var(--w-gold, #e8b93a);
+  background: rgba(232, 185, 58, 0.08);
+}
+.nx-practice-exam-card[data-status='locked'][data-unlocked='false'] {
+  border-color: var(--w-ember, #c74e3a);
+}
+.nx-practice-exam-card[data-status='locked'][data-unlocked='true'] {
+  border-color: var(--w-gold, #e8b93a);
+}
+
+.nx-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: calc(16 * var(--nx-u));
+  margin-bottom: calc(28 * var(--nx-u));
+}
+
+.nx-practice-sub-card {
+  background: var(--w-paper, #f5ead5);
+  color: var(--w-ink, #2a1c13);
+  border-radius: calc(12 * var(--nx-u));
+  padding: calc(18 * var(--nx-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--nx-u));
+  min-height: calc(160 * var(--nx-u));
+}
+.nx-practice-sub-card[data-empty='true'] {
+  opacity: 0.55;
+  background: rgba(245, 234, 213, 0.5);
+}
+.nx-practice-sub-name { margin: 0; font-family: 'Young Serif', Georgia, serif; font-size: calc(22 * var(--nx-u)); }
+.nx-practice-sub-score { margin: 0; font-weight: 600; }
+
+.nx-practice-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(16 * var(--nx-u));
+  margin-top: auto;
+  padding-top: calc(24 * var(--nx-u));
+}
+
+/* Rundans skärm efter en runda */
+.nx-practice-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--nx-u));
+  padding: calc(40 * var(--nx-u));
+  border-radius: calc(16 * var(--nx-u));
+  margin-bottom: calc(20 * var(--nx-u));
+  background: var(--w-paper, #f5ead5);
+  color: var(--w-ink, #2a1c13);
+}
+.nx-practice-score[data-passed='true'] { background: rgba(92, 184, 106, 0.18); color: var(--nx-ink); border: 2px solid var(--w-right, #5cb86a); }
+.nx-practice-score[data-passed='false'] { background: rgba(224, 83, 63, 0.14); color: var(--nx-ink); border: 2px solid var(--w-wrong, #e0533f); }
+.nx-practice-score-num { font-family: 'Young Serif', Georgia, serif; font-size: calc(72 * var(--nx-u)); line-height: 1; }
+.nx-practice-score-caption { font-weight: 700; }
+.nx-practice-round-note { opacity: 0.8; }
+
+/* Låst prov */
+.nx-practice-locked-list {
+  list-style: none;
+  padding: 0;
+  margin: calc(16 * var(--nx-u)) 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--nx-u));
+}
+.nx-practice-locked-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(12 * var(--nx-u)) calc(16 * var(--nx-u));
+  border-radius: calc(8 * var(--nx-u));
+  background: rgba(245, 234, 213, 0.1);
+  border: 1px solid var(--w-brass, #b98a3c);
+}
+.nx-practice-locked-list li[data-cleared='true'] {
+  border-color: var(--w-gold, #e8b93a);
+  background: rgba(232, 185, 58, 0.14);
+}
+.nx-practice-locked-name { font-weight: 700; }
+.nx-practice-locked-status { font-weight: 600; opacity: 0.85; }
