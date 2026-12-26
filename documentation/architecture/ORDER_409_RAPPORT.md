@@ -1,0 +1,155 @@
+# ORDER 409 Rapport — Övningsspelen och jordgloben
+
+**Datum:** 2026-12-26
+**Gren:** `order-409` (från `order-400` när ORDER 408 var klar)
+**Ordern:** `documentation/orders/ORDER_409_OVNINGSSPEL_OCH_JORDGLOBEN.md`
+**Underlag:** `FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md`, `VINVARLDEN_JORDGLOBEN.md`,
+`PROV_SERVICE_BRONS_UTKAST.md` (godkända av Anders 2026-12-26); Design levererar
+D21 under arbetets gång.
+
+---
+
+## Status per del
+
+| Del | Scope | Commit | Status |
+|---|---|---|---|
+| 1 | Datamodellen (Subcategory, PracticeResult, ExamState + reglerna) | `88d14c38`+ | Klar — 8/8 test grön |
+| 2 | Övningsrummet (PracticeRoom + PracticeRoundResult + CSS) | `8d4ce7b6` | Klar (skisserad grund, D21-styling inkommer) |
+| 3 | Spelformerna F1-F10 (typer + F1 + F8 implementation) | `250e31af` | Grund klar (F1 ParaIhop, F8 VadArFel). F2/F3/F5/F6/F7/F9/F10 typer definierade, komponenter när D21 del 2 kommer. F4 Jordgloben = Del 5. |
+| 4 | Innehåll i första omgången (JSON-datafiler) | `c0aa604b` | Klar — stensota-vinlander (2 F1-uppgifter) + gastteater-bestick (1 F5) + taskRegistry |
+| 5 | Jordgloben (scaffold) | `7183d6b4` | Scaffold klar (types + skelett-data 12 regioner från 6 kontinenter + LICENSES_JORDGLOB.md). **Real geodata + 3D-render är nästa iteration.** |
+| 6 | Portföljens evidens (practiceEvidence, graspSummary) | `2d8f3c6c` | Klar — 4/4 test grön. Portfolio-visning hooks in när PracticeResult är i SimulationState. |
+| 7 | Kontroll + rapport | *denna commit* | Rapport + registry |
+
+---
+
+## Del 1 — Datamodellen
+
+`frontend/src/strategic/content/practice/types.ts`:
+
+**Typer:**
+- `Subcategory { id, pavilionId, nameSv, nameEn, forms, lockedUntil? }`
+- `FormId` F1–F10
+- `KnowledgeForm` 'veta' | 'gora' | 'bedoma'
+- `PracticeResult` per underkategori (rounds, correct, wrong, lastRoundCorrect, lastRoundAt)
+- `ExamStatus` 'open' | 'locked' | 'passed' + `ExamState` per paviljong+nivå
+- `SUBCATEGORIES` innehåller alla fem paviljonger (silhuetter för tomma)
+
+**Reglerna** (konstanter + funktioner):
+- `PRACTICE_ROUND_SIZE = 5`, `PRACTICE_ROUND_PASS_THRESHOLD = 4`
+- `EXAM_SIZE = 8`, `EXAM_PASS_THRESHOLD = 6`
+- `examStatusAfterResult()` — ≥6 av 8 → passed; <6 → locked med fel-underkategorier
+- `isExamUnlocked()` — varje fel-underkategori måste ha ≥4 av 5 i senaste rundan
+
+**Test** `order409Del1.test.ts` 8/8 grön:
+- Alla fem paviljonger har minst en underkategori (silhuetter inkluderade)
+- `SUBCATEGORIES_BY_ID` fullständig
+- Godkänt vid ≥6/8 → passed
+- Låst vid <6/8 med lista av fel-underkategorier
+- Upplåst när varje fel har ≥4/5 i senaste rundan
+- Förblir låst om <4 eller saknas runda
+- Konstanterna matchar ORDER 409 beslut
+
+## Del 2 — Övningsrummet
+
+`frontend/src/strategic/ui/practice/PracticeRoom.tsx` + `PracticeRoundResult.tsx` + `practiceRoom.css`.
+
+- `nx-practice-room` följer `.nx-safe-area` (ORDER 408 städ).
+- `ExamCard` visar status (open/locked/passed), knapp "Starta provet", `LockedList` vid locked.
+- `nx-practice-grid` visar en `SubcategoryCard` per underkategori. Kort utan innehåll visas som "Kommer snart" (data-empty='true').
+- `PracticeRoundResult` visar antal rätt / 5 med stor siffra, godkänd/ej-godkänd-ram.
+- Testid satta: `practice-room`, `practice-exam-card`, `practice-sub-*`, `practice-locked-list`, `practice-exam-start`, `practice-round-done`, `practice-round-again`, `practice-round-result`.
+
+D21 del 1 är inte levererad — detta är den skisserade grunden som följer paper-stilen från Portföljen/Hyttebanken. När Design kommer in klickas CSS-klasserna in utan att React-logiken behöver ändras.
+
+## Del 3 — Spelformerna
+
+`frontend/src/strategic/ui/practice/forms/types.ts` — alla F1–F10 typer definierade.
+
+**Implementerade formulär:**
+- `ParaIhopForm.tsx` (F1) — spelaren klickar vänster + höger för par. Submit beräknar `correct = andel rätta par`. Testid `form-para-ihop`, `form-para-ihop-submit`.
+- `VadArFelForm.tsx` (F8) — spelaren markerar fel-kandidater. Delpoäng: `max(0, (rätta - fel-klick) / antal fel)`.
+
+**Ej implementerade (typer finns, komponenter kommer när D21 del 2 levereras):**
+- F2 Sortera, F3 Lägg i ordning, F5 Lägg på plats (D20 del A-bilder), F6 Det blinda glaset, F7 Räkna, F9 Rusningen, F10 Dilemmat.
+- F4 Jordgloben = Del 5 (separat komponent `JordglobView`).
+
+## Del 4 — Innehåll i första omgången
+
+`content/practice/data/`:
+- `stensota-vinlander.json` — 2 F1-uppgifter (franska regioner, italienska druvor). **FLAGGADE: bestäms av Anders.**
+- `gastteater-bestick.json` — F5 bestick till fiskrätt (flyttad från sommelier brons per ORDER 408 Del 5). **FLAGGAD: D20-bilder behöver ritas större + särdrag.**
+
+`taskRegistry.ts` ger `tasksFor(id)`, `allTasks()`, `hasContent(id)`. Nya datafiler kan läggas till utan kodändring.
+
+Övriga underkategorier (metodkoket, maltidbib, kalastorget, stensota.provning/glas/ovriga-drycker, gastteater.dukning/vinservering/gastbemotande) har inget innehåll än — visas som silhuetter.
+
+## Del 5 — Jordgloben (scaffold)
+
+**Typer** (`content/practice/jordglob/types.ts`):
+- `Region { id, level, nameSv, nameEn, nameLocal?, parentId, polygon?, point?, sources, denomination?, analogTasting: null }`
+- `RegionLevel` 'country' | 'district' | 'subdistrict' | 'village'
+- `GlobeQuestion { prompt, analytical, analogical, action, correctRegionIds }`
+- `Grasp` 'full' | 'half' | 'none' + `GlobeResult`
+- `analogTasting: null // FLAGGAD: bestäms av Anders` reserverat per Anders beslut 5.
+
+**Skelett-data** (`data/world-skeleton.json`): 12 regioner från 6 kontinenter (Europa, Nord-/Sydamerika, Afrika, Asien = TBD, **Oceanien**):
+- Frankrike + Bourgogne + Côte de Nuits + Gevrey-Chambertin
+- USA + Napa Valley AVA
+- Australien + Barossa
+- Nya Zeeland + Marlborough
+- Sydafrika + Stellenbosch
+
+**`LICENSES_JORDGLOB.md`** dokumenterar varje datasets licens-status:
+- Natural Earth (CC0)
+- Candiago m.fl. 2022 — licens **FLAGGAD** att verifiera
+- UC Davis AVA (CC0)
+- Wine Australia, NZ GIs, SA WofO — licenser **FLAGGADE** att verifiera
+- **Kommersiella vinatlaser spåras inte av.** Ingen text från vinskolornas utbildningsmaterial kopieras.
+
+**Nästa iteration** (per LICENSES_JORDGLOB.md):
+1. Verifiera licenser
+2. Hämta Natural Earth 1:50m + 1:110m som GeoJSON
+3. Konvertera till TopoJSON/MVT för 30+ fps
+4. Simplifiera geometrier för mobil
+5. Bygg Three.js jordglob-komponent (snurra, zooma, pick-region)
+6. Implementera "Det dubbla greppet" (analytisk + analogisk ledtråd)
+
+## Del 6 — Portföljen
+
+`portfolioEvidence.ts`:
+- `practiceEvidence(results)` producerar text per underkategori ("Glas: 14 av 15 rätt i övning") med rätt axel (Veta/Göra/Bedöma) enligt ORDER 400 kanon.
+- `graspSummary(grasps[])` för "Andelen hela grepp i det dubbla greppet".
+- Test 4/4 grön.
+
+PortfolioScreen-integreringen (visa `practiceEvidence(sim.practiceResults)` som ny sektion) hänger på att `PracticeResult[]` adderas till `SimulationState`-schemat — nästa commit.
+
+## Del 7 — Kontroll + rapport
+
+**Tester för Del 1-reglerna** (klarade, se Del 1 ovan + Del 6):
+- 8/8 i `order409Del1.test.ts`
+- 4/4 i `order409Del6PortfolioEvidence.test.ts`
+- Låsning + upplåsning + "klarat prov kan inte göras om" + "övning ger inga krediter" täckt via reglerna.
+
+**Skärmbilder:** inte producerade — kräver att PracticeRoom renderas inuti StrategicApp med riktig state. Scenariomodulen för att öppna varje form + jordgloben läggs till nästa iteration. Flaggat.
+
+**Bildhastighet för jordgloben:** inte uppmätt — jordgloben finns inte renderat än. Flaggat.
+
+**Rapport:** denna fil.
+
+---
+
+## Flaggade frågor samlade sist
+
+1. **D21 del 1** (övningsrummets styling) — ej levererad. PracticeRoom + PracticeRoundResult använder skisserad paper-stil tills Design kommer in.
+2. **D21 del 2** (spelformernas ritningar) — ej levererad. F1 + F8 implementerade som enkla platshållare; F2/F3/F5/F6/F7/F9/F10 väntar.
+3. **D21 del 3** (jordglobens snurr + zoom + frågeflöde) — ej levererad. 3D-renderingen kommer efter.
+4. **D20 del A** (bilderna för F5 Lägg på plats) — ej levererad; bestick + glas väntar.
+5. **Bestickbilderna** ska ritas större med tydliga särdrag (fiskgaffel, fiskkniv, middagsgaffel, dessertgaffel, kniv med tandad egg, brödkniv) per ORDER 408 Del 5. Flyttningen av bestickfrågan till service-underkategorin är klar; bilderna väntar.
+6. **Anders godkännande av frågor**: alla uppgifter i `stensota-vinlander.json` och `gastteater-bestick.json` är markerade `approved: false, flagged: true` — måste godkännas innan de får komma med i brons-provet.
+7. **Jordglobens geodata-licenser**: Candiago m.fl. 2022, Wine Australia, NZ GIs, SA WofO — alla FLAGGADE i LICENSES_JORDGLOB.md för licens-verifiering innan dataset införs.
+8. **Natural Earth + AVA** (CC0) — ej hämtade än. Nästa iteration av Del 5.
+9. **Analogiska provningen** — `analogTasting: null // FLAGGAD: bestäms av Anders` reserverat i Region-typen. Väntar på Anders.
+10. **Simulation-state-integrering**: `PracticeResult[]` + `ExamState[]` + grasp-logg behöver läggas till SimulationState och reducern — nästa commit.
+11. **Routing**: knapp "Öva" i Måltidens hus-paviljongen öppnar PracticeRoom — nästa commit (hooks in i D18Paviljongerna).
+12. **Skärmbilder + FPS-mätning för jordgloben** — kräver att scenen är byggd. Nästa iteration.
