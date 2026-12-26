@@ -12,6 +12,8 @@ interface Props {
   onClose: () => void;
   /** Öppna respektive paviljong i Måltidens hus (prov-UI). */
   onOpenPavilion?: (pav: PavilionKey) => void;
+  /** ORDER 409 Del 1 — Öva-knappen öppnar paviljongens övningsrum (PracticeRoom). */
+  onOpenPractice?: (pav: PavilionKey) => void;
 }
 
 type PavId = 'bibliotek' | 'teatern' | 'metodkoket' | 'stensota' | 'kalastorget';
@@ -36,7 +38,7 @@ const PAV_NAME: Record<PavId, string> = {
   kalastorget: 'Kalastorget'
 };
 
-export function D18Paviljongerna({ onClose, onOpenPavilion }: Props) {
+export function D18Paviljongerna({ onClose, onOpenPavilion, onOpenPractice }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
   const p = strings.d18.pavilions;
@@ -88,14 +90,29 @@ export function D18Paviljongerna({ onClose, onOpenPavilion }: Props) {
               <div className="nx-d18-pav-status" data-has-medal={!!medal}>
                 {medal ? medal : p.status.noTest}
               </div>
-              <button
-                type="button"
-                className="nx-d18-pav-go"
-                data-testid={`d18-pav-go-${id}`}
-                onClick={() => goTo(id)}
-              >
-                {p.status.go}
-              </button>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="nx-d18-pav-go"
+                  data-testid={`d18-pav-go-${id}`}
+                  onClick={() => goTo(id)}
+                >
+                  {p.status.go}
+                </button>
+                {/* ORDER 409 Del 1 (Anders 2026-12-26) — knappen Öva öppnar
+                 * paviljongens övningsrum. Alltid synlig; ger evidens men
+                 * inga krediter. */}
+                {onOpenPractice && (
+                  <button
+                    type="button"
+                    className="nx-d18-pav-go"
+                    data-testid={`d18-pav-practice-${id}`}
+                    onClick={() => { onOpenPractice(PAV_TO_KEY[id]); onClose(); }}
+                  >
+                    Öva
+                  </button>
+                )}
+              </div>
             </div>
           );
         })}

@@ -32,6 +32,8 @@ import { ForberedKvallen } from './business/ForberedKvallen';
 import { D18Inledning } from './opening/D18Inledning';
 import { D18Hyttebanken } from './business/D18Hyttebanken';
 import { D18Paviljongerna } from './knowledge/ui/D18Paviljongerna';
+import { PracticeRoom } from './ui/practice/PracticeRoom';
+import type { PavilionKey } from './types';
 import { FirstEveningPrepGate } from './business/FirstEveningPrepGate';
 import { MentorPanel } from './ui/MentorPanel';
 import { CameraProvider, useCamera } from './camera/CameraContext';
@@ -165,6 +167,8 @@ function StrategicShell() {
   const [rulesOpen, setRulesOpen] = useState(false);
   // ORDER 350I — portföljen från menyn.
   const [portfolioOpen, setPortfolioOpen] = useState(false);
+  // ORDER 409 Del 1 (Anders 2026-12-26) — övningsrummet öppnas för en paviljong.
+  const [practiceOpen, setPracticeOpen] = useState<PavilionKey | null>(null);
   // ORDER 350K — Dagens vin från menyn.
   const [dagensVinOpen, setDagensVinOpen] = useState(false);
   // ORDER 350L — Kunskapsstegen från menyn.
@@ -260,6 +264,10 @@ function StrategicShell() {
   // ORDER 293 — provspel av händelserna: #playtest=1&rocket=<id> köar raketen
   // när dörrarna öppnar, en gång per kväll.
   const simForRocket = useSimState();
+  // ORDER 409 Del 1 — behövs i både D18Paviljongerna-knappen (Öva) och
+  // i mount av PracticeRoom.
+  const sim = simForRocket;
+  const strategicLang = useLanguage();
   // ORDER 333 D — vinbarens lokal (sim economy.premises) sätts innan scenen ritas; scenen monteras om när den byts,
   // så att rummet, gatans hus och dörrarna byggs i lokalens hus (content/playerPremises.ts).
   const premises = playerPremisesOf(simForRocket);
@@ -651,8 +659,41 @@ function StrategicShell() {
             setHouseOpen(true);
             simDispatch({ type: 'VISIT_PAVILION', pavilion: pav, mode: 'practice' });
           }}
+          onOpenPractice={(pav) => { setD18Demo(null); setPracticeOpen(pav); }}
         />
       )}
+      {/* ORDER 409 Del 1 (Anders 2026-12-26) — övningsrummet för en paviljong. */}
+      {practiceOpen && (() => {
+        const sim2 = sim;
+        const pav = practiceOpen;
+        const practiceLang: 'sv' | 'en' = strategicLang === 'en' ? 'en' : 'sv';
+        const pavName: Record<PavilionKey, { sv: string; en: string }> = {
+          maltidbiblioteket: { sv: 'Måltidsbiblioteket', en: 'Måltidsbiblioteket' },
+          gastronomiskateatern: { sv: 'Gastronomiska teatern', en: 'Gastronomiska teatern' },
+          metodkoket: { sv: 'Metodköket', en: 'Metodköket' },
+          stensota: { sv: 'Stensöta', en: 'Stensöta' },
+          kalastorget: { sv: 'Kalastorget', en: 'Kalastorget' }
+        };
+        const practiceState = sim2.practice ?? { results: [], exams: [] };
+        const pavExams = practiceState.exams.filter((e: { pavilionId: string }) => e.pavilionId === pav);
+        const bronsExists = pavExams.some((e: { level: string }) => e.level === 'brons');
+        const examsForRoom = bronsExists
+          ? pavExams
+          : [...pavExams, { key: `${pav}:brons`, pavilionId: pav, level: 'brons' as const, status: { kind: 'open' as const } }];
+        return (
+          <PracticeRoom
+            pavilionId={pav as unknown as import('./content/practice/types').Subcategory['pavilionId']}
+            titleSv={pavName[pav].sv}
+            titleEn={pavName[pav].en}
+            lang={practiceLang}
+            exams={examsForRoom as unknown as import('./content/practice/types').ExamState[]}
+            practiceResults={practiceState.results as unknown as import('./content/practice/types').PracticeResult[]}
+            onStartRound={() => { /* Routing till en spelform-runda kommer i Del 3 */ }}
+            onStartExam={() => { /* Routing till provet kommer i Del 3 */ }}
+            onClose={() => setPracticeOpen(null)}
+          />
+        );
+      })()}
       {/* ORDER 387 — ForberedKvallen före första kvällen för nyöppnad foodtruck.
           ORDER 403 Del 0 (Anders 2026-12-20) — ger spelaren vägen ut till
           Hyttebanken (D18) och Måltidens hus så prep-overlayn inte är en

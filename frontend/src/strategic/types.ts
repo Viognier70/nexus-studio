@@ -2069,6 +2069,31 @@ export interface SimulationState {
   };
   delivery: DeliveryVehicle;
   events: EventLogEntry[];
+  // ORDER 409 Del 1 (Anders 2026-12-26) — övningsrummets tillstånd.
+  // `practiceResults` är ett resultat per underkategori (rounds, correct,
+  // wrong, lastRoundCorrect, prevRoundCorrect, lastRoundAt). `exams` är
+  // ett tillstånd per paviljong+nivå (open/locked/passed). Valfri så äldre
+  // sparfiler utan fältet fungerar (initialiseras till [] om saknas).
+  practice?: {
+    results: Array<{
+      subcategoryId: string;
+      rounds: number;
+      correct: number;
+      wrong: number;
+      lastRoundCorrect: number;
+      prevRoundCorrect: number | null;
+      lastRoundAt: string | null;
+    }>;
+    exams: Array<{
+      key: string; // `${pavilionId}:${level}`
+      pavilionId: string;
+      level: 'brons' | 'silver' | 'guld';
+      status:
+        | { kind: 'open' }
+        | { kind: 'locked'; lock: { wrongSubcategoryIds: string[] } }
+        | { kind: 'passed'; medal: 'brons' | 'silver' | 'guld'; passedAt: string };
+    }>;
+  };
 }
 
 export interface EventLogEntry {
@@ -2079,6 +2104,9 @@ export interface EventLogEntry {
 
 export type SimAction =
   | { type: 'TICK'; dt: number }
+  // ORDER 409 Del 1 (Anders 2026-12-26) — övning och prov.
+  | { type: 'PRACTICE_RECORD_ROUND'; subcategoryId: string; correct: number; at: string }
+  | { type: 'EXAM_RECORD_RESULT'; pavilionId: string; level: 'brons' | 'silver' | 'guld'; correct: number; wrongSubcategoryIds: string[]; at: string }
   // ORDER 390C (Anders 2026-12-16) — spelaren tackar ja till kort-datum-erbjudandet.
   | { type: 'BUY_SHORT_DATE' }
   // Avstå från erbjudandet (ger ingen effekt men loggas för portfolion).

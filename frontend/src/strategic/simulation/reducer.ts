@@ -445,6 +445,55 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       return setCapital(state, action.capital, action.value);
     case 'SET_CASH':
       return { ...state, cash: action.valueSek };
+    case 'PRACTICE_RECORD_ROUND': {
+      // ORDER 409 Del 1 (Anders 2026-12-26) — spara en övningsrunda per
+      // underkategori. Uppdaterar rounds/correct/wrong/lastRoundCorrect
+      // och rotar prevRoundCorrect. Övning ger INGA krediter (regel 1).
+      const prev = state.practice ?? { results: [], exams: [] };
+      const existing = prev.results.find((r) => r.subcategoryId === action.subcategoryId);
+      const nextResults = existing
+        ? prev.results.map((r) =>
+            r.subcategoryId === action.subcategoryId
+              ? {
+                  ...r,
+                  rounds: r.rounds + 1,
+                  correct: r.correct + action.correct,
+                  wrong: r.wrong + (5 - action.correct),
+                  prevRoundCorrect: r.lastRoundCorrect,
+                  lastRoundCorrect: action.correct,
+                  lastRoundAt: action.at
+                }
+              : r
+          )
+        : [
+            ...prev.results,
+            {
+              subcategoryId: action.subcategoryId,
+              rounds: 1,
+              correct: action.correct,
+              wrong: 5 - action.correct,
+              lastRoundCorrect: action.correct,
+              prevRoundCorrect: null,
+              lastRoundAt: action.at
+            }
+          ];
+      return { ...state, practice: { ...prev, results: nextResults } };
+    }
+    case 'EXAM_RECORD_RESULT': {
+      // ORDER 409 Del 1 — spara ett provresultat. ≥6 av 8 → passed; annars
+      // låst med fel-underkategorier.
+      const prev = state.practice ?? { results: [], exams: [] };
+      const nextStatus =
+        action.correct >= 6
+          ? { kind: 'passed' as const, medal: action.level, passedAt: action.at }
+          : { kind: 'locked' as const, lock: { wrongSubcategoryIds: action.wrongSubcategoryIds } };
+      const key = `${action.pavilionId}:${action.level}`;
+      const existing = prev.exams.find((e) => e.key === key);
+      const nextExams = existing
+        ? prev.exams.map((e) => (e.key === key ? { ...e, status: nextStatus } : e))
+        : [...prev.exams, { key, pavilionId: action.pavilionId, level: action.level, status: nextStatus }];
+      return { ...state, practice: { ...prev, exams: nextExams } };
+    }
     case 'ACCUMULATE_KNOWLEDGE': {
       // ORDER 102 — R1 kunskapskapital. amount klämmas ≥ 0 (krediter
       // dras aldrig via R1; förlust hanteras i R7 via ny profil per varv).
