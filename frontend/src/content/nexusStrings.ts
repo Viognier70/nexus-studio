@@ -1020,8 +1020,11 @@ export const TABLE = {
       practice: {
         // Fallback (focus null/undefined): Åsa nämner alla platser i Måltidens hus
         // och vad de prövar. ORDER 400 Del 4.3 (Anders 2026-12-18).
-        sv: 'Välkommen till Grythyttan. Jag sitter högst upp i Måltidens hus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus — Metodköket för kock och måltidskreatör, Stensöta för sommelier, Måltidsbiblioteket för teori, Gastronomiska teatern för hantverk, Kalastorget för omdöme. Inget står på spel.',
-        en: "Welcome to Grythyttan. I sit at the top of the House of the Meal and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal — Metodköket for chefs and meal creators, Stensöta for sommeliers, Måltidsbiblioteket for theory, Gastronomiska teatern for craft, Kalastorget for judgement. Nothing is at stake."
+        /* ORDER 408 Del 4 (Anders 2026-12-26) — Åsas kanoniska formulering
+         * enligt ORDER 400: paviljongerna grupperade efter kunskapsform
+         * (Veta/Göra/Bedöma), inte efter "teori/hantverk/omdöme". */
+        sv: 'Välkommen till Grythyttan. Jag sitter högst upp i Måltidens hus och följer dig i dag. Ingen lämnar över en verksamhet förrän du har visat vad du kan, så vi börjar med att öva. Öppna Måltidens hus — Måltidsbiblioteket och Gastronomiska teatern för att veta, Metodköket och Stensöta för att göra, Kalastorget för att bedöma. Inget står på spel.',
+        en: "Welcome to Grythyttan. I sit at the top of the House of the Meal and I'll be with you today. No one will hand you a business until you have shown what you can do, so we start by practising. Open the House of the Meal — Måltidsbiblioteket and Gastronomiska teatern for knowing, Metodköket and Stensöta for doing, Kalastorget for judging. Nothing is at stake."
       },
       exam: {
         sv: 'Bra. Nu inträdesprovet i samma paviljong: åtta frågor, och sex rätt ger brons. Går det inte, gör om det. I dag räknas besöken inte bland dagens val.',

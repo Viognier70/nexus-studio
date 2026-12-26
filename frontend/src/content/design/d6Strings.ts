@@ -4,7 +4,10 @@
 export const D6_STRINGS: Record<string, { sv: string; en: string }> = {
   // ----- avsändarna -----
   'sender.asa': { sv: 'Intendent Åsa', en: 'Curator Åsa' },
-  'sender.asa.sub': { sv: 'Campus', en: 'Campus' },
+  /* ORDER 408 Del 4 (Anders 2026-12-26) — rollen under Åsas porträtt
+   * ska vara "Måltidens hus" (samma som i rubriken "Intendent Åsa ·
+   * Måltidens hus"), inte "Campus". */
+  'sender.asa.sub': { sv: 'Måltidens hus', en: 'House of the Meal' },
   'sender.bank': { sv: 'Hyttebanken', en: 'Hyttebanken' },
   'sender.bank.sub': { sv: 'Lån och satsningar', en: 'Loans and investments' },
   'sender.per': { sv: 'Per', en: 'Per' },
