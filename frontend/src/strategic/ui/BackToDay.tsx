@@ -5,6 +5,10 @@
 //
 // Den bytte plats i ORDER 300 §6 (knappen "Tillbaka" togs bort, Esc skulle räcka).
 // 360K återför en tydlig knapp: Esc är inte synlig förrän man vet om den.
+//
+// ORDER 410 Del 1.4 (Anders 2026-12-26) — knappen får inte skymma Måltidsstjärnan
+// (GoalRow .nx-goal-row-wrap, centrerad överst). Flyttad under raden med en spacer
+// som använder samma --hud-top som GoalRow + höjden på raden.
 
 import { strings } from '../../content/strings';
 import { useCamera } from '../camera/CameraContext';
@@ -22,7 +26,8 @@ export function BackToDay() {
       data-testid="back-to-day"
       style={{
         position: 'fixed',
-        top: 'calc(140 * var(--nx-u))',
+        // ORDER 410 Del 1.4 — ligg under GoalRow (hud-top + raden + lite marginal).
+        top: 'calc(var(--hud-top) + max(44px, calc(60 * var(--nx-u))))',
         left: 'calc(16 * var(--nx-u))',
         zIndex: 50,
         padding: 'calc(8 * var(--nx-u)) calc(16 * var(--nx-u))',

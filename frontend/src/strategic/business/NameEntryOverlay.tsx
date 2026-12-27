@@ -49,6 +49,10 @@ export function NameEntryOverlay({ onNewGame }: Props) {
   const [playerName, setPlayerName] = useState('');
   // ORDER 300b — svaret om forskningen; inget svar räknas som Nej tack.
   const [research, setResearch] = useState<boolean | null>(null);
+  // ORDER 410 Del 1.1 (Anders 2026-12-26) — inskrivningen: ett val per steg,
+  // utan nya texter. Stegen är 'name' → 'research' → 'sign'. Befintliga
+  // register-strängar återanvänds på respektive steg.
+  const [regStep, setRegStep] = useState<'name' | 'research' | 'sign'>('name');
   if (hasName) return null;
   if (sim.introduction) return null;
   if (sim.introduction === undefined && onNewGame && registering) {
@@ -56,44 +60,70 @@ export function NameEntryOverlay({ onNewGame }: Props) {
     const reg = intro.register;
     const name = playerName.trim();
     const done = (consent: boolean) => { if (name.length > 0) onNewGame({ name, consent, research: research === true }); };
+    const nameReady = name.length > 0;
+    const researchReady = research !== null;
     return (
       <div className="business-name-overlay" role="dialog" aria-modal="true">
         <form
           className="business-name-card"
           data-testid="register-screen"
-          onSubmit={(e) => { e.preventDefault(); done(true); }}
+          data-step={regStep}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (regStep === 'name' && nameReady) { setRegStep('research'); return; }
+            if (regStep === 'research' && researchReady) { setRegStep('sign'); return; }
+            if (regStep === 'sign' && nameReady) done(true);
+          }}
           onKeyDown={(e) => e.stopPropagation()}
         >
           <div className="business-name-kicker">{reg.kicker}</div>
           <h2>{reg.heading}</h2>
-          <label className="business-name-label">
-            <span>{reg.nameLabel}</span>
-            <input
-              type="text"
-              autoFocus
-              value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
-              maxLength={40}
-              data-testid="register-name"
-            />
-          </label>
-          <p>{reg.consentBody}</p>
-          {/* ORDER 300b — andra stycket, om forskningen. Preliminär text i
-              väntan på etikprövning (nexusStrings.ts researchBody). Svaret
-              sparas lokalt i speltillståndet; ingen data skickas.
-              ORDER 384F (Anders 2026-12-11, A7) — texten är inte juridiskt granskad,
-              märkt UTKAST så spelaren och Vision Owner ser statusen i klartext. */}
-          <p className="nx-small nx-accent-text" data-testid="register-research-draft" style={{ letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 4 }}>{reg.draftMarker}</p>
-          <p data-testid="register-research">{reg.researchBody}</p>
-          <div className="business-name-actions" role="group" aria-label={reg.researchMenu}>
-            <button type="button" className={research === true ? undefined : 'is-quiet'} aria-pressed={research === true} data-testid="register-research-yes" onClick={() => setResearch(true)}>{reg.researchYes}</button>
-            <button type="button" className={research === false ? undefined : 'is-quiet'} aria-pressed={research === false} data-testid="register-research-no" onClick={() => setResearch(false)}>{reg.researchNo}</button>
-          </div>
-          <div className="business-name-actions">
-            <button type="button" className="is-quiet" onClick={() => setRegistering(false)}>{reg.back}</button>
-            <button type="button" className="is-quiet" disabled={name.length === 0} data-testid="register-skip" onClick={() => done(false)}>{reg.withoutSigning}</button>
-            <button type="submit" disabled={name.length === 0} data-testid="register-sign">{reg.sign}</button>
-          </div>
+          {regStep === 'name' && (
+            <>
+              <label className="business-name-label">
+                <span>{reg.nameLabel}</span>
+                <input
+                  type="text"
+                  autoFocus
+                  value={playerName}
+                  onChange={(e) => setPlayerName(e.target.value)}
+                  maxLength={40}
+                  data-testid="register-name"
+                />
+              </label>
+              <div className="business-name-actions">
+                <button type="button" className="is-quiet" onClick={() => setRegistering(false)}>{reg.back}</button>
+                <button type="submit" disabled={!nameReady} data-testid="register-next">{reg.sign}</button>
+              </div>
+            </>
+          )}
+          {regStep === 'research' && (
+            <>
+              <p>{reg.consentBody}</p>
+              {/* ORDER 300b — andra stycket, om forskningen. Preliminär text i
+                  väntan på etikprövning (nexusStrings.ts researchBody). Svaret
+                  sparas lokalt i speltillståndet; ingen data skickas.
+                  ORDER 384F (Anders 2026-12-11, A7) — texten är inte juridiskt granskad,
+                  märkt UTKAST så spelaren och Vision Owner ser statusen i klartext. */}
+              <p className="nx-small nx-accent-text" data-testid="register-research-draft" style={{ letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 4 }}>{reg.draftMarker}</p>
+              <p data-testid="register-research">{reg.researchBody}</p>
+              <div className="business-name-actions" role="group" aria-label={reg.researchMenu}>
+                <button type="button" className={research === true ? undefined : 'is-quiet'} aria-pressed={research === true} data-testid="register-research-yes" onClick={() => setResearch(true)}>{reg.researchYes}</button>
+                <button type="button" className={research === false ? undefined : 'is-quiet'} aria-pressed={research === false} data-testid="register-research-no" onClick={() => setResearch(false)}>{reg.researchNo}</button>
+              </div>
+              <div className="business-name-actions">
+                <button type="button" className="is-quiet" onClick={() => setRegStep('name')}>{reg.back}</button>
+                <button type="submit" disabled={!researchReady} data-testid="register-next-sign">{reg.sign}</button>
+              </div>
+            </>
+          )}
+          {regStep === 'sign' && (
+            <div className="business-name-actions">
+              <button type="button" className="is-quiet" onClick={() => setRegStep('research')}>{reg.back}</button>
+              <button type="button" className="is-quiet" disabled={!nameReady} data-testid="register-skip" onClick={() => done(false)}>{reg.withoutSigning}</button>
+              <button type="submit" disabled={!nameReady} data-testid="register-sign">{reg.sign}</button>
+            </div>
+          )}
         </form>
       </div>
     );

@@ -27,8 +27,10 @@ export type LayerOpacity = { village: number; empty: number; glimpse: number };
 
 /** Öppningens längd i sekunder (manusets END). */
 export const OPENING_END: number = M.END;
-/** Hoppa över går efter så här många sekunder (LEVERANSNOT §3: "Hoppa över som förut, efter 3 s"). */
-export const SKIP_AFTER_S = 3;
+/** Hoppa över går efter så här många sekunder (LEVERANSNOT §3: "Hoppa över som förut, efter 3 s").
+ *  ORDER 410 Del 1.2 (Anders 2026-12-26) — scenen blir kortare: hoppa går nästan direkt (0,5 s),
+ *  så spelaren kan gå vidare utan att vänta. Den som vill se hela scenen rör sig inte. */
+export const SKIP_AFTER_S = 0.5;
 /** Första morgonen tonar upp ur svärtan på så här lång tid efter öppningen. */
 export const FADE_UP_S = 1.0;
 /** Den som har sett öppningen förut kan hoppa över den direkt (LEVERANSNOT 2026-10-03 §4). */

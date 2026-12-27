@@ -26,6 +26,7 @@ import './screens/screens.css';
 import { SenderTag } from './SenderTag';
 import { t as tt, type StringKey } from '../../content/nexusStrings';
 import { useLanguage } from '../../content/language';
+import type { PavilionKey } from '../types';
 
 const t = strings.introduction;
 const s = strings.screens;
@@ -36,7 +37,14 @@ export function splitLine(line: string): { head: string; body: string } {
   return m ? { head: m[1], body: m[2] } : { head: line, body: '' };
 }
 
-export function MentorPanel() {
+// ORDER 410 Del 1.8 (Anders 2026-12-26) — "Åsas sista ruta" leder direkt in i
+// en första övningsrunda i Stensöta. Anropas från M1-skärmens Vidare-knapp
+// när step === 'practice'. Passas från StrategicApp där setPracticeOpen bor.
+interface MentorPanelProps {
+  onOpenPractice?: (pavilion: PavilionKey) => void;
+}
+
+export function MentorPanel({ onOpenPractice }: MentorPanelProps = {}) {
   // ORDER 384 prestanda — selektor för de två fält MentorPanel läser (period
   // räknas inte, mentor-kontexten styr själv).
   const rulesDue = useSimSelector((s) => rulesCardDue(s));
@@ -114,7 +122,17 @@ export function MentorPanel() {
             {farewell ? (
               <NxButton testId="mentor-close" onClick={mentor.closeFarewell} autoFocus>{t.farewellClose}</NxButton>
             ) : (
-              <NxButton testId="mentor-next" onClick={mentor.next} autoFocus>{strings.knowledge.next}</NxButton>
+              <NxButton
+                testId="mentor-next"
+                onClick={() => {
+                  mentor.next();
+                  // ORDER 410 Del 1.8 — practice-stegets Vidare öppnar övningsrummet
+                  // i Stensöta direkt, utan att spelaren själv ska leta sig via
+                  // Måltidens hus → medaljerna → Öva.
+                  if (mentor.step === 'practice' && onOpenPractice) onOpenPractice('stensota');
+                }}
+                autoFocus
+              >{strings.knowledge.next}</NxButton>
             )}
           </div>
           {!farewell && (

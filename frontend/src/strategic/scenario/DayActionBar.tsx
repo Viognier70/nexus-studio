@@ -206,7 +206,12 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
   const slots = Array.from({ length: Math.max(cal.scheduleSlots, filled.length) }, (_, i) => filled[i] ?? null);
 
   const screenId = sunday ? 'S2' : 'S1';
-  const mentorLine = mentor.step !== null && mentor.step !== 'service' && !mentor.showScreen ? mentor.line : null;
+  // ORDER 410 Del 1.5 (Anders 2026-12-26) — inget upprepat välkomstcitat. Åsas
+  // practice-replik visas i M1 (MentorPanel); efter att spelaren klickat Vidare
+  // ska den inte stå kvar som banner på morgonen.
+  const mentorLine = mentor.step !== null && mentor.step !== 'service' && mentor.step !== 'practice' && !mentor.showScreen
+    ? mentor.line
+    : null;
 
   return (
     <div ref={rootRef} className="nx nx-screen nxs-morning" data-testid="day-action-bar" role="region" aria-label={s.heading}>
@@ -247,12 +252,15 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
               ? strings.economy.noBusinessBody
               : cal.isServiceDay ? strings.morning.serviceDayBody : strings.morning.sundayBody}
           </p>
-          {/* ORDER 360C §1 — morgonen som orientering: en mening var om Måltidens hus och verksamheten. */}
-          <div className="nxs-dark-box nxs-mt-16" data-testid="morning-orientation" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
-            <div className="nx-label nx-accent-text">{s.orientationHeading}</div>
-            <p className="nx-small" data-testid="morning-orientation-house"><strong>{strings.knowledge.houseButton}:</strong> {s.orientationHouse}</p>
-            <p className="nx-small" data-testid="morning-orientation-business"><strong>{business ? (stepName ?? strings.economy.classes[business]) : strings.economy.classes.foodtruck}:</strong> {s.orientationBusiness}</p>
-          </div>
+          {/* ORDER 360C §1 — morgonen som orientering: en mening var om Måltidens hus och verksamheten.
+              ORDER 410 Del 1.5 (Anders 2026-12-26) — "Två vägar varje dag" visas bara första dagen. */}
+          {sim.day.dayNumber === 1 && (
+            <div className="nxs-dark-box nxs-mt-16" data-testid="morning-orientation" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+              <div className="nx-label nx-accent-text">{s.orientationHeading}</div>
+              <p className="nx-small" data-testid="morning-orientation-house"><strong>{strings.knowledge.houseButton}:</strong> {s.orientationHouse}</p>
+              <p className="nx-small" data-testid="morning-orientation-business"><strong>{business ? (stepName ?? strings.economy.classes[business]) : strings.economy.classes.foodtruck}:</strong> {s.orientationBusiness}</p>
+            </div>
+          )}
           {morningEvents.length > 0 && (
             <p className="nx-small nxs-mt-8" data-testid="morning-events">
               <strong>{strings.service.morningEvents}:</strong> {morningEvents.map((e) => e.text).join(' ')}
@@ -374,11 +382,14 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
               )}
             </>
           ) : (
-            <div className="nxs-dark-box" data-testid="morning-bank-note">
-              {/* ORDER 330 A och C — banken med sin ikon, namnet och rollen under; dag 1 innan spelaren har gjort något
-                  bankens egen diagnos (bankDayOne). */}
-              <SpeakerLine sender="bank" className="nxs-flex-1"><p className="nx-small" data-testid="morning-bank-line">{bankDiagnosisInWords(sim)}</p></SpeakerLine>
-            </div>
+            // ORDER 410 Del 1.3 (Anders 2026-12-26) — bankkortet döljs medan Åsa talar så
+            // två prataröster inte syns samtidigt. Åsas rad visas ovan (mentorLine).
+            // ORDER 410 Del 1.5 — bankkortet blir en rad (nxs-row-compact), inte en box.
+            !mentorLine && (
+              <div className="nxs-dark-box nxs-row-compact" data-testid="morning-bank-note">
+                <SpeakerLine sender="bank" className="nxs-flex-1"><p className="nx-small" data-testid="morning-bank-line">{bankDiagnosisInWords(sim)}</p></SpeakerLine>
+              </div>
+            )
           )}
           {/* ORDER 315b del 2 — ombyggnaden (Designs D7 bistroRefit.ts REFIT_PHASES): stängt, och var bygget står. */}
           {refit && (

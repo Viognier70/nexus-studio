@@ -615,8 +615,9 @@ function StrategicShell() {
         onClose={() => { simDispatch({ type: 'INSPEKTION_CLOSE' }); setHouseOpen(false); }}
         onOpenPractice={(pavilion) => { setHouseOpen(false); setPracticeOpen(pavilion); }}
       />
-      {/* ORDER 271 — mentorn (M1/M2) inne i .gb-root, så att banken, huset och tidningen ligger över den. */}
-      <MentorPanel />
+      {/* ORDER 271 — mentorn (M1/M2) inne i .gb-root, så att banken, huset och tidningen ligger över den.
+          ORDER 410 Del 1.8 (Anders 2026-12-26) — Åsas sista ruta öppnar övningsrummet direkt. */}
+      <MentorPanel onOpenPractice={(pavilion) => { closeAllOverlays(); setPracticeOpen(pavilion); }} />
       {/*
         ORDER 090 §6 — panels flow inside two PanelColumns instead of
         each picking its own `position: absolute; top: N` value. See

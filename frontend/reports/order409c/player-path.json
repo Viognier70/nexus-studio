@@ -16,8 +16,20 @@
         "detail": null
       },
       {
-        "key": "register",
-        "label": "Fyllde i namn och signerade",
+        "key": "register-name",
+        "label": "Fyllde i namn och gick till forsknings-steget",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register-research",
+        "label": "Svarade Nej på forskning och gick till signeringen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register-sign",
+        "label": "Signerade",
         "ok": true,
         "detail": null
       },
@@ -28,20 +40,8 @@
         "detail": null
       },
       {
-        "key": "open-house",
-        "label": "Klickade Måltidens hus i MenuRail",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "house-open",
-        "label": "Måltidens hus är öppet (medaljerna-sidan MD1)",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "md1-practice",
-        "label": "Klickade Öva vid Stensöta (md1-practice-stensota)",
+        "key": "asa-direct",
+        "label": "Åsas sista ruta öppnade övningsrummet direkt (Del 1.8)",
         "ok": true,
         "detail": null
       },
@@ -94,8 +94,20 @@
         "detail": null
       },
       {
-        "key": "register",
-        "label": "Fyllde i namn och signerade",
+        "key": "register-name",
+        "label": "Fyllde i namn och gick till forsknings-steget",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register-research",
+        "label": "Svarade Nej på forskning och gick till signeringen",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register-sign",
+        "label": "Signerade",
         "ok": true,
         "detail": null
       },
@@ -106,20 +118,8 @@
         "detail": null
       },
       {
-        "key": "open-house",
-        "label": "Klickade Måltidens hus i MenuRail",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "house-open",
-        "label": "Måltidens hus är öppet (medaljerna-sidan MD1)",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "md1-practice",
-        "label": "Klickade Öva vid Stensöta (md1-practice-stensota)",
+        "key": "asa-direct",
+        "label": "Åsas sista ruta öppnade övningsrummet direkt (Del 1.8)",
         "ok": true,
         "detail": null
       },

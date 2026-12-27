@@ -26,6 +26,11 @@
 .nxs-quote-mark::before { content: '”'; }
 .nxs-quote-mark::after { content: '”'; }
 
+/* ORDER 410 Del 1.5 (Anders 2026-12-26) — bankkortet på dagskärmen blir en
+ * rad, inte en box. Mindre padding, kompaktare rad. */
+.nxs-row-compact { padding: calc(10 * var(--nx-u)) calc(16 * var(--nx-u)); margin-top: calc(8 * var(--nx-u)); }
+.nxs-row-compact p { margin: 0; }
+
 /* Medaljen */
 .nxs-medal {
   display: inline-flex; align-items: center; justify-content: center; flex: none;

@@ -250,6 +250,9 @@ export function OpeningSequence({ onDone }: Props) {
         <span className="nx-opening-place" style={lift(title('opening.place'))}>{strings.prologue.place}</span>
         <span className="nx-opening-line1" style={lift(title('opening.line1'))}>{strings.prologue.line1}</span>
         <span className="nx-opening-line2" style={lift(title('opening.line2'))}>{strings.prologue.line2}</span>
+        {/* ORDER 410 Del 1.2 (Anders 2026-12-26) — "Grythyttan. Torget. Måltidens hus."
+            som en egen rad, synlig genom hela öppningen så spelaren får platsen inpräntad. */}
+        <span className="nx-opening-triple" data-testid="opening-triple">{strings.prologue.triple}</span>
       </div>
       {/* ORDER 380E (Anders 2026-12-09, provspelet) — v1:s sju verksamheter visas som en
           namn-rotation under glimpse-fasen (t 17–33 s). Scen-bilderna för de övriga sex

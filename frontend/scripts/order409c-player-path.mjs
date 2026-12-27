@@ -66,14 +66,23 @@ async function runOne(vp) {
 
     // Nytt spel.
     await page.locator('[data-testid="new-game"]').click();
-    await page.waitForSelector('[data-testid="register-sign"]', { timeout: 10_000 });
+    await page.waitForSelector('[data-testid="register-screen"]', { timeout: 10_000 });
     step('new-game', 'Klickade Nytt spel; namnregistreringen är öppen', true);
 
-    // Fyll namn + nej på forskning + signera.
-    await page.locator('input').first().fill(`Provspel-409c-${vp.name}`);
+    // ORDER 410 Del 1.1 — inskrivningen ett val per steg: name → research → sign.
+    // Steg 1: namn → Vidare.
+    await page.locator('[data-testid="register-name"]').fill(`Provspel-${vp.name}`);
+    await page.locator('[data-testid="register-next"]').click();
+    await page.waitForSelector('[data-testid="register-research-no"]', { timeout: 5_000, state: 'visible' });
+    step('register-name', 'Fyllde i namn och gick till forsknings-steget', true);
+    // Steg 2: nej på forskning → Vidare.
     await page.locator('[data-testid="register-research-no"]').click();
+    await page.locator('[data-testid="register-next-sign"]').click();
+    await page.waitForSelector('[data-testid="register-sign"]', { timeout: 5_000, state: 'visible' });
+    step('register-research', 'Svarade Nej på forskning och gick till signeringen', true);
+    // Steg 3: signera.
     await page.locator('[data-testid="register-sign"]').click();
-    step('register', 'Fyllde i namn och signerade', true);
+    step('register-sign', 'Signerade', true);
 
     // OpeningSequence — hoppa över med Escape-tryck (tangentbord är
     // officiell väg per OpeningSequence.tsx:88-101).
@@ -108,27 +117,45 @@ async function runOne(vp) {
       await rulesClose.click();
     } catch { /* kan saknas */ }
 
-    // MenuRail → Måltidens hus. Standardklick, inga koordinater.
-    await page.waitForSelector('[data-testid="menu-rail"]', { timeout: 20_000, state: 'visible' });
-    const husBtn = page.locator('[data-testid="menu-rail-hus"]');
-    await husBtn.click();
-    step('open-house', 'Klickade Måltidens hus i MenuRail', true);
-
-    // Introduktionen kan visa house-intro.
-    const houseIntro = page.locator('[data-testid="house-intro-continue"]');
-    if (await houseIntro.count() > 0 && await houseIntro.isVisible().catch(() => false)) {
-      await houseIntro.click();
+    // ORDER 410 Del 1.8 — Åsas sista ruta leder direkt till övningsrummet i Stensöta.
+    // Om M1 (mentor-skärmen för practice-steget) visas: klicka Vidare och vänta på
+    // practice-room (openPractice('stensota') anropas av MentorPanel i StrategicApp).
+    const mentorNext = page.locator('[data-testid="mentor-next"]');
+    let directPath = false;
+    try {
+      await mentorNext.waitFor({ state: 'visible', timeout: 5_000 });
+      await mentorNext.click();
+      await page.waitForSelector('[data-testid="practice-room"][data-pavilion="stensota"]', { timeout: 10_000, state: 'visible' });
+      directPath = true;
+      step('asa-direct', 'Åsas sista ruta öppnade övningsrummet direkt (Del 1.8)', true);
+      await page.screenshot({ path: resolve(OUT, `${vp.name}-02-house.png`) });
+    } catch {
+      // Fall tillbaka till MD1-vägen om M1 inte visas (t.ex. seenBefore).
     }
-    await page.waitForSelector('[data-testid="maltidens-hus"]', { timeout: 10_000, state: 'visible' });
-    step('house-open', 'Måltidens hus är öppet (medaljerna-sidan MD1)', true);
-    await page.screenshot({ path: resolve(OUT, `${vp.name}-02-house.png`) });
 
-    // Öva vid Stensöta — standardklick. Fångas klicket upp av MenuRail
-    // eller ett annat element blir testet rött här.
-    const ovaStensota = page.locator('[data-testid="md1-practice-stensota"]');
-    await ovaStensota.waitFor({ state: 'visible', timeout: 10_000 });
-    await ovaStensota.click();
-    step('md1-practice', 'Klickade Öva vid Stensöta (md1-practice-stensota)', true);
+    if (!directPath) {
+      // MenuRail → Måltidens hus. Standardklick, inga koordinater.
+      await page.waitForSelector('[data-testid="menu-rail"]', { timeout: 20_000, state: 'visible' });
+      const husBtn = page.locator('[data-testid="menu-rail-hus"]');
+      await husBtn.click();
+      step('open-house', 'Klickade Måltidens hus i MenuRail', true);
+
+      // Introduktionen kan visa house-intro.
+      const houseIntro = page.locator('[data-testid="house-intro-continue"]');
+      if (await houseIntro.count() > 0 && await houseIntro.isVisible().catch(() => false)) {
+        await houseIntro.click();
+      }
+      await page.waitForSelector('[data-testid="maltidens-hus"]', { timeout: 10_000, state: 'visible' });
+      step('house-open', 'Måltidens hus är öppet (medaljerna-sidan MD1)', true);
+      await page.screenshot({ path: resolve(OUT, `${vp.name}-02-house.png`) });
+
+      // Öva vid Stensöta — standardklick. Fångas klicket upp av MenuRail
+      // eller ett annat element blir testet rött här.
+      const ovaStensota = page.locator('[data-testid="md1-practice-stensota"]');
+      await ovaStensota.waitFor({ state: 'visible', timeout: 10_000 });
+      await ovaStensota.click();
+      step('md1-practice', 'Klickade Öva vid Stensöta (md1-practice-stensota)', true);
+    }
 
     // PracticeRoom.
     await page.waitForSelector('[data-testid="practice-room"][data-pavilion="stensota"]', { timeout: 10_000, state: 'visible' });

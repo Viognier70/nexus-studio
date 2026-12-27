@@ -93,3 +93,19 @@ body[data-opening='1'] .gb-canvas-host div:not(:has(canvas)) { visibility: hidde
 }
 .nx-opening-venue[data-placeholder='true']::after { content: '*'; margin-left: 0.4cqh; opacity: .7; }
 .nx-opening-venue-note { margin-left: auto; opacity: .7; }
+
+/* ORDER 410 Del 1.2 (Anders 2026-12-26) — "Grythyttan. Torget. Måltidens hus."
+   som en synlig rad genom hela öppningen, samt pulsering på Måltidens hus-nålen
+   (mentor-nålen) så spelaren ser vart hen ska. */
+.nx-opening-triple {
+  font-family: var(--w-font-heading, 'Young Serif', Georgia, serif); font-size: max(16px, 3.4cqh); line-height: 1.2;
+  color: var(--w-brass-light, #f0cd82); text-shadow: 0 2px 20px rgba(20, 10, 5, .85);
+  opacity: 0.95; margin-top: 0.6cqh;
+}
+@keyframes nxOpeningPinPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(255, 190, 90, .85); }
+  50% { transform: scale(1.35); box-shadow: 0 0 22px rgba(255, 213, 143, 1); }
+}
+.nx-opening-pin[data-testid='opening-pin-mentor'] .nx-opening-pin-ring {
+  animation: nxOpeningPinPulse 1.6s ease-in-out infinite;
+}

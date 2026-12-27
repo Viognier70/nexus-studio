@@ -5362,9 +5362,10 @@ export const TABLE = {
       sv: 'Det du visar i Måltidens hus öppnar satsningar och lån.',
       en: 'What you show in the House of the Meal opens up initiatives and loans.'
     },
+    // ORDER 410 Del 1.7 (Anders 2026-12-26) — exakt ordval.
     rule3: {
-      sv: 'Byn tävlar med dig. Stjärnan går till den som håller det dubbla greppet över tid.',
-      en: 'The village competes with you. The star goes to whoever holds the double grip over time.'
+      sv: 'Byn tävlar med dig. Stjärnan går till den som över tid både kan sin sak och fattar kloka beslut.',
+      en: 'The village competes with you. The star goes to whoever, over time, both knows their craft and makes wise decisions.'
     },
     begin: { sv: 'Börja', en: 'Begin' },
     close: { sv: 'Stäng', en: 'Close' },
@@ -5586,6 +5587,9 @@ export const TABLE = {
     place: { sv: 'Grythyttan', en: 'Grythyttan' },
     line1: { sv: 'En säsong i Grythyttan.', en: 'A season in Grythyttan.' },
     line2: { sv: 'Från midsommar till kräftskiva.', en: 'From midsummer to the crayfish party.' },
+    // ORDER 410 Del 1.2 (Anders 2026-12-26) — textraden som pekar ut vart spelaren
+    // ska gå. Måltidens hus pulserar på kartan när raden visas.
+    triple: { sv: 'Grythyttan. Torget. Måltidens hus.', en: 'Grythyttan. Torget. House of the Meal.' },
     // ORDER 380E (Anders 2026-12-09, provspelet) — introt visade bara vinbaren. v1:s sju verksamheter
     // visas nu i en namn-rotation under glimtarna. Scen-bilderna (Design D14a) saknas för de övriga sex;
     // texten gör namnen synliga mot vinbaren som platshållare tills bilderna levereras.
