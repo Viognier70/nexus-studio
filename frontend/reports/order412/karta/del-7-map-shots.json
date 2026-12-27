@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-map-fail",
+        "label": "Kunde inte öppna kartan: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day-knappen: 1 st (ska vara 0 bakom kartan)",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Skärmbild sparad: 1280x720-karta.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i texten: JA (BUG kvarstår)",
+        "ok": false,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-map",
+        "label": "Kartan öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day-knappen: 0 st (ska vara 0 bakom kartan)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Skärmbild sparad: 1200x650-karta.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i texten: JA (BUG kvarstår)",
+        "ok": false,
+        "detail": null
+      }
+    ]
+  }
+]

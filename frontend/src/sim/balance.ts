@@ -3401,6 +3401,40 @@ export const DELIVERY = { section: 'Byn', progressPerSecond: 0.08 } as const;
 // och tre lockbeten som alltid finns kvar. Poäng per fel efter allvar; avdrag per klickat lockbete.
 // Klarad kräver: alla kritiska fel hittade, minst klaradMinScorePct % av möjlig poäng, och högst
 // klaradMaxLures lockbete klickade. Klarad sänker inspektörens risk ett steg veckan.
+// ORDER 412 Del 2 (Anders 2026-12-27) — snurrets fyra steg i jordgloben.
+// Spänningen kommer bara från rörelse och tempo, ingen text säger åt spelaren
+// vad den ska känna. Alla tider här så att de går att justera.
+export const JORDGLOB_SPIN = {
+  section: 'Paviljongerna',
+  /** Steg 1: snurret. Full fart, länderna flimrar förbi ett i taget under
+   *  den fasta topp-markören. */
+  spinMs: 2200,
+  /** Antal fulla varv under spinMs. */
+  spinFullRotations: 5,
+  /** Hur länge ett land under topp-markören lyser vid flimret. */
+  flashMs: 80,
+  /** Steg 2: inbromsningen. Gradvis stopp (3–4 s). De sista 2–3 länderna
+   *  glider förbi så långsamt att man hinner tro att globen stannar. */
+  decelMs: 3800,
+  /** Antal varv under inbromsningen (allt långsammare). */
+  decelRotations: 2,
+  /** Steg 3: världsdelen. Globen stannar, landet lyser, kameran zoomar lugnt
+   *  in på världsdelen. Hur länge zoomen tar. */
+  continentZoomMs: 1500,
+  /** Hur länge världsdelens namn visas innan steget vidare. */
+  continentShowMs: 1800,
+  /** Steg 4: landet. Kameran zoomar vidare. Hur länge zoom-animationen tar. */
+  countryZoomMs: 2000,
+  /** Fördröjning innan landets namn visas (namnet dyker upp när zoomen är klar). */
+  countryNameDelayMs: 1200,
+  /** Diskret tickande ljud på/av (spelaren kan slå av). */
+  tickingEnabled: true,
+  /** Ljudets starthastighet (ticks/sekund) under snurret; glesnar till 0 vid
+   *  slutet av inbromsningen. */
+  tickingStartHz: 12,
+  tickingEndHz: 0.6
+} as const;
+
 export const INSPEKTION = {
   section: 'Paviljongerna',
   // Tiden i spelsekunder (klockan på skärmen räknar ned).

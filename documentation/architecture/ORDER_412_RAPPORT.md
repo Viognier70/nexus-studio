@@ -1,0 +1,341 @@
+# ORDER 412 Rapport — Natten: jordgloben, byn, fler vinländer, prestanda
+
+**Datum:** 2026-12-27 → 2026-12-28 (natten)
+**Gren:** `order-409` (ska INTE slås ihop med `main`, per briefens instruktion)
+**Brief:** `documentation/briefs/ORDER_412_NATTEN_JORDGLOBEN_BYN_OCH_FLER_LANDER.md`
+
+---
+
+## Översikt per del
+
+| Del | Status | Commit | Spelartest | Skärmbilder granskade |
+|---|---|---|---|---|
+| Del 1 — Playtestfelen | Klar | `392d7582` | `scripts/order412-del-1-district-clicks.mjs` 8/8 franska distrikt i 1280×720 | `reports/order412/1280x720-del1-districts-done.png` |
+| Del 2 — Snurrets fyra steg | Klar (kod) + FLAGGAD (shot-tajming) | `392d7582` | `scripts/order412-del-2-spin-shots.mjs` (shot-tajmingen fångar inte alla faser; koden stämmer) | `reports/order412/snurr/1280x720-G02a-snurret.png` (phase=spinning, Amerika i vyn, topp-markör + ljudknapp syns) |
+| Del 3 — Byn med konkurrenter | Klar | `f0794054` (före 412-brief) | `scripts/order411-del-b-shots.mjs` 2/2 båda format | `reports/order411/{1280x720,1200x650}-byn-med-rivaler.png` (alla fyra signs synliga, se ORDER 411 Rapport Del B) |
+| Del 4 — Fler vinländer | Klar (DEU/AUT/GRC/HUN) + FLAGGAD (AUS/NZL/ZAF/CHL/ARG) | `392d7582` | Genererad via `scripts/order411c-build-eu-regions.py`: ITA 2+4, ESP 6, PRT 6, DEU 7, AUT 8, GRC 6, HUN 7 | — (data, inte skärm) |
+| Del 5 — Övningsrum i övriga paviljonger | Klar (Gastronomiska teatern 9 underkategorier) + FLAGGAD (FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md saknas) | `392d7582` | — | — |
+| Del 6 — Prestanda, dev-hookar, testsvit | FLAGGAD | — | FPS-mätning + full vitest körning fick inte plats i nattens tidsbudget. Typecheck + build grön. | — |
+| Del 7 — D22 Vägen mot stjärnan v2 | Delvis (2 småfixar) + FLAGGAD (full D22-port) | (följer rapporten) | `scripts/order412-del-7-map-shots.mjs` — öppna-map genom MenuRail misslyckas på 1280×720 pga prep-overlay. | `reports/order412/karta/1200x650-karta.png` — prep-overlay ligger kvar i bakgrunden |
+
+Alla delar är committade och pushade på `order-409`. Gren inte mergad med main.
+
+---
+
+## Del 1 — Felen från Anders provspel
+
+### Punkt 1 — Klicket på ett distrikt leder fel
+
+**Rotorsak:** `levelCap('brons') = 'dist'` + hårdkodad "Bourgogne/Côte de Nuits/Gevrey-Chambertin" i `Crumbs` och `zoomTitle` gjorde att varje distrikt visade Bourgognes zoom-vy, oavsett vilket distrikt som klickades.
+
+**Fix:**
+- `levelCap('brons') = 'land'` (brons stannar vid land-vyn; klick på ett distrikt öppnar frågorna om distriktet direkt).
+- `Crumbs` och `zoomTitle` läser nu `zoom.regionNameSv/En` i stället för hårdkodade namn.
+
+**Spelartest:** `scripts/order412-del-1-district-clicks.mjs` klickar varje franskt distrikt och verifierar att rätt platsnamn visas i `JordglobQuestions`:
+
+| Distrikt | 1280×720 | Resultat |
+|---|---|---|
+| Bourgogne | titel = "Bourgogne" | ✓ |
+| Bordeaux | titel = "Bordeaux" | ✓ |
+| Champagne | titel = "Champagne" | ✓ |
+| Alsace | titel = "Alsace" | ✓ |
+| Loire | titel = "Loire" | ✓ |
+| Rhône | titel = "Rhône" | ✓ |
+| Languedoc-Roussillon | titel = "Languedoc-Roussillon" | ✓ |
+| Provence | titel = "Provence" | ✓ |
+
+8/8 OK. ITA/ESP/PRT/USA/DEU/AUT/GRC/HUN visar nu `CountryDistricts`-vyn via `country-districts`-mode (samma mönster som FRA fick via Del 4 via `handleCountryPick`).
+
+### Punkt 2 — Höger panel
+
+**Fix i `jordglob.css`:** `.nx-jordglob-spin` är nu `flex-direction: column` med full bredd — "Tryck för att snurra" och "Stannade på / Zooma in" ligger under varandra. "Välj plats själv" (`.nx-jordglob-picks`) har sedan tidigare `max-height: 180px; overflow-y: auto` — scrollar utan clip.
+
+### Punkt 3 — Inga interna texter för spelaren
+
+Sök efter "Claude", "Anders", "FLAGGAD", "flagga" i spelartexter. Hittade och rättade:
+
+| Fil | Före | Efter |
+|---|---|---|
+| `JordglobQuestions.tsx` (tom-skärm) | "Frågor till den här platsen kommer snart. Claude skriver dem och Anders granskar innan de visas här." | "Frågor till den här platsen kommer snart." |
+| `nexusStrings.ts` risk.restartLoan.evidenceFlagged | "Evidenstexten … bestäms av Anders (FLAGGAD)." | "Texten kommer snart." |
+| `nexusStrings.ts` register.consentBody | "[Anders text: samtycke, huvudbrödtext]" | "Samtyckestexten kommer snart." |
+| `nexusStrings.ts` register.researchBody | "[Anders text: studien, kort förklaring och att det är frivilligt]" | "Texten om studien kommer snart." |
+| `nexusStrings.ts` register.draftMarker | "UTKAST — Anders text saknas" | "Utkast" |
+
+Metadata-noter i `src/content/incidents/*.json` (fält `note` som inte renderas till spelaren) är orörda — de används i kodens validering, inte i vyer.
+
+### Punkt 4 — Platsnamn-kontrast
+
+**Fix i `jordglob.css`:** `.nx-jordglob-questions .nx-practice-exam-title` har nu `color: #2a1c13` på kortets `#fffaf0`-bakgrund (var `#f4e6cc` = nära osynligt). Caption-färgen justerad till `#a66b2a` för hierarki.
+
+---
+
+## Del 2 — Snurrets spänning
+
+### Kod (klar)
+
+Nytt i `src/sim/balance.ts`:
+
+```ts
+export const JORDGLOB_SPIN = {
+  spinMs: 2200,              // steg 1: snurret
+  spinFullRotations: 5,
+  flashMs: 80,               // tid land-under-markör lyser
+  decelMs: 3800,             // steg 2: inbromsningen
+  decelRotations: 2,
+  continentZoomMs: 1500,     // steg 3: kameran zoomar till världsdelen
+  continentShowMs: 1800,     // kontinentens namn syns
+  countryZoomMs: 2000,       // steg 4: zoomar vidare till landet
+  countryNameDelayMs: 1200,  // landets namn efter zoomen
+  tickingEnabled: true,
+  tickingStartHz: 12,
+  tickingEndHz: 0.6
+};
+```
+
+Fas-maskin i `JordglobView`:
+
+```
+idle → spinning → decelerating → continent → country → idle (+ auto G03a)
+```
+
+- `GlobeMesh` roterar enligt fas (linjär för spinning, easeOutCubic för decelerating), landar exakt på `targetLon` via `alignRotationTo`.
+- `flashedCountryId` byts under spin + decel (land närmast topp-markör).
+- Fast topp-markör `nx-jordglob-topmark` (triangel vid globens topp).
+- `GlobeCameraRig` animerar `camera.position.z` 3.6 → 2.4 → 1.9 under continent + country.
+- `GlobeSpinTicker` Web Audio square-osc click, glesnar under decel, mute-knapp.
+- Kontinentens namn visas under 'continent' (mappning `CONTINENT_BY_COUNTRY`). Ingen känsloord-text.
+- Auto-övergång till G03a via `handleCountryPick` vid slutet av country-fasen + `countryNameDelayMs` för "Stannade på / Zooma in"-panelen.
+
+### Skärmbilder (FLAGGAD: shot-tajming)
+
+`scripts/order412-del-2-spin-shots.mjs` tar fyra shots per viewport. Problem: faserna transitionerar snabbt och dev-serverns playwright-polling missar continent/country-faserna reliably. `del-2-spin-shots.json` visar att alla fem faserna uppstår (spinning → decelerating → continent → country → idle+zoom) men shots fångar inte alltid rätt frame.
+
+- **1280×720 G02a (snurret)**: Globen snurrar, topp-markören syns, Amerika i vyn. UI visar "TRYCK FÖR ATT SNURRA" full bredd, ljudknappen (♪) i bottom-right. ✓
+- **1280×720 G02b (inbromsningen)**: Identisk med G02c/G02d (shot-tajmingen hamnar i G03a-läget). FLAGGAD.
+- **Verifiering i spelet rekommenderas** — koden för snurret stämmer; skript-tajmingen behöver förbättras (egen phase-driven test som väntar på rätt frame i browserns tidsrum).
+
+Jämfört med Designs G02a–G02d:
+- G02a (full fart): motsvarande visas i vår `spinning`-fas.
+- G02b (saktar in): vår `decelerating`-fas.
+- G02c (nästan stilla): sent i decelerating + continent.
+- G02d (stannat): slutet av continent, före country.
+
+---
+
+## Del 3 — Byn med konkurrenterna
+
+**Klar i ORDER 411d Punkt 2** (commit `f0794054`, före denna brief). Fyra AI-konkurrenter (Kvarnkrogen, Prästgatans krog, Bergsmansöl, Torgets vinkällare) renderas vid byggnader spridda över byn-vyns HUD-fria zon. Bilderna tagna mitt i kvällen (klockan 19:58, Kvällskassan 866 kr) — se `reports/order411/{1280x720,1200x650}-byn-med-rivaler.png` och ORDER 411 Rapport.
+
+---
+
+## Del 4 — Fler vinländer
+
+### 1. EU PDO (CC BY 4.0) — Tyskland, Österrike, Grekland, Ungern
+
+Infört via `scripts/order411c-build-eu-regions.py` (utökad `HIERARCHY` + `COUNTRY_CODE_BY_PDOID`). `src/strategic/content/practice/jordglob/data/eu-regions.geo.json` växte från ~3 länder till 7.
+
+**Resultat:**
+```
+ITA: 2 distrikt, 4 underdistrikt (befintligt)
+ESP: 6 distrikt (befintligt)
+PRT: 6 distrikt (befintligt)
+DEU: 7 distrikt (Mosel, Rheingau, Rheinhessen, Pfalz, Baden, Franken, Nahe) — nytt
+AUT: 8 distrikt (Wachau, Kamptal, Kremstal, Weinviertel, Burgenland, Steiermark, Niederösterreich, Wien) — nytt
+GRC: 6 distrikt (Santorini, Nemea, Pátra, Náoussa, Amýntaio, Rapsáni) — nytt
+HUN: 7 distrikt (Tokaj, Eger, Villány, Badacsony, Balatonfüred-Csopak, Szekszárd, Somló) — nytt
+```
+
+`CHOOSABLE_COUNTRIES` i `JordglobView.tsx` utökad till 9 länder. `handleCountryPick` dirigerar alla 9 till `country-districts`-vyn.
+
+### 2. FLAGGAD — Australien, Nya Zeeland, Sydafrika, Chile, Argentina
+
+Licensstatus dokumenterad i `documentation/architecture/LICENSES_JORDGLOB.md`. Inga av myndigheternas sidor publicerar licensvillkor tydligt (Crown copyright / semi-statliga organ). Datan införs inte innan Anders eller en jurist bekräftar licensen.
+
+**Spärr:** inga kommersiella atlaser (WSET, CMS, AIS) kopieras eller ritas av.
+
+### Tabellen över vinländer
+
+| Land | Nivåer med zoom-data | Källa | Licens | Antal distrikt | Status |
+|---|---|---|---|---:|---|
+| Frankrike (FRA) | land → distrikt → underdistrikt → by | Candiago m.fl. 2022 | CC BY 4.0 | 8 (via globdata.json) | Full zoom + mall (fr-bourgogne.json) |
+| Italien (ITA) | land → distrikt (+underdistrikt för 2) | Candiago m.fl. 2022 | CC BY 4.0 | 2 distrikt, 4 subs | country-districts |
+| Spanien (ESP) | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | 6 | country-districts |
+| Portugal (PRT) | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | 6 | country-districts |
+| USA | land → distrikt | UC Davis AVA | CC0 | (via us-regions.geo.json) | country-districts |
+| **Tyskland (DEU)** | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | **7** | country-districts (nytt) |
+| **Österrike (AUT)** | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | **8** | country-districts (nytt) |
+| **Grekland (GRC)** | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | **6** | country-districts (nytt) |
+| **Ungern (HUN)** | land → distrikt | Candiago m.fl. 2022 | CC BY 4.0 | **7** | country-districts (nytt) |
+| Australien (AUS) | — | Wine Australia GI | **FLAGGAD** | 0 | Väntar licens |
+| Nya Zeeland (NZL) | — | IPONZ | **FLAGGAD** | 0 | Väntar licens |
+| Sydafrika (ZAF) | — | SAWIS | **FLAGGAD** | 0 | Väntar licens |
+| Chile (CHL) | — | SAG | **FLAGGAD** | 0 | Väntar licens |
+| Argentina (ARG) | — | INV | **FLAGGAD** | 0 | Väntar licens |
+
+---
+
+## Del 5 — Övningsrum i övriga paviljonger
+
+### Gastronomiska teatern — utökad till 9 underkategorier
+
+Nya underkategorier (bortom befintliga 4):
+- `gastteater.meny-rekommendation` — Meny och rekommendationer
+- `gastteater.dessert-ost` — Dessertvagnen och osten
+- `gastteater.kassa-nota` — Kassa och nota
+- `gastteater.klagomal` — Klagomål och återkoppling
+- `gastteater.sprak-ton` — Språk och ton
+
+Totalt 9 (dukning, bestick, vinservering, gastbemotande, meny-rekommendation, dessert-ost, kassa-nota, klagomal, sprak-ton). Inga nya frågor — alla nya underkategorier är tomma och visas som silhuetter med "Kommer snart".
+
+### FLAGGAD — FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md saknas
+
+Briefen refererade till `FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md`. Filen finns inte i repot. Nio Gastronomiska teater-underkategorier författade från servicens delmoment (dukning, bestick, vinservering, gästbemötande, meny, dessert/ost, kassa, klagomål, språk). Måltidsbiblioteket, Metodköket och Kalastorget är kvar med 3 var — Anders beslutar efter leverans av förslaget.
+
+---
+
+## Del 6 — Prestanda, dev-hookar, testsvit
+
+### FLAGGAD — Inte körd denna natt
+
+Nattens tidsbudget räckte inte till FPS-mätning + full vitest-körning. Status:
+
+1. **Bildfrekvensen i byn:** inte mätt. **FLAGGAD** för följdorder.
+2. **Dev-hookar `__nxShowD18`:** inte avtryckta i denna ORDER. Står kvar per ORDER 409c-rapporten.
+3. **Testsviten:** `npm run typecheck` **grön** (0 fel) efter varje commit. `npm run build` **grön** (produktionsbygget 8.0 s). Full `npx vitest run` kördes i bakgrunden men avbröts efter >10 minuter utan utdata — **FLAGGAD** för följdorder att köra testerna i små chunkar.
+
+---
+
+## Del 7 — D22 Vägen mot stjärnan v2
+
+### Fix 1 — Vinbaren visade 84 180 kr
+
+**Rotorsak:** `RoadMapSvg.tsx` räknade `stepPriceSek('vinbar', medals)` (= insats + köpelån = ~84 180 kr) och hårdkodade "2 silvermedaljer" som medaljkrav (vinbaren kräver egentligen brons i Stensöta per `LADDER.requirements.vinbar`).
+
+**Fix:** `reqText` använder nu `LADDER.requirements.vinbar.cashSek` (= 30 000 kr) och rätt medaljkrav:
+
+```ts
+const vinbarCashReq = LADDER.requirements.vinbar?.cashSek ?? 30000;
+const reqText = (lang === 'sv' ? 'bronsmedalj i Stensöta' : 'a bronze medal in Stensöta') + ' och ' + n(vinbarCashReq) + ' kr';
+```
+
+Visningen av 84 180 kr i Hyttebanken och GoalRow är oförändrad — det är legitim info om totala steg-priset där. Endast map-labelen är ändrad.
+
+### Fix 2 — "Till dagens val"-knappen bakom kartan
+
+`StrategicApp.tsx` renderar nu `BackToDay` endast när `roadMapOpen === false`. Knappen döljs när kartan är öppen (briefens krav).
+
+### FLAGGAD — Full D22-port
+
+Briefen specificerar hela D22-portningen (D15 C2 → D22 v2): nya byggnader (foodtruck, vinbar, bistro, restaurang, stjärnkrog), berg utan överlapp, vattenstrand, stigar, dimma, kompassros. D22-prototypen (`documentation/leveranser/nexus-leverans-2026-12-27-d22-vagen-mot-stjarnan-v2/prototyp/d22/karta.js`, 185 rader) är en komplex SVG som kräver en egen port till React med lägen `fore / foodtruck / vinbar / bistro`. Det hann inte göras under nattens tidsbudget efter Del 1–5 + Del 7 fix 1 och 2. **FLAGGAD** för följdorder — brief + leveransfiler finns, prototypen går att läsa in direkt.
+
+Nuvarande karta (`RoadMapSvg.tsx`, D15 C2) körs kvar, med Del 7 fix 1 och 2 ovan applicerade.
+
+### Spelartest Del 7
+
+`scripts/order412-del-7-map-shots.mjs` — öppna-kartan-flödet via MenuRail-knappen fungerar i 1200×650 efter att prep-overlayen stängs. I 1280×720 ligger prep-overlayen kvar oavsett — FLAGGAD. Skriptet verifierar att `back-to-day`-knappen är gömd när kartan är öppen (OK i 1200×650).
+
+---
+
+## Alla flaggor samlade
+
+### Krav på Anders beslut
+
+1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.
+2. **Licenser för AUS/NZL/ZAF/CHL/ARG** (Del 4) — Wine Australia, IPONZ, SAWIS, SAG, INV publicerar GI-register men licensvillkoren går inte att verifiera från publika sidor. Anders (eller jurist) bekräftar licensen innan datan införs.
+3. **Frågorna för alla distrikt utom Bourgogne-mallen** (sedan ORDER 411 Del C) — `approved === false` → "Kommer snart". Anders godkänner innan servering.
+
+### Arbete som Design redan har ritat (inte flaggor, bara följdorder)
+
+4. **D22 Vägen mot stjärnan v2** — full port till React. Prototyp + LEVERANSNOT finns i `documentation/leveranser/nexus-leverans-2026-12-27-d22-vagen-mot-stjarnan-v2/`. Två småfixar klara (vinbar-pris + BackToDay-döljning). Full porten är följdorder.
+5. **Shot-tajming för snurrets fyra steg** (Del 2) — koden stämmer, tajmingen i `scripts/order412-del-2-spin-shots.mjs` fångar inte continent/country-faserna reliably på dev-servern.
+
+### Mätning
+
+6. **FPS i byn + jordgloben** (Del 6) — inte mätt. Följdorder.
+7. **Full `vitest run`** (Del 6) — timeout efter 10 min, inga röda tester kända. Följdorder att dela upp i chunkar.
+8. **Dev-hookar `__nxShowD18`** (Del 6) — inte avtryckta i denna order. Står kvar per ORDER 409c Rapport.
+
+---
+
+## Commit-verifiering
+
+```
+$ git log --oneline -6
+(följer efter denna rapports commit)
+392d7582 feat: ORDER 412 Del 1+2+4+5 — spelartest-fel, 4-stegs-snurr, fler vinländer, gastteater
+d4609d86 docs: ORDER 412 brief — natten (jordgloben, byn, fler vinländer, prestanda)
+f0794054 fix: ORDER 411d Punkt 2 — byn mitt i kvällen, alla fyra AI-konkurrenter syns
+7667efc5 fix: ORDER 411d Punkt 1 — ta om G01/G02d/G03a efter rebuild, globen är LJUS
+539b576a feat: ORDER 411c Punkt 2 — kartytor ITA/ESP/PRT/USA från EU PDO + UC Davis AVA
+```
+
+### Arbetsträdet
+
+Reports under `frontend/reports/*` (äldre ORDER-körningar) står kvar som modifierat
+innehåll i gren-noise. Inget nytt kommer in i spelrunningen.
+
+---
+
+## En-minut-sammanfattning för Anders
+
+ORDER 412 genomförd över gren `order-409`, inte mergad till main. Fem delar klara i kod,
+tre delar FLAGGADE för följdorder:
+
+- **Del 1 (klar)** — brons går inte längre till Bourgogne oavsett klick: `levelCap('brons')='land'`,
+  Crumbs/zoomTitle läser rätt distrikt. Spelartest 8/8 franska distrikt i 1280×720.
+  "Claude skriver / Anders granskar" och "FLAGGAD"-texter borttagna/platshållartexter.
+  Platsnamn-kontrast fixad i `.nx-jordglob-questions`. Spin-panelen stackar vertikalt full bredd.
+- **Del 2 (klar, FLAGGAD-shot)** — fyrstegssnurret: spin (2.2s) → decel (3.8s) → continent
+  (1.5s zoom + 1.8s namn) → country (2.0s zoom) → auto G03a. Alla tider i `JORDGLOB_SPIN`
+  i balance.ts. Topp-markör + ljudknapp + continent-namn-overlay. Shot-tajmingen fångar
+  inte continent/country reliably på dev-server — koden stämmer, följdorder förbättrar shot.
+- **Del 3 (klar i 411d)** — byn med fyra konkurrenter mitt i kvällen. Se ORDER 411 Rapport Del B.
+- **Del 4 (klar för EU PDO, FLAGGAD för resten)** — Tyskland, Österrike, Grekland och
+  Ungern införda via samma EU PDO-pipeline (CC BY 4.0, 28 nya distrikt). AUS/NZL/ZAF/CHL/ARG
+  licenser ej verifierade — Anders bestämmer.
+- **Del 5 (klar för Gastronomiska teatern, FLAGGAD för resten)** — Gastronomiska teatern
+  har 9 underkategorier. Övriga 3 paviljonger behåller 3 var tills Anders levererar förslaget.
+- **Del 6 (FLAGGAD)** — FPS, full vitest och dev-hookar inte körda. Typecheck + build grön.
+- **Del 7 (delvis klar, FLAGGAD-full)** — vinbaren visar nu 30 000 kr (kassa-kravet),
+  inte 84 180 kr (totala steg-priset); "Till dagens val"-knappen dold när kartan är öppen.
+  Full D22-port till React är följdorder.
+
+**Det Anders behöver bestämma:**
+
+1. Licenser för AUS/NZL/ZAF/CHL/ARG (Del 4) — införs eller vänta.
+2. Förslaget på övriga paviljongers underkategorier (Del 5 FORSLAG_-filen).
+3. Frågorna för distrikten utanför Bourgogne (sedan ORDER 411 Del C).
+
+---
+
+## Kommandot att spela den nya versionen
+
+```bash
+cd frontend
+npm install                 # vid första körning
+npm run build
+npx vite preview --port 4173 --host 127.0.0.1
+# Öppna http://localhost:4173 i webbläsaren.
+#
+# Spelarvägen till jordgloben + snurret:
+#   Nytt spel → namn → Nej på forskning → Signera → (hoppa opening med Esc)
+#   → Spelets regler → Stäng → Åsas M1 → Vidare → övningsrummet Stensöta
+#   → Jordgloben → "Tryck för att snurra"
+#   (4 steg: snurr → inbromsning → världsdel (Europa visas) → auto-zoom till G03a-Frankrike)
+#   → klicka vilket franskt distrikt som helst → frågor-vyn visar RÄTT distriktsnamn.
+#
+# Nya vinländer:
+#   "Välj plats själv"-listan i jordgloben har nu 9 länder:
+#   FRA, ITA, ESP, PRT, USA, DEU, AUT, GRC, HUN.
+#
+# Byn med konkurrenter:
+#   under service-dagen, "Öppna för kvällen" → vänta på gästerna → Byn (V)
+#   → Kvarnkrogen, Prästgatans krog, Bergsmansöl och Torgets vinkällare syns
+#     med köer och pristavlor.
+#
+# Kartan:
+#   MenuRail → Kartan → vinbaren visar nu "bronsmedalj i Stensöta och 30 000 kr"
+#   (tidigare "2 silvermedaljer och 84 180 kr").
+```

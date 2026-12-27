@@ -170,8 +170,12 @@ export const SUBCATEGORIES: Subcategory[] = [
   },
 
   // ---------- Gastronomiska teatern (service) ----------
-  // Brons-provet enligt PROV_SERVICE_BRONS_UTKAST.md. Underkategorierna
-  // speglar servicens stora kompetenser.
+  // ORDER 412 Del 5 (Anders 2026-12-27) — nio underkategorier per briefen.
+  // Bestick och dukning hör hit. FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md finns
+  // inte i repot — FLAGGAT i rapporten. Utbudet nedan är den naturliga
+  // lista servicens delmoment ger: dukning, bestick, vinservering,
+  // gästbemötande, meny-rekommendationer, dessertvagn/ost, kassa, klagomål,
+  // språk och ton.
   {
     id: 'gastteater.dukning',
     pavilionId: 'gastronomiskateatern',
@@ -199,6 +203,41 @@ export const SUBCATEGORIES: Subcategory[] = [
     nameSv: 'Gästbemötande',
     nameEn: 'Guest handling',
     forms: ['F10', 'F9']
+  },
+  {
+    id: 'gastteater.meny-rekommendation',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Meny och rekommendationer',
+    nameEn: 'Menu and recommendations',
+    forms: ['F1', 'F10']
+  },
+  {
+    id: 'gastteater.dessert-ost',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Dessertvagnen och osten',
+    nameEn: 'Dessert trolley and cheese',
+    forms: ['F1', 'F5']
+  },
+  {
+    id: 'gastteater.kassa-nota',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Kassa och nota',
+    nameEn: 'Checkout and bill',
+    forms: ['F7', 'F8']
+  },
+  {
+    id: 'gastteater.klagomal',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Klagomål och återkoppling',
+    nameEn: 'Complaints and feedback',
+    forms: ['F10']
+  },
+  {
+    id: 'gastteater.sprak-ton',
+    pavilionId: 'gastronomiskateatern',
+    nameSv: 'Språk och ton',
+    nameEn: 'Language and tone',
+    forms: ['F1', 'F10']
   },
 
   // ---------- Metodköket (kock) — silhuetter tills innehåll kommer ----------

@@ -6,8 +6,8 @@
 import { strings } from '../../content/strings';
 import { numberLocale } from '../../content/language';
 import { useSimSelector } from '../simulation/SimulationProvider';
-import { stepPriceSek } from '../../sim/ladder';
 import { mapSvgString } from './mapSvg';
+import { LADDER } from '../../sim/balance';
 
 interface Props {
   open: boolean;
@@ -30,7 +30,6 @@ interface Label {
 
 export function RoadMapSvg({ open, onClose }: Props) {
   const lang = useSimSelector(() => (document.documentElement.lang || 'sv')) as 'sv' | 'en';
-  const medals = useSimSelector((s) => s.medals);
   if (!open) return null;
 
   const m = strings.d14a.map as unknown as { title: string; truck: string; vinbar: string; close: string; nextStep: string; yours: string; };
@@ -38,12 +37,13 @@ export function RoadMapSvg({ open, onClose }: Props) {
   const cardT = strings.d15.card as unknown as { owned: string; next: string; };
   const n = (v: number) => Math.round(v).toLocaleString(numberLocale());
 
-  // ORDER 408 Del 3 (Anders 2026-12-26): vinbarens pris hämtas nu via samma
-  // kanoniska funktion (`stepPriceSek`) som Hyttebanken och Sälja-fliken
-  // läser. Tidigare visade kartan bara `upgradeDepositSek` (insatsen), som
-  // är 0 när silvermedaljerna ännu saknas — därför stod det "0 kr".
-  const vinbarPrice = stepPriceSek('vinbar', medals);
-  const reqText = (lang === 'sv' ? '2 silvermedaljer' : '2 silver medals') + ' och ' + n(vinbarPrice) + ' kr';
+  // ORDER 412 Del 7 (Anders 2026-12-27) — vinbarens pris på kartan ska vara
+  // kassan som krävs för köpet (LADDER.requirements.vinbar.cashSek = 30 000),
+  // inte det totala steg-priset (`stepPriceSek` = insats + köpelån = 84 180 kr).
+  // Medalj-kravet ska vara brons i Stensöta (inte 2 silvermedaljer, som var
+  // en hårdkodad text som inte stämde mot ladder-reglerna i balance.ts).
+  const vinbarCashReq = LADDER.requirements.vinbar?.cashSek ?? 30000;
+  const reqText = (lang === 'sv' ? 'bronsmedalj i Stensöta' : 'a bronze medal in Stensöta') + ' och ' + n(vinbarCashReq) + ' kr';
 
   const labels: Label[] = [
     // Måltidens hus — "Du är här" när spelaren inte har verksamhet

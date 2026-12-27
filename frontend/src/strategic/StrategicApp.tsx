@@ -530,8 +530,10 @@ function StrategicShell() {
         <ModeKeys />
         <LevelBar />
       </div>
-      {/* ORDER 360K §2 — "Till dagens val"-knappen, alltid synlig på morgonen. */}
-      <BackToDay />
+      {/* ORDER 360K §2 — "Till dagens val"-knappen, alltid synlig på morgonen.
+          ORDER 412 Del 7 (Anders 2026-12-27) — DOCK ej när kartan är öppen
+          (D22-briefen: "den extra knappen 'Till dagens val' tas bort"). */}
+      {!roadMapOpen && <BackToDay />}
       <VillageNotice />
       {/* ORDER 290 — Designs serviceläget: panelerna som tre flikar nere till vänster. */}
       <ServiceTabs />

@@ -85,15 +85,83 @@
   overflow-y: auto;
 }
 
-/* ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-knappen. */
+/* ORDER 412 Del 2 (Anders 2026-12-27) — fast topp-markör vid globens översta
+   synliga punkt. Diskret triangel som flimrande vinländer passerar under. */
+.nx-jordglob-stage { position: relative; }
+.nx-jordglob-topmark {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 16px solid #f0cd82;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  opacity: 0.85;
+}
+/* Världsdelens namn under continent-fasen (G02-världsdel). */
+.nx-jordglob-continent {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-family: 'Young Serif', Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  color: #f0cd82;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 24px rgba(240, 205, 130, 0.35);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  animation: nx-jordglob-fadein 0.6s ease-out;
+}
+@keyframes nx-jordglob-fadein {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+/* Tystnads-knappen för ljudet. */
+.nx-jordglob-sound {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 230, 204, 0.3);
+  background: rgba(44, 30, 21, 0.75);
+  color: #f0cd82;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-knappen.
+   ORDER 412 Del 1 Punkt 2 (Anders 2026-12-27) — knappen "Tryck för att snurra"
+   och "Stannade på / Zooma in" ligger under varandra i full bredd (D21 G02d). */
 .nx-jordglob-spin {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 6px;
   padding-top: 8px;
   border-top: 1px solid rgba(244, 230, 204, 0.18);
 }
+.nx-jordglob-landed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.nx-jordglob-landed .nx-jordglob-zoom-btn {
+  width: 100%;
+}
 .nx-jordglob-spin-btn {
   flex: 1 1 auto;
+  width: 100%;
   background: linear-gradient(180deg, #e8b93a, #c9a24a);
   color: #241f1d;
   font-size: 15px;
@@ -186,6 +254,11 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .nx-jordglob-questions header { display: flex; flex-direction: column; gap: 4px; }
+/* ORDER 412 Del 1 Punkt 4 (Anders 2026-12-27) — platsnamnet (t.ex. "Mâconnais")
+   hade #f4e6cc på #fffaf0 bakgrund, nära osynligt. Rubrikfärgen matchar nu
+   kortets korpus (#2a1c13 på fffaf0, samma som .nx-jordglob-options button). */
+.nx-jordglob-questions .nx-practice-exam-title { color: #2a1c13; }
+.nx-jordglob-questions .nx-practice-exam-cap { color: #a66b2a; }
 .nx-jordglob-prompt { font-family: 'Young Serif', Georgia, serif; font-size: 18px; margin: 4px 0; }
 .nx-jordglob-options { display: flex; flex-direction: column; gap: 6px; }
 .nx-jordglob-options button {

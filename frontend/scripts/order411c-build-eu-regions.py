@@ -136,10 +136,178 @@ HIERARCHY = {
                 'subs': {}
             }
         }
+    },
+    # ORDER 412 Del 4 (Anders 2026-12-27) — Tyskland, Österrike, Grekland, Ungern
+    # ur samma EU PDO-datan (CC BY 4.0, Candiago m.fl. 2022). Regionerna är
+    # författade PDO-namn från pdo_info.csv.
+    'DEU': {
+        'nameSv': 'Tyskland', 'nameEn': 'Germany',
+        'districts': {
+            'mosel': {
+                'nameSv': 'Mosel', 'nameEn': 'Mosel',
+                'match': lambda n: n == 'Mosel',
+                'subs': {}
+            },
+            'rheingau': {
+                'nameSv': 'Rheingau', 'nameEn': 'Rheingau',
+                'match': lambda n: n == 'Rheingau',
+                'subs': {}
+            },
+            'rheinhessen': {
+                'nameSv': 'Rheinhessen', 'nameEn': 'Rheinhessen',
+                'match': lambda n: n == 'Rheinhessen',
+                'subs': {}
+            },
+            'pfalz': {
+                'nameSv': 'Pfalz', 'nameEn': 'Pfalz',
+                'match': lambda n: n == 'Pfalz',
+                'subs': {}
+            },
+            'baden': {
+                'nameSv': 'Baden', 'nameEn': 'Baden',
+                'match': lambda n: n == 'Baden',
+                'subs': {}
+            },
+            'franken': {
+                'nameSv': 'Franken', 'nameEn': 'Franken',
+                'match': lambda n: n == 'Franken',
+                'subs': {}
+            },
+            'nahe': {
+                'nameSv': 'Nahe', 'nameEn': 'Nahe',
+                'match': lambda n: n == 'Nahe',
+                'subs': {}
+            }
+        }
+    },
+    'AUT': {
+        'nameSv': 'Österrike', 'nameEn': 'Austria',
+        'districts': {
+            'wachau': {
+                'nameSv': 'Wachau', 'nameEn': 'Wachau',
+                'match': lambda n: n == 'Wachau',
+                'subs': {}
+            },
+            'kamptal': {
+                'nameSv': 'Kamptal', 'nameEn': 'Kamptal',
+                'match': lambda n: n == 'Kamptal',
+                'subs': {}
+            },
+            'kremstal': {
+                'nameSv': 'Kremstal', 'nameEn': 'Kremstal',
+                'match': lambda n: n == 'Kremstal',
+                'subs': {}
+            },
+            'weinviertel': {
+                'nameSv': 'Weinviertel', 'nameEn': 'Weinviertel',
+                'match': lambda n: n == 'Weinviertel',
+                'subs': {}
+            },
+            'burgenland': {
+                'nameSv': 'Burgenland', 'nameEn': 'Burgenland',
+                'match': lambda n: n == 'Burgenland',
+                'subs': {}
+            },
+            'steiermark': {
+                'nameSv': 'Steiermark', 'nameEn': 'Styria',
+                'match': lambda n: n == 'Steiermark',
+                'subs': {}
+            },
+            'niederoesterreich': {
+                'nameSv': 'Niederösterreich', 'nameEn': 'Lower Austria',
+                'match': lambda n: n == 'Niederösterreich',
+                'subs': {}
+            },
+            'wien': {
+                'nameSv': 'Wien', 'nameEn': 'Vienna',
+                'match': lambda n: n == 'Wien',
+                'subs': {}
+            }
+        }
+    },
+    'GRC': {
+        'nameSv': 'Grekland', 'nameEn': 'Greece',
+        'districts': {
+            'santorini': {
+                'nameSv': 'Santorini', 'nameEn': 'Santorini',
+                'match': lambda n: n == 'Σαντορίνη',
+                'subs': {}
+            },
+            'nemea': {
+                'nameSv': 'Nemea', 'nameEn': 'Nemea',
+                'match': lambda n: n == 'Νεμέα',
+                'subs': {}
+            },
+            'patra': {
+                'nameSv': 'Pátra', 'nameEn': 'Pátra',
+                'match': lambda n: n == 'Πάτρα',
+                'subs': {}
+            },
+            'naoussa': {
+                'nameSv': 'Náoussa', 'nameEn': 'Náoussa',
+                'match': lambda n: n == 'Νάουσα',
+                'subs': {}
+            },
+            'amyntaio': {
+                'nameSv': 'Amýntaio', 'nameEn': 'Amýntaio',
+                'match': lambda n: n == 'Αμύνταιο',
+                'subs': {}
+            },
+            'rapsani': {
+                'nameSv': 'Rapsáni', 'nameEn': 'Rapsáni',
+                'match': lambda n: n == 'Ραψάνη',
+                'subs': {}
+            },
+            'mantinia': {
+                'nameSv': 'Mantinía', 'nameEn': 'Mantinía',
+                'match': lambda n: n == 'Μαντίνεια',
+                'subs': {}
+            }
+        }
+    },
+    'HUN': {
+        'nameSv': 'Ungern', 'nameEn': 'Hungary',
+        'districts': {
+            'tokaj': {
+                'nameSv': 'Tokaj', 'nameEn': 'Tokaj',
+                'match': lambda n: 'Tokaj' in n,
+                'subs': {}
+            },
+            'eger': {
+                'nameSv': 'Eger', 'nameEn': 'Eger',
+                'match': lambda n: n.startswith('Eger'),
+                'subs': {}
+            },
+            'villany': {
+                'nameSv': 'Villány', 'nameEn': 'Villány',
+                'match': lambda n: n.startswith('Villány'),
+                'subs': {}
+            },
+            'badacsony': {
+                'nameSv': 'Badacsony', 'nameEn': 'Badacsony',
+                'match': lambda n: n.startswith('Badacsony'),
+                'subs': {}
+            },
+            'balatonfured': {
+                'nameSv': 'Balatonfüred-Csopak', 'nameEn': 'Balatonfüred-Csopak',
+                'match': lambda n: 'Balatonfüred' in n or n.startswith('Csopak'),
+                'subs': {}
+            },
+            'szekszard': {
+                'nameSv': 'Szekszárd', 'nameEn': 'Szekszárd',
+                'match': lambda n: n.startswith('Szekszárd'),
+                'subs': {}
+            },
+            'somlo': {
+                'nameSv': 'Somló', 'nameEn': 'Somló',
+                'match': lambda n: n.startswith('Somló'),
+                'subs': {}
+            }
+        }
     }
 }
 
-COUNTRY_CODE_BY_PDOID = {'IT': 'ITA', 'ES': 'ESP', 'PT': 'PRT'}
+COUNTRY_CODE_BY_PDOID = {'IT': 'ITA', 'ES': 'ESP', 'PT': 'PRT', 'DE': 'DEU', 'AT': 'AUT', 'GR': 'GRC', 'HU': 'HUN'}
 
 def simplify_ring(coords, max_pts=60):
     """Ta med var N:e punkt."""

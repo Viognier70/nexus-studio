@@ -47,8 +47,8 @@ export function JordglobQuestions({ regionId, regionNameSv, regionNameEn, lang, 
         </header>
         <p data-testid="jordglob-questions-empty">
           {lang === 'sv'
-            ? 'Frågor till den här platsen kommer snart. Claude skriver dem och Anders granskar innan de visas här.'
-            : 'Questions for this place are coming soon. Claude writes them and Anders reviews before they appear here.'}
+            ? 'Frågor till den här platsen kommer snart.'
+            : 'Questions for this place are coming soon.'}
         </p>
         <button type="button" className="nx-btn nx-btn-primary" onClick={onClose} data-testid="jordglob-questions-close">
           {lang === 'sv' ? 'Tillbaka till jordgloben' : 'Back to the globe'}

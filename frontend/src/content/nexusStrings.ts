@@ -280,11 +280,12 @@ export const STRINGS = {
     sv: 'Till Måltidens hus',
     en: 'To the House of the Meal'
   },
-  // FLAGGAD (Del A §5): evidenstexten "vad du gjorde annorlunda efteråt" —
-  // Anders eller Claude skriver.
+  // ORDER 412 Del 1 Punkt 3 (Anders 2026-12-27) — ingen intern text för spelaren.
+  // Tidigare stod "bestäms av Anders (FLAGGAD)" i spelartexten. Platshållartext
+  // tills riktig evidenstext kommer.
   'risk.restartLoan.evidenceFlagged': {
-    sv: 'Evidenstexten "vad du gjorde annorlunda efteråt" — bestäms av Anders (FLAGGAD).',
-    en: 'Evidence text "what you did differently afterwards" — TBD by Anders (FLAGGED).'
+    sv: 'Texten kommer snart.',
+    en: 'Text coming soon.'
   },
   // ORDER 411b Punkt 1 (Anders 2026-12-27) — knapp för att ta omstartslånet.
   'risk.restartLoan.takeLoan': {
@@ -1046,16 +1047,17 @@ export const TABLE = {
       heading: { sv: 'Alla som bor här skriver in sig.', en: 'Everyone who lives here signs in.' },
       nameLabel: { sv: 'Ditt namn', en: 'Your name' },
       // ORDER 400 Del 5 (Anders 2026-12-18) — Skriv inga samtyckestexter.
-      // Platshållartexter till Anders. Spelet är spelbart med ett nej, och
-      // ingen data skickas vid vare sig ja eller nej förrän Anders text finns.
+      // ORDER 412 Del 1 Punkt 3 (Anders 2026-12-27) — ingen intern text för spelaren.
+      // Spelet är spelbart med ett nej, och ingen data skickas vid vare sig ja
+      // eller nej förrän den riktiga samtyckestexten finns.
       consentBody: {
-        sv: '[Anders text: samtycke, huvudbrödtext]',
-        en: '[Anders text: consent, main body]'
+        sv: 'Samtyckestexten kommer snart.',
+        en: 'The consent text is coming soon.'
       },
-      draftMarker: { sv: 'UTKAST — Anders text saknas', en: 'DRAFT — Anders text missing' },
+      draftMarker: { sv: 'Utkast', en: 'Draft' },
       researchBody: {
-        sv: '[Anders text: studien, kort förklaring och att det är frivilligt]',
-        en: '[Anders text: the study, brief explanation and that it is voluntary]'
+        sv: 'Texten om studien kommer snart.',
+        en: 'The text about the study is coming soon.'
       },
       researchYes: { sv: 'Ja, jag vill delta i studien', en: 'Yes, I want to take part in the study' },
       researchNo: { sv: 'Nej tack, jag vill bara spela', en: 'No thanks, I just want to play' },

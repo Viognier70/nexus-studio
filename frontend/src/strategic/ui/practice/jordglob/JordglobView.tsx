@@ -30,7 +30,48 @@ import { countryRegions, type District } from '../../../content/practice/jordglo
 // ORDER 411c Punkt 2 (Anders 2026-12-27) — GeoJSON-polygoner för zoom-vyn.
 import { getCountryGeo } from '../../../content/practice/jordglob/wineRegionGeoRegistry';
 import type { Globdata, GeoJsonGeom } from './globdataTypes';
+import { JORDGLOB_SPIN } from '../../../../sim/balance';
 import './jordglob.css';
+
+// ORDER 412 Del 2 (Anders 2026-12-27) — snurrets fyra steg (G02a → G02d):
+//   'idle'         — vilar; "Tryck för att snurra"-knappen är klickbar.
+//   'spinning'     — full fart, land under topp-markören lyser kort.
+//   'decelerating' — gradvis in till stopp (3–4 s).
+//   'continent'   — landet lyser, globen vrids mitt på, kameran zoomar lugnt
+//                    in på världsdelen, kontinentens namn visas en stund.
+//   'country'     — kameran zoomar vidare till landet; övergång till G03a.
+type SpinPhase = 'idle' | 'spinning' | 'decelerating' | 'continent' | 'country';
+
+// Mappning land → världsdel (sv + en). Används för steg 3 ("Världsdelen" visas
+// en stund när globen har stannat).
+const CONTINENT_BY_COUNTRY: Record<string, { sv: string; en: string }> = {
+  FRA: { sv: 'Europa', en: 'Europe' },
+  ITA: { sv: 'Europa', en: 'Europe' },
+  ESP: { sv: 'Europa', en: 'Europe' },
+  PRT: { sv: 'Europa', en: 'Europe' },
+  DEU: { sv: 'Europa', en: 'Europe' },
+  AUT: { sv: 'Europa', en: 'Europe' },
+  GRC: { sv: 'Europa', en: 'Europe' },
+  HUN: { sv: 'Europa', en: 'Europe' },
+  USA: { sv: 'Nordamerika', en: 'North America' },
+  CAN: { sv: 'Nordamerika', en: 'North America' },
+  MEX: { sv: 'Nordamerika', en: 'North America' },
+  ARG: { sv: 'Sydamerika', en: 'South America' },
+  CHL: { sv: 'Sydamerika', en: 'South America' },
+  BRA: { sv: 'Sydamerika', en: 'South America' },
+  URY: { sv: 'Sydamerika', en: 'South America' },
+  ZAF: { sv: 'Afrika', en: 'Africa' },
+  MAR: { sv: 'Afrika', en: 'Africa' },
+  AUS: { sv: 'Oceanien', en: 'Oceania' },
+  NZL: { sv: 'Oceanien', en: 'Oceania' },
+  CHN: { sv: 'Asien', en: 'Asia' },
+  JPN: { sv: 'Asien', en: 'Asia' },
+  GEO: { sv: 'Asien', en: 'Asia' }
+};
+
+function continentFor(countryId: string, lang: 'sv' | 'en'): string {
+  return CONTINENT_BY_COUNTRY[countryId]?.[lang] ?? (lang === 'sv' ? 'Världen' : 'The world');
+}
 
 // ORDER 411 Del C (Anders 2026-12-27) — D21 del 3 v3 färger (LEVERANSNOT.md
 // §Färger). Ocean ljusare än 410:s placeholder, land-utan-vin ljusare så att
@@ -68,14 +109,22 @@ const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
   { id: 'ITA' },
   { id: 'ESP' },
   { id: 'PRT' },
-  { id: 'USA' }
+  { id: 'USA' },
+  // ORDER 412 Del 4 (Anders 2026-12-27) — nya länder ur EU PDO (Candiago m.fl.
+  // 2022, CC BY 4.0): Tyskland, Österrike, Grekland, Ungern. Distrikt-data
+  // införd via scripts/order411c-build-eu-regions.py.
+  { id: 'DEU' },
+  { id: 'AUT' },
+  { id: 'GRC' },
+  { id: 'HUN' }
 ];
 
 /** ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget: spelaren trycker
  * "Tryck för att snurra", globen snurrar, saktar in, landar på ett land och
  * zoomar in. Länderna som kan landas på är de som har distrikt-data; tills
  * fler länder läggs till landar snurret alltid på Frankrike. */
-const SPIN_DURATION_MS = 3200; // snurr + inbromsning (D21 del 3 v3 G02a-d, 3,2 s)
+// ORDER 412 Del 2 (Anders 2026-12-27) — snurr-tiderna står i balance.ts
+// (JORDGLOB_SPIN). SPIN_LANDABLE är vilka vinländer globen kan stanna på.
 const SPIN_LANDABLE: readonly string[] = ['FRA'];
 
 interface ZoomState {
@@ -100,12 +149,24 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
   const [litId, setLitId] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('globe');
   const [zoom, setZoom] = useState<ZoomState | null>(null);
-  // ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget.
-  const [spinning, setSpinning] = useState(false);
-  // ORDER 411b Punkt 2 (Anders 2026-12-27) — snurret stannar här; G02d visar
-  // landet tänt och en "Zooma in"-knapp. OBS: måste stå FÖRE if (!data) för
-  // React rules of hooks (alla hooks anropas i samma ordning varje render).
+  // ORDER 412 Del 2 (Anders 2026-12-27) — fyrstegssnurret. 'idle' tills
+  // spelaren trycker, sedan 'spinning' → 'decelerating' → 'continent' →
+  // 'country' (transition till G03a). Hooks måste stå FÖRE if (!data)-returen.
+  const [spinPhase, setSpinPhase] = useState<SpinPhase>('idle');
   const [landedTarget, setLandedTarget] = useState<string | null>(null);
+  const [flashedCountryId, setFlashedCountryId] = useState<string | null>(null);
+  const [tickingOn, setTickingOn] = useState<boolean>(JORDGLOB_SPIN.tickingEnabled);
+  // Legacy-kompatibilitet: spinning är true under spin + decel; använd till
+  // att stänga av OrbitControls och till bak-knappar.
+  const spinning = spinPhase === 'spinning' || spinPhase === 'decelerating';
+  // DEV-diagnostik för Playwright: spegla state till body.dataset.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.dataset.jgPhase = spinPhase;
+    document.body.dataset.jgMode = mode;
+    document.body.dataset.jgLit = litId ?? '';
+    document.body.dataset.jgLanded = landedTarget ?? '';
+  }, [spinPhase, mode, litId, landedTarget]);
 
   useEffect(() => {
     let cancelled = false;
@@ -147,8 +208,8 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
     if (d && countryId === 'FRA' && d.districts && Object.keys(d.districts).length > 0) {
       setZoom({ country: 'FRA', level: 'land', litKey: null, regionId: 'fr', regionNameSv: 'Frankrike', regionNameEn: 'France' });
       setMode('zoom');
-    } else if (d && ['ITA', 'ESP', 'PRT', 'USA'].includes(countryId)) {
-      const regionIdMap: Record<string, string> = { ITA: 'it', ESP: 'es', PRT: 'pt', USA: 'us' };
+    } else if (d && ['ITA', 'ESP', 'PRT', 'USA', 'DEU', 'AUT', 'GRC', 'HUN'].includes(countryId)) {
+      const regionIdMap: Record<string, string> = { ITA: 'it', ESP: 'es', PRT: 'pt', USA: 'us', DEU: 'de', AUT: 'at', GRC: 'gr', HUN: 'hu' };
       setZoom({
         country: countryId,
         level: 'land',
@@ -164,27 +225,62 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
     }
   }
 
-  // ORDER 411 Del C + ORDER 411b Punkt 2 (Anders 2026-12-27) — snurret
-  // enligt D21 del 3 v3:
-  //   G02a full fart → G02b saktar in → G02c nästan stilla → G02d stannat.
-  // Animationskurvan är easeOutCubic över SPIN_DURATION_MS (3,2 s per
-  // prototypen globen.js spin), två varv + vägen till landet. Efter
-  // snurret är spelaren i G02d — globen står still, landet är tänt men
-  // namnet visas inte. Spelaren klickar "Zooma in" för att gå till G03a.
-  // Det här skiljer G02d tydligt från G03a i skärmbilderna och ger spelaren
-  // en kort stund att se vilket land som landades. (landedTarget-hook är
-  // flyttad upp till före if (!data)-returen.)
+  // ORDER 412 Del 2 (Anders 2026-12-27) — fyrstegssnurret enligt briefen.
+  //   1. Snurret: globen snurrar fort (spinMs), land under topp-markören
+  //      lyser kort (flashMs) — flimmer en i taget, flashedCountryId styr
+  //      vilket land som är "under markören".
+  //   2. Inbromsningen: gradvis in till stopp (decelMs ~3.5 s).
+  //   3. Världsdelen: globen stannar, landet tänds, globen vrids mitt på,
+  //      kameran zoomar lugnt in (continentZoomMs), kontinentens namn syns
+  //      (continentShowMs).
+  //   4. Landet: kameran zoomar vidare (countryZoomMs), mjuk övergång till
+  //      landets karta (G03a). Landets namn visas när zoomen är klar
+  //      (countryNameDelayMs). Här tar handleCountryPick över till zoom-vyn.
+  //
+  // Det land som globen stannar på väljs bland SPIN_LANDABLE (vinländer som
+  // spelaren har tillgång till på sin nivå). Just nu alltid FRA; utökas i
+  // Del 4 (fler vinländer).
   function handleSpin() {
-    if (spinning) return;
-    setSpinning(true);
+    if (spinPhase !== 'idle') return;
     setLandedTarget(null);
+    setFlashedCountryId(null);
+    setLitId(null);
     const target = SPIN_LANDABLE[Math.floor(Math.random() * SPIN_LANDABLE.length)];
+    setSpinPhase('spinning');
+    // Steg 1 → 2 efter spinMs.
     window.setTimeout(() => {
-      // Snurret klart: G02d "stannat" — landet tänds, ingen zoom än.
-      setSpinning(false);
+      setSpinPhase('decelerating');
+    }, JORDGLOB_SPIN.spinMs);
+    // Steg 2 → 3 efter spinMs + decelMs — globen stannar, landet tänds.
+    window.setTimeout(() => {
+      setFlashedCountryId(null);
       setLitId(target);
+      setSpinPhase('continent');
+    }, JORDGLOB_SPIN.spinMs + JORDGLOB_SPIN.decelMs);
+    // Steg 3 → 4 efter continentZoom + continentShow.
+    window.setTimeout(() => {
+      setSpinPhase('country');
+    }, JORDGLOB_SPIN.spinMs + JORDGLOB_SPIN.decelMs + JORDGLOB_SPIN.continentZoomMs + JORDGLOB_SPIN.continentShowMs);
+    // Steg 4: efter countryZoom (kameran zoomar vidare till landet), mjuk
+    // övergång till G03a (landskartan). Landets namn visas först när zoomen
+    // är klar (countryNameDelayMs) — det hanteras av JordglobZoomView via
+    // onZoomSettled. Vi anropar handleCountryPick som sätter mode='zoom'.
+    const dataSnap = data;
+    window.setTimeout(() => {
+      // Sätt landedTarget FÖRST så G02d "Zooma in"-knappen syns, och gå till
+      // idle så useFrame slutar animera.
       setLandedTarget(target);
-    }, SPIN_DURATION_MS);
+      setSpinPhase('idle');
+      // Kort fördröjning (countryNameDelayMs) innan övergången till G03a så
+      // spelaren ser landets namn ("Stannade på … / Zooma in") en stund.
+      window.setTimeout(() => {
+        if (!dataSnap) return;
+        const country = dataSnap.world.find((c) => c.id === target);
+        const countryName = country ? country.n[lang === 'sv' ? 0 : 1] : target;
+        setLandedTarget(null);
+        handleCountryPick(target, countryName);
+      }, JORDGLOB_SPIN.countryNameDelayMs);
+    }, JORDGLOB_SPIN.spinMs + JORDGLOB_SPIN.decelMs + JORDGLOB_SPIN.continentZoomMs + JORDGLOB_SPIN.continentShowMs + JORDGLOB_SPIN.countryZoomMs);
   }
   function handleZoomIntoLanded() {
     if (!landedTarget || !data) return;
@@ -247,7 +343,7 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
       </header>
 
       {mode === 'globe' && (
-        <div className="nx-jordglob-stage">
+        <div className="nx-jordglob-stage" data-spin-phase={spinPhase}>
           <Canvas
             camera={{ position: [0, 0, 3.6], fov: 35 }}
             gl={{ antialias: true, alpha: true }}
@@ -261,10 +357,14 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
                 data={data}
                 statusById={statusById}
                 litId={litId}
+                flashedId={flashedCountryId}
                 onPick={handleCountryPick}
                 lang={lang}
-                spinning={spinning}
+                spinPhase={spinPhase}
+                targetCountryId={landedTarget ?? (spinPhase === 'continent' || spinPhase === 'country' ? litId : null)}
+                onFlashCountry={setFlashedCountryId}
               />
+              <GlobeCameraRig phase={spinPhase} />
             </Suspense>
             <OrbitControls
               enablePan={false}
@@ -274,9 +374,32 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
               maxDistance={6}
               rotateSpeed={0.5}
               autoRotate={false}
-              enabled={!spinning}
+              enabled={spinPhase === 'idle' && !landedTarget}
             />
           </Canvas>
+          {/* ORDER 412 Del 2 (Anders 2026-12-27) — fast topp-markör: diskret
+              triangel vid globens översta synliga punkt. Länder lyser kort
+              när de passerar under markören (G02a-b). Ren DOM, ingen text. */}
+          <div className="nx-jordglob-topmark" aria-hidden="true" data-testid="jordglob-topmark" />
+          {/* Steg 3: världsdelens namn under continent-fasen. Steg 4: landets
+              namn efter countryNameDelay. Inga känsloord, bara namn. */}
+          {spinPhase === 'continent' && litId && (
+            <div className="nx-jordglob-continent" data-testid="jordglob-continent-name">
+              {continentFor(litId, lang)}
+            </div>
+          )}
+          {/* Tystnads-knapp för tickande ljudet (frivilligt). */}
+          <button
+            type="button"
+            className="nx-jordglob-sound"
+            data-testid="jordglob-sound-toggle"
+            aria-label={lang === 'sv' ? (tickingOn ? 'Stäng av ljudet' : 'Slå på ljudet') : (tickingOn ? 'Mute' : 'Unmute')}
+            onClick={() => setTickingOn((v) => !v)}
+          >
+            {tickingOn ? '♪' : '✕'}
+          </button>
+          {/* Ljudspelaren själv (rent beteende, ingen UI). */}
+          <GlobeSpinTicker phase={spinPhase} enabled={tickingOn} />
 
           <aside className="nx-jordglob-panel">
             <Legend lang={lang} />
@@ -441,12 +564,20 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
 }
 
 function Crumbs({ zoom, lang, onGo, playerLevel }: { zoom: ZoomState; lang: 'sv' | 'en'; onGo: (t: 'globe' | ZoomLevel) => void; playerLevel: 'brons' | 'silver' | 'guld' }) {
+  // ORDER 412 Del 1 Punkt 1 (Anders 2026-12-27) — brödsmulorna läser det faktiskt
+  // klickade namnet ur zoom.regionNameSv/En. Tidigare var namnen hårdkodade
+  // till "Bourgogne / Côte de Nuits / Gevrey-Chambertin" oavsett vilket
+  // distrikt spelaren klickade (Alsace öppnade Bourgogne).
+  const countryName = zoom.country === 'FRA'
+    ? (lang === 'sv' ? 'Frankrike' : 'France')
+    : (zoom.regionNameSv ?? zoom.country);
+  const clicked = (lang === 'sv' ? zoom.regionNameSv : zoom.regionNameEn) ?? '';
   const parts: Array<{ target: 'globe' | ZoomLevel; label: string; current: boolean }> = [
     { target: 'globe', label: lang === 'sv' ? 'Jordgloben' : 'Globe', current: false },
-    { target: 'land', label: lang === 'sv' ? 'Frankrike' : 'France', current: zoom.level === 'land' },
-    { target: 'dist', label: lang === 'sv' ? 'Bourgogne' : 'Burgundy', current: zoom.level === 'dist' },
-    { target: 'sub', label: 'Côte de Nuits', current: zoom.level === 'sub' },
-    { target: 'vil', label: 'Gevrey-Chambertin', current: zoom.level === 'vil' }
+    { target: 'land', label: countryName, current: zoom.level === 'land' },
+    { target: 'dist', label: clicked || '—', current: zoom.level === 'dist' },
+    { target: 'sub', label: clicked || '—', current: zoom.level === 'sub' },
+    { target: 'vil', label: clicked || '—', current: zoom.level === 'vil' }
   ];
   const upto = levelRank(zoom.level);
   const cap = levelRank(levelCap(playerLevel));
@@ -473,10 +604,16 @@ function levelRank(level: ZoomLevel): number {
   return { land: 0, dist: 1, sub: 2, vil: 3 }[level];
 }
 
+// ORDER 412 Del 1 Punkt 1 (Anders 2026-12-27) — "Varje distrikt ska öppna sig
+// självt, och på bronsnivå visas distriktet (G03b), inte en plats inuti det."
+// Cap-nivån är djupaste zoom-nivån spelaren får nå. Tidigare gick brons till
+// level='dist' (Bourgognes hårdkodade vy) — nu stannar brons på land, klick
+// på ett distrikt → frågor om distriktet. Silver går till distrikt-vyn, guld
+// till underdistrikt-vyn.
 function levelCap(playerLevel: 'brons' | 'silver' | 'guld'): ZoomLevel {
-  if (playerLevel === 'brons') return 'dist';
-  if (playerLevel === 'silver') return 'sub';
-  return 'vil';
+  if (playerLevel === 'brons') return 'land';
+  if (playerLevel === 'silver') return 'dist';
+  return 'sub';
 }
 
 function nextZoomLevel(level: ZoomLevel): ZoomLevel | null {
@@ -494,10 +631,15 @@ function levelLabel(level: ZoomLevel, lang: 'sv' | 'en'): string {
 }
 
 function zoomTitle(zoom: ZoomState, lang: 'sv' | 'en'): string {
-  if (zoom.level === 'land') return lang === 'sv' ? 'Frankrike' : 'France';
-  if (zoom.level === 'dist') return lang === 'sv' ? 'Frankrike · Bourgogne' : 'France · Burgundy';
-  if (zoom.level === 'sub') return 'Bourgogne · Côte de Nuits';
-  return 'Côte de Nuits · Gevrey-Chambertin';
+  // ORDER 412 Del 1 Punkt 1 (Anders 2026-12-27) — läs titeln från det faktiskt
+  // klickade distriktet; tidigare var allt hårdkodat till Bourgogne/Côte de
+  // Nuits/Gevrey-Chambertin.
+  const countryName = zoom.country === 'FRA'
+    ? (lang === 'sv' ? 'Frankrike' : 'France')
+    : (zoom.regionNameSv ?? zoom.country);
+  const clicked = (lang === 'sv' ? zoom.regionNameSv : zoom.regionNameEn) ?? '';
+  if (zoom.level === 'land') return countryName;
+  return `${countryName} · ${clicked}`;
 }
 
 function zoomHelp(level: ZoomLevel, playerLevel: 'brons' | 'silver' | 'guld', lang: 'sv' | 'en'): string {
@@ -547,39 +689,104 @@ interface GlobeMeshProps {
   data: Globdata;
   statusById: Map<string, string>;
   litId: string | null;
+  flashedId: string | null;
   onPick: (countryId: string, countryName: string) => void;
   lang: 'sv' | 'en';
-  spinning: boolean;
+  spinPhase: SpinPhase;
+  targetCountryId: string | null;
+  onFlashCountry: (id: string | null) => void;
 }
 
-function GlobeMesh({ data, statusById, litId, onPick, lang, spinning }: GlobeMeshProps) {
+function GlobeMesh({ data, statusById, litId, flashedId, onPick, lang, spinPhase, targetCountryId, onFlashCountry }: GlobeMeshProps) {
   const R = 1;
-  const linesGeom = useMemo(() => buildLineSegments(data, statusById, litId, R + 0.002), [data, statusById, litId]);
-  const litLinesGeom = useMemo(() => buildLitLines(data, litId, R + 0.004), [data, litId]);
-  // ORDER 411c Punkt 1 (Anders 2026-12-27) — ljus landyta mot mörkt hav:
-  // equirectangular canvas-texture där hav är mörkt, vinländer är i statusfärg
-  // och icke-vinland är dämpat ljust. Appliceras på sphere som albedo.
-  const landTexture = useMemo(() => buildLandTexture(data, statusById, litId), [data, statusById, litId]);
-  // ORDER 411 Del C — snurr-animationen enligt D21 del 3 v3 (globen.js spin):
-  // easeOutCubic över 3.2 s, två varv runt Y-axeln. Globen roterar; när
-  // spinning blir false av föräldern (JordglobView.handleSpin timer) landar
-  // den. Hela gruppen roteras så att alla länder följer med.
+  // Både tänt land (litId, G02d) och flimrande land under topp-markören
+  // (flashedId, G02a-b) räknas som "lit" för linje-geometrin.
+  const effectiveLitId = litId ?? flashedId;
+  const linesGeom = useMemo(() => buildLineSegments(data, statusById, effectiveLitId, R + 0.002), [data, statusById, effectiveLitId]);
+  const litLinesGeom = useMemo(() => buildLitLines(data, effectiveLitId, R + 0.004), [data, effectiveLitId]);
+  const landTexture = useMemo(() => buildLandTexture(data, statusById, effectiveLitId), [data, statusById, effectiveLitId]);
   const groupRef = useRef<THREE.Group>(null);
-  const startTimeRef = useRef<number | null>(null);
-  const SPIN_DURATION_S = 3.2;
-  const SPIN_TOTAL_RAD = Math.PI * 4; // två fulla varv
-  useFrame((_state, dt) => {
+  const phaseStartRef = useRef<{ phase: SpinPhase; t0: number; rot0: number } | null>(null);
+  const lastFlashedRef = useRef<{ id: string | null; t: number }>({ id: null, t: 0 });
+
+  // Beräkna mål-rotation så att targetCountryId hamnar under topp-markören
+  // (lon=0 på sfären, fram-sidan mot kameran). Rotation.y vänder världen
+  // moturs sett uppifrån; för att placera lon=L i mitten: rotation.y = -L (radianer).
+  const targetLon = useMemo(() => {
+    if (!targetCountryId) return 0;
+    const c = data.world.find((w) => w.id === targetCountryId);
+    if (!c) return 0;
+    const [lon] = geomCentroid(c.g);
+    return (lon * Math.PI) / 180;
+  }, [targetCountryId, data]);
+
+  // Flimmer-logik: vid varje "steg" under snurr/decel, välj nästa vinland i
+  // rotationsordning och sätt flashedCountryId. Använd vinländernas longitud
+  // för att välja det land som ligger närmast topp-markören.
+  const wineCountries = useMemo(() => {
+    return data.world
+      .filter((c) => c.w)
+      .map((c) => ({ id: c.id, name: c.n[0], lon: geomCentroid(c.g)[0] }))
+      .sort((a, b) => a.lon - b.lon);
+  }, [data]);
+
+  useFrame((state) => {
     if (!groupRef.current) return;
-    if (spinning) {
-      if (startTimeRef.current === null) startTimeRef.current = 0;
-      startTimeRef.current = Math.min(SPIN_DURATION_S, startTimeRef.current + dt);
-      const p = startTimeRef.current / SPIN_DURATION_S;
+    const now = state.clock.elapsedTime;
+    // Byt fas → initialisera.
+    if (!phaseStartRef.current || phaseStartRef.current.phase !== spinPhase) {
+      phaseStartRef.current = { phase: spinPhase, t0: now, rot0: groupRef.current.rotation.y };
+    }
+    const elapsed = now - phaseStartRef.current.t0;
+    const rot0 = phaseStartRef.current.rot0;
+
+    if (spinPhase === 'spinning') {
+      // Full fart, linjär rotation: spinFullRotations varv under spinMs.
+      const spinS = JORDGLOB_SPIN.spinMs / 1000;
+      const totalRad = JORDGLOB_SPIN.spinFullRotations * Math.PI * 2;
+      const p = Math.min(1, elapsed / spinS);
+      groupRef.current.rotation.y = rot0 + p * totalRad;
+    } else if (spinPhase === 'decelerating') {
+      // Inbromsning: easeOutCubic över decelMs, decelRotations varv totalt,
+      // landar exakt på targetLon (så landet hamnar under topp-markören).
+      const decelS = JORDGLOB_SPIN.decelMs / 1000;
+      const p = Math.min(1, elapsed / decelS);
       const eased = 1 - Math.pow(1 - p, 3);
-      // Rotation kring Y-axeln: easeOutCubic över totalen.
-      groupRef.current.rotation.y = eased * SPIN_TOTAL_RAD;
-    } else if (startTimeRef.current !== null) {
-      // Snurret klart: nollställ så nästa snurr börjar från samma vilat läge.
-      startTimeRef.current = null;
+      const decelTotal = JORDGLOB_SPIN.decelRotations * Math.PI * 2;
+      // Slutlig rotation = -targetLon (så lon=targetLon hamnar vid lon=0, dvs
+      // mitten av kameravyn). Vi räknar fram till det via rot0 + decelTotal
+      // + justering till närmaste multipel som landar på -targetLon.
+      const targetFinal = alignRotationTo(rot0 + decelTotal, -targetLon);
+      groupRef.current.rotation.y = rot0 + eased * (targetFinal - rot0);
+    } else if (spinPhase === 'continent' || spinPhase === 'country') {
+      // Steg 3 & 4: globen står still, vridd så landet är mitt på.
+      const targetFinal = alignRotationTo(rot0, -targetLon);
+      groupRef.current.rotation.y = targetFinal;
+    }
+    // Flimmer: välj land under topp-markören (effektiv lon = -rotation.y mod 2π).
+    if (spinPhase === 'spinning' || spinPhase === 'decelerating') {
+      const flashSec = JORDGLOB_SPIN.flashMs / 1000;
+      if (now - lastFlashedRef.current.t >= flashSec) {
+        const rotLon = -((groupRef.current.rotation.y * 180) / Math.PI);
+        // Normalisera till [-180, 180]
+        const normLon = ((rotLon + 180) % 360 + 360) % 360 - 180;
+        // Hitta vinland närmast normLon.
+        let best = wineCountries[0];
+        let bestD = 1e9;
+        for (const c of wineCountries) {
+          const dist = Math.abs(shortestAngularDiff(c.lon, normLon));
+          if (dist < bestD) { bestD = dist; best = c; }
+        }
+        if (best && best.id !== lastFlashedRef.current.id) {
+          lastFlashedRef.current = { id: best.id, t: now };
+          onFlashCountry(best.id);
+        }
+      }
+    } else if (spinPhase === 'idle' || spinPhase === 'continent' || spinPhase === 'country') {
+      if (lastFlashedRef.current.id !== null) {
+        lastFlashedRef.current = { id: null, t: now };
+        onFlashCountry(null);
+      }
     }
   });
 
@@ -661,6 +868,104 @@ function PointMarker({ point, radius, onClick, lit }: { point: Globdata['points'
       </mesh>
     </group>
   );
+}
+
+// ORDER 412 Del 2 (Anders 2026-12-27) — kameran zoomar lugnt in på kontinenten
+// och sedan landet. Enkel implementation: animera camera.position.z från 3.6
+// (vila) till 2.4 (kontinenten) till 1.9 (landet). Easing: easeInOutCubic.
+function GlobeCameraRig({ phase }: { phase: SpinPhase }) {
+  const target = phase === 'continent' ? 2.4 : phase === 'country' ? 1.9 : 3.6;
+  const startRef = useRef<{ phase: SpinPhase; t0: number; from: number } | null>(null);
+  useFrame((state) => {
+    const cam = state.camera;
+    const now = state.clock.elapsedTime;
+    if (!startRef.current || startRef.current.phase !== phase) {
+      startRef.current = { phase, t0: now, from: cam.position.z };
+    }
+    const dur = phase === 'continent'
+      ? JORDGLOB_SPIN.continentZoomMs / 1000
+      : phase === 'country'
+        ? JORDGLOB_SPIN.countryZoomMs / 1000
+        : 0.8;
+    const p = Math.min(1, (now - startRef.current.t0) / dur);
+    const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    cam.position.z = startRef.current.from + (target - startRef.current.from) * eased;
+    cam.updateProjectionMatrix();
+  });
+  return null;
+}
+
+// ORDER 412 Del 2 (Anders 2026-12-27) — mjukt tickande ljud under snurret +
+// inbromsningen; glesnar när globen bromsar. Rent Web Audio, ingen fil.
+// Spelaren kan slå av via sound-toggle-knappen.
+function GlobeSpinTicker({ phase, enabled }: { phase: SpinPhase; enabled: boolean }) {
+  const ctxRef = useRef<AudioContext | null>(null);
+  const timeoutRef = useRef<number | null>(null);
+  useEffect(() => {
+    const active = enabled && (phase === 'spinning' || phase === 'decelerating');
+    if (!active) {
+      if (timeoutRef.current != null) { window.clearTimeout(timeoutRef.current); timeoutRef.current = null; }
+      return;
+    }
+    if (!ctxRef.current) {
+      try {
+        const AC = (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+        if (AC) ctxRef.current = new AC();
+      } catch {}
+    }
+    const ctx = ctxRef.current;
+    if (!ctx) return;
+    const t0 = performance.now();
+    // Hz interpolerar linjärt från start till end över spin+decel-perioden.
+    const totalMs = JORDGLOB_SPIN.spinMs + JORDGLOB_SPIN.decelMs;
+    const schedule = () => {
+      const elapsed = performance.now() - t0;
+      const p = Math.min(1, elapsed / totalMs);
+      const hz = JORDGLOB_SPIN.tickingStartHz + p * (JORDGLOB_SPIN.tickingEndHz - JORDGLOB_SPIN.tickingStartHz);
+      const intervalMs = 1000 / Math.max(0.3, hz);
+      // Klick: en kort gain-envelope på en square-osc.
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = 900;
+        gain.gain.value = 0;
+        osc.connect(gain); gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.03, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } catch {}
+      if (phase === 'spinning' || phase === 'decelerating') {
+        timeoutRef.current = window.setTimeout(schedule, intervalMs);
+      }
+    };
+    schedule();
+    return () => {
+      if (timeoutRef.current != null) window.clearTimeout(timeoutRef.current);
+    };
+  }, [phase, enabled]);
+  return null;
+}
+
+// ORDER 412 Del 2 (Anders 2026-12-27) — hjälpfunktioner för fyrstegssnurret.
+// alignRotationTo(from, target): hitta det värde närmast "from" som är
+// kongruent med "target" modulo 2π. Används så inbromsningen landar rakt på
+// targetLon oavsett hur många varv som gick innan.
+function alignRotationTo(from: number, target: number): number {
+  const TAU = Math.PI * 2;
+  const diff = ((target - from) % TAU + TAU) % TAU;
+  return diff <= Math.PI ? from + diff : from + diff - TAU;
+}
+
+// shortestAngularDiff(a, b) för longituder i grader; returnerar [-180, 180].
+function shortestAngularDiff(a: number, b: number): number {
+  let d = (a - b) % 360;
+  if (d > 180) d -= 360;
+  if (d < -180) d += 360;
+  return d;
 }
 
 function lonLatToVec3(lon: number, lat: number, r: number): THREE.Vector3 {
