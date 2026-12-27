@@ -130,6 +130,13 @@ function RestartLoanCard({ onOpenHouse, onClose }: { onOpenHouse?: () => void; o
   const last = events[events.length - 1];
   const offer = restartLoanOffer(sim, last);
   const krs = (n: number) => n.toLocaleString(numberLocale());
+  // ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — "Kvar på det gamla lånet: X kr".
+  const carriedDebt = sim.economy.carriedDebt;
+  const carriedDebtRow = carriedDebt && carriedDebt.principalSek > 0 ? (
+    <p className="nx-small nx-muted" data-testid="bank-revansch-carried-debt">
+      {tt(lang, 'risk.restartLoan.carriedDebt', { amount: krs(carriedDebt.principalSek) })}
+    </p>
+  ) : null;
   // ORDER 411b Punkt 1 (Anders 2026-12-27) — spelaren tog redan omstartslånet
   // efter senaste konkursen: visa det som bevisrad, ingen knapp.
   const alreadyTaken = sim.restartLoanTaken && sim.restartLoanTaken.atBankruptcyAt === last.at;
@@ -138,6 +145,7 @@ function RestartLoanCard({ onOpenHouse, onClose }: { onOpenHouse?: () => void; o
       <div className="nxs-card" data-testid="bank-revansch-waiting">
         <div className="nx-label nx-accent-text">{tt(lang, 'risk.closed.bankSender')}</div>
         <p className="nx-body">{tt(lang, 'risk.restartLoan.waitingLine')}</p>
+        {carriedDebtRow}
         {onOpenHouse && (
           <div className="nxs-mt-16 nxs-btn-secondary-w">
             <NxButton kind="secondary" testId="bank-revansch-open-house" onClick={onOpenHouse} arrow={false}>
@@ -165,6 +173,7 @@ function RestartLoanCard({ onOpenHouse, onClose }: { onOpenHouse?: () => void; o
           {tt(lang, 'risk.restartLoan.cappedNote', { max: krs(offer.breakdown.cappedAt) })}
         </p>
       )}
+      {carriedDebtRow}
       {!alreadyTaken ? (
         <div className="nxs-mt-16 nxs-btn-primary-w">
           <NxButton testId="bank-revansch-take" onClick={() => { dispatch({ type: 'TAKE_RESTART_LOAN' }); onClose(); }}>

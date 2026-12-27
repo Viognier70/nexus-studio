@@ -234,6 +234,16 @@ export interface SettlementRecord {
 export interface EconomyState {
   businessClass: BusinessClassId | null;
   loan: LoanState | null;
+  // ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — gamla skulden följer med
+  // vid konkurs (RESTART_SEASON). Betalas av som förut, omstartslånet läggs
+  // ovanpå. Hyttebanken visar "Kvar på det gamla lånet: X kr" ur det här
+  // fältet. Dagliga räntan på carriedDebt adderas till dailyInterestSek.
+  carriedDebt?: {
+    originalSek: number;
+    principalSek: number;
+    weeksLeft: number;
+    atBankruptcyAt: string;
+  };
   // state.revenue när veckan började (efter förra avräkningen).
   weekRevenueStartSek: number;
   // ORDER 350I — kassan vid veckans start, för söndagstidningens portföljvärdering (förändring sedan i måndags).
@@ -668,6 +678,14 @@ export function dailyInterestSek(loan: LoanState | null): number {
   return ((loan.rateFactor ?? 1) * LOAN.interestRate * ((loan.originalSek - long) / LOAN.amortisationWeeks + long / LADDER.refitPaybackWeeks)) / WEEK.daysPerWeek;
 }
 
+// ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — ränta på gamla skulden som
+// följde med vid konkurs. Samma formel som dailyInterestSek men för
+// carriedDebt (ingen longOriginalSek, ingen rateFactor).
+export function dailyCarriedDebtInterestSek(carriedDebt: EconomyState['carriedDebt']): number {
+  if (!carriedDebt || carriedDebt.principalSek <= 0) return 0;
+  return (LOAN.interestRate * (carriedDebt.originalSek / LOAN.amortisationWeeks)) / WEEK.daysPerWeek;
+}
+
 // ORDER 296 — bankens veckomål: veckans intäkt, som andel av klassens
 // normala veckointäkt (balance.ts RISK).
 export function weeklyTargetSek(id: BusinessClassId | null): number {
@@ -684,8 +702,9 @@ export function isClosed(state: Pick<SimulationState, 'economy'>): boolean {
 // Räknas när kvällen börjar, så att kvällsberättelsen kan bära varningen.
 export function dayEndCash(state: SimulationState): number {
   // ORDER 292 — lönerna och räntan är dragna vid stängningen (dayEnd.ts).
+  // ORDER 411c Punkt 4 — carriedDebt-räntan läggs till.
   if (state.day.dayEndCharged) return state.cash;
-  return state.cash - dailyWagesSek(state) - dailyInterestSek(state.economy.loan);
+  return state.cash - dailyWagesSek(state) - dailyInterestSek(state.economy.loan) - dailyCarriedDebtInterestSek(state.economy.carriedDebt);
 }
 
 // ORDER 268 — lönerna för dagen: bara på servicedagar ("Söndag ingen lön").
@@ -957,8 +976,9 @@ export function creditLineSek(state: SimulationState): number {
 }
 
 // Räntan bokförs vid varje dygnsskifte (samma rytm som lönerna).
+// ORDER 411c Punkt 4 — carriedDebt-räntan bokförs i samma post som vanlig ränta.
 export function postDailyInterest(draft: SimulationState): void {
-  const sek = dailyInterestSek(draft.economy.loan);
+  const sek = dailyInterestSek(draft.economy.loan) + dailyCarriedDebtInterestSek(draft.economy.carriedDebt);
   if (sek <= 0) return;
   applyCashCost(draft, sek);
   postLedger(draft, { category: 'interest', amount: -sek, cause: strings.economy.ledger.interest });

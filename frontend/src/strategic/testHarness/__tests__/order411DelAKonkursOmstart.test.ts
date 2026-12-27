@@ -1,23 +1,24 @@
-// ORDER 411b Punkt 1 (Anders 2026-12-27) — harness: spelartypen "konkurs
-// och omstart" mot "kunnig" i vinbaren, 20 frön × 6 veckor.
+// ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — harness: gamla skulden
+// följer nu med vid RESTART_SEASON (state.economy.carriedDebt). Total v6
+// är nu cash + value − carriedDebt.principalSek. Konkurs-och-omstart ska
+// fortsatt sluta UNDER kunnig i alla 20 frön.
 //
-// RÄTTELSE från ORDER 411 Del A: målet är att konkurs-och-omstart ska
-// sluta UNDER kunnig i kassa plus värde vecka 6, i ALLA 20 frön. Det får
-// aldrig löna sig att gå i konkurs. Spelartypen spelar som alltid max
-// tills den går i konkurs av sig själv (ingen framtvingad konkurs), och
-// lånet går via bankflödet (TAKE_RESTART_LOAN-action), inte direkt i kassan.
+// Historik:
+//   ORDER 411 Del A: patchade RESTART_LOAN direkt i kassan — felet var att
+//     målet lästes fel.
+//   ORDER 411b Punkt 1: omgjort till självförvållad konkurs + bankflöde;
+//     gamla skulden skrevs av implicit (observerat 84 180 kr mean).
+//   ORDER 411c Punkt 4 (NU): väg A — gamla skulden följer med som
+//     economy.carriedDebt; postDailyInterest adderar carriedDebt-räntan;
+//     totalV6 = cash + value − carriedDebt.principalSek.
 //
 // Spelartyper:
 //   kunnig              — baseline medaljer, 'best' svar, baspaket varje morgon.
-//   konkurs-och-omstart — alltid max: stock 'booking' + 'best' svar. När
+//   konkurs-och-omstart — alltid max: stock 'booking' + 'worst' svar. När
 //                         self-induced konkurs sker (closedWeek satt): dispatcha
 //                         RESTART_SEASON, gör ett nytt prov (reducer VISIT_PAVILION
 //                         + answerCurrentVisit × N + CLOSE_VISIT), dispatcha
 //                         TAKE_RESTART_LOAN. Fortsätt spela.
-//
-// Vi redovisar också vad som händer med den gamla skulden vid konkurs
-// (RESTART_SEASON tar inte med state.economy.loan → gamla skulden skrivs av).
-// Om målet missas: skriv högst tre kalibreringsvägar och STANNA för Anders.
 
 import { describe, it, expect } from 'vitest';
 import { playDay, type ScenarioAnswer } from '../weekHarness';
@@ -36,10 +37,11 @@ type Strategy = 'kunnig' | 'konkurs-och-omstart';
 interface SeedResult {
   cashV6: number;
   valueV6: number;
-  totalV6: number;
+  totalV6: number;                  // cash + value − carriedDebtAtEnd
   bankruptcyWeek: number | null;
   restartLoanSek: number | null;
-  oldDebtCarried: number;           // 0 = skulden skrevs av (nu); >0 = följer med
+  oldDebtCarried: number;           // principal vid konkurs (följer nu med, väg A)
+  carriedDebtAtEnd: number;         // vad som är kvar på gamla lånet v6
 }
 
 /** Simulera ett nytt prov efter RESTART_SEASON — höjer metodkoket brons→silver. */
@@ -98,17 +100,20 @@ function runSeed(seed: number, strategy: Strategy, weeks: number): SeedResult {
   }
   const value = businessValue(s).totalSek;
   const cash = Math.round(s.cash);
+  // ORDER 411c Punkt 4 — carriedDebt följer med vid konkurs och dras från totalV6.
+  const carriedDebtAtEnd = Math.round(s.economy.carriedDebt?.principalSek ?? 0);
   return {
     cashV6: cash,
     valueV6: Math.round(value),
-    totalV6: cash + Math.round(value),
+    totalV6: cash + Math.round(value) - carriedDebtAtEnd,
     bankruptcyWeek,
     restartLoanSek,
-    oldDebtCarried
+    oldDebtCarried,
+    carriedDebtAtEnd
   };
 }
 
-describe('ORDER 411b Punkt 1 — konkurs-och-omstart vs kunnig (SKA sluta UNDER kunnig)', () => {
+describe('ORDER 411c Punkt 4 — konkurs-och-omstart vs kunnig, väg A (SKA sluta UNDER kunnig i alla 20)', () => {
   it('RESTART_LOAN-formeln passar brief: 5000 + newMedals × 5000, cap 15000', () => {
     expect(RESTART_LOAN.baseSek).toBe(5000);
     expect(RESTART_LOAN.perExtraMedalSek).toBe(5000);
@@ -173,14 +178,12 @@ describe('ORDER 411b Punkt 1 — konkurs-och-omstart vs kunnig (SKA sluta UNDER 
           totalCount: seedCount
         },
         oldDebtHandling: {
-          description: 'Vad händer med den gamla skulden vid konkurs. Observed: RESTART_SEASON tar inte med state.economy.loan — ny säsong har null loan tills nytt lån tas via Åsas erbjudande/upgradering. Gamla skulden SKRIVS AV implicit. Enligt briefen är det felet. Högst tre kalibreringsvägar (för Anders beslut):',
-          alternatives: [
-            'A: Gamla skulden följer med — RESTART_SEASON tar med state.economy.loan oförändrad (principal + weeksLeft). Ränta fortsätter på nya säsongen. Enklast att implementera.',
-            'B: Omstarten börjar på en sämre plats — RESTART_SEASON lämnar businessClass=null + startar ingen krog; spelaren måste återta från Åsa via foodtruck-genvägen (shortcut). Omstartslånet (max 15 000 kr) blir första kapitalet. Hårdare för spelaren men bevarar nya spelarens ekonomimodell.',
-            'C: Omstarten ärver en negativ startkassa — RESTART_SEASON sätter cash = RISK.startCashSek − (gamla skuldens principal × andel, t.ex. 0.5). Omstartslånet går mot den skulden. Mjukare än A, tydligare än B.'
-          ],
-          observedOldDebtsCarried: omstart.map((r) => r.oldDebtCarried),
-          observedOldDebtMean: mean(omstart.map((r) => r.oldDebtCarried))
+          description: 'ORDER 411c Punkt 4 (Anders 2026-12-27) — väg A beslutad: gamla skulden följer med vid konkurs (state.economy.carriedDebt) och betalas av med ränta som förut (postDailyInterest adderar dailyCarriedDebtInterestSek). Omstartslånet (TAKE_RESTART_LOAN) läggs ovanpå. Hyttebanken visar "Kvar på det gamla lånet: X kr". totalV6 = cash + value − carriedDebt.principalSek.',
+          chosenPath: 'A: Gamla skulden följer med (Anders beslut 2026-12-27, ORDER 411c Punkt 4).',
+          observedOldDebtsCarriedAtBankruptcy: omstart.map((r) => r.oldDebtCarried),
+          observedOldDebtMeanAtBankruptcy: mean(omstart.map((r) => r.oldDebtCarried)),
+          observedCarriedDebtAtEndV6: omstart.map((r) => r.carriedDebtAtEnd),
+          observedCarriedDebtMeanAtEndV6: mean(omstart.map((r) => r.carriedDebtAtEnd))
         },
         kunnig: {
           mean: { cashV6: mean(kunnig.map((r) => r.cashV6)), valueV6: mean(kunnig.map((r) => r.valueV6)), totalV6: kunnigMean },

@@ -295,6 +295,12 @@ export const STRINGS = {
     sv: 'Du tog omstartslånet på {amount} kr. Hyttebanken har bokfört det.',
     en: 'You took the restart loan of {amount} kr. Hyttebanken has booked it.'
   },
+  // ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — gamla skulden följer med
+  // vid konkurs och betalas av som förut. Omstartslånet läggs ovanpå.
+  'risk.restartLoan.carriedDebt': {
+    sv: 'Kvar på det gamla lånet: {amount} kr.',
+    en: 'Remaining on the old loan: {amount} kr.'
+  },
   // ORDER 296 (punkt 3) — recensionen i morgonens tidning, förvarningen och
   // gästen med socialt kapital som går till en rival.
   'review.paper.good': { sv: 'I dagens tidning: recensenten skriver gott om kvällen hos er. Ryktet stiger.', en: 'In today’s paper: the reviewer writes warmly about the evening at your place. Your reputation rises.' },

@@ -897,8 +897,10 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
       // ORDER 296 — efter stängningen: en ny säsong. Det spelaren lärt sig
       // (medaljerna och proven) följer med; kassan, lånet och krogen börjar om.
       // ORDER 410 Del 4.5 (Anders 2026-12-26) — portfolion behåller allt.
-      // Konkursen sparas som händelse i state.bankruptcyEvents så att
-      // evidensen "vad du gjorde annorlunda efteråt" kan räknas senare.
+      // Konkursen sparas som händelse i state.bankruptcyEvents.
+      // ORDER 411c Punkt 4 (Anders 2026-12-27, väg A) — gamla skulden följer
+      // med som state.economy.carriedDebt och betalas av med ränta som förut
+      // (postDailyInterest + senare avbetalning). Omstartslånet läggs ovanpå.
       const fresh = makeNewGameState(state.seed, state.policies);
       const bk: import('./restartLoan').BankruptcyEvent = {
         at: new Date().toISOString(),
@@ -907,17 +909,25 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         medalsAt: { ...state.medals }
       };
       const bankruptcyEvents = [...(state.bankruptcyEvents ?? []), bk];
+      const oldLoan = state.economy.loan;
+      const carriedDebt = oldLoan && oldLoan.principalSek > 0
+        ? {
+            originalSek: Math.round(oldLoan.originalSek),
+            principalSek: Math.round(oldLoan.principalSek),
+            weeksLeft: Math.max(0, Math.round(oldLoan.weeksLeft)),
+            atBankruptcyAt: bk.at
+          }
+        : (state.economy.carriedDebt ?? undefined);
       return {
         ...fresh,
         medals: state.medals,
         examsTaken: state.examsTaken,
         shop: state.shop,
-        // ORDER 410 Del 4.5 — portfolion behåller allt (kvittLog, practice-resultaten,
-        // foodtruckAnswers, portfolioSeenEvidenceKeys), så evidensen finns kvar.
         kvittLog: state.kvittLog,
         practice: state.practice,
         portfolioSeenEvidenceKeys: state.portfolioSeenEvidenceKeys,
-        bankruptcyEvents
+        bankruptcyEvents,
+        economy: { ...fresh.economy, carriedDebt }
       };
     }
     case 'TAKE_RESTART_LOAN': {
