@@ -1,6 +1,21 @@
-# Licenser och källor för jordgloben (ORDER 409 Del 5)
+# Licenser och källor för jordgloben (ORDER 409 Del 5, ORDER 411 Del D)
 
-**Datum:** 2026-12-26. Ägare: Claude. Granskas av Anders innan dataset införs i spelet.
+**Datum:** 2026-12-27 (uppdaterad för ORDER 411 Del D). Ägare: Claude.
+Granskas av Anders innan dataset införs i spelet.
+
+## ORDER 411 Del D (Anders 2026-12-27) — verifierade licenser
+
+**Candiago m.fl. 2022** (EU PDO-geodatabasen) är **CC BY 4.0**, verifierat
+2026-12-27 på Figshare-kollektionen https://doi.org/10.6084/m9.figshare.c.5877659.v1
+(resultat från websökning "figshare.c.5877659 license CC BY wine PDO"). Datan
+tillåter alltså användning med källhänvisning. Vi använder PDO-regionerna från
+Candiago och landsgränserna från **Natural Earth** (CC0) — eftersom
+gränserna mellan länderna i Candiago-data är märkta © EuroGeographics.
+
+Attribution i spelet: "Wine PDO-regioner från Candiago m.fl. (2022),
+*Scientific Data* 9:394, doi:10.1038/s41597-022-01513-0, licens CC BY 4.0.
+Landsgränser: Natural Earth (public domain)."
+
 
 Anders beslut i ORDER 409 Del 5:
 > "Kartdata: Landsgränser från Natural Earth. EU:s ursprungsbeteckningar
@@ -27,7 +42,7 @@ ISC-licensen återges i `node_modules/d3-geo/LICENSE` + `node_modules/d3-array/L
 | Källa | Täcker | Licens | Hämtat? | Noteringar |
 |---|---|---|---|---|
 | Natural Earth `admin_0_countries` | Alla länder (landsgränser) | Public domain (CC0) | **Ej hämtat än** | https://www.naturalearthdata.com/ — 1:10m, 1:50m, 1:110m. Vi använder 1:50m för jordgloben; 1:110m för zoomad-ut-vy. |
-| Candiago m.fl. 2022 EU ursprungsbeteckningar | EU-länder (DOP + IGP) | **FLAGGAD: licens behöver verifieras** | **Ej hämtat än** | DOI: 10.1038/s41597-022-01513-0. Scientific Data brukar vara CC-BY 4.0 men dataset-licensen anges per artikel. Kolla *Code availability* + *Data availability*-sektionen. |
+| Candiago m.fl. 2022 EU ursprungsbeteckningar | EU-länder (DOP + IGP) | **CC BY 4.0** (verifierad 2026-12-27) | **Kan användas med källhänvisning** | DOI (artikel): 10.1038/s41597-022-01513-0. DOI (data, Figshare-kollektion): 10.6084/m9.figshare.c.5877659.v1. Licensen är CC BY 4.0 — tillåter användning med attribution. Gränserna mellan länderna i artikeldatan är märkta © EuroGeographics — vi använder i stället Natural Earth för landsgränser (CC0) och Candiago-data bara för PDO-regionerna. |
 | UC Davis AVA-projektet | USA (AVA-gränser) | CC0 | **Ej hämtat än** | https://avaproject.ucdavis.edu/ — officiellt CC0 enligt projektets README. |
 | Wine Australia GI-kartor | Australien | **FLAGGAD: licens behöver verifieras** | **Ej hämtat än** | https://www.wineaustralia.com/labelling/register-of-protected-gis-and-other-terms — regeringsdata; ofta tillåtet med attribution men villkoren varierar. |
 | New Zealand GIs Register | Nya Zeeland | **FLAGGAD: licens behöver verifieras** | **Ej hämtat än** | IPONZ register; kolla terms of use. |

@@ -1,0 +1,122 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startskärmen laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register",
+        "label": "Registrering klar",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "Öppningen hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice",
+        "label": "Övningsrummet öppnat",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "jordglob-mounted",
+        "label": "Jordgloben är monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G01",
+        "label": "G01-vila sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G02d",
+        "label": "G02d-stannat sparad (efter snurr)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G03a",
+        "label": "G03a-zoom-landet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "bourgogne-click",
+        "label": "Bourgogne-knappen inte hittad (skippar G03b/G04a)",
+        "ok": false,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startskärmen laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register",
+        "label": "Registrering klar",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "Öppningen hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice",
+        "label": "Övningsrummet öppnat",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "jordglob-mounted",
+        "label": "Jordgloben är monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G01",
+        "label": "G01-vila sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G02d",
+        "label": "G02d-stannat sparad (efter snurr)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G03a",
+        "label": "G03a-zoom-landet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "bourgogne-click",
+        "label": "Bourgogne-knappen inte hittad (skippar G03b/G04a)",
+        "ok": false,
+        "detail": null
+      }
+    ]
+  }
+]

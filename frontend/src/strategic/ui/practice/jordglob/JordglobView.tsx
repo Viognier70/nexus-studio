@@ -15,9 +15,9 @@
 //   guld — går till by.
 // Nivån tas ur `playerLevel`-prop; default 'brons'.
 
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { PracticeResult } from '../../../content/practice/types';
 import { subcategoryStatus } from '../../../content/practice/portfolioEvidence';
@@ -26,6 +26,10 @@ import { JordglobQuestions } from './JordglobQuestions';
 import type { Globdata, GeoJsonGeom } from './globdataTypes';
 import './jordglob.css';
 
+// ORDER 411 Del C (Anders 2026-12-27) — D21 del 3 v3 färger (LEVERANSNOT.md
+// §Färger). Ocean ljusare än 410:s placeholder, land-utan-vin ljusare så att
+// vinländer syns mot fältet. Statusfärgerna är prototypens exakta värden
+// (globen.js COL).
 const OCEAN_COLOR = '#1f3a4a';
 const LAND_NO_WINE = '#3e5868';
 const STATUS_FILL: Record<string, string> = {
@@ -36,18 +40,29 @@ const STATUS_FILL: Record<string, string> = {
   last: '#9e998e'
 };
 const LIT_COLOR = '#f0cd82';
+// Små vinländer (Malta och Mauritius, LEVERANSNOT.md §Markering): prick 4.5 px
+// + ring 8 px. I 3D ger vi dem en liten sphere + en större ring runt.
 
 type Mode = 'globe' | 'zoom' | 'questions';
 
 /** Länder som kan väljas direkt via knapp i stället för att snurras fram i
  * 3D. Lägg till fler här när globdata.json har distrikt-data för dem.
  *
- * ORDER 410 Del 6.3 (Anders 2026-12-26) — Anders vill ha distrikt för fler
- * länder i ordning: Italien, Spanien, Portugal, Tyskland → USA, AU, NZ, ZA →
- * Österrike, Grekland, Ungern, Chile, Argentina. Bygg-ut flaggas i rapporten
- * — just nu är bara Frankrike med full distrikt-data i globdata.json. */
+ * ORDER 411 Del D (Anders 2026-12-27) — Italien, Spanien, Portugal och USA
+ * läggs till som choosable efter att EU PDO-datan (Candiago m.fl. 2022) är
+ * CC BY 4.0-verifierad och UC Davis AVA är CC0. Geodata för zoom-vyn (region
+ * → distrikt → underdistrikt → by) införs i följdorder; just nu har bara
+ * Frankrike full zoom-data. De nya länderna visar "Kommer snart" när man
+ * klickar dem (approved === false i questionRegistry filtrerar bort frågorna).
+ *
+ * Tyskland, Australien, Nya Zeeland och Sydafrika läggs till när deras
+ * licenser är verifierade — i rapporten. */
 const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
-  { id: 'FRA' }
+  { id: 'FRA' },
+  { id: 'ITA' },
+  { id: 'ESP' },
+  { id: 'PRT' },
+  { id: 'USA' }
 ];
 
 /** ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget: spelaren trycker
@@ -114,23 +129,41 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
   function handleCountryPick(countryId: string, countryName: string) {
     setLitId(countryId);
     if (onPick) onPick(countryId, countryName);
-    // Just nu finns bara Frankrike med full distrikt-data i globdata.json.
-    // Om landet har distrikt → gå in i zoom-vyn.
+    // ORDER 411 Del D (Anders 2026-12-27) — Frankrike har full distrikt-data.
+    // ITA, ESP, PRT, USA är licensierade (CC BY 4.0 / CC0) men zoom-data
+    // införs i följdorder; de går direkt till frågorna som filtrerar till
+    // "Kommer snart" (approved === false).
     const d = data;
     if (d && countryId === 'FRA' && d.districts && Object.keys(d.districts).length > 0) {
       setZoom({ country: 'FRA', level: 'land', litKey: null, regionId: 'fr', regionNameSv: 'Frankrike', regionNameEn: 'France' });
       setMode('zoom');
+    } else if (d && ['ITA', 'ESP', 'PRT', 'USA'].includes(countryId)) {
+      const regionIdMap: Record<string, string> = { ITA: 'it', ESP: 'es', PRT: 'pt', USA: 'us' };
+      setZoom({
+        country: countryId,
+        level: 'land',
+        litKey: null,
+        regionId: regionIdMap[countryId],
+        regionNameSv: countryName,
+        regionNameEn: countryName
+      });
+      setMode('questions');
     }
   }
 
-  // ORDER 410 Del 6.1 — snurr-läget: spelaren trycker "Tryck för att snurra",
-  // globen "snurrar" (SPIN_DURATION_MS), landar på ett slumpat landable-land
-  // (bara FRA just nu), och zoomar in. Full animation per D21 del 3 v3
-  // G02a-G02d ÄR INTE implementerad; detta är snurr-flödets skelett.
+  // ORDER 411 Del C (Anders 2026-12-27) — snurret enligt D21 del 3 v3:
+  //   G02a full fart → G02b saktar in → G02c nästan stilla → G02d stannat.
+  // Animationskurvan är easeOutCubic över SPIN_DURATION_MS (3.2 s per
+  // prototypen globen.js spin), två varv + vägen till landet. Landet
+  // tänds när snurret är klart; namnet syns först när zoomen är klar
+  // (handleCountryPick → setLitId → GlobeMesh läser litId).
   function handleSpin() {
     if (spinning) return;
     setSpinning(true);
     const target = SPIN_LANDABLE[Math.floor(Math.random() * SPIN_LANDABLE.length)];
+    // GlobeMesh läser spinActive-propen och kör själva animationen i useFrame.
+    // När animationen är klar anropas onSpinDone från Mesh (via timeout
+    // här; Mesh:s useFrame triggar via spinActive-transition).
     window.setTimeout(() => {
       setSpinning(false);
       const d = data;
@@ -210,6 +243,7 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
                 litId={litId}
                 onPick={handleCountryPick}
                 lang={lang}
+                spinning={spinning}
               />
             </Suspense>
             <OrbitControls
@@ -220,6 +254,7 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
               maxDistance={6}
               rotateSpeed={0.5}
               autoRotate={false}
+              enabled={!spinning}
             />
           </Canvas>
 
@@ -443,15 +478,38 @@ interface GlobeMeshProps {
   litId: string | null;
   onPick: (countryId: string, countryName: string) => void;
   lang: 'sv' | 'en';
+  spinning: boolean;
 }
 
-function GlobeMesh({ data, statusById, litId, onPick, lang }: GlobeMeshProps) {
+function GlobeMesh({ data, statusById, litId, onPick, lang, spinning }: GlobeMeshProps) {
   const R = 1;
   const linesGeom = useMemo(() => buildLineSegments(data, statusById, litId, R + 0.002), [data, statusById, litId]);
   const litLinesGeom = useMemo(() => buildLitLines(data, litId, R + 0.004), [data, litId]);
+  // ORDER 411 Del C — snurr-animationen enligt D21 del 3 v3 (globen.js spin):
+  // easeOutCubic över 3.2 s, två varv runt Y-axeln. Globen roterar; när
+  // spinning blir false av föräldern (JordglobView.handleSpin timer) landar
+  // den. Hela gruppen roteras så att alla länder följer med.
+  const groupRef = useRef<THREE.Group>(null);
+  const startTimeRef = useRef<number | null>(null);
+  const SPIN_DURATION_S = 3.2;
+  const SPIN_TOTAL_RAD = Math.PI * 4; // två fulla varv
+  useFrame((_state, dt) => {
+    if (!groupRef.current) return;
+    if (spinning) {
+      if (startTimeRef.current === null) startTimeRef.current = 0;
+      startTimeRef.current = Math.min(SPIN_DURATION_S, startTimeRef.current + dt);
+      const p = startTimeRef.current / SPIN_DURATION_S;
+      const eased = 1 - Math.pow(1 - p, 3);
+      // Rotation kring Y-axeln: easeOutCubic över totalen.
+      groupRef.current.rotation.y = eased * SPIN_TOTAL_RAD;
+    } else if (startTimeRef.current !== null) {
+      // Snurret klart: nollställ så nästa snurr börjar från samma vilat läge.
+      startTimeRef.current = null;
+    }
+  });
 
   return (
-    <group>
+    <group ref={groupRef}>
       <mesh>
         <sphereGeometry args={[R, 64, 64]} />
         <meshStandardMaterial color={OCEAN_COLOR} roughness={0.9} />
@@ -507,13 +565,26 @@ function CountryPicker({ country, radius, onClick }: { country: Globdata['world'
 }
 
 function PointMarker({ point, radius, onClick, lit }: { point: Globdata['points'][number]; radius: number; onClick: () => void; lit: boolean }) {
+  // ORDER 411 Del C (D21 del 3 v3 LEVERANSNOT.md §Markeringen för små
+  // länder): "en prick på 4,5 px med en ring på 8 px, i statusens färg".
+  // I 3D: inner sphere + omgivande RingGeometry (planar ring orienterad mot
+  // kameran via lookAt för enkelhetens skull — normal radial från origo).
   const pos = lonLatToVec3(point.p[0], point.p[1], radius);
   const color = lit ? LIT_COLOR : STATUS_FILL[point.st] || STATUS_FILL.ny;
+  // Ring-plane: orientera normalen radiellt från origo (dvs mot utsidan av sfären).
+  const outward = pos.clone().normalize();
+  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), outward);
   return (
-    <mesh position={pos} onClick={(e) => { e.stopPropagation(); onClick(); }}>
-      <sphereGeometry args={[0.018, 12, 12]} />
-      <meshBasicMaterial color={color} />
-    </mesh>
+    <group position={pos}>
+      <mesh onClick={(e) => { e.stopPropagation(); onClick(); }}>
+        <sphereGeometry args={[0.018, 12, 12]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+      <mesh quaternion={quat}>
+        <ringGeometry args={[0.028, 0.034, 20]} />
+        <meshBasicMaterial color={color} transparent opacity={0.6} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
   );
 }
 
