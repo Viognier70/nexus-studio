@@ -570,6 +570,26 @@ export function MaltidensHusDialog({ open, onClose, onOpenPractice }: Props) {
           </div>
         );
       })}
+      {/* ORDER 410 Del 3.2 (Anders 2026-12-26) — krediterna E/T/P i Måltidens hus
+          istället för i topplisten (HUD:en). De spenderas inte (B3). */}
+      <section className="nxs-credits-panel" data-testid="credits-panel-house">
+        <div className="nx-label nx-accent-text">{strings.back.creditsPanelHeading}</div>
+        <div className="nxs-credits-axes" data-testid="credits-axes">
+          <div className="nxs-credits-axis" data-axis="episteme" data-testid="credits-axis-episteme">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisE}</span>
+            <span className="nx-num" data-testid="credits-episteme">{sim.knowledgeCredits.episteme}</span>
+          </div>
+          <div className="nxs-credits-axis" data-axis="techne" data-testid="credits-axis-techne">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisT}</span>
+            <span className="nx-num" data-testid="credits-techne">{sim.knowledgeCredits.techne}</span>
+          </div>
+          <div className="nxs-credits-axis" data-axis="phronesis" data-testid="credits-axis-phronesis">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisP}</span>
+            <span className="nx-num" data-testid="credits-phronesis">{sim.knowledgeCredits.phronesis}</span>
+          </div>
+        </div>
+        <p className="nx-small nx-muted nxs-measure">{strings.back.creditsPanelBody}</p>
+      </section>
       <footer className="nxs-foot">
         <p className="nx-small nx-muted nxs-measure">
           {k.houseBody}

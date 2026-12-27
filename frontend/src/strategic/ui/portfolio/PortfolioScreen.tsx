@@ -80,6 +80,27 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
         <span>{valuation.changeSek >= 0 ? '+' : ''}{fmt(valuation.changeSek)} kr</span>
       </div>
 
+      {/* ORDER 410 Del 3.2 (Anders 2026-12-26) — krediterna E/T/P i portfolion
+          istället för i topplisten. De spenderas inte (B3). */}
+      <section className="nxs-credits-panel" data-testid="credits-panel-portfolio">
+        <div className="nx-label nx-accent-text">{strings.back.creditsPanelHeading}</div>
+        <div className="nxs-credits-axes" data-testid="credits-axes-portfolio">
+          <div className="nxs-credits-axis" data-axis="episteme" data-testid="portfolio-credits-axis-episteme">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisE}</span>
+            <span className="nx-num" data-testid="portfolio-credits-episteme">{sim.knowledgeCredits.episteme}</span>
+          </div>
+          <div className="nxs-credits-axis" data-axis="techne" data-testid="portfolio-credits-axis-techne">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisT}</span>
+            <span className="nx-num" data-testid="portfolio-credits-techne">{sim.knowledgeCredits.techne}</span>
+          </div>
+          <div className="nxs-credits-axis" data-axis="phronesis" data-testid="portfolio-credits-axis-phronesis">
+            <span className="nx-small nx-muted">{strings.back.creditsPanelAxisP}</span>
+            <span className="nx-num" data-testid="portfolio-credits-phronesis">{sim.knowledgeCredits.phronesis}</span>
+          </div>
+        </div>
+        <p className="nx-small nx-muted nxs-measure">{strings.back.creditsPanelBody}</p>
+      </section>
+
       <div className="nx-portfolio-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 20 }}>
         {AXIS_KEYS.map((axis) => (
           <section key={axis} data-testid={`portfolio-col-${axis}`}>

@@ -4360,6 +4360,16 @@ export const TABLE = {
     boxWrong: { sv: (level: string) => `${level} · fel`, en: (level: string) => `${level} · wrong` },
     credits: { sv: 'Krediter', en: 'Credits' },
     creditsAria: { sv: (n: number) => `Krediter: ${n}`, en: (n: number) => `Credits: ${n}` },
+    // ORDER 410 Del 3.2 (Anders 2026-12-26) — krediterna som E, T och P i
+    // Måltidens hus och portfolion, med vad de öppnar. De spenderas inte (B3).
+    creditsPanelHeading: { sv: 'Dina krediter (E · T · P)', en: 'Your credits (E · T · P)' },
+    creditsPanelBody: {
+      sv: 'Krediter spenderas inte. De öppnar satsningar, leverantörer och utrustning i butiken.',
+      en: 'Credits are not spent. They unlock initiatives, suppliers and equipment in the shop.'
+    },
+    creditsPanelAxisE: { sv: 'E (Veta)', en: 'E (Know)' },
+    creditsPanelAxisT: { sv: 'T (Göra)', en: 'T (Do)' },
+    creditsPanelAxisP: { sv: 'P (Bedöma)', en: 'P (Judge)' },
     juice: { sv: 'Animationer', en: 'Animations' },
     juiceBalatro: { sv: 'Balatro', en: 'Balatro' },
     juiceCalm: { sv: 'Lugn', en: 'Calm' }

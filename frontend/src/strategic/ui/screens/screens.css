@@ -31,6 +31,18 @@
 .nxs-row-compact { padding: calc(10 * var(--nx-u)) calc(16 * var(--nx-u)); margin-top: calc(8 * var(--nx-u)); }
 .nxs-row-compact p { margin: 0; }
 
+/* ORDER 410 Del 3.2 (Anders 2026-12-26) — krediterna E/T/P i Måltidens hus
+ * och portfolion, istället för i topplisten. Tre pelare med axelnamnet och
+ * talet, en kort förklaring under. */
+.nxs-credits-panel {
+  margin-top: calc(24 * var(--nx-u)); padding: calc(16 * var(--nx-u)) calc(20 * var(--nx-u));
+  border: 1px solid var(--nx-rule); border-radius: calc(8 * var(--nx-u));
+  background: var(--w-wash-strong, rgba(44, 30, 21, 0.08));
+}
+.nxs-credits-axes { display: flex; gap: calc(28 * var(--nx-u)); margin-top: calc(8 * var(--nx-u)); flex-wrap: wrap; }
+.nxs-credits-axis { display: flex; flex-direction: column; gap: calc(2 * var(--nx-u)); min-width: calc(80 * var(--nx-u)); }
+.nxs-credits-axis .nx-num { font-size: max(20px, calc(32 * var(--nx-u))); color: var(--nx-accent, #e8b93a); }
+
 /* Medaljen */
 .nxs-medal {
   display: inline-flex; align-items: center; justify-content: center; flex: none;

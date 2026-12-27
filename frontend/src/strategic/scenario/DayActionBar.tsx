@@ -35,6 +35,7 @@ import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import { scheduleSlotsUsed } from '../knowledge/pavilionVisit';
 import { MedalShelf } from '../knowledge/ui/MedalShelf';
 import { bankBelowZeroWarning, bankDiagnosisInWords, settlementInWords } from '../economy/BankDialog';
+import { capitalRows } from '../economy/capitalsBokslut';
 import { stockForecast } from '../../sim/stockForecast';
 import { eventsSince } from '../../sim/serviceEvents';
 import { numberWord } from '../simulation/eveningAccount';
@@ -417,6 +418,27 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
               <p className="nx-body">
                 <strong>{strings.economy.settlement.heading}.</strong> {settlement.join(' ')}
               </p>
+              {/* ORDER 410 Del 3.3 (Anders 2026-12-26) — bokslutet får en rad
+                  per kapital: ekonomiskt, socialt, ekologiskt, kulturellt,
+                  vetenskapligt. Där efterfrågan-kopplingen saknas visas
+                  "— flaggad" så det inte ser räknat ut när det inte är. */}
+              <ul className="nxs-capital-rows" data-testid="capital-rows" style={{ marginTop: 'calc(12 * var(--nx-u))', paddingLeft: '1.2em' }}>
+                {capitalRows(sim).map((r) => (
+                  <li key={r.capital} data-testid={`capital-${r.capital}`} data-capital={r.capital} data-flagged={r.flagged ? 'true' : 'false'}>
+                    <strong style={{ textTransform: 'capitalize' }}>{r.capital}:</strong>{' '}
+                    <span>{r.change}</span>
+                    {r.guests !== null && (
+                      <span className="nx-accent-text"> — {r.guests >= 0 ? '+' : ''}{r.guests} gäster/vecka</span>
+                    )}
+                    {r.kr !== null && (
+                      <span className="nx-accent-text"> ≈ {r.kr >= 0 ? '+' : ''}{Math.round(r.kr).toLocaleString('sv-SE')} kr</span>
+                    )}
+                    {r.flagged && (
+                      <span className="nx-small nx-muted" data-testid={`capital-${r.capital}-flag`}> — FLAGGAD: {r.flagged}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>

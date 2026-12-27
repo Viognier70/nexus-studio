@@ -98,12 +98,19 @@ export function CashCounter() {
   const cash = useCountedNumber('cash', mode === 'till' ? till : account, formatSek, CASH_TICKS, heldFee);
   const breakEven = sim.day.stake?.total ?? 0;
   const fill = breakEven > 0 ? Math.max(0, Math.min(1.25, till / breakEven)) : 0;
-  const creditsValue = totalCredits(sim);
-  const credits = useCountedNumber('credits', creditsValue, plain, CREDIT_TICKS);
+  // ORDER 410 Del 3.1 (Anders 2026-12-26) — krediterna tas bort från topplisten
+  // (HUD:en). De visas nu i Måltidens hus och i portfolion som E, T och P var för
+  // sig. Räkneparametrarna står kvar för bakåtkompatibilitet ifall juice-fx:en
+  // refererar till 'credits'-mål, men själva rutan renderas inte.
+  void totalCredits; void CREDIT_TICKS; void plain;
   // ORDER 290 — Designs serviceläget: under servicen syns bara klockan och
   // kvällskassan (TillBar).
   const inService = sim.day.period === 'lunch' || sim.day.period === 'dinner';
-  const hidden = isStrandedWithoutBusiness(sim) || inService;
+  // ORDER 410 Del 3.1 (Anders 2026-12-26) — före första spelade dagen (startrutan
+  // och inskrivningen) ska HUD:en inte visas. `sim.introduction === undefined`
+  // innebär att beginIntroduction inte körts än.
+  const beforeGame = sim.introduction === undefined;
+  const hidden = isStrandedWithoutBusiness(sim) || inService || beforeGame;
   const t = strings.cashCounter;
   return (
     <div className="nx nx-hud-money" data-hidden={hidden} style={{ display: hidden ? 'none' : 'flex', gap: 'calc(12 * var(--nx-u))', alignItems: 'stretch' }}>
@@ -130,22 +137,8 @@ export function CashCounter() {
           </span>
         )}
       </div>
-      <div
-        ref={credits.boxRef}
-        className="nx-panel"
-        role="status"
-        aria-label={strings.back.creditsAria(creditsValue)}
-        data-testid="credits-counter"
-        data-value={creditsValue}
-        style={{ position: 'relative', display: 'flex', alignItems: 'baseline', gap: 'calc(12 * var(--nx-u))', padding: 'calc(14 * var(--nx-u)) calc(18 * var(--nx-u))', whiteSpace: 'nowrap' }}
-      >
-        {/* ORDER 300 §2 — den gula markeringen ligger inom ramen (förut en
-            tjockare övre kant som bågnade över den rundade ramen och gjorde
-            rutan högre än kassans). */}
-        <span className="nx-credits-mark" aria-hidden />
-        <span className="nx-label">{strings.back.credits}</span>
-        <span ref={credits.numRef} className="nx-num" data-testid="credits-counter-num" style={{ fontSize: 'calc(30 * var(--nx-u))' }} />
-      </div>
+      {/* ORDER 410 Del 3.1 (Anders 2026-12-26) — Krediter-rutan borttagen från
+          topplisten. E/T/P visas i Måltidens hus och i portfolion i stället. */}
     </div>
   );
 }
