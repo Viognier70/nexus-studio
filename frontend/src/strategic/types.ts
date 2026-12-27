@@ -1909,6 +1909,11 @@ export interface SimulationState {
   // ORDER 370B.5 — nycklar för evidensrader som spelaren redan har sett i portföljen.
   // Varje nyckel = `${axis}:${text}`. Nya rader (inte i listan) glider in med "Ny"-brickan.
   portfolioSeenEvidenceKeys?: string[];
+  // ORDER 410 Del 4.5 (Anders 2026-12-26) — portfolion behåller allt över en
+  // konkurs. Konkursen sparas som händelse så att evidensen "vad du gjorde
+  // annorlunda efteråt" kan räknas (själva evidenstexten är FLAGGAD, se
+  // documentation/architecture/ORDER_410_RAPPORT.md).
+  bankruptcyEvents?: import('./simulation/restartLoan').BankruptcyEvent[];
   // ORDER 377 §2 — Inspektionen i Metodköket. Finns så länge spelaren är i rutan (pågående eller
   // facit); null innan rundan börjat och efter facit stängts. result null medan rundan pågår,
   // satt till poäng + klarad när tiden gått ut eller spelaren lämnat in.

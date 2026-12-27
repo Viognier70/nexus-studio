@@ -42,6 +42,11 @@ export function ClosedBox() {
         <p className="nx-stranded-body">{tt(lang, 'risk.closed.medals')}</p>
         {/* ORDER 311 — konkurs i säsongens sista bokslut. */}
         <p className="nx-stranded-body" data-reason={sim.economy.risk?.closedReason ?? 'inRow'}>{tt(lang, sim.economy.risk?.closedReason === 'seasonEnd' ? 'risk.closed.bodySeasonEnd' : 'risk.closed.body', { week })}</p>
+        {/* ORDER 410 Del 4.1 (Anders 2026-12-26) — Hyttebankens besked om
+            revansch: "Visa mig något nytt i Måltidens hus, så pratar vi." */}
+        <p className="nx-stranded-body" data-testid="closed-bank-revansch">
+          <strong>{tt(lang, 'risk.closed.bankSender')}:</strong> {tt(lang, 'risk.closed.bankRevansch')}
+        </p>
         <div style={{ marginTop: 'calc(32 * var(--nx-u))' }}>
           <NxButton testId="closed-restart" onClick={() => dispatch({ type: 'RESTART_SEASON' })} autoFocus>{tt(lang, 'risk.closed.again')}</NxButton>
         </div>

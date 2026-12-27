@@ -247,6 +247,22 @@ export const STRINGS = {
   'risk.closed.body': { sv: 'Kassan har stått under noll vid tre veckoavräkningar i rad. Banken säger upp lånet efter vecka {week}, och dörren förblir stängd.', en: 'Your cash has been below zero at three weekly settlements in a row. The bank calls in the loan after week {week}, and the door stays shut.' },
   'risk.closed.bodySeasonEnd': { sv: 'Kassan står under noll i säsongens sista bokslut. Det är konkurs: banken säger upp lånet efter vecka {week}, och dörren förblir stängd.', en: 'Your cash is below zero at the season\'s last settlement. That is bankruptcy: the bank calls in the loan after week {week}, and the door stays closed.' },
   'risk.closed.medals': { sv: 'Dina medaljer och det du lärt dig är kvar. En ny säsong börjar med samma kunskap.', en: 'Your medals and what you have learned remain. A new season starts with the same knowledge.' },
+  // ORDER 410 Del 4.1 (Anders 2026-12-26) — Hyttebankens besked när verksamheten stängt.
+  'risk.closed.bankRevansch': {
+    sv: 'Visa mig något nytt i Måltidens hus, så pratar vi.',
+    en: 'Show me something new in the House of the Meal, and we\'ll talk.'
+  },
+  'risk.closed.bankSender': { sv: 'Hyttebanken', en: 'Hyttebanken' },
+  // Omstartslånet (RESTART_LOAN i balance.ts): texterna står kvar även när
+  // beloppen är null (FLAGGAD) — texten "Belopp bestäms" syns då till spelaren.
+  'risk.restartLoan.offered': {
+    sv: 'Nytt godkänt prov. Hyttebanken erbjuder ett omstartslån.',
+    en: 'New exam passed. Hyttebanken offers a restart loan.'
+  },
+  'risk.restartLoan.flaggedAmount': {
+    sv: 'Belopp bestäms av Anders (FLAGGAD).',
+    en: 'Amount TBD by Anders (FLAGGED).'
+  },
   // ORDER 296 (punkt 3) — recensionen i morgonens tidning, förvarningen och
   // gästen med socialt kapital som går till en rival.
   'review.paper.good': { sv: 'I dagens tidning: recensenten skriver gott om kvällen hos er. Ryktet stiger.', en: 'In today’s paper: the reviewer writes warmly about the evening at your place. Your reputation rises.' },

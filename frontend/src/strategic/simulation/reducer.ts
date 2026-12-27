@@ -895,8 +895,29 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
     case 'RESTART_SEASON': {
       // ORDER 296 — efter stängningen: en ny säsong. Det spelaren lärt sig
       // (medaljerna och proven) följer med; kassan, lånet och krogen börjar om.
+      // ORDER 410 Del 4.5 (Anders 2026-12-26) — portfolion behåller allt.
+      // Konkursen sparas som händelse i state.bankruptcyEvents så att
+      // evidensen "vad du gjorde annorlunda efteråt" kan räknas senare.
       const fresh = makeNewGameState(state.seed, state.policies);
-      return { ...fresh, medals: state.medals, examsTaken: state.examsTaken, shop: state.shop };
+      const bk: import('./restartLoan').BankruptcyEvent = {
+        at: new Date().toISOString(),
+        week: state.economy.risk?.closedWeek ?? 0,
+        reason: state.economy.risk?.closedReason ?? 'inRow',
+        medalsAt: { ...state.medals }
+      };
+      const bankruptcyEvents = [...(state.bankruptcyEvents ?? []), bk];
+      return {
+        ...fresh,
+        medals: state.medals,
+        examsTaken: state.examsTaken,
+        shop: state.shop,
+        // ORDER 410 Del 4.5 — portfolion behåller allt (kvittLog, practice-resultaten,
+        // foodtruckAnswers, portfolioSeenEvidenceKeys), så evidensen finns kvar.
+        kvittLog: state.kvittLog,
+        practice: state.practice,
+        portfolioSeenEvidenceKeys: state.portfolioSeenEvidenceKeys,
+        bankruptcyEvents
+      };
     }
     case 'FORCE_COLLAPSE':
       return forceCollapseAction(state);

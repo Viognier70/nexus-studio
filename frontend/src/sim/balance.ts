@@ -280,6 +280,25 @@ export const LOAN = {
   openQuestion: 'F3'
 } as const;
 
+// ORDER 410 Del 4 (Anders 2026-12-26) — revansch efter konkurs. När
+// verksamheten stängt och spelaren klarat ett nytt prov (ny paviljong eller
+// nästa nivå) öppnar Hyttebanken ett omstartslån. Beloppen bestäms av Anders
+// och är `null` med flagga tills dess. Spärren som koden följer:
+// RESTART_LOAN <= LOAN (på samma meriter), verifierat i test.
+export const RESTART_LOAN = {
+  section: 'Ekonomin > Lånet > Revansch efter konkurs',
+  /** Grundbelopp för omstartslånet (kr). `null` = Anders bestämmer. */
+  baseSek: null as number | null,
+  /** Multiplikator per medalj utöver den som utlöser omstartslånet. `null` = Anders. */
+  perExtraMedalSek: null as number | null,
+  /** Tak för omstartslånet (kr). `null` = Anders. */
+  maxSek: null as number | null,
+  /** Spärr: omstartslånet är alltid mindre än det första lånet på samma
+   *  meriter. Skalfaktor relativt första lånets erbjudna belopp. */
+  mustBeBelowFirstLoanShare: 1.0,
+  flagged: 'belopp (baseSek, perExtraMedalSek, maxSek) bestäms av Anders'
+} as const;
+
 // ORDER 288 — byn och konkurrensen (Vision Owner 2026-10-01: "Rivaler som
 // styrs av datorn: Torgkrogen, Pizzeria Grytan, Sjöboden och Hotellets
 // matsal, med eget namn, egen mat, egna priser, eget rykte och egna
