@@ -1914,6 +1914,10 @@ export interface SimulationState {
   // annorlunda efteråt" kan räknas (själva evidenstexten är FLAGGAD, se
   // documentation/architecture/ORDER_410_RAPPORT.md).
   bankruptcyEvents?: import('./simulation/restartLoan').BankruptcyEvent[];
+  // ORDER 411b Punkt 1 (Anders 2026-12-27) — omstartslån spelaren tog via
+  // bankflödet efter konkurs. Beloppet ligger redan på kassan; raden finns
+  // kvar som bevis på att lånet togs och vilket belopp.
+  restartLoanTaken?: { amountSek: number; atDay: number; atBankruptcyAt: string };
   // ORDER 377 §2 — Inspektionen i Metodköket. Finns så länge spelaren är i rutan (pågående eller
   // facit); null innan rundan börjat och efter facit stängts. result null medan rundan pågår,
   // satt till poäng + klarad när tiden gått ut eller spelaren lämnat in.
@@ -2257,6 +2261,10 @@ export type SimAction =
   | { type: 'RESET' }
   // ORDER 296 — krogen har stängt: en ny säsong, med medaljerna och proven kvar.
   | { type: 'RESTART_SEASON' }
+  // ORDER 411b Punkt 1 (Anders 2026-12-27) — ta omstartslånet via bankflödet.
+  // restartLoan.ts räknar beloppet från senaste bankruptcyEvent + nya medaljer.
+  // Beloppet läggs på kassan och registreras i `restartLoanTaken` på state.
+  | { type: 'TAKE_RESTART_LOAN' }
   // ORDER 296 — en extra hand till förberedelsen på morgonen.
   | { type: 'HIRE_PREP_HAND' }
   // ORDER 332 G — vagnens plats i kväll (sim/districts.ts TRUCK_SPOT_IDS).

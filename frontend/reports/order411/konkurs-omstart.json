@@ -1,5 +1,5 @@
 {
-  "definition": "ORDER 411 Del A (Anders 2026-12-27). Vinbaren, 20 frön × 6 veckor, baseline-medaljer, scenarioAnswer best. konkurs-och-omstart: framtvingar konkurs efter vecka 2 (RESTART_SEASON), gör ett nytt prov (metodkoket silver), och adderar omstartslånet (baseSek + newMedals × perExtra, tak maxSek) direkt på kassan. Mål: konkurs-och-omstart totalV6 (kassa+värde) >= kunnig totalV6. Missas målet redovisas kalibreringsvägarna.",
+  "definition": "ORDER 411b Punkt 1 (Anders 2026-12-27). Vinbaren, 20 frön × 6 veckor, baseline-medaljer, scenarioAnswer best. kunnig: stock base. konkurs-och-omstart: ALLTID MAX (stock booking), väntar på självförvållad konkurs (economy.risk.closedWeek sätts av simuleringen efter tre veckor under noll), dispatchar RESTART_SEASON, gör ett nytt prov i metodkoket (brons→silver), dispatchar TAKE_RESTART_LOAN (lånet via bankflödet). MÅL: konkurs-och-omstart totalV6 < kunnig totalV6 i ALLA 20 frön. Det får aldrig löna sig att gå i konkurs.",
   "restartLoan": {
     "baseSek": 5000,
     "perExtraMedalSek": 5000,
@@ -7,6 +7,43 @@
   },
   "seeds": 20,
   "weeks": 6,
+  "goal": {
+    "description": "konkurs-och-omstart totalV6 < kunnig totalV6 i ALLA frön",
+    "passed": true,
+    "passedCount": 20,
+    "totalCount": 20
+  },
+  "oldDebtHandling": {
+    "description": "Vad händer med den gamla skulden vid konkurs. Observed: RESTART_SEASON tar inte med state.economy.loan — ny säsong har null loan tills nytt lån tas via Åsas erbjudande/upgradering. Gamla skulden SKRIVS AV implicit. Enligt briefen är det felet. Högst tre kalibreringsvägar (för Anders beslut):",
+    "alternatives": [
+      "A: Gamla skulden följer med — RESTART_SEASON tar med state.economy.loan oförändrad (principal + weeksLeft). Ränta fortsätter på nya säsongen. Enklast att implementera.",
+      "B: Omstarten börjar på en sämre plats — RESTART_SEASON lämnar businessClass=null + startar ingen krog; spelaren måste återta från Åsa via foodtruck-genvägen (shortcut). Omstartslånet (max 15 000 kr) blir första kapitalet. Hårdare för spelaren men bevarar nya spelarens ekonomimodell.",
+      "C: Omstarten ärver en negativ startkassa — RESTART_SEASON sätter cash = RISK.startCashSek − (gamla skuldens principal × andel, t.ex. 0.5). Omstartslånet går mot den skulden. Mjukare än A, tydligare än B."
+    ],
+    "observedOldDebtsCarried": [
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180,
+      84180
+    ],
+    "observedOldDebtMean": 84180
+  },
   "kunnig": {
     "mean": {
       "cashV6": 107730,
@@ -19,295 +56,513 @@
         "valueV6": 43135,
         "totalV6": 145084,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 110722,
         "valueV6": 35029,
         "totalV6": 145751,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 113231,
         "valueV6": 37311,
         "totalV6": 150542,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 104329,
         "valueV6": 41793,
         "totalV6": 146122,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 111115,
         "valueV6": 42595,
         "totalV6": 153710,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 105978,
         "valueV6": 34081,
         "totalV6": 140059,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 109151,
         "valueV6": 11769,
         "totalV6": 120920,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 110806,
         "valueV6": 46860,
         "totalV6": 157666,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 98495,
         "valueV6": 48608,
         "totalV6": 147103,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 116448,
         "valueV6": 42343,
         "totalV6": 158791,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 107636,
         "valueV6": 43958,
         "totalV6": 151594,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 114687,
         "valueV6": 42636,
         "totalV6": 157323,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 110092,
         "valueV6": 45650,
         "totalV6": 155742,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 92866,
         "valueV6": 40400,
         "totalV6": 133266,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 100378,
         "valueV6": 43206,
         "totalV6": 143584,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 112687,
         "valueV6": 42439,
         "totalV6": 155126,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 104789,
         "valueV6": 30973,
         "totalV6": 135762,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 108864,
         "valueV6": 44159,
         "totalV6": 153023,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 116670,
         "valueV6": 51686,
         "totalV6": 168356,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       },
       {
         "cashV6": 103716,
         "valueV6": 47534,
         "totalV6": 151250,
         "bankruptcyWeek": null,
-        "restartLoanSek": null
+        "restartLoanSek": null,
+        "oldDebtCarried": 0
       }
     ]
   },
   "konkurs-och-omstart": {
     "mean": {
-      "cashV6": 123260,
-      "valueV6": 43013,
-      "totalV6": 166273
+      "cashV6": -17938,
+      "valueV6": 48,
+      "totalV6": -17890
     },
+    "konkursCount": 20,
     "rows": [
       {
-        "cashV6": 123547,
-        "valueV6": 41852,
-        "totalV6": 165399,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -7992,
+        "valueV6": 955,
+        "totalV6": -7037,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 129301,
-        "valueV6": 35970,
-        "totalV6": 165271,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -11028,
+        "valueV6": 0,
+        "totalV6": -11028,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 141694,
-        "valueV6": 78130,
-        "totalV6": 219824,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -20526,
+        "valueV6": 0,
+        "totalV6": -20526,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 115142,
-        "valueV6": 27309,
-        "totalV6": 142451,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -21205,
+        "valueV6": 0,
+        "totalV6": -21205,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 113673,
-        "valueV6": 36203,
-        "totalV6": 149876,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -19024,
+        "valueV6": 0,
+        "totalV6": -19024,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 113658,
-        "valueV6": 38004,
-        "totalV6": 151662,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -29530,
+        "valueV6": 0,
+        "totalV6": -29530,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 129661,
-        "valueV6": 47704,
-        "totalV6": 177365,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -10306,
+        "valueV6": 0,
+        "totalV6": -10306,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 114213,
-        "valueV6": 31978,
-        "totalV6": 146191,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -22319,
+        "valueV6": 0,
+        "totalV6": -22319,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 112997,
-        "valueV6": 31160,
-        "totalV6": 144157,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -13027,
+        "valueV6": 0,
+        "totalV6": -13027,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 121148,
-        "valueV6": 36926,
-        "totalV6": 158074,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -10536,
+        "valueV6": 0,
+        "totalV6": -10536,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 142546,
-        "valueV6": 98572,
-        "totalV6": 241118,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -17375,
+        "valueV6": 0,
+        "totalV6": -17375,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 123685,
-        "valueV6": 44787,
-        "totalV6": 168472,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -25295,
+        "valueV6": 0,
+        "totalV6": -25295,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 123577,
-        "valueV6": 45063,
-        "totalV6": 168640,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -19838,
+        "valueV6": 0,
+        "totalV6": -19838,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 110865,
-        "valueV6": 33441,
-        "totalV6": 144306,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -19990,
+        "valueV6": 0,
+        "totalV6": -19990,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 112657,
-        "valueV6": 37670,
-        "totalV6": 150327,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -16658,
+        "valueV6": 0,
+        "totalV6": -16658,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 127179,
-        "valueV6": 40287,
-        "totalV6": 167466,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -24257,
+        "valueV6": 0,
+        "totalV6": -24257,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 121911,
-        "valueV6": 32517,
-        "totalV6": 154428,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -19487,
+        "valueV6": 0,
+        "totalV6": -19487,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 136922,
-        "valueV6": 29749,
-        "totalV6": 166671,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -16425,
+        "valueV6": 0,
+        "totalV6": -16425,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 120955,
-        "valueV6": 43458,
-        "totalV6": 164413,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -19404,
+        "valueV6": 0,
+        "totalV6": -19404,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       },
       {
-        "cashV6": 129859,
-        "valueV6": 49481,
-        "totalV6": 179340,
-        "bankruptcyWeek": 2,
-        "restartLoanSek": 10000
+        "cashV6": -14540,
+        "valueV6": 0,
+        "totalV6": -14540,
+        "bankruptcyWeek": 4,
+        "restartLoanSek": 10000,
+        "oldDebtCarried": 84180
       }
     ]
   },
-  "goal": {
-    "description": "konkurs-och-omstart totalV6 >= kunnig totalV6 (slutar aldrig före kunnig)",
-    "pass": true,
-    "ratio": 1.119
-  }
+  "perSeed": [
+    {
+      "seed": 700,
+      "kunnigTotalV6": 145084,
+      "omstartTotalV6": -7037,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 701,
+      "kunnigTotalV6": 145751,
+      "omstartTotalV6": -11028,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 702,
+      "kunnigTotalV6": 150542,
+      "omstartTotalV6": -20526,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 703,
+      "kunnigTotalV6": 146122,
+      "omstartTotalV6": -21205,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 704,
+      "kunnigTotalV6": 153710,
+      "omstartTotalV6": -19024,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 705,
+      "kunnigTotalV6": 140059,
+      "omstartTotalV6": -29530,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 706,
+      "kunnigTotalV6": 120920,
+      "omstartTotalV6": -10306,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 707,
+      "kunnigTotalV6": 157666,
+      "omstartTotalV6": -22319,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 708,
+      "kunnigTotalV6": 147103,
+      "omstartTotalV6": -13027,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 709,
+      "kunnigTotalV6": 158791,
+      "omstartTotalV6": -10536,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 710,
+      "kunnigTotalV6": 151594,
+      "omstartTotalV6": -17375,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 711,
+      "kunnigTotalV6": 157323,
+      "omstartTotalV6": -25295,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 712,
+      "kunnigTotalV6": 155742,
+      "omstartTotalV6": -19838,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 713,
+      "kunnigTotalV6": 133266,
+      "omstartTotalV6": -19990,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 714,
+      "kunnigTotalV6": 143584,
+      "omstartTotalV6": -16658,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 715,
+      "kunnigTotalV6": 155126,
+      "omstartTotalV6": -24257,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 716,
+      "kunnigTotalV6": 135762,
+      "omstartTotalV6": -19487,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 717,
+      "kunnigTotalV6": 153023,
+      "omstartTotalV6": -16425,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 718,
+      "kunnigTotalV6": 168356,
+      "omstartTotalV6": -19404,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    },
+    {
+      "seed": 719,
+      "kunnigTotalV6": 151250,
+      "omstartTotalV6": -14540,
+      "omstartLessThanKunnig": true,
+      "bankruptcyWeek": 4,
+      "restartLoanSek": 10000,
+      "oldDebtCarried": 84180
+    }
+  ]
 }

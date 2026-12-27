@@ -121,14 +121,18 @@ const sb = strings.screens.bank;
 //   - inget nytt prov sedan konkursen (newMedals === 0): bankens besked
 //     "Visa mig något nytt i Måltidens hus, så pratar vi." + knapp till huset.
 //   - minst ett nytt prov: visa erbjudandet som fakta med uppdelning.
-function RestartLoanCard({ onOpenHouse }: { onOpenHouse?: () => void }) {
+function RestartLoanCard({ onOpenHouse, onClose }: { onOpenHouse?: () => void; onClose: () => void }) {
   const sim = useSimState();
+  const dispatch = useSimDispatch();
   const lang = getLanguage();
   const events = sim.bankruptcyEvents ?? [];
   if (events.length === 0) return null;
   const last = events[events.length - 1];
   const offer = restartLoanOffer(sim, last);
   const krs = (n: number) => n.toLocaleString(numberLocale());
+  // ORDER 411b Punkt 1 (Anders 2026-12-27) — spelaren tog redan omstartslånet
+  // efter senaste konkursen: visa det som bevisrad, ingen knapp.
+  const alreadyTaken = sim.restartLoanTaken && sim.restartLoanTaken.atBankruptcyAt === last.at;
   if (offer.amountSek === null) {
     return (
       <div className="nxs-card" data-testid="bank-revansch-waiting">
@@ -159,6 +163,17 @@ function RestartLoanCard({ onOpenHouse }: { onOpenHouse?: () => void }) {
       {offer.breakdown.cappedAt !== null && offer.breakdown.raw > offer.breakdown.cappedAt && (
         <p className="nx-small nx-muted" data-testid="bank-revansch-capped">
           {tt(lang, 'risk.restartLoan.cappedNote', { max: krs(offer.breakdown.cappedAt) })}
+        </p>
+      )}
+      {!alreadyTaken ? (
+        <div className="nxs-mt-16 nxs-btn-primary-w">
+          <NxButton testId="bank-revansch-take" onClick={() => { dispatch({ type: 'TAKE_RESTART_LOAN' }); onClose(); }}>
+            {tt(lang, 'risk.restartLoan.takeLoan')}
+          </NxButton>
+        </div>
+      ) : (
+        <p className="nx-small nx-muted" data-testid="bank-revansch-taken">
+          {tt(lang, 'risk.restartLoan.taken', { amount: krs(sim.restartLoanTaken!.amountSek) })}
         </p>
       )}
       <p className="nx-small nx-muted" data-testid="bank-revansch-flagged" data-flagged="true">
@@ -378,7 +393,7 @@ export function BankDialog({ open, onClose, onOpenHouse }: Props) {
             <MedalsSeen held={sim.medals} />
           </div>
           <div>
-            <RestartLoanCard onOpenHouse={onOpenHouse ? () => { onClose(); onOpenHouse(); } : undefined} />
+            <RestartLoanCard onClose={onClose} onOpenHouse={onOpenHouse ? () => { onClose(); onOpenHouse(); } : undefined} />
             {diagnosis}
           </div>
         </div>

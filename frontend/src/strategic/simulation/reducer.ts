@@ -14,6 +14,7 @@ import { EQUIPMENT_IDS, GOODS_SUPPLIER_IDS, reputationByTier, equipmentOpened, e
 import { CLOCK, CONCEPT, CONSEQUENCES, ECOLOGICAL, EMPTY_ROOM, DELIVERY, FOODTRUCK, GUEST_CHEF, INCIDENTS, MENU_ROWS, MOOD_BALANCE, EVENING, EVENING_ECONOMY, GAME_MINUTES_PER_SIM_SECOND, GUEST_TYPES, OPENING, QUEUE_CAP, SERVICE, SHOP, SHORT_DATE, SITTING, TENSION, TRUCK_INVENTORY, type BusinessClassId } from '../../sim/balance';
 import { menuRowsBillFactor, menuRowsCostFactor } from '../../sim/menuRows';
 import { answerSalvage, closeSalvage, discardUnresolvedSalvage } from './salvage';
+import { restartLoanOffer } from './restartLoan';
 import { clockMinutes, formatClock, closeIncidents, countDown, isIncidentOpen, lockAnswer, lockIncidentRow, maybeOpenIncident, planIncidents, resolveIncident, setIncidentRow, settlePendingAnswer, timeoutAnswer, stopIncident, goOnIncident, tickOngoing, type CreditChange } from '../../sim/incidents';
 import { signedKey } from '../util/hash';
 import { onNewMorning, onServiceClose, onServiceOpen, trackHygiene } from '../../sim/serviceEvents';
@@ -917,6 +918,27 @@ function reduce(state: SimulationState, action: SimAction): SimulationState {
         practice: state.practice,
         portfolioSeenEvidenceKeys: state.portfolioSeenEvidenceKeys,
         bankruptcyEvents
+      };
+    }
+    case 'TAKE_RESTART_LOAN': {
+      // ORDER 411b Punkt 1 (Anders 2026-12-27) — lånet går via bankflödet.
+      // Omstartslånet räknas ut i restartLoan.ts ur senaste bankruptcyEvent +
+      // nya medaljer sedan dess. Beloppet läggs på kassan och bokförs som
+      // restartLoanTaken så det syns i state.
+      const events = state.bankruptcyEvents ?? [];
+      if (events.length === 0) return state;
+      // Idempotent: om spelaren redan tagit omstartslånet efter senaste
+      // konkursen, returnera oförändrat state.
+      if (state.restartLoanTaken && state.restartLoanTaken.atBankruptcyAt === events[events.length - 1].at) {
+        return state;
+      }
+      const lastBk = events[events.length - 1];
+      const offer = restartLoanOffer(state, lastBk);
+      if (offer.amountSek === null) return state;
+      return {
+        ...state,
+        cash: state.cash + offer.amountSek,
+        restartLoanTaken: { amountSek: offer.amountSek, atDay: state.day.dayNumber, atBankruptcyAt: lastBk.at }
       };
     }
     case 'FORCE_COLLAPSE':

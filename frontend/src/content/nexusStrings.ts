@@ -286,6 +286,15 @@ export const STRINGS = {
     sv: 'Evidenstexten "vad du gjorde annorlunda efteråt" — bestäms av Anders (FLAGGAD).',
     en: 'Evidence text "what you did differently afterwards" — TBD by Anders (FLAGGED).'
   },
+  // ORDER 411b Punkt 1 (Anders 2026-12-27) — knapp för att ta omstartslånet.
+  'risk.restartLoan.takeLoan': {
+    sv: 'Ta omstartslånet',
+    en: 'Take the restart loan'
+  },
+  'risk.restartLoan.taken': {
+    sv: 'Du tog omstartslånet på {amount} kr. Hyttebanken har bokfört det.',
+    en: 'You took the restart loan of {amount} kr. Hyttebanken has booked it.'
+  },
   // ORDER 296 (punkt 3) — recensionen i morgonens tidning, förvarningen och
   // gästen med socialt kapital som går till en rival.
   'review.paper.good': { sv: 'I dagens tidning: recensenten skriver gott om kvällen hos er. Ryktet stiger.', en: 'In today’s paper: the reviewer writes warmly about the evening at your place. Your reputation rises.' },
