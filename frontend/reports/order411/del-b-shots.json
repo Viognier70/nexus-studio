@@ -1,0 +1,64 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startskärmen laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "crash",
+        "label": "Fel: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n",
+        "ok": false,
+        "detail": null
+      }
+    ],
+    "error": "page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n"
+  },
+  {
+    "viewport": "1200x650",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startskärmen laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "register",
+        "label": "Namn → forskning → signering",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "Öppningen hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "zoom-byn",
+        "label": "Zoomade till byn-nivå",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Skärmbild sparad: 1200x650-byn-med-rivaler.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "canvas-mounted",
+        "label": "Canvas-element monterade: 3",
+        "ok": true,
+        "detail": "3"
+      }
+    ],
+    "canvasCount": 3
+  }
+]

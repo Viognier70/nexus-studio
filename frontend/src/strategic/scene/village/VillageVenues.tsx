@@ -25,6 +25,9 @@ import { PlayerTruckCrew } from './PlayerTruckCrew';
 import { OwnerAtDoor } from './OwnerAtDoor';
 import { FikaAtTable } from '../FikaAtTable';
 import { DecanterAtLounge } from '../DecanterAtLounge';
+// ORDER 411 Del B (Anders 2026-12-27) — AI-konkurrenterna syns vid sina
+// hus (kö + tavla med kvällens pris).
+import { RivalDisplays } from './RivalDisplays';
 const TIER_PIPS: Record<string, number> = { enkel: 1, bistro: 2, soigne: 3 };
 import { ladderStep } from '../../../sim/ladderStep';
 import { PATH_KEY } from '../../ui/DinVag';
@@ -329,6 +332,9 @@ export function VillageVenues() {
       <FikaAtTable />
       {/* ORDER 306b — karaffen på loungebord B i Karaffen (D8 decanterProps.ts). */}
       <DecanterAtLounge />
+      {/* ORDER 411 Del B (Anders 2026-12-27) — AI-konkurrenterna som
+          krogar vid sina hus: en kö av gäster + en tavla med kvällens pris. */}
+      <RivalDisplays />
       {nearSign && entrance && ourVenue && (
         <group position={[entrance[0], NEAR_SIGN_Y_M, entrance[1]]}>
           <Html center zIndexRange={[12, 0]} style={{ pointerEvents: 'none' }}>
