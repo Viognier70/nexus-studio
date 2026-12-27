@@ -27,6 +27,8 @@ import { JordglobQuestions } from './JordglobQuestions';
 import { JordglobLevels } from './JordglobLevels';
 // ORDER 411b Punkt 5 (Anders 2026-12-27) — distrikt-lista för ITA/ESP/PRT/USA.
 import { countryRegions, type District } from '../../../content/practice/jordglob/wineRegionsRegistry';
+// ORDER 411c Punkt 2 (Anders 2026-12-27) — GeoJSON-polygoner för zoom-vyn.
+import { getCountryGeo } from '../../../content/practice/jordglob/wineRegionGeoRegistry';
 import type { Globdata, GeoJsonGeom } from './globdataTypes';
 import './jordglob.css';
 
@@ -803,6 +805,7 @@ interface CountryDistrictsProps {
 
 function CountryDistricts({ lang, countryId, countryNameSv, countryNameEn, onClose, onPickDistrict }: CountryDistrictsProps) {
   const regions = countryRegions(countryId);
+  const geo = getCountryGeo(countryId);
   const name = lang === 'sv' ? countryNameSv : countryNameEn;
   return (
     <div className="nx-jordglob-country-districts" data-testid="jordglob-country-districts" data-country={countryId}>
@@ -814,37 +817,130 @@ function CountryDistricts({ lang, countryId, countryNameSv, countryNameEn, onClo
         <p className="nx-practice-lead">
           {regions
             ? (lang === 'sv'
-                ? `${regions.districts.length} huvuddistrikt. Källa: ${regions.source}. Klicka ett distrikt för att se dess frågor (”Kommer snart” tills Anders godkänner).`
-                : `${regions.districts.length} main districts. Source: ${regions.source}. Click a district to see its questions ("Coming soon" until Anders approves).`)
+                ? `${regions.districts.length} huvuddistrikt. Källa: ${regions.source}. Klicka ett distrikt för att öppna frågorna.`
+                : `${regions.districts.length} main districts. Source: ${regions.source}. Click a district to open its questions.`)
             : (lang === 'sv' ? 'Inga distrikt än.' : 'No districts yet.')}
         </p>
       </header>
-      {regions && (
-        <ul className="nx-jordglob-district-list" data-testid="jordglob-district-list">
-          {regions.districts.map((d) => (
-            <li
-              key={d.id}
-              className="nx-jordglob-district-row"
-              data-testid={`jordglob-district-${d.id}`}
-              onClick={() => onPickDistrict(d)}
-              style={{ cursor: 'pointer', padding: '8px 12px', background: '#fffaf0', borderRadius: 8, margin: '4px 0', color: '#2c1e15' }}
-            >
-              <strong>{lang === 'sv' ? d.nameSv : d.nameEn}</strong>
-              {d.subs.length > 0 && (
-                <span className="nx-jordglob-subs" style={{ marginLeft: 8, fontSize: 12, opacity: 0.7 }}>
-                  {' · '}
-                  {d.subs.map((s) => lang === 'sv' ? s.nameSv : s.nameEn).join(', ')}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="nx-jordglob-country-body" data-testid="jordglob-country-body">
+        {/* ORDER 411c Punkt 2 — zoom-karta per land, klickbara distrikt. */}
+        {geo && <CountryGeoMap geo={geo} lang={lang} onPickDistrict={(did) => {
+          const r = regions?.districts.find((x) => x.id === did);
+          if (r) onPickDistrict(r);
+        }} />}
+        {regions && (
+          <ul className="nx-jordglob-district-list" data-testid="jordglob-district-list">
+            {regions.districts.map((d) => (
+              <li
+                key={d.id}
+                className="nx-jordglob-district-row"
+                data-testid={`jordglob-district-${d.id}`}
+                onClick={() => onPickDistrict(d)}
+                style={{ cursor: 'pointer', padding: '8px 12px', background: '#fffaf0', borderRadius: 8, margin: '4px 0', color: '#2c1e15' }}
+              >
+                <strong>{lang === 'sv' ? d.nameSv : d.nameEn}</strong>
+                {d.subs.length > 0 && (
+                  <span className="nx-jordglob-subs" style={{ marginLeft: 8, fontSize: 12, opacity: 0.7 }}>
+                    {' · '}
+                    {d.subs.map((s) => lang === 'sv' ? s.nameSv : s.nameEn).join(', ')}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <div className="nx-practice-foot">
         <button type="button" onClick={onClose} data-testid="jordglob-country-districts-close">
           {lang === 'sv' ? 'Tillbaka till jordgloben' : 'Back to the globe'}
         </button>
       </div>
     </div>
+  );
+}
+
+// ORDER 411c Punkt 2 (Anders 2026-12-27) — SVG-karta per land. Ritar
+// huvuddistriktens polygoner från EU PDO / UC Davis AVA. Klickbara.
+import type { GeoCountry as _GeoCountry } from '../../../content/practice/jordglob/wineRegionGeoRegistry';
+interface CountryGeoMapProps {
+  geo: _GeoCountry;
+  lang: 'sv' | 'en';
+  onPickDistrict: (districtId: string) => void;
+}
+
+function CountryGeoMap({ geo, lang, onPickDistrict }: CountryGeoMapProps) {
+  // Beräkna bounds över alla distrikt.
+  let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+  const walkRing = (ring: number[][]) => {
+    for (const p of ring) {
+      if (p[0] < minLon) minLon = p[0];
+      if (p[0] > maxLon) maxLon = p[0];
+      if (p[1] < minLat) minLat = p[1];
+      if (p[1] > maxLat) maxLat = p[1];
+    }
+  };
+  const walkGeom = (g: { type: string; coordinates: unknown }) => {
+    if (g.type === 'Polygon') {
+      for (const ring of g.coordinates as number[][][]) walkRing(ring);
+    } else if (g.type === 'MultiPolygon') {
+      for (const poly of g.coordinates as number[][][][]) for (const ring of poly) walkRing(ring);
+    }
+  };
+  for (const d of Object.values(geo.districts)) {
+    walkGeom(d.g as { type: string; coordinates: unknown });
+  }
+  const padLon = (maxLon - minLon) * 0.08;
+  const padLat = (maxLat - minLat) * 0.08;
+  minLon -= padLon; maxLon += padLon;
+  minLat -= padLat; maxLat += padLat;
+
+  const W = 420, H = 240;
+  const lonSpan = maxLon - minLon, latSpan = maxLat - minLat;
+  // Behåll aspekt: välj skala så båda axlar får plats.
+  const sx = W / lonSpan, sy = H / latSpan;
+  const s = Math.min(sx, sy);
+  const offX = (W - lonSpan * s) / 2;
+  const offY = (H - latSpan * s) / 2;
+  const proj = (lon: number, lat: number): [number, number] => [
+    offX + (lon - minLon) * s,
+    offY + (maxLat - lat) * s
+  ];
+  const toPath = (g: { type: string; coordinates: unknown }): string => {
+    const parts: string[] = [];
+    const ringToPath = (ring: number[][]) => {
+      if (ring.length < 2) return;
+      const pts = ring.map((p) => proj(p[0], p[1]));
+      parts.push('M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L') + 'Z');
+    };
+    if (g.type === 'Polygon') for (const ring of g.coordinates as number[][][]) ringToPath(ring);
+    else if (g.type === 'MultiPolygon') for (const poly of g.coordinates as number[][][][]) for (const ring of poly) ringToPath(ring);
+    return parts.join(' ');
+  };
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      width="100%"
+      height="auto"
+      style={{ background: '#1f3a4a', borderRadius: 12, maxWidth: 600, marginBottom: 12 }}
+      data-testid="jordglob-country-map"
+    >
+      {Object.entries(geo.districts).map(([id, d]) => {
+        const d2 = d as { nameSv: string; nameEn: string; g: { type: string; coordinates: unknown } };
+        return (
+          <path
+            key={id}
+            d={toPath(d2.g)}
+            fill="#d4a278"
+            stroke="#f4d58a"
+            strokeWidth={0.8}
+            style={{ cursor: 'pointer' }}
+            data-testid={`jordglob-map-district-${id}`}
+            onClick={() => onPickDistrict(id)}
+          >
+            <title>{lang === 'sv' ? d2.nameSv : d2.nameEn}</title>
+          </path>
+        );
+      })}
+    </svg>
   );
 }
