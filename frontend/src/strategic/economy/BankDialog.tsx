@@ -16,6 +16,7 @@ import { strings } from '../../content/strings';
 import { BUSINESS_CLASSES, MEDAL_LEVELS, RENT, RISK, type BusinessClassId, type MedalRequirement } from '../../sim/balance';
 import { ALL_PAVILIONS, canChangeClassToday, classOptions, classSpec, isIntroRentWeek, meetsRequirement, requirementsFor, upgradeDepositSek, weeklyRentSek, weeklyTargetSek, type ClassOption } from '../../sim/economy';
 import { cachedBusinessValue as businessValue } from './businessValue';
+import { restartLoanOffer } from '../simulation/restartLoan';
 import { t as tt } from '../../content/nexusStrings';
 import { useSimDispatch, useSimState } from '../simulation/SimulationProvider';
 import type { PavilionKey, SimulationState } from '../types';
@@ -106,9 +107,66 @@ function optionLine(o: ClassOption, sim: SimulationState): string {
 interface Props {
   open: boolean;
   onClose: () => void;
+  // ORDER 411 Del A — när spelaren klickar "Till Måltidens hus" i revansch-kortet.
+  onOpenHouse?: () => void;
 }
 
 const sb = strings.screens.bank;
+
+// ORDER 411 Del A (Anders 2026-12-27) — revansch-kortet i Hyttebanken.
+// Visas när state.bankruptcyEvents har minst en händelse (dvs spelaren
+// har gått igenom en konkurs) och spelaren inte har någon aktiv krog.
+//
+// Två lägen:
+//   - inget nytt prov sedan konkursen (newMedals === 0): bankens besked
+//     "Visa mig något nytt i Måltidens hus, så pratar vi." + knapp till huset.
+//   - minst ett nytt prov: visa erbjudandet som fakta med uppdelning.
+function RestartLoanCard({ onOpenHouse }: { onOpenHouse?: () => void }) {
+  const sim = useSimState();
+  const lang = getLanguage();
+  const events = sim.bankruptcyEvents ?? [];
+  if (events.length === 0) return null;
+  const last = events[events.length - 1];
+  const offer = restartLoanOffer(sim, last);
+  const krs = (n: number) => n.toLocaleString(numberLocale());
+  if (offer.amountSek === null) {
+    return (
+      <div className="nxs-card" data-testid="bank-revansch-waiting">
+        <div className="nx-label nx-accent-text">{tt(lang, 'risk.closed.bankSender')}</div>
+        <p className="nx-body">{tt(lang, 'risk.restartLoan.waitingLine')}</p>
+        {onOpenHouse && (
+          <div className="nxs-mt-16 nxs-btn-secondary-w">
+            <NxButton kind="secondary" testId="bank-revansch-open-house" onClick={onOpenHouse} arrow={false}>
+              {tt(lang, 'risk.restartLoan.goToHouse')}
+            </NxButton>
+          </div>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="nxs-card" data-testid="bank-revansch-offer">
+      <div className="nx-label nx-accent-text">{tt(lang, 'risk.restartLoan.amountHeading')}</div>
+      <p className="nx-body"><strong>{krs(offer.amountSek)} kr</strong></p>
+      <p className="nx-small nx-muted" data-testid="bank-revansch-breakdown">
+        {tt(lang, 'risk.restartLoan.breakdown', {
+          base: krs(offer.breakdown.baseSek),
+          extra: krs(offer.breakdown.perExtraMedalSek),
+          newMedals: offer.newMedals,
+          amount: krs(offer.amountSek)
+        })}
+      </p>
+      {offer.breakdown.cappedAt !== null && offer.breakdown.raw > offer.breakdown.cappedAt && (
+        <p className="nx-small nx-muted" data-testid="bank-revansch-capped">
+          {tt(lang, 'risk.restartLoan.cappedNote', { max: krs(offer.breakdown.cappedAt) })}
+        </p>
+      )}
+      <p className="nx-small nx-muted" data-testid="bank-revansch-flagged" data-flagged="true">
+        {tt(lang, 'risk.restartLoan.evidenceFlagged')}
+      </p>
+    </div>
+  );
+}
 
 // Paviljongerna i den ordning banken går igenom dem.
 const SEEN_ORDER: readonly PavilionKey[] = ['maltidbiblioteket', 'stensota', 'metodkoket', 'kalastorget', 'gastronomiskateatern'];
@@ -275,10 +333,11 @@ function BankThreeChoices({ current, onClose }: { current: BusinessClassId; onCl
   );
 }
 
-export function BankDialog({ open, onClose }: Props) {
+export function BankDialog({ open, onClose, onOpenHouse }: Props) {
   const sim = useSimState();
   const dispatch = useSimDispatch();
   if (!open) return null;
+  const hasBankruptcyHistory = (sim.bankruptcyEvents?.length ?? 0) > 0;
   const current = sim.economy.businessClass;
   const week = calendarFor(sim.day.dayNumber).week;
   const canChange = canChangeClassToday(sim);
@@ -303,6 +362,32 @@ export function BankDialog({ open, onClose }: Props) {
     </div>
   );
 
+  // ORDER 411 Del A (Anders 2026-12-27) — efter konkurs: banken visar
+  // revansch-kortet i stället för introduktionen. Revansch-kortet visas
+  // ovanför B1-samtalet när current === null och det finns en
+  // konkurshändelse i historiken.
+  if (hasBankruptcyHistory && current === null) {
+    return (
+      <div className="nx nx-screen nxs-over nx-safe-area" role="dialog" aria-modal="true" aria-label={e.bankHeading} data-testid="bank-dialog">
+        <div data-testid="screen-B-revansch">
+          <Header label={sb.firstLabel(weekday)} heading={sb.firstHeading} />
+        </div>
+        <div className="nxs-bank-grid">
+          <div>
+            <Say who={sb.speaker}>{tt(getLanguage(), 'risk.restartLoan.waitingLine')}</Say>
+            <MedalsSeen held={sim.medals} />
+          </div>
+          <div>
+            <RestartLoanCard onOpenHouse={onOpenHouse ? () => { onClose(); onOpenHouse(); } : undefined} />
+            {diagnosis}
+          </div>
+        </div>
+        <footer className="nxs-foot">
+          <NxButton kind="quiet" testId="close-bank" onClick={onClose}>{strings.knowledge.close}</NxButton>
+        </footer>
+      </div>
+    );
+  }
   // ORDER 315b — i introduktionen erbjuder Åsa foodtrucken (sim/ladder.ts
   // introOffer); banken lånar ut först vid köpet av vinbaren.
   if (sim.introduction && current === null) {

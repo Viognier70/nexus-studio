@@ -1,13 +1,12 @@
-// ORDER 410 Del 4 (Anders 2026-12-26) — revansch efter konkurs.
+// ORDER 411 Del A (Anders 2026-12-27) — revansch efter konkurs, klar.
 //
 // 1) När verksamheten stängt (isClosed) säger Hyttebanken: "Visa mig något
 //    nytt i Måltidens hus, så pratar vi." (render i ClosedBox).
 // 2) Ett nytt godkänt prov (ny paviljong eller nästa nivå) öppnar ett
 //    omstartslån. "Nytt" räknas som: medaljer efter konkursen > medaljer
 //    vid konkurstillfället.
-// 3) Beloppen i balance.ts RESTART_LOAN (baseSek + perExtraMedalSek, cap maxSek).
-//    Alla null tills Anders bestämt. restartLoanOfferSek returnerar null
-//    och flagga när belopp saknas.
+// 3) Beloppen i balance.ts RESTART_LOAN (base + newMedals × perExtra, cap maxSek).
+//    Bestämda av Anders 2026-12-27: 5000 + 5000 per nytt prov, tak 15000.
 // 4) Spärr: omstartslånet är alltid mindre än det första lånet på samma
 //    meriter. `isRestartLoanBelowFirstLoan` + test.
 // 5) Portfolion behåller allt. Konkursen sparas som händelse i
@@ -48,17 +47,17 @@ export function newMedalsSinceBankruptcy(
 }
 
 export interface RestartLoanOffer {
-  /** Erbjudet belopp i kronor, eller null när RESTART_LOAN-beloppen är flaggade. */
+  /** Erbjudet belopp i kronor; `null` när inget nytt prov klarats. */
   amountSek: number | null;
   /** Antal nya medaljer sedan konkursen. */
   newMedals: number;
-  /** Flagga om beloppet inte kan räknas. */
-  flagged?: string;
+  /** Grundbelopp och tilläggsbelopp uppdelat, för Hyttebankens visning. */
+  breakdown: { baseSek: number; perExtraMedalSek: number; raw: number; cappedAt: number | null };
 }
 
 /**
- * Räknar erbjudet omstartslån. Returnerar null + flagga när RESTART_LOAN
- * saknar bas-belopp (Anders har inte bestämt än).
+ * Räknar erbjudet omstartslån. Returnerar amountSek=null när inget nytt
+ * prov klarats sedan konkursen (newMedals === 0).
  *
  * baseSek + newMedals × perExtraMedalSek, tak maxSek.
  */
@@ -67,19 +66,14 @@ export function restartLoanOffer(
   lastBankruptcy: BankruptcyEvent | null
 ): RestartLoanOffer {
   const newMedals = newMedalsSinceBankruptcy(state.medals, lastBankruptcy);
-  const base = RESTART_LOAN.baseSek;
-  const perExtra = RESTART_LOAN.perExtraMedalSek;
+  const base = RESTART_LOAN.baseSek ?? 0;
+  const perExtra = RESTART_LOAN.perExtraMedalSek ?? 0;
   const cap = RESTART_LOAN.maxSek;
-  if (base === null || perExtra === null) {
-    return {
-      amountSek: null,
-      newMedals,
-      flagged: RESTART_LOAN.flagged
-    };
-  }
-  const raw = base + Math.max(0, newMedals - 1) * perExtra;
+  const raw = base + newMedals * perExtra;
   const capped = cap === null ? raw : Math.min(raw, cap);
-  return { amountSek: capped, newMedals };
+  const breakdown = { baseSek: base, perExtraMedalSek: perExtra, raw, cappedAt: cap };
+  if (newMedals <= 0) return { amountSek: null, newMedals, breakdown };
+  return { amountSek: capped, newMedals, breakdown };
 }
 
 /**

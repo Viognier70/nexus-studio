@@ -583,7 +583,7 @@ function StrategicShell() {
           needMedal, offerFoodtruck eller offerShortcut (ORDER 388 A §3-4). */}
       {!buyOpen && !bankOpen && !houseOpen && <MorningBankBesked />}
       <NoBusinessBox hidden={houseOpen || bankOpen} onOpenHouse={openOnly(() => setHouseOpen(true))} onOpenBank={openOnly(() => setBankOpen(true))} />
-      <BankDialog open={bankOpen} onClose={() => setBankOpen(false)} />
+      <BankDialog open={bankOpen} onClose={() => setBankOpen(false)} onOpenHouse={openOnly(() => setHouseOpen(true))} />
       {/* ORDER 296 — krogen har stängt: säsongen är slut. */}
       <ClosedBox />
       <NewspaperDialog

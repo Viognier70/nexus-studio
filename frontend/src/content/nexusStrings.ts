@@ -253,15 +253,38 @@ export const STRINGS = {
     en: 'Show me something new in the House of the Meal, and we\'ll talk.'
   },
   'risk.closed.bankSender': { sv: 'Hyttebanken', en: 'Hyttebanken' },
-  // Omstartslånet (RESTART_LOAN i balance.ts): texterna står kvar även när
-  // beloppen är null (FLAGGAD) — texten "Belopp bestäms" syns då till spelaren.
+  // ORDER 411 Del A (Anders 2026-12-27) — omstartslånet. Beloppen bestämda:
+  // 5000 bas + 5000 per nytt godkänt prov sedan konkursen, tak 15000 kr.
   'risk.restartLoan.offered': {
     sv: 'Nytt godkänt prov. Hyttebanken erbjuder ett omstartslån.',
     en: 'New exam passed. Hyttebanken offers a restart loan.'
   },
-  'risk.restartLoan.flaggedAmount': {
-    sv: 'Belopp bestäms av Anders (FLAGGAD).',
-    en: 'Amount TBD by Anders (FLAGGED).'
+  'risk.restartLoan.amountHeading': {
+    sv: 'Omstartslån',
+    en: 'Restart loan'
+  },
+  // {base} + {extra} × {newMedals} = {amount}
+  'risk.restartLoan.breakdown': {
+    sv: '{base} kr i grunden + {newMedals} nya prov × {extra} kr = {amount} kr.',
+    en: '{base} kr base + {newMedals} new exams × {extra} kr = {amount} kr.'
+  },
+  'risk.restartLoan.cappedNote': {
+    sv: 'Taket är {max} kr.',
+    en: 'The cap is {max} kr.'
+  },
+  'risk.restartLoan.waitingLine': {
+    sv: 'Visa mig något nytt i Måltidens hus, så pratar vi.',
+    en: 'Show me something new in the House of the Meal, and we\'ll talk.'
+  },
+  'risk.restartLoan.goToHouse': {
+    sv: 'Till Måltidens hus',
+    en: 'To the House of the Meal'
+  },
+  // FLAGGAD (Del A §5): evidenstexten "vad du gjorde annorlunda efteråt" —
+  // Anders eller Claude skriver.
+  'risk.restartLoan.evidenceFlagged': {
+    sv: 'Evidenstexten "vad du gjorde annorlunda efteråt" — bestäms av Anders (FLAGGAD).',
+    en: 'Evidence text "what you did differently afterwards" — TBD by Anders (FLAGGED).'
   },
   // ORDER 296 (punkt 3) — recensionen i morgonens tidning, förvarningen och
   // gästen med socialt kapital som går till en rival.

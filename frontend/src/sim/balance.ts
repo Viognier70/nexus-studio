@@ -280,23 +280,22 @@ export const LOAN = {
   openQuestion: 'F3'
 } as const;
 
-// ORDER 410 Del 4 (Anders 2026-12-26) — revansch efter konkurs. När
+// ORDER 411 Del A (Anders 2026-12-27) — revansch efter konkurs. När
 // verksamheten stängt och spelaren klarat ett nytt prov (ny paviljong eller
-// nästa nivå) öppnar Hyttebanken ett omstartslån. Beloppen bestäms av Anders
-// och är `null` med flagga tills dess. Spärren som koden följer:
-// RESTART_LOAN <= LOAN (på samma meriter), verifierat i test.
+// nästa nivå) öppnar Hyttebanken ett omstartslån. Omstartslånet är alltid
+// under det första lånet (10 000–40 000 kr, LADDER). Spärren verifieras i
+// test. Formel: baseSek + newMedals × perExtraMedalSek, tak maxSek.
 export const RESTART_LOAN = {
   section: 'Ekonomin > Lånet > Revansch efter konkurs',
-  /** Grundbelopp för omstartslånet (kr). `null` = Anders bestämmer. */
-  baseSek: null as number | null,
-  /** Multiplikator per medalj utöver den som utlöser omstartslånet. `null` = Anders. */
-  perExtraMedalSek: null as number | null,
-  /** Tak för omstartslånet (kr). `null` = Anders. */
-  maxSek: null as number | null,
+  /** Grundbelopp för omstartslånet (kr). */
+  baseSek: 5000 as number | null,
+  /** Tillägg per nytt godkänt prov sedan konkursen (kr). */
+  perExtraMedalSek: 5000 as number | null,
+  /** Tak för omstartslånet (kr). */
+  maxSek: 15000 as number | null,
   /** Spärr: omstartslånet är alltid mindre än det första lånet på samma
    *  meriter. Skalfaktor relativt första lånets erbjudna belopp. */
-  mustBeBelowFirstLoanShare: 1.0,
-  flagged: 'belopp (baseSek, perExtraMedalSek, maxSek) bestäms av Anders'
+  mustBeBelowFirstLoanShare: 1.0
 } as const;
 
 // ORDER 288 — byn och konkurrensen (Vision Owner 2026-10-01: "Rivaler som
