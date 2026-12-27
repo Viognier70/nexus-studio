@@ -1,0 +1,122 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open",
+        "label": "Öppnade jordgloben: hook",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "spin-click",
+        "label": "Klickade \"Tryck för att snurra\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "spin-start",
+        "label": "Phase=spinning upptäckt vid browser-ms=39006",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "shot-spin",
+        "label": "Steg 1 (snurret) phase=decelerating mode=globe",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-decel",
+        "label": "Steg 2 (inbromsningen) phase=idle mode=globe",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-continent",
+        "label": "Steg 3 (världsdelen) phase=idle mode=zoom lit=FRA",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-country",
+        "label": "Steg 4 (landet) phase=idle mode=zoom lit=FRA",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "auto-zoom",
+        "label": "Övergång till G03a: phase=idle mode=zoom zoom-svg=ja",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open",
+        "label": "Öppnade jordgloben: hook",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "spin-click",
+        "label": "Klickade \"Tryck för att snurra\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "spin-start",
+        "label": "Phase=spinning upptäckt vid browser-ms=36814",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "shot-spin",
+        "label": "Steg 1 (snurret) phase=decelerating mode=globe",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-decel",
+        "label": "Steg 2 (inbromsningen) phase=idle mode=globe",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-continent",
+        "label": "Steg 3 (världsdelen) phase=idle mode=zoom lit=FRA",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "shot-country",
+        "label": "Steg 4 (landet) phase=idle mode=zoom lit=FRA",
+        "ok": false,
+        "detail": null
+      },
+      {
+        "key": "auto-zoom",
+        "label": "Övergång till G03a: phase=idle mode=zoom zoom-svg=ja",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  }
+]

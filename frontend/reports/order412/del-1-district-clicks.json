@@ -1,0 +1,181 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad med playtest+business",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-globe",
+        "label": "Försökte öppna jordgloben: hook",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "globe-dialog",
+        "label": "Jordglob-dialogen är monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "pick-france",
+        "label": "Klickade Frankrike i \"Välj plats själv\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-bourgogne",
+        "label": "Klick på Bourgogne → titel \"Bourgogne\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-bordeaux",
+        "label": "Klick på Bordeaux → titel \"Bordeaux\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-champagne",
+        "label": "Klick på Champagne → titel \"Champagne\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-alsace",
+        "label": "Klick på Alsace → titel \"Alsace\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-loire",
+        "label": "Klick på Loire → titel \"Loire\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-rhone",
+        "label": "Klick på Rhône → titel \"Rhône\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-languedoc",
+        "label": "Klick på Languedoc-Roussillon → titel \"Languedoc-Roussillon\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-provence",
+        "label": "Klick på Provence → titel \"Provence\"",
+        "ok": true,
+        "detail": null
+      }
+    ],
+    "districtResults": [
+      {
+        "key": "bourgogne",
+        "expected": "Bourgogne",
+        "actual": "Bourgogne",
+        "ok": true
+      },
+      {
+        "key": "bordeaux",
+        "expected": "Bordeaux",
+        "actual": "Bordeaux",
+        "ok": true
+      },
+      {
+        "key": "champagne",
+        "expected": "Champagne",
+        "actual": "Champagne",
+        "ok": true
+      },
+      {
+        "key": "alsace",
+        "expected": "Alsace",
+        "actual": "Alsace",
+        "ok": true
+      },
+      {
+        "key": "loire",
+        "expected": "Loire",
+        "actual": "Loire",
+        "ok": true
+      },
+      {
+        "key": "rhone",
+        "expected": "Rhône",
+        "actual": "Rhône",
+        "ok": true
+      },
+      {
+        "key": "languedoc",
+        "expected": "Languedoc-Roussillon",
+        "actual": "Languedoc-Roussillon",
+        "ok": true
+      },
+      {
+        "key": "provence",
+        "expected": "Provence",
+        "actual": "Provence",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": false,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Startsidan laddad med playtest+business",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "open-globe",
+        "label": "Försökte öppna jordgloben: hook",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "globe-dialog",
+        "label": "Jordglob-dialogen är monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "pick-france",
+        "label": "Klickade Frankrike i \"Välj plats själv\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "click-bourgogne",
+        "label": "Klick på Bourgogne → titel \"Bourgogne\"",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "crash",
+        "label": "Fel: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-crumb-land\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-",
+        "ok": false,
+        "detail": null
+      }
+    ],
+    "districtResults": [
+      {
+        "key": "bourgogne",
+        "expected": "Bourgogne",
+        "actual": "Bourgogne",
+        "ok": true
+      }
+    ],
+    "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-crumb-land\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-current=\"true\" data-testid=\"jordglob-crumb-land\">Frankrike</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+  }
+]

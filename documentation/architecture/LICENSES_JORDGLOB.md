@@ -1,7 +1,39 @@
-# Licenser och källor för jordgloben (ORDER 409 Del 5, ORDER 411 Del D)
+# Licenser och källor för jordgloben (ORDER 409 Del 5, ORDER 411 Del D, ORDER 412 Del 4)
 
-**Datum:** 2026-12-27 (uppdaterad för ORDER 411 Del D). Ägare: Claude.
+**Datum:** 2026-12-27 (uppdaterad för ORDER 412 Del 4). Ägare: Claude.
 Granskas av Anders innan dataset införs i spelet.
+
+## ORDER 412 Del 4 (Anders 2026-12-27) — nya länder
+
+**Tyskland, Österrike, Grekland och Ungern** använder samma Candiago-dataset
+(CC BY 4.0) som Italien, Spanien och Portugal — införda i
+`frontend/src/strategic/content/practice/jordglob/data/eu-regions.geo.json`
+via `scripts/order411c-build-eu-regions.py`.
+
+**Australien, Nya Zeeland, Sydafrika, Chile och Argentina** — licensstatus
+nedan. Där licensen inte går att verifiera från myndighetens publika sidor
+flaggas landet och geodata införs inte i den här ordern.
+
+- **Wine Australia GI-register** (https://www.wineaustralia.com/labelling/register-of-protected-gis-and-other-terms):
+  publicerar GI-gränser som PDF och GeoJSON-fil. **Licens: ej hittad explicit** —
+  en policy om "Commonwealth of Australia" finns under .gov.au-sidor (typiskt
+  CC BY 4.0 om inget annat anges), men Wine Australia är en semi-statlig
+  myndighet. **FLAGGAD: licensen behöver verifieras av Anders eller en
+  jurist. Datan införs inte innan det är klart.**
+- **IPONZ (New Zealand GIs Register)** (https://www.iponz.govt.nz/):
+  publik sökbar databas, geodatan laddas ned som PDF per GI. **Licens: ej
+  hittad explicit.** Crown copyright gäller typiskt, med CC BY 4.0 som default
+  för .govt.nz. **FLAGGAD: verifiera.**
+- **SA Wine of Origin** (https://www.sawis.co.za/):
+  South African Wine Industry Information and Systems publicerar listan över
+  WofO-distrikt. Ingen licenslänkad geodata hittades på publika sidor. **FLAGGAD.**
+- **SAG Chile** (Servicio Agrícola y Ganadero): DOCA-register för vinregioner
+  publiceras i officiella dokument (resolutioner). Geodata inte hittad som
+  öppen fil. **FLAGGAD.**
+- **INV Argentina** (Instituto Nacional de Vitivinicultura): GI-register
+  publiceras som PDF. Geodata inte hittad som öppen fil. **FLAGGAD.**
+
+Spärr: inga kommersiella atlaser (WSET, CMS, AIS) kopieras eller ritas av.
 
 ## ORDER 411 Del D (Anders 2026-12-27) — verifierade licenser
 
