@@ -9,7 +9,7 @@
 // Prästgatans krog, Bergsmansöl, Torgets vinkällare) — inte vagnar.
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useSimState } from '../../simulation/SimulationProvider';
 import { AI_COMPETITORS } from '../../simulation/competitors';
@@ -18,6 +18,7 @@ import { calendarFor } from '../../../sim/calendar';
 import { VILLAGE } from '../../../sim/balance';
 import { useCamera } from '../../camera/CameraContext';
 import { subscribeVillageLive, villageLive } from './villageLive';
+import { readabilityScale } from '../../util/readability';
 
 const SHOW_FROM_M = 20;
 const SHOW_UNTIL_M = 1200;
@@ -45,16 +46,17 @@ function priceForClass(businessClass: string): number {
 
 function makeSignTexture(text: string): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 128;
+  c.width = 1024;
+  c.height = 256;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#2c1e15';
-  ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = '#f0cd82';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(3, 3, c.width - 6, c.height - 6);
+  // Ljust gyllene bakgrund så skylten syns mot både ljusa fält och mörka tak.
   ctx.fillStyle = '#f0cd82';
-  ctx.font = 'bold 48px Figtree, sans-serif';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = '#2c1e15';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(6, 6, c.width - 12, c.height - 12);
+  ctx.fillStyle = '#2c1e15';
+  ctx.font = 'bold 96px Figtree, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, c.width / 2, c.height / 2);
@@ -66,6 +68,7 @@ function makeSignTexture(text: string): THREE.CanvasTexture {
 export function RivalDisplays() {
   const sim = useSimState();
   const { actualRef } = useCamera();
+  const { camera, size } = useThree();
   const live = useSyncExternalStore(subscribeVillageLive, villageLive, villageLive);
   const root = useMemo(() => new THREE.Group(), []);
   const [visible, setVisible] = useState(false);
@@ -77,8 +80,7 @@ export function RivalDisplays() {
     const headGeom = new THREE.SphereGeometry(0.2, 10, 8);
     const bodyMat = new THREE.MeshStandardMaterial({ color: '#c89977', roughness: 0.9 });
     const headMat = new THREE.MeshStandardMaterial({ color: '#e8c8a2', roughness: 0.8 });
-    const signGeom = new THREE.PlaneGeometry(6, 1.5);
-    return { bodyGeom, headGeom, bodyMat, headMat, signGeom };
+    return { bodyGeom, headGeom, bodyMat, headMat };
   }, []);
 
   interface RivalEntry {
@@ -88,7 +90,7 @@ export function RivalDisplays() {
     reputation: number;
     figuresGroup: THREE.Group;
     figures: THREE.Group[]; // pool, max MAX_QUEUE
-    sign: THREE.Mesh;
+    sign: THREE.Sprite;     // ORDER 411d: Sprite i stället för Plane — alltid mot kameran
   }
 
   const entries = useMemo<RivalEntry[]>(() => {
@@ -118,9 +120,17 @@ export function RivalDisplays() {
       }
       root.add(figuresGroup);
 
+      // ORDER 411d (Anders 2026-12-27) — Sprite i stället för Plane. Sprites
+      // är alltid vända mot kameran och scale.setScalar styr världsstorleken.
+      // På byn-nivån (660 m) skalar vi upp med readabilityScale i useFrame.
       const texture = makeSignTexture(label);
-      const sign = new THREE.Mesh(resources.signGeom, new THREE.MeshBasicMaterial({ map: texture, toneMapped: false, side: THREE.DoubleSide, transparent: true }));
-      sign.position.set(centre[0], 7, centre[1]);
+      const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, toneMapped: false, transparent: true, sizeAttenuation: true, depthTest: false, depthWrite: false }));
+      sign.position.set(centre[0], 10, centre[1]);
+      // ORDER 411d (Anders 2026-12-27) — grundstorlek 60 × 15 m så skylten
+      // syns på byn-vyn (660 m) utan att gömmas bakom byggnader
+      // (depthTest: false sätter sprite till alltid-framför).
+      sign.scale.set(60, 15, 1);
+      sign.renderOrder = 10;
       sign.name = `rival-sign-${c.id}`;
       root.add(sign);
 
@@ -134,12 +144,12 @@ export function RivalDisplays() {
   // Rensa upp när komponenten unmountar.
   useEffect(() => () => {
     for (const e of entries) {
-      e.sign.geometry.dispose?.();
-      (e.sign.material as THREE.Material)?.dispose?.();
+      const mat = e.sign.material as THREE.SpriteMaterial;
+      mat.map?.dispose();
+      mat.dispose();
     }
     resources.bodyGeom.dispose();
     resources.headGeom.dispose();
-    resources.signGeom.dispose();
     resources.bodyMat.dispose();
     resources.headMat.dispose();
   }, [entries, resources]);
@@ -160,7 +170,13 @@ export function RivalDisplays() {
       visibleRef.current = want;
       setVisible(want);
     }
-    // Uppdatera köns storlek direkt mot THREE.Group (ingen React re-render).
+    // ORDER 411d (Anders 2026-12-27) — tavlorna och figurerna skalas upp på
+    // byn-nivån (660m) så de syns i skärmbilderna. Samma mönster som
+    // VillageVenues glow-sprites och VillageLabels.
+    // Måttlig uppskalning — grundstorleken (60 × 15 m) är redan stor nog på
+    // byn-vyn; vi höjer bara lite på långa avstånd så den inte krymper ur bild.
+    const scale = readabilityScale(d, { rampStart: 150, rampEnd: 1200, maxScale: 2 });
+    // Uppdatera köns storlek + skala direkt mot THREE.Group.
     for (const e of entries) {
       const liveN = live.inside[e.id] ?? live.arrived[e.id];
       const queueSize = liveN !== undefined
@@ -168,8 +184,34 @@ export function RivalDisplays() {
         : Math.min(MAX_QUEUE, Math.max(0, Math.round(e.reputation * MAX_QUEUE)));
       for (let i = 0; i < MAX_QUEUE; i++) {
         e.figures[i].visible = shouldShow && i < queueSize;
+        e.figures[i].scale.setScalar(scale);
       }
       e.sign.visible = shouldShow;
+      // Behåll Sprite-aspektförhållandet 60:15 (texturens 1024:256 = 4:1).
+      e.sign.scale.set(60 * scale, 15 * scale, 1);
+      // Lyft tavlan högre på långt avstånd så den inte faller under
+      // byggnaden/figurerna när den skalats upp.
+      e.sign.position.y = 12 + scale * 5;
+    }
+    // ORDER 411d DEV — spegla state till body.dataset så playwright kan verifiera.
+    if (typeof document !== 'undefined') {
+      document.body.dataset.rivalN = String(entries.length);
+      document.body.dataset.rivalShow = shouldShow ? '1' : '0';
+      document.body.dataset.rivalD = String(Math.round(d));
+      document.body.dataset.rivalScale = scale.toFixed(1);
+      document.body.dataset.rivalVisible = String(entries.filter((x) => x.sign.visible).length);
+      document.body.dataset.rivalCal = cal.isServiceDay ? '1' : '0';
+      document.body.dataset.rivalGame = gameStarted ? '1' : '0';
+      // Projicera varje skylt till skärmkoordinater för att verifiera synlighet.
+      const vec = new THREE.Vector3();
+      const proj = entries.map((e) => {
+        vec.copy(e.sign.position).project(camera);
+        const sx = Math.round((vec.x + 1) * size.width / 2);
+        const sy = Math.round((-vec.y + 1) * size.height / 2);
+        const inFront = vec.z < 1;
+        return `${e.id.slice(4, 10)}:${sx},${sy}${inFront ? '' : 'B'}`;
+      });
+      document.body.dataset.rivalProj = proj.join('|');
     }
   });
 

@@ -22,14 +22,32 @@
         "detail": null
       },
       {
+        "key": "evening-progress",
+        "label": "Väntade 60s på kvällen att komma igång",
+        "ok": true,
+        "detail": null
+      },
+      {
         "key": "zoom-byn",
-        "label": "village-toggle klickad, body.dataset.level=village",
+        "label": "body.dataset.level=village",
         "ok": true,
         "detail": null
       },
       {
         "key": "screenshot",
         "label": "Skärmbild sparad: 1280x720-byn-med-rivaler.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "rival-debug",
+        "label": "rival n=4 show=1 d=449m scale=1.2 visible=4 cal=1 game=1",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "rival-proj",
+        "label": "skärmkoord: kvarnk:480,301|prästg:912,269|bergsm:847,353|torget:543,466",
         "ok": true,
         "detail": null
       },
@@ -64,14 +82,32 @@
         "detail": null
       },
       {
+        "key": "evening-progress",
+        "label": "Väntade 60s på kvällen att komma igång",
+        "ok": true,
+        "detail": null
+      },
+      {
         "key": "zoom-byn",
-        "label": "village-toggle klickad, body.dataset.level=village",
+        "label": "body.dataset.level=village",
         "ok": true,
         "detail": null
       },
       {
         "key": "screenshot",
         "label": "Skärmbild sparad: 1200x650-byn-med-rivaler.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "rival-debug",
+        "label": "rival n=4 show=1 d=480m scale=1.2 visible=4 cal=1 game=1",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "rival-proj",
+        "label": "skärmkoord: kvarnk:425,266|prästg:792,261|bergsm:727,328|torget:461,407",
         "ok": true,
         "detail": null
       },

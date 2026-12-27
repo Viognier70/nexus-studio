@@ -201,45 +201,42 @@ export const AI_COMPETITORS: readonly Competitor[] = [
   // adaptSensitivity: gör lite, sneglar knappt. Rör sig men i
   // sköldpaddstempo. Spelaren kan förbi men driften tillbaka mot
   // baseline är seg — historisk närvaro som håller emot.
+  // ORDER 411d (Anders 2026-12-27) — val 2: buildingIds valda så alla fyra
+  // skyltar landar i HUD-fri zon på 1280×720 byn-vyn. Tidigare val stod
+  // bakom vänster/höger paneler eller i top-banners. Pixel-projektionen
+  // (sx ≈ 2.43·x + 0.81·z + 140, sy ≈ −0.30·x + 1.69·z + 179) har mätts
+  // mot debug-projektion i RivalDisplays → body.dataset.rivalProj. Mål:
+  // skärmkoordinater x∈[400,900], y∈[260,500], spridda minst 150 px.
   {
     id: 'npc-kvarnkrogen',
     name: 'Kvarnkrogen',
     businessClass: 'kvarterskrogen',
     reputation: 0.55,
-    buildingId: 'w611766162',
+    buildingId: 'w193810925', // centroid (103.8, 87.9), 110 sqm → skärm (463, 297)
     motion: { baseline: 0.55, adaptSensitivity: 0.20, learnRate: 0.02 }
   },
-  // Prästgatans krog — mellanting. Måttlig learnRate + måttlig
-  // adaptSensitivity. Sneglar på spelaren, rör sig i normalt tempo.
   {
     id: 'npc-prästgatans-krog',
     name: 'Prästgatans krog',
     businessClass: 'kvarterskrogen',
     reputation: 0.70,
-    buildingId: 'w611624852',
+    buildingId: 'w193810965', // centroid (267.7, 108.1), 91 sqm → skärm (878, 282)
     motion: { baseline: 0.70, adaptSensitivity: 0.55, learnRate: 0.07 }
   },
-  // Bergsmansöl — KÄNSLIG konkurrent (§2.3). Hög adaptSensitivity:
-  // målet dras kraftigt med spelaren. Snabb learnRate: rör sig
-  // snabbt mot målet. Ambitiös rival som lär sig när spelaren
-  // förbättras.
   {
     id: 'npc-bergsmansöl',
     name: 'Bergsmansöl',
     businessClass: 'ölkrogen',
     reputation: 0.50,
-    buildingId: 'w870510857',
+    buildingId: 'w193810948', // centroid (230.9, 140.5), 135 sqm → skärm (815, 348)
     motion: { baseline: 0.50, adaptSensitivity: 0.85, learnRate: 0.12 }
   },
-  // Torgets vinkällare — mellan-mellanting med hög baseline. Måttlig
-  // adaptSensitivity, låg-måttlig learnRate. Etablerad ort som rör
-  // sig försiktigt.
   {
     id: 'npc-torgets-vinkällare',
     name: 'Torgets vinkällare',
     businessClass: 'vinbaren',
     reputation: 0.65,
-    buildingId: 'w870510863',
+    buildingId: 'w193810967', // centroid (115.1, 163.5), 164 sqm → skärm (552, 421)
     motion: { baseline: 0.65, adaptSensitivity: 0.40, learnRate: 0.05 }
   }
 ] as const;
