@@ -100,6 +100,10 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
   const [zoom, setZoom] = useState<ZoomState | null>(null);
   // ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget.
   const [spinning, setSpinning] = useState(false);
+  // ORDER 411b Punkt 2 (Anders 2026-12-27) — snurret stannar här; G02d visar
+  // landet tänt och en "Zooma in"-knapp. OBS: måste stå FÖRE if (!data) för
+  // React rules of hooks (alla hooks anropas i samma ordning varje render).
+  const [landedTarget, setLandedTarget] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -166,8 +170,8 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
   // snurret är spelaren i G02d — globen står still, landet är tänt men
   // namnet visas inte. Spelaren klickar "Zooma in" för att gå till G03a.
   // Det här skiljer G02d tydligt från G03a i skärmbilderna och ger spelaren
-  // en kort stund att se vilket land som landades.
-  const [landedTarget, setLandedTarget] = useState<string | null>(null);
+  // en kort stund att se vilket land som landades. (landedTarget-hook är
+  // flyttad upp till före if (!data)-returen.)
   function handleSpin() {
     if (spinning) return;
     setSpinning(true);
@@ -299,19 +303,29 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
                   ? (lang === 'sv' ? 'Snurrar…' : 'Spinning…')
                   : (lang === 'sv' ? 'Tryck för att snurra' : 'Press to spin')}
               </button>
-              {/* ORDER 411b Punkt 2 (Anders 2026-12-27) — G02d visar landet
-                  tänt, spelaren klickar Zooma in för att gå vidare till G03a. */}
-              {landedTarget && !spinning && (
-                <button
-                  type="button"
-                  className="nx-jordglob-zoom-btn"
-                  data-testid="jordglob-zoom-into"
-                  onClick={handleZoomIntoLanded}
-                  style={{ marginTop: 8 }}
-                >
-                  {lang === 'sv' ? 'Zooma in' : 'Zoom in'}
-                </button>
-              )}
+              {/* ORDER 411b Punkt 2 + ORDER 411c Punkt 1 (Anders 2026-12-27)
+                  — G02d: landet tänt, NAMNET SYNS, "Zooma in" med spelets
+                  knappstil. */}
+              {landedTarget && !spinning && (() => {
+                const country = data.world.find((c) => c.id === landedTarget);
+                const name = country ? country.n[lang === 'sv' ? 0 : 1] : landedTarget;
+                return (
+                  <div className="nx-jordglob-landed" data-testid="jordglob-landed">
+                    <span className="nx-practice-exam-cap">
+                      {lang === 'sv' ? 'Stannade på' : 'Stopped on'}
+                    </span>
+                    <h2 className="nx-practice-exam-title" data-testid="jordglob-landed-name">{name}</h2>
+                    <button
+                      type="button"
+                      className="nx-button nx-jordglob-zoom-btn"
+                      data-testid="jordglob-zoom-into"
+                      onClick={handleZoomIntoLanded}
+                    >
+                      {lang === 'sv' ? 'Zooma in' : 'Zoom in'}
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
             {/* ORDER 409c (Anders 2026-12-26) — "Välj plats själv" per D21
              * del 3 v3: en lista med de vinländer som har zoom-data, så
@@ -540,6 +554,10 @@ function GlobeMesh({ data, statusById, litId, onPick, lang, spinning }: GlobeMes
   const R = 1;
   const linesGeom = useMemo(() => buildLineSegments(data, statusById, litId, R + 0.002), [data, statusById, litId]);
   const litLinesGeom = useMemo(() => buildLitLines(data, litId, R + 0.004), [data, litId]);
+  // ORDER 411c Punkt 1 (Anders 2026-12-27) — ljus landyta mot mörkt hav:
+  // equirectangular canvas-texture där hav är mörkt, vinländer är i statusfärg
+  // och icke-vinland är dämpat ljust. Appliceras på sphere som albedo.
+  const landTexture = useMemo(() => buildLandTexture(data, statusById, litId), [data, statusById, litId]);
   // ORDER 411 Del C — snurr-animationen enligt D21 del 3 v3 (globen.js spin):
   // easeOutCubic över 3.2 s, två varv runt Y-axeln. Globen roterar; när
   // spinning blir false av föräldern (JordglobView.handleSpin timer) landar
@@ -566,12 +584,12 @@ function GlobeMesh({ data, statusById, litId, onPick, lang, spinning }: GlobeMes
   return (
     <group ref={groupRef}>
       <mesh>
-        <sphereGeometry args={[R, 64, 64]} />
-        <meshStandardMaterial color={OCEAN_COLOR} roughness={0.9} />
+        <sphereGeometry args={[R, 128, 128]} />
+        <meshStandardMaterial map={landTexture} roughness={0.85} />
       </mesh>
 
       <lineSegments geometry={linesGeom}>
-        <lineBasicMaterial vertexColors transparent opacity={0.95} linewidth={1} />
+        <lineBasicMaterial vertexColors transparent opacity={0.75} linewidth={1} />
       </lineSegments>
 
       {litLinesGeom && (
@@ -727,6 +745,50 @@ function buildLitLines(data: Globdata, litId: string | null, r: number): THREE.B
 function geomRings(g: GeoJsonGeom): number[][][] {
   if (g.type === 'Polygon') return g.coordinates;
   return g.coordinates.flat();
+}
+
+// ORDER 411c Punkt 1 (Anders 2026-12-27) — equirectangular canvas-texture
+// som läggs på globens sphere: mörkt hav + ljusa statusfärgade landområden.
+// Projektion: lon → x (0..W), lat → y (0..H), dvs enkel plate-carrée. Vi
+// använder W=2048, H=1024 så landgränser är skarpa nog på sphere-ytan.
+function buildLandTexture(data: Globdata, statusById: Map<string, string>, litId: string | null): THREE.CanvasTexture {
+  const W = 2048;
+  const H = 1024;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  // Mörkt hav.
+  ctx.fillStyle = OCEAN_COLOR;
+  ctx.fillRect(0, 0, W, H);
+  // Rita varje land. Vinländer i statusfärg, övriga i dämpat ljust.
+  for (const country of data.world) {
+    const lit = litId === country.id;
+    const fill = lit
+      ? LIT_COLOR
+      : country.w
+        ? (STATUS_FILL[statusById.get(country.id) || country.st || 'ny'] || STATUS_FILL.ny)
+        : LAND_NO_WINE;
+    ctx.fillStyle = fill;
+    const rings = geomRings(country.g);
+    for (const ring of rings) {
+      ctx.beginPath();
+      for (let i = 0; i < ring.length; i++) {
+        const lon = ring[i][0];
+        const lat = ring[i][1];
+        const x = ((lon + 180) / 360) * W;
+        const y = ((90 - lat) / 180) * H;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
 }
 
 // ORDER 411b Punkt 5 (Anders 2026-12-27) — distrikt-vy för ITA/ESP/PRT/USA.
