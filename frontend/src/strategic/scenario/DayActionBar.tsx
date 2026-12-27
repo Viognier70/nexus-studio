@@ -36,6 +36,7 @@ import { scheduleSlotsUsed } from '../knowledge/pavilionVisit';
 import { MedalShelf } from '../knowledge/ui/MedalShelf';
 import { bankBelowZeroWarning, bankDiagnosisInWords, settlementInWords } from '../economy/BankDialog';
 import { capitalRows } from '../economy/capitalsBokslut';
+import { rivalsBokslut } from '../economy/rivalsBokslut';
 import { stockForecast } from '../../sim/stockForecast';
 import { eventsSince } from '../../sim/serviceEvents';
 import { numberWord } from '../simulation/eveningAccount';
@@ -435,6 +436,22 @@ export function DayActionBar({ onOpenHouse, onOpenBank, onOpenNewspaper, onOpenB
                     )}
                     {r.flagged && (
                       <span className="nx-small nx-muted" data-testid={`capital-${r.capital}-flag`}> — FLAGGAD: {r.flagged}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {/* ORDER 410 Del 5.2 (Anders 2026-12-26) — bokslutet visar hur
+                  många gäster som gick till varje konkurrent och det viktigaste
+                  skälet (pris, rykte eller meny). Läser från sim/village.ts
+                  whereGuestsWent(state); absolut gäst-antal per rival är inte
+                  modellerat — flaggat per rad. */}
+              <ul className="nxs-rivals-rows" data-testid="rivals-rows" style={{ marginTop: 'calc(8 * var(--nx-u))', paddingLeft: '1.2em' }}>
+                {rivalsBokslut(sim).map((r) => (
+                  <li key={r.rivalId} data-testid={`rival-${r.rivalId}`} data-rival={r.rivalId} data-reason={r.mainReason}>
+                    <strong>{r.rivalId}</strong>{' '}
+                    <span>vann i {r.topPickedBy} gäst-{r.topPickedBy === 1 ? 'typ' : 'typer'}, skäl: {r.mainReason}</span>
+                    {r.flagged && (
+                      <span className="nx-small nx-muted" data-testid={`rival-${r.rivalId}-flag`}> — FLAGGAD: {r.flagged}</span>
                     )}
                   </li>
                 ))}
