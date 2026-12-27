@@ -10,13 +10,60 @@
         "detail": null
       },
       {
-        "key": "crash",
-        "label": "Fel: page.waitForSelector: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n",
+        "key": "register",
+        "label": "Registrering klar",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "Öppningen hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice",
+        "label": "Övningsrummet öppnat",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "jordglob-mounted",
+        "label": "Jordgloben är monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G01",
+        "label": "G01-vila sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G02d",
+        "label": "G02d-stannat sparad (globen stilla, landet tänt, Zooma in-knapp syns)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G03a",
+        "label": "G03a-zoom-landet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G03b",
+        "label": "G03b-distriktet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G06-skip",
+        "label": "Nivåer-knappen ej hittad (kräver globen i view)",
         "ok": false,
         "detail": null
       }
-    ],
-    "error": "page.waitForSelector: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n"
+    ]
   },
   {
     "viewport": "1200x650",
