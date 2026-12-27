@@ -1,11 +1,11 @@
 {
-  "subcategoryId": "stensota.provning",
+  "subcategoryId": "stensota.provning-sensorik",
   "note": "ORDER 409 Del 3 — provningsteknikens övningar (F6 Det blinda glaset, F2 Sortera).",
   "tasks": [
     {
       "id": "provning-ljus-till-mork-F2",
       "form": "F2",
-      "subcategoryId": "stensota.provning",
+      "subcategoryId": "stensota.provning-sensorik",
       "prompt": { "sv": "Sortera vintyperna från ljusast till mörkast.", "en": "Sort the wine types from lightest to darkest." },
       "approved": false, "flagged": true,
       "items": ["Rosévin", "Lätt rödvin", "Medelfyllig rött", "Fylligt rött"],
@@ -14,7 +14,7 @@
     {
       "id": "blind-nebbiolo-F6",
       "form": "F6",
-      "subcategoryId": "stensota.provning",
+      "subcategoryId": "stensota.provning-sensorik",
       "prompt": { "sv": "Vilket vin är det blinda glaset?", "en": "Which wine is in the blind glass?" },
       "approved": false, "flagged": true,
       "clues": [

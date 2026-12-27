@@ -93,37 +93,79 @@ export interface ExamState {
  * de utan innehåll visas som "Kommer snart"-silhuetter.
  */
 export const SUBCATEGORIES: Subcategory[] = [
-  // ---------- Stensöta (sommelier) ----------
-  // Första omgångens innehåll. Underkategorierna är det stora dragen i
-  // sommelierens värld: vinländer/druvor (vinkartan + jordgloben F4),
-  // provningsteknik (F6 det blinda glaset), glas och bestick (F5 lägg
-  // på plats), dryckerna utanför vinet (öl/sprit/alkoholfritt).
+  // ---------- Stensöta (sommelier) — ORDER 411b Punkt 3 (Anders 2026-12-27) ----------
+  // Tio underkategorier enligt Anders beslut 2026-12-27. Bestick hör till
+  // Gastronomiska teatern (service) — behålls i gastteater.bestick. Befintliga
+  // frågor flyttas till rätt underkategori; inga nya frågor skrivs i denna
+  // order.
   {
-    id: 'stensota.vinlander',
+    id: 'stensota.provning-sensorik',
     pavilionId: 'stensota',
-    nameSv: 'Vinländer och druvor',
-    nameEn: 'Wine countries and grapes',
-    forms: ['F1', 'F2', 'F4']
-  },
-  {
-    id: 'stensota.provning',
-    pavilionId: 'stensota',
-    nameSv: 'Provningsteknik',
-    nameEn: 'Tasting technique',
+    nameSv: 'Provning och sensorik',
+    nameEn: 'Tasting and sensory',
     forms: ['F6', 'F1']
   },
   {
-    id: 'stensota.glas',
+    id: 'stensota.druvsorter',
     pavilionId: 'stensota',
-    nameSv: 'Glas och bestick',
-    nameEn: 'Glasses and cutlery',
+    nameSv: 'Druvsorter',
+    nameEn: 'Grape varieties',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'stensota.vitikultur-hallbarhet',
+    pavilionId: 'stensota',
+    nameSv: 'Vitikultur och hållbarhet',
+    nameEn: 'Viticulture and sustainability',
+    forms: ['F1', 'F8']
+  },
+  {
+    id: 'stensota.vinifiering-mousserande',
+    pavilionId: 'stensota',
+    nameSv: 'Vinifiering och mousserande',
+    nameEn: 'Vinification and sparkling',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'stensota.klassiska-vinlander',
+    pavilionId: 'stensota',
+    nameSv: 'Klassiska vinländer',
+    nameEn: 'Classical wine countries',
+    forms: ['F1', 'F2', 'F4']
+  },
+  {
+    id: 'stensota.nya-varlden-norden',
+    pavilionId: 'stensota',
+    nameSv: 'Nya världen och Norden',
+    nameEn: 'The New World and the Nordics',
+    forms: ['F1', 'F2', 'F4']
+  },
+  {
+    id: 'stensota.etiketter-ursprung',
+    pavilionId: 'stensota',
+    nameSv: 'Etiketter och ursprung',
+    nameEn: 'Labels and origin',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'stensota.mat-dryck',
+    pavilionId: 'stensota',
+    nameSv: 'Mat och dryck',
+    nameEn: 'Food and drink',
+    forms: ['F1', 'F2']
+  },
+  {
+    id: 'stensota.vinservice-glas',
+    pavilionId: 'stensota',
+    nameSv: 'Vinservice och glas',
+    nameEn: 'Wine service and glasses',
     forms: ['F5', 'F1']
   },
   {
-    id: 'stensota.ovriga-drycker',
+    id: 'stensota.starkvin-sprit-ol-alkoholfritt',
     pavilionId: 'stensota',
-    nameSv: 'Övriga drycker',
-    nameEn: 'Other beverages',
+    nameSv: 'Starkvin, sprit, öl och alkoholfritt',
+    nameEn: 'Fortified wine, spirits, beer and non-alcoholic',
     forms: ['F1', 'F8']
   },
 

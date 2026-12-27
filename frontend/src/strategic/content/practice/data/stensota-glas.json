@@ -1,11 +1,11 @@
 {
-  "subcategoryId": "stensota.glas",
+  "subcategoryId": "stensota.vinservice-glas",
   "note": "ORDER 409 Del 3 — glas och bestick (F5 Lägg på plats).",
   "tasks": [
     {
       "id": "glas-barolo-F1",
       "form": "F1",
-      "subcategoryId": "stensota.glas",
+      "subcategoryId": "stensota.vinservice-glas",
       "prompt": { "sv": "Para ihop glastypen med drycken.", "en": "Match the glass type with the drink." },
       "approved": false, "flagged": true,
       "pairs": [

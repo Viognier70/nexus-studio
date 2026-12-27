@@ -5,14 +5,16 @@ import type { PracticeResult } from '../types';
 
 describe('ORDER 409 Del 6 — portfolio-evidens', () => {
   it('skapar en evidens-rad per genomförd övningsunderkategori', () => {
+    // ORDER 411b Punkt 3 (Anders 2026-12-27) — stensota.glas är ersatt av
+    // stensota.vinservice-glas. Bestick flyttat till Gastronomiska teatern.
     const results: PracticeResult[] = [
-      { subcategoryId: 'stensota.glas', rounds: 3, correct: 14, wrong: 1, lastRoundCorrect: 5, prevRoundCorrect: 4, lastRoundAt: '2026-12-26T18:00:00Z' },
-      { subcategoryId: 'stensota.provning', rounds: 0, correct: 0, wrong: 0, lastRoundCorrect: 0, prevRoundCorrect: null, lastRoundAt: null }
+      { subcategoryId: 'stensota.vinservice-glas', rounds: 3, correct: 14, wrong: 1, lastRoundCorrect: 5, prevRoundCorrect: 4, lastRoundAt: '2026-12-26T18:00:00Z' },
+      { subcategoryId: 'stensota.provning-sensorik', rounds: 0, correct: 0, wrong: 0, lastRoundCorrect: 0, prevRoundCorrect: null, lastRoundAt: null }
     ];
     const rows = practiceEvidence(results);
     expect(rows).toHaveLength(1);
-    expect(rows[0].subcategoryId).toBe('stensota.glas');
-    expect(rows[0].textSv).toBe('Glas och bestick: 14 av 15 rätt i övning');
+    expect(rows[0].subcategoryId).toBe('stensota.vinservice-glas');
+    expect(rows[0].textSv).toBe('Vinservice och glas: 14 av 15 rätt i övning');
     expect(rows[0].axis).toBe('gora');
   });
 

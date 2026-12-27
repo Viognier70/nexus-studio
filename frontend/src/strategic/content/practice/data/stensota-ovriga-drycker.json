@@ -1,11 +1,11 @@
 {
-  "subcategoryId": "stensota.ovriga-drycker",
+  "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
   "note": "ORDER 409 Del 3 — övriga drycker (öl, sprit, alkoholfritt). Anders 2026-12-26 (iter 6): MALL för F7/F8, inte godkänt innehåll. Inga varumärken.",
   "tasks": [
     {
       "id": "rakna-chanpagne-tempC-F7",
       "form": "F7",
-      "subcategoryId": "stensota.ovriga-drycker",
+      "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
       "prompt": { "sv": "Vid vilken temperatur i grader Celsius serveras en icke-årgångs-champagne klassiskt?", "en": "At what temperature (°C) is a non-vintage champagne classically served?" },
       "approved": false, "flagged": true,
       "unit": "°C",
@@ -15,7 +15,7 @@
     {
       "id": "vad-ar-fel-ol-F8",
       "form": "F8",
-      "subcategoryId": "stensota.ovriga-drycker",
+      "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
       "prompt": { "sv": "Vad är fel i serveringen av fatölen? Markera felen.", "en": "What is wrong with the draught beer service? Mark the errors." },
       "approved": false, "flagged": true,
       "sceneImageId": "placeholder.fatol",
