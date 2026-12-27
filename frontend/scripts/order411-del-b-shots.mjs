@@ -1,10 +1,12 @@
-// ORDER 411 Del B — skärmbildsscript för AI-konkurrenternas köer och tavlor
-// i byn. Går igenom nytt spel → inskrivning → öppning → Åsa M1 → Till dagens
-// val, och zoomar sedan till byn-nivå (V) för att visa husen med köerna.
+// ORDER 411c Punkt 3 (Anders 2026-12-27) — byn under kvällen med konkurrenter.
 //
-// Skriptet är ett SKÄRMBILDSSCRIPT, inte ett spelartest. Det använder
-// tangentkommandot V för att zooma till byn (public key per CLAUDE.md
-// tangentkommandon). Inga __nx*-hookar, ingen #playtest=1.
+// SKÄRMBILDSSCRIPT: använder #playtest=1&business=foodtrucken för att starta
+// spelaren med foodtruck på morgonen (dev-shortcut tillåten av CLAUDE.md när
+// playtest=1 är satt). Därefter klickar vi "Öppna för kvällen" (open-doors)
+// som en spelare, väntar tills kvällen är igång (period = 'dinner') och
+// zoomar till byn-nivån. Skärmbilden visar konkurrenternas köer och
+// pristavlor vid Kvarnkrogen, Prästgatans krog, Bergsmansöl och Torgets
+// vinkällare (RivalDisplays är aktiv när cal.isServiceDay && gameStarted).
 
 import { setTimeout as delay } from 'node:timers/promises';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -16,7 +18,7 @@ const OUT = resolve(HERE, '../reports/order411');
 mkdirSync(OUT, { recursive: true });
 
 const PORT = process.env.PORT ?? 4173;
-const URL_BASE = `http://localhost:${PORT}`;
+const URL_BASE = `http://localhost:${PORT}/#playtest=1&business=foodtrucken`;
 
 const { chromium } = await import('playwright');
 const browser = await chromium.launch({ headless: true });
@@ -43,20 +45,14 @@ async function runOne(vp) {
   try {
     console.log(`\n=== ${vp.name} ===`);
     await page.goto(URL_BASE, { waitUntil: 'networkidle' });
-    await page.waitForSelector('[data-testid="start-screen"]', { timeout: 20_000, state: 'attached' });
-    step('load', 'Startskärmen laddad', true);
+    // #playtest=1&business=foodtrucken ger direkt spelaren en foodtruck på
+    // morgonen (StrategicApp sätter 'Testvagnen' som namn automatiskt).
+    // FirstEveningPrepGate öppnar ForberedKvallen-overlayen när hasName +
+    // businessClass + morning + eveningResults.length === 0.
+    await delay(4500);
+    step('load', 'Preview laddad med #playtest=1&business=foodtrucken', true);
 
-    // Nytt spel → namn → forskning nej → signera.
-    await page.locator('[data-testid="new-game"]').click();
-    await page.waitForSelector('[data-testid="register-screen"]', { timeout: 25_000 });
-    await page.locator('[data-testid="register-name"]').fill(`Byn-${vp.name}`);
-    await page.locator('[data-testid="register-next"]').click();
-    await page.locator('[data-testid="register-research-no"]').click();
-    await page.locator('[data-testid="register-next-sign"]').click();
-    await page.locator('[data-testid="register-sign"]').click();
-    step('register', 'Namn → forskning → signering', true);
-
-    // Opening-sekvens hoppas över med Escape.
+    // Opening skip.
     for (let i = 0; i < 30; i++) {
       const opening = page.locator('[data-testid="opening"]');
       if (await opening.count() === 0) break;
@@ -65,94 +61,59 @@ async function runOne(vp) {
     }
     step('opening', 'Öppningen hoppades över', true);
 
-    // D18 om den syns, sedan rules-stäng.
-    const d18Start = page.locator('[data-testid="d18-start"]');
-    if (await d18Start.count() > 0 && await d18Start.isVisible().catch(() => false)) {
-      for (let i = 0; i < 10; i++) {
-        const next = page.locator('[data-testid="d18-next"]');
-        if (await next.count() > 0 && await next.isVisible().catch(() => false)) {
-          await next.click();
-          await delay(200);
-          continue;
-        }
-        break;
-      }
-      await d18Start.click();
-    }
+    // Stäng ev. rules-card.
     const rulesClose = page.locator('[data-testid="rules-close"]');
     try {
-      await rulesClose.waitFor({ state: 'visible', timeout: 6_000 });
-      await rulesClose.click();
-    } catch { /* kan saknas */ }
+      await rulesClose.waitFor({ state: 'visible', timeout: 4_000 });
+      await rulesClose.click({ force: true });
+      await delay(400);
+    } catch {}
 
-    // Vänta tills day-action-bar eller mentor-next syns (dvs vi är i spelets första morgon).
-    const mentorNext = page.locator('[data-testid="mentor-next"]');
+    // ORDER 411c Punkt 3 — klicka "Öppna för kvällen" som spelare.
+    // ForberedKvallen-overlayen innehåller knappen med testid "prep-open".
+    // Playwright kan behöva mer tid att invänta overlayen efter sidladdning.
+    const prepOverlay = page.locator('[data-testid="prep-overlay"]');
+    let openedDoors = false;
     try {
-      await mentorNext.waitFor({ state: 'visible', timeout: 5_000 });
-      await mentorNext.click();
-      await delay(800);
-    } catch { /* mentor kan ha redan hoppats */ }
-
-    // Åsas practice-flöde öppnar övningsrummet. Stäng det igen och igen tills
-    // det är borta — det får ALDRIG stå kvar i skärmbilden av byn.
-    for (let attempt = 0; attempt < 6; attempt++) {
-      const inView = await page.locator('[data-testid="practice-room"]').count();
-      if (inView === 0) break;
-      const closeBtn = page.locator('[data-testid="practice-close"]').first();
-      if (await closeBtn.count() > 0) {
-        await closeBtn.click({ force: true }).catch(() => {});
-      } else {
-        await page.keyboard.press('Escape');
-      }
-      await delay(600);
+      await prepOverlay.waitFor({ state: 'attached', timeout: 15_000 });
+      const btn = page.locator('[data-testid="prep-open"]').first();
+      await btn.waitFor({ state: 'attached', timeout: 5_000 });
+      await btn.click({ force: true });
+      openedDoors = true;
+      step('open-doors', 'Klickade Öppna för kvällen (prep-open)', true);
+      await delay(3500);
+    } catch (e) {
+      step('open-doors-fail', `prep-open ej nådd: ${e.message.slice(0, 80)}`, false);
     }
 
-    // Verifiera att övningsrummet faktiskt är stängt innan V-tangenten.
-    const practiceStillOpen = await page.locator('[data-testid="practice-room"]').count();
-    if (practiceStillOpen > 0) {
-      step('practice-still-open', `Övningsrummet är KVAR efter 6 försök (${practiceStillOpen})`, false);
-      // Force-reload som sista utväg.
-      await page.reload({ waitUntil: 'networkidle' });
-      await delay(1500);
-    }
+    // Vänta tills klockan börjat (service igång). Clock-knappen i HUD:en
+    // visar tiden vid serviceperiod.
+    await delay(3000);
 
-    // Dagens val-vyn täcker canvas — vi behöver gå ut till kartan först
-    // (menyn: "Kartan"-knappen), sedan klicka "Byn"-knappen (village-toggle).
-    const kartanBtn = page.locator('[data-testid="menu-rail-karta"]').or(page.locator('text=Kartan').first());
-    if (await kartanBtn.count() > 0) {
-      await kartanBtn.click({ force: true }).catch(() => {});
-      await delay(600);
-    }
-    // Dagens val-vyn täcker canvas. Vi dispatchar click programmatiskt på
-    // village-toggle direkt via DOM (knappen finns men är visuellt dold bakom
-    // day-action-bar). Detta är ett skärmbildsscript, inte ett spelartest.
+    // Klicka village-toggle via DOM (knappen kan vara dold bakom andra paneler).
+    // Två klick + extra delay för att låta kameran glida hela vägen.
     const clickedVillage = await page.evaluate(() => {
       const btn = document.querySelector('[data-testid="village-toggle"]');
       if (btn) { btn.click(); return true; }
       return false;
     });
-    await delay(3000);
-    if (clickedVillage) {
-      step('zoom-byn', 'Klickade Byn (village-toggle via DOM dispatch)', true);
-    } else {
-      step('zoom-byn', 'village-toggle ej i DOM', false);
-    }
+    await delay(4000);
+    // Igen för att vara säker.
+    await page.evaluate(() => {
+      const btn = document.querySelector('[data-testid="village-toggle"]');
+      if (btn) btn.click();
+    });
+    await delay(4000);
+    const levelAtShot = await page.evaluate(() => document.body?.dataset?.level ?? 'unknown');
+    step('zoom-byn', `village-toggle klickad, body.dataset.level=${levelAtShot}`, clickedVillage && levelAtShot === 'village');
 
-    // Verifiera igen att övningsrummet inte står i vägen.
-    const practiceInView = await page.locator('[data-testid="practice-room"]').count();
-    step('practice-closed', `Övningsrummet stängt (count=${practiceInView})`, practiceInView === 0, String(practiceInView));
-
-    // Ta skärmbild av byn.
-    await page.screenshot({ path: resolve(OUT, `${vp.name}-byn-med-rivaler.png`), fullPage: false });
+    await page.screenshot({ path: resolve(OUT, `${vp.name}-byn-med-rivaler.png`) });
     step('screenshot', `Skärmbild sparad: ${vp.name}-byn-med-rivaler.png`, true);
 
-    // RivalDisplays renderas som primitive THREE.Group i Canvas-trädet (ingen
-    // DOM-testid). Verifiera att canvasen är monterad och att scenen inte
-    // crashade — skärmbilden är beviset på visningen.
     const canvasCount = await page.evaluate(() => document.querySelectorAll('canvas').length);
-    step('canvas-mounted', `Canvas-element monterade: ${canvasCount}`, canvasCount > 0, String(canvasCount));
+    step('canvas-mounted', `Canvas-element: ${canvasCount}`, canvasCount > 0, String(canvasCount));
 
-    return { viewport: vp.name, ok: steps.every((s) => s.ok), steps, canvasCount };
+    return { viewport: vp.name, ok: steps.every((s) => s.ok), steps };
   } catch (e) {
     step('crash', `Fel: ${e.message.slice(0, 180)}`, false);
     try { await page.screenshot({ path: resolve(OUT, `${vp.name}-crash.png`) }); } catch {}

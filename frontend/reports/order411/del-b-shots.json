@@ -5,13 +5,7 @@
     "steps": [
       {
         "key": "load",
-        "label": "Startskärmen laddad",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "register",
-        "label": "Namn → forskning → signering",
+        "label": "Preview laddad med #playtest=1&business=foodtrucken",
         "ok": true,
         "detail": null
       },
@@ -22,16 +16,16 @@
         "detail": null
       },
       {
-        "key": "zoom-byn",
-        "label": "Klickade Byn (village-toggle via DOM dispatch)",
+        "key": "open-doors",
+        "label": "Klickade Öppna för kvällen (prep-open)",
         "ok": true,
         "detail": null
       },
       {
-        "key": "practice-closed",
-        "label": "Övningsrummet stängt (count=0)",
+        "key": "zoom-byn",
+        "label": "village-toggle klickad, body.dataset.level=village",
         "ok": true,
-        "detail": "0"
+        "detail": null
       },
       {
         "key": "screenshot",
@@ -41,12 +35,11 @@
       },
       {
         "key": "canvas-mounted",
-        "label": "Canvas-element monterade: 3",
+        "label": "Canvas-element: 1",
         "ok": true,
-        "detail": "3"
+        "detail": "1"
       }
-    ],
-    "canvasCount": 3
+    ]
   },
   {
     "viewport": "1200x650",
@@ -54,13 +47,7 @@
     "steps": [
       {
         "key": "load",
-        "label": "Startskärmen laddad",
-        "ok": true,
-        "detail": null
-      },
-      {
-        "key": "register",
-        "label": "Namn → forskning → signering",
+        "label": "Preview laddad med #playtest=1&business=foodtrucken",
         "ok": true,
         "detail": null
       },
@@ -71,16 +58,16 @@
         "detail": null
       },
       {
-        "key": "zoom-byn",
-        "label": "Klickade Byn (village-toggle via DOM dispatch)",
+        "key": "open-doors",
+        "label": "Klickade Öppna för kvällen (prep-open)",
         "ok": true,
         "detail": null
       },
       {
-        "key": "practice-closed",
-        "label": "Övningsrummet stängt (count=0)",
+        "key": "zoom-byn",
+        "label": "village-toggle klickad, body.dataset.level=village",
         "ok": true,
-        "detail": "0"
+        "detail": null
       },
       {
         "key": "screenshot",
@@ -90,11 +77,10 @@
       },
       {
         "key": "canvas-mounted",
-        "label": "Canvas-element monterade: 3",
+        "label": "Canvas-element: 1",
         "ok": true,
-        "detail": "3"
+        "detail": "1"
       }
-    ],
-    "canvasCount": 3
+    ]
   }
 ]
