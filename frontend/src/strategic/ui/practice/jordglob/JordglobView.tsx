@@ -40,10 +40,22 @@ const LIT_COLOR = '#f0cd82';
 type Mode = 'globe' | 'zoom' | 'questions';
 
 /** Länder som kan väljas direkt via knapp i stället för att snurras fram i
- * 3D. Lägg till fler här när globdata.json har distrikt-data för dem. */
+ * 3D. Lägg till fler här när globdata.json har distrikt-data för dem.
+ *
+ * ORDER 410 Del 6.3 (Anders 2026-12-26) — Anders vill ha distrikt för fler
+ * länder i ordning: Italien, Spanien, Portugal, Tyskland → USA, AU, NZ, ZA →
+ * Österrike, Grekland, Ungern, Chile, Argentina. Bygg-ut flaggas i rapporten
+ * — just nu är bara Frankrike med full distrikt-data i globdata.json. */
 const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
   { id: 'FRA' }
 ];
+
+/** ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget: spelaren trycker
+ * "Tryck för att snurra", globen snurrar, saktar in, landar på ett land och
+ * zoomar in. Länderna som kan landas på är de som har distrikt-data; tills
+ * fler länder läggs till landar snurret alltid på Frankrike. */
+const SPIN_DURATION_MS = 1800; // snurr + inbromsning (D21 del 3 v3 G02a-d)
+const SPIN_LANDABLE: readonly string[] = ['FRA'];
 
 interface ZoomState {
   country: string; // 'FRA' etc.
@@ -67,6 +79,8 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
   const [litId, setLitId] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('globe');
   const [zoom, setZoom] = useState<ZoomState | null>(null);
+  // ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget.
+  const [spinning, setSpinning] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -107,6 +121,24 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
       setZoom({ country: 'FRA', level: 'land', litKey: null, regionId: 'fr', regionNameSv: 'Frankrike', regionNameEn: 'France' });
       setMode('zoom');
     }
+  }
+
+  // ORDER 410 Del 6.1 — snurr-läget: spelaren trycker "Tryck för att snurra",
+  // globen "snurrar" (SPIN_DURATION_MS), landar på ett slumpat landable-land
+  // (bara FRA just nu), och zoomar in. Full animation per D21 del 3 v3
+  // G02a-G02d ÄR INTE implementerad; detta är snurr-flödets skelett.
+  function handleSpin() {
+    if (spinning) return;
+    setSpinning(true);
+    const target = SPIN_LANDABLE[Math.floor(Math.random() * SPIN_LANDABLE.length)];
+    window.setTimeout(() => {
+      setSpinning(false);
+      const d = data;
+      if (!d) return;
+      const country = d.world.find((c) => c.id === target);
+      if (!country) return;
+      handleCountryPick(target, country.n[lang === 'sv' ? 0 : 1]);
+    }, SPIN_DURATION_MS);
   }
 
   function zoomPickDistrict(key: string, nameSv: string, nameEn: string) {
@@ -193,6 +225,23 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
 
           <aside className="nx-jordglob-panel">
             <Legend lang={lang} />
+            {/* ORDER 410 Del 6.1 (Anders 2026-12-26) — snurret är huvudsaken:
+                "Tryck för att snurra" → globen snurrar → landar → zoomar in → G4.
+                Full D21 del 3 v3 G02a-G02d-animation FLAGGAD i rapporten. */}
+            <div className="nx-jordglob-spin" data-testid="jordglob-spin">
+              <button
+                type="button"
+                className="nx-jordglob-spin-btn"
+                data-testid="jordglob-spin-btn"
+                data-spinning={spinning}
+                onClick={handleSpin}
+                disabled={spinning}
+              >
+                {spinning
+                  ? (lang === 'sv' ? 'Snurrar…' : 'Spinning…')
+                  : (lang === 'sv' ? 'Tryck för att snurra' : 'Press to spin')}
+              </button>
+            </div>
             {/* ORDER 409c (Anders 2026-12-26) — "Välj plats själv" per D21
              * del 3 v3: en lista med de vinländer som har zoom-data, så
              * spelaren kan välja plats utan att behöva snurra fram den i
