@@ -1,7 +1,7 @@
 [
   {
     "viewport": "1280x720",
-    "ok": false,
+    "ok": true,
     "steps": [
       {
         "key": "load",
@@ -10,13 +10,43 @@
         "detail": null
       },
       {
-        "key": "crash",
-        "label": "Fel: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n",
-        "ok": false,
+        "key": "register",
+        "label": "Namn → forskning → signering",
+        "ok": true,
         "detail": null
+      },
+      {
+        "key": "opening",
+        "label": "Öppningen hoppades över",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "zoom-byn",
+        "label": "Klickade Byn (village-toggle via DOM dispatch)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "practice-closed",
+        "label": "Övningsrummet stängt (count=0)",
+        "ok": true,
+        "detail": "0"
+      },
+      {
+        "key": "screenshot",
+        "label": "Skärmbild sparad: 1280x720-byn-med-rivaler.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "canvas-mounted",
+        "label": "Canvas-element monterade: 3",
+        "ok": true,
+        "detail": "3"
       }
     ],
-    "error": "page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"register-screen\"]') to be visible\u001b[22m\n"
+    "canvasCount": 3
   },
   {
     "viewport": "1200x650",
@@ -42,9 +72,15 @@
       },
       {
         "key": "zoom-byn",
-        "label": "Zoomade till byn-nivå",
+        "label": "Klickade Byn (village-toggle via DOM dispatch)",
         "ok": true,
         "detail": null
+      },
+      {
+        "key": "practice-closed",
+        "label": "Övningsrummet stängt (count=0)",
+        "ok": true,
+        "detail": "0"
       },
       {
         "key": "screenshot",

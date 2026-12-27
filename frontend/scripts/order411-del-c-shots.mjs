@@ -105,17 +105,27 @@ async function runOne(vp) {
     await page.screenshot({ path: resolve(OUT, `${vp.name}-G01-vila.png`) });
     step('G01', 'G01-vila sparad', true);
 
-    // G02d — klicka "Tryck för att snurra", vänta på snurret, ta skärmbild.
+    // G02d — klicka "Tryck för att snurra". Snurret tar SPIN_DURATION_MS
+    // (3,2 s). Efter snurret är spelaren i G02d-läget: globen stilla,
+    // landet tänt. Zooma in-knappen dyker upp; spelaren klickar den för
+    // att gå till G03a. Vi tar skärmbilden EFTER att Zooma in-knappen
+    // syns (ett garanterat tecken på att vi är i G02d, inte i G03a).
     const spinBtn = page.locator('[data-testid="jordglob-spin-btn"]');
     await spinBtn.waitFor({ state: 'visible', timeout: 5_000 });
     await spinBtn.click();
-    // Snurret tar SPIN_DURATION_MS = 1800 ms + buffer.
-    await delay(2200);
-    await page.screenshot({ path: resolve(OUT, `${vp.name}-G02d-stannat.png`) });
-    step('G02d', 'G02d-stannat sparad (efter snurr)', true);
-
-    // Om snurret landade på FRA, zoom-vyn är på. Vänta på zoom.
+    const zoomIntoBtn = page.locator('[data-testid="jordglob-zoom-into"]');
     try {
+      await zoomIntoBtn.waitFor({ state: 'visible', timeout: 8_000 });
+      await delay(300);
+      await page.screenshot({ path: resolve(OUT, `${vp.name}-G02d-stannat.png`) });
+      step('G02d', 'G02d-stannat sparad (globen stilla, landet tänt, Zooma in-knapp syns)', true);
+    } catch {
+      step('G02d-fail', 'Zooma in-knappen dök inte upp efter snurret', false);
+    }
+
+    // G03a — klicka Zooma in för att gå till zoom-land vyn.
+    try {
+      await zoomIntoBtn.click();
       await page.waitForSelector('[data-testid="jordglob-zoom"]', { timeout: 5_000 });
       await delay(600);
       await page.screenshot({ path: resolve(OUT, `${vp.name}-G03a-zoom-landet.png`) });
@@ -141,6 +151,33 @@ async function runOne(vp) {
       }
     } catch (e) {
       step('zoom-wait', `Zoom-vy inte redo: ${e.message.slice(0, 100)}`, false);
+    }
+
+    // ORDER 411b Punkt 4 — G06 Nivåerna: gå tillbaka till globen och klicka
+    // "Nivåerna"-knappen.
+    try {
+      // Stäng alla öppna vyer med Escape, gå tillbaka till jordglob-globe-läget.
+      for (let i = 0; i < 5; i++) {
+        await page.keyboard.press('Escape');
+        await delay(200);
+      }
+      // Återgå till practice-room → jordgloben → "Nivåerna"-knappen.
+      const practiceLink = page.locator('[data-testid="practice-open-jordglob"]').first();
+      if (await practiceLink.count() > 0) {
+        await practiceLink.click().catch(() => {});
+        await delay(600);
+      }
+      const levelsBtn = page.locator('[data-testid="jordglob-open-levels"]');
+      if (await levelsBtn.count() > 0 && await levelsBtn.isVisible().catch(() => false)) {
+        await levelsBtn.click();
+        await delay(600);
+        await page.screenshot({ path: resolve(OUT, `${vp.name}-G06-nivaerna.png`) });
+        step('G06', 'G06-nivåerna sparad', true);
+      } else {
+        step('G06-skip', 'Nivåer-knappen ej hittad (kräver globen i view)', false);
+      }
+    } catch (e) {
+      step('G06-crash', `G06 fel: ${e.message.slice(0, 80)}`, false);
     }
 
     return { viewport: vp.name, ok: steps.filter((s) => !s.ok).length === 0, steps };

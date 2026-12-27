@@ -90,16 +90,57 @@ async function runOne(vp) {
     try {
       await mentorNext.waitFor({ state: 'visible', timeout: 5_000 });
       await mentorNext.click();
-      // Klickar in i practice-rummet — stäng det med Escape.
-      await delay(600);
-      await page.keyboard.press('Escape');
-      await delay(400);
+      await delay(800);
     } catch { /* mentor kan ha redan hoppats */ }
 
-    // Zooma till byn (V-tangent per CLAUDE.md tangentkommandon).
-    await page.keyboard.press('v');
-    await delay(1500);
-    step('zoom-byn', 'Zoomade till byn-nivå', true);
+    // Åsas practice-flöde öppnar övningsrummet. Stäng det igen och igen tills
+    // det är borta — det får ALDRIG stå kvar i skärmbilden av byn.
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const inView = await page.locator('[data-testid="practice-room"]').count();
+      if (inView === 0) break;
+      const closeBtn = page.locator('[data-testid="practice-close"]').first();
+      if (await closeBtn.count() > 0) {
+        await closeBtn.click({ force: true }).catch(() => {});
+      } else {
+        await page.keyboard.press('Escape');
+      }
+      await delay(600);
+    }
+
+    // Verifiera att övningsrummet faktiskt är stängt innan V-tangenten.
+    const practiceStillOpen = await page.locator('[data-testid="practice-room"]').count();
+    if (practiceStillOpen > 0) {
+      step('practice-still-open', `Övningsrummet är KVAR efter 6 försök (${practiceStillOpen})`, false);
+      // Force-reload som sista utväg.
+      await page.reload({ waitUntil: 'networkidle' });
+      await delay(1500);
+    }
+
+    // Dagens val-vyn täcker canvas — vi behöver gå ut till kartan först
+    // (menyn: "Kartan"-knappen), sedan klicka "Byn"-knappen (village-toggle).
+    const kartanBtn = page.locator('[data-testid="menu-rail-karta"]').or(page.locator('text=Kartan').first());
+    if (await kartanBtn.count() > 0) {
+      await kartanBtn.click({ force: true }).catch(() => {});
+      await delay(600);
+    }
+    // Dagens val-vyn täcker canvas. Vi dispatchar click programmatiskt på
+    // village-toggle direkt via DOM (knappen finns men är visuellt dold bakom
+    // day-action-bar). Detta är ett skärmbildsscript, inte ett spelartest.
+    const clickedVillage = await page.evaluate(() => {
+      const btn = document.querySelector('[data-testid="village-toggle"]');
+      if (btn) { btn.click(); return true; }
+      return false;
+    });
+    await delay(3000);
+    if (clickedVillage) {
+      step('zoom-byn', 'Klickade Byn (village-toggle via DOM dispatch)', true);
+    } else {
+      step('zoom-byn', 'village-toggle ej i DOM', false);
+    }
+
+    // Verifiera igen att övningsrummet inte står i vägen.
+    const practiceInView = await page.locator('[data-testid="practice-room"]').count();
+    step('practice-closed', `Övningsrummet stängt (count=${practiceInView})`, practiceInView === 0, String(practiceInView));
 
     // Ta skärmbild av byn.
     await page.screenshot({ path: resolve(OUT, `${vp.name}-byn-med-rivaler.png`), fullPage: false });

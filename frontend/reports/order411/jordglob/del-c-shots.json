@@ -41,7 +41,7 @@
       },
       {
         "key": "G02d",
-        "label": "G02d-stannat sparad (efter snurr)",
+        "label": "G02d-stannat sparad (globen stilla, landet tänt, Zooma in-knapp syns)",
         "ok": true,
         "detail": null
       },
@@ -52,8 +52,14 @@
         "detail": null
       },
       {
-        "key": "bourgogne-click",
-        "label": "Bourgogne-knappen inte hittad (skippar G03b/G04a)",
+        "key": "G03b",
+        "label": "G03b-distriktet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G06-skip",
+        "label": "Nivåer-knappen ej hittad (kräver globen i view)",
         "ok": false,
         "detail": null
       }
@@ -101,7 +107,7 @@
       },
       {
         "key": "G02d",
-        "label": "G02d-stannat sparad (efter snurr)",
+        "label": "G02d-stannat sparad (globen stilla, landet tänt, Zooma in-knapp syns)",
         "ok": true,
         "detail": null
       },
@@ -112,8 +118,14 @@
         "detail": null
       },
       {
-        "key": "bourgogne-click",
-        "label": "Bourgogne-knappen inte hittad (skippar G03b/G04a)",
+        "key": "G03b",
+        "label": "G03b-distriktet sparad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "G06-skip",
+        "label": "Nivåer-knappen ej hittad (kräver globen i view)",
         "ok": false,
         "detail": null
       }
