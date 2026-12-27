@@ -1,0 +1,116 @@
+{
+  "note": "ORDER 411b Punkt 5 (Anders 2026-12-27) — distrikt och underdistrikt per land. Namnen är offentliga ursprungsbeteckningar. Geometrier (polygoner) införs i följdorder från EU PDO-databasen (Candiago m.fl. 2022, CC BY 4.0) och UC Davis AVA (CC0). Underdistrikt bara där källan har dem (LEVERANSNOT.md D21 del 3 v3).",
+  "sources": {
+    "EU_PDO": {
+      "citation": "Candiago, S., Tscholl, S., Bassani, L., Fraga, H., Vigl, L.E. (2022). A geospatial inventory of regulatory information for wine Protected Designations of Origin in Europe. Scientific Data 9:394.",
+      "doi": "10.1038/s41597-022-01513-0",
+      "dataDoi": "10.6084/m9.figshare.c.5877659.v1",
+      "license": "CC BY 4.0"
+    },
+    "UC_Davis_AVA": {
+      "citation": "UC Davis AVA Project (American Viticultural Areas).",
+      "url": "https://avaproject.ucdavis.edu/",
+      "license": "CC0"
+    },
+    "landsgrans": {
+      "citation": "Natural Earth Data (Admin 0 countries)",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public Domain (CC0)"
+    }
+  },
+  "countries": {
+    "ITA": {
+      "nameSv": "Italien",
+      "nameEn": "Italy",
+      "source": "EU_PDO",
+      "districts": [
+        { "id": "piemonte", "nameSv": "Piemonte", "nameEn": "Piedmont", "subs": [
+          { "id": "barolo", "nameSv": "Barolo", "nameEn": "Barolo" },
+          { "id": "barbaresco", "nameSv": "Barbaresco", "nameEn": "Barbaresco" },
+          { "id": "asti", "nameSv": "Asti", "nameEn": "Asti" }
+        ]},
+        { "id": "toscana", "nameSv": "Toscana", "nameEn": "Tuscany", "subs": [
+          { "id": "chianti-classico", "nameSv": "Chianti Classico", "nameEn": "Chianti Classico" },
+          { "id": "montalcino", "nameSv": "Montalcino", "nameEn": "Montalcino" },
+          { "id": "bolgheri", "nameSv": "Bolgheri", "nameEn": "Bolgheri" }
+        ]},
+        { "id": "veneto", "nameSv": "Veneto", "nameEn": "Veneto", "subs": [
+          { "id": "valpolicella", "nameSv": "Valpolicella", "nameEn": "Valpolicella" },
+          { "id": "soave", "nameSv": "Soave", "nameEn": "Soave" },
+          { "id": "prosecco", "nameSv": "Prosecco (Conegliano-Valdobbiadene)", "nameEn": "Prosecco (Conegliano-Valdobbiadene)" }
+        ]},
+        { "id": "sicilien", "nameSv": "Sicilien", "nameEn": "Sicily", "subs": [
+          { "id": "etna", "nameSv": "Etna", "nameEn": "Etna" }
+        ]},
+        { "id": "kampanien", "nameSv": "Kampanien", "nameEn": "Campania", "subs": [] },
+        { "id": "emilia-romagna", "nameSv": "Emilia-Romagna", "nameEn": "Emilia-Romagna", "subs": [] }
+      ]
+    },
+    "ESP": {
+      "nameSv": "Spanien",
+      "nameEn": "Spain",
+      "source": "EU_PDO",
+      "districts": [
+        { "id": "rioja", "nameSv": "Rioja", "nameEn": "Rioja", "subs": [
+          { "id": "rioja-alta", "nameSv": "Rioja Alta", "nameEn": "Rioja Alta" },
+          { "id": "rioja-alavesa", "nameSv": "Rioja Alavesa", "nameEn": "Rioja Alavesa" },
+          { "id": "rioja-oriental", "nameSv": "Rioja Oriental", "nameEn": "Rioja Oriental" }
+        ]},
+        { "id": "ribera-del-duero", "nameSv": "Ribera del Duero", "nameEn": "Ribera del Duero", "subs": [] },
+        { "id": "priorat", "nameSv": "Priorat", "nameEn": "Priorat", "subs": [] },
+        { "id": "rias-baixas", "nameSv": "Rías Baixas", "nameEn": "Rías Baixas", "subs": [] },
+        { "id": "jerez", "nameSv": "Jerez", "nameEn": "Jerez (Sherry)", "subs": [
+          { "id": "jerez-superior", "nameSv": "Jerez Superior", "nameEn": "Jerez Superior" }
+        ]},
+        { "id": "penedes", "nameSv": "Penedès", "nameEn": "Penedès", "subs": [] },
+        { "id": "rueda", "nameSv": "Rueda", "nameEn": "Rueda", "subs": [] }
+      ]
+    },
+    "PRT": {
+      "nameSv": "Portugal",
+      "nameEn": "Portugal",
+      "source": "EU_PDO",
+      "districts": [
+        { "id": "douro", "nameSv": "Douro", "nameEn": "Douro", "subs": [
+          { "id": "baixo-corgo", "nameSv": "Baixo Corgo", "nameEn": "Baixo Corgo" },
+          { "id": "cima-corgo", "nameSv": "Cima Corgo", "nameEn": "Cima Corgo" },
+          { "id": "douro-superior", "nameSv": "Douro Superior", "nameEn": "Douro Superior" }
+        ]},
+        { "id": "alentejo", "nameSv": "Alentejo", "nameEn": "Alentejo", "subs": [] },
+        { "id": "vinho-verde", "nameSv": "Vinho Verde", "nameEn": "Vinho Verde", "subs": [] },
+        { "id": "dao", "nameSv": "Dão", "nameEn": "Dão", "subs": [] },
+        { "id": "bairrada", "nameSv": "Bairrada", "nameEn": "Bairrada", "subs": [] },
+        { "id": "madeira", "nameSv": "Madeira", "nameEn": "Madeira", "subs": [] },
+        { "id": "tejo", "nameSv": "Tejo", "nameEn": "Tejo", "subs": [] }
+      ]
+    },
+    "USA": {
+      "nameSv": "USA",
+      "nameEn": "USA",
+      "source": "UC_Davis_AVA",
+      "districts": [
+        { "id": "napa-valley", "nameSv": "Napa Valley", "nameEn": "Napa Valley", "subs": [
+          { "id": "oakville", "nameSv": "Oakville", "nameEn": "Oakville" },
+          { "id": "stags-leap", "nameSv": "Stags Leap District", "nameEn": "Stags Leap District" },
+          { "id": "rutherford", "nameSv": "Rutherford", "nameEn": "Rutherford" }
+        ]},
+        { "id": "sonoma-county", "nameSv": "Sonoma County", "nameEn": "Sonoma County", "subs": [
+          { "id": "russian-river-valley", "nameSv": "Russian River Valley", "nameEn": "Russian River Valley" },
+          { "id": "sonoma-coast", "nameSv": "Sonoma Coast", "nameEn": "Sonoma Coast" }
+        ]},
+        { "id": "willamette-valley", "nameSv": "Willamette Valley", "nameEn": "Willamette Valley", "subs": [
+          { "id": "dundee-hills", "nameSv": "Dundee Hills", "nameEn": "Dundee Hills" },
+          { "id": "eola-amity-hills", "nameSv": "Eola-Amity Hills", "nameEn": "Eola-Amity Hills" }
+        ]},
+        { "id": "finger-lakes", "nameSv": "Finger Lakes", "nameEn": "Finger Lakes", "subs": [] },
+        { "id": "walla-walla-valley", "nameSv": "Walla Walla Valley", "nameEn": "Walla Walla Valley", "subs": [] },
+        { "id": "columbia-valley", "nameSv": "Columbia Valley", "nameEn": "Columbia Valley", "subs": [] },
+        { "id": "santa-barbara-county", "nameSv": "Santa Barbara County", "nameEn": "Santa Barbara County", "subs": [
+          { "id": "santa-ynez-valley", "nameSv": "Santa Ynez Valley", "nameEn": "Santa Ynez Valley" },
+          { "id": "sta-rita-hills", "nameSv": "Sta. Rita Hills", "nameEn": "Sta. Rita Hills" }
+        ]},
+        { "id": "paso-robles", "nameSv": "Paso Robles", "nameEn": "Paso Robles", "subs": [] }
+      ]
+    }
+  }
+}
