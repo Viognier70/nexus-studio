@@ -23,6 +23,10 @@ import type { PracticeResult } from '../../../content/practice/types';
 import { subcategoryStatus } from '../../../content/practice/portfolioEvidence';
 import { JordglobZoomView, type ZoomLevel } from './JordglobZoomView';
 import { JordglobQuestions } from './JordglobQuestions';
+// ORDER 411b Punkt 4 (Anders 2026-12-27) — G06 nivåerna + G05 övningsläget.
+import { JordglobLevels } from './JordglobLevels';
+// ORDER 411b Punkt 5 (Anders 2026-12-27) — distrikt-lista för ITA/ESP/PRT/USA.
+import { countryRegions, type District } from '../../../content/practice/jordglob/wineRegionsRegistry';
 import type { Globdata, GeoJsonGeom } from './globdataTypes';
 import './jordglob.css';
 
@@ -43,7 +47,7 @@ const LIT_COLOR = '#f0cd82';
 // Små vinländer (Malta och Mauritius, LEVERANSNOT.md §Markering): prick 4.5 px
 // + ring 8 px. I 3D ger vi dem en liten sphere + en större ring runt.
 
-type Mode = 'globe' | 'zoom' | 'questions';
+type Mode = 'globe' | 'zoom' | 'questions' | 'levels' | 'country-districts';
 
 /** Länder som kan väljas direkt via knapp i stället för att snurras fram i
  * 3D. Lägg till fler här när globdata.json har distrikt-data för dem.
@@ -69,7 +73,7 @@ const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
  * "Tryck för att snurra", globen snurrar, saktar in, landar på ett land och
  * zoomar in. Länderna som kan landas på är de som har distrikt-data; tills
  * fler länder läggs till landar snurret alltid på Frankrike. */
-const SPIN_DURATION_MS = 1800; // snurr + inbromsning (D21 del 3 v3 G02a-d)
+const SPIN_DURATION_MS = 3200; // snurr + inbromsning (D21 del 3 v3 G02a-d, 3,2 s)
 const SPIN_LANDABLE: readonly string[] = ['FRA'];
 
 interface ZoomState {
@@ -147,31 +151,41 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
         regionNameSv: countryName,
         regionNameEn: countryName
       });
-      setMode('questions');
+      // ORDER 411b Punkt 5 (Anders 2026-12-27) — ITA/ESP/PRT/USA har distrikt
+      // + underdistrikt i wine-regions.json. Visa listan i stället för att
+      // gå direkt till "Kommer snart"-frågorna.
+      setMode('country-districts');
     }
   }
 
-  // ORDER 411 Del C (Anders 2026-12-27) — snurret enligt D21 del 3 v3:
+  // ORDER 411 Del C + ORDER 411b Punkt 2 (Anders 2026-12-27) — snurret
+  // enligt D21 del 3 v3:
   //   G02a full fart → G02b saktar in → G02c nästan stilla → G02d stannat.
-  // Animationskurvan är easeOutCubic över SPIN_DURATION_MS (3.2 s per
-  // prototypen globen.js spin), två varv + vägen till landet. Landet
-  // tänds när snurret är klart; namnet syns först när zoomen är klar
-  // (handleCountryPick → setLitId → GlobeMesh läser litId).
+  // Animationskurvan är easeOutCubic över SPIN_DURATION_MS (3,2 s per
+  // prototypen globen.js spin), två varv + vägen till landet. Efter
+  // snurret är spelaren i G02d — globen står still, landet är tänt men
+  // namnet visas inte. Spelaren klickar "Zooma in" för att gå till G03a.
+  // Det här skiljer G02d tydligt från G03a i skärmbilderna och ger spelaren
+  // en kort stund att se vilket land som landades.
+  const [landedTarget, setLandedTarget] = useState<string | null>(null);
   function handleSpin() {
     if (spinning) return;
     setSpinning(true);
+    setLandedTarget(null);
     const target = SPIN_LANDABLE[Math.floor(Math.random() * SPIN_LANDABLE.length)];
-    // GlobeMesh läser spinActive-propen och kör själva animationen i useFrame.
-    // När animationen är klar anropas onSpinDone från Mesh (via timeout
-    // här; Mesh:s useFrame triggar via spinActive-transition).
     window.setTimeout(() => {
+      // Snurret klart: G02d "stannat" — landet tänds, ingen zoom än.
       setSpinning(false);
-      const d = data;
-      if (!d) return;
-      const country = d.world.find((c) => c.id === target);
-      if (!country) return;
-      handleCountryPick(target, country.n[lang === 'sv' ? 0 : 1]);
+      setLitId(target);
+      setLandedTarget(target);
     }, SPIN_DURATION_MS);
+  }
+  function handleZoomIntoLanded() {
+    if (!landedTarget || !data) return;
+    const country = data.world.find((c) => c.id === landedTarget);
+    if (!country) return;
+    setLandedTarget(null);
+    handleCountryPick(landedTarget, country.n[lang === 'sv' ? 0 : 1]);
   }
 
   function zoomPickDistrict(key: string, nameSv: string, nameEn: string) {
@@ -260,6 +274,15 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
 
           <aside className="nx-jordglob-panel">
             <Legend lang={lang} />
+            {/* ORDER 411b Punkt 4 (Anders 2026-12-27) — G06 Nivåerna. */}
+            <button
+              type="button"
+              className="nx-jordglob-levels-btn"
+              data-testid="jordglob-open-levels"
+              onClick={() => setMode('levels')}
+            >
+              {lang === 'sv' ? 'Nivåerna' : 'The levels'}
+            </button>
             {/* ORDER 410 Del 6.1 (Anders 2026-12-26) — snurret är huvudsaken:
                 "Tryck för att snurra" → globen snurrar → landar → zoomar in → G4.
                 Full D21 del 3 v3 G02a-G02d-animation FLAGGAD i rapporten. */}
@@ -270,12 +293,25 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
                 data-testid="jordglob-spin-btn"
                 data-spinning={spinning}
                 onClick={handleSpin}
-                disabled={spinning}
+                disabled={spinning || !!landedTarget}
               >
                 {spinning
                   ? (lang === 'sv' ? 'Snurrar…' : 'Spinning…')
                   : (lang === 'sv' ? 'Tryck för att snurra' : 'Press to spin')}
               </button>
+              {/* ORDER 411b Punkt 2 (Anders 2026-12-27) — G02d visar landet
+                  tänt, spelaren klickar Zooma in för att gå vidare till G03a. */}
+              {landedTarget && !spinning && (
+                <button
+                  type="button"
+                  className="nx-jordglob-zoom-btn"
+                  data-testid="jordglob-zoom-into"
+                  onClick={handleZoomIntoLanded}
+                  style={{ marginTop: 8 }}
+                >
+                  {lang === 'sv' ? 'Zooma in' : 'Zoom in'}
+                </button>
+              )}
             </div>
             {/* ORDER 409c (Anders 2026-12-26) — "Välj plats själv" per D21
              * del 3 v3: en lista med de vinländer som har zoom-data, så
@@ -344,6 +380,25 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
             </div>
           </aside>
         </div>
+      )}
+
+      {mode === 'levels' && (
+        <JordglobLevels lang={lang} playerLevel={playerLevel} onClose={() => setMode('globe')} />
+      )}
+
+      {mode === 'country-districts' && zoom && (
+        <CountryDistricts
+          lang={lang}
+          countryId={zoom.country}
+          countryNameSv={zoom.regionNameSv ?? zoom.country}
+          countryNameEn={zoom.regionNameEn ?? zoom.country}
+          onClose={() => setMode('globe')}
+          onPickDistrict={(district) => {
+            // Klickar man ett distrikt → frågor-vyn ("Kommer snart" tills frågor godkänts)
+            setZoom({ ...zoom, litKey: district.id, regionId: `${zoom.regionId}.${district.id}`, regionNameSv: district.nameSv, regionNameEn: district.nameEn });
+            setMode('questions');
+          }}
+        />
       )}
 
       {mode === 'questions' && zoom && zoom.regionId && (
@@ -672,4 +727,62 @@ function buildLitLines(data: Globdata, litId: string | null, r: number): THREE.B
 function geomRings(g: GeoJsonGeom): number[][][] {
   if (g.type === 'Polygon') return g.coordinates;
   return g.coordinates.flat();
+}
+
+// ORDER 411b Punkt 5 (Anders 2026-12-27) — distrikt-vy för ITA/ESP/PRT/USA.
+interface CountryDistrictsProps {
+  lang: 'sv' | 'en';
+  countryId: string;
+  countryNameSv: string;
+  countryNameEn: string;
+  onClose: () => void;
+  onPickDistrict: (district: District) => void;
+}
+
+function CountryDistricts({ lang, countryId, countryNameSv, countryNameEn, onClose, onPickDistrict }: CountryDistrictsProps) {
+  const regions = countryRegions(countryId);
+  const name = lang === 'sv' ? countryNameSv : countryNameEn;
+  return (
+    <div className="nx-jordglob-country-districts" data-testid="jordglob-country-districts" data-country={countryId}>
+      <header className="nx-jordglob-head">
+        <div className="nx-practice-kick">
+          {lang === 'sv' ? 'Stensöta · jordgloben · distrikt' : 'Stensöta · the globe · districts'}
+        </div>
+        <h1 className="nx-practice-title">{name}</h1>
+        <p className="nx-practice-lead">
+          {regions
+            ? (lang === 'sv'
+                ? `${regions.districts.length} huvuddistrikt. Källa: ${regions.source}. Klicka ett distrikt för att se dess frågor (”Kommer snart” tills Anders godkänner).`
+                : `${regions.districts.length} main districts. Source: ${regions.source}. Click a district to see its questions ("Coming soon" until Anders approves).`)
+            : (lang === 'sv' ? 'Inga distrikt än.' : 'No districts yet.')}
+        </p>
+      </header>
+      {regions && (
+        <ul className="nx-jordglob-district-list" data-testid="jordglob-district-list">
+          {regions.districts.map((d) => (
+            <li
+              key={d.id}
+              className="nx-jordglob-district-row"
+              data-testid={`jordglob-district-${d.id}`}
+              onClick={() => onPickDistrict(d)}
+              style={{ cursor: 'pointer', padding: '8px 12px', background: '#fffaf0', borderRadius: 8, margin: '4px 0', color: '#2c1e15' }}
+            >
+              <strong>{lang === 'sv' ? d.nameSv : d.nameEn}</strong>
+              {d.subs.length > 0 && (
+                <span className="nx-jordglob-subs" style={{ marginLeft: 8, fontSize: 12, opacity: 0.7 }}>
+                  {' · '}
+                  {d.subs.map((s) => lang === 'sv' ? s.nameSv : s.nameEn).join(', ')}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="nx-practice-foot">
+        <button type="button" onClick={onClose} data-testid="jordglob-country-districts-close">
+          {lang === 'sv' ? 'Tillbaka till jordgloben' : 'Back to the globe'}
+        </button>
+      </div>
+    </div>
+  );
 }

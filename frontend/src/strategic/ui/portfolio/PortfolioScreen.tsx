@@ -13,6 +13,9 @@ import { useLanguage } from '../../../content/language';
 import { strings } from '../../../content/strings';
 // ORDER 409 Del 3 (Anders 2026-12-26) — evidens från övningsrundor i portföljen.
 import { practiceEvidence } from '../../content/practice/portfolioEvidence';
+// ORDER 411b Punkt 4 (Anders 2026-12-27) — G07 Vinkartan i portfolion.
+import { WineMapInPortfolio } from './WineMapInPortfolio';
+import type { PracticeResult } from '../../content/practice/types';
 
 const AXIS_KEYS = ['episteme', 'techne', 'phronesis'] as const;
 
@@ -164,6 +167,11 @@ export function PortfolioScreen({ onDone }: { onDone: () => void }) {
             </ul>
           </section>
         ))}
+      </div>
+
+      {/* ORDER 411b Punkt 4 (Anders 2026-12-27) — G07 Vinkartan i portfolion. */}
+      <div style={{ marginTop: 20 }}>
+        <WineMapInPortfolio lang={lang} practiceResults={(sim.practice?.results ?? []) as PracticeResult[]} />
       </div>
 
       <footer className="nx-portfolio-foot" style={{ marginTop: 24 }}>
