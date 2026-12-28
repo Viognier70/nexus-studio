@@ -1,0 +1,191 @@
+{
+  "definition": "Snurret via spelarflödet (Måltidens hus → Stensöta → Öva → Snurra jordgloben); ingen hook.",
+  "shotTimes": {
+    "snurret": 1540,
+    "inbromsningen": 4480,
+    "varldsdelen": 8400,
+    "landet": 11000
+  },
+  "results": [
+    {
+      "viewport": "1280x720",
+      "ok": true,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "house-open",
+          "label": "Måltidens hus öppnad: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step1-shot",
+          "label": "1280x720-step1-hus.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "house-intro-continue",
+          "label": "Klickade \"Till paviljongerna\"",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "practice-open",
+          "label": "Stensötas övningsrum öppnat: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step2-shot",
+          "label": "1280x720-step2-ova.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "glob-open",
+          "label": "Jordgloben öppnad: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step3-shot",
+          "label": "1280x720-step3-globen.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "spin-click",
+          "label": "Klickade \"Tryck för att snurra\"",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-snurret",
+          "label": "1280x720-faser-A-snurret.png @ 5255 ms, phase=spinning",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-inbromsningen",
+          "label": "1280x720-faser-B-inbromsningen.png @ 9689 ms, phase=decelerating",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-varldsdelen",
+          "label": "1280x720-faser-C-varldsdelen.png @ 13991 ms, phase=country",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-landet",
+          "label": "1280x720-faser-D-landet.png @ 18171 ms, phase=idle",
+          "ok": true,
+          "detail": null
+        }
+      ],
+      "shotTimes": {
+        "snurret": 1540,
+        "inbromsningen": 4480,
+        "varldsdelen": 8400,
+        "landet": 11000
+      }
+    },
+    {
+      "viewport": "1200x650",
+      "ok": true,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "house-open",
+          "label": "Måltidens hus öppnad: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step1-shot",
+          "label": "1200x650-step1-hus.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "house-intro-continue",
+          "label": "Klickade \"Till paviljongerna\"",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "practice-open",
+          "label": "Stensötas övningsrum öppnat: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step2-shot",
+          "label": "1200x650-step2-ova.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "glob-open",
+          "label": "Jordgloben öppnad: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "step3-shot",
+          "label": "1200x650-step3-globen.png sparad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "spin-click",
+          "label": "Klickade \"Tryck för att snurra\"",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-snurret",
+          "label": "1200x650-faser-A-snurret.png @ 5494 ms, phase=spinning",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-inbromsningen",
+          "label": "1200x650-faser-B-inbromsningen.png @ 9584 ms, phase=decelerating",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-varldsdelen",
+          "label": "1200x650-faser-C-varldsdelen.png @ 13472 ms, phase=continent",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "shot-landet",
+          "label": "1200x650-faser-D-landet.png @ 17564 ms, phase=idle",
+          "ok": true,
+          "detail": null
+        }
+      ],
+      "shotTimes": {
+        "snurret": 1540,
+        "inbromsningen": 4480,
+        "varldsdelen": 8400,
+        "landet": 11000
+      }
+    }
+  ]
+}

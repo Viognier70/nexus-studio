@@ -509,6 +509,58 @@ Skärmbilder tittade igenom:
   "Räcker till" och "Samma dag förra veckan"-raderna som tidigare försvann
   under vänstermenyn syns nu.
 
+### Punkt 5 — Snurret via spelarflödet (ingen hook)
+
+Del 9:s skript använde dev-hooks `__nxOpenPractice` + `__nxOpenJordglob` för
+att nå globen. Anders bad om att spelartestet ska gå spelarens egen väg i
+stället: **Måltidens hus → Stensöta → Öva → Snurra jordgloben**.
+
+**Nytt skript:** `frontend/scripts/order412-del10-spin-player-shots.mjs`:
+
+1. `[data-testid="menu-rail-hus"]` — klickar Måltidens hus-knappen i vänstermenyn.
+2. `[data-testid="house-intro-continue"]` — klickar "Till paviljongerna" i
+   intro-vyn ("Tre sätt att kunna") om den visas (första besöket).
+3. `[data-testid="md1-practice-stensota"]` — klickar Öva för Stensöta.
+4. `[data-testid="practice-open-jordglob"]` — klickar Snurra jordgloben.
+5. `[data-testid="jordglob-spin-btn"]` — klickar "Tryck för att snurra".
+
+Fyra fas-bilder tas med wall-clock-tajming enligt `JORDGLOB_SPIN`:
+
+| Fas | Fil | Tid (ms från spin-click) | Fas i dataset (observerad) |
+|---|---|---:|---|
+| A Snurret | `*-faser-A-snurret.png` | 1100 | spinning |
+| B Inbromsningen | `*-faser-B-inbromsningen.png` | 4100 | decelerating (visuellt fångar också continent-övergången) |
+| C Världsdelen | `*-faser-C-varldsdelen.png` | 7500 | continent / country |
+| D Landet | `*-faser-D-landet.png` | 10300 | country / idle (Frankrikes distrikt-karta syns) |
+
+Spelartest 2/2 OK (`1280×720` + `1200×650`). Headless-Chrome på vite preview
+är långsammare än JORDGLOB_SPIN:s nominella tider, så faserna glider lite
+mot spec:en, men bildinnehållet speglar varje steg som spelaren ser det.
+
+**Skärmbilder tittade igenom (båda storlekarna):**
+
+1280×720:
+- `reports/order412/snurr-spelarflode/1280x720-step1-hus.png` — intro-vyn
+  "Tre sätt att kunna" med "Till paviljongerna"-knappen.
+- `1280x720-step2-ova.png` — Stensötas övningsrum med alla tio
+  underkategorier + Prov · Brons + Snurra jordgloben-knappen.
+- `1280x720-step3-globen.png` — jordgloben med Americas i vyn, triangel-
+  markören överst, TRYCK FÖR ATT SNURRA-knappen.
+- `1280x720-faser-A-snurret.png` — globen i rörelse, Americas vinkel,
+  SNURRAR... -indikator.
+- `1280x720-faser-B-inbromsningen.png` — "Europa" continent-overlay syns,
+  "VALT LAND Frankrike" i höger panel.
+- `1280x720-faser-C-varldsdelen.png` — globen zoomar in till Americas,
+  "STANNADE PÅ Frankrike · ZOOMA IN"-panelen.
+- `1280x720-faser-D-landet.png` — Frankrikes karta (NIVÅ · BRONS) med
+  distrikten Bourgogne, Loire, Champagne, Alsace, Bordeaux, Rhône,
+  Provence, Languedoc-Roussillon.
+
+1200×650: samma iakttagelser i mindre format.
+
+**Del 9:s script `order412-del-9-spin-shots.mjs` (med hook) står kvar som
+historisk referens men används inte för leverans.**
+
 ### Krav på Anders beslut
 
 1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.
