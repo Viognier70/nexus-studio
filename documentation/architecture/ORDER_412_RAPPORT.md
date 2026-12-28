@@ -409,7 +409,78 @@ Alla ändringar + nya tester + nya skript + rapportuppdateringar i en commit på
 
 ---
 
-## Alla flaggor samlade
+## Del 10 — Fortsättning 2026-12-28 (natten)
+
+Anders läste Del 9-rapporten och listade tio punkter kvar att göra. Varje punkt
+får en egen commit på `order-409`, inte mergad till main.
+
+### Punkt 1 — D22-kartan: inget kort täcker ett hus eller vägen
+
+**Problem (Del 8-resterande):** bistro-kortet `[900, 245, 'end']` täckte vinbarens
+hus (x=669–711, y=246–282) i både 1280×720 och 1200×650. Dessutom slutade
+restaurang-kortet `[880, 156, 'end']` 7 px inne i restaurangens egna hus
+(x=873–931).
+
+**Fix i `src/strategic/ui/d22MapSvg.ts`:**
+
+```ts
+const CARD = {
+  foodtruck: [585, 334, 'start'],  // oförändrat
+  vinbar:    [706, 292, 'start'],  // oförändrat
+  bistro:    [665, 240, 'end'],    // flyttat: ovan hillen, till vänster om vinbarens hus
+  restaurang:[869, 156, 'end']     // flyttat: slutar vid restaurangens vänstra husvägg
+};
+```
+
+Bistrons kort slutar nu vid x=665 (< vinbar-min 669) och stannar ovan vägen
+(vägen passerar (690,284), (790,237)). Restaurangens kort slutar vid x=869
+(= restaurang-min 869), exakt vid huskanten utan att gå in.
+
+**Spelartest:** `scripts/order412-del-8-d22-shots.mjs` kördes om — 8/8 OK.
+Samtliga åtta skärmbilder tittade igenom:
+
+- `reports/order412/karta-d22/1280x720-01-fore-provet.png` — bistro-kortet
+  "Bistro · Kräver silver Metodköket, brons Stensöta och 60 000 kr" ligger
+  nu till vänster, ovanför hillen. Vinbarens hus är fritt.
+- `1280x720-02-med-foodtruck.png` — samma layout, foodtrucken "DIN".
+- `1280x720-03-med-vinbar.png` — bistro-kortet smalare (isNext, kort text),
+  vinbarens hus syns tydligt.
+- `1280x720-04-med-bistro.png` — bistro-kortet "DIN" (kort text), hus fria.
+- `1200x650-01..04-*.png` — samma iakttagelser i mindre format.
+
+Inget kort täcker ett hus eller vägen i något läge eller format. Restaurang-
+kortet visar "Krav kommer senare" i alla fyra lägen (per Del 9a + Punkt 2
+nedan).
+
+### Punkt 2 — LADDER-krav null + FLAGGAD (restaurang + stjärnkrog)
+
+Se Del 9a ovan — `LADDER.requirements.restaurang = null`, `stjarnkrog = null`,
+kommenterat `// FLAGGAD: bestäms av Anders`. `RoadMapD22.tsx`:
+`DESIGN_FALLBACK`-tabellen borttagen. När en null-rad läses visas raden
+"Krav kommer senare" (`T.req.pending`). Typerna uppdaterade till
+`{ ... } | null`-record, `!`-assertions i fyra tester (`315aStegen`,
+`315cFoodtruck`, `321Prov`).
+
+### Punkt 3 — Målradens 84 180 kr (test som pinnar)
+
+Se Del 9b ovan — `stepPriceSek('vinbar', 0 medaljer)` = 42 090 × 2 = 84 180 kr
+(= `depositSek 0 + purchaseLoanSek 84 180`). `cashSek` 30 000 kr är tröskeln
+för att Åsas erbjudande ska visas (kartan). Testet
+`frontend/src/strategic/__tests__/order412Del9Vinbarspriser.test.ts` 5/5 grön.
+
+### Punkt 4 — Förberedelseskärmen: `.nx-safe-area` över prep-overlayn
+
+**Fix i `src/strategic/business/forbered.css`:** `.nx-prep-overlay` är
+`position: fixed; inset: 0`, `.nx-safe-area`-klassen läggs på overlayn i
+TSX:en (`ForberedKvallen.tsx`). Det ger `padding-left: var(--rail-left)`
+och `padding-bottom: var(--rail-bottom)` (system.css §299). `.nx-prep-stage`
+ändrad från `100vw × 100vh` → `100% × 100%` så container-query-barnen
+(nx-prep-left, nx-prep-right, nx-prep-topbar) räknar mot det reducerade
+området och landar till höger om vänstermenyn / ovanför bottenmenyn.
+`.nx-prep-bg` flyttad till `position: fixed; inset: 0` så bakgrunden täcker
+hela viewporten, inte bara padding-boxen.
+
+Spelartest + skärmbilder — se Punkt 4 commit.
 
 ### Krav på Anders beslut
 
