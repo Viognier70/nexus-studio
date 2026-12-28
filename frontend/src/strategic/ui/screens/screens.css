@@ -322,9 +322,13 @@ body:has(.nx-stake) .nx-menu-rail { display: none; }
 .nx-d22-map { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
 .nx-d22-map > svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
 
-/* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service. */
+/* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service.
+   ORDER 413 tillägg (Anders 2026-12-28) — flyttad från `top: max(80, 90 nx-u)` till
+   `top: max(195px, 220 nx-u)` eftersom .gb-topleft (DayBadge + ServiceClock +
+   TillBar + ev. RivalBand) går ner till ~180 px vid 1280×720 och knappen hamnade
+   i mitten av datumrutan. Nytt läge: strax under hela topleft-kolumnen. */
 .nx-roadmap-btn {
-  position: fixed; top: max(80px, calc(90 * var(--nx-u))); left: calc(16 * var(--nx-u));
+  position: fixed; top: max(195px, calc(220 * var(--nx-u))); left: calc(16 * var(--nx-u));
   z-index: 44; padding: calc(6 * var(--nx-u)) calc(14 * var(--nx-u));
   background: var(--w-hud, rgba(20, 13, 9, 0.85)); color: var(--w-cream, #f3e9d6);
   border: var(--w-hud-border, 1px solid rgba(201, 162, 74, 0.5)); border-radius: 999px;
@@ -603,9 +607,13 @@ body:has(.nx-stake) .nx-roadmap-btn { display: none; }
 .nxs-buy-block { padding: calc(18 * var(--nx-u)) 0; border-bottom: 1px solid var(--nx-rule); }
 .nxs-buy-more:hover { background: var(--nx-accent) !important; }
 /* HUD:ens rad ligger över morgonens schema. */
-/* ORDER 284 — rubriken under klockan (tredje provspelet: "Klockan täcker morgonens rubrik"). */
-.nx-screen.nxs-morning { padding-top: calc(235 * var(--nx-u)); }
-@media (max-width: 640px) { .nx-screen.nxs-morning, .nx-screen.nxs-buy { padding-top: 150px; } }
+/* ORDER 284 — rubriken under klockan (tredje provspelet: "Klockan täcker morgonens rubrik").
+   ORDER 413 tillägg (Anders 2026-12-28) — morgonens rubrik "Vad gör du i dag?" täcktes
+   av .nx-goal-row-wrap (fixed, top=var(--hud-top)+8 ≈ 121 px, höjd ~150 px → bottom
+   ~270 px). Padding-top höjd från 235 till max(290px, 435×nx-u) så DayActionBar-
+   rubriken börjar under goal-row-wrap med 20 px marginal. */
+.nx-screen.nxs-morning { padding-top: max(290px, calc(435 * var(--nx-u))); }
+@media (max-width: 640px) { .nx-screen.nxs-morning, .nx-screen.nxs-buy { padding-top: 180px; } }
 /* ORDER 284 — inköpen i en kolumn (smal skärm): knapparna i en list längst
    ned i fönstret, inte sist på sidan. */
 @media (max-width: 900px) {

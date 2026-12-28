@@ -1193,9 +1193,23 @@ export const TABLE = {
           `${next}: SEK ${price} · the bank lends SEK ${bank} · you have SEK ${have} · your food truck is worth SEK ${value}`
       },
       // Samma rad utan {cost}-värde när spelaren är på stjärnans sista steg.
+      // ORDER 413 tillägg (Anders 2026-12-28) — tre fall för slutet av stegen:
+      //   atStar       : spelaren ÄR vid stjärnkrogen (soigne) — gratulation.
+      //   nextTbd      : nästa steg finns i D22-kartan (restaurang/stjärnkrog)
+      //                  men kraven är null (FLAGGAD i LADDER) — "kommer senare".
+      //   outsideLadder: spelaren har en businessClass som inte ligger i stegen
+      //                  (t.ex. ölkrog, gästgiveri) — tekniskt "mål-okänt".
+      // Tidigare visades "Du är vid stjärnan" för ALLA dessa tre fall, också
+      // för en bistro-spelare som bara är på steg 3 av 5.
       final: {
         sv: (have: string, value: string) => `Du är vid stjärnan · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
         en: (have: string, value: string) => `You are at the star · you have SEK ${have} · your business is worth SEK ${value}`
+      },
+      nextTbd: {
+        sv: (currentName: string, nextName: string, have: string, value: string) =>
+          `Du driver ${currentName} · nästa steg är ${nextName} (krav kommer senare) · du har ${have} kr · värdet på din verksamhet är ${value} kr`,
+        en: (currentName: string, nextName: string, have: string, value: string) =>
+          `You run ${currentName} · next step is ${nextName} (requirements coming later) · you have SEK ${have} · your business is worth SEK ${value}`
       },
       // ORDER 386 v12 (Anders 2026-12-14) — "Kvar"-raden under målraden:
       // cost − have − value = det som saknas för att nå nästa steg.

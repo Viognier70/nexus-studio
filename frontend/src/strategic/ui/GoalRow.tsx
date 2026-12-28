@@ -49,11 +49,60 @@ export function GoalRow({ onClick }: Props = {}) {
   const kr = (n: number) => Math.round(n).toLocaleString(numberLocale());
   const next = nextStep(currentStep);
 
+  // ORDER 413 tillägg (Anders 2026-12-28) — tre tydliga fall när nextStep
+  // inte går att läsa ur den spelbara stegen [foodtruck, vinbar, bistro]:
+  //   a) businessClass === 'soigne' (stjärnkrog) — ÄR vid stjärnan ⇒ final.
+  //   b) bistro-spelare — nästa steg är restaurang (D22-kartan), kraven null
+  //      i LADDER (FLAGGAD). Visa "nästa är Restaurangen (krav kommer senare)".
+  //   c) någon annan businessClass utanför ladder (kvarterskrog/ölkrog/
+  //      gästgiveri etc.) — fallback till final så raden inte bryter.
+  const businessClass = useSimSelector((s) => s.economy.businessClass);
   if (!next || !LADDER.playable.includes(next)) {
+    // Fall (a): verkligt vid stjärnan — matcher strängen eftersom
+    // BusinessClassId inte explicit inkluderar 'soigne' men LADDER.order har
+    // det och framtida steg-utvidgningar kan sätta businessClass så.
+    const atStar = (businessClass as string | null) === 'soigne';
+    // Fall (b): bistro / restaurang / annan icke-slut businessClass —
+    // nästa steg i D22-kartan finns men kraven är null i LADDER (FLAGGAD).
+    // Mappa current businessClass → tydligt "nästa steg" via D22-ordningen.
+    //   foodtruck → vinbar (hanteras av playable-grenen ovan)
+    //   vinbar    → bistro (hanteras av playable-grenen ovan)
+    //   bistro    → restaurang (nextTbd)
+    //   restaurang → stjärnkrog (nextTbd)
+    //   olkrog / gastgiveri / nattklubb — behåller final-raden tills de blir
+    //     spelbara i egen ladder.
+    type StepLabel = { currentName: string; nextName: string };
+    function stepLabels(): StepLabel | null {
+      if (currentStep === 'bistro') {
+        return {
+          currentName: (m as Record<string, unknown>).bistro as string ?? 'Bistron',
+          nextName: (m as Record<string, unknown>).restaurang as string ?? 'Restaurangen'
+        };
+      }
+      if (businessClass === 'restaurang') {
+        return {
+          currentName: (m as Record<string, unknown>).restaurang as string ?? 'Restaurangen',
+          nextName: (m as Record<string, unknown>).stjarnkrog as string ?? 'Stjärnkrogen'
+        };
+      }
+      return null;
+    }
+    const labels = atStar ? null : stepLabels();
+    if (labels) {
+      return (
+        <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
+          <ClickableRow onClick={onClick}>
+            <div className="nx nx-goal-row" data-testid="goal-row" data-kind="nextTbd" data-current={currentStep ?? businessClass ?? ''}>
+              {t.nextTbd(labels.currentName, labels.nextName, kr(cash), kr(value))}
+            </div>
+          </ClickableRow>
+        </div>
+      );
+    }
     return (
       <div className="nx nx-goal-row-wrap" data-testid="goal-row-wrap">
         <ClickableRow onClick={onClick}>
-          <div className="nx nx-goal-row" data-testid="goal-row" data-kind="star">
+          <div className="nx nx-goal-row" data-testid="goal-row" data-kind="star" data-at-star={atStar}>
             {t.final(kr(cash), kr(value))}
           </div>
         </ClickableRow>

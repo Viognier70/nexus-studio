@@ -196,6 +196,75 @@ eller radera per fil:
 behöver gå igenom med spel-kunskap. Harness-sviten `npm run test:harness`
 innehåller också fel enligt ORDER 412 Punkt 9.
 
+## Tillägg (Anders 2026-12-28) — byn-level shots, morgon-överlapp, GoalRow-text
+
+### Tillägg 1 — Byn-nivå (V) before/after-shots
+
+ORDER 413 Punkt 2:s `byn-fore.png`/`byn-efter.png` visade morgon-panelerna,
+inte själva byn på nivå V. Ny shot `scripts/order413-tillagg-byn-shots.mjs`
+klickar på canvas och trycker V så kameran går till byn-presetet (900 m
+uppifrån, overhead) utan att morgon-panelerna täcker vyn.
+
+Shots: `reports/order413/punkt2-prestanda/byn-nivå-{fore,efter}.png`.
+Visuellt är de två nästan identiska — pastoraltraäd lite glesare (CELL
+55→85) men individuella träd är inte urskiljbara vid 900 m så byn ser
+likadan ut. FPS-vinsten (24,6 → 44,5 från Punkt 2:s mätningar) är därmed
+en ren prestandavinst utan visuell kostnad.
+
+### Tillägg 2 — Morgon-skärmens överlapp (1280×720)
+
+Två överlapp fixade:
+
+- **"Vägen mot stjärnan"-knappen över datumrutan.** `.nx-roadmap-btn` låg
+  `top: max(80px, 90 nx-u)` ≈ 80 px, vilket satte den i höjd 80-116.
+  `.gb-topleft` (DayBadge + ServiceClock + TillBar) går ner till ~180 px.
+  Knappen hamnade i mitten av datumrutan.
+  **Fix** i `screens.css`: `top: max(195px, 220 nx-u)` så knappen hamnar
+  strax under hela topleft-kolumnen.
+- **"Du är vid stjärnan"-raden över "Vad gör du i dag?".** Målraden
+  (`.nx-goal-row-wrap`) går från ~121 px till ~270 px (fixed). Morgon-
+  rutan (`.nx-screen.nxs-morning`) hade `padding-top: 235 nx-u` ≈ 157 px,
+  så rubriken "Vad gör du i dag?" började innan målraden slutade.
+  **Fix** i `screens.css`: `padding-top: max(290px, 435 nx-u)` så rubriken
+  börjar 20 px under målradens botten.
+
+Shots före/efter i `reports/order413/tillagg/morning-{1280x720,1200x650}-{fore,efter}.png`.
+
+### Tillägg 3 — "Du är vid stjärnan" för en spelare som inte nått stjärnan
+
+GoalRow visade tidigare "Du är vid stjärnan · du har X kr · värdet på din
+verksamhet är Y kr" så fort `nextStep()` returnerade null. Det täcker:
+- Bistro-spelare (sista spelbara steget; bistro ÄR INTE stjärnan)
+- Restaurang-spelare (businessClass utanför LADDER.playable; INTE stjärnan)
+- Spelare på olkrog/gästgiveri (INTE stjärnan)
+- Och den sanna stjärnkrogspelaren (soigne) — där raden är korrekt.
+
+**Fix** i `GoalRow.tsx` + ny strängnyckel `d14a.goal.nextTbd`:
+
+- `businessClass === 'soigne'` → `final` = "Du är vid stjärnan".
+- `currentStep === 'bistro'` → `nextTbd` = "Du driver Bistron · nästa
+  steg är Restaurangen (krav kommer senare)". (D22-kartans nästa steg
+  är restaurang; kravet är null i LADDER = FLAGGAD.)
+- `businessClass === 'restaurang'` → `nextTbd` = "Du driver Restaurangen
+  · nästa steg är Stjärnkrogen (krav kommer senare)".
+- Övriga fall (olkrog, gästgiveri, nattklubb, m.fl.) → fortfarande `final`
+  som säkerhetsnät.
+
+Markerat med `data-kind="star"` eller `data-kind="nextTbd"` på raden så
+visuell styling och tester kan särskilja.
+
+**Nytt test `src/strategic/ui/__tests__/order413GoalRow.test.tsx` — 4/4 grön:**
+
+1. Foodtruck-spelare: raden visar "Nästa: Vinbar", INTE star-raden.
+2. Bistro-spelare: raden visar `nextTbd` med "Bistron" + "Restaurangen" + 
+   "krav kommer senare", INTE star-raden.
+3. Restaurang-spelare: `nextTbd` med "Restaurangen" + "Stjärnkrogen" +
+   "krav kommer senare", INTE star-raden.
+4. Soigne-spelare: raden visar `star` med "Du är vid stjärnan"
+   (`data-at-star="true"`).
+
+---
+
 ## Punkt 4 — Australiens GI-data (Wine Australia, CC BY 4.0)
 
 Infört via `scripts/order413-build-au-regions.py` som hämtar GeoJSON direkt
