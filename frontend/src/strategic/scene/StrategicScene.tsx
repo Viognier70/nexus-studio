@@ -186,7 +186,11 @@ export const StrategicScene = memo(function StrategicScene({ onSelect, selectedI
         <group name="part:OpeningMentor"><OpeningMentor /></group>
         <RenderProfileProbe />
         <ScaleReference enabled={showScaleRef} halfSize={80} groundY={0.02} />
-        {import.meta.env.DEV && <FpsProbe />}
+        {/* ORDER 413 Punkt 2 (Anders 2026-12-28) — FpsProbe aktiv även i
+            produktion så fps-mätningen (scripts/order412-del10-fps.mjs mäter
+            mot vite preview) ger sanna produktions-värden. useFrame-callbacken
+            är en billig additionsoperation per frame (+ microsekund). */}
+        <FpsProbe />
         {import.meta.env.DEV && <PixelSampleProbe />}
         {import.meta.env.DEV && <WallSurfaceAuditProbe />}
         {import.meta.env.DEV && <CalibrationQuad />}

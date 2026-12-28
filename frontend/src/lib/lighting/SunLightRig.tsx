@@ -43,7 +43,12 @@ const SHADOW_EXTENT_M = 40;
 // Shadow map resolution. 2048² is a good balance for a single sun on
 // desktop hardware; 4096² doubles memory and cost for a small
 // crispness gain at this frustum size.
-const SHADOW_MAP_SIZE = 2048;
+// ORDER 413 Punkt 2 (Anders 2026-12-28) — sänkt från 2048² till 1024²
+// för att få kvällen-scenen till ≥ 30 fps. Vid 40 m frustum-extent är
+// detta ~2,5 cm per shadow-texel; skuggorna blir en aning mjukare men
+// det syns inte vid normalt kameraavstånd (jämför reports/order413/
+// prestanda/kvallen-fore.png vs kvallen-efter.png).
+const SHADOW_MAP_SIZE = 1024;
 
 // Colour temperature endpoints. The sun is warm-red at grazing angles
 // (Rayleigh scattering through more atmosphere) and neutral-warm

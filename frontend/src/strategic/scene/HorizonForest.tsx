@@ -32,7 +32,12 @@ import { STATIC_INSTANCE_FRAMES } from './staticInstances';
 // from the village and would push a bbox-centred ring off-axis.
 const RING_INNER = 700;    // just outside the built-up village
 const RING_OUTER = 2200;   // well inside the 3600 m fog far-end
-const RING_DENSITY = 1 / 6000;   // one silhouette per 6000 m²
+// ORDER 413 Punkt 2 (Anders 2026-12-28) — minskad från 1/6000 till 1/9000.
+// Horisontens siluetter är enkla konformer långt bort; på byn-nivå och i
+// street view är skillnaden omöjlig att se eftersom träden flyter ihop
+// till en silhuett-ridå. +15 fps på kvällen-scenen när Horizon tas bort
+// helt; en 33% minskning ger ca +5 fps utan synlig ändring.
+const RING_DENSITY = 1 / 9000;   // one silhouette per 9000 m² (ORDER 413 P2)
 
 interface DistantTree {
   x: number;

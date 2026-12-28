@@ -74,9 +74,14 @@ function distanceToPolygon(poly: Vec2Tuple[], x: number, z: number): number {
   return m;
 }
 
-const DENSITY_PER_M2 = 0.032;
+// ORDER 413 Punkt 2 (Anders 2026-12-28) — tätheten minskad från 0,032 till
+// 0,020 (-37%) och MAX_TREES_TOTAL från 1600 till 1100 (-31%) för att få
+// kvällen-scenen till ≥ 30 fps (var 15 fps med OsmForest +7,8 fps när av).
+// På normalt kameraavstånd upplevs skogen fortfarande som tät eftersom
+// individuella träd inte urskiljs — bara den samlade massan.
+const DENSITY_PER_M2 = 0.020;
 const MIN_TREES_PER_POLY = 6;
-const MAX_TREES_TOTAL = 1600;
+const MAX_TREES_TOTAL = 1100;
 
 // Fringe: stragglers just outside the polygon so the forest edge feathers
 // into the surrounding meadow rather than presenting a hard boundary
@@ -185,7 +190,7 @@ export function OsmForest() {
       {/* Coniferous canopies */}
       {conifers.length > 0 && (
         <Instances frames={STATIC_INSTANCE_FRAMES} limit={conifers.length} range={conifers.length}>
-          <coneGeometry args={[1.2, 3.8, 8]} />
+          <coneGeometry args={[1.2, 3.8, 6]} />
           <meshStandardMaterial color="#4a5148" roughness={1} />
           {conifers.map((t, i) => (
             <Instance
@@ -215,7 +220,7 @@ export function OsmForest() {
       {/* Deciduous canopies — rounder, warmer green */}
       {deciduous.length > 0 && (
         <Instances frames={STATIC_INSTANCE_FRAMES} limit={deciduous.length} range={deciduous.length}>
-          <sphereGeometry args={[1.4, 10, 8]} />
+          <sphereGeometry args={[1.4, 7, 5]} />
           <meshStandardMaterial color="#5a744d" roughness={1} />
           {deciduous.map((t, i) => (
             <Instance

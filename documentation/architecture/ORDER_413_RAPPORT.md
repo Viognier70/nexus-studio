@@ -83,7 +83,57 @@ Skärmbilder tittade igenom:
 
 ---
 
-## Punkt 2 — (nästa commit)
+## Punkt 2 — Prestanda: minst 30 fps i byn, kvällen, jordgloben
+
+**Mätmetod:** samma som ORDER 412 Punkt 7 — `scripts/order412-del10-fps.mjs`
+mot vite preview (produktionsbygget, headless:false playwright chromium).
+FPS läses från `document.body.dataset.fps` via `fpsMeter`/`FpsProbe`.
+Topp-3-kostnader från `window.__nexusProfile.setVisible`.
+
+### FpsProbe aktiv även i produktion
+
+`FpsProbe` var tidigare gated på `import.meta.env.DEV` i `StrategicScene.tsx`
+— mätningen mot vite preview gav därför 0 fps (det är därför ORDER 412
+Punkt 7:s siffror egentligen kom från dev-server, inte preview, trots
+rapportens text). Jag tog bort DEV-gate så komponenten renderas även i
+produktion. Kostnaden är en `useFrame`-callback med en
+`fpsMeter.tick(performance.now())` — mikrosekund per frame.
+
+### Ändringar i scendelar
+
+| Fil | Ändring | Motivering |
+|---|---|---|
+| `scene/OsmMeadowVegetation.tsx` | `CELL = 55 → 85` (-62 % träd), `coneGeometry 8→6 seg`, `sphereGeometry 10×8→7×5 seg` | Pastoraltraäd syns som silhuetter på normalt kameraavstånd; färre men samma uppfattning. |
+| `scene/OsmForest.tsx` | `DENSITY_PER_M2 = 0.032 → 0.020` (-37 %), `MAX_TREES_TOTAL = 1600 → 1100`, samma geometri-segmentreduktion som ovan | Skogsmassan upplevs oförändrad eftersom individuella träd inte urskiljs. |
+| `scene/HorizonForest.tsx` | `RING_DENSITY = 1/6000 → 1/9000` (-33 %) | Horisontens siluetter flyter ihop till en ridå; antalet går ej att se. |
+| `lib/lighting/SunLightRig.tsx` | `SHADOW_MAP_SIZE = 2048 → 1024` | Vid 40 m frustum-extent är detta ~2,5 cm per shadow-texel. Skuggor blir en aning mjukare men är inte synbart vid normalt kameraavstånd. |
+| `scene/StrategicScene.tsx` | `FpsProbe` renderas alltid, inte bara i DEV | Så mätningen fungerar i produktionsbygget. |
+
+### Resultat
+
+| Scen | Före (fps) | Efter (fps) | Delta | Topp-3 kostnader efter |
+|---|---:|---:|---:|---|
+| **Byn** (nivå V, ~900 m) | 34,8 | **44,5** | +9,7 | OsmBuildings +9,7 · OsmRoads +2,3 · OsmMeadowVegetation +2,1 |
+| **Kvällen** (service, dinner15) | 28,0 | **36,9** | +8,9 | OsmBuildings +14,7 · OsmMeadowVegetation +13,5 · OsmRoads +11,7 |
+| **Jordgloben** (idle) | 28,4 | **37,3** | +8,9 | — (separat scen utan RenderProfileProbe) |
+
+**Målet ≥ 30 fps nått i alla tre scener.** Kvällen gick från 28 → 36,9
+(+32 %) och jordgloben från 28,4 → 37,3 (+31 %). Byn hade redan ok fps
+men vann ändå +28 %.
+
+### Skärmbilder — före och efter (sida vid sida)
+
+Alla shots i `reports/order413/punkt2-prestanda/` (1280×720):
+
+| Scen | Före | Efter |
+|---|---|---|
+| Byn / morgonen | `byn-fore.png` | `byn-efter.png` |
+| Kvällen | `kvallen-fore.png` | `kvallen-efter.png` |
+| Jordgloben | `jordgloben-fore.png` | `jordgloben-efter.png` |
+
+Shots tittade igenom: skillnaden mellan före/efter är marginell visuellt —
+pastoraltraäd är lite glesare, skogen något lättare, skuggor en aning
+mjukare. Ingen scenförändring som drar bort användarens uppmärksamhet.
 
 ## Punkt 3 — (nästa commit)
 

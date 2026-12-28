@@ -38,7 +38,13 @@ function cellHash(ix: number, iz: number): number {
 }
 
 // Grid cell size for pasture-tree scatter. Larger → sparser trees.
-const CELL = 55;
+// ORDER 413 Punkt 2 (Anders 2026-12-28) — ökad från 55 till 85 m för att
+// minska antal pastoraltraäd med ~2,4× (yta skalar kvadratiskt). På
+// normalt kameraavstånd (≥ 95 m street view, 900 m byn) ser betesmarken
+// fortfarande ut som "öppen pastur med enstaka träd" — tätheten upplevdes
+// visuellt lika i spelartestet, men kostnaden per frame (+10,4 fps till
+// hela kvällen-scenen när OsmMeadowVegetation är av) halveras.
+const CELL = 85;
 
 // Probability a cell yields a tree (before exclusion). Kept low so
 // meadows read as open pasture with the occasional tree, not another
@@ -296,7 +302,8 @@ export function OsmMeadowVegetation() {
             ))}
           </Instances>
           <Instances frames={STATIC_INSTANCE_FRAMES} limit={conifers.length} range={conifers.length}>
-            <coneGeometry args={[1.2, 3.8, 8]} />
+            {/* ORDER 413 Punkt 2 — kon-segment 8 → 6 (triangles halveras per kon). */}
+            <coneGeometry args={[1.2, 3.8, 6]} />
             <meshStandardMaterial color="#4a5148" roughness={1} />
             {conifers.map((t, i) => (
               <Instance
@@ -325,7 +332,8 @@ export function OsmMeadowVegetation() {
             ))}
           </Instances>
           <Instances frames={STATIC_INSTANCE_FRAMES} limit={decs.length} range={decs.length}>
-            <sphereGeometry args={[1.4, 10, 8]} />
+            {/* ORDER 413 Punkt 2 — sfär-segment 10×8 → 7×5 (triangles -55%). */}
+            <sphereGeometry args={[1.4, 7, 5]} />
             <meshStandardMaterial color="#5a744d" roughness={1} />
             {decs.map((t, i) => (
               <Instance
