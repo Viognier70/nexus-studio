@@ -1,0 +1,442 @@
+{
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "results": [
+    {
+      "scene": "byn",
+      "base": {
+        "samples": [
+          25,
+          24,
+          25,
+          25,
+          25,
+          23,
+          25,
+          25
+        ],
+        "avg": 24.6,
+        "p50": 25
+      },
+      "perPart": {
+        "OsmTerrain": {
+          "off": 24,
+          "delta": -0.6
+        },
+        "OsmDistricts": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "OsmWater": {
+          "off": 23.4,
+          "delta": -1.2
+        },
+        "HorizonForest": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "OsmForest": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "OsmMeadowVegetation": {
+          "off": 26,
+          "delta": 1.4
+        },
+        "OsmRoads": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmDriveways": {
+          "off": 23,
+          "delta": -1.6
+        },
+        "TorgetPlaza": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmYardSurfaces": {
+          "off": 24,
+          "delta": -0.6
+        },
+        "RetainingWalls": {
+          "off": 23.8,
+          "delta": -0.8
+        },
+        "OsmBuildings": {
+          "off": 28,
+          "delta": 3.4
+        },
+        "ProceduralFacades": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmFences": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "StreetTrees": {
+          "off": 21.4,
+          "delta": -3.2
+        },
+        "PublicRealm": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmOutbuildings": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmParcelBoundaries": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "OsmPropertyDetail": {
+          "off": 24,
+          "delta": -0.6
+        },
+        "OsmYards": {
+          "off": 23.2,
+          "delta": -1.4
+        },
+        "CraftedLandmarks": {
+          "off": 25.2,
+          "delta": 0.6
+        },
+        "CraftedLandmarksD2": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "D19bBuildings": {
+          "off": 22,
+          "delta": -2.6
+        },
+        "PlayerBusiness": {
+          "off": 23.8,
+          "delta": -0.8
+        },
+        "RestaurantScene": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "BrewpubScene": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "WineBarScene": {
+          "off": 24.8,
+          "delta": 0.2
+        },
+        "InteriorGuests": {
+          "off": 24,
+          "delta": -0.6
+        },
+        "InteriorStaff": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "EntranceDoorPulse": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "DeliveryVan": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "MentorComment": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "IncidentOutcomeBubble": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "OsmLandmarks": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "OsmTraffic": {
+          "off": 24,
+          "delta": -0.6
+        },
+        "OsmPedestrians": {
+          "off": 25,
+          "delta": 0.4
+        },
+        "StreetLamps": {
+          "off": 20,
+          "delta": -4.6
+        },
+        "VillageWindows": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "VillageVenues": {
+          "off": 23.8,
+          "delta": -0.8
+        },
+        "DistrictLabels": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "VillageLife": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "StreetArrivals": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "LandmarkGatherers": {
+          "off": 24.4,
+          "delta": -0.2
+        },
+        "OsmBoats": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "ChimneySmoke": {
+          "off": 24.6,
+          "delta": 0
+        },
+        "StreetLabels": {
+          "off": 24.2,
+          "delta": -0.4
+        },
+        "OpeningMentor": {
+          "off": 23.8,
+          "delta": -0.8
+        }
+      }
+    },
+    {
+      "scene": "kvallen",
+      "base": {
+        "samples": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          14,
+          16
+        ],
+        "avg": 15,
+        "p50": 15
+      },
+      "perPart": {
+        "OsmTerrain": {
+          "off": 21.8,
+          "delta": 6.8
+        },
+        "OsmDistricts": {
+          "off": 22,
+          "delta": 7
+        },
+        "OsmWater": {
+          "off": 21.4,
+          "delta": 6.4
+        },
+        "HorizonForest": {
+          "off": 21.6,
+          "delta": 6.6
+        },
+        "OsmForest": {
+          "off": 22.8,
+          "delta": 7.8
+        },
+        "OsmMeadowVegetation": {
+          "off": 25.4,
+          "delta": 10.4
+        },
+        "OsmRoads": {
+          "off": 22.6,
+          "delta": 7.6
+        },
+        "OsmDriveways": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "TorgetPlaza": {
+          "off": 20.6,
+          "delta": 5.6
+        },
+        "OsmYardSurfaces": {
+          "off": 20.2,
+          "delta": 5.2
+        },
+        "RetainingWalls": {
+          "off": 22.2,
+          "delta": 7.2
+        },
+        "OsmBuildings": {
+          "off": 22,
+          "delta": 7
+        },
+        "ProceduralFacades": {
+          "off": 22,
+          "delta": 7
+        },
+        "OsmFences": {
+          "off": 21.8,
+          "delta": 6.8
+        },
+        "StreetTrees": {
+          "off": 22.4,
+          "delta": 7.4
+        },
+        "PublicRealm": {
+          "off": 20.6,
+          "delta": 5.6
+        },
+        "OsmOutbuildings": {
+          "off": 21.4,
+          "delta": 6.4
+        },
+        "OsmParcelBoundaries": {
+          "off": 21.6,
+          "delta": 6.6
+        },
+        "OsmPropertyDetail": {
+          "off": 21.4,
+          "delta": 6.4
+        },
+        "OsmYards": {
+          "off": 19.8,
+          "delta": 4.8
+        },
+        "CraftedLandmarks": {
+          "off": 21.8,
+          "delta": 6.8
+        },
+        "CraftedLandmarksD2": {
+          "off": 22,
+          "delta": 7
+        },
+        "D19bBuildings": {
+          "off": 21,
+          "delta": 6
+        },
+        "PlayerBusiness": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "RestaurantScene": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "BrewpubScene": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "WineBarScene": {
+          "off": 19.8,
+          "delta": 4.8
+        },
+        "InteriorGuests": {
+          "off": 18.8,
+          "delta": 3.8
+        },
+        "InteriorStaff": {
+          "off": 20.2,
+          "delta": 5.2
+        },
+        "EntranceDoorPulse": {
+          "off": 20.4,
+          "delta": 5.4
+        },
+        "DeliveryVan": {
+          "off": 20.4,
+          "delta": 5.4
+        },
+        "MentorComment": {
+          "off": 20,
+          "delta": 5
+        },
+        "IncidentOutcomeBubble": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "OsmLandmarks": {
+          "off": 20.8,
+          "delta": 5.8
+        },
+        "OsmTraffic": {
+          "off": 21.4,
+          "delta": 6.4
+        },
+        "OsmPedestrians": {
+          "off": 21.6,
+          "delta": 6.6
+        },
+        "StreetLamps": {
+          "off": 19.2,
+          "delta": 4.2
+        },
+        "VillageWindows": {
+          "off": 21.6,
+          "delta": 6.6
+        },
+        "VillageVenues": {
+          "off": 12.8,
+          "delta": -2.2
+        },
+        "DistrictLabels": {
+          "off": 19.8,
+          "delta": 4.8
+        },
+        "VillageLife": {
+          "off": 19.4,
+          "delta": 4.4
+        },
+        "StreetArrivals": {
+          "off": 19.8,
+          "delta": 4.8
+        },
+        "LandmarkGatherers": {
+          "off": 20.4,
+          "delta": 5.4
+        },
+        "OsmBoats": {
+          "off": 19.6,
+          "delta": 4.6
+        },
+        "ChimneySmoke": {
+          "off": 21.6,
+          "delta": 6.6
+        },
+        "StreetLabels": {
+          "off": 20.4,
+          "delta": 5.4
+        },
+        "OpeningMentor": {
+          "off": 19.2,
+          "delta": 4.2
+        }
+      }
+    },
+    {
+      "scene": "jordgloben",
+      "base": {
+        "samples": [
+          21,
+          22,
+          20,
+          17,
+          17,
+          21,
+          21,
+          20,
+          21,
+          22
+        ],
+        "avg": 20.2,
+        "p50": 21
+      },
+      "perPart": null
+    }
+  ]
+}

@@ -561,6 +561,42 @@ mot spec:en, men bildinnehållet speglar varje steg som spelaren ser det.
 **Del 9:s script `order412-del-9-spin-shots.mjs` (med hook) står kvar som
 historisk referens men används inte för leverans.**
 
+### Punkt 7 — FPS i byn, kvällen och jordgloben
+
+**Nytt skript:** `frontend/scripts/order412-del10-fps.mjs` — mäter fps i
+produktionsbygget (vite preview, headless: false eftersom headless-chromium
+använder software-rasterizer som ger ~2 fps oavsett scen; se ORDER 405 Del 1
+som också körde headless: false). Viewport 1280×720. FPS läses från
+`document.body.dataset.fps` (fpsMeter.ts → FpsProbe). För byn och kvällen
+rapporteras de tre största kostnaderna via `window.__nexusProfile` när
+`nexus.renderProfile`-flaggan är satt.
+
+**Resultat (produktion, 1280×720):**
+
+| Scen | Baseline fps | p50 | Topp 3 kostnader (fps-vinst vid toggle off) |
+|---|---:|---:|---|
+| Byn | 24,6 | 25 | OsmBuildings +3,4 · OsmMeadowVegetation +1,4 · CraftedLandmarks +0,6 |
+| Kvällen (service) | **15** | 15 | OsmMeadowVegetation +10,4 · OsmForest +7,8 · OsmRoads +7,6 |
+| Jordgloben (idle) | 20,2 | 21 | ingen RenderProfileProbe (jordgloben har egen scen utan `__nexusProfile`) |
+
+Rapport i `frontend/reports/order412/fps/fps.json`.
+
+**Observation:** kvällen är den värsta scenen med 15 fps — well under 30-tröskeln.
+Byn ligger på 24,6 fps, också under 30. Jordgloben 20,2 fps idle. ORDER 405
+Del 1 mätte byn till 38 fps samma format — mellanskillnaden är sedan dess
+tillkomna byggnader/vegetation (OsmBuildings och OsmMeadowVegetation syns på
+toppen av kostnads-listan).
+
+**Ingen fix i den här commiten — kostnaderna ligger alla i scendelar som
+syns för spelaren (byggnader, ängsvegetation, skog, vägar).** De går inte
+att ta bort utan att ändra utseendet. Följdorder behövs för: (a) lägre
+shadow-map, (b) LOD på distant OsmBuildings, (c) färre instansade mesh i
+OsmMeadowVegetation. Dessa ändrar _skuggor_ och _detalj-mängd_ på långt
+håll, inte scenens form — men är inte en enradig CSS-ändring och behöver
+beslut.
+
+**FLAGGAD för följdorder:** fps-fixar som inte ändrar scenens utseende.
+
 ### Krav på Anders beslut
 
 1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.
