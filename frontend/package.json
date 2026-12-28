@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:harness": "vitest run --config vitest.config.harness.ts",
     "test:visual": "node scripts/visual-regression.mjs",
     "preview": "vite preview"
   },

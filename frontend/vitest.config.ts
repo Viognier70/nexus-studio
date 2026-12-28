@@ -20,6 +20,11 @@ export default defineConfig({
     // enough that any real "test hangs" regression still surfaces.
     testTimeout: 60000,
     // ORDER 323 §1 — testerna läser engelskan (spelet startar på svenska).
-    setupFiles: ['./src/test/testLanguage.ts']
+    setupFiles: ['./src/test/testLanguage.ts'],
+    // ORDER 413 Punkt 3 (Anders 2026-12-28) — harness-tester (20 frön × 6 veckor
+    // ekonomi-sweeps, m.m.) tar 2–11 min var och gör `npm test` otympligt långt
+    // (>15 min). Exkluderas från `npm test` (vitest run) och körs separat via
+    // `npm run test:harness` (eller `vitest run src/**/testHarness/**`).
+    exclude: ['**/node_modules/**', '**/dist/**', '**/testHarness/**']
   }
 });

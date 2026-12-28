@@ -48,7 +48,9 @@ describe('ORDER 308 — 1. flödet', () => {
     expect(main).toMatch(/opening=\{game\.opening\}/);
     expect(main).toMatch(/onOpeningDone=\{\(\) => send\(\{ type: 'openingDone' \}\)\}/);
     const app = readFileSync(resolve(HERE, '../../strategic/StrategicApp.tsx'), 'utf8');
-    expect(app).toMatch(/\{opening && <OpeningSequence /);
+    // ORDER 413 Punkt 1 (Anders 2026-12-28) — D18Inledning ersatte OpeningSequence
+    // som spelets officiella inledning. Samma opening-prop-trigger.
+    expect(app).toMatch(/\{opening && <D18Inledning /);
   });
 });
 
