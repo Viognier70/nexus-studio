@@ -1,0 +1,50 @@
+[
+  {
+    "viewport": "1280x720",
+    "ok": true,
+    "steps": [
+      {
+        "key": "aus-districts-view",
+        "label": "AUS country-districts-vy visad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "aus-districts-count",
+        "label": "antal distrikt i AUS: 65",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "aus-barossa-click",
+        "label": "klick på Barossa Valley → titel: \"Barossa Valley\"",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "ok": true,
+    "steps": [
+      {
+        "key": "aus-districts-view",
+        "label": "AUS country-districts-vy visad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "aus-districts-count",
+        "label": "antal distrikt i AUS: 65",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "aus-barossa-click",
+        "label": "klick på Barossa Valley → titel: \"Barossa Valley\"",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  }
+]

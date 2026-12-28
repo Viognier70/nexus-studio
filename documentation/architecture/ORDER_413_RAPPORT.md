@@ -196,4 +196,46 @@ eller radera per fil:
 behöver gå igenom med spel-kunskap. Harness-sviten `npm run test:harness`
 innehåller också fel enligt ORDER 412 Punkt 9.
 
-## Punkt 4 — (nästa commit)
+## Punkt 4 — Australiens GI-data (Wine Australia, CC BY 4.0)
+
+Infört via `scripts/order413-build-au-regions.py` som hämtar GeoJSON direkt
+från Wine Australia Open Data Hub (item 2dd4c385f0ed4d109c2e18ae99e819e2,
+layers 0+1: subregions + regions) och sammanställer `au-regions.geo.json`
+i samma format som `eu-regions.geo.json`.
+
+**Resultat:**
+- 1 land (AUS)
+- 64 huvuddistrikt (regions enligt Wine Australia GI-register)
+- 14 subs (subregions, placerade i parent region via centroid-in-bbox)
+- Polygoner förenklade (var 3:e punkt, upp till 80 pts/ring), ~4,7 MB totalt.
+
+**Attribution:** "GI-gränser från Wine Australia (CC BY 4.0)" (hub item
+2dd4c385f0ed4d109c2e18ae99e819e2).
+
+**Kod-ändringar:**
+- `wineRegionGeoRegistry.ts`: `auRegions`-import tillagd, inlemmad i
+  `DATA`-objektet. `subs`-fältet markerat optional eftersom AUS-datan har
+  distrikt utan underdistrikt.
+- `wineRegionsRegistry.ts` / `wine-regions.json`: AUS-land tillagd med
+  64 distrikt (sorterade alfabetiskt), 14 subs, source
+  `Wine_Australia_GI` + metadata.
+- `JordglobView.tsx`: `CHOOSABLE_COUNTRIES` utökad med `{ id: 'AUS' }`.
+  `handleCountryPick` dirigerar `AUS` till `country-districts`-läget
+  (`regionIdMap.AUS = 'au'`).
+
+**Spelartest `scripts/order413-punkt4-aus-shots.mjs` — 2/2 OK:**
+
+| Viewport | AUS country-districts-vy | Antal distrikt | Klick Barossa Valley |
+|---|---|---|---|
+| 1280×720 | ✓ monterad | 65 (64 Wine Australia + landskartan) | ✓ "Barossa Valley" |
+| 1200×650 | ✓ monterad | 65 | ✓ "Barossa Valley" |
+
+**Skärmbilder tittade igenom:**
+
+- `reports/order413/punkt4-aus/1280x720-01-aus-distrikt.png` — Australia-
+  kartan med 64 huvuddistrikt som orangea polygoner mot mörkblå bakgrund.
+  Tasmanien syns tydligt nere till höger. Breadcrumbs "Jordgloben ›
+  Australien", crumb-text "64 huvuddistrikt. Källa: Wine_Australia_GI."
+- `1280x720-02-barossa.png` — efter klick på Barossa Valley: titel
+  "Barossa Valley" i frågor-vyn.
+- `1200x650-01-aus-distrikt.png` / `-02-barossa.png` — samma i mindre format.

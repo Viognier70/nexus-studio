@@ -116,7 +116,11 @@ const CHOOSABLE_COUNTRIES: Array<{ id: string }> = [
   { id: 'DEU' },
   { id: 'AUT' },
   { id: 'GRC' },
-  { id: 'HUN' }
+  { id: 'HUN' },
+  // ORDER 413 Punkt 4 (Anders 2026-12-28) — Australien via Wine Australia
+  // GI (CC BY 4.0, Wine Australia Open Data Hub). 64 distrikt + 14 subs.
+  // Infört via scripts/order413-build-au-regions.py.
+  { id: 'AUS' }
 ];
 
 /** ORDER 410 Del 6.1 (Anders 2026-12-26) — snurr-läget: spelaren trycker
@@ -208,8 +212,8 @@ export function JordglobView({ lang, practiceResults, playerLevel = 'brons', onP
     if (d && countryId === 'FRA' && d.districts && Object.keys(d.districts).length > 0) {
       setZoom({ country: 'FRA', level: 'land', litKey: null, regionId: 'fr', regionNameSv: 'Frankrike', regionNameEn: 'France' });
       setMode('zoom');
-    } else if (d && ['ITA', 'ESP', 'PRT', 'USA', 'DEU', 'AUT', 'GRC', 'HUN'].includes(countryId)) {
-      const regionIdMap: Record<string, string> = { ITA: 'it', ESP: 'es', PRT: 'pt', USA: 'us', DEU: 'de', AUT: 'at', GRC: 'gr', HUN: 'hu' };
+    } else if (d && ['ITA', 'ESP', 'PRT', 'USA', 'DEU', 'AUT', 'GRC', 'HUN', 'AUS'].includes(countryId)) {
+      const regionIdMap: Record<string, string> = { ITA: 'it', ESP: 'es', PRT: 'pt', USA: 'us', DEU: 'de', AUT: 'at', GRC: 'gr', HUN: 'hu', AUS: 'au' };
       setZoom({
         country: countryId,
         level: 'land',

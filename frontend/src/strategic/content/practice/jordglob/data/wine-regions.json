@@ -16,6 +16,11 @@
       "citation": "Natural Earth Data (Admin 0 countries)",
       "url": "https://www.naturalearthdata.com/",
       "license": "Public Domain (CC0)"
+    },
+    "Wine_Australia_GI": {
+      "citation": "Wine Australia, Geographical Indications of Australia. Wine Australia Open Data Hub.",
+      "url": "https://wineaustralia-opendata-wineaustralia.hub.arcgis.com/datasets/2dd4c385f0ed4d109c2e18ae99e819e2",
+      "license": "CC BY 4.0"
     }
   },
   "countries": {
@@ -24,26 +29,96 @@
       "nameEn": "Italy",
       "source": "EU_PDO",
       "districts": [
-        { "id": "piemonte", "nameSv": "Piemonte", "nameEn": "Piedmont", "subs": [
-          { "id": "barolo", "nameSv": "Barolo", "nameEn": "Barolo" },
-          { "id": "barbaresco", "nameSv": "Barbaresco", "nameEn": "Barbaresco" },
-          { "id": "asti", "nameSv": "Asti", "nameEn": "Asti" }
-        ]},
-        { "id": "toscana", "nameSv": "Toscana", "nameEn": "Tuscany", "subs": [
-          { "id": "chianti-classico", "nameSv": "Chianti Classico", "nameEn": "Chianti Classico" },
-          { "id": "montalcino", "nameSv": "Montalcino", "nameEn": "Montalcino" },
-          { "id": "bolgheri", "nameSv": "Bolgheri", "nameEn": "Bolgheri" }
-        ]},
-        { "id": "veneto", "nameSv": "Veneto", "nameEn": "Veneto", "subs": [
-          { "id": "valpolicella", "nameSv": "Valpolicella", "nameEn": "Valpolicella" },
-          { "id": "soave", "nameSv": "Soave", "nameEn": "Soave" },
-          { "id": "prosecco", "nameSv": "Prosecco (Conegliano-Valdobbiadene)", "nameEn": "Prosecco (Conegliano-Valdobbiadene)" }
-        ]},
-        { "id": "sicilien", "nameSv": "Sicilien", "nameEn": "Sicily", "subs": [
-          { "id": "etna", "nameSv": "Etna", "nameEn": "Etna" }
-        ]},
-        { "id": "kampanien", "nameSv": "Kampanien", "nameEn": "Campania", "subs": [] },
-        { "id": "emilia-romagna", "nameSv": "Emilia-Romagna", "nameEn": "Emilia-Romagna", "subs": [] }
+        {
+          "id": "piemonte",
+          "nameSv": "Piemonte",
+          "nameEn": "Piedmont",
+          "subs": [
+            {
+              "id": "barolo",
+              "nameSv": "Barolo",
+              "nameEn": "Barolo"
+            },
+            {
+              "id": "barbaresco",
+              "nameSv": "Barbaresco",
+              "nameEn": "Barbaresco"
+            },
+            {
+              "id": "asti",
+              "nameSv": "Asti",
+              "nameEn": "Asti"
+            }
+          ]
+        },
+        {
+          "id": "toscana",
+          "nameSv": "Toscana",
+          "nameEn": "Tuscany",
+          "subs": [
+            {
+              "id": "chianti-classico",
+              "nameSv": "Chianti Classico",
+              "nameEn": "Chianti Classico"
+            },
+            {
+              "id": "montalcino",
+              "nameSv": "Montalcino",
+              "nameEn": "Montalcino"
+            },
+            {
+              "id": "bolgheri",
+              "nameSv": "Bolgheri",
+              "nameEn": "Bolgheri"
+            }
+          ]
+        },
+        {
+          "id": "veneto",
+          "nameSv": "Veneto",
+          "nameEn": "Veneto",
+          "subs": [
+            {
+              "id": "valpolicella",
+              "nameSv": "Valpolicella",
+              "nameEn": "Valpolicella"
+            },
+            {
+              "id": "soave",
+              "nameSv": "Soave",
+              "nameEn": "Soave"
+            },
+            {
+              "id": "prosecco",
+              "nameSv": "Prosecco (Conegliano-Valdobbiadene)",
+              "nameEn": "Prosecco (Conegliano-Valdobbiadene)"
+            }
+          ]
+        },
+        {
+          "id": "sicilien",
+          "nameSv": "Sicilien",
+          "nameEn": "Sicily",
+          "subs": [
+            {
+              "id": "etna",
+              "nameSv": "Etna",
+              "nameEn": "Etna"
+            }
+          ]
+        },
+        {
+          "id": "kampanien",
+          "nameSv": "Kampanien",
+          "nameEn": "Campania",
+          "subs": []
+        },
+        {
+          "id": "emilia-romagna",
+          "nameSv": "Emilia-Romagna",
+          "nameEn": "Emilia-Romagna",
+          "subs": []
+        }
       ]
     },
     "ESP": {
@@ -51,19 +126,70 @@
       "nameEn": "Spain",
       "source": "EU_PDO",
       "districts": [
-        { "id": "rioja", "nameSv": "Rioja", "nameEn": "Rioja", "subs": [
-          { "id": "rioja-alta", "nameSv": "Rioja Alta", "nameEn": "Rioja Alta" },
-          { "id": "rioja-alavesa", "nameSv": "Rioja Alavesa", "nameEn": "Rioja Alavesa" },
-          { "id": "rioja-oriental", "nameSv": "Rioja Oriental", "nameEn": "Rioja Oriental" }
-        ]},
-        { "id": "ribera-del-duero", "nameSv": "Ribera del Duero", "nameEn": "Ribera del Duero", "subs": [] },
-        { "id": "priorat", "nameSv": "Priorat", "nameEn": "Priorat", "subs": [] },
-        { "id": "rias-baixas", "nameSv": "Rías Baixas", "nameEn": "Rías Baixas", "subs": [] },
-        { "id": "jerez", "nameSv": "Jerez", "nameEn": "Jerez (Sherry)", "subs": [
-          { "id": "jerez-superior", "nameSv": "Jerez Superior", "nameEn": "Jerez Superior" }
-        ]},
-        { "id": "penedes", "nameSv": "Penedès", "nameEn": "Penedès", "subs": [] },
-        { "id": "rueda", "nameSv": "Rueda", "nameEn": "Rueda", "subs": [] }
+        {
+          "id": "rioja",
+          "nameSv": "Rioja",
+          "nameEn": "Rioja",
+          "subs": [
+            {
+              "id": "rioja-alta",
+              "nameSv": "Rioja Alta",
+              "nameEn": "Rioja Alta"
+            },
+            {
+              "id": "rioja-alavesa",
+              "nameSv": "Rioja Alavesa",
+              "nameEn": "Rioja Alavesa"
+            },
+            {
+              "id": "rioja-oriental",
+              "nameSv": "Rioja Oriental",
+              "nameEn": "Rioja Oriental"
+            }
+          ]
+        },
+        {
+          "id": "ribera-del-duero",
+          "nameSv": "Ribera del Duero",
+          "nameEn": "Ribera del Duero",
+          "subs": []
+        },
+        {
+          "id": "priorat",
+          "nameSv": "Priorat",
+          "nameEn": "Priorat",
+          "subs": []
+        },
+        {
+          "id": "rias-baixas",
+          "nameSv": "Rías Baixas",
+          "nameEn": "Rías Baixas",
+          "subs": []
+        },
+        {
+          "id": "jerez",
+          "nameSv": "Jerez",
+          "nameEn": "Jerez (Sherry)",
+          "subs": [
+            {
+              "id": "jerez-superior",
+              "nameSv": "Jerez Superior",
+              "nameEn": "Jerez Superior"
+            }
+          ]
+        },
+        {
+          "id": "penedes",
+          "nameSv": "Penedès",
+          "nameEn": "Penedès",
+          "subs": []
+        },
+        {
+          "id": "rueda",
+          "nameSv": "Rueda",
+          "nameEn": "Rueda",
+          "subs": []
+        }
       ]
     },
     "PRT": {
@@ -71,17 +197,64 @@
       "nameEn": "Portugal",
       "source": "EU_PDO",
       "districts": [
-        { "id": "douro", "nameSv": "Douro", "nameEn": "Douro", "subs": [
-          { "id": "baixo-corgo", "nameSv": "Baixo Corgo", "nameEn": "Baixo Corgo" },
-          { "id": "cima-corgo", "nameSv": "Cima Corgo", "nameEn": "Cima Corgo" },
-          { "id": "douro-superior", "nameSv": "Douro Superior", "nameEn": "Douro Superior" }
-        ]},
-        { "id": "alentejo", "nameSv": "Alentejo", "nameEn": "Alentejo", "subs": [] },
-        { "id": "vinho-verde", "nameSv": "Vinho Verde", "nameEn": "Vinho Verde", "subs": [] },
-        { "id": "dao", "nameSv": "Dão", "nameEn": "Dão", "subs": [] },
-        { "id": "bairrada", "nameSv": "Bairrada", "nameEn": "Bairrada", "subs": [] },
-        { "id": "madeira", "nameSv": "Madeira", "nameEn": "Madeira", "subs": [] },
-        { "id": "tejo", "nameSv": "Tejo", "nameEn": "Tejo", "subs": [] }
+        {
+          "id": "douro",
+          "nameSv": "Douro",
+          "nameEn": "Douro",
+          "subs": [
+            {
+              "id": "baixo-corgo",
+              "nameSv": "Baixo Corgo",
+              "nameEn": "Baixo Corgo"
+            },
+            {
+              "id": "cima-corgo",
+              "nameSv": "Cima Corgo",
+              "nameEn": "Cima Corgo"
+            },
+            {
+              "id": "douro-superior",
+              "nameSv": "Douro Superior",
+              "nameEn": "Douro Superior"
+            }
+          ]
+        },
+        {
+          "id": "alentejo",
+          "nameSv": "Alentejo",
+          "nameEn": "Alentejo",
+          "subs": []
+        },
+        {
+          "id": "vinho-verde",
+          "nameSv": "Vinho Verde",
+          "nameEn": "Vinho Verde",
+          "subs": []
+        },
+        {
+          "id": "dao",
+          "nameSv": "Dão",
+          "nameEn": "Dão",
+          "subs": []
+        },
+        {
+          "id": "bairrada",
+          "nameSv": "Bairrada",
+          "nameEn": "Bairrada",
+          "subs": []
+        },
+        {
+          "id": "madeira",
+          "nameSv": "Madeira",
+          "nameEn": "Madeira",
+          "subs": []
+        },
+        {
+          "id": "tejo",
+          "nameSv": "Tejo",
+          "nameEn": "Tejo",
+          "subs": []
+        }
       ]
     },
     "USA": {
@@ -89,27 +262,571 @@
       "nameEn": "USA",
       "source": "UC_Davis_AVA",
       "districts": [
-        { "id": "napa-valley", "nameSv": "Napa Valley", "nameEn": "Napa Valley", "subs": [
-          { "id": "oakville", "nameSv": "Oakville", "nameEn": "Oakville" },
-          { "id": "stags-leap", "nameSv": "Stags Leap District", "nameEn": "Stags Leap District" },
-          { "id": "rutherford", "nameSv": "Rutherford", "nameEn": "Rutherford" }
-        ]},
-        { "id": "sonoma-county", "nameSv": "Sonoma County", "nameEn": "Sonoma County", "subs": [
-          { "id": "russian-river-valley", "nameSv": "Russian River Valley", "nameEn": "Russian River Valley" },
-          { "id": "sonoma-coast", "nameSv": "Sonoma Coast", "nameEn": "Sonoma Coast" }
-        ]},
-        { "id": "willamette-valley", "nameSv": "Willamette Valley", "nameEn": "Willamette Valley", "subs": [
-          { "id": "dundee-hills", "nameSv": "Dundee Hills", "nameEn": "Dundee Hills" },
-          { "id": "eola-amity-hills", "nameSv": "Eola-Amity Hills", "nameEn": "Eola-Amity Hills" }
-        ]},
-        { "id": "finger-lakes", "nameSv": "Finger Lakes", "nameEn": "Finger Lakes", "subs": [] },
-        { "id": "walla-walla-valley", "nameSv": "Walla Walla Valley", "nameEn": "Walla Walla Valley", "subs": [] },
-        { "id": "columbia-valley", "nameSv": "Columbia Valley", "nameEn": "Columbia Valley", "subs": [] },
-        { "id": "santa-barbara-county", "nameSv": "Santa Barbara County", "nameEn": "Santa Barbara County", "subs": [
-          { "id": "santa-ynez-valley", "nameSv": "Santa Ynez Valley", "nameEn": "Santa Ynez Valley" },
-          { "id": "sta-rita-hills", "nameSv": "Sta. Rita Hills", "nameEn": "Sta. Rita Hills" }
-        ]},
-        { "id": "paso-robles", "nameSv": "Paso Robles", "nameEn": "Paso Robles", "subs": [] }
+        {
+          "id": "napa-valley",
+          "nameSv": "Napa Valley",
+          "nameEn": "Napa Valley",
+          "subs": [
+            {
+              "id": "oakville",
+              "nameSv": "Oakville",
+              "nameEn": "Oakville"
+            },
+            {
+              "id": "stags-leap",
+              "nameSv": "Stags Leap District",
+              "nameEn": "Stags Leap District"
+            },
+            {
+              "id": "rutherford",
+              "nameSv": "Rutherford",
+              "nameEn": "Rutherford"
+            }
+          ]
+        },
+        {
+          "id": "sonoma-county",
+          "nameSv": "Sonoma County",
+          "nameEn": "Sonoma County",
+          "subs": [
+            {
+              "id": "russian-river-valley",
+              "nameSv": "Russian River Valley",
+              "nameEn": "Russian River Valley"
+            },
+            {
+              "id": "sonoma-coast",
+              "nameSv": "Sonoma Coast",
+              "nameEn": "Sonoma Coast"
+            }
+          ]
+        },
+        {
+          "id": "willamette-valley",
+          "nameSv": "Willamette Valley",
+          "nameEn": "Willamette Valley",
+          "subs": [
+            {
+              "id": "dundee-hills",
+              "nameSv": "Dundee Hills",
+              "nameEn": "Dundee Hills"
+            },
+            {
+              "id": "eola-amity-hills",
+              "nameSv": "Eola-Amity Hills",
+              "nameEn": "Eola-Amity Hills"
+            }
+          ]
+        },
+        {
+          "id": "finger-lakes",
+          "nameSv": "Finger Lakes",
+          "nameEn": "Finger Lakes",
+          "subs": []
+        },
+        {
+          "id": "walla-walla-valley",
+          "nameSv": "Walla Walla Valley",
+          "nameEn": "Walla Walla Valley",
+          "subs": []
+        },
+        {
+          "id": "columbia-valley",
+          "nameSv": "Columbia Valley",
+          "nameEn": "Columbia Valley",
+          "subs": []
+        },
+        {
+          "id": "santa-barbara-county",
+          "nameSv": "Santa Barbara County",
+          "nameEn": "Santa Barbara County",
+          "subs": [
+            {
+              "id": "santa-ynez-valley",
+              "nameSv": "Santa Ynez Valley",
+              "nameEn": "Santa Ynez Valley"
+            },
+            {
+              "id": "sta-rita-hills",
+              "nameSv": "Sta. Rita Hills",
+              "nameEn": "Sta. Rita Hills"
+            }
+          ]
+        },
+        {
+          "id": "paso-robles",
+          "nameSv": "Paso Robles",
+          "nameEn": "Paso Robles",
+          "subs": []
+        }
+      ]
+    },
+    "AUS": {
+      "nameSv": "Australien",
+      "nameEn": "Australia",
+      "source": "Wine_Australia_GI",
+      "districts": [
+        {
+          "id": "adelaide-hills",
+          "nameSv": "Adelaide Hills",
+          "nameEn": "Adelaide Hills",
+          "subs": [
+            {
+              "id": "piccadilly-valley",
+              "nameSv": "Piccadilly Valley",
+              "nameEn": "Piccadilly Valley"
+            },
+            {
+              "id": "lenswood",
+              "nameSv": "Lenswood",
+              "nameEn": "Lenswood"
+            }
+          ]
+        },
+        {
+          "id": "adelaide-plains",
+          "nameSv": "Adelaide Plains",
+          "nameEn": "Adelaide Plains",
+          "subs": []
+        },
+        {
+          "id": "alpine-valleys",
+          "nameSv": "Alpine Valleys",
+          "nameEn": "Alpine Valleys",
+          "subs": []
+        },
+        {
+          "id": "barossa-valley",
+          "nameSv": "Barossa Valley",
+          "nameEn": "Barossa Valley",
+          "subs": [
+            {
+              "id": "high-eden",
+              "nameSv": "High Eden",
+              "nameEn": "High Eden"
+            }
+          ]
+        },
+        {
+          "id": "beechworth",
+          "nameSv": "Beechworth",
+          "nameEn": "Beechworth",
+          "subs": []
+        },
+        {
+          "id": "bendigo",
+          "nameSv": "Bendigo",
+          "nameEn": "Bendigo",
+          "subs": []
+        },
+        {
+          "id": "blackwood-valley",
+          "nameSv": "Blackwood Valley",
+          "nameEn": "Blackwood Valley",
+          "subs": []
+        },
+        {
+          "id": "canberra-district",
+          "nameSv": "Canberra District",
+          "nameEn": "Canberra District",
+          "subs": []
+        },
+        {
+          "id": "clare-valley",
+          "nameSv": "Clare Valley",
+          "nameEn": "Clare Valley",
+          "subs": []
+        },
+        {
+          "id": "coonawarra",
+          "nameSv": "Coonawarra",
+          "nameEn": "Coonawarra",
+          "subs": []
+        },
+        {
+          "id": "cowra",
+          "nameSv": "Cowra",
+          "nameEn": "Cowra",
+          "subs": []
+        },
+        {
+          "id": "currency-creek",
+          "nameSv": "Currency Creek",
+          "nameEn": "Currency Creek",
+          "subs": []
+        },
+        {
+          "id": "eden-valley",
+          "nameSv": "Eden Valley",
+          "nameEn": "Eden Valley",
+          "subs": []
+        },
+        {
+          "id": "geelong",
+          "nameSv": "Geelong",
+          "nameEn": "Geelong",
+          "subs": []
+        },
+        {
+          "id": "geographe",
+          "nameSv": "Geographe",
+          "nameEn": "Geographe",
+          "subs": []
+        },
+        {
+          "id": "glenrowan",
+          "nameSv": "Glenrowan",
+          "nameEn": "Glenrowan",
+          "subs": []
+        },
+        {
+          "id": "goulburn-valley",
+          "nameSv": "Goulburn Valley",
+          "nameEn": "Goulburn Valley",
+          "subs": []
+        },
+        {
+          "id": "grampians",
+          "nameSv": "Grampians",
+          "nameEn": "Grampians",
+          "subs": [
+            {
+              "id": "great-western",
+              "nameSv": "Great Western",
+              "nameEn": "Great Western"
+            }
+          ]
+        },
+        {
+          "id": "granite-belt",
+          "nameSv": "Granite Belt",
+          "nameEn": "Granite Belt",
+          "subs": []
+        },
+        {
+          "id": "great-southern",
+          "nameSv": "Great Southern",
+          "nameEn": "Great Southern",
+          "subs": [
+            {
+              "id": "porongurup",
+              "nameSv": "Porongurup",
+              "nameEn": "Porongurup"
+            },
+            {
+              "id": "mount-barker",
+              "nameSv": "Mount Barker",
+              "nameEn": "Mount Barker"
+            },
+            {
+              "id": "frankland-river",
+              "nameSv": "Frankland River",
+              "nameEn": "Frankland River"
+            },
+            {
+              "id": "denmark",
+              "nameSv": "Denmark",
+              "nameEn": "Denmark"
+            },
+            {
+              "id": "albany",
+              "nameSv": "Albany",
+              "nameEn": "Albany"
+            }
+          ]
+        },
+        {
+          "id": "gundagai",
+          "nameSv": "Gundagai",
+          "nameEn": "Gundagai",
+          "subs": []
+        },
+        {
+          "id": "hastings-river",
+          "nameSv": "Hastings River",
+          "nameEn": "Hastings River",
+          "subs": []
+        },
+        {
+          "id": "heathcote",
+          "nameSv": "Heathcote",
+          "nameEn": "Heathcote",
+          "subs": []
+        },
+        {
+          "id": "henty",
+          "nameSv": "Henty",
+          "nameEn": "Henty",
+          "subs": []
+        },
+        {
+          "id": "hilltops",
+          "nameSv": "Hilltops",
+          "nameEn": "Hilltops",
+          "subs": []
+        },
+        {
+          "id": "hunter",
+          "nameSv": "Hunter",
+          "nameEn": "Hunter",
+          "subs": [
+            {
+              "id": "upper-hunter-valley",
+              "nameSv": "Upper Hunter Valley",
+              "nameEn": "Upper Hunter Valley"
+            },
+            {
+              "id": "pokolbin",
+              "nameSv": "Pokolbin",
+              "nameEn": "Pokolbin"
+            },
+            {
+              "id": "broke-fordwich",
+              "nameSv": "Broke Fordwich",
+              "nameEn": "Broke Fordwich"
+            }
+          ]
+        },
+        {
+          "id": "kangaroo-island",
+          "nameSv": "Kangaroo Island",
+          "nameEn": "Kangaroo Island",
+          "subs": []
+        },
+        {
+          "id": "king-valley",
+          "nameSv": "King Valley",
+          "nameEn": "King Valley",
+          "subs": []
+        },
+        {
+          "id": "langhorne-creek",
+          "nameSv": "Langhorne Creek",
+          "nameEn": "Langhorne Creek",
+          "subs": []
+        },
+        {
+          "id": "macedon-ranges",
+          "nameSv": "Macedon Ranges",
+          "nameEn": "Macedon Ranges",
+          "subs": []
+        },
+        {
+          "id": "manjimup",
+          "nameSv": "Manjimup",
+          "nameEn": "Manjimup",
+          "subs": []
+        },
+        {
+          "id": "margaret-river",
+          "nameSv": "Margaret River",
+          "nameEn": "Margaret River",
+          "subs": []
+        },
+        {
+          "id": "mclaren-vale",
+          "nameSv": "Mclaren Vale",
+          "nameEn": "Mclaren Vale",
+          "subs": []
+        },
+        {
+          "id": "mornington-peninsula",
+          "nameSv": "Mornington Peninsula",
+          "nameEn": "Mornington Peninsula",
+          "subs": []
+        },
+        {
+          "id": "mount-benson",
+          "nameSv": "Mount Benson",
+          "nameEn": "Mount Benson",
+          "subs": []
+        },
+        {
+          "id": "mount-gambier",
+          "nameSv": "Mount Gambier",
+          "nameEn": "Mount Gambier",
+          "subs": []
+        },
+        {
+          "id": "mudgee",
+          "nameSv": "Mudgee",
+          "nameEn": "Mudgee",
+          "subs": []
+        },
+        {
+          "id": "murray-darling",
+          "nameSv": "Murray Darling",
+          "nameEn": "Murray Darling",
+          "subs": []
+        },
+        {
+          "id": "new-england-australia",
+          "nameSv": "New England Australia",
+          "nameEn": "New England Australia",
+          "subs": []
+        },
+        {
+          "id": "orange",
+          "nameSv": "Orange",
+          "nameEn": "Orange",
+          "subs": []
+        },
+        {
+          "id": "padthaway",
+          "nameSv": "Padthaway",
+          "nameEn": "Padthaway",
+          "subs": []
+        },
+        {
+          "id": "peel",
+          "nameSv": "Peel",
+          "nameEn": "Peel",
+          "subs": []
+        },
+        {
+          "id": "pemberton",
+          "nameSv": "Pemberton",
+          "nameEn": "Pemberton",
+          "subs": []
+        },
+        {
+          "id": "perricoota",
+          "nameSv": "Perricoota",
+          "nameEn": "Perricoota",
+          "subs": []
+        },
+        {
+          "id": "perth-hills",
+          "nameSv": "Perth Hills",
+          "nameEn": "Perth Hills",
+          "subs": [
+            {
+              "id": "swan-valley",
+              "nameSv": "Swan Valley",
+              "nameEn": "Swan Valley"
+            }
+          ]
+        },
+        {
+          "id": "pyrenees",
+          "nameSv": "Pyrenees",
+          "nameEn": "Pyrenees",
+          "subs": []
+        },
+        {
+          "id": "riverina",
+          "nameSv": "Riverina",
+          "nameEn": "Riverina",
+          "subs": []
+        },
+        {
+          "id": "riverland",
+          "nameSv": "Riverland",
+          "nameEn": "Riverland",
+          "subs": []
+        },
+        {
+          "id": "robe",
+          "nameSv": "Robe",
+          "nameEn": "Robe",
+          "subs": []
+        },
+        {
+          "id": "rutherglen",
+          "nameSv": "Rutherglen",
+          "nameEn": "Rutherglen",
+          "subs": []
+        },
+        {
+          "id": "shoalhaven-coast",
+          "nameSv": "Shoalhaven Coast",
+          "nameEn": "Shoalhaven Coast",
+          "subs": []
+        },
+        {
+          "id": "south-burnett",
+          "nameSv": "South Burnett",
+          "nameEn": "South Burnett",
+          "subs": []
+        },
+        {
+          "id": "southern-fleurieu",
+          "nameSv": "Southern Fleurieu",
+          "nameEn": "Southern Fleurieu",
+          "subs": []
+        },
+        {
+          "id": "southern-flinders-ranges",
+          "nameSv": "Southern Flinders Ranges",
+          "nameEn": "Southern Flinders Ranges",
+          "subs": []
+        },
+        {
+          "id": "southern-highlands",
+          "nameSv": "Southern Highlands",
+          "nameEn": "Southern Highlands",
+          "subs": []
+        },
+        {
+          "id": "strathbogie-ranges",
+          "nameSv": "Strathbogie Ranges",
+          "nameEn": "Strathbogie Ranges",
+          "subs": []
+        },
+        {
+          "id": "sunbury",
+          "nameSv": "Sunbury",
+          "nameEn": "Sunbury",
+          "subs": []
+        },
+        {
+          "id": "swan-district",
+          "nameSv": "Swan District",
+          "nameEn": "Swan District",
+          "subs": []
+        },
+        {
+          "id": "swan-hill",
+          "nameSv": "Swan Hill",
+          "nameEn": "Swan Hill",
+          "subs": []
+        },
+        {
+          "id": "tasmania",
+          "nameSv": "Tasmanien",
+          "nameEn": "Tasmania",
+          "subs": []
+        },
+        {
+          "id": "tumbarumba",
+          "nameSv": "Tumbarumba",
+          "nameEn": "Tumbarumba",
+          "subs": []
+        },
+        {
+          "id": "upper-goulburn",
+          "nameSv": "Upper Goulburn",
+          "nameEn": "Upper Goulburn",
+          "subs": [
+            {
+              "id": "nagambie-lakes",
+              "nameSv": "Nagambie Lakes",
+              "nameEn": "Nagambie Lakes"
+            }
+          ]
+        },
+        {
+          "id": "wrattonbully",
+          "nameSv": "Wrattonbully",
+          "nameEn": "Wrattonbully",
+          "subs": []
+        },
+        {
+          "id": "yarra-valley",
+          "nameSv": "Yarra Valley",
+          "nameEn": "Yarra Valley",
+          "subs": []
+        }
       ]
     }
   }
