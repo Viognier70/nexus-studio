@@ -74,12 +74,19 @@ async function runOne(vp) {
     const railVisible = (await rail.count()) > 0;
     step('rail-attached', `menu-rail-karta finns: ${railVisible}`, railVisible);
 
-    // Prep-overlayns vänsterkant (inset.left) ska vara minst --rail-left bredden.
+    // Prep-overlayn använder nu `.nx-safe-area` (padding-left = --rail-left),
+    // så overlayn själv är full-viewport men stage-boxen INUTI ligger efter
+    // menyraden. Testet mäter stage-rutan i stället: dess vänsterkant ska
+    // vara minst menyradens högerkant.
+    const stage = page.locator('[data-testid="prep-overlay"] .nx-prep-stage').first();
     const overlayBox = await prep.boundingBox();
+    const stageBox = await stage.boundingBox();
     const railBox = await rail.boundingBox();
     const railEdge = railBox ? Math.round(railBox.x + railBox.width) : 0;
     const overlayLeft = overlayBox ? Math.round(overlayBox.x) : 0;
-    step('overlay-left', `prep.left = ${overlayLeft} px, menyradens högerkant = ${railEdge} px`, overlayLeft >= railEdge - 2);
+    const stageLeft = stageBox ? Math.round(stageBox.x) : 0;
+    step('overlay-fullwidth', `prep-overlay.left = ${overlayLeft} (ska vara 0 — full viewport)`, overlayLeft === 0);
+    step('stage-after-rail', `stage.left = ${stageLeft} px, menyradens högerkant = ${railEdge} px`, stageLeft >= railEdge - 2);
 
     // Skärmbild.
     await page.screenshot({ path: resolve(OUT, `${vp.name}-prep-under-menyraden.png`) });

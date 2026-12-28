@@ -470,17 +470,44 @@ för att Åsas erbjudande ska visas (kartan). Testet
 
 ### Punkt 4 — Förberedelseskärmen: `.nx-safe-area` över prep-overlayn
 
-**Fix i `src/strategic/business/forbered.css`:** `.nx-prep-overlay` är
-`position: fixed; inset: 0`, `.nx-safe-area`-klassen läggs på overlayn i
-TSX:en (`ForberedKvallen.tsx`). Det ger `padding-left: var(--rail-left)`
-och `padding-bottom: var(--rail-bottom)` (system.css §299). `.nx-prep-stage`
-ändrad från `100vw × 100vh` → `100% × 100%` så container-query-barnen
-(nx-prep-left, nx-prep-right, nx-prep-topbar) räknar mot det reducerade
-området och landar till höger om vänstermenyn / ovanför bottenmenyn.
-`.nx-prep-bg` flyttad till `position: fixed; inset: 0` så bakgrunden täcker
-hela viewporten, inte bara padding-boxen.
+Del 9 löste det genom att shifta overlayn själv (`left: var(--rail-left);
+bottom: var(--rail-bottom)`). Anders bad om att i stället använda
+`.nx-safe-area`-utility-klassen (system.css §299) så lösningen följer samma
+mönster som `.nx-byn-backdrop`, `.nx-verk-backdrop`, `.nx-screen` etc.
 
-Spelartest + skärmbilder — se Punkt 4 commit.
+**Fix i `src/strategic/business/forbered.css` + `ForberedKvallen.tsx`:**
+
+1. `.nx-prep-overlay`: tillbaka till `position: fixed; inset: 0`
+   (full viewport). Padding-top sätts till 0 (prep-topbaren reserverar
+   redan plats för `.gb-topright` via `right: max(2.6cqh, 260px)`).
+2. `.nx-prep-stage`: ändrad från `100vw × 100vh` → `100% × 100%` så den
+   fyller overlayns content-box (viewport minus padding).
+3. `.nx-prep-bg`: ändrad från `absolute` → `position: fixed; inset: 0` så
+   bakgrundsbilden täcker hela viewporten (inklusive bakom menyraden), inte
+   bara padding-boxen.
+4. `<div className="nx nx-prep-overlay nx-safe-area">` i TSX — `.nx-safe-area`
+   bidrar med `padding-left: var(--rail-left); padding-bottom: var(--rail-bottom);
+   box-sizing: border-box`. Stage ligger i content-boxen och dess absoluta barn
+   (nx-prep-left vid `left: 2.6cqh`) hamnar till höger om menyraden.
+
+**Spelartest:** `scripts/order412-del-9-prep-shots.mjs` — 2/2 OK:
+
+| Viewport | Overlay.left | Stage.left | Rail-högerkant | Kommentar |
+|---|---:|---:|---:|---|
+| 1280×720 | 0 | 118 | 99 | Stage 19 px efter rail |
+| 1200×650 | 0 | 115 | 97 | Stage 18 px efter rail |
+
+Skärmbilder tittade igenom:
+
+- `reports/order412/prep/1280x720-prep-under-menyraden.png` — menyraden
+  (Kartan/Måltidens hus/Din verksamhet/Byn/Portfolion) står synlig längs
+  vänsterkanten; prep-overlayns topbar + höger-panel (Lagret) + vänster-
+  panel ligger alla till höger om raden.
+- `1200x650-prep-under-menyraden.png` — samma; vänsterpanelen visar nu
+  "Kassan 15 000 kr · Kvällens kostnad hittills 1 860 kr · **Räcker till**
+  ≈ 46 portioner · **Samma dag förra veckan** · Prognos Sol" fullt synliga.
+  "Räcker till" och "Samma dag förra veckan"-raderna som tidigare försvann
+  under vänstermenyn syns nu.
 
 ### Krav på Anders beslut
 

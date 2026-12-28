@@ -160,7 +160,7 @@ export function ForberedKvallen({ initialTab = 'lager', onOpen, onClose, onOpenB
   };
 
   return (
-    <div className="nx nx-prep-overlay" role="dialog" aria-modal="true" data-testid="prep-overlay">
+    <div className="nx nx-prep-overlay nx-safe-area" role="dialog" aria-modal="true" data-testid="prep-overlay">
       <div className="nx-prep-bg" />
       <div className="nx-prep-stage">
         {/* Rubriken + flikar */}

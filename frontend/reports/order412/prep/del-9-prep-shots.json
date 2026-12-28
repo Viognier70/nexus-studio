@@ -3,7 +3,7 @@
   "results": [
     {
       "viewport": "1280x720",
-      "ok": false,
+      "ok": true,
       "steps": [
         {
           "key": "load",
@@ -18,17 +18,42 @@
           "detail": null
         },
         {
-          "key": "crash",
-          "label": "Fel: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n",
-          "ok": false,
+          "key": "prep-open",
+          "label": "Prep-overlayn finns",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "rail-attached",
+          "label": "menu-rail-karta finns: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "overlay-fullwidth",
+          "label": "prep-overlay.left = 0 (ska vara 0 — full viewport)",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "stage-after-rail",
+          "label": "stage.left = 118 px, menyradens högerkant = 99 px",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "screenshot",
+          "label": "1280x720-prep-under-menyraden.png sparad",
+          "ok": true,
           "detail": null
         }
       ],
-      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n"
+      "railEdge": 99,
+      "overlayLeft": 0
     },
     {
       "viewport": "1200x650",
-      "ok": false,
+      "ok": true,
       "steps": [
         {
           "key": "load",
@@ -43,13 +68,38 @@
           "detail": null
         },
         {
-          "key": "crash",
-          "label": "Fel: locator.waitFor: Error: strict mode violation: locator('[data-testid=\"prep-overlay\"]') resolved to 2 elements:\n    1) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay",
-          "ok": false,
+          "key": "prep-open",
+          "label": "Prep-overlayn finns",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "rail-attached",
+          "label": "menu-rail-karta finns: true",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "overlay-fullwidth",
+          "label": "prep-overlay.left = 0 (ska vara 0 — full viewport)",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "stage-after-rail",
+          "label": "stage.left = 115 px, menyradens högerkant = 97 px",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "screenshot",
+          "label": "1200x650-prep-under-menyraden.png sparad",
+          "ok": true,
           "detail": null
         }
       ],
-      "error": "locator.waitFor: Error: strict mode violation: locator('[data-testid=\"prep-overlay\"]') resolved to 2 elements:\n    1) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay\" data-testid=\"prep-overlay\">…</div> aka getByRole('dialog').filter({ hasText: 'Förbered kvällenLagretInköpPrisetMeny och satsningarPlatsenKassan15 000 krKvä' })\n    2) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay\" data-testid=\"prep-overlay\">…</div> aka getByRole('dialog').filter({ hasText: 'Förbered kvällenLagretInköpPrisetMeny och satsningarPlatsenTill Måltidens' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n"
+      "railEdge": 97,
+      "overlayLeft": 0
     }
   ]
 }

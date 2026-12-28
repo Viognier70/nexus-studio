@@ -2,33 +2,28 @@
    Mått och färger från Designs prototyp isPrep-grenen. */
 
 .nx-prep-overlay {
-  /* ORDER 412 Del 9 (Anders 2026-12-28) — förberedelseskärmen ska ligga under
-     vänstermenyn (menyraden är alltid klickbar, inte övertäckt av prep-innehåll).
-     Overlayn startar efter --rail-left (lodrätt meny vid ≥ 1200 px) och slutar
-     före --rail-bottom (vågrätt meny vid < 1200 px). Bakgrunden (`.nx-prep-bg`)
-     bryts ut så att den fortfarande täcker hela viewporten under menyraden. */
+  /* ORDER 412 Del 9 (Anders 2026-12-28) — säker yta via `.nx-safe-area`
+     (system.css §299). Klassen lägger på padding-left = --rail-left och
+     padding-bottom = --rail-bottom så att stage och dess absoluta barn
+     (vänsterspalt, högerspalt, topbar) inte hamnar under vänstermenyn
+     (lodrät meny ≥1200 px) eller bottenmenyn (<1200 px). Overlayn själv
+     täcker hela viewporten så att bakgrunden fortfarande ligger bakom
+     menyraden. padding-top = --hud-top överskrivs till 0 eftersom
+     prep-topbaren redan reserverar plats för .gb-topright via sin
+     `right: max(2.6cqh, 260px)`. */
   position: fixed;
-  top: 0;
-  left: var(--rail-left, 0px);
-  right: 0;
-  bottom: var(--rail-bottom, 0px);
+  inset: 0;
   z-index: 10000;
   color: #2a1c13;
   font-family: 'Figtree', system-ui, sans-serif;
-  display: grid;
-  place-items: center;
   overflow: hidden;
-}
-
-.nx-prep-overlay .nx-prep-bg {
-  /* Bakgrunden täcker hela viewporten, inte bara overlayns inset-del. */
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  padding-top: 0;
 }
 
 .nx-prep-bg {
-  position: absolute;
+  /* Bakgrunden ligger utanför overlayns padding-box så att den täcker
+     hela viewporten (inklusive bakom vänstermenyn), inte bara stage-rutan. */
+  position: fixed;
   inset: 0;
   background: #140d09 url(/intro/bg-vagnen.jpg) center/cover no-repeat;
   filter: brightness(.6);
@@ -36,9 +31,12 @@
 }
 
 .nx-prep-stage {
+  /* width/height = 100% svarar mot overlayns content-box = viewport minus
+     `.nx-safe-area`-padding, så cqh/cqw följer det reducerade området och
+     left-panelens absoluta `left: 2.6cqh` landar till höger om menyraden. */
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   container-type: size;
   overflow: hidden;
 }
