@@ -1,0 +1,186 @@
+[
+  {
+    "scene": "inledning",
+    "viewport": "1280x720",
+    "ok": true,
+    "steps": [
+      {
+        "key": "d18-mounted",
+        "label": "D18Inledning monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-2",
+        "label": "Steg 2 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-3",
+        "label": "Steg 3 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-4",
+        "label": "Steg 4 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-5",
+        "label": "Steg 5 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "closed-after-start",
+        "label": "Inledning stängd efter \"Börja\": true",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "scene": "bank",
+    "viewport": "1280x720",
+    "ok": true,
+    "steps": [
+      {
+        "key": "d18-bank-mounted",
+        "label": "D18Hyttebanken monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "no-proposal-label",
+        "label": "FÖRSLAG-märket i bankens text: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-board",
+        "label": "Flik board öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-offer",
+        "label": "Flik offer öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-again",
+        "label": "Flik again öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-sell",
+        "label": "Flik sell öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "closed",
+        "label": "Banken stängd: true",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "scene": "inledning",
+    "viewport": "1200x650",
+    "ok": true,
+    "steps": [
+      {
+        "key": "d18-mounted",
+        "label": "D18Inledning monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-2",
+        "label": "Steg 2 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-3",
+        "label": "Steg 3 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-4",
+        "label": "Steg 4 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "step-5",
+        "label": "Steg 5 av 5 visades",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "closed-after-start",
+        "label": "Inledning stängd efter \"Börja\": true",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "scene": "bank",
+    "viewport": "1200x650",
+    "ok": true,
+    "steps": [
+      {
+        "key": "d18-bank-mounted",
+        "label": "D18Hyttebanken monterad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "no-proposal-label",
+        "label": "FÖRSLAG-märket i bankens text: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-board",
+        "label": "Flik board öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-offer",
+        "label": "Flik offer öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-again",
+        "label": "Flik again öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "tab-sell",
+        "label": "Flik sell öppnad",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "closed",
+        "label": "Banken stängd: true",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  }
+]

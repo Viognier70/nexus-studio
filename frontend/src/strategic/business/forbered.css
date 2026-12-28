@@ -46,10 +46,6 @@
   position: absolute;
   left: 2.6cqh;
   top: 2.6cqh;
-  /* ORDER 403 Del 0 (Anders 2026-12-20): reservera plats för .gb-topright
-     (CashCounter + SpeedToggle + ⋯) som nu ligger ovanför prep-overlayn
-     (z 10050). Utan margin hamnade `.nx-prep-nav-btn` under menu-button
-     och klickarna fångades av sidomenyn i stället. */
   right: max(2.6cqh, 260px);
   display: flex;
   align-items: center;
@@ -104,11 +100,22 @@
   flex-shrink: 0;
 }
 
-/* ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur prep-overlayn. */
+/* ORDER 403 Del 0 (Anders 2026-12-20) — vägen ut ur prep-overlayn.
+   ORDER 413 Punkt 1 (Anders 2026-12-28) — nav-knapparna flyttades ur
+   topbarens flex-flöde (där de hamnade under .gb-topright z 10050 och
+   fångade spelartestets klick fel). Nu absolut-positionerade vid vänstra
+   kanten av prep-overlayn, under topbarens tabs-rad, med samma left-offset
+   som .nx-prep-left. Så hamnar de ovanför vänsterspalten men till höger
+   om vänstermenyn (via nx-safe-area), och har ingen z-konflikt med
+   .gb-topright. */
 .nx-prep-nav {
+  position: absolute;
+  left: 2.6cqh;
+  top: 8.4cqh;
   display: flex;
   gap: 0.6cqh;
   flex-shrink: 0;
+  z-index: 2;
 }
 .nx-prep-nav-btn {
   background: transparent;
@@ -130,7 +137,10 @@
 .nx-prep-left {
   position: absolute;
   left: 2.6cqh;
-  top: 11cqh;
+  /* ORDER 413 Punkt 1 (Anders 2026-12-28) — nedflyttad från 11 till 15.5 cqh
+     för att ge plats åt .nx-prep-nav (Till Måltidens hus / Till Hyttebanken)
+     som nu ligger absolut-positionerad över vänsterspalten. */
+  top: 15.5cqh;
   bottom: 2.6cqh;
   width: 36cqh;
   display: flex;

@@ -56,7 +56,10 @@ import { ClosedBox } from './economy/ClosedBox';
 import { RivalBand } from './ui/host/RivalBand';
 import { NoBusinessBox } from './economy/NoBusinessBox';
 import { MaltidensHusDialog } from './knowledge/ui/MaltidensHusDialog';
-import { BankDialog } from './economy/BankDialog';
+// ORDER 413 Punkt 1 — BankDialog är ersatt av D18Hyttebanken i spelflödet.
+// BankDialog-komponenten står kvar i src/strategic/economy/BankDialog.tsx
+// (importeras inte längre härifrån) tills tester som refererar till den
+// uppdateras i ORDER 414.
 import { NewspaperDialog, useNewspaper } from './economy/NewspaperDialog';
 import { SaveProvider, useSave } from './save/SaveContext';
 import { SaveMenu } from './save/SaveMenu';
@@ -108,7 +111,9 @@ import { setCurrentPremises } from './content/playerPremises';
 import { playerPremisesOf } from '../sim/districts';
 import { HudBottom } from './ui/service/HudBottom';
 import { MoodMeter } from './ui/host/MoodMeter';
-import { OpeningSequence } from './opening/OpeningSequence';
+// ORDER 413 Punkt 1 — OpeningSequence ersatt av D18Inledning i spelflödet.
+// Komponenten står kvar i src/strategic/opening/OpeningSequence.tsx men
+// importeras inte längre.
 import { buildProvState, provBusinessName, type ProvSetup } from './prov/provState';
 import { ProvBadge } from './prov/ProvBadge';
 import { DEFAULT_SEED } from './simulation/model';
@@ -150,7 +155,12 @@ export function StrategicApp({ startIntroduction = false, onNewGame, player, ope
                 renderas EFTER NameEntryOverlay så att det ligger överst i DOM. */}
             <WheelGate />
             <SaveMenu />
-            {opening && <OpeningSequence onDone={() => onOpeningDone?.()} />}
+            {/* ORDER 413 Punkt 1 (Anders 2026-12-28) — D18Inledning är spelets
+                officiella inledning (ersätter OpeningSequence från ORDER 308).
+                Fem steg i papper/berättelse/val-layouten enligt D18 bild 01-05.
+                Spelartestet går denna väg; dev-hooken __nxShowD18('inledning')
+                finns kvar för shots utan att starta ett nytt spel. */}
+            {opening && <D18Inledning onDone={() => onOpeningDone?.()} onSkip={() => onOpeningDone?.()} />}
           </SaveProvider>
         </SimulationProvider>
       </CameraProvider>
@@ -591,7 +601,13 @@ function StrategicShell() {
           needMedal, offerFoodtruck eller offerShortcut (ORDER 388 A §3-4). */}
       {!buyOpen && !bankOpen && !houseOpen && <MorningBankBesked />}
       <NoBusinessBox hidden={houseOpen || bankOpen} onOpenHouse={openOnly(() => setHouseOpen(true))} onOpenBank={openOnly(() => setBankOpen(true))} />
-      <BankDialog open={bankOpen} onClose={() => setBankOpen(false)} onOpenHouse={openOnly(() => setHouseOpen(true))} />
+      {/* ORDER 413 Punkt 1 (Anders 2026-12-28) — D18Hyttebanken är spelets
+          officiella bankvy (ersätter BankDialog från ORDER 265). Öppnas via
+          samma `bankOpen`-state som förut så alla ingångar (NoBusinessBox,
+          MorningBankBesked, FirstEveningPrepGate, __nxOpenBank-hook) landar
+          i D18. BankDialog-komponenten står kvar i källan tills ORDER 414
+          bekräftar att inga tester eller flöden behöver den. */}
+      {bankOpen && <D18Hyttebanken onClose={() => setBankOpen(false)} />}
       {/* ORDER 296 — krogen har stängt: säsongen är slut. */}
       <ClosedBox />
       <NewspaperDialog
@@ -788,7 +804,10 @@ function StrategicShell() {
       {!houseOpen && !bankOpen && !buyOpen && d18Demo === null && !practiceOpen && !jordglobOpen && !practiceRound && !practiceExam && (
         <FirstEveningPrepGate
           onOpenBuy={openOnly(() => setBuyOpen(true))}
-          onOpenBank={() => setD18Demo('bank')}
+          /* ORDER 413 Punkt 1 — går via setBankOpen (D18Hyttebanken) i stället
+             för setD18Demo('bank'), så prep-overlayns "Till Hyttebanken"-knapp
+             använder samma kanal som alla andra ingångar till banken. */
+          onOpenBank={openOnly(() => setBankOpen(true))}
           onOpenHouse={openOnly(() => setHouseOpen(true))}
         />
       )}

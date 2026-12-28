@@ -92,7 +92,8 @@ export function D18Hyttebanken({ onClose }: Props) {
       <div className="nx-d18-bank-body" data-tab={tab}>
         {tab === 'intro' && (
           <section className="nx-d18-bank-pane" data-testid="d18-bank-pane-intro">
-            <div className="nx-d18-bank-proposal">{b.proposal}</div>
+            {/* ORDER 413 Punkt 1 (Anders 2026-12-28) — "FÖRSLAG"-märket borttaget nu
+                när D18Hyttebanken är den riktiga bankvyn, inte en förhandsvisning. */}
             <div className="nx-d18-bank-kg-kicker">{b.knowledgeGrounds.kicker}</div>
             <h3 className="nx-d18-bank-kg-head">{b.knowledgeGrounds.head}</h3>
             <p className="nx-d18-bank-kg-text">{b.knowledgeGrounds.text}</p>
