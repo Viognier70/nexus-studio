@@ -654,6 +654,35 @@ DEV-guarded och inte finns i vite preview. 8 screenshots sparade i
 
 Ingen koppling görs i denna commit — detta är en flagga för Anders beslut.
 
+### Punkt 10 — AUS/NZL/ZAF/CHL/ARG efter licenskontroll
+
+Djupare licenssök (2026-12-28) genom Wine Australia Open Data Hub,
+GitHub-mirrors (CollabricultureOrg) och respektive myndighets publika
+sidor. Resultat i `documentation/architecture/LICENSES_JORDGLOB.md`
+(utökad med Punkt 10-sektionen överst):
+
+| Land | Resultat 2026-12-28 | Åtgärd |
+|---|---|---|
+| **Australien** | **CC BY 4.0 verifierad** (Wine Australia Open Data Hub + CollabricultureOrg-mirror på GitHub) | **Redo för följdorder — kan införas med samma pipeline som EU PDO + UC Davis AVA** |
+| Nya Zeeland | IPONZ GI-register har boundary-koordinater men ingen explicit CC BY-licens på publika sidor (Crown Copyright default) | FLAGGAD |
+| Sydafrika | VinPro/SAWIS WofO Feature Service exists (6 nivåer, EPSG:4326) men ingen explicit licens | FLAGGAD |
+| Chile | IDE Chile har adm.gränser men SAG DO-boundaries har ingen öppen CC BY-shapefile | FLAGGAD |
+| Argentina | INV tabulära dataset CC BY 4.0, men IG/DOC-polygoner inte publicerade som öppen geojson | FLAGGAD |
+
+**Australien införs INTE i den här commiten** eftersom själva data-pipelinen
+(ladda ner shapefile, konvertera till GeoJSON, förenkla polygoner,
+normalisera egenskapsnamn, generera sv/en namn, integrera i `JordglobView`
++ `CountryDistricts`) är en separat följdorder i stil med
+`scripts/order411c-build-eu-regions.py`. Licensen är verifierad — det är
+"redo att pullas".
+
+**NZL, ZAF, CHL, ARG** förblir FLAGGADE: Anders eller en jurist måste
+kontakta myndigheterna för licensbekräftelse (eller hitta en CC BY-mirror
+på GitHub/HDX/dataportaler).
+
+**Spärr som tidigare:** inga kommersiella atlaser (WSET, CMS, AIS) kopieras
+eller ritas av.
+
 ### Krav på Anders beslut
 
 1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.

@@ -1,7 +1,42 @@
-# Licenser och källor för jordgloben (ORDER 409 Del 5, ORDER 411 Del D, ORDER 412 Del 4)
+# Licenser och källor för jordgloben (ORDER 409 Del 5, ORDER 411 Del D, ORDER 412 Del 4 + Punkt 10)
 
-**Datum:** 2026-12-27 (uppdaterad för ORDER 412 Del 4). Ägare: Claude.
-Granskas av Anders innan dataset införs i spelet.
+**Datum:** 2026-12-28 (uppdaterad för ORDER 412 Punkt 10 — AUS verifierad
+som CC BY 4.0). Ägare: Claude. Granskas av Anders innan dataset införs i spelet.
+
+## ORDER 412 Punkt 10 (Anders 2026-12-28) — Omlicenskontroll
+
+Djupare licenssök via Wine Australia Open Data Hub, GitHub-mirrors och
+regeringssidor för AUS/NZL/ZAF/CHL/ARG:
+
+| Land | Resultat 2026-12-28 | Källa | Licens | Åtgärd |
+|---|---|---|---|---|
+| **Australien** | **CC BY 4.0 verifierad** | Wine Australia Open Data Hub (wineaustralia-opendata-wineaustralia.hub.arcgis.com); GitHub-mirror CollabricultureOrg/geographical-indications-of-australia | **CC BY 4.0** | **KAN INFÖRAS** — attribution "GI-gränser från Wine Australia, CC BY 4.0" |
+| Nya Zeeland | Fortfarande FLAGGAD | IPONZ GI-register (XLSX med boundary-koordinater); LINZ landcover CC BY 4.0 — men GI-boundaries från IPONZ har ingen explicit öppen licens | Crown Copyright (default) | FLAGGAD |
+| Sydafrika | Fortfarande FLAGGAD | VinPro/SAWIS WofO Feature Service (6 nivåer, EPSG:4326) | Ingen explicit licens | FLAGGAD |
+| Chile | Fortfarande FLAGGAD | IDE Chile / IGM adm.gränser (öppna); SAG DO-boundaries — ingen öppen CC BY-shapefile hittad | Decreto 464 i text | FLAGGAD |
+| Argentina | Fortfarande FLAGGAD | INV tabulära dataset CC BY 4.0 (datos.gob.ar); IG/DOC-polygoner — inte öppen geojson | Blandat (tabular öppen, geodata nej) | FLAGGAD |
+
+### Rekommendation Punkt 10
+
+**Australien** kan läggas in direkt — datan är öppen (CC BY 4.0), källan är
+officiell (Wine Australia Open Data Hub + GitHub-mirror), och mönstret
+från EU PDO + UC Davis AVA går att återanvända för nedladdning +
+GeoJSON-konvertering + integration i `JordglobView.tsx` /
+`CountryDistricts.tsx`. Själva datapipelinen (ladda ner shapefile/geojson,
+förenkla polygoner, normalisera egenskapsnamn, generera svenska + engelska
+display-namn) är en följdorder i stil med `scripts/order411c-build-eu-regions.py`.
+Infördes INTE i denna order — att pulla datasetet + köra pipeline är inte
+en lätt commit på natten; **FLAGGAD som "redo för följdorder".**
+
+**NZL, ZAF, CHL, ARG** förblir FLAGGADE tills Anders eller en jurist
+verifierar licensen direkt med myndigheterna (eller tills en CC BY-mirror
+hittas på GitHub/HDX/dataportaler).
+
+Spärr: inga kommersiella atlaser (WSET, CMS, AIS) kopieras eller ritas av.
+
+---
+
+## ORDER 412 Del 4 (Anders 2026-12-27) — nya länder (originalanteckningar)
 
 ## ORDER 412 Del 4 (Anders 2026-12-27) — nya länder
 
