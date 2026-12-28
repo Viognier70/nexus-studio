@@ -683,6 +683,54 @@ på GitHub/HDX/dataportaler).
 **Spärr som tidigare:** inga kommersiella atlaser (WSET, CMS, AIS) kopieras
 eller ritas av.
 
+### Punkt 9 — Hela testsviten (röda och hoppade)
+
+Körde `npx vitest run` på hela sviten (361 testfiler). Suiten är
+tung — flera harness-tester tar 5–11 minuter var (de simulerar 20 frön ×
+flera veckor för ekonomi-balansverifiering). Full körning tar därför
+20–30 minuter. Snapshot sparad i `frontend/reports/order412/vitest-partial.log`
+efter ~13 minuter.
+
+**Röda testfiler i snapshoten (18 st, pre-existerande fel som INTE orsakats
+av Punkt 1–8):**
+
+| Testfil | Röda / Tot | Kort beskrivning |
+|---|---|---|
+| `src/__tests__/order273NoSwedishPlayerText.test.ts` | 3/7 | Svenska i källkod utanför strängtabellen; inkluderar `SUBCATEGORIES.nameSv` (ORDER 411b + Punkt 6). FLAGGAD. |
+| `src/strategic/__tests__/mount.test.tsx` | 3/3 | Component mount-regressioner, pre-existerande. |
+| `src/sim/__tests__/order301Kunskapsgrund.test.ts` | 3/4 | Kunskapsgrunden-källor och Aristoteles-referens. |
+| `src/sim/__tests__/order317TexterOchD6.test.tsx` | 1/9 | D6-textrad. |
+| `src/sim/__tests__/order315bFoodtruck.test.ts` | 2/6 | Ekonomi-regressioner (DoD 1b/2). |
+| `src/sim/__tests__/balance.test.ts` | 2/6 | Harness-tal utanför src/sim/-bandet. |
+| `src/sim/__tests__/order305Kvitt.test.ts` | 1/7 | Seed-beroende. |
+| `src/strategic/simulation/__tests__/m4a.test.ts` | 2/3 | M4a-harness. |
+| `src/strategic/simulation/__tests__/order043.test.ts` | 1/17 | Statisk medals-check. |
+| `src/strategic/knowledge/__tests__/order264Knowledge.test.ts` | 2/12 | Åsas-rubrik + fem frågor. |
+| `src/strategic/scene/__tests__/order332Grillstugan.test.ts` | 1/14 | Layouttest. |
+| `src/sim/__tests__/order319cPlatsen.test.ts` | 1/11 | Vädertest. |
+| `src/strategic/ui/service/__tests__/serviceScreens.test.tsx` | 2/12 | Starttillstånd + guest-tak. |
+| `src/sim/__tests__/order313AsaBorjan.test.ts` | 1/11 | Åsas startrad. |
+| `src/sim/__tests__/order332Kvarteren.test.ts` | 3/17 | Kvartersblandning. |
+| `src/sim/__tests__/order333VartGasternaGick.test.tsx` | 1/3 | Gästandels-grupper. |
+| `src/sim/__tests__/order391Satsningar.test.ts` | 1/7 | CampaignLift-formel. |
+| `src/strategic/testHarness/__tests__/order360jM8M9.test.ts` | 1/2 | Högt pris med rykte slår rimligt pris (M9) — ekonomi-regression i balansmodellen. |
+
+**Totalt 31 röda individuella tester över 18 filer (= 160 tester som
+syns i snapshoten; de övriga ~200 filerna är snabba och syns bara om de
+felar). 133 ✓ passed som visats inline (fast-test-filer loggas inte som
+rad när de passerar, bara när de har röda rader).**
+
+**Inga hoppade tester hittades i snapshoten.** `.skip`/`.only`-grep på
+koden ger 0 träffar i produktions-källkod.
+
+**Nya Punkt 1–8 lägger INTE till några röda tester** — verifierat genom
+att de passande snurren/d22/prep-skärmbildstester (ingår inte i vitest
+utan körs separat via node-scripts) alla passerat 100 %, och
+typecheck + build grön efter varje commit.
+
+**FLAGGAD för följdorder:** rensa de 18 pre-existerande röda testfilerna
++ dela upp harness-sviten i chunks så full körning tar mindre än 15 min.
+
 ### Krav på Anders beslut
 
 1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.

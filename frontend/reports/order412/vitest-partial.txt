@@ -1,0 +1,679 @@
+14:25:45 [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+14:25:45 [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+Both esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
+
+ RUN  v4.1.10 /Users/ashm/nexus-provspel/frontend
+
+ ❯ src/__tests__/order273NoSwedishPlayerText.test.ts (7 tests | 3 failed) 2656ms
+     × källkoden utanför de svenska filerna har ingen svensk text 2550ms
+     ✓ raketbankens engelska text har ingen svensk text utom platshållarna 14ms
+     ✓ den svenska texten finns kvar: varje löv i strängtabellen har sv, och raketbankens svenska utkast finns 1ms
+     ✓ varje löv i spelets tabell har både sv och en 1ms
+     ✓ varje nyckel i Designs STRINGS har både sv och en 1ms
+     × pickLang(TABLE, 'en') och Designs STRINGS på engelska har ingen svensk text 83ms
+     × pickLang(TABLE, 'sv') ger svenska där engelskan skiljer sig (tabellen är inte en kopia av engelskan) 5ms
+stderr | src/strategic/scene/__tests__/order332Grillstugan.test.ts > ORDER 332 C — Grillstugan och markisen > vagnen är Grillstugan: stationerna och golvet ur D13, inga D7-delar kvar
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+
+stderr | src/strategic/scene/__tests__/order332Grillstugan.test.ts > ORDER 332 C — Grillstugan och markisen > markisen syns bara när den är köpt (samma funktion som PlayerTruckCrew.tsx: stuganStateFor, applyStuganState)
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+THREE.Material: parameter 'emissive' has value of undefined.
+
+stdout | src/strategic/__tests__/mount.test.tsx
+[PixelSampleProbe] module loaded
+
+stdout | src/strategic/__tests__/mount.test.tsx
+[WallSurfaceAuditProbe] module loaded
+
+ReferenceError: ResizeObserver is not defined
+    at /Users/ashm/nexus-provspel/frontend/src/lib/useHudSafeArea.ts:63:17
+    at commitHookEffectListMount (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+    at flushPassiveEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+    at /Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+    at flushActQueue (/Users/ashm/nexus-provspel/frontend/node_modules/react/cjs/react.development.js:2667:24)
+stderr | src/strategic/__tests__/mount.test.tsx > mount smoke — StrategicApp renders into a real DOM > renders without throwing
+The above error occurred in the <StrategicShell> component:
+
+    at StrategicShell (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:299:51)
+    at SaveProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/save/SaveContext.tsx:25:25)
+    at SimulationProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/simulation/SimulationProvider.tsx:315:31)
+    at CameraProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/camera/CameraContext.tsx:58:27)
+    at BusinessProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/business/BusinessContext.tsx:39:29)
+    at StrategicApp (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:227:55)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ReferenceError: ResizeObserver is not defined
+    at /Users/ashm/nexus-provspel/frontend/src/lib/useHudSafeArea.ts:63:17
+    at commitHookEffectListMount (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+    at flushPassiveEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+    at /Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+    at flushActQueue (/Users/ashm/nexus-provspel/frontend/node_modules/react/cjs/react.development.js:2667:24)
+stderr | src/strategic/__tests__/mount.test.tsx > mount smoke — StrategicApp renders into a real DOM > shows the NameEntryOverlay heading on first mount
+The above error occurred in the <StrategicShell> component:
+
+    at StrategicShell (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:299:51)
+    at SaveProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/save/SaveContext.tsx:25:25)
+    at SimulationProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/simulation/SimulationProvider.tsx:315:31)
+    at CameraProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/camera/CameraContext.tsx:58:27)
+    at BusinessProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/business/BusinessContext.tsx:39:29)
+    at StrategicApp (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:227:55)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ReferenceError: ResizeObserver is not defined
+    at /Users/ashm/nexus-provspel/frontend/src/lib/useHudSafeArea.ts:63:17
+    at commitHookEffectListMount (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27078:3)
+    at flushPassiveEffects (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:27023:14)
+    at /Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:26808:9
+    at flushActQueue (/Users/ashm/nexus-provspel/frontend/node_modules/react/cjs/react.development.js:2667:24)
+stderr | src/strategic/__tests__/mount.test.tsx > mount smoke — StrategicApp renders into a real DOM > name entry form has a submit button
+The above error occurred in the <StrategicShell> component:
+
+    at StrategicShell (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:299:51)
+    at SaveProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/save/SaveContext.tsx:25:25)
+    at SimulationProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/simulation/SimulationProvider.tsx:315:31)
+    at CameraProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/camera/CameraContext.tsx:58:27)
+    at BusinessProvider (/Users/ashm/nexus-provspel/frontend/src/strategic/business/BusinessContext.tsx:39:29)
+    at StrategicApp (/Users/ashm/nexus-provspel/frontend/src/strategic/StrategicApp.tsx:227:55)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ src/strategic/__tests__/mount.test.tsx (3 tests | 3 failed) 273ms
+     × renders without throwing 192ms
+     × shows the NameEntryOverlay heading on first mount 43ms
+     × name entry form has a submit button 35ms
+ ❯ src/sim/__tests__/order301Kunskapsgrund.test.ts (4 tests | 3 failed) 155ms
+     ✓ ingen text citerar "Herdenstam" ensamt 142ms
+     × ingen text påstår att formerna är Aristoteles definitioner 8ms
+     × Tre sätt att kunna: de tre formerna, slutet och utmaningen, utan hänvisning till Anders 3ms
+     × Kunskapsgrunden har citaten och källorna, och eftertexterna samma källor 1ms
+ ❯ src/sim/__tests__/order317TexterOchD6.test.tsx (9 tests | 1 failed) 59ms
+     ✓ inget "raket" i spelarens text, och "Situation n i kväll" (sv) 9ms
+     ✓ inget "raket" i spelarens text, och "Situation n i kväll" (en) 8ms
+     ✓ "Går tiden ut tar personalen över" ersätter "räknas det som fel svar" 7ms
+     ✓ Intendent Åsa, på engelska Curator Åsa 2ms
+     ✓ klippen asa.greet, asa.point och asa.nodApprove med Designs längder 1ms
+     ✓ öppningen: Åsa i Ingrids ställe, hon hälsar vid greetAt 0ms
+     ✓ kockens ring är #7fa8ff i rummet, statusläget och teckenförklaringen (samma tabell) 0ms
+     × avsändarna: märket, namnet och raden; personalen som "namn, roll" 27ms
+     ✓ det låsta i början: dagen låset släpper sparas (brickan Öppet nu den morgonen) 3ms
+ ❯ src/sim/__tests__/order315bFoodtruck.test.ts (6 tests | 2 failed) 25569ms
+     × startar från inträdet med spelets startkassa, utan lån, med spelaren vid grillen och en medhjälpare 7ms
+     ✓ platsen vid Torget kostar avgiften i veckan i stället för hyra, också de första veckorna 1ms
+     × dagens tak gånger guestCapFactor (förbipasserande), och kön vid luckan 3ms
+     ✓ en kväll: notan är foodtruckens och varorna en andel av den  25552ms
+     ✓ vagnen står vid Torget; vinbarens hus är inte spelarens 2ms
+     ✓ krogens nivå: kameran går nära den egna vagnen i 3D, inte den gamla 2D-scenen 3ms
+stdout | src/strategic/simulation/__tests__/m4a.test.ts > M4a DoD — attractiveness weighting + substitute/walkout > DoD 1 — attractiveness weighting: direction + 1.5× survival floor
+[M4a] served counts — chicken-plate @100: 27, pork-plate @400: 3
+
+ ❯ src/sim/__tests__/balance.test.ts (6 tests | 2 failed) 182ms
+     × varje grupp pekar på en rubrik som finns i speldesignen 9ms
+     ✓ varje tal i speldesignen finns i balance.ts 2ms
+     ✓ undantagen står faktiskt i speldesignen 1ms
+     ✓ speldesignens nyckeltal har rätt värde 1ms
+     × ingen annan fil under src/sim/ innehåller talvärden utom 0 och 1 17ms
+     ✓ golvstegen 15, 30, 55, 90 står ingen annanstans i src/ 151ms
+ ❯ src/sim/__tests__/order305Kvitt.test.ts (7 tests | 1 failed) 26243ms
+     × avstängt: nästa steg öppnas direkt och stegets kredit bokförs som förut 25828ms
+     ✓ efter ett rätt steg väljer spelaren; svaret på nästa steg väntar 96ms
+     ✓ stanna: potten tas, personalen tar resten utan felets följd 92ms
+     ✓ gå vidare och svara fel: hela potten går förlorad, och situationen fortsätter 64ms
+     ✓ hela vägen: potten dubblas för varje steg och tas när raketen klaras 61ms
+     ✓ valets tid går ut: spelaren stannar 100ms
+     ✓ stannar efter steg 2: klarad; efter steg 1: inte klarad 0ms
+stdout | src/strategic/simulation/__tests__/m4a.test.ts > M4a DoD — attractiveness weighting + substitute/walkout > DoD 1b — 1.5× suggested still sells at least 6 units (curve not too steep)
+[M4a] 1.5× survival — chicken@263: 4 units, pork@195: 26 units
+
+stdout | src/strategic/simulation/__tests__/m4a.test.ts > M4a DoD — attractiveness weighting + substitute/walkout > DoD 2 — guest_substituted AND guest_walked events both fire
+[M4a] game stock left=0 chicken stock left=4
+[M4a] substitutedCount=0 walkedCount=21
+[M4a] final reputation: 0.100 (initial 0.6)
+
+ ❯ src/strategic/simulation/__tests__/m4a.test.ts (3 tests | 2 failed) 26845ms
+     ✓ DoD 1 — attractiveness weighting: direction + 1.5× survival floor  25964ms
+     × DoD 1b — 1.5× suggested still sells at least 6 units (curve not too steep) 458ms
+     × DoD 2 — guest_substituted AND guest_walked events both fire 423ms
+ ❯ src/strategic/simulation/__tests__/order043.test.ts (17 tests | 1 failed) 42ms
+     × has social + ecological at INITIAL_CAPITAL_VALUE (economic moved to state.cash per ORDER 050 §3) 8ms
+     ✓ has both enablers zeroed with empty history 1ms
+     ✓ has no consequence events yet 0ms
+     ✓ has empty theme history 0ms
+     ✓ initialCapitals() and initialEnablers() return fresh objects 1ms
+     ✓ appends an event to the history and bumps the derived tally 7ms
+     ✓ only touches the enabler + register named in the action 1ms
+     ✓ clamps amount to [0, 1] — no negative writes, no runaway positives 0ms
+     ✓ successive writes accumulate on the tally and the history 0ms
+     ✓ derived tally always equals the sum of history amounts for its register 0ms
+     ✓ the whole state round-trips through JSON without loss 0ms
+     ✓ enabler-event timestamps use simTime, not Date.now 11ms
+     ✓ triggerScenario draws a theme and stores it on scenario.drawnTheme 1ms
+     ✓ same seed produces the same drawnTheme (determinism) 0ms
+     ✓ choice A/B moves the drawn theme up; choice C moves it down (read via cash for economic) 1ms
+     ✓ themeHistory appends the drawn theme on resolve (bounded to history limit) 1ms
+     ✓ RESET returns capitals, enablers, consequence events to initial 5ms
+ ❯ src/strategic/knowledge/__tests__/order264Knowledge.test.ts (12 tests | 2 failed) 30801ms
+     × fem frågor med förklaring efter varje svar; varje rätt svar ger en kredit 7ms
+     ✓ ett besök tar en schemaplats; satsningar och besök delar platserna 1ms
+     ✓ inget besök utanför morgonen 5ms
+     ✓ åtta av tio frågor; sex rätt ger brons, fem rätt ger ingen medalj 4ms
+     ✓ omprov drar på nytt: en annan ordning eller andra frågor 1ms
+     ✓ provet gäller nästa nivå: efter brons prövas silver 1ms
+     ✓ platina är taket: inget prov över platina, och platina ger belöningsflaggan 3ms
+     ✓ Teatern är låst tills silver i två paviljonger 0ms
+     ✓ awardMedal tar aldrig en lägre nivå 0ms
+     ✓ carryKnowledge (tillbaka en vecka) behåller de högsta medaljerna och krediterna 0ms
+     × statiskt: bara awardMedal och starttillståndet skriver medals i produktionskoden 247ms
+     ✓ dynamiskt: 4000 slumpade åtgärder över flera dagar sänker aldrig en medalj  30528ms
+ ❯ src/strategic/scene/__tests__/order332Grillstugan.test.ts (14 tests | 1 failed) 29490ms
+     ✓ vagnen är Grillstugan: stationerna och golvet ur D13, inga D7-delar kvar 22ms
+     ✓ markisen syns bara när den är köpt (samma funktion som PlayerTruckCrew.tsx: stuganStateFor, applyStuganState) 16ms
+     ✓ markisen står i foodtruckens butik med pris och krav ur balance.ts, inte i vinbarens 4ms
+     ✓ kön i regn: torra med markisen 7, utan 2 (D13), räknat mot skydden som scenen ritar 1ms
+     ✓ Torget står exakt där vagnen alltid stått; de andra platserna i D15:s ram, och kön följer med 1ms
+     ✓ rivalernas vagnar står aldrig i spelarens vagn, kö eller ståbord, på någon plats och någon veckodag 5ms
+     ✓ layoutkontrollen: Grillstugan, däcket och föremålen på alla fem platser inte på en väg, i ett hus eller i en rivals vagn  26541ms
+     ✓ gatornas träd (med kronan) och Torgets allé står utanför lådan vid alla fem platser  1044ms
+     ✓ landmärkena står inte i lådan 0ms
+     ✓ de samlade figurerna skjuts ut ur lådan vid alla fem platser 3ms
+     ✓ rivalSign kan inte komma när vagnen står på en annan plats 6ms
+     ✓ utan markis: kön i regnet blir högst en torr och leaveAt + 1 med paraply, och de som går ur regnet räknas  1114ms
+     × med markis står sex till torrt: kön får vara längre innan någon går 586ms
+     ✓ torrt väder: ingen går ur kön för regnet 141ms
+ ❯ src/sim/__tests__/order319cPlatsen.test.ts (11 tests | 1 failed) 31395ms
+     ✓ ett väder per kväll ur fröet och dagen, samma på morgonen som på kvällen, och alla fyra förekommer  27099ms
+     × vädret ändrar gästflödet: ankomsterna gånger footfall, och byns väder vid vagnen stämmer med vagnens 14ms
+     ✓ en regnkväll börjar torr; när regnet kommer äter man vid hyllan under markisen 187ms
+     ✓ en sval kväll: först platserna runt värmaren, och de nyfikna fryser (frågorna om kylan) 32ms
+     ✓ solen ger fler nyfikna än regnet (CURIOUS.gapSimSeconds gånger curiousGap)  3102ms
+     ✓ gästen som har fått maten äter vid en ledig plats; utan ledig plats tar gästen maten med sig 46ms
+     ✓ mycket folk: en del lämnar skräpet på bordet; bordet används inte förrän det är städat, och spelaren kan städa det 1ms
+     ✓ medhjälparen städar ett bord när kön är tom och ingen äter där; luckan står tom så länge 27ms
+     ✓ rundan börjar när kvällen passerar fromE med kort kö, tar roundSimSeconds, och marschallerna är tända efteråt 215ms
+     ✓ lång kö (queueMax eller fler): medhjälparen väntar, men går senast vid latestE  425ms
+     ✓ medan medhjälparen är ute tas inga beställningar vid luckan; grillaren arbetar vidare 246ms
+Error: [vitest] No "useSimSelector" export is defined on the "../../../simulation/SimulationProvider" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at useStrandedWithoutBusiness (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:33:20)
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:59:20)
+    at renderWithHooks (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+Error: [vitest] No "useSimSelector" export is defined on the "../../../simulation/SimulationProvider" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at useStrandedWithoutBusiness (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:33:20)
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:59:20)
+    at renderWithHooks (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+stderr | src/strategic/ui/service/__tests__/serviceScreens.test.tsx > ORDER 271 — rutan utan verksamhet och pengar (X1) > en enda knapp, medaljerna först, rummet svartvitt, och Esc gör ingenting
+The above error occurred in the <NoBusinessBox> component:
+
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:111:26)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+Error: [vitest] No "useSimSelector" export is defined on the "../../../simulation/SimulationProvider" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at useStrandedWithoutBusiness (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:33:20)
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:59:20)
+    at renderWithHooks (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+Error: [vitest] No "useSimSelector" export is defined on the "../../../simulation/SimulationProvider" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+    at VitestMocker.createError (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:62:17)
+    at Object.get (file:///Users/ashm/nexus-provspel/frontend/node_modules/vitest/dist/chunks/startVitestModuleRunner.DB-7oCpn.js:327:16)
+    at useStrandedWithoutBusiness (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:33:20)
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:59:20)
+    at renderWithHooks (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/Users/ashm/nexus-provspel/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/ashm/nexus-provspel/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+stderr | src/strategic/ui/service/__tests__/serviceScreens.test.tsx > ORDER 271 — rutan utan verksamhet och pengar (X1) > med kassa över minsta insats visas rutan inte, och aldrig mitt i en kväll
+The above error occurred in the <NoBusinessBox> component:
+
+    at NoBusinessBox (/Users/ashm/nexus-provspel/frontend/src/strategic/economy/NoBusinessBox.tsx:111:26)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ src/strategic/ui/service/__tests__/serviceScreens.test.tsx (12 tests | 2 failed) 27429ms
+     ✓ rutnätets celler: klarat före fallet, fel där, inte nått efter 2ms
+     ✓ lärdomen hämtas ur det tidigaste steget, och vid lika steg den första raketen 0ms
+     ✓ ett svar som inte fyller ett helt steg syns ändå som ett steg 9ms
+     ✓ R1: vem och var, stegrutorna, nedräkningen och tangenterna 1–4  27006ms
+     ✓ R2: rätt svar visas i stunden, sedan öppnas nästa steg 119ms
+     ✓ R3: fel svar streckas, det rätta fylls, personalen tar över, och kortet stängs efter konsekvensögonblicket 116ms
+     ✓ två mätare med tio steg, som växer efter ett svar och blir vanliga efter 3,2 s 89ms
+     ✓ ORDER 289: kvällen börjar med kvällens resultat, som inte går att hoppa över 45ms
+     ✓ L1: rutnätet, lärdomen ur det tidigaste fallet och vägen vidare utan fråga 21ms
+     ✓ K1: berättelsen, det som gick bra och fel, och nästa morgon 7ms
+     × en enda knapp, medaljerna först, rummet svartvitt, och Esc gör ingenting 10ms
+     × med kassa över minsta insats visas rutan inte, och aldrig mitt i en kväll 2ms
+ ❯ src/sim/__tests__/order313AsaBorjan.test.ts (11 tests | 1 failed) 29ms
+     ✓ mentorn heter Åsa i alla texter; Ingrid och "Mentorn" finns inte kvar 10ms
+     ✓ före första provet: satsningarna, butiken och Stå för ditt svar är låsta 2ms
+     ✓ klarat prov: låset släpper, och i introduktionen säger Åsa det i bankens steg 3ms
+     ✓ efter introduktionen: Åsas replik visas en gång (SAY_UNLOCKED) 1ms
+     ✓ spel och harness från före ORDER 313 låses inte; harness börjar med medaljer, så trappan påverkas inte 1ms
+     ✓ det låsta syns som låst, med raden om vad som öppnar det 1ms
+     × Åsa, Banken, Per, Byn och Måltidens hus står på sina meddelanden 6ms
+     ✓ §5 laget: vad, kostnad per kväll och vad det ger; förklaringen överst 1ms
+     ✓ §6 kurskortet: fyra rader i ordning, och knappen säger hur många krediter som fattas 1ms
+     ✓ §7 teckenförklaringen i statusläget och i Spelets regler 1ms
+     ✓ flest först, pilen efter takten, spelaren markerad, och raden som sammanfattar 2ms
+ ❯ src/sim/__tests__/order332Kvarteren.test.ts (17 tests | 3 failed) 28ms
+     × Torget har alla faktorer 1, låg kräsenhet och byns blandning 8ms
+     ✓ vikten på Torget skiljer sig knappt från grund-vikten (kräsenheten är låg) 1ms
+     × Torgets kväll är 1 varje dag i säsongen, med alla väder 5ms
+     ✓ vinbaren och bistron står på Torget, och vagnen på Torget är Torget 5ms
+     ✓ sex platser, var och en i sitt kvarter, Torget och Campus som D15 1ms
+     ✓ platsen väljs på morgonen, inte under servicen 0ms
+     ✓ Sjön är säsongsbunden: stängd efter badsäsongen och går inte att välja 0ms
+     × avgiften dras när dörrarna öppnar, Torget ingen 3ms
+     ✓ studenterna kommer i terminen, inte i sommarlovet 0ms
+     ✓ campus fylls på konferensdagarna och töms på lördagen 0ms
+     ✓ sjön lever en sommarhelg i sol och är nästan tom en regnig vardag 0ms
+     ✓ marknadsdagarna är torgets: de andra kvarteren tappar 0ms
+     ✓ vagnen i ett annat kvarter får kvarterets gäster och kvarterets mängd 1ms
+     ✓ kräsenheten väger kvaliteten: vid Gästgivaregården mycket, på Torget lite 0ms
+     ✓ plånboken väger priset: en dyr nota straffas hårdare bland studenterna än på Torget 0ms
+     ✓ Gästgivaregården läser helheten (den svagaste), Campus medaljerna 0ms
+     ✓ bättre kvalitet ger större andel vid Gästgivaregården 1ms
+ ❯ src/sim/__tests__/order333VartGasternaGick.test.tsx (3 tests | 1 failed) 33ms
+     × andelarna är gästens val: grupperna vägda med kvarterets blandning ger spelarens andel 13ms
+     ✓ på campus utan medaljer: gruppen som väger medaljerna går till en annan krog och skälet är medaljerna 2ms
+     ✓ kvällens resultat skriver varje grupp med skälet, och ingen andel står utan ett 17ms
+ ❯ src/sim/__tests__/order391Satsningar.test.ts (7 tests | 1 failed) 11ms
+     ✓ SPEND_ON_CAMPAIGN drar beloppet från kassan och lägger till i campaignRoll 5ms
+     × campaignLift följer avtagande-formeln 3ms
+     ✓ avvisar SPEND när kassan är för liten 0ms
+     ✓ BOOK_GUEST_CHEF (campus) sätter booking UTAN att dra arvodet (dras på kvällen) 0ms
+     ✓ avvisar BOOK tidigare än bookLeadEvenings 0ms
+     ✓ CANCEL_GUEST_CHEF tar HALVA arvodet som avbokningsavgift (ORDER 393 Del 3) 1ms
+     ✓ avvisar stjärnkock utan rykte-tröskel 0ms
+ ✓ src/strategic/__tests__/order408Del3VinbarPris.test.ts (3 tests) 4ms
+stdout | src/strategic/testHarness/__tests__/order360jM8M9.test.ts > ORDER 360J M8 — köp-efter-behov vinner över för mycket och för lite > mentorn (behov) har högre snittkassa än över (svinn) och under (tidig stängning) över 20 frön
+M8: behov=35572 over=29842 under=19084
+
+stdout | src/strategic/testHarness/__tests__/order411DelAKonkursOmstart.test.ts > ORDER 411c Punkt 4 — konkurs-och-omstart vs kunnig, väg A (SKA sluta UNDER kunnig i alla 20) > 20 frön × 6 veckor: konkurs-och-omstart totalV6 < kunnig totalV6 i varje frö
+  seed 700: 69.0s
+  seed 701: 37.6s
+  seed 702: 29.6s
+
+ORDER 411b Punkt 1 harness (3 frön × 6 veckor):
+  kunnig snitt total v6:              147126 kr
+  konkurs-och-omstart snitt total v6: -105298 kr
+  konkurs skedde i 3/3 frön
+  omstart < kunnig i 3/3 frön
+
+ ✓ src/strategic/testHarness/__tests__/order411DelAKonkursOmstart.test.ts (2 tests) 136271ms
+     ✓ 20 frön × 6 veckor: konkurs-och-omstart totalV6 < kunnig totalV6 i varje frö  136268ms
+stdout | src/strategic/testHarness/__tests__/order360jM8M9.test.ts > ORDER 360J M9 — pris × kunskap > högt pris med rykte slår rimligt pris; högt pris utan rykte är lägst, över 20 frön
+M9: rimligt=35572 hogtUtan=39496 hogtMed=47194
+
+ ❯ src/strategic/testHarness/__tests__/order360jM8M9.test.ts (2 tests | 1 failed) 210702ms
+     ✓ mentorn (behov) har högre snittkassa än över (svinn) och under (tidig stängning) över 20 frön  123464ms
+     × högt pris med rykte slår rimligt pris; högt pris utan rykte är lägst, över 20 frön 87233ms
+stdout | src/strategic/testHarness/__tests__/order396PairedCampaign.test.ts > ORDER 396 Del 2 — parad kampanj-mätning > skriver reports/order396/paired-campaign.json (20 frön × 7 dagar × 4 kanaler)
+{
+  "posters": {
+    "n": 120,
+    "meanWantedExtra": 1.9,
+    "meanSeatedExtra": 1.7,
+    "meanWalkedExtra": 0.2,
+    "meanSwitchedExtra": -8.2,
+    "meanResultExtra": -82,
+    "meanGuestsPer100Kr": 0.4
+  },
+  "shortVideo": {
+    "n": 120,
+    "meanWantedExtra": 1.5,
+    "meanSeatedExtra": 1.4,
+    "meanWalkedExtra": 0.1,
+    "meanSwitchedExtra": -1.9,
+    "meanResultExtra": -188,
+    "meanGuestsPer100Kr": 0.4
+  },
+  "imageFeed": {
+    "n": 120,
+    "meanWantedExtra": 1.6,
+    "meanSeatedExtra": 1.3,
+    "meanWalkedExtra": 0.2,
+    "meanSwitchedExtra": -2.2,
+    "meanResultExtra": -125,
+    "meanGuestsPer100Kr": 0.3
+  },
+  "dagbladet": {
+    "n": 120,
+    "meanWantedExtra": 0.5,
+    "meanSeatedExtra": 0.4,
+    "meanWalkedExtra": 0.1,
+    "meanSwitchedExtra": -2.1,
+    "meanResultExtra": -361,
+    "meanGuestsPer100Kr": 0.1
+  }
+}
+
+ ✓ src/strategic/testHarness/__tests__/order396PairedCampaign.test.ts (1 test) 319053ms
+     ✓ skriver reports/order396/paired-campaign.json (20 frön × 7 dagar × 4 kanaler)  319051ms
+stdout | src/strategic/business/__tests__/order131LoadSweep.test.ts > ORDER 131 §2 — load-svep per verksamhet (fixed-seed) > svep 200 seeds × 2 services × 4 verksamheter → percentiler + histogram + andel över band
+  mäter kvarterskrogen/lunch...
+  mäter kvarterskrogen/dinner...
+  mäter foodtrucken/lunch...
+  mäter foodtrucken/dinner...
+  mäter gästgiveriet/lunch...
+  mäter gästgiveriet/dinner...
+  mäter ölkrogen/lunch...
+  mäter ölkrogen/dinner...
+
+=== ORDER 131 §2 — load-svep ===
+kvarterskrogen/lunch    p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.500  p99=0.583  >0.95=0.0%  >0.70=0.0%  cap=16 qMax=0.0 staff=3.0
+kvarterskrogen/dinner   p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.417  p99=0.583  >0.95=0.0%  >0.70=0.0%  cap=16 qMax=0.0 staff=3.0
+foodtrucken/lunch    p10=0.000  p25=0.000  p50=0.000  p75=0.083  p90=0.167  p99=0.250  >0.95=0.0%  >0.70=0.0%  cap=9 qMax=1.0 staff=3.0
+foodtrucken/dinner   p10=0.000  p25=0.000  p50=0.000  p75=0.083  p90=0.167  p99=0.250  >0.95=0.0%  >0.70=0.0%  cap=9 qMax=1.0 staff=3.0
+gästgiveriet/lunch    p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.500  p99=0.583  >0.95=0.0%  >0.70=0.0%  cap=22 qMax=0.0 staff=3.0
+gästgiveriet/dinner   p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.417  p99=0.583  >0.95=0.0%  >0.70=0.0%  cap=22 qMax=0.0 staff=3.0
+ölkrogen   /lunch    p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.500  p99=0.667  >0.95=0.0%  >0.70=0.0%  cap=20 qMax=0.0 staff=3.0
+ölkrogen   /dinner   p10=0.167  p25=0.167  p50=0.250  p75=0.417  p90=0.417  p99=0.583  >0.95=0.0%  >0.70=0.0%  cap=20 qMax=0.0 staff=3.0
+
+Histogram kvarterskrogen/lunch:
+  0.00–0.05  # 1674
+  0.05–0.10  ######### 29448
+  0.10–0.15   0
+  0.15–0.20  ######################################## 126790
+  0.20–0.25   0
+  0.25–0.30  ######################## 75933
+  0.30–0.35  ######################### 78636
+  0.35–0.40   0
+  0.40–0.45  ############################# 90529
+  0.45–0.50   0
+  0.50–0.55  ########## 31997
+  0.55–0.60  ####### 21748
+  0.60–0.65   0
+  0.65–0.70  # 3245
+  0.70–0.75   0
+  0.75–0.80   0
+  0.80–0.85   0
+  0.85–0.90   0
+  0.90–0.95   0
+  0.95–1.00   0
+
+Histogram foodtrucken/lunch:
+  0.00–0.05  ######################################## 290090
+  0.05–0.10  ############# 97725
+  0.10–0.15   0
+  0.15–0.20  ###### 44786
+  0.20–0.25   0
+  0.25–0.30  ### 24250
+  0.30–0.35   3149
+  0.35–0.40   0
+  0.40–0.45   0
+  0.45–0.50   0
+  0.50–0.55   0
+  0.55–0.60   0
+  0.60–0.65   0
+  0.65–0.70   0
+  0.70–0.75   0
+  0.75–0.80   0
+  0.80–0.85   0
+  0.85–0.90   0
+  0.90–0.95   0
+  0.95–1.00   0
+
+Histogram gästgiveriet/lunch:
+  0.00–0.05  # 1720
+  0.05–0.10  ######### 30261
+  0.10–0.15   0
+  0.15–0.20  ######################################## 130567
+  0.20–0.25   0
+  0.25–0.30  ######################## 78733
+  0.30–0.35  ######################## 77035
+  0.35–0.40   0
+  0.40–0.45  ########################## 85532
+  0.45–0.50   0
+  0.50–0.55  ########## 31938
+  0.55–0.60  ###### 21077
+  0.60–0.65   0
+  0.65–0.70  # 3137
+  0.70–0.75   0
+  0.75–0.80   0
+  0.80–0.85   0
+  0.85–0.90   0
+  0.90–0.95   0
+  0.95–1.00   0
+
+Histogram ölkrogen/lunch:
+  0.00–0.05  # 1919
+  0.05–0.10  ########## 33067
+  0.10–0.15   0
+  0.15–0.20  ######################################## 139038
+  0.20–0.25   0
+  0.25–0.30  ################### 64450
+  0.30–0.35  ################### 66981
+  0.35–0.40   0
+  0.40–0.45  ########################### 92867
+  0.45–0.50   0
+  0.50–0.55  ######## 29507
+  0.55–0.60  ####### 26059
+  0.60–0.65   0
+  0.65–0.70  ## 6112
+  0.70–0.75   0
+  0.75–0.80   0
+  0.80–0.85   0
+  0.85–0.90   0
+  0.90–0.95   0
+  0.95–1.00   0
+
+ ✓ src/strategic/business/__tests__/order131LoadSweep.test.ts (1 test) 304902ms
+     ✓ svep 200 seeds × 2 services × 4 verksamheter → percentiler + histogram + andel över band  304900ms
+stdout | src/strategic/testHarness/__tests__/order398CriticalRatio.test.ts > ORDER 398 Del 3 — kunnig med kritisk kvot > skriver reports/order398/critical-ratio.json (20 frön × 4v före/efter)
+{
+  "criticalRatios": {
+    "korv": 0.553,
+    "bread": 0.553,
+    "extras": 0.553
+  },
+  "before": {
+    "avgResult": 3251,
+    "pctSlut": 42,
+    "pctFaKvar": 28,
+    "avgWasteShare": 0.003
+  },
+  "after": {
+    "avgResult": 2999,
+    "pctSlut": 54,
+    "pctFaKvar": 19,
+    "avgWasteShare": 0.002
+  }
+}
+
+ ✓ src/strategic/testHarness/__tests__/order398CriticalRatio.test.ts (1 test) 469404ms
+     ✓ skriver reports/order398/critical-ratio.json (20 frön × 4v före/efter)  469401ms
+stdout | src/strategic/testHarness/__tests__/order396Studentkorv.test.ts > ORDER 396 Del 5 — Studentkorven > studentmätningen med vagnen-studentkorv (20 frön × 7 dagar)
+studentkorv-pick: { wins: 113, total: 120, winRate: '94%' }
+
+stdout | src/strategic/testHarness/__tests__/order360uM1M5.test.ts > ORDER 360U — M1 och M5 i foodtruck-läge över 20 frön > M1: kunniga tjänar mer än svaga; M5: svaga ≤ 60 % av kunniga
+M1/M5 vagnen: kunniga_snitt=51101 svaga_snitt=23565 ratio=0.461
+Kunniga: {"mentorn":51101,"klok":51101,"lasare":51101}
+Svaga:   {"halva":26264,"halvbra":17295,"ignorerar":28047,"slarvig":22655}
+
+ ✓ src/strategic/testHarness/__tests__/order360uM1M5.test.ts (1 test) 582429ms
+     ✓ M1: kunniga tjänar mer än svaga; M5: svaga ≤ 60 % av kunniga  582426ms
+stdout | src/strategic/testHarness/__tests__/order395Students.test.ts > ORDER 395 Del 3 — studenterna i tre varianter > skriver reports/order395/students.json
+{
+  "today": {
+    "wins": 0,
+    "total": 120,
+    "winRate": "0%"
+  },
+  "studentkvall": {
+    "wins": 0,
+    "total": 120,
+    "winRate": "0%"
+  },
+  "cheapestMenu": {
+    "wins": 0,
+    "total": 120,
+    "winRate": "0%",
+    "cheapestRowId": "vagnen-rotfrukt"
+  }
+}
+
+ ✓ src/strategic/testHarness/__tests__/order395Students.test.ts (1 test) 169406ms
+     ✓ skriver reports/order395/students.json  169404ms
+stdout | src/strategic/testHarness/__tests__/order396Studentkorv.test.ts > ORDER 396 Del 5 — Studentkorven > kunnig med studentkorv (20 frön × 2v)
+kunnig-studentkorv: { n: 20, meanResult: 3355, meanStudentsApprox: 38 }
+
+ ✓ src/strategic/testHarness/__tests__/order396Studentkorv.test.ts (2 tests) 174514ms
+     ✓ studentmätningen med vagnen-studentkorv (20 frön × 7 dagar)  78177ms
+     ✓ kunnig med studentkorv (20 frön × 2v)  96335ms
+stdout | src/strategic/testHarness/__tests__/order399CriticalRatio.test.ts > ORDER 399 Del 1 — kritisk kvot per vara > skriver reports/order399/critical-ratio-per-item.json
+{
+  "shareSlängsPerVara": {
+    "korv": 0.001,
+    "bread": 0.006,
+    "extras": 0
+  },
+  "shareStaleSoldBread": 0.167,
+  "staleCostPerPortionKr": 19.5,
+  "criticalRatios": {
+    "korv": 0.999,
+    "bread": 0.848,
+    "extras": 1
+  },
+  "before": {
+    "avgResult": 3136,
+    "pctSlut": 42,
+    "pctLagretTogSlut": 42,
+    "pctHannInte": 0,
+    "pctFaKvar": 27,
+    "avgWasteShare": 0.002,
+    "staleBreadPerDay": 6.51,
+    "avgWalkedCount": 3.68,
+    "avgSoldOutGuests": 3.68,
+    "repV6": 0.611
+  },
+  "after": {
+    "avgResult": 3004,
+    "pctSlut": 47,
+    "pctLagretTogSlut": 47,
+    "pctHannInte": 0,
+    "pctFaKvar": 23,
+    "avgWasteShare": 0.002,
+    "staleBreadPerDay": 5.985,
+    "avgWalkedCount": 4.34,
+    "avgSoldOutGuests": 4.34,
+    "repV6": 0.584
+  }
+}
+
+ ✓ src/strategic/testHarness/__tests__/order399CriticalRatio.test.ts (1 test) 692845ms
+     ✓ skriver reports/order399/critical-ratio-per-item.json  692843ms
