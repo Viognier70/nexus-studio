@@ -35,8 +35,8 @@ function readyForBistro(): SimulationState {
   return {
     ...s,
     medals: { ...PLAYERS.baseline, metodkoket: 'silver' },
-    reputation: LADDER.requirements.bistro.reputationAtLeast,
-    cash: LADDER.requirements.bistro.cashSek,
+    reputation: LADDER.requirements.bistro!.reputationAtLeast,
+    cash: LADDER.requirements.bistro!.cashSek,
     day: { ...s.day, dayNumber: firstDayOfWeek(3), period: 'morning' }
   };
 }
@@ -54,7 +54,7 @@ describe('ORDER 315a — stegen', () => {
   it('kraven: kassan och ryktet som i förslaget; bistron kräver silver i Metodköket och brons i Stensöta', () => {
     expect(LADDER.requirements.vinbar).toMatchObject({ cashSek: 30000, reputationAtLeast: 0.5 });
     expect(LADDER.requirements.bistro).toMatchObject({ cashSek: 60000, reputationAtLeast: 0.6 });
-    expect(LADDER.requirements.bistro.medalsRequired).toEqual([{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }]);
+    expect(LADDER.requirements.bistro!.medalsRequired).toEqual([{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }]);
     const s = readyForBistro();
     expect(missingFor(s, 'bistro')).toEqual([]);
     expect(missingFor({ ...s, medals: { ...s.medals, metodkoket: 'brons', stensota: 'silver' } }, 'bistro')).toEqual(['medals']);
@@ -110,7 +110,7 @@ describe('ORDER 315a — Åsas erbjudande', () => {
   it('Ta över vinbaren från foodtrucken: ryktet följer med oförändrat', () => {
     const base = makeNewGameState(6);
     let s = changeClass({ ...base, cash: 100000 }, 'foodtruck', false);
-    s = { ...s, medals: { stensota: 'brons' }, reputation: LADDER.requirements.vinbar.reputationAtLeast + 0.05, cash: 40000, day: { ...s.day, period: 'morning' } };
+    s = { ...s, medals: { stensota: 'brons' }, reputation: LADDER.requirements.vinbar!.reputationAtLeast + 0.05, cash: 40000, day: { ...s.day, period: 'morning' } };
     expect(ladderStep(s)).toBe('foodtruck');
     // ORDER 315c — utan klarade situationer i foodtrucken kommer inget erbjudande.
     expect(offerAtNight(s).ladder?.offer ?? null).toBeNull();

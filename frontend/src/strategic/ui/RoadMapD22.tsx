@@ -54,11 +54,6 @@ function medalText(reqs: readonly { pavilion: string; level: string }[], lang: '
   return parts.join(', ');
 }
 
-// Designs exempel för steg som ännu saknar LADDER.requirements. FLAGGAT.
-const DESIGN_FALLBACK: Record<'restaurang' | 'stjarnkrog', { amountSek: number; medals: { sv: string; en: string } }> = {
-  restaurang: { amountSek: 120000, medals: { sv: '4 silvermedaljer', en: '4 silver medals' } },
-  stjarnkrog: { amountSek: 250000, medals: { sv: 'guldmedalj', en: 'a gold medal' } }
-};
 
 // Dev-övertag för kartans läge via URL-hash `#playtest=1&d22state=<läge>`;
 // används av skärmbildsskriptet (scripts/order412-del-8-d22-shots.mjs).
@@ -96,9 +91,9 @@ export function RoadMapD22({ open, onClose }: Props) {
       const medals = medalText(r.medalsRequired, lang);
       return T.req.withMedalsAndAmount(medals, sek(r.cashSek));
     }
-    const fb = DESIGN_FALLBACK[id as 'restaurang' | 'stjarnkrog'];
-    if (!fb) return '';
-    return T.req.withMedalsAndAmount(fb.medals[lang], sek(fb.amountSek));
+    // Steget saknar krav i LADDER (FLAGGAD, bestäms av Anders) — visa en
+    // placeholder-rad i stället för Designs exempelbelopp.
+    return T.req.pending;
   };
 
   const step = (name: string, requirement: string): D22StepText => ({ name, requirement });

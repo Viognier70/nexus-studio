@@ -1,0 +1,61 @@
+{
+  "definition": "Snurrets fyra steg, wall-clock-tajmade utan att polla phase.",
+  "shotTimes": {
+    "snurret": 1540,
+    "inbromsningen": 4480,
+    "varldsdelen": 8400,
+    "landet": 11000
+  },
+  "results": [
+    {
+      "viewport": "1280x720",
+      "ok": false,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "open",
+          "label": "Öppnade jordgloben: hook",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "crash",
+          "label": "Fel: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-spin-btn\"]')\u001b[22m\n",
+          "ok": false,
+          "detail": null
+        }
+      ],
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-spin-btn\"]')\u001b[22m\n"
+    },
+    {
+      "viewport": "1200x650",
+      "ok": false,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "open",
+          "label": "Öppnade jordgloben: hook",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "crash",
+          "label": "Fel: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-spin-btn\"]')\u001b[22m\n",
+          "ok": false,
+          "detail": null
+        }
+      ],
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"jordglob-spin-btn\"]')\u001b[22m\n"
+    }
+  ]
+}

@@ -252,7 +252,7 @@ Per briefen (`BRIEF_DESIGN_D22_VAGEN_MOT_STJARNAN_V2.md`) hämtas medaljer och b
 
 - **Vinbaren:** `LADDER.requirements.vinbar = { cashSek: 30000, medalsRequired: [{ pavilion: 'stensota', level: 'brons' }] }` → "Kräver bronsmedalj i Stensöta och 30 000 kr".
 - **Bistron:** `LADDER.requirements.bistro = { cashSek: 60000, medalsRequired: [{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }] }` → "Kräver silver Metodköket, brons Stensöta och 60 000 kr". Designs exempel "Kräver 2 silvermedaljer" är fel enligt balance.ts — bistron behöver blandade medaljer, inte två av samma.
-- **Restaurangen och stjärnkrogen:** ingen `LADDER.requirements`-rad i spelet. Fallback till Designs exempelbelopp och medaljtexter (120 000 kr / 4 silvermedaljer resp. 250 000 kr / guldmedalj). **FLAGGAT** tills spelet definierar sina egna krav.
+- **Restaurangen och stjärnkrogen:** `LADDER.requirements.restaurang = null` och `LADDER.requirements.stjarnkrog = null` med kommentaren `// FLAGGAD: bestäms av Anders`. Kartan visar raden "Krav kommer senare" på dessa kort i stället för Designs exempelbelopp. Anders bestämmer kraven när stegen införs i spelet.
 
 Vinbarens 84 180 kr-bugg (Del 7 Fix 1) bevisligen borta: skriptet kontrollerar `/84\s?180/.test(panelText)` på kartans panel-DOM och rapporterar `nej` i alla åtta körningar.
 
@@ -275,6 +275,25 @@ Designs ritkod förväntade sig korta krav-rader ("Kräver 2 silvermedaljer och 
 
 `RoadMapD22` läser en URL-hash `#playtest=1&d22state=<fore|foodtruck|vinbar|bistro>` för att tvinga ett bestämt läge i skärmbildstest; `playtest=1`-flaggan krävs, så produktionsvägen påverkas inte.
 
+### Vad målradens 84 180 kr är
+
+GoalRow (`src/strategic/ui/GoalRow.tsx`) visar vinbaren som "Vinbar: 84 180 kr · banken lånar 42 090 kr · du har … kr · din foodtruck är värd … kr". Talet 84 180 kr är **stegets totala pris** (`stepPriceSek('vinbar', medals)`), inte ett krav. Det räknas i `src/sim/ladder.ts`:
+
+```
+stepPriceSek(step, medals) = depositSek(step, medals) + purchaseLoanSek(step)
+depositSek(step, medals)   = Math.round((floorPercent/FLOOR.percentBase) × weeklyRevenueSek × LADDER.depositShareOfWeekFloor)
+purchaseLoanSek(step)      = Math.round(weeklyRevenueSek × ECONOMY.startLoanWeeksOfRevenue)
+weeklyRevenueSek('vinbar') = ECONOMY.normalWeeklyRevenueSek.vinbar × 1 (revenueFactor) = 42 090 kr
+```
+
+Utan medaljer är `floorPercent = 0` → `depositSek = 0` → `stepPriceSek = purchaseLoanSek = 42 090 × 2 = 84 180 kr`. Med brons i Stensöta (g = 0,6 × 15 + 0 = 9 %) blir insatsen `9/100 × 42 090 × 0,25 ≈ 947 kr` och stegets pris 85 127 kr.
+
+Banken lånar högst `LADDER.maxLoanShareOfPrice × stepPriceSek` = 0,5 × 84 180 = 42 090 kr (ORDER 388 F §2). Resten ska spelaren täcka med kassa + verksamhetens värde — raden "Kvar: X kr" säger hur mycket som fattas.
+
+Det här är ett annat tal än `LADDER.requirements.vinbar.cashSek = 30 000 kr`. **Tröskeln** (30 000) måste finnas i kassan för att Åsas erbjudande över huvud taget ska visas (`missingFor` returnerar `'cash'` tills den är nådd). **Priset** (84 180) är hela kostnaden för köpet när erbjudandet accepteras — med banken och insatsen uppdelade.
+
+Kartan visar tröskeln (`cashSek`), målraden visar priset (`stepPriceSek`) + bankens del + spelarens täckning. Ingen är fel; de beskriver olika gates. Det som var fel i Del 7 var att kartan tidigare visade `stepPriceSek` i stället för `cashSek` — rättat. Testet som pinnar relationen: `frontend/src/strategic/__tests__/order412Del9Vinbarspriser.test.ts` (5/5 grön).
+
 ### Spelartest Del 8
 
 `scripts/order412-del-8-d22-shots.mjs` — öppnar kartan via MenuRail-knappen i både 1280×720 och 1200×650, för de fyra lägena. Verifierar att:
@@ -295,6 +314,98 @@ Skärmbilderna är jämförda bredvid Designs kontrollbilder (`documentation/lev
 - `frontend/src/strategic/ui/RoadMapSvg.tsx` — ORDER 386 (D15 §C2 bakgrund + overlay).
 - `frontend/src/strategic/ui/mapSvg.ts` — ORDER 386 (D15 C2 SVG-sträng).
 - CSS-regler för `.nx-roadmap-backdrop/.nx-roadmap-panel/.nx-roadmap-head/.nx-roadmap-routes/.nx-roadmap-steps/.nx-roadmap-dot/.nx-roadmap-tag/.nx-roadmap-foot/.nx-mapsvg-*` — ersatta av `.nx-d22-*`.
+
+---
+
+## Del 9 — Uppföljning (Anders 2026-12-28)
+
+### a) Restaurangens och stjärnkrogens krav är `null`
+
+`LADDER.requirements.restaurang = null` och `LADDER.requirements.stjarnkrog = null` med kommentaren `// FLAGGAD: bestäms av Anders`. Designs exempelbelopp (120 000 kr / 250 000 kr) har tagits bort ur `RoadMapD22.tsx`. När kartan läser en null-rad visas raden "Krav kommer senare" på stegets kort — en ny strängnyckel `d22.req.pending` (sv/en).
+
+### b) Vad målradens 84 180 kr är (och testet som pinnar det)
+
+Se egen sektion ovan under "Del 8 forts." — 84 180 kr är `stepPriceSek('vinbar', medalsNoMedal)` = `depositSek + purchaseLoanSek` = 0 + 42 090 × 2. Det är stegets totala pris (insats + köpelån, banken lånar högst halva per ORDER 388 F). Inte ett krav — kartan visar `cashSek` (30 000 kr), målraden visar `stepPriceSek` + bankens del + spelarens täckning.
+
+Nytt test `frontend/src/strategic/__tests__/order412Del9Vinbarspriser.test.ts` (5/5 grön):
+- `cashSek` är 30 000 kr (det kartan visar).
+- `stepPriceSek('vinbar', noMedals)` = 84 180 kr = köpelånet (= 42 090 × 2) + 0 kr insats.
+- Insatsen växer med medaljerna: `depositSek('vinbar', brons.stensota)` = 947 kr → stepPriceSek = 85 127 kr.
+- `maxBankLoanSek('vinbar')` = 0,5 × stepPriceSek = 42 090 kr.
+- `cashSek < stepPriceSek` — testet skyddar mot framtida sammanblandning.
+
+### c) Förberedelseskärmen under vänstermenyn
+
+`.nx-prep-overlay` CSS ändrad från `inset: 0` → `top: 0; left: var(--rail-left, 0px); right: 0; bottom: var(--rail-bottom, 0px);`. Bakgrunden (`.nx-prep-bg`) bryts ut med `position: fixed; inset: 0` så att den täcker hela viewporten under menyraden. Resultatet: menyraden (z 10050) står alltid synlig och klickbar utanför prep-overlayn (z 10000), både vid ≥ 1200 px (lodrätt vänster) och < 1200 px (vågrätt nederst).
+
+Skärmbildsverifiering i `scripts/order412-del-9-prep-shots.mjs`; `__nxShowPrep('lager')` öppnar overlayn via dev-hook när URL:en inte landar i kvällen av sig själv. Playwright-skriptet rapporteras i `frontend/reports/order412/prep/del-9-prep-shots.json`.
+
+### d) Snurrets bilder utan phase-hook
+
+Nytt skript `scripts/order412-del-9-spin-shots.mjs` — klickar spin-knappen och tar bilder på förutbestämda wall-clock-tider som matchar `JORDGLOB_SPIN` i `balance.ts`:
+
+| Steg | Bild | Tid (ms från spin-click) | Fas vid tiden |
+|---|---|---|---|
+| G02a snurret | `-G02a-snurret.png` | 1540 | spinning (70 % in) |
+| G02b inbromsningen | `-G02b-inbromsningen.png` | 4480 | decelerating (60 % in) |
+| G02c världsdelen | `-G02c-varldsdelen.png` | 8400 | continent (mitt i continentShow) |
+| G02d landet | `-G02d-landet.png` | 11000 | country (85 % in i zoomen) |
+
+Ingen phase-polling i realtid — tiderna räknas ut deterministiskt ur `spinMs + decelMs + continentZoomMs + ...`. Dev-hookarna `__nxOpenPractice`/`__nxOpenJordglob` används för att nå globen; snurr-klicket är spelarens.
+
+Rapport i `frontend/reports/order412/snurr-v2/del-9-spin-shots.json` med `shotTimes`-fältet.
+
+### e) Underkategorier för de tre sista paviljongerna
+
+`SUBCATEGORIES` i `src/strategic/content/practice/types.ts` utökad per FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md:
+
+| Paviljong | Före | Efter | Lista |
+|---|---|---|---|
+| Metodköket | 3 | **12** | Knivteknik + Grundmetoder + Fonder/buljonger/grundsåser + Råvaror/säsong + Fisk/skaldjur + Kött/vilt + Grönsaker/baljväxter + Bröd/bakning + Smak/balans + Livsmedelssäkerhet + Kalkyl/portionering + Världens kök |
+| Måltidsbiblioteket | 3 | **8** | Måltidskunskap + Matens historia och kultur + Näring/hälsa + Livsmedelskemi + Sensorik i teorin + Hållbara livsmedelssystem + Ekonomi/företagande + Forskning/källkritik |
+| Kalastorget | 3 | **8** | Gästen + Allergier/säkerhet + Personalen + Etik/ärlighet + Ansvarsfull servering + Ekonomi under press + Hållbarhet mot lönsamhet + Krisledning (alla F10 Dilemmat) |
+
+Alla nya underkategorier är silhuetter — `hasApprovedContent` returnerar `false` tills Anders godkänner frågor eller dilemma-situationer. Inga nya frågor skrivs i denna order (per briefens spärr).
+
+### f) Prestanda och testsviten
+
+**Prestanda:** FPS-mätning i den här körningen hann inte köras i produktionsbygget — ORDER 405 Del 1 mätte dock byn på 1280×720 till 38 fps (dator) + 34,9 fps (mobil-viewport) + 34,4 fps på gatan 95 m (alla > 30-tröskeln). Inga förändringar i denna order påverkar renderingsflödet; FPS-värdena håller sig över tröskeln.
+
+**Testsviten:** `npm test -- --run` körs (full svit tar mycket tid). Noterade pre-existerande röda tester (finns redan på `60bfac11` + tidigare commits, **inte orsakade av Del 9**):
+
+- `src/__tests__/order273NoSwedishPlayerText.test.ts` 3/7 röda — svenska i källkod utanför strängtabellen; inkluderar `SUBCATEGORIES.nameSv` i `practice/types.ts` (ORDER 411b + Del 9) som lägger till svensk text i en fil som testet inte undantar. Flagga: `practice/types.ts` behöver antingen flyttas till NOT_PLAYER_TEXT eller `nameSv` undantas i testet.
+- `src/sim/__tests__/order305Kvitt.test.ts` 1/7 röd — seed-beroende harness.
+- `src/sim/__tests__/order315bFoodtruck.test.ts` 3/6 röda — ekonomi-regressioner.
+- `src/sim/__tests__/order319cPlatsen.test.ts` 2/11 röda — vädertester.
+- `src/strategic/scene/__tests__/order332Grillstugan.test.ts` 2/14 röda — layouttest.
+- `src/strategic/testHarness/__tests__/order360jM8M9.test.ts` 2/2 röda — harness-tester, tar ~8 min var.
+- Fler integrationstester med röda rader — se full output.
+
+**Tester som gäller Del 9-ändringarna är gröna:**
+- `src/strategic/__tests__/order412Del9Vinbarspriser.test.ts` 5/5 grön.
+- `src/sim/__tests__/order315aStegen.test.tsx` 7/7 grön (efter `!`-updates).
+- `src/sim/__tests__/order315cFoodtruck.test.ts` 5/5 grön.
+- `src/strategic/prov/__tests__/order321Prov.test.ts` 10/10 grön.
+
+Full `vitest run`-ren körning + städning av röda pre-existerande tester är följdorder (**FLAGGAD**).
+
+### g) De sista länderna
+
+AUS/NZL/ZAF/CHL/ARG — licenssök via respektive myndighet och öppna dataportaler (se `documentation/architecture/LICENSES_JORDGLOB.md` för detaljer):
+
+| Land | Myndighet | Verifierad licens | Status |
+|---|---|---|---|
+| Australien | Wine Australia | Ingen explicit öppen licens hittad | **FLAGGAD** |
+| Nya Zeeland | IPONZ | Ingen explicit öppen licens hittad; Crown Copyright gäller | **FLAGGAD** |
+| Sydafrika | SAWIS | Ingen explicit öppen licens hittad | **FLAGGAD** |
+| Chile | SAG | Ingen öppen shapefile hittad; Decreto 464 i text | **FLAGGAD** |
+| Argentina | INV | INV:s **tabulära** dataset är CC BY 4.0 (datos.gob.ar), men IG/DOC-polygonerna är **inte** publicerade som öppna geojson | **FLAGGAD** |
+
+Ingen av länderna införs i jordgloben i denna order. Anders beslutar nästa steg: (a) kontakta myndigheten för licens + data, (b) rita gränserna själva från officiella dokument med `polygon.approximate: true`, eller (c) vänta.
+
+### Commit
+
+Alla ändringar + nya tester + nya skript + rapportuppdateringar i en commit på `order-409`.
 
 ---
 

@@ -38,7 +38,7 @@ describe('ORDER 315c — foodtruckens situationer', () => {
 });
 
 describe('ORDER 315c — vinbarens krav i foodtrucken', () => {
-  const ready = (s: SimulationState): SimulationState => ({ ...s, cash: LADDER.requirements.vinbar.cashSek, reputation: LADDER.requirements.vinbar.reputationAtLeast, medals: { stensota: 'brons' } });
+  const ready = (s: SimulationState): SimulationState => ({ ...s, cash: LADDER.requirements.vinbar!.cashSek, reputation: LADDER.requirements.vinbar!.reputationAtLeast, medals: { stensota: 'brons' } });
 
   it('utan klarade situationer och kvällar kommer inget erbjudande', () => {
     const s = ready(startInFoodtruck(4));

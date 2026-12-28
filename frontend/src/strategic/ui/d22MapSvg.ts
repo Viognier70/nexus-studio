@@ -176,15 +176,22 @@ function pill(x: number, y: number, text: string, kind: 'din' | 'next' | 'here',
 }
 
 const STEP_ORDER = ['foodtruck', 'vinbar', 'bistro', 'restaurang'] as const;
-// ORDER 412 Del 8 — bistron ankras i höger kant (900, 'end') i stället för Designs
-// (815, 'start'). Spelets krav för bistron lyder "silver i Metodköket och brons i
-// Stensöta" (två medaljer i två paviljonger, inte Designs exempel "2 silvermedaljer"),
-// vilket är bredare text — med 'start' klippte kortet mot viewBox:ens högerkant.
+// ORDER 412 Del 9 (Anders 2026-12-28) — bistrons och restaurangens kort flyttade
+// så att inget kort täcker ett hus eller vägen:
+//   bistro: [665, 240, 'end'] — ligger ovanför vägen, till vänster om vinbarens hus
+//     (x_max 665 < vinbar_min 669). Tidigare [900, 245, 'end'] täckte vinbarens hus
+//     (x=669-711, y=246-282) eftersom spelets riktiga bistro-krav (silver i
+//     Metodköket, brons i Stensöta och 60 000 kr) ger en bredare rad än Designs
+//     exempel "2 silvermedaljer och 60 000 kr" som prototypen antog.
+//   restaurang: [869, 156, 'end'] — slutar exakt vid restaurangens hus-kant (x=869),
+//     täcker det inte. Tidigare [880, 156, 'end'] gled 7 px in i husets vänstra sida.
+// Foodtruckens och vinbarens kort ligger kvar — båda under respektive hus utan
+// att täcka något annat hus eller vägen.
 const CARD: Record<'foodtruck' | 'vinbar' | 'bistro' | 'restaurang', readonly [number, number, 'start' | 'end']> = {
   foodtruck: [585, 334, 'start'],
   vinbar: [706, 292, 'start'],
-  bistro: [900, 245, 'end'],
-  restaurang: [880, 156, 'end']
+  bistro: [665, 240, 'end'],
+  restaurang: [869, 156, 'end']
 };
 
 export function d22MapSvg(state: D22State, T: D22Texts): string {

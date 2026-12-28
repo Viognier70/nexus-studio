@@ -2,14 +2,29 @@
    Mått och färger från Designs prototyp isPrep-grenen. */
 
 .nx-prep-overlay {
+  /* ORDER 412 Del 9 (Anders 2026-12-28) — förberedelseskärmen ska ligga under
+     vänstermenyn (menyraden är alltid klickbar, inte övertäckt av prep-innehåll).
+     Overlayn startar efter --rail-left (lodrätt meny vid ≥ 1200 px) och slutar
+     före --rail-bottom (vågrätt meny vid < 1200 px). Bakgrunden (`.nx-prep-bg`)
+     bryts ut så att den fortfarande täcker hela viewporten under menyraden. */
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: var(--rail-left, 0px);
+  right: 0;
+  bottom: var(--rail-bottom, 0px);
   z-index: 10000;
   color: #2a1c13;
   font-family: 'Figtree', system-ui, sans-serif;
   display: grid;
   place-items: center;
   overflow: hidden;
+}
+
+.nx-prep-overlay .nx-prep-bg {
+  /* Bakgrunden täcker hela viewporten, inte bara overlayns inset-del. */
+  position: fixed;
+  inset: 0;
+  z-index: -1;
 }
 
 .nx-prep-bg {

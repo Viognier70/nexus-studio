@@ -11,29 +11,54 @@ Granskas av Anders innan dataset införs i spelet.
 via `scripts/order411c-build-eu-regions.py`.
 
 **Australien, Nya Zeeland, Sydafrika, Chile och Argentina** — licensstatus
-nedan. Där licensen inte går att verifiera från myndighetens publika sidor
-flaggas landet och geodata införs inte i den här ordern.
+nedan efter licenssök via respektive myndighets sidor + den argentinska
+öppna dataportalen (ORDER 412 Del 9, 2026-12-28). Där licensen inte går
+att verifiera från myndighetens publika sidor flaggas landet och geodata
+införs inte i den här ordern.
 
 - **Wine Australia GI-register** (https://www.wineaustralia.com/labelling/register-of-protected-gis-and-other-terms):
-  publicerar GI-gränser som PDF och GeoJSON-fil. **Licens: ej hittad explicit** —
-  en policy om "Commonwealth of Australia" finns under .gov.au-sidor (typiskt
-  CC BY 4.0 om inget annat anges), men Wine Australia är en semi-statlig
-  myndighet. **FLAGGAD: licensen behöver verifieras av Anders eller en
-  jurist. Datan införs inte innan det är klart.**
-- **IPONZ (New Zealand GIs Register)** (https://www.iponz.govt.nz/):
-  publik sökbar databas, geodatan laddas ned som PDF per GI. **Licens: ej
-  hittad explicit.** Crown copyright gäller typiskt, med CC BY 4.0 som default
-  för .govt.nz. **FLAGGAD: verifiera.**
-- **SA Wine of Origin** (https://www.sawis.co.za/):
-  South African Wine Industry Information and Systems publicerar listan över
-  WofO-distrikt. Ingen licenslänkad geodata hittades på publika sidor. **FLAGGAD.**
-- **SAG Chile** (Servicio Agrícola y Ganadero): DOCA-register för vinregioner
-  publiceras i officiella dokument (resolutioner). Geodata inte hittad som
-  öppen fil. **FLAGGAD.**
-- **INV Argentina** (Instituto Nacional de Vitivinicultura): GI-register
-  publiceras som PDF. Geodata inte hittad som öppen fil. **FLAGGAD.**
+  registret administreras under Wine Australia Regulations 2018 (Commonwealth
+  of Australia). GI-gränserna publiceras i register-sidorna men ingen explicit
+  öppen licens (CC BY, CC0 el. likn.) för geodatan hittades. Policyn för
+  Commonwealth of Australia är ofta CC BY 4.0 men Wine Australia är en
+  semi-statlig myndighet. **FLAGGAD: licensen behöver verifieras av Anders
+  eller en jurist. Datan införs inte i Del 9.**
+- **IPONZ (New Zealand GIs Register)** (https://www.iponz.govt.nz/get-ip/geographical-indications/):
+  registret finns under Geographical Indications (Wine and Spirits)
+  Registration Act 2006. Avgift för registrering 5 000 NZD. Ingen öppen
+  licens för geodatan hittades; Crown Copyright gäller typiskt för
+  .govt.nz-sidor, med CC BY 4.0 som default — men inget explicit för
+  boundary-geodata. **FLAGGAD.**
+- **SA Wine of Origin / SAWIS** (https://sawis.co.za/cert/about.php):
+  SAWIS administrerar WofO-hierarkin (Greater Cape → 7 geografiska enheter
+  → 6 regioner → 32 distrikt → 102 "wards") under Liquor Products Act 60 of
+  1989. Gränserna är publika men ingen öppen licens för geodatan hittades
+  på publika sidor. **FLAGGAD.**
+- **SAG Chile** (Servicio Agrícola y Ganadero, https://www.sag.gob.cl/ambitos-de-accion/vinas-y-vinos):
+  Decreto 464 definierar vinodlingszoner + denominación de origen. SAG
+  certifierar export men ingen öppen shapefile/geojson för DO-gränserna
+  hittades på publika sidor. **FLAGGAD.**
+- **INV Argentina** (Instituto Nacional de Vitivinicultura): INV publicerar
+  flera dataset under CC BY 4.0 via den argentinska öppna dataportalen
+  (`datos.magyp.gob.ar`, `datos.gob.ar`), till exempel "Superficie implantada
+  con viñedos" och "Elaboración de mostos y vino" — men dessa är
+  **tabulära/statistiska**, inte polygon-geodata för IG- och DOC-gränser.
+  För gränsdatan finns `argentina.gob.ar/inv/indicaciones-geograficas` som
+  listar IG + DOC men inte som öppen geojson. Ett tredjepartsprojekt
+  (WINE³ai, GPL-3.0) refererar till IGN Argentina + INV-registret — men
+  det är inte en öppen primärkälla. **FLAGGAD** för boundary-geodata.
 
 Spärr: inga kommersiella atlaser (WSET, CMS, AIS) kopieras eller ritas av.
+
+## Sammanfattning Del 9
+
+Ingen av AUS/NZL/ZAF/CHL/ARG har en verifierad öppen licens för
+polygon-geodata som vi kan använda för zoom-vyn. Länderna står kvar som
+"Kommer snart" i jordgloben. Anders bestämmer nästa steg:
+- (a) Kontakta myndigheterna och be om data + licens,
+- (b) Rita gränserna själva från officiella dokument (markerade
+      `polygon.approximate: true`, per existerande policy),
+- (c) Vänta med länderna tills öppna källor kommer.
 
 ## ORDER 411 Del D (Anders 2026-12-27) — verifierade licenser
 

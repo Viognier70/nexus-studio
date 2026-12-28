@@ -1251,10 +1251,15 @@ export const LADDER = {
   },
   // Kraven för steget: kassan vid dagens slut, byns rykte (0–1, 50 av 100 =
   // 0,5) och medaljerna. Bistron: silver i Metodköket och brons i Stensöta.
+  // ORDER 412 Del 9 (Anders 2026-12-28) — restaurang och stjärnkrog har null
+  // tills Anders bestämmer kraven; kartan visar då "Krav kommer senare" i
+  // stället för Designs exempelbelopp. FLAGGAD: bestäms av Anders.
   requirements: {
     vinbar: { cashSek: 30000, reputationAtLeast: 0.5, medalsRequired: [{ pavilion: 'stensota', level: 'brons' }] },
-    bistro: { cashSek: 60000, reputationAtLeast: 0.6, medalsRequired: [{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }] }
-  } as Record<string, { cashSek: number; reputationAtLeast: number; medalsRequired: readonly { pavilion: string; level: MedalLevel }[] }>,
+    bistro: { cashSek: 60000, reputationAtLeast: 0.6, medalsRequired: [{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }] },
+    restaurang: null, // FLAGGAD: bestäms av Anders
+    stjarnkrog: null // FLAGGAD: bestäms av Anders
+  } as Record<string, { cashSek: number; reputationAtLeast: number; medalsRequired: readonly { pavilion: string; level: MedalLevel }[] } | null>,
   // Köpet: insatsen ur kassan är en andel av stegets veckogolv (som
   // UPGRADE), resten lånas. Ryktet följer med oförändrat (BESLUT del 2, fråga 1).
   depositShareOfWeekFloor: 0.25,

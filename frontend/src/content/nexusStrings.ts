@@ -1271,12 +1271,15 @@ export const TABLE = {
       stjarnkrog: { sv: 'Stjärnkrog', en: 'Star restaurant' }
     },
     // {medals} och {amount} fylls i av spelet; för foodtrucken står villkoren vid stigarna.
+    // ORDER 412 Del 9 — stegen utan krav (restaurang, stjärnkrog) visar
+    // "Krav kommer senare" tills Anders bestämmer dem (FLAGGAD i LADDER).
     req: {
       foodtruck: { sv: 'Via kunskapsvägen eller genvägen', en: 'By the road of knowledge or the shortcut' },
       withMedalsAndAmount: {
         sv: (medals: string, amount: string) => `Kräver ${medals} och ${amount}`,
         en: (medals: string, amount: string) => `Requires ${medals} and ${amount}`
-      }
+      },
+      pending: { sv: 'Krav kommer senare', en: 'Requirements coming later' }
     }
   },
   // ORDER 386 (Anders 2026-12-14, D15) — resan uppåt. C1 menyraden, C2 kartan,

@@ -240,72 +240,210 @@ export const SUBCATEGORIES: Subcategory[] = [
     forms: ['F1', 'F10']
   },
 
-  // ---------- Metodköket (kock) — silhuetter tills innehåll kommer ----------
+  // ---------- Metodköket (kock) — ORDER 412 Del 9 (Anders 2026-12-28) ----------
+  // Tolv underkategorier per FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md. Alla visas
+  // som silhuetter med "Kommer snart" tills Anders godkänner frågorna.
   {
-    id: 'metodkoket.teknik',
+    id: 'metodkoket.knivteknik',
     pavilionId: 'metodkoket',
-    nameSv: 'Tekniker',
-    nameEn: 'Techniques',
+    nameSv: 'Knivteknik och snitt',
+    nameEn: 'Knife skills and cuts',
     forms: ['F1', 'F8']
   },
   {
-    id: 'metodkoket.ravara',
+    id: 'metodkoket.grundmetoder',
     pavilionId: 'metodkoket',
-    nameSv: 'Råvaran',
-    nameEn: 'The ingredient',
+    nameSv: 'Grundmetoder',
+    nameEn: 'Fundamental methods',
     forms: ['F1', 'F2']
   },
   {
-    id: 'metodkoket.metod',
+    id: 'metodkoket.fonder-sasser',
     pavilionId: 'metodkoket',
-    nameSv: 'Metoden',
-    nameEn: 'The method',
-    forms: ['F3', 'F8']
-  },
-
-  // ---------- Måltidbiblioteket (teori) — silhuetter ----------
-  {
-    id: 'maltidbib.historia',
-    pavilionId: 'maltidbiblioteket',
-    nameSv: 'Måltidens historia',
-    nameEn: 'History of the meal',
+    nameSv: 'Fonder, buljonger och grundsåser',
+    nameEn: 'Stocks, broths and mother sauces',
     forms: ['F1', 'F3']
   },
   {
-    id: 'maltidbib.kulturer',
-    pavilionId: 'maltidbiblioteket',
-    nameSv: 'Måltidens kulturer',
-    nameEn: 'Food cultures',
-    forms: ['F1', 'F2']
-  },
-  {
-    id: 'maltidbib.ravaror',
-    pavilionId: 'maltidbiblioteket',
+    id: 'metodkoket.ravaror-sasong',
+    pavilionId: 'metodkoket',
     nameSv: 'Råvaror och säsong',
     nameEn: 'Produce and seasons',
+    forms: ['F2', 'F4']
+  },
+  {
+    id: 'metodkoket.fisk-skaldjur',
+    pavilionId: 'metodkoket',
+    nameSv: 'Fisk och skaldjur',
+    nameEn: 'Fish and shellfish',
+    forms: ['F3', 'F8']
+  },
+  {
+    id: 'metodkoket.kott-vilt',
+    pavilionId: 'metodkoket',
+    nameSv: 'Kött och vilt',
+    nameEn: 'Meat and game',
+    forms: ['F1']
+  },
+  {
+    id: 'metodkoket.gront',
+    pavilionId: 'metodkoket',
+    nameSv: 'Grönsaker och baljväxter',
+    nameEn: 'Vegetables and legumes',
     forms: ['F1', 'F2']
   },
+  {
+    id: 'metodkoket.brod-bakning',
+    pavilionId: 'metodkoket',
+    nameSv: 'Bröd och bakning',
+    nameEn: 'Bread and baking',
+    forms: ['F3', 'F7']
+  },
+  {
+    id: 'metodkoket.smak-balans',
+    pavilionId: 'metodkoket',
+    nameSv: 'Smak och balans',
+    nameEn: 'Flavour and balance',
+    forms: ['F1', 'F10']
+  },
+  {
+    id: 'metodkoket.livsmedelssakerhet',
+    pavilionId: 'metodkoket',
+    nameSv: 'Livsmedelssäkerhet',
+    nameEn: 'Food safety',
+    forms: ['F2', 'F5', 'F8']
+  },
+  {
+    id: 'metodkoket.kalkyl-portion',
+    pavilionId: 'metodkoket',
+    nameSv: 'Kalkyl och portionering',
+    nameEn: 'Costing and portioning',
+    forms: ['F7']
+  },
+  {
+    id: 'metodkoket.varldens-kok',
+    pavilionId: 'metodkoket',
+    nameSv: 'Världens kök',
+    nameEn: 'World cuisines',
+    forms: ['F1', 'F4']
+  },
 
-  // ---------- Kalastorget (bedöma) — silhuetter ----------
+  // ---------- Måltidsbiblioteket (teori) — ORDER 412 Del 9 ----------
+  // Åtta underkategorier per FORSLAG. Silhuetter tills Anders godkänner.
   {
-    id: 'kalastorget.matbedomning',
-    pavilionId: 'kalastorget',
-    nameSv: 'Matbedömning',
-    nameEn: 'Judging food',
-    forms: ['F8', 'F10']
+    id: 'maltidbib.maltidskunskap',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Måltidskunskap',
+    nameEn: 'Meal studies',
+    forms: ['F1', 'F2']
   },
   {
-    id: 'kalastorget.vinbedomning',
-    pavilionId: 'kalastorget',
-    nameSv: 'Vinbedömning',
-    nameEn: 'Judging wine',
-    forms: ['F8', 'F6']
+    id: 'maltidbib.historia-kultur',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Matens historia och kultur',
+    nameEn: 'Food history and culture',
+    forms: ['F3', 'F4']
   },
   {
-    id: 'kalastorget.omdome',
+    id: 'maltidbib.naring-halsa',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Näring och hälsa',
+    nameEn: 'Nutrition and health',
+    forms: ['F2', 'F7']
+  },
+  {
+    id: 'maltidbib.livsmedelskemi',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Livsmedelskemi',
+    nameEn: 'Food chemistry',
+    forms: ['F1']
+  },
+  {
+    id: 'maltidbib.sensorik-teori',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Sensorik i teorin',
+    nameEn: 'Sensory theory',
+    forms: ['F1']
+  },
+  {
+    id: 'maltidbib.hallbara-system',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Hållbara livsmedelssystem',
+    nameEn: 'Sustainable food systems',
+    forms: ['F2', 'F7']
+  },
+  {
+    id: 'maltidbib.ekonomi-foretag',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Ekonomi och företagande',
+    nameEn: 'Business and economy',
+    forms: ['F1', 'F7']
+  },
+  {
+    id: 'maltidbib.forskning-kallkritik',
+    pavilionId: 'maltidbiblioteket',
+    nameSv: 'Forskning och källkritik',
+    nameEn: 'Research and source criticism',
+    forms: ['F2', 'F8']
+  },
+
+  // ---------- Kalastorget (bedöma) — ORDER 412 Del 9 ----------
+  // Åtta underkategorier per FORSLAG. Alla situationer är F10 Dilemmat: inga
+  // rätta svar, bara följder efteråt. Silhuetter tills Anders godkänner.
+  {
+    id: 'kalastorget.gasten',
     pavilionId: 'kalastorget',
-    nameSv: 'Omdömet',
-    nameEn: 'Judgement',
+    nameSv: 'Gästen',
+    nameEn: 'The guest',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.allergi-sakerhet',
+    pavilionId: 'kalastorget',
+    nameSv: 'Allergier och säkerhet',
+    nameEn: 'Allergies and safety',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.personalen',
+    pavilionId: 'kalastorget',
+    nameSv: 'Personalen',
+    nameEn: 'The staff',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.etik-arlighet',
+    pavilionId: 'kalastorget',
+    nameSv: 'Etik och ärlighet',
+    nameEn: 'Ethics and honesty',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.ansvarsfull-servering',
+    pavilionId: 'kalastorget',
+    nameSv: 'Ansvarsfull servering',
+    nameEn: 'Responsible serving',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.ekonomi-press',
+    pavilionId: 'kalastorget',
+    nameSv: 'Ekonomi under press',
+    nameEn: 'Economy under pressure',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.hallbarhet-lonsamhet',
+    pavilionId: 'kalastorget',
+    nameSv: 'Hållbarhet mot lönsamhet',
+    nameEn: 'Sustainability vs profit',
+    forms: ['F10']
+  },
+  {
+    id: 'kalastorget.krisledning',
+    pavilionId: 'kalastorget',
+    nameSv: 'Krisledning',
+    nameEn: 'Crisis management',
     forms: ['F10']
   }
 ];

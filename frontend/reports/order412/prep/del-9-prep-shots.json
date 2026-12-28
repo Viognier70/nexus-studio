@@ -1,0 +1,55 @@
+{
+  "definition": "Prep-overlayns vänsterkant ligger utanför menyraden (--rail-left).",
+  "results": [
+    {
+      "viewport": "1280x720",
+      "ok": false,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "prep-hook",
+          "label": "__nxShowPrep: kallad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "crash",
+          "label": "Fel: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n",
+          "ok": false,
+          "detail": null
+        }
+      ],
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n"
+    },
+    {
+      "viewport": "1200x650",
+      "ok": false,
+      "steps": [
+        {
+          "key": "load",
+          "label": "Startsidan laddad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "prep-hook",
+          "label": "__nxShowPrep: kallad",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "key": "crash",
+          "label": "Fel: locator.waitFor: Error: strict mode violation: locator('[data-testid=\"prep-overlay\"]') resolved to 2 elements:\n    1) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay",
+          "ok": false,
+          "detail": null
+        }
+      ],
+      "error": "locator.waitFor: Error: strict mode violation: locator('[data-testid=\"prep-overlay\"]') resolved to 2 elements:\n    1) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay\" data-testid=\"prep-overlay\">…</div> aka getByRole('dialog').filter({ hasText: 'Förbered kvällenLagretInköpPrisetMeny och satsningarPlatsenKassan15 000 krKvä' })\n    2) <div role=\"dialog\" aria-modal=\"true\" class=\"nx nx-prep-overlay\" data-testid=\"prep-overlay\">…</div> aka getByRole('dialog').filter({ hasText: 'Förbered kvällenLagretInköpPrisetMeny och satsningarPlatsenTill Måltidens' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"prep-overlay\"]')\u001b[22m\n"
+    }
+  ]
+}

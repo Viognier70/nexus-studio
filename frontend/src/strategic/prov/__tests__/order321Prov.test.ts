@@ -80,8 +80,8 @@ describe('ORDER 321 — provspelet', () => {
 
   it('kassan är förifylld för steget', () => {
     expect(defaultCashSek('foodtruck')).toBe(RISK.startCashSek);
-    expect(defaultCashSek('vinbar')).toBe(LADDER.requirements.vinbar.cashSek);
-    expect(defaultCashSek('bistro')).toBe(LADDER.requirements.bistro.cashSek);
+    expect(defaultCashSek('vinbar')).toBe(LADDER.requirements.vinbar!.cashSek);
+    expect(defaultCashSek('bistro')).toBe(LADDER.requirements.bistro!.cashSek);
   });
 
   it('vädret: det valda varje kväll vid vagnen, och i vinbaren rättas byns väder', () => {
