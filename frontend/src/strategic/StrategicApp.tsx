@@ -228,6 +228,13 @@ function StrategicShell() {
   const [buyOpen, setBuyOpen] = useState(false);
   // ORDER 265 — banken öppnas från morgonens rad.
   const [bankOpen, setBankOpen] = useState(false);
+  // ORDER 412 Punkt 8 (Anders 2026-12-28) — dev-hook för dagens BankDialog
+  // (BankDialog nås annars bara via NoBusinessBox/MorningBankBesked i
+  // det riktiga morgonsflödet). Används av scripts/order412-del10-d18-vs-idag.mjs
+  // för att ställa D18 Hyttebanken sida vid sida med dagens BankDialog.
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
+    (window as unknown as { __nxOpenBank?: (b: boolean) => void }).__nxOpenBank = setBankOpen;
+  }
   // ORDER 267 — söndagstidningen.
   const newspaper = useNewspaper();
   // ORDER 384A §7 (Anders 2026-12-11) — en panel i taget. Provspelet 2026-12-11

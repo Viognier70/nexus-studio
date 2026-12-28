@@ -597,6 +597,63 @@ beslut.
 
 **FLAGGAD för följdorder:** fps-fixar som inte ändrar scenens utseende.
 
+### Punkt 8 — D18 vs dagens vyer (inledning och bank)
+
+Dev-hookarna `__nxShowD18('inledning')` och `__nxShowD18('bank')` är fortfarande
+inte kopplade till spelet (ORDER 409c Rapport). För att kunna jämföra dagens
+BankDialog mot D18Hyttebanken sida vid sida lades en ny dev-hook till i
+StrategicApp.tsx: `__nxOpenBank(b)` som sätter `bankOpen` direkt. Alla D18-
+och dagens-hookar är `import.meta.env.DEV`-guarded, så inget läcker in i
+produktionsbygget.
+
+**Nytt skript:** `frontend/scripts/order412-del10-d18-vs-idag.mjs` tar:
+
+1. D18-inledning via `__nxShowD18('inledning')` → `d18-inledning` komponent.
+2. D18-bank via `__nxShowD18('bank')` → `d18-hyttebanken` komponent.
+3. Dagens inledning: landningssidan i NameEntry/opening-flödet (ingen
+   D18-liknande Åsa-intro i dag — spelet går direkt in i morgonens
+   panelvy med Nexus-logotyp, bank-raden och vinflaskornas foto).
+4. Dagens bank via `__nxOpenBank(true)` → `BankDialog`.
+
+Körs mot **dev-servern** (`npx vite --port 5173`) eftersom dev-hookarna är
+DEV-guarded och inte finns i vite preview. 8 screenshots sparade i
+`frontend/reports/order412/d18-vs-idag/{1280x720,1200x650}-{d18,idag}-{inledning,bank}.png`.
+
+**Skillnader mellan D18 och dagens vyer:**
+
+| Vy | D18 (föreslagen) | Idag (BankDialog / loading) |
+|---|---|---|
+| **Inledning** | Fem steg: Åsa högst upp i Måltidens hus + "Välkommen till Grythyttan", "Allt börjar i Måltidens hus", "Det som prövas" (Veta/Göra/Bedöma), "Hyttebanken", "Vägen". `Hoppa över inledningen` + `Nästa` + dot-indikator (5 steg). | Ingen D18-inledning — spelet går direkt in i morgonens panelvy (Nexus-logotyp, bank-raden, vinflaskornas foto). OpeningSequence 3D-sekvensen (ORDER 308) visar vinbaren och Åsa, men är inte samma pedagogiska Åsa-över-Grythyttan som D18. |
+| **Bank** | Hyttebanken med 5 flikar (1 · Banken, 2 · Kreditnämnden, 3 · Erbjudandet, 4 · Tillbaka, 5 · Sälja). "FÖRSLAG · KUNSKAPSGRUNDEN · Därför kräver banken tre sätt att kunna" + "Till kreditnämnden"-knapp. Erbjudandet visar "25 000 kr · Grundat på rapporter från 3 av 5 examinatorer", medaljbadges, Din kassa / Med lånet / Insats-rad. | BankDialog ("Samtal med banken") med två Hyttebanken-rader ("Lån och satsningar") + höger-panel "BANKENS DIAGNOS" + "VERKSAMHETENS VÄRDE" (Tillgångar, Affärens värde, Veckans mål). "Stanna i food trucken"-knappen i foten. Ingen flikar; ingen Kreditnämnd-sektion; ingen separat Kunskapsgrunden-rubrik. |
+
+**Skärmbilder tittade igenom (alla åtta):**
+
+- `1280x720-d18-inledning.png` — D18:s Åsa-över-Grythyttan, steg 1 av 5.
+- `1200x650-d18-inledning.png` — samma i mindre format.
+- `1280x720-d18-bank.png` — D18:s Hyttebanken, flik 1 "Kunskapsgrunden".
+- `1200x650-d18-bank.png` — samma.
+- `1280x720-idag-inledning.png` — dagens landningssida (Nexus-logotyp,
+  morgonens panelvy).
+- `1200x650-idag-inledning.png` — samma i mindre format.
+- `1280x720-idag-bank.png` — dagens BankDialog "Samtal med banken" med
+  Bankens diagnos + Verksamhetens värde.
+- `1200x650-idag-bank.png` — samma.
+
+**Vad Anders behöver bestämma:**
+
+1. **Koppla D18Inledning till startflödet?** Idag startar spelet utan en
+   pedagogisk Åsa-intro. D18 har en färdig 5-stegs-inledning som ber om
+   introduktion i Måltidens hus, Hyttebanken och vägen.
+2. **Använda D18Hyttebanken i stället för BankDialog?** D18:s 5-fliks-
+   struktur (Banken / Kreditnämnden / Erbjudandet / Tillbaka / Sälja)
+   är redan implementerad men inte kopplad. BankDialog ("Samtal med
+   banken") är dagens väg från morgonens rad. Prep-overlayns "Till
+   Hyttebanken"-knapp går DÄREMOT redan till D18Hyttebanken via
+   `FirstEveningPrepGate.onOpenBank → setD18Demo('bank')` — så D18 är
+   delvis redan "kvällens bank", BankDialog är "morgonens bank".
+
+Ingen koppling görs i denna commit — detta är en flagga för Anders beslut.
+
 ### Krav på Anders beslut
 
 1. **FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md** (Del 5) — saknas i repot. Måltidsbiblioteket, Metodköket och Kalastorget har 3 underkategorier var; Anders levererar förslaget om fler ska läggas till.
