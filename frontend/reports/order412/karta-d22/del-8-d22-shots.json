@@ -1,0 +1,370 @@
+[
+  {
+    "viewport": "1280x720",
+    "state": "fore",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=fore",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1280x720-01-fore-provet.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-amount",
+        "label": "vinbarens 30 000 kr: ja",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1152×450",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1280x720",
+    "state": "foodtruck",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=foodtruck",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1280x720-02-med-foodtruck.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-amount",
+        "label": "vinbarens 30 000 kr: ja",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1152×450",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1280x720",
+    "state": "vinbar",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=vinbar",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1280x720-03-med-vinbar.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1152×450",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1280x720",
+    "state": "bistro",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=bistro",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1280x720-04-med-bistro.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1152×450",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "state": "fore",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=fore",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1200x650-01-fore-provet.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-amount",
+        "label": "vinbarens 30 000 kr: ja",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1033×404",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "state": "foodtruck",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=foodtruck",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1200x650-02-med-foodtruck.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-amount",
+        "label": "vinbarens 30 000 kr: ja",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1033×404",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "state": "vinbar",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=vinbar",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1200x650-03-med-vinbar.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1033×404",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  {
+    "viewport": "1200x650",
+    "state": "bistro",
+    "ok": true,
+    "steps": [
+      {
+        "key": "load",
+        "label": "Laddad: http://localhost:5173/#playtest=1&business=foodtrucken&d22state=bistro",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "back-to-day-hidden",
+        "label": "back-to-day: 0 st (ska vara 0)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "panel-open",
+        "label": "panel: 1 st (ska vara 1)",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "screenshot",
+        "label": "Sparad: 1200x650-04-med-bistro.png",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "vinbar-fixed",
+        "label": "\"84 180\" i kartan: nej",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "key": "svg-visible",
+        "label": "SVG box: 1033×404",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  }
+]

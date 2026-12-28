@@ -238,6 +238,66 @@ Nuvarande karta (`RoadMapSvg.tsx`, D15 C2) körs kvar, med Del 7 fix 1 och 2 ova
 
 ---
 
+## Del 8 — D22 Vägen mot stjärnan v2 (full port)
+
+### Port av Designs prototyp
+
+`karta.js` från `documentation/leveranser/nexus-leverans-2026-12-27-d22-vagen-mot-stjarnan-v2/prototyp/d22/` är överförd rakt till TypeScript i `frontend/src/strategic/ui/d22MapSvg.ts` (248 rader). Alla ritfunktioner (maltidensHus, foodtruck, vinbar, bistro, restaurang, stjarnkrog, star, tree, compass, pill) + mapSvg behåller Designs koordinater, färger och geometri. SVG:n har viewBox 0 0 1100 430 och ritas med `preserveAspectRatio="xMidYMid meet"` så stjärnkrogen och det högra berget alltid får plats i både 1280×720 och 1200×650.
+
+React-komponenten `frontend/src/strategic/ui/RoadMapD22.tsx` ersätter `RoadMap.tsx` + `RoadMapSvg.tsx` + `mapSvg.ts` (D14a §5 + D15 §C2 — borttagna). Den läser spelarens steg från `ladderStep(state)` och översätter till D22-läge (`fore / foodtruck / vinbar / bistro`).
+
+### Krav från spelet, inte från kontrollbilderna
+
+Per briefen (`BRIEF_DESIGN_D22_VAGEN_MOT_STJARNAN_V2.md`) hämtas medaljer och belopp ur spelets egna regler, inte ur Designs exempelbilder:
+
+- **Vinbaren:** `LADDER.requirements.vinbar = { cashSek: 30000, medalsRequired: [{ pavilion: 'stensota', level: 'brons' }] }` → "Kräver bronsmedalj i Stensöta och 30 000 kr".
+- **Bistron:** `LADDER.requirements.bistro = { cashSek: 60000, medalsRequired: [{ pavilion: 'metodkoket', level: 'silver' }, { pavilion: 'stensota', level: 'brons' }] }` → "Kräver silver Metodköket, brons Stensöta och 60 000 kr". Designs exempel "Kräver 2 silvermedaljer" är fel enligt balance.ts — bistron behöver blandade medaljer, inte två av samma.
+- **Restaurangen och stjärnkrogen:** ingen `LADDER.requirements`-rad i spelet. Fallback till Designs exempelbelopp och medaljtexter (120 000 kr / 4 silvermedaljer resp. 250 000 kr / guldmedalj). **FLAGGAT** tills spelet definierar sina egna krav.
+
+Vinbarens 84 180 kr-bugg (Del 7 Fix 1) bevisligen borta: skriptet kontrollerar `/84\s?180/.test(panelText)` på kartans panel-DOM och rapporterar `nej` i alla åtta körningar.
+
+### Panelen täcker hela ytan utom menyraden
+
+`.nx-d22-backdrop` är `position: fixed; inset: 0; z-index: 10040; background: #f5ead5;` — pappersfärgen fyller hela viewporten. z-10040 ligger **över** prep-overlayn (z 10000) men **under** menyraden (z 10050), så ingenting från dagens skärm (prep-panelen, morgonens kort, BackToDay) syns bakom kartan, samtidigt som menyraden är klickbar hela tiden.
+
+Panelens innehåll har `padding-top: calc(var(--hud-top, 80px) + 8px)` så "Vägen mot stjärnan"-rubriken och "Stäng"-knappen sitter under spelets övre HUD (`.gb-topright`, z 10050) — i enlighet med Designs kontrollbild där top-bandet är märkt "SPELETS ÖVRE PANEL · UTANFÖR D22".
+
+"Till dagens val"-knappen är borttagen genom att `BackToDay` renderas `!roadMapOpen` (redan infört i Del 7 Fix 2).
+
+### Två småjusteringar för att hantera spelets längre krav-text
+
+Designs ritkod förväntade sig korta krav-rader ("Kräver 2 silvermedaljer och 60 000 kr"). Spelets riktiga bistro-krav är ~50 % längre:
+
+1. **Textmätning:** multiplikatorn i `tw()` höjdes till 1.18 (serif) / 1.12 (sans) för att kompensera att canvas mäter med Arial-fallback medan SVG:n ritar med Figtree (bredare bokstäver).
+2. **Bistro-kortets ankare:** ändrat från `[815, 245, 'start']` → `[900, 245, 'end']` så kortet sitter i höger-kanten och flyter till vänster. Med 'start' skar den längre bistro-texten mot `viewBox`-kanten vid x=1100.
+
+### Dev-hook för skärmbilder
+
+`RoadMapD22` läser en URL-hash `#playtest=1&d22state=<fore|foodtruck|vinbar|bistro>` för att tvinga ett bestämt läge i skärmbildstest; `playtest=1`-flaggan krävs, så produktionsvägen påverkas inte.
+
+### Spelartest Del 8
+
+`scripts/order412-del-8-d22-shots.mjs` — öppnar kartan via MenuRail-knappen i både 1280×720 och 1200×650, för de fyra lägena. Verifierar att:
+
+- `back-to-day`-knappen är gömd (`count = 0`).
+- D22-panelen är monterad (`count = 1`).
+- "84 180" finns INTE i kartans DOM.
+- Vinbarens "30 000 kr" visas i lägena `fore` och `foodtruck` (där vinbaren syns med krav).
+- SVG:n har en synlig bounding-box (1152×450 i 1280×720, 1033×404 i 1200×650).
+
+**Resultat:** 8/8 körningar OK. Rapport i `frontend/reports/order412/karta-d22/del-8-d22-shots.json`, skärmbilder i `frontend/reports/order412/karta-d22/{1280x720,1200x650}-0{1-4}-*.png` (åtta filer, en per läge och format).
+
+Skärmbilderna är jämförda bredvid Designs kontrollbilder (`documentation/leveranser/.../kontrollbilder/{1200x650,1280x720}/sv/0{1-4}-*.png`): layout, färger, hus, berg, sjö, stigar, kompass och "Du är här" matchar. De enda avvikelserna är (a) vår HUD i topp-bandet (KASSA/Dagbladet/speed) där Designs mockup har en dark-stripe-platshållare, och (b) bistro-kortets längre krav-text (per punkt ovan).
+
+### Borttagna filer
+
+- `frontend/src/strategic/ui/RoadMap.tsx` — ORDER 385 (D14a §5 text-form).
+- `frontend/src/strategic/ui/RoadMapSvg.tsx` — ORDER 386 (D15 §C2 bakgrund + overlay).
+- `frontend/src/strategic/ui/mapSvg.ts` — ORDER 386 (D15 C2 SVG-sträng).
+- CSS-regler för `.nx-roadmap-backdrop/.nx-roadmap-panel/.nx-roadmap-head/.nx-roadmap-routes/.nx-roadmap-steps/.nx-roadmap-dot/.nx-roadmap-tag/.nx-roadmap-foot/.nx-mapsvg-*` — ersatta av `.nx-d22-*`.
+
+---
+
 ## Alla flaggor samlade
 
 ### Krav på Anders beslut

@@ -1246,6 +1246,39 @@ export const TABLE = {
       body: { sv: 'Du kan skala ner kvällen för att hålla kostnaderna nere medan du hämtar dig.', en: 'You can scale down tonight to keep costs down while you recover.' }
     }
   },
+  // ORDER 412 Del 8 (Anders 2026-12-27, D22) — Vägen mot stjärnan, version 2.
+  // Ersätter D15 C2. Tecknad karta med Måltidens hus på sjöns östra strand, fem
+  // steg (foodtruck → vinbar → bistro → restaurang → stjärnkrog) med egna hus,
+  // Kunskapsvägen (guld) och Genvägen (prickad) som båda slutar vid foodtrucken.
+  // Kraven hämtas ur sim/balance.ts LADDER.requirements (vinbar, bistro); belopp
+  // för restaurang/stjärnkrog är exempel — FLAGGADE tills orderstegen finns i spelet.
+  d22: {
+    title: { sv: 'Vägen mot stjärnan', en: 'The road to the star' },
+    close: { sv: 'Stäng', en: 'Close' },
+    here: { sv: 'Du är här', en: 'You are here' },
+    yours: { sv: 'Din', en: 'Yours' },
+    next: { sv: 'Nästa steg', en: 'Next step' },
+    house: { sv: 'Måltidens hus', en: 'Måltidens hus' },
+    knowledge: { sv: 'Kunskapsvägen', en: 'The road of knowledge' },
+    knowledgeLine: { sv: 'Bronsprovet · större lån · fler val på hjulet · bättre plats', en: 'The bronze test · bigger loan · more choices on the wheel · better spot' },
+    shortcut: { sv: 'Genvägen', en: 'The shortcut' },
+    shortcutLine: { sv: 'Utan medalj · litet lån · hjulet avgör · sämre plats', en: 'No medal · small loan · the wheel decides · worse spot' },
+    steps: {
+      foodtruck: { sv: 'Foodtruck', en: 'Food truck' },
+      vinbar: { sv: 'Vinbar', en: 'Wine bar' },
+      bistro: { sv: 'Bistro', en: 'Bistro' },
+      restaurang: { sv: 'Restaurang', en: 'Restaurant' },
+      stjarnkrog: { sv: 'Stjärnkrog', en: 'Star restaurant' }
+    },
+    // {medals} och {amount} fylls i av spelet; för foodtrucken står villkoren vid stigarna.
+    req: {
+      foodtruck: { sv: 'Via kunskapsvägen eller genvägen', en: 'By the road of knowledge or the shortcut' },
+      withMedalsAndAmount: {
+        sv: (medals: string, amount: string) => `Kräver ${medals} och ${amount}`,
+        en: (medals: string, amount: string) => `Requires ${medals} and ${amount}`
+      }
+    }
+  },
   // ORDER 386 (Anders 2026-12-14, D15) — resan uppåt. C1 menyraden, C2 kartan,
   // C3 målraden och verksamhetskorten med bankens tre val, C4 lyckohjulet,
   // C6 Byn i kväll, C7 kunskapsformerna + Om kunskapsgrunden, C8 kvällens prov.

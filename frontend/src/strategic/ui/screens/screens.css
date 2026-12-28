@@ -138,48 +138,6 @@
 .nx-goal-row-left { font-size: max(10px, calc(13 * var(--nx-u))); color: rgba(243, 233, 214, 0.75); padding: calc(2 * var(--nx-u)) calc(10 * var(--nx-u)); letter-spacing: 0.04em; }
 .nx-goal-row-left[data-done='true'] { color: var(--nx-accent, #e8b93a); font-weight: 700; }
 
-/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen. Centrerad panel. */
-.nx-roadmap-backdrop {
-  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
-  background: rgba(20, 13, 9, 0.72); pointer-events: auto; padding: 16px; box-sizing: border-box;
-}
-.nx-roadmap-panel {
-  background: var(--w-walnut-900, #241f1d); color: var(--nx-ink, #ebe9e8);
-  width: min(900px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box;
-  padding: calc(28 * var(--nx-u)) calc(40 * var(--nx-u));
-  border-top: calc(8 * var(--nx-u)) solid var(--nx-accent, #e8b93a);
-  border-radius: 6px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-.nx-roadmap-head { margin-bottom: calc(20 * var(--nx-u)); }
-.nx-roadmap-routes {
-  display: grid; grid-template-columns: 1fr 1fr; gap: calc(16 * var(--nx-u));
-  margin-bottom: calc(24 * var(--nx-u)); padding: calc(16 * var(--nx-u)); background: rgba(232, 185, 58, 0.05); border-radius: 6px;
-}
-@media (max-width: 760px) { .nx-roadmap-routes { grid-template-columns: 1fr; } }
-.nx-roadmap-route[data-route='knowledge'] { border-left: 3px solid var(--nx-accent, #e8b93a); padding-left: calc(12 * var(--nx-u)); }
-.nx-roadmap-route[data-route='shortcut'] { border-left: 3px dashed rgba(232, 185, 58, 0.5); padding-left: calc(12 * var(--nx-u)); }
-.nx-roadmap-steps {
-  list-style: none; margin: 0 0 calc(24 * var(--nx-u)); padding: 0;
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(8 * var(--nx-u)); position: relative;
-}
-@media (max-width: 1100px) { .nx-roadmap-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .nx-roadmap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.nx-roadmap-steps li { position: relative; display: grid; justify-items: center; text-align: center; gap: calc(4 * var(--nx-u)); font-size: max(11px, calc(14 * var(--nx-u))); }
-.nx-roadmap-dot {
-  width: calc(32 * var(--nx-u)); height: calc(32 * var(--nx-u)); min-width: 28px; min-height: 28px;
-  border-radius: 50%; display: grid; place-items: center; font-weight: 800;
-  background: #241f1d; border: 2px solid rgba(232, 185, 58, 0.3); color: #ebe9e8;
-  font-size: max(14px, calc(18 * var(--nx-u)));
-}
-.nx-roadmap-steps li[data-state='done'] .nx-roadmap-dot { background: var(--nx-accent, #e8b93a); border-color: var(--nx-accent, #e8b93a); color: #241f1d; }
-.nx-roadmap-steps li[data-state='here'] .nx-roadmap-dot { background: #fffaf0; border-color: var(--nx-accent, #e8b93a); color: #241f1d; box-shadow: 0 0 0 4px rgba(232, 185, 58, 0.25), 0 0 16px rgba(255, 213, 143, 0.8); }
-.nx-roadmap-steps li[data-state='next'] .nx-roadmap-dot { border: 3px solid var(--nx-accent, #e8b93a); }
-.nx-roadmap-steps li[data-state='later'] .nx-roadmap-dot { border-style: dashed; background: transparent; }
-.nx-roadmap-steps li[data-state='later'] { opacity: 0.5; }
-.nx-roadmap-steps li[data-state='star'] .nx-roadmap-dot { background: linear-gradient(135deg, #e8b93a, #fff4c4); border-color: #e8b93a; color: #241f1d; font-size: max(18px, calc(26 * var(--nx-u))); }
-.nx-roadmap-tag { font-size: max(10px, calc(12 * var(--nx-u))); opacity: 0.8; margin-top: 2px; }
-.nx-roadmap-foot { display: flex; justify-content: flex-end; margin-top: calc(16 * var(--nx-u)); }
 /* ORDER 386 (Anders 2026-12-14, D15 §C1) — Menyraden. Lodrätt vänster vid
  * 1280×720+ och vågrätt nederst vid smalare skärmar. Aktiv knapp lyser i guld.
  * Döljs under service (nx-stake) och i intro. */
@@ -327,19 +285,42 @@ body:has(.nx-stake) .nx-menu-rail { display: none; }
 .nx-goal-row-btn:hover .nx-goal-row { background: rgba(20, 13, 9, 0.95); border-color: var(--nx-accent, #e8b93a); }
 .nx-goal-row-btn:focus-visible .nx-goal-row { outline: 2px solid var(--nx-accent, #e8b93a); outline-offset: 2px; }
 
-/* ORDER 386 (Anders 2026-12-14, D15 §C2) — Kartan. Designs SVG som
- * bakgrundsbild med etikett-overlay. Rubriken ligger i SVG:ens egna bricka
- * (längst upp vänster) så den syns bara en gång. */
-.nx-mapsvg-backdrop { position: fixed; inset: 0; z-index: 72; display: flex; align-items: center; justify-content: center; background: rgba(20, 13, 9, 0.85); padding: 16px; box-sizing: border-box; }
-.nx-mapsvg-panel { width: min(1600px, 100%); max-height: calc(100vh - 32px); box-sizing: border-box; display: flex; overflow: hidden; container-type: inline-size; }
-.nx-mapsvg-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 32px); box-shadow: 0 2cqh 5cqh rgba(0,0,0,.55); border: 0.6cqh solid #6b4a32; border-radius: 2.2cqh; overflow: hidden; container-type: size; }
-.nx-mapsvg-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.nx-mapsvg-label { position: absolute; transform: translate(-50%, 0); display: flex; flex-direction: column; align-items: center; gap: 0.4cqh; pointer-events: none; }
-.nx-mapsvg-tag { display: flex; align-items: center; height: 2.6cqh; padding: 0 1cqh; border-radius: 999px; font-size: max(9px, 1.25cqh); font-weight: 800; white-space: nowrap; font-family: 'Figtree', inherit; }
-.nx-mapsvg-name { padding: 0.3cqh 1cqh; border-radius: 0.8cqh; font-family: 'Young Serif', Georgia, serif; white-space: nowrap; }
-.nx-mapsvg-sub { padding: 0.3cqh 0.8cqh; border-radius: 0.6cqh; background: rgba(245,234,213,.85); font-size: max(9px, 1.3cqh); font-weight: 700; color: #4a3a2c; text-align: center; line-height: 1.3; font-family: 'Figtree', inherit; }
-.nx-mapsvg-close { position: absolute; top: 2cqh; right: 2cqh; display: flex; align-items: center; gap: 0.6cqh; min-height: 4.4cqh; padding: 0 1.4cqh; border-radius: 1.2cqh; border: 2px solid #b98a3c; background: #fffaf0; color: #2a1c13; font-family: 'Figtree', inherit; font-weight: 800; font-size: max(11px, 1.55cqh); cursor: pointer; pointer-events: auto; }
-.nx-mapsvg-close:hover { background: #fff6dd; border-color: #e8b93a; }
+/* ORDER 412 Del 8 (Anders 2026-12-27, D22) — Kartan "Vägen mot stjärnan" v2.
+ * Panelen täcker hela ytan utom menyraden (z 10050). Rubriken och Stäng ligger
+ * uppe i panelen; kartans SVG är viewBox 1100×430 och skalas in utan att klippas,
+ * så stjärnkrogen och det högra berget alltid syns i både 1280×720 och 1200×650. */
+.nx-d22-backdrop {
+  /* Måste ligga över prep-overlayn (z 10000) så att dagens skärm inte lyser genom,
+     men under menyraden (z 10050) som ska vara klickbar också med kartan öppen. */
+  position: fixed; inset: 0; z-index: 10040;
+  background: #f5ead5; /* panelens papper — ingenting från dagens skärm syns bakom */
+  display: flex; align-items: stretch; justify-content: stretch;
+  padding: 0; box-sizing: border-box;
+}
+.nx-d22-panel {
+  position: relative; flex: 1; display: flex; flex-direction: column;
+  padding: 12px 18px 16px; gap: 10px; min-width: 0; min-height: 0;
+  /* Rum för menyraden (lodrätt vänster vid ≥ 1200 px, vågrätt nederst vid smalare)
+     och för spelets övre HUD (gb-topright, --hud-top) som enligt D22-briefen
+     ("Spelets övre panel · utanför D22") lämnas utanför kartans innehåll. */
+  padding-left: 110px;
+  padding-top: calc(var(--hud-top, 80px) + 8px);
+}
+@media (max-width: 1199px) {
+  .nx-d22-panel { padding-left: 18px; padding-bottom: 96px; }
+}
+.nx-d22-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nx-d22-title { margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(18px, 2.5cqw, 24px); color: #2a1c13; }
+.nx-d22-close {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border-radius: 10px; border: 2px solid #b8862f; background: #fffaf0;
+  color: #2a1c13; font-family: 'Figtree', inherit; font-weight: 800; font-size: 14px;
+  cursor: pointer;
+}
+.nx-d22-close svg { width: 14px; height: 14px; }
+.nx-d22-close:hover { background: #fff6dd; border-color: #e8b93a; }
+.nx-d22-map { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.nx-d22-map > svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
 
 /* ORDER 385 — knappen Kartan uppe till vänster över LevelBar; dold under service. */
 .nx-roadmap-btn {

@@ -5,8 +5,7 @@ import { ServiceCamera } from './camera/ServiceCamera';
 import { SoundDirector } from './ui/sound/SoundDirector';
 import { LevelBar } from './ui/LevelBar';
 import { GoalRow } from './ui/GoalRow';
-import { RoadMap } from './ui/RoadMap';
-import { RoadMapSvg } from './ui/RoadMapSvg';
+import { RoadMapD22 } from './ui/RoadMapD22';
 import { MenuRail } from './ui/MenuRail';
 import { ByniKvall } from './ui/ByniKvall';
 import { KnowledgeFormsPanel, KnowledgeAboutPage } from './ui/KnowledgeForms';
@@ -657,10 +656,9 @@ function StrategicShell() {
       {portfolioOpen && <PortfolioScreen onDone={() => setPortfolioOpen(false)} />}
       {/* ORDER 360O §3 — historiken från menyn. */}
       {historyOpen && <HistoryScreen onClose={() => setHistoryOpen(false)} />}
-      {/* ORDER 385 (Anders 2026-12-14, D14a §5) — Kartan över vägen (gamla text-formen). */}
-      <RoadMap open={false} onClose={() => setRoadMapOpen(false)} />
-      {/* ORDER 386 (Anders 2026-12-14, D15 §C2) — Kartan i tecknad SVG-form. */}
-      <RoadMapSvg open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
+      {/* ORDER 412 Del 8 (Anders 2026-12-27, D22) — Kartan "Vägen mot stjärnan" v2.
+          Ersätter RoadMap/RoadMapSvg (D14a §5 / D15 §C2). */}
+      <RoadMapD22 open={roadMapOpen} onClose={() => setRoadMapOpen(false)} />
       {/* ORDER 386 (Anders 2026-12-14, D15 §C6) — Byn i kväll-panelen. */}
       <ByniKvall open={byniKvallOpen} onClose={() => setByniKvallOpen(false)} />
       {/* ORDER 386 (Anders 2026-12-14, D15 §C7) — Kunskapsformer + Om-sidan. */}
