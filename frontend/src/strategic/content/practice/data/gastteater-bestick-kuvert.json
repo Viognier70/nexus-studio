@@ -1,0 +1,107 @@
+{
+  "subcategoryId": "gastteater.bestick-kuvert",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T1 Bestick och kuvert.",
+  "tasks": [
+    {
+      "id": "T1.1",
+      "form": "FV",
+      "subcategoryId": "gastteater.bestick-kuvert",
+      "prompt": {
+        "sv": "Var ligger kniven i ett kuvert?",
+        "en": "Var ligger kniven i ett kuvert?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Till höger om tallriken, med eggen mot tallriken.", "en": "Till höger om tallriken, med eggen mot tallriken." } },
+        { "id": "b", "label": { "sv": "Till vänster, med eggen utåt.", "en": "Till vänster, med eggen utåt." } },
+        { "id": "c", "label": { "sv": "Ovanför tallriken.", "en": "Ovanför tallriken." } },
+        { "id": "d", "label": { "sv": "Till höger, med eggen utåt.", "en": "Till höger, med eggen utåt." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T1.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.bestick-kuvert",
+      "prompt": {
+        "sv": "Var ligger gafflarna?",
+        "en": "Var ligger gafflarna?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Till vänster om tallriken.", "en": "Till vänster om tallriken." } },
+        { "id": "b", "label": { "sv": "Till höger om tallriken.", "en": "Till höger om tallriken." } },
+        { "id": "c", "label": { "sv": "Ovanför tallriken.", "en": "Ovanför tallriken." } },
+        { "id": "d", "label": { "sv": "På tallriken.", "en": "På tallriken." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T1.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.bestick-kuvert",
+      "prompt": {
+        "sv": "I vilken ordning används besticken?",
+        "en": "I vilken ordning används besticken?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Utifrån och in, i den ordning rätterna serveras.", "en": "Utifrån och in, i den ordning rätterna serveras." } },
+        { "id": "b", "label": { "sv": "Inifrån och ut.", "en": "Inifrån och ut." } },
+        { "id": "c", "label": { "sv": "Gästen väljer fritt.", "en": "Gästen väljer fritt." } },
+        { "id": "d", "label": { "sv": "Från vänster till höger.", "en": "Från vänster till höger." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T1.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.bestick-kuvert",
+      "prompt": {
+        "sv": "Var placeras dessertbesticken?",
+        "en": "Var placeras dessertbesticken?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Båda varianterna förekommer, och det sista alternativet är också vanligt i finare service. Anders avgör om frågan behålls.",
+      "options": [
+        { "id": "a", "label": { "sv": "Ovanför tallriken, vågrätt: skeden med skaftet åt höger och gaffeln med skaftet åt vänster.", "en": "Ovanför tallriken, vågrätt: skeden med skaftet åt höger och gaffeln med skaftet åt vänster." } },
+        { "id": "b", "label": { "sv": "Till höger, ytterst.", "en": "Till höger, ytterst." } },
+        { "id": "c", "label": { "sv": "Till vänster, innerst.", "en": "Till vänster, innerst." } },
+        { "id": "d", "label": { "sv": "De dukas inte fram, utan kommer in med desserten.", "en": "De dukas inte fram, utan kommer in med desserten." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T1.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.bestick-kuvert",
+      "prompt": {
+        "sv": "Soppa serveras som första rätt. Var ligger soppskeden?",
+        "en": "Soppa serveras som första rätt. Var ligger soppskeden?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Till höger, ytterst utanför knivarna.", "en": "Till höger, ytterst utanför knivarna." } },
+        { "id": "b", "label": { "sv": "Till vänster, ytterst.", "en": "Till vänster, ytterst." } },
+        { "id": "c", "label": { "sv": "Ovanför tallriken.", "en": "Ovanför tallriken." } },
+        { "id": "d", "label": { "sv": "Innerst till höger.", "en": "Innerst till höger." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "subcategoryId": "stensota.vitikultur-hallbarhet",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S3 Vitikultur och hållbarhet.",
+  "tasks": [
+    {
+      "id": "S3.1",
+      "form": "F3",
+      "subcategoryId": "stensota.vitikultur-hallbarhet",
+      "prompt": {
+        "sv": "Vingårdsåret på norra halvklotet — lägg stegen i rätt ordning.",
+        "en": "Vingårdsåret på norra halvklotet — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] vine growth cycle",
+      "steps": [
+        "Beskärning (vinter)",
+        "Knoppsprickning (vår)",
+        "Blomning (försommar)",
+        "Färgomslag, véraison (sensommar)",
+        "Skörd (höst)"
+      ],
+      "correctOrder": [
+        "Beskärning (vinter)",
+        "Knoppsprickning (vår)",
+        "Blomning (försommar)",
+        "Färgomslag, véraison (sensommar)",
+        "Skörd (höst)"
+      ]
+    },
+    {
+      "id": "S3.2",
+      "form": "FV",
+      "subcategoryId": "stensota.vitikultur-hallbarhet",
+      "prompt": {
+        "sv": "Vad gäller för EU-ekologiskt vin?",
+        "en": "Vad gäller för EU-ekologiskt vin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU848]",
+      "options": [
+        { "id": "a", "label": { "sv": "Inga syntetiska kemiska bekämpningsmedel eller handelsgödsel i vingården, och produktionen är certifierad.", "en": "Inga syntetiska kemiska bekämpningsmedel eller handelsgödsel i vingården, och produktionen är certifierad." } },
+        { "id": "b", "label": { "sv": "Inget svavel får tillsättas.", "en": "Inget svavel får tillsättas." } },
+        { "id": "c", "label": { "sv": "Druvorna måste skördas för hand.", "en": "Druvorna måste skördas för hand." } },
+        { "id": "d", "label": { "sv": "Vinet måste jäsa med vildjäst.", "en": "Vinet måste jäsa med vildjäst." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Svavel är tillåtet i ekologiskt vin, men med lägre gränsvärden än i konventionellt vin.",
+        "en": "Svavel är tillåtet i ekologiskt vin, men med lägre gränsvärden än i konventionellt vin."
+      }
+    },
+    {
+      "id": "S3.3",
+      "form": "FV",
+      "subcategoryId": "stensota.vitikultur-hallbarhet",
+      "prompt": {
+        "sv": "Vilken insekt förstörde stora delar av Europas vingårdar under 1800-talets andra hälft?",
+        "en": "Vilken insekt förstörde stora delar av Europas vingårdar under 1800-talets andra hälft?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] phylloxera",
+      "options": [
+        { "id": "a", "label": { "sv": "Vinlusen (phylloxera)", "en": "Vinlusen (phylloxera)" } },
+        { "id": "b", "label": { "sv": "Gräshoppan", "en": "Gräshoppan" } },
+        { "id": "c", "label": { "sv": "Fruktflugan", "en": "Fruktflugan" } },
+        { "id": "d", "label": { "sv": "Spinnkvalstret", "en": "Spinnkvalstret" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Lösningen blev att ympa europeiska sorter på amerikanska grundstammar, som tål lusen.",
+        "en": "Lösningen blev att ympa europeiska sorter på amerikanska grundstammar, som tål lusen."
+      }
+    },
+    {
+      "id": "S3.4",
+      "form": "FV",
+      "subcategoryId": "stensota.vitikultur-hallbarhet",
+      "prompt": {
+        "sv": "Vad gör ädelröta (Botrytis cinerea) med druvorna?",
+        "en": "Vad gör ädelröta (Botrytis cinerea) med druvorna?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] noble rot",
+      "options": [
+        { "id": "a", "label": { "sv": "Svampen torkar ut druvorna, så att socker och syra koncentreras.", "en": "Svampen torkar ut druvorna, så att socker och syra koncentreras." } },
+        { "id": "b", "label": { "sv": "Druvorna blir surare och kan inte användas.", "en": "Druvorna blir surare och kan inte användas." } },
+        { "id": "c", "label": { "sv": "Den färgar gröna druvor röda.", "en": "Den färgar gröna druvor röda." } },
+        { "id": "d", "label": { "sv": "Den gör att druvorna mognar tidigare.", "en": "Den gör att druvorna mognar tidigare." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Ädelröta ligger bakom söta viner som Sauternes och Tokaji aszú.",
+        "en": "Ädelröta ligger bakom söta viner som Sauternes och Tokaji aszú."
+      }
+    },
+    {
+      "id": "S3.5",
+      "form": "FV",
+      "subcategoryId": "stensota.vitikultur-hallbarhet",
+      "prompt": {
+        "sv": "Varför planteras vinrankor gärna i söderläge i svala områden på norra halvklotet?",
+        "en": "Varför planteras vinrankor gärna i söderläge i svala områden på norra halvklotet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] aspect",
+      "options": [
+        { "id": "a", "label": { "sv": "De får mer sol och värme, och druvorna mognar bättre.", "en": "De får mer sol och värme, och druvorna mognar bättre." } },
+        { "id": "b", "label": { "sv": "Det skyddar mot vinlusen.", "en": "Det skyddar mot vinlusen." } },
+        { "id": "c", "label": { "sv": "Jorden är alltid kalkrik i söderläge.", "en": "Jorden är alltid kalkrik i söderläge." } },
+        { "id": "d", "label": { "sv": "Det ger högre skörd per hektar.", "en": "Det ger högre skörd per hektar." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

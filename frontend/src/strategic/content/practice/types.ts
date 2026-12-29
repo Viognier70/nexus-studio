@@ -15,12 +15,12 @@
 import type { PavilionId } from '../../knowledge/pavilions';
 
 /**
- * Spelformerna F1–F10 enligt D21 del 2.
- * - F1 Para ihop, F2 Sortera, F3 Lägg i ordning, F4 Jordgloben (sommelier),
+ * Spelformerna F1–F10 + FV enligt D21 del 2 och ORDER 414 (Anders 2026-12-28).
+ * - F1 Para ihop, F2 Sortera, F3 Lägg i ordning, F4 Kartan (jordgloben),
  * - F5 Lägg på plats, F6 Det blinda glaset, F7 Räkna, F8 Vad är fel?,
- * - F9 Rusningen, F10 Dilemmat.
+ * - F9 Rusningen, F10 Dilemmat, FV Flerval (fyra alternativ, ett rätt).
  */
-export type FormId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'F9' | 'F10';
+export type FormId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'F9' | 'F10' | 'FV';
 
 /** De tre kunskapsformerna enligt ORDER 400 (kanon). */
 export type KnowledgeForm = 'veta' | 'gora' | 'bedoma';
@@ -93,151 +93,147 @@ export interface ExamState {
  * de utan innehåll visas som "Kommer snart"-silhuetter.
  */
 export const SUBCATEGORIES: Subcategory[] = [
-  // ---------- Stensöta (sommelier) — ORDER 411b Punkt 3 (Anders 2026-12-27) ----------
-  // Tio underkategorier enligt Anders beslut 2026-12-27. Bestick hör till
-  // Gastronomiska teatern (service) — behålls i gastteater.bestick. Befintliga
-  // frågor flyttas till rätt underkategori; inga nya frågor skrivs i denna
-  // order.
+  // ---------- Stensöta (sommelier) — ORDER 414 (Anders 2026-12-28) ----------
+  // Tio underkategorier S1–S10 i briefens ordning. `forms`-arrayen är
+  // framtagen från de spelformer som används i de 50 godkända frågorna.
   {
     id: 'stensota.provning-sensorik',
     pavilionId: 'stensota',
     nameSv: 'Provning och sensorik',
     nameEn: 'Tasting and sensory',
-    forms: ['F6', 'F1']
+    forms: ['FV', 'F1', 'F6']
   },
   {
     id: 'stensota.druvsorter',
     pavilionId: 'stensota',
     nameSv: 'Druvsorter',
     nameEn: 'Grape varieties',
-    forms: ['F1', 'F2']
+    forms: ['F1', 'F2', 'FV']
   },
   {
     id: 'stensota.vitikultur-hallbarhet',
     pavilionId: 'stensota',
     nameSv: 'Vitikultur och hållbarhet',
     nameEn: 'Viticulture and sustainability',
-    forms: ['F1', 'F8']
+    forms: ['F3', 'FV']
   },
   {
     id: 'stensota.vinifiering-mousserande',
     pavilionId: 'stensota',
     nameSv: 'Vinifiering och mousserande',
     nameEn: 'Vinification and sparkling',
-    forms: ['F1', 'F2']
+    forms: ['F3', 'FV']
   },
   {
     id: 'stensota.klassiska-vinlander',
     pavilionId: 'stensota',
     nameSv: 'Klassiska vinländer',
     nameEn: 'Classical wine countries',
-    forms: ['F1', 'F2', 'F4']
+    forms: ['F1', 'FV', 'F4']
   },
   {
     id: 'stensota.nya-varlden-norden',
     pavilionId: 'stensota',
     nameSv: 'Nya världen och Norden',
     nameEn: 'The New World and the Nordics',
-    forms: ['F1', 'F2', 'F4']
+    forms: ['F1', 'FV', 'F2']
   },
   {
     id: 'stensota.etiketter-ursprung',
     pavilionId: 'stensota',
     nameSv: 'Etiketter och ursprung',
     nameEn: 'Labels and origin',
-    forms: ['F1', 'F2']
+    forms: ['FV', 'F1']
   },
   {
     id: 'stensota.mat-dryck',
     pavilionId: 'stensota',
     nameSv: 'Mat och dryck',
     nameEn: 'Food and drink',
-    forms: ['F1', 'F2']
+    forms: ['F1', 'FV', 'F10']
   },
   {
     id: 'stensota.vinservice-glas',
     pavilionId: 'stensota',
     nameSv: 'Vinservice och glas',
     nameEn: 'Wine service and glasses',
-    forms: ['F5', 'F1']
+    forms: ['F3', 'FV']
   },
   {
     id: 'stensota.starkvin-sprit-ol-alkoholfritt',
     pavilionId: 'stensota',
     nameSv: 'Starkvin, sprit, öl och alkoholfritt',
     nameEn: 'Fortified wine, spirits, beer and non-alcoholic',
-    forms: ['F1', 'F8']
+    forms: ['FV', 'F2']
   },
 
-  // ---------- Gastronomiska teatern (service) ----------
-  // ORDER 412 Del 5 (Anders 2026-12-27) — nio underkategorier per briefen.
-  // Bestick och dukning hör hit. FORSLAG_OVNINGSSPEL_PER_PAVILJONG.md finns
-  // inte i repot — FLAGGAT i rapporten. Utbudet nedan är den naturliga
-  // lista servicens delmoment ger: dukning, bestick, vinservering,
-  // gästbemötande, meny-rekommendationer, dessertvagn/ost, kassa, klagomål,
-  // språk och ton.
+  // ---------- Gastronomiska teatern (service) — ORDER 414 (Anders 2026-12-28) ----------
+  // Nio underkategorier T1–T9 i briefens ordning. Ersätter de tidigare
+  // nio underkategorier från ORDER 412 Del 5 (som inte hade godkänt
+  // innehåll). `forms`-arrayen är framtagen från de spelformer som används
+  // i de 43 godkända frågorna. Rapport: flaggat att nio topics bytts ut.
   {
-    id: 'gastteater.dukning',
+    id: 'gastteater.bestick-kuvert',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Dukning och mise en place',
-    nameEn: 'Table setting and mise en place',
-    forms: ['F5', 'F8']
+    nameSv: 'Bestick och kuvert',
+    nameEn: 'Cutlery and cover',
+    forms: ['FV']
   },
   {
-    id: 'gastteater.bestick',
+    id: 'gastteater.glas-bordet',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Besticken till rätten',
-    nameEn: 'Cutlery to the dish',
-    forms: ['F5']
+    nameSv: 'Glas på bordet',
+    nameEn: 'Glasses on the table',
+    forms: ['FV']
   },
   {
-    id: 'gastteater.vinservering',
+    id: 'gastteater.serveringssatt',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Vinservering',
-    nameEn: 'Wine service',
-    forms: ['F3', 'F1']
+    nameSv: 'Serveringssätt',
+    nameEn: 'Service styles',
+    forms: ['F1', 'FV', 'F3']
   },
   {
-    id: 'gastteater.gastbemotande',
+    id: 'gastteater.uppdukning-bord',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Gästbemötande',
-    nameEn: 'Guest handling',
-    forms: ['F10', 'F9']
+    nameSv: 'Uppdukning och bord',
+    nameEn: 'Setting and table',
+    forms: ['FV']
   },
   {
-    id: 'gastteater.meny-rekommendation',
+    id: 'gastteater.servettbrytning',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Meny och rekommendationer',
-    nameEn: 'Menu and recommendations',
-    forms: ['F1', 'F10']
+    nameSv: 'Servettbrytning',
+    nameEn: 'Napkin folding',
+    forms: ['FV']
   },
   {
-    id: 'gastteater.dessert-ost',
+    id: 'gastteater.menyns-sprak',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Dessertvagnen och osten',
-    nameEn: 'Dessert trolley and cheese',
-    forms: ['F1', 'F5']
+    nameSv: 'Menyns språk',
+    nameEn: 'Language of the menu',
+    forms: ['F1', 'FV']
   },
   {
-    id: 'gastteater.kassa-nota',
+    id: 'gastteater.specialkost-allergener',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Kassa och nota',
-    nameEn: 'Checkout and bill',
-    forms: ['F7', 'F8']
+    nameSv: 'Specialkost och allergener',
+    nameEn: 'Diets and allergens',
+    forms: ['FV', 'F2']
   },
   {
-    id: 'gastteater.klagomal',
+    id: 'gastteater.gastens-resa',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Klagomål och återkoppling',
-    nameEn: 'Complaints and feedback',
-    forms: ['F10']
+    nameSv: 'Gästens resa',
+    nameEn: 'The guest journey',
+    forms: ['F3', 'FV', 'F10']
   },
   {
-    id: 'gastteater.sprak-ton',
+    id: 'gastteater.servering-under-tryck',
     pavilionId: 'gastronomiskateatern',
-    nameSv: 'Språk och ton',
-    nameEn: 'Language and tone',
-    forms: ['F1', 'F10']
+    nameSv: 'Servering under tryck',
+    nameEn: 'Service under pressure',
+    forms: ['F9', 'FV']
   },
 
   // ---------- Metodköket (kock) — ORDER 412 Del 9 (Anders 2026-12-28) ----------

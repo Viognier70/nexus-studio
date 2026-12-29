@@ -1,42 +1,107 @@
 {
   "subcategoryId": "stensota.klassiska-vinlander",
-  "note": "ORDER 409 Del 4 (Anders 2026-12-26) — bronsuppgifterna om vinländer. Fylls på med Anders godkännande i omgångar. Grundbetyg är tagna från klassisk vinutbildning (WSET/Grythyttan) i egna formuleringar; verkliga producenter får förekomma som fakta.",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S5 Klassiska vinländer.",
   "tasks": [
     {
-      "id": "vinland-franska-regioner-F1",
+      "id": "S5.1",
       "form": "F1",
       "subcategoryId": "stensota.klassiska-vinlander",
       "prompt": {
-        "sv": "Para ihop den franska vinregionen med en typisk druva.",
-        "en": "Match the French wine region with a typical grape."
+        "sv": "Para ihop regionen med landet.",
+        "en": "Para ihop regionen med landet."
       },
-      "approved": false,
-      "flagged": true,
-      "_flagga": "// FLAGGAD: bestäms av Anders — godkänn innan prov",
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC]",
       "pairs": [
-        { "left": "Bourgogne (röd)", "right": "Pinot Noir" },
-        { "left": "Bordeaux (höger bank)", "right": "Merlot" },
-        { "left": "Rhône (norra)", "right": "Syrah" },
-        { "left": "Loire (Sancerre)", "right": "Sauvignon Blanc" }
+        { "left": "Rioja", "right": "Spanien" },
+        { "left": "Douro", "right": "Portugal" },
+        { "left": "Mosel", "right": "Tyskland" },
+        { "left": "Barolo", "right": "Italien" }
       ]
     },
     {
-      "id": "vinland-italienska-druvor-F1",
+      "id": "S5.2",
       "form": "F1",
       "subcategoryId": "stensota.klassiska-vinlander",
       "prompt": {
-        "sv": "Para ihop den italienska regionen med en typisk druva.",
-        "en": "Match the Italian region with a typical grape."
+        "sv": "Para ihop regionen med huvuddruvan.",
+        "en": "Para ihop regionen med huvuddruvan."
       },
-      "approved": false,
-      "flagged": true,
-      "_flagga": "// FLAGGAD: bestäms av Anders — godkänn innan prov",
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC], [WG]",
       "pairs": [
-        { "left": "Piemonte (Barolo)", "right": "Nebbiolo" },
-        { "left": "Toscana (Chianti)", "right": "Sangiovese" },
-        { "left": "Veneto (Amarone)", "right": "Corvina" },
-        { "left": "Sicilien (Etna Rosso)", "right": "Nerello Mascalese" }
+        { "left": "Chablis", "right": "Chardonnay" },
+        { "left": "Sancerre", "right": "Sauvignon Blanc" },
+        { "left": "Barolo", "right": "Nebbiolo" },
+        { "left": "Chianti Classico", "right": "Sangiovese" }
       ]
+    },
+    {
+      "id": "S5.3",
+      "form": "FV",
+      "subcategoryId": "stensota.klassiska-vinlander",
+      "prompt": {
+        "sv": "Vilken druva dominerar på Bordeaux vänstra strand (Médoc)?",
+        "en": "Vilken druva dominerar på Bordeaux vänstra strand (Médoc)?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Bordeaux",
+      "options": [
+        { "id": "a", "label": { "sv": "Cabernet Sauvignon", "en": "Cabernet Sauvignon" } },
+        { "id": "b", "label": { "sv": "Merlot", "en": "Merlot" } },
+        { "id": "c", "label": { "sv": "Cabernet Franc", "en": "Cabernet Franc" } },
+        { "id": "d", "label": { "sv": "Malbec", "en": "Malbec" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "På högra stranden (Saint-Émilion och Pomerol) dominerar Merlot.",
+        "en": "På högra stranden (Saint-Émilion och Pomerol) dominerar Merlot."
+      }
+    },
+    {
+      "id": "S5.4",
+      "form": "FV",
+      "subcategoryId": "stensota.klassiska-vinlander",
+      "prompt": {
+        "sv": "Vilken flod har gett namn åt portvinets region?",
+        "en": "Vilken flod har gett namn åt portvinets region?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Douro",
+      "options": [
+        { "id": "a", "label": { "sv": "Douro", "en": "Douro" } },
+        { "id": "b", "label": { "sv": "Tejo", "en": "Tejo" } },
+        { "id": "c", "label": { "sv": "Minho", "en": "Minho" } },
+        { "id": "d", "label": { "sv": "Ebro", "en": "Ebro" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S5.5",
+      "form": "F4",
+      "subcategoryId": "stensota.klassiska-vinlander",
+      "prompt": {
+        "sv": "Peka ut Champagne på Frankrikes karta.",
+        "en": "Peka ut Champagne på Frankrikes karta."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Champagne",
+      "countryId": "FRA",
+      "correctRegionId": "champagne",
+      "explanation": {
+        "sv": "Champagne ligger i nordöstra Frankrike.",
+        "en": "Champagne ligger i nordöstra Frankrike."
+      }
     }
   ]
 }

@@ -1,0 +1,121 @@
+{
+  "subcategoryId": "gastteater.specialkost-allergener",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T7 Specialkost och allergener.",
+  "tasks": [
+    {
+      "id": "T7.1",
+      "form": "FV",
+      "subcategoryId": "gastteater.specialkost-allergener",
+      "prompt": {
+        "sv": "Hur många allergener måste anges enligt EU:s regler?",
+        "en": "Hur många allergener måste anges enligt EU:s regler?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU1169] bilaga II",
+      "options": [
+        { "id": "a", "label": { "sv": "14", "en": "14" } },
+        { "id": "b", "label": { "sv": "8", "en": "8" } },
+        { "id": "c", "label": { "sv": "10", "en": "10" } },
+        { "id": "d", "label": { "sv": "20", "en": "20" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T7.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.specialkost-allergener",
+      "prompt": {
+        "sv": "Vilket av dessa hör inte till de 14 allergenerna?",
+        "en": "Vilket av dessa hör inte till de 14 allergenerna?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU1169] bilaga II",
+      "options": [
+        { "id": "a", "label": { "sv": "Jordgubbar", "en": "Jordgubbar" } },
+        { "id": "b", "label": { "sv": "Selleri", "en": "Selleri" } },
+        { "id": "c", "label": { "sv": "Senap", "en": "Senap" } },
+        { "id": "d", "label": { "sv": "Lupin", "en": "Lupin" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T7.3",
+      "form": "F2",
+      "subcategoryId": "gastteater.specialkost-allergener",
+      "prompt": {
+        "sv": "Sortera: innehåller gluten först, sedan glutenfritt.",
+        "en": "Sortera: innehåller gluten först, sedan glutenfritt."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU1169] bilaga II",
+      "reviewNote": "T7.3 är en sortera-till-grupper-uppgift (Innehåller gluten: vete, råg, korn · Glutenfritt: ris, majs, potatis). Representerad som F2 Sortera med glutenhaltiga först. Notering: havre står bland de glutenhaltiga sädesslagen i EU:s lista; utelämnad här eftersom ren havre kan märkas glutenfri.",
+      "items": [
+        "vete",
+        "råg",
+        "korn",
+        "ris",
+        "majs",
+        "potatis"
+      ],
+      "correctOrder": [
+        "vete",
+        "råg",
+        "korn",
+        "ris",
+        "majs",
+        "potatis"
+      ]
+    },
+    {
+      "id": "T7.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.specialkost-allergener",
+      "prompt": {
+        "sv": "En gäst har mjölkproteinallergi. Kan hen få laktosfri mjölk?",
+        "en": "En gäst har mjölkproteinallergi. Kan hen få laktosfri mjölk?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[LIV]",
+      "options": [
+        { "id": "a", "label": { "sv": "Nej. Laktosfri mjölk innehåller fortfarande mjölkprotein.", "en": "Nej. Laktosfri mjölk innehåller fortfarande mjölkprotein." } },
+        { "id": "b", "label": { "sv": "Ja, laktosfri mjölk är ofarlig.", "en": "Ja, laktosfri mjölk är ofarlig." } },
+        { "id": "c", "label": { "sv": "Ja, om den är ekologisk.", "en": "Ja, om den är ekologisk." } },
+        { "id": "d", "label": { "sv": "Ja, om den är uppvärmd.", "en": "Ja, om den är uppvärmd." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Laktosintolerans gäller mjölksockret, medan allergin gäller proteinet.",
+        "en": "Laktosintolerans gäller mjölksockret, medan allergin gäller proteinet."
+      }
+    },
+    {
+      "id": "T7.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.specialkost-allergener",
+      "prompt": {
+        "sv": "Hur får gästen veta vilka allergener en rätt innehåller på en restaurang?",
+        "en": "Hur får gästen veta vilka allergener en rätt innehåller på en restaurang?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[LIV], [EU1169]",
+      "reviewNote": "⚑ Kontrollera mot Livsmedelsverkets aktuella vägledning.",
+      "options": [
+        { "id": "a", "label": { "sv": "Restaurangen måste kunna lämna informationen, skriftligt eller muntligt. Det ska framgå var gästen kan få den.", "en": "Restaurangen måste kunna lämna informationen, skriftligt eller muntligt. Det ska framgå var gästen kan få den." } },
+        { "id": "b", "label": { "sv": "Bara om gästen har läkarintyg.", "en": "Bara om gästen har läkarintyg." } },
+        { "id": "c", "label": { "sv": "Restaurangen behöver inte informera om oförpackad mat.", "en": "Restaurangen behöver inte informera om oförpackad mat." } },
+        { "id": "d", "label": { "sv": "Bara om rätten står på menyn på engelska.", "en": "Bara om rätten står på menyn på engelska." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

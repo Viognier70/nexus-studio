@@ -1,0 +1,122 @@
+{
+  "subcategoryId": "stensota.druvsorter",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S2 Druvsorter.",
+  "tasks": [
+    {
+      "id": "S2.1",
+      "form": "F1",
+      "subcategoryId": "stensota.druvsorter",
+      "prompt": {
+        "sv": "Para ihop druvan med en typisk doft.",
+        "en": "Para ihop druvan med en typisk doft."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG], [OC]",
+      "pairs": [
+        { "left": "Sauvignon Blanc", "right": "krusbär och nässla" },
+        { "left": "Gewürztraminer", "right": "litchi och ros" },
+        { "left": "Riesling", "right": "citrus, och med åren en petroleumton" },
+        { "left": "Cabernet Sauvignon", "right": "svarta vinbär (cassis)" }
+      ]
+    },
+    {
+      "id": "S2.2",
+      "form": "F1",
+      "subcategoryId": "stensota.druvsorter",
+      "prompt": {
+        "sv": "Para ihop druvan med regionen där den är huvuddruva.",
+        "en": "Para ihop druvan med regionen där den är huvuddruva."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG]",
+      "pairs": [
+        { "left": "Nebbiolo", "right": "Piemonte" },
+        { "left": "Tempranillo", "right": "Rioja" },
+        { "left": "Sangiovese", "right": "Toscana" },
+        { "left": "Grüner Veltliner", "right": "Niederösterreich" }
+      ]
+    },
+    {
+      "id": "S2.3",
+      "form": "F2",
+      "subcategoryId": "stensota.druvsorter",
+      "prompt": {
+        "sv": "Sortera: gröna (vita) först, sedan blå (röda) druvor.",
+        "en": "Sortera: gröna (vita) först, sedan blå (röda) druvor."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG]",
+      "reviewNote": "S2.3 är en sortera-till-grupper-uppgift (Gröna: Chardonnay, Riesling, Chenin Blanc · Blå: Pinot Noir, Merlot, Syrah). Representerad som F2 Sortera med gröna först.",
+      "items": [
+        "Chardonnay",
+        "Riesling",
+        "Chenin Blanc",
+        "Pinot Noir",
+        "Merlot",
+        "Syrah"
+      ],
+      "correctOrder": [
+        "Chardonnay",
+        "Riesling",
+        "Chenin Blanc",
+        "Pinot Noir",
+        "Merlot",
+        "Syrah"
+      ]
+    },
+    {
+      "id": "S2.4",
+      "form": "FV",
+      "subcategoryId": "stensota.druvsorter",
+      "prompt": {
+        "sv": "Syrah och Shiraz är …",
+        "en": "Syrah och Shiraz är …"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG] Syrah",
+      "options": [
+        { "id": "a", "label": { "sv": "samma druvsort med två namn", "en": "samma druvsort med två namn" } },
+        { "id": "b", "label": { "sv": "två olika druvor från samma familj", "en": "två olika druvor från samma familj" } },
+        { "id": "c", "label": { "sv": "en druva och en korsning av den", "en": "en druva och en korsning av den" } },
+        { "id": "d", "label": { "sv": "en fransk och en australisk vinstil av två olika druvor", "en": "en fransk och en australisk vinstil av två olika druvor" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Shiraz är namnet som används i bland annat Australien. Det är samma sort.",
+        "en": "Shiraz är namnet som används i bland annat Australien. Det är samma sort."
+      }
+    },
+    {
+      "id": "S2.5",
+      "form": "FV",
+      "subcategoryId": "stensota.druvsorter",
+      "prompt": {
+        "sv": "Vilken druva är huvuddruvan i röd Bourgogne?",
+        "en": "Vilken druva är huvuddruvan i röd Bourgogne?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Burgundy",
+      "options": [
+        { "id": "a", "label": { "sv": "Pinot Noir", "en": "Pinot Noir" } },
+        { "id": "b", "label": { "sv": "Gamay", "en": "Gamay" } },
+        { "id": "c", "label": { "sv": "Merlot", "en": "Merlot" } },
+        { "id": "d", "label": { "sv": "Syrah", "en": "Syrah" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Gamay odlas främst i Beaujolais, som historiskt räknas till Bourgogne men har egna beteckningar.",
+        "en": "Gamay odlas främst i Beaujolais, som historiskt räknas till Bourgogne men har egna beteckningar."
+      }
+    }
+  ]
+}

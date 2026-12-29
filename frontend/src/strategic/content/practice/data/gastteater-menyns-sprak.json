@@ -1,0 +1,104 @@
+{
+  "subcategoryId": "gastteater.menyns-sprak",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T6 Menyns språk.",
+  "tasks": [
+    {
+      "id": "T6.1",
+      "form": "F1",
+      "subcategoryId": "gastteater.menyns-sprak",
+      "prompt": {
+        "sv": "Para ihop termen med förklaringen.",
+        "en": "Para ihop termen med förklaringen."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "pairs": [
+        { "left": "Confit", "right": "långsamt tillagat och förvarat i fett" },
+        { "left": "À la meunière", "right": "mjölat och stekt i smör" },
+        { "left": "Julienne", "right": "tunna strimlor" },
+        { "left": "Brunoise", "right": "mycket små tärningar" }
+      ]
+    },
+    {
+      "id": "T6.2",
+      "form": "F1",
+      "subcategoryId": "gastteater.menyns-sprak",
+      "prompt": {
+        "sv": "Para ihop termen med förklaringen.",
+        "en": "Para ihop termen med förklaringen."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "pairs": [
+        { "left": "Sous vide", "right": "vakuumförpackat och tillagat i vattenbad vid exakt temperatur" },
+        { "left": "Flambera", "right": "hälla över sprit och tända" },
+        { "left": "Beurre blanc", "right": "smörsås på vin eller vinäger och schalottenlök" },
+        { "left": "Tartar", "right": "rått och finhackat kött eller fisk" }
+      ]
+    },
+    {
+      "id": "T6.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.menyns-sprak",
+      "prompt": {
+        "sv": "Vad betyder \"à la carte\"?",
+        "en": "Vad betyder \"à la carte\"?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Man väljer fritt rätter från menyn, med pris per rätt.", "en": "Man väljer fritt rätter från menyn, med pris per rätt." } },
+        { "id": "b", "label": { "sv": "En fast meny med flera rätter till ett pris.", "en": "En fast meny med flera rätter till ett pris." } },
+        { "id": "c", "label": { "sv": "Dagens rätt.", "en": "Dagens rätt." } },
+        { "id": "d", "label": { "sv": "Mat från grillen.", "en": "Mat från grillen." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T6.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.menyns-sprak",
+      "prompt": {
+        "sv": "Vad är en amuse-bouche?",
+        "en": "Vad är en amuse-bouche?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "En liten munsbit från köket innan förrätten, som gästen inte har beställt.", "en": "En liten munsbit från köket innan förrätten, som gästen inte har beställt." } },
+        { "id": "b", "label": { "sv": "En dessert.", "en": "En dessert." } },
+        { "id": "c", "label": { "sv": "En dryck före maten.", "en": "En dryck före maten." } },
+        { "id": "d", "label": { "sv": "En ost efter varmrätten.", "en": "En ost efter varmrätten." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T6.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.menyns-sprak",
+      "prompt": {
+        "sv": "Vad betyder \"table d'hôte\"?",
+        "en": "Vad betyder \"table d'hôte\"?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "En fast meny med flera rätter till ett pris.", "en": "En fast meny med flera rätter till ett pris." } },
+        { "id": "b", "label": { "sv": "En rätt som tillagas vid bordet.", "en": "En rätt som tillagas vid bordet." } },
+        { "id": "c", "label": { "sv": "Kockens bord i köket.", "en": "Kockens bord i köket." } },
+        { "id": "d", "label": { "sv": "En buffé.", "en": "En buffé." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

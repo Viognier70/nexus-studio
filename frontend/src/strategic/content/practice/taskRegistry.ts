@@ -1,24 +1,31 @@
-// ORDER 409 Del 4 (Anders 2026-12-26) — innehållsregister för övning + prov.
+// ORDER 414 Del 1 (Anders 2026-12-28) — innehållsregister för övning + prov.
 //
 // Uppgifterna ligger i datafiler (en per underkategori) som kan fyllas på
-// utan kodändring.
-//
-// Anders beslut 2026-12-26 (iter 6): de sju frågor Claude tidigare skrev i
-// datafilerna godkänns inte. Claude skriver frågorna, Anders granskar. Tills
-// Anders har godkänt visas underkategorierna som "Kommer snart" och
-// uppgifterna serveras INTE i övning eller prov. Filerna behålls med
-// `approved: false` som mall för formatet.
+// utan kodändring. De 93 frågorna i FRAGOR_OMGANG1_STENSOTA_OCH_TEATERN.md
+// är godkända av Anders 2026-12-28, markerade `approved: true`.
 //
 // Filtret `approved === true` är själva kontrollen. Lägg aldrig en uppgift
 // i provet eller övningen utan att den är approved.
 
-import stensotaVinlander from './data/stensota-vinlander.json';
-import gastteaterBestick from './data/gastteater-bestick.json';
 import stensotaProvning from './data/stensota-provning.json';
-import stensotaOvrigaDrycker from './data/stensota-ovriga-drycker.json';
+import stensotaDruvsorter from './data/stensota-druvsorter.json';
+import stensotaVitikultur from './data/stensota-vitikultur.json';
+import stensotaVinifiering from './data/stensota-vinifiering.json';
+import stensotaVinlander from './data/stensota-vinlander.json';
+import stensotaNyaVarlden from './data/stensota-nya-varlden.json';
+import stensotaEtiketter from './data/stensota-etiketter.json';
+import stensotaMatDryck from './data/stensota-mat-dryck.json';
 import stensotaGlas from './data/stensota-glas.json';
-import gastteaterDukning from './data/gastteater-dukning.json';
-import gastteaterGastbemotande from './data/gastteater-gastbemotande.json';
+import stensotaOvrigaDrycker from './data/stensota-ovriga-drycker.json';
+import gastteaterBestickKuvert from './data/gastteater-bestick-kuvert.json';
+import gastteaterGlasBordet from './data/gastteater-glas-bordet.json';
+import gastteaterServeringssatt from './data/gastteater-serveringssatt.json';
+import gastteaterUppdukning from './data/gastteater-uppdukning.json';
+import gastteaterServettbrytning from './data/gastteater-servettbrytning.json';
+import gastteaterMenynsSprak from './data/gastteater-menyns-sprak.json';
+import gastteaterSpecialkost from './data/gastteater-specialkost.json';
+import gastteaterGastensResa from './data/gastteater-gastens-resa.json';
+import gastteaterServeringTryck from './data/gastteater-servering-tryck.json';
 import type { AnyTask } from '../../ui/practice/forms/types';
 
 /** Shape of a JSON data file. */
@@ -29,13 +36,25 @@ interface TaskDataFile {
 }
 
 const FILES: TaskDataFile[] = [
-  stensotaVinlander as unknown as TaskDataFile,
-  gastteaterBestick as unknown as TaskDataFile,
   stensotaProvning as unknown as TaskDataFile,
-  stensotaOvrigaDrycker as unknown as TaskDataFile,
+  stensotaDruvsorter as unknown as TaskDataFile,
+  stensotaVitikultur as unknown as TaskDataFile,
+  stensotaVinifiering as unknown as TaskDataFile,
+  stensotaVinlander as unknown as TaskDataFile,
+  stensotaNyaVarlden as unknown as TaskDataFile,
+  stensotaEtiketter as unknown as TaskDataFile,
+  stensotaMatDryck as unknown as TaskDataFile,
   stensotaGlas as unknown as TaskDataFile,
-  gastteaterDukning as unknown as TaskDataFile,
-  gastteaterGastbemotande as unknown as TaskDataFile
+  stensotaOvrigaDrycker as unknown as TaskDataFile,
+  gastteaterBestickKuvert as unknown as TaskDataFile,
+  gastteaterGlasBordet as unknown as TaskDataFile,
+  gastteaterServeringssatt as unknown as TaskDataFile,
+  gastteaterUppdukning as unknown as TaskDataFile,
+  gastteaterServettbrytning as unknown as TaskDataFile,
+  gastteaterMenynsSprak as unknown as TaskDataFile,
+  gastteaterSpecialkost as unknown as TaskDataFile,
+  gastteaterGastensResa as unknown as TaskDataFile,
+  gastteaterServeringTryck as unknown as TaskDataFile
 ];
 
 const BY_SUBCATEGORY = new Map<string, AnyTask[]>();

@@ -44,10 +44,21 @@ describe('ORDER 410 Del 2 fynd 4 — övning ger aldrig medalj', () => {
 
 describe('ORDER 410 Del 2 fynd 5 — tomma underkategorier går inte att klicka', () => {
   it('Underkategorier utan godkända uppgifter ska vara "Kommer snart"', () => {
-    // I iter 6 har inga uppgifter approved: true. Alla ska därför
-    // rapporteras som tomma (hasApprovedContent === false).
+    // ORDER 414 (Anders 2026-12-28): Stensöta (10) och Gastronomiska teatern
+    // (9) har godkända frågor efter ORDER 414. Övriga paviljonger har
+    // fortfarande inget godkänt innehåll (visas som "Kommer snart").
+    const withApproved = new Set<string>();
     for (const sub of SUBCATEGORIES) {
-      expect(hasApprovedContent(sub.id)).toBe(false);
+      if (sub.pavilionId === 'stensota' || sub.pavilionId === 'gastronomiskateatern') {
+        withApproved.add(sub.id);
+      }
+    }
+    for (const sub of SUBCATEGORIES) {
+      if (withApproved.has(sub.id)) {
+        expect(hasApprovedContent(sub.id)).toBe(true);
+      } else {
+        expect(hasApprovedContent(sub.id)).toBe(false);
+      }
     }
   });
 });

@@ -1,29 +1,124 @@
 {
   "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
-  "note": "ORDER 409 Del 3 — övriga drycker (öl, sprit, alkoholfritt). Anders 2026-12-26 (iter 6): MALL för F7/F8, inte godkänt innehåll. Inga varumärken.",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S10 Starkvin, sprit, öl och alkoholfritt.",
   "tasks": [
     {
-      "id": "rakna-chanpagne-tempC-F7",
-      "form": "F7",
+      "id": "S10.1",
+      "form": "FV",
       "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
-      "prompt": { "sv": "Vid vilken temperatur i grader Celsius serveras en icke-årgångs-champagne klassiskt?", "en": "At what temperature (°C) is a non-vintage champagne classically served?" },
-      "approved": false, "flagged": true,
-      "unit": "°C",
-      "correctValue": 8,
-      "tolerance": 1
+      "prompt": {
+        "sv": "Hur görs portvin?",
+        "en": "Hur görs portvin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] port",
+      "options": [
+        { "id": "a", "label": { "sv": "Jäsningen avbryts genom att druvsprit tillsätts. Vinet blir sött och starkt.", "en": "Jäsningen avbryts genom att druvsprit tillsätts. Vinet blir sött och starkt." } },
+        { "id": "b", "label": { "sv": "Vinet destilleras två gånger.", "en": "Vinet destilleras två gånger." } },
+        { "id": "c", "label": { "sv": "Socker tillsätts efter jäsningen.", "en": "Socker tillsätts efter jäsningen." } },
+        { "id": "d", "label": { "sv": "Druvorna torkas till russin.", "en": "Druvorna torkas till russin." } }
+      ],
+      "correctOptionId": "a"
     },
     {
-      "id": "vad-ar-fel-ol-F8",
-      "form": "F8",
+      "id": "S10.2",
+      "form": "F2",
       "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
-      "prompt": { "sv": "Vad är fel i serveringen av fatölen? Markera felen.", "en": "What is wrong with the draught beer service? Mark the errors." },
-      "approved": false, "flagged": true,
-      "sceneImageId": "placeholder.fatol",
-      "errors": [
-        { "id": "fel-glas", "label": { "sv": "Fel glas (pilsnerglas till en stout)", "en": "Wrong glass (pilsner glass for a stout)" }, "x": 0.3, "y": 0.5 },
-        { "id": "halvt-skum", "label": { "sv": "Skumkronan saknas helt", "en": "The foam head is missing" }, "x": 0.5, "y": 0.3 },
-        { "id": "ratt-avstang", "label": { "sv": "Kranen är helt uppsläppt (ok)", "en": "Tap fully open (ok)" }, "x": 0.7, "y": 0.6 }
+      "prompt": {
+        "sv": "Sortera: överjästa öl först, sedan underjästa.",
+        "en": "Sortera: överjästa öl först, sedan underjästa."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "S10.2 är en sortera-till-grupper-uppgift (Överjäst: ale, porter, veteöl · Underjäst: lager, pilsner, bock). Representerad som F2 Sortera med överjäst först.",
+      "items": [
+        "ale",
+        "porter",
+        "veteöl",
+        "lager",
+        "pilsner",
+        "bock"
+      ],
+      "correctOrder": [
+        "ale",
+        "porter",
+        "veteöl",
+        "lager",
+        "pilsner",
+        "bock"
       ]
+    },
+    {
+      "id": "S10.3",
+      "form": "FV",
+      "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
+      "prompt": {
+        "sv": "Varifrån kommer sherry?",
+        "en": "Varifrån kommer sherry?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] sherry",
+      "options": [
+        { "id": "a", "label": { "sv": "Området kring Jerez i Andalusien, Spanien.", "en": "Området kring Jerez i Andalusien, Spanien." } },
+        { "id": "b", "label": { "sv": "Douro i Portugal.", "en": "Douro i Portugal." } },
+        { "id": "c", "label": { "sv": "Madeira.", "en": "Madeira." } },
+        { "id": "d", "label": { "sv": "Sicilien.", "en": "Sicilien." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Fino lagras under ett lager av jäst, flor, som skyddar vinet mot syre.",
+        "en": "Fino lagras under ett lager av jäst, flor, som skyddar vinet mot syre."
+      }
+    },
+    {
+      "id": "S10.4",
+      "form": "FV",
+      "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
+      "prompt": {
+        "sv": "Vad destilleras cognac av?",
+        "en": "Vad destilleras cognac av?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Cognac",
+      "options": [
+        { "id": "a", "label": { "sv": "Vin av vita druvor, främst Ugni Blanc, som destilleras två gånger.", "en": "Vin av vita druvor, främst Ugni Blanc, som destilleras två gånger." } },
+        { "id": "b", "label": { "sv": "Mäsk av korn.", "en": "Mäsk av korn." } },
+        { "id": "c", "label": { "sv": "Pressrester av druvor.", "en": "Pressrester av druvor." } },
+        { "id": "d", "label": { "sv": "Rödvin.", "en": "Rödvin." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Destillat av pressrester heter marc eller grappa.",
+        "en": "Destillat av pressrester heter marc eller grappa."
+      }
+    },
+    {
+      "id": "S10.5",
+      "form": "FV",
+      "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
+      "prompt": {
+        "sv": "Över vilken alkoholhalt räknas en dryck som alkoholdryck enligt alkohollagen?",
+        "en": "Över vilken alkoholhalt räknas en dryck som alkoholdryck enligt alkohollagen?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[AL] 1 kap. 3 §",
+      "options": [
+        { "id": "a", "label": { "sv": "2,25 volymprocent", "en": "2,25 volymprocent" } },
+        { "id": "b", "label": { "sv": "0,5 volymprocent", "en": "0,5 volymprocent" } },
+        { "id": "c", "label": { "sv": "3,5 volymprocent", "en": "3,5 volymprocent" } },
+        { "id": "d", "label": { "sv": "1,0 volymprocent", "en": "1,0 volymprocent" } }
+      ],
+      "correctOptionId": "a"
     }
   ]
 }

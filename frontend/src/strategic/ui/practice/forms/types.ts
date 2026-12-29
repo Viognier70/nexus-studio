@@ -80,11 +80,39 @@ export interface VadArFelTask extends BaseTask {
   errors: { id: string; label: { sv: string; en: string }; x: number; y: number }[];
 }
 
-/** F9 Rusningen — tidspressad miniatyr av kvällens topprush: spelaren
- * prioriterar bland händelser. Rendering kommer i egen iteration (3D-scen). */
+/** F9 Rusningen — ORDER 414 Del 2 (Anders 2026-12-28): tidspressad variant
+ * av F3 Lägg i ordning. Spelaren sorterar händelser i prioritetsordning
+ * inom en synlig klocka. `timeMs` kan vara null om tiden ännu inte är
+ * beslutad — då visas "Tid saknas" med flagga. */
 export interface RusningenTask extends BaseTask {
   form: 'F9';
-  // TBD — D21 del 2 levererar specifikationen.
+  steps: string[];
+  correctOrder: string[];
+  /** Tid i ms. `null` → tiden saknas i balance.ts, visas med flagga. */
+  timeMs: number | null;
+  /** Visas efter varje uppgift under "Det här hände". */
+  explanation?: { sv: string; en: string };
+}
+
+/** FV Flerval — ORDER 414 Del 2 (Anders 2026-12-28): fyra alternativ, ett
+ * rätt. Alternativen blandas varje gång. Förklaringen visas efteråt. Enkel
+ * variant av F8-stilen, utan scen-bild. */
+export interface FlervalTask extends BaseTask {
+  form: 'FV';
+  options: { id: string; label: { sv: string; en: string } }[];
+  correctOptionId: string;
+  explanation?: { sv: string; en: string };
+}
+
+/** F4 Kartan — ORDER 414 Del 2 (Anders 2026-12-28): spelaren pekar ut en
+ * plats på en karta. För S5.5 är rätt svar Champagnes id i jordglobens
+ * data för Frankrike. `countryId` pekar ut vilket lands regioner som
+ * visas (från wine-regions.json). */
+export interface KartanTask extends BaseTask {
+  form: 'F4';
+  countryId: string;
+  correctRegionId: string;
+  explanation?: { sv: string; en: string };
 }
 
 /** F10 Dilemmat — en etisk/praktisk fråga. Anders 2026-12-26: inget rätt
@@ -116,4 +144,6 @@ export type AnyTask =
   | RaknaTask
   | VadArFelTask
   | RusningenTask
-  | DilemmaTask;
+  | DilemmaTask
+  | FlervalTask
+  | KartanTask;

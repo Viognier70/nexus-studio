@@ -1,0 +1,123 @@
+{
+  "subcategoryId": "gastteater.servering-under-tryck",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T9 Servering under tryck. T9.1–T9.3 är F9 Rusningen (ordning med tidspress); timeMs är null tills Anders fastställer tiden i balance.ts (ORDER 414 Del 2).",
+  "tasks": [
+    {
+      "id": "T9.1",
+      "form": "F9",
+      "subcategoryId": "gastteater.servering-under-tryck",
+      "prompt": {
+        "sv": "Tre saker händer samtidigt. Vad tar du först?",
+        "en": "Tre saker händer samtidigt. Vad tar du först?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "timeMs": null,
+      "reviewNote": "timeMs saknas i balance.ts — flagga enligt ORDER 414 Del 2. F9-formen använder en fallback-tid och visar \"Tid saknas\".",
+      "steps": [
+        "En gäst säger att hen har fått nötter fast hen är allergisk.",
+        "Bord 4 vill beställa.",
+        "Bord 7 vill ha notan."
+      ],
+      "correctOrder": [
+        "En gäst säger att hen har fått nötter fast hen är allergisk.",
+        "Bord 4 vill beställa.",
+        "Bord 7 vill ha notan."
+      ],
+      "explanation": {
+        "sv": "Gästens säkerhet går före allt annat.",
+        "en": "Gästens säkerhet går före allt annat."
+      }
+    },
+    {
+      "id": "T9.2",
+      "form": "F9",
+      "subcategoryId": "gastteater.servering-under-tryck",
+      "prompt": {
+        "sv": "Köket ropar \"plock\" på bord 3. Bord 5 vill ha mer vatten. En ny gäst står i dörren.",
+        "en": "Köket ropar \"plock\" på bord 3. Bord 5 vill ha mer vatten. En ny gäst står i dörren."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "timeMs": null,
+      "reviewNote": "timeMs saknas i balance.ts — flagga. Ordningen mellan 1 och 2 kan diskuteras; ett kort ögonkast och en hälsning kan göras i förbifarten.",
+      "steps": [
+        "Bär ut maten till bord 3 (varm mat kallnar).",
+        "Hälsa på gästen i dörren och säg att du kommer strax.",
+        "Vatten till bord 5."
+      ],
+      "correctOrder": [
+        "Bär ut maten till bord 3 (varm mat kallnar).",
+        "Hälsa på gästen i dörren och säg att du kommer strax.",
+        "Vatten till bord 5."
+      ]
+    },
+    {
+      "id": "T9.3",
+      "form": "F9",
+      "subcategoryId": "gastteater.servering-under-tryck",
+      "prompt": {
+        "sv": "Två bord beställer samtidigt. Bord 2 har väntat i 8 minuter och bord 6 i 2 minuter.",
+        "en": "Två bord beställer samtidigt. Bord 2 har väntat i 8 minuter och bord 6 i 2 minuter."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "timeMs": null,
+      "reviewNote": "timeMs saknas i balance.ts — flagga.",
+      "steps": [
+        "Bord 2",
+        "Bord 6"
+      ],
+      "correctOrder": [
+        "Bord 2",
+        "Bord 6"
+      ]
+    },
+    {
+      "id": "T9.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.servering-under-tryck",
+      "prompt": {
+        "sv": "Vad gör du om ett bord får fel rätt mitt i rusningen?",
+        "en": "Vad gör du om ett bord får fel rätt mitt i rusningen?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Ber om ursäkt, tar tillbaka rätten och ser till att rätt rätt kommer så snabbt som möjligt.", "en": "Ber om ursäkt, tar tillbaka rätten och ser till att rätt rätt kommer så snabbt som möjligt." } },
+        { "id": "b", "label": { "sv": "Låter gästen behålla den.", "en": "Låter gästen behålla den." } },
+        { "id": "c", "label": { "sv": "Säger att det är köket som har gjort fel.", "en": "Säger att det är köket som har gjort fel." } },
+        { "id": "d", "label": { "sv": "Väntar tills rusningen är över.", "en": "Väntar tills rusningen är över." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T9.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.servering-under-tryck",
+      "prompt": {
+        "sv": "Varför bär man ut maten direkt när den är klar?",
+        "en": "Varför bär man ut maten direkt när den är klar?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Rätten ska komma till gästen i den temperatur och form som köket avsåg.", "en": "Rätten ska komma till gästen i den temperatur och form som köket avsåg." } },
+        { "id": "b", "label": { "sv": "För att köket ska få plats.", "en": "För att köket ska få plats." } },
+        { "id": "c", "label": { "sv": "För att notan ska bli klar.", "en": "För att notan ska bli klar." } },
+        { "id": "d", "label": { "sv": "Det spelar ingen roll.", "en": "Det spelar ingen roll." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

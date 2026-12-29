@@ -1,19 +1,126 @@
 {
   "subcategoryId": "stensota.vinservice-glas",
-  "note": "ORDER 409 Del 3 — glas och bestick (F5 Lägg på plats).",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S9 Vinservice och glas.",
   "tasks": [
     {
-      "id": "glas-barolo-F1",
-      "form": "F1",
+      "id": "S9.1",
+      "form": "F3",
       "subcategoryId": "stensota.vinservice-glas",
-      "prompt": { "sv": "Para ihop glastypen med drycken.", "en": "Match the glass type with the drink." },
-      "approved": false, "flagged": true,
-      "pairs": [
-        { "left": "Bourgogneglas", "right": "Pinot Noir" },
-        { "left": "Bordeauxglas", "right": "Cabernet Sauvignon" },
-        { "left": "Flöjt", "right": "Champagne" },
-        { "left": "ISO-provning", "right": "Blindprovning" }
+      "prompt": {
+        "sv": "Servera en flaska stilla vin — lägg stegen i rätt ordning.",
+        "en": "Servera en flaska stilla vin — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "steps": [
+        "Visa flaskan för värden",
+        "Skär av folien",
+        "Dra korken",
+        "Kontrollera korken",
+        "Häll en provskvätt till värden",
+        "Servera gästerna och sist värden"
+      ],
+      "correctOrder": [
+        "Visa flaskan för värden",
+        "Skär av folien",
+        "Dra korken",
+        "Kontrollera korken",
+        "Häll en provskvätt till värden",
+        "Servera gästerna och sist värden"
       ]
+    },
+    {
+      "id": "S9.2",
+      "form": "FV",
+      "subcategoryId": "stensota.vinservice-glas",
+      "prompt": {
+        "sv": "Vilken serveringstemperatur passar mousserande vin?",
+        "en": "Vilken serveringstemperatur passar mousserande vin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA], [OC] temperature",
+      "options": [
+        { "id": "a", "label": { "sv": "6–10 °C", "en": "6–10 °C" } },
+        { "id": "b", "label": { "sv": "12–14 °C", "en": "12–14 °C" } },
+        { "id": "c", "label": { "sv": "16–18 °C", "en": "16–18 °C" } },
+        { "id": "d", "label": { "sv": "2–4 °C", "en": "2–4 °C" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S9.3",
+      "form": "FV",
+      "subcategoryId": "stensota.vinservice-glas",
+      "prompt": {
+        "sv": "Vilken serveringstemperatur passar ett fylligt rödvin?",
+        "en": "Vilken serveringstemperatur passar ett fylligt rödvin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA], [OC] temperature",
+      "options": [
+        { "id": "a", "label": { "sv": "16–18 °C", "en": "16–18 °C" } },
+        { "id": "b", "label": { "sv": "8–10 °C", "en": "8–10 °C" } },
+        { "id": "c", "label": { "sv": "20–22 °C", "en": "20–22 °C" } },
+        { "id": "d", "label": { "sv": "12–14 °C", "en": "12–14 °C" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S9.4",
+      "form": "F3",
+      "subcategoryId": "stensota.vinservice-glas",
+      "prompt": {
+        "sv": "Öppna en flaska mousserande vin — lägg stegen i rätt ordning.",
+        "en": "Öppna en flaska mousserande vin — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "steps": [
+        "Ta bort folien",
+        "Lossa buren med tummen på korken",
+        "Luta flaskan ungefär 45 grader",
+        "Vrid flaskan, inte korken",
+        "Låt korken glida ut med en stilla suck"
+      ],
+      "correctOrder": [
+        "Ta bort folien",
+        "Lossa buren med tummen på korken",
+        "Luta flaskan ungefär 45 grader",
+        "Vrid flaskan, inte korken",
+        "Låt korken glida ut med en stilla suck"
+      ]
+    },
+    {
+      "id": "S9.5",
+      "form": "FV",
+      "subcategoryId": "stensota.vinservice-glas",
+      "prompt": {
+        "sv": "Varför dekanteras ett äldre rödvin?",
+        "en": "Varför dekanteras ett äldre rödvin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] decanting",
+      "options": [
+        { "id": "a", "label": { "sv": "För att skilja vinet från fällningen.", "en": "För att skilja vinet från fällningen." } },
+        { "id": "b", "label": { "sv": "För att kyla vinet.", "en": "För att kyla vinet." } },
+        { "id": "c", "label": { "sv": "För att få bort syran.", "en": "För att få bort syran." } },
+        { "id": "d", "label": { "sv": "För att öka alkoholhalten.", "en": "För att öka alkoholhalten." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Unga viner dekanteras ibland för luftningens skull. Äldre viner dekanteras främst för fällningens skull.",
+        "en": "Unga viner dekanteras ibland för luftningens skull. Äldre viner dekanteras främst för fällningens skull."
+      }
     }
   ]
 }

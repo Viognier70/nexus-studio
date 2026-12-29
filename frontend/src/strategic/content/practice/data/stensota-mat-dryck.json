@@ -1,0 +1,136 @@
+{
+  "subcategoryId": "stensota.mat-dryck",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S8 Mat och dryck.",
+  "tasks": [
+    {
+      "id": "S8.1",
+      "form": "F1",
+      "subcategoryId": "stensota.mat-dryck",
+      "prompt": {
+        "sv": "Para ihop rätten med drycken som klassiskt passar.",
+        "en": "Para ihop rätten med drycken som klassiskt passar."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "pairs": [
+        { "left": "Ostron", "right": "torrt, syrligt vitt vin (till exempel Chablis)" },
+        { "left": "Grillat lamm", "right": "kraftigt rött (till exempel Syrah)" },
+        { "left": "Blåmögelost", "right": "sött vin (till exempel Sauternes)" },
+        { "left": "Kryddstark thaimat", "right": "halvtorr Riesling" }
+      ]
+    },
+    {
+      "id": "S8.2",
+      "form": "FV",
+      "subcategoryId": "stensota.mat-dryck",
+      "prompt": {
+        "sv": "Ett torrt vin serveras till en söt dessert. Vad händer?",
+        "en": "Ett torrt vin serveras till en söt dessert. Vad händer?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Vinet upplevs surare och tunnare.", "en": "Vinet upplevs surare och tunnare." } },
+        { "id": "b", "label": { "sv": "Vinet upplevs sötare.", "en": "Vinet upplevs sötare." } },
+        { "id": "c", "label": { "sv": "Ingenting, sötma påverkar inte vinet.", "en": "Ingenting, sötma påverkar inte vinet." } },
+        { "id": "d", "label": { "sv": "Desserten upplevs mindre söt.", "en": "Desserten upplevs mindre söt." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Tumregeln är att vinet bör vara minst lika sött som desserten.",
+        "en": "Tumregeln är att vinet bör vara minst lika sött som desserten."
+      }
+    },
+    {
+      "id": "S8.3",
+      "form": "FV",
+      "subcategoryId": "stensota.mat-dryck",
+      "prompt": {
+        "sv": "Rätten har mycket syra (citron). Hur påverkar det vinet?",
+        "en": "Rätten har mycket syra (citron). Hur påverkar det vinet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Vinet upplevs mindre syrligt och rundare.", "en": "Vinet upplevs mindre syrligt och rundare." } },
+        { "id": "b", "label": { "sv": "Vinet upplevs surare.", "en": "Vinet upplevs surare." } },
+        { "id": "c", "label": { "sv": "Vinet upplevs sötare och tyngre.", "en": "Vinet upplevs sötare och tyngre." } },
+        { "id": "d", "label": { "sv": "Syran påverkar bara tanninerna.", "en": "Syran påverkar bara tanninerna." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S8.4",
+      "form": "FV",
+      "subcategoryId": "stensota.mat-dryck",
+      "prompt": {
+        "sv": "Rätten är salt. Hur påverkar det vinet?",
+        "en": "Rätten är salt. Hur påverkar det vinet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Vinet upplevs mjukare, mindre beskt och mer fruktigt.", "en": "Vinet upplevs mjukare, mindre beskt och mer fruktigt." } },
+        { "id": "b", "label": { "sv": "Vinet upplevs strävare.", "en": "Vinet upplevs strävare." } },
+        { "id": "c", "label": { "sv": "Vinet upplevs surare.", "en": "Vinet upplevs surare." } },
+        { "id": "d", "label": { "sv": "Salt påverkar inte vinet.", "en": "Salt påverkar inte vinet." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S8.5",
+      "form": "F10",
+      "subcategoryId": "stensota.mat-dryck",
+      "prompt": {
+        "sv": "En gäst vill ha ett kraftigt ekat rödvin till pilgrimsmusslor med brynt smör.",
+        "en": "En gäst vill ha ett kraftigt ekat rödvin till pilgrimsmusslor med brynt smör."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "reviewNote": "Följder markerade som förslag; Anders skriver om vid behov.",
+      "options": [
+        {
+          "id": "a",
+          "label": { "sv": "Du serverar det gästen vill ha, utan kommentar.", "en": "Du serverar det gästen vill ha, utan kommentar." },
+          "consequence": {
+            "sv": "Gästen är nöjd i stunden. Kombinationen kan dra ner upplevelsen av rätten.",
+            "en": "Gästen är nöjd i stunden. Kombinationen kan dra ner upplevelsen av rätten."
+          }
+        },
+        {
+          "id": "b",
+          "label": { "sv": "Du föreslår ett vitt vin med fyllighet men respekterar gästens val om hen står fast.", "en": "Du föreslår ett vitt vin med fyllighet men respekterar gästens val om hen står fast." },
+          "consequence": {
+            "sv": "Gästen känner sig sedd och väljer själv. Ryktet för kunskap stiger.",
+            "en": "Gästen känner sig sedd och väljer själv. Ryktet för kunskap stiger."
+          }
+        },
+        {
+          "id": "c",
+          "label": { "sv": "Du erbjuder ett glas av vardera.", "en": "Du erbjuder ett glas av vardera." },
+          "consequence": {
+            "sv": "Kostar mer för gästen, men det blir ett minne och gästen lär sig något.",
+            "en": "Kostar mer för gästen, men det blir ett minne och gästen lär sig något."
+          }
+        },
+        {
+          "id": "d",
+          "label": { "sv": "Du säger att kombinationen inte fungerar.", "en": "Du säger att kombinationen inte fungerar." },
+          "consequence": {
+            "sv": "Gästen känner sig rättad. Lojaliteten sjunker.",
+            "en": "Gästen känner sig rättad. Lojaliteten sjunker."
+          }
+        }
+      ]
+    }
+  ]
+}

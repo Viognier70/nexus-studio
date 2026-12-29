@@ -192,6 +192,61 @@
         }
       ]
     },
+    "FRA": {
+      "nameSv": "Frankrike",
+      "nameEn": "France",
+      "source": "EU_PDO",
+      "districts": [
+        {
+          "id": "champagne",
+          "nameSv": "Champagne",
+          "nameEn": "Champagne",
+          "subs": []
+        },
+        {
+          "id": "bourgogne",
+          "nameSv": "Bourgogne",
+          "nameEn": "Burgundy",
+          "subs": []
+        },
+        {
+          "id": "bordeaux",
+          "nameSv": "Bordeaux",
+          "nameEn": "Bordeaux",
+          "subs": []
+        },
+        {
+          "id": "rhone",
+          "nameSv": "Rhône",
+          "nameEn": "Rhône",
+          "subs": []
+        },
+        {
+          "id": "loire",
+          "nameSv": "Loire",
+          "nameEn": "Loire",
+          "subs": []
+        },
+        {
+          "id": "alsace",
+          "nameSv": "Alsace",
+          "nameEn": "Alsace",
+          "subs": []
+        },
+        {
+          "id": "languedoc-roussillon",
+          "nameSv": "Languedoc-Roussillon",
+          "nameEn": "Languedoc-Roussillon",
+          "subs": []
+        },
+        {
+          "id": "provence",
+          "nameSv": "Provence",
+          "nameEn": "Provence",
+          "subs": []
+        }
+      ]
+    },
     "PRT": {
       "nameSv": "Portugal",
       "nameEn": "Portugal",

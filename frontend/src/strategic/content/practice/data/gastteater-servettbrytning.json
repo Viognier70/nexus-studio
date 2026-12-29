@@ -1,0 +1,67 @@
+{
+  "subcategoryId": "gastteater.servettbrytning",
+  "note": "ORDER 414 (Anders 2026-12-28) — tre godkända frågor för Gastronomiska teatern T5 Servettbrytning. Underkategorin bygger på bilderna i D20 del G; fler frågor läggs till när bilderna är kopplade.",
+  "tasks": [
+    {
+      "id": "T5.1",
+      "form": "FV",
+      "subcategoryId": "gastteater.servettbrytning",
+      "prompt": {
+        "sv": "Varför hanterar man servetten så lite som möjligt när man bryter den?",
+        "en": "Varför hanterar man servetten så lite som möjligt när man bryter den?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Av hygienskäl: gästen torkar munnen med den.", "en": "Av hygienskäl: gästen torkar munnen med den." } },
+        { "id": "b", "label": { "sv": "För att den ska behålla färgen.", "en": "För att den ska behålla färgen." } },
+        { "id": "c", "label": { "sv": "För att spara tid.", "en": "För att spara tid." } },
+        { "id": "d", "label": { "sv": "Det spelar ingen roll.", "en": "Det spelar ingen roll." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T5.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.servettbrytning",
+      "prompt": {
+        "sv": "Var lägger man servetten om ingen tallrik står framdukad?",
+        "en": "Var lägger man servetten om ingen tallrik står framdukad?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Konvention som skiljer sig mellan skolor och länder.",
+      "options": [
+        { "id": "a", "label": { "sv": "Mitt i kuvertet, mellan besticken.", "en": "Mitt i kuvertet, mellan besticken." } },
+        { "id": "b", "label": { "sv": "Till höger om knivarna.", "en": "Till höger om knivarna." } },
+        { "id": "c", "label": { "sv": "I glaset.", "en": "I glaset." } },
+        { "id": "d", "label": { "sv": "Ovanför kuvertet.", "en": "Ovanför kuvertet." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T5.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.servettbrytning",
+      "prompt": {
+        "sv": "Vad gör servitören om en gäst tappar sin servett?",
+        "en": "Vad gör servitören om en gäst tappar sin servett?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Ger gästen en ny servett och tar upp den gamla.", "en": "Ger gästen en ny servett och tar upp den gamla." } },
+        { "id": "b", "label": { "sv": "Plockar upp den och ger tillbaka den.", "en": "Plockar upp den och ger tillbaka den." } },
+        { "id": "c", "label": { "sv": "Låter den ligga.", "en": "Låter den ligga." } },
+        { "id": "d", "label": { "sv": "Frågar om gästen vill ha en ny.", "en": "Frågar om gästen vill ha en ny." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

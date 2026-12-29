@@ -1,34 +1,130 @@
 {
   "subcategoryId": "stensota.provning-sensorik",
-  "note": "ORDER 409 Del 3 — provningsteknikens övningar (F6 Det blinda glaset, F2 Sortera).",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S1 Provning och sensorik (FRAGOR_OMGANG1_STENSOTA_OCH_TEATERN.md).",
   "tasks": [
     {
-      "id": "provning-ljus-till-mork-F2",
-      "form": "F2",
+      "id": "S1.1",
+      "form": "FV",
       "subcategoryId": "stensota.provning-sensorik",
-      "prompt": { "sv": "Sortera vintyperna från ljusast till mörkast.", "en": "Sort the wine types from lightest to darkest." },
-      "approved": false, "flagged": true,
-      "items": ["Rosévin", "Lätt rödvin", "Medelfyllig rött", "Fylligt rött"],
-      "correctOrder": ["Rosévin", "Lätt rödvin", "Medelfyllig rött", "Fylligt rött"]
+      "prompt": {
+        "sv": "Vinet luktar fuktig källare och våt kartong, och frukten känns dämpad. Vad är felet?",
+        "en": "Vinet luktar fuktig källare och våt kartong, och frukten känns dämpad. Vad är felet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] cork taint",
+      "options": [
+        { "id": "a", "label": { "sv": "Korkdefekt (TCA)", "en": "Korkdefekt (TCA)" } },
+        { "id": "b", "label": { "sv": "Oxidation", "en": "Oxidation" } },
+        { "id": "c", "label": { "sv": "Flyktig syra", "en": "Flyktig syra" } },
+        { "id": "d", "label": { "sv": "Reduktion", "en": "Reduktion" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "2,4,6-trikloranisol (TCA), oftast från korken, ger en doft av mögel och våt kartong och dämpar frukten.",
+        "en": "2,4,6-trikloranisol (TCA), oftast från korken, ger en doft av mögel och våt kartong och dämpar frukten."
+      }
     },
     {
-      "id": "blind-nebbiolo-F6",
+      "id": "S1.2",
+      "form": "FV",
+      "subcategoryId": "stensota.provning-sensorik",
+      "prompt": {
+        "sv": "Ett ungt vitt vin har brungul färg och luktar äppelmos och nötter. Smaken är platt. Vad är felet?",
+        "en": "Ett ungt vitt vin har brungul färg och luktar äppelmos och nötter. Smaken är platt. Vad är felet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] oxidation",
+      "options": [
+        { "id": "a", "label": { "sv": "Oxidation", "en": "Oxidation" } },
+        { "id": "b", "label": { "sv": "Korkdefekt (TCA)", "en": "Korkdefekt (TCA)" } },
+        { "id": "c", "label": { "sv": "Brettanomyces", "en": "Brettanomyces" } },
+        { "id": "d", "label": { "sv": "För låg serveringstemperatur", "en": "För låg serveringstemperatur" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Syre har reagerat med vinet. Färgen mörknar, och frukten ersätts av toner av äpple och nötter.",
+        "en": "Syre har reagerat med vinet. Färgen mörknar, och frukten ersätts av toner av äpple och nötter."
+      }
+    },
+    {
+      "id": "S1.3",
+      "form": "FV",
+      "subcategoryId": "stensota.provning-sensorik",
+      "prompt": {
+        "sv": "Vinet luktar nagellack och ättika. Vad är felet?",
+        "en": "Vinet luktar nagellack och ättika. Vad är felet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] volatile acidity",
+      "options": [
+        { "id": "a", "label": { "sv": "Flyktig syra (ättiksyra och etylacetat)", "en": "Flyktig syra (ättiksyra och etylacetat)" } },
+        { "id": "b", "label": { "sv": "Reduktion", "en": "Reduktion" } },
+        { "id": "c", "label": { "sv": "Korkdefekt (TCA)", "en": "Korkdefekt (TCA)" } },
+        { "id": "d", "label": { "sv": "För mycket tannin", "en": "För mycket tannin" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Ättiksyrabakterier bildar ättiksyra och etylacetat. I små mängder bidrar de till komplexiteten, men i större mängder blir det ett fel.",
+        "en": "Ättiksyrabakterier bildar ättiksyra och etylacetat. I små mängder bidrar de till komplexiteten, men i större mängder blir det ett fel."
+      }
+    },
+    {
+      "id": "S1.4",
+      "form": "F1",
+      "subcategoryId": "stensota.provning-sensorik",
+      "prompt": {
+        "sv": "Para ihop känslan i munnen med det som ger den.",
+        "en": "Para ihop känslan i munnen med det som ger den."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] structure, [SKOLA]",
+      "pairs": [
+        { "left": "Sträv, torkande känsla", "right": "tannin" },
+        { "left": "Kittlar och får det att vattnas i munnen", "right": "syra" },
+        { "left": "Värmande känsla i halsen", "right": "alkohol" },
+        { "left": "Söt smak", "right": "restsocker" }
+      ],
+      "explanation": {
+        "sv": "De fyra grundpelarna i vinets struktur.",
+        "en": "De fyra grundpelarna i vinets struktur."
+      }
+    },
+    {
+      "id": "S1.5",
       "form": "F6",
       "subcategoryId": "stensota.provning-sensorik",
-      "prompt": { "sv": "Vilket vin är det blinda glaset?", "en": "Which wine is in the blind glass?" },
-      "approved": false, "flagged": true,
+      "prompt": {
+        "sv": "Vilken druva?",
+        "en": "Vilken druva?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG] Sauvignon Blanc",
       "clues": [
-        { "sv": "Hög syra, fin tannin, torra blommor och tjära.", "en": "High acidity, fine tannin, dried flowers and tar." },
-        { "sv": "Blek röd färg som åldras mot orange.", "en": "Pale red colour aging towards orange." },
-        { "sv": "Noshörningens druva från Piemonte.", "en": "The rhino's grape from Piedmont." }
+        { "sv": "Hög syra, torrt, ingen ek.", "en": "Hög syra, torrt, ingen ek." },
+        { "sv": "Krusbär, nässla, grön paprika.", "en": "Krusbär, nässla, grön paprika." },
+        { "sv": "Blekt, grönskimrande.", "en": "Blekt, grönskimrande." }
       ],
       "options": [
-        { "id": "pinot", "label": { "sv": "Pinot Noir", "en": "Pinot Noir" } },
-        { "id": "nebb", "label": { "sv": "Nebbiolo", "en": "Nebbiolo" } },
-        { "id": "cs", "label": { "sv": "Cabernet Sauvignon", "en": "Cabernet Sauvignon" } },
-        { "id": "syrah", "label": { "sv": "Syrah", "en": "Syrah" } }
+        { "id": "sb", "label": { "sv": "Sauvignon Blanc", "en": "Sauvignon Blanc" } },
+        { "id": "ch", "label": { "sv": "Chardonnay", "en": "Chardonnay" } },
+        { "id": "vi", "label": { "sv": "Viognier", "en": "Viognier" } },
+        { "id": "gw", "label": { "sv": "Gewürztraminer", "en": "Gewürztraminer" } }
       ],
-      "correctOptionId": "nebb"
+      "correctOptionId": "sb",
+      "explanation": {
+        "sv": "Metoxipyraziner ger de gröna tonerna, och druvan är typiskt syrlig och görs ofta utan ek.",
+        "en": "Metoxipyraziner ger de gröna tonerna, och druvan är typiskt syrlig och görs ofta utan ek."
+      }
     }
   ]
 }

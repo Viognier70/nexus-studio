@@ -1,0 +1,132 @@
+{
+  "subcategoryId": "stensota.vinifiering-mousserande",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S4 Vinifiering och mousserande.",
+  "tasks": [
+    {
+      "id": "S4.1",
+      "form": "F3",
+      "subcategoryId": "stensota.vinifiering-mousserande",
+      "prompt": {
+        "sv": "Från druva till rött vin — lägg stegen i rätt ordning.",
+        "en": "Från druva till rött vin — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] red winemaking",
+      "steps": [
+        "Avstjälkning och krossning",
+        "Jäsning med skalen (maceration)",
+        "Pressning",
+        "Lagring",
+        "Buteljering"
+      ],
+      "correctOrder": [
+        "Avstjälkning och krossning",
+        "Jäsning med skalen (maceration)",
+        "Pressning",
+        "Lagring",
+        "Buteljering"
+      ]
+    },
+    {
+      "id": "S4.2",
+      "form": "F3",
+      "subcategoryId": "stensota.vinifiering-mousserande",
+      "prompt": {
+        "sv": "Traditionell metod (som i Champagne) — lägg stegen i rätt ordning.",
+        "en": "Traditionell metod (som i Champagne) — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] traditional method",
+      "steps": [
+        "Grundvin",
+        "Socker och jäst tillsätts (liqueur de tirage)",
+        "Andra jäsningen i flaskan",
+        "Lagring på jästfällningen",
+        "Remuage (jästen samlas i flaskhalsen)",
+        "Degorgering",
+        "Dosage"
+      ],
+      "correctOrder": [
+        "Grundvin",
+        "Socker och jäst tillsätts (liqueur de tirage)",
+        "Andra jäsningen i flaskan",
+        "Lagring på jästfällningen",
+        "Remuage (jästen samlas i flaskhalsen)",
+        "Degorgering",
+        "Dosage"
+      ]
+    },
+    {
+      "id": "S4.3",
+      "form": "FV",
+      "subcategoryId": "stensota.vinifiering-mousserande",
+      "prompt": {
+        "sv": "Vad händer vid malolaktisk jäsning?",
+        "en": "Vad händer vid malolaktisk jäsning?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] malolactic conversion",
+      "options": [
+        { "id": "a", "label": { "sv": "Mjölksyrabakterier omvandlar äppelsyra till mjölksyra, och vinet blir mjukare.", "en": "Mjölksyrabakterier omvandlar äppelsyra till mjölksyra, och vinet blir mjukare." } },
+        { "id": "b", "label": { "sv": "Jästen omvandlar socker till alkohol en andra gång.", "en": "Jästen omvandlar socker till alkohol en andra gång." } },
+        { "id": "c", "label": { "sv": "Vinet får kolsyra.", "en": "Vinet får kolsyra." } },
+        { "id": "d", "label": { "sv": "Tanninerna fälls ut.", "en": "Tanninerna fälls ut." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S4.4",
+      "form": "FV",
+      "subcategoryId": "stensota.vinifiering-mousserande",
+      "prompt": {
+        "sv": "Hur görs roséviner oftast?",
+        "en": "Hur görs roséviner oftast?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] rosé, [OIV]",
+      "options": [
+        { "id": "a", "label": { "sv": "Blå druvor får kort kontakt med skalen innan saften skiljs av.", "en": "Blå druvor får kort kontakt med skalen innan saften skiljs av." } },
+        { "id": "b", "label": { "sv": "Rött och vitt vin blandas.", "en": "Rött och vitt vin blandas." } },
+        { "id": "c", "label": { "sv": "Vitt vin färgas med druvskal efter jäsningen.", "en": "Vitt vin färgas med druvskal efter jäsningen." } },
+        { "id": "d", "label": { "sv": "Blå druvor jäser utan skal.", "en": "Blå druvor jäser utan skal." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Inom EU får stilla rosé inte göras genom att rött och vitt vin blandas, med vissa undantag. Rosé från Champagne är ett av dem.",
+        "en": "Inom EU får stilla rosé inte göras genom att rött och vitt vin blandas, med vissa undantag. Rosé från Champagne är ett av dem."
+      }
+    },
+    {
+      "id": "S4.5",
+      "form": "FV",
+      "subcategoryId": "stensota.vinifiering-mousserande",
+      "prompt": {
+        "sv": "Vad kännetecknar tankmetoden (Charmat)?",
+        "en": "Vad kännetecknar tankmetoden (Charmat)?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] tank method",
+      "options": [
+        { "id": "a", "label": { "sv": "Den andra jäsningen sker i en sluten tank under tryck.", "en": "Den andra jäsningen sker i en sluten tank under tryck." } },
+        { "id": "b", "label": { "sv": "Den andra jäsningen sker i flaskan.", "en": "Den andra jäsningen sker i flaskan." } },
+        { "id": "c", "label": { "sv": "Kolsyra tillsätts med pump.", "en": "Kolsyra tillsätts med pump." } },
+        { "id": "d", "label": { "sv": "Vinet jäser bara en gång.", "en": "Vinet jäser bara en gång." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Metoden används bland annat för Prosecco och bevarar fruktiga aromer.",
+        "en": "Metoden används bland annat för Prosecco och bevarar fruktiga aromer."
+      }
+    }
+  ]
+}

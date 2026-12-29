@@ -1,0 +1,110 @@
+{
+  "subcategoryId": "stensota.etiketter-ursprung",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S7 Etiketter och ursprung.",
+  "tasks": [
+    {
+      "id": "S7.1",
+      "form": "FV",
+      "subcategoryId": "stensota.etiketter-ursprung",
+      "prompt": {
+        "sv": "Vad innebär skyddad ursprungsbeteckning (SUB, PDO, AOP)?",
+        "en": "Vad innebär skyddad ursprungsbeteckning (SUB, PDO, AOP)?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU1308] art. 93",
+      "options": [
+        { "id": "a", "label": { "sv": "Druvorna kommer från det avgränsade området, och vinet görs där enligt en fastställd produktspecifikation.", "en": "Druvorna kommer från det avgränsade området, och vinet görs där enligt en fastställd produktspecifikation." } },
+        { "id": "b", "label": { "sv": "Vinet är ekologiskt.", "en": "Vinet är ekologiskt." } },
+        { "id": "c", "label": { "sv": "Vinet har fått pris i en tävling.", "en": "Vinet har fått pris i en tävling." } },
+        { "id": "d", "label": { "sv": "Producenten äger vingården.", "en": "Producenten äger vingården." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S7.2",
+      "form": "F1",
+      "subcategoryId": "stensota.etiketter-ursprung",
+      "prompt": {
+        "sv": "Para ihop kvalitetsbeteckningen med landet.",
+        "en": "Para ihop kvalitetsbeteckningen med landet."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC]",
+      "pairs": [
+        { "left": "AOP", "right": "Frankrike" },
+        { "left": "DOCG", "right": "Italien" },
+        { "left": "DOCa", "right": "Spanien" },
+        { "left": "Prädikatswein", "right": "Tyskland" }
+      ]
+    },
+    {
+      "id": "S7.3",
+      "form": "FV",
+      "subcategoryId": "stensota.etiketter-ursprung",
+      "prompt": {
+        "sv": "Vad betyder \"Brut\" på en flaska mousserande vin?",
+        "en": "Vad betyder \"Brut\" på en flaska mousserande vin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU33] bilaga III",
+      "options": [
+        { "id": "a", "label": { "sv": "Torrt: mindre än 12 gram socker per liter.", "en": "Torrt: mindre än 12 gram socker per liter." } },
+        { "id": "b", "label": { "sv": "Sött.", "en": "Sött." } },
+        { "id": "c", "label": { "sv": "Gjort på bara Chardonnay.", "en": "Gjort på bara Chardonnay." } },
+        { "id": "d", "label": { "sv": "Lagrat minst tre år.", "en": "Lagrat minst tre år." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S7.4",
+      "form": "FV",
+      "subcategoryId": "stensota.etiketter-ursprung",
+      "prompt": {
+        "sv": "En etikett för ett vin med 30 mg sulfiter per liter visar namn, 13 % vol, 75 cl, ursprungsland och producent. Vad saknas?",
+        "en": "En etikett för ett vin med 30 mg sulfiter per liter visar namn, 13 % vol, 75 cl, ursprungsland och producent. Vad saknas?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[EU33], [EU1169] bilaga II",
+      "reviewNote": "Brief anger F8 Vad är fel? — importerad som FV (fyra alternativ, ett rätt) eftersom strukturen matchar FV.",
+      "options": [
+        { "id": "a", "label": { "sv": "\"Innehåller sulfiter\"", "en": "\"Innehåller sulfiter\"" } },
+        { "id": "b", "label": { "sv": "Årgången", "en": "Årgången" } },
+        { "id": "c", "label": { "sv": "Druvsorten", "en": "Druvsorten" } },
+        { "id": "d", "label": { "sv": "Ett pris", "en": "Ett pris" } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Sulfiter över 10 mg per liter måste anges. Årgång och druva är frivilliga uppgifter.",
+        "en": "Sulfiter över 10 mg per liter måste anges. Årgång och druva är frivilliga uppgifter."
+      }
+    },
+    {
+      "id": "S7.5",
+      "form": "FV",
+      "subcategoryId": "stensota.etiketter-ursprung",
+      "prompt": {
+        "sv": "Vad betyder \"Spätlese\" på en tysk etikett?",
+        "en": "Vad betyder \"Spätlese\" på en tysk etikett?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Spätlese",
+      "options": [
+        { "id": "a", "label": { "sv": "Druvorna skördades sent och mognare. Vinet kan ändå vara torrt eller sött.", "en": "Druvorna skördades sent och mognare. Vinet kan ändå vara torrt eller sött." } },
+        { "id": "b", "label": { "sv": "Vinet är alltid sött.", "en": "Vinet är alltid sött." } },
+        { "id": "c", "label": { "sv": "Vinet har lagrats länge.", "en": "Vinet har lagrats länge." } },
+        { "id": "d", "label": { "sv": "Vinet är gjort av infrysta druvor.", "en": "Vinet är gjort av infrysta druvor." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

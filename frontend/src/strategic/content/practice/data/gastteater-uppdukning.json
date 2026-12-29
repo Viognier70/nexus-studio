@@ -1,0 +1,109 @@
+{
+  "subcategoryId": "gastteater.uppdukning-bord",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T4 Uppdukning och bord. ⚑ måttsatser och konventioner skiljer sig mellan skolor och länder.",
+  "tasks": [
+    {
+      "id": "T4.1",
+      "form": "FV",
+      "subcategoryId": "gastteater.uppdukning-bord",
+      "prompt": {
+        "sv": "Ungefär hur mycket bordsbredd behöver ett kuvert?",
+        "en": "Ungefär hur mycket bordsbredd behöver ett kuvert?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Konvention som skiljer sig mellan skolor och länder.",
+      "options": [
+        { "id": "a", "label": { "sv": "Omkring 60 cm", "en": "Omkring 60 cm" } },
+        { "id": "b", "label": { "sv": "Omkring 30 cm", "en": "Omkring 30 cm" } },
+        { "id": "c", "label": { "sv": "Omkring 100 cm", "en": "Omkring 100 cm" } },
+        { "id": "d", "label": { "sv": "Omkring 45 cm", "en": "Omkring 45 cm" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T4.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.uppdukning-bord",
+      "prompt": {
+        "sv": "Hur långt från bordskanten ligger tallrik och bestick?",
+        "en": "Hur långt från bordskanten ligger tallrik och bestick?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Konvention som skiljer sig mellan skolor och länder.",
+      "options": [
+        { "id": "a", "label": { "sv": "Omkring 1–2 cm", "en": "Omkring 1–2 cm" } },
+        { "id": "b", "label": { "sv": "Precis vid kanten", "en": "Precis vid kanten" } },
+        { "id": "c", "label": { "sv": "Omkring 10 cm", "en": "Omkring 10 cm" } },
+        { "id": "d", "label": { "sv": "Mitt på bordet", "en": "Mitt på bordet" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T4.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.uppdukning-bord",
+      "prompt": {
+        "sv": "Var placeras brödtallriken?",
+        "en": "Var placeras brödtallriken?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Till vänster, ovanför gafflarna.", "en": "Till vänster, ovanför gafflarna." } },
+        { "id": "b", "label": { "sv": "Till höger, ovanför glasen.", "en": "Till höger, ovanför glasen." } },
+        { "id": "c", "label": { "sv": "Mitt ovanför tallriken.", "en": "Mitt ovanför tallriken." } },
+        { "id": "d", "label": { "sv": "Under den stora tallriken.", "en": "Under den stora tallriken." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T4.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.uppdukning-bord",
+      "prompt": {
+        "sv": "Ett kuvert har gaffeln till vänster, kniven till höger med eggen utåt, glaset ovanför kniven och servetten på tallriken. Vad är fel?",
+        "en": "Ett kuvert har gaffeln till vänster, kniven till höger med eggen utåt, glaset ovanför kniven och servetten på tallriken. Vad är fel?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "Brief anger F8 Vad är fel? — importerad som FV (fyra alternativ, ett rätt) eftersom strukturen matchar FV. ⚑ konvention.",
+      "options": [
+        { "id": "a", "label": { "sv": "Knivens egg ska vara vänd mot tallriken.", "en": "Knivens egg ska vara vänd mot tallriken." } },
+        { "id": "b", "label": { "sv": "Glaset ska stå ovanför gaffeln.", "en": "Glaset ska stå ovanför gaffeln." } },
+        { "id": "c", "label": { "sv": "Servetten får inte ligga på tallriken.", "en": "Servetten får inte ligga på tallriken." } },
+        { "id": "d", "label": { "sv": "Gaffeln ska ligga till höger.", "en": "Gaffeln ska ligga till höger." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T4.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.uppdukning-bord",
+      "prompt": {
+        "sv": "Varför dukar man alla kuvert vid ett bord lika?",
+        "en": "Varför dukar man alla kuvert vid ett bord lika?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Bordet blir lugnt att se på, och servisen hittar rätt utan att tänka.", "en": "Bordet blir lugnt att se på, och servisen hittar rätt utan att tänka." } },
+        { "id": "b", "label": { "sv": "Det krävs enligt lag.", "en": "Det krävs enligt lag." } },
+        { "id": "c", "label": { "sv": "För att det går snabbare att diska.", "en": "För att det går snabbare att diska." } },
+        { "id": "d", "label": { "sv": "För att gästerna ska sitta stilla.", "en": "För att gästerna ska sitta stilla." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "subcategoryId": "gastteater.serveringssatt",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T3 Serveringssätt. ⚑ placering av bestick/glas, sidan man serverar från och namnen på serveringssätten skiljer sig mellan länder och skolor.",
+  "tasks": [
+    {
+      "id": "T3.1",
+      "form": "F1",
+      "subcategoryId": "gastteater.serveringssatt",
+      "prompt": {
+        "sv": "Para ihop serveringssättet med beskrivningen.",
+        "en": "Para ihop serveringssättet med beskrivningen."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Namnen används olika i olika länder. Det här är den vanligaste indelningen i svensk restaurangundervisning.",
+      "pairs": [
+        { "left": "Tallriksservering", "right": "maten läggs upp i köket och bärs in på tallrik" },
+        { "left": "Engelsk servering", "right": "servitören lägger upp från fat till gästens tallrik med serveringsbestick" },
+        { "left": "Fransk servering", "right": "servitören håller fatet, och gästen tar själv" },
+        { "left": "Gueridonservering", "right": "maten görs färdig eller läggs upp på ett serveringsbord vid gästens bord" }
+      ]
+    },
+    {
+      "id": "T3.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.serveringssatt",
+      "prompt": {
+        "sv": "Från vilken sida serverar man vanligen dryck?",
+        "en": "Från vilken sida serverar man vanligen dryck?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Konvention som skiljer sig mellan skolor och länder.",
+      "options": [
+        { "id": "a", "label": { "sv": "Från gästens högra sida.", "en": "Från gästens högra sida." } },
+        { "id": "b", "label": { "sv": "Från gästens vänstra sida.", "en": "Från gästens vänstra sida." } },
+        { "id": "c", "label": { "sv": "Rakt framifrån.", "en": "Rakt framifrån." } },
+        { "id": "d", "label": { "sv": "Från den sida som är närmast.", "en": "Från den sida som är närmast." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T3.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.serveringssatt",
+      "prompt": {
+        "sv": "Från vilken sida lägger man upp mat från fat (engelsk servering)?",
+        "en": "Från vilken sida lägger man upp mat från fat (engelsk servering)?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "reviewNote": "⚑ Konvention som skiljer sig mellan skolor och länder.",
+      "options": [
+        { "id": "a", "label": { "sv": "Från gästens vänstra sida.", "en": "Från gästens vänstra sida." } },
+        { "id": "b", "label": { "sv": "Från gästens högra sida.", "en": "Från gästens högra sida." } },
+        { "id": "c", "label": { "sv": "Rakt framifrån.", "en": "Rakt framifrån." } },
+        { "id": "d", "label": { "sv": "Från den sida som är närmast.", "en": "Från den sida som är närmast." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T3.4",
+      "form": "F3",
+      "subcategoryId": "gastteater.serveringssatt",
+      "prompt": {
+        "sv": "En middag med tallriksservering — lägg stegen i rätt ordning.",
+        "en": "En middag med tallriksservering — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "steps": [
+        "Bröd och vatten",
+        "Förrätt",
+        "Avdukning av förrätten",
+        "Varmrätt",
+        "Avdukning och smulning av bordet",
+        "Dessert",
+        "Kaffe"
+      ],
+      "correctOrder": [
+        "Bröd och vatten",
+        "Förrätt",
+        "Avdukning av förrätten",
+        "Varmrätt",
+        "Avdukning och smulning av bordet",
+        "Dessert",
+        "Kaffe"
+      ]
+    },
+    {
+      "id": "T3.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.serveringssatt",
+      "prompt": {
+        "sv": "Vad gör man innan desserten serveras?",
+        "en": "Vad gör man innan desserten serveras?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Dukar av allt som hör till varmrätten och tar bort smulor från bordet.", "en": "Dukar av allt som hör till varmrätten och tar bort smulor från bordet." } },
+        { "id": "b", "label": { "sv": "Byter duk.", "en": "Byter duk." } },
+        { "id": "c", "label": { "sv": "Ställer in notan.", "en": "Ställer in notan." } },
+        { "id": "d", "label": { "sv": "Ingenting, desserten ställs bredvid.", "en": "Ingenting, desserten ställs bredvid." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

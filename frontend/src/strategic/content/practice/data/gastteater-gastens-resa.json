@@ -1,0 +1,146 @@
+{
+  "subcategoryId": "gastteater.gastens-resa",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T8 Gästens resa.",
+  "tasks": [
+    {
+      "id": "T8.1",
+      "form": "F3",
+      "subcategoryId": "gastteater.gastens-resa",
+      "prompt": {
+        "sv": "Gästens resa — lägg stegen i rätt ordning.",
+        "en": "Gästens resa — lägg stegen i rätt ordning."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "steps": [
+        "Bokning",
+        "Välkomnande vid dörren",
+        "Placering vid bordet",
+        "Meny och dryck presenteras",
+        "Beställning",
+        "Servering",
+        "Nota",
+        "Avsked"
+      ],
+      "correctOrder": [
+        "Bokning",
+        "Välkomnande vid dörren",
+        "Placering vid bordet",
+        "Meny och dryck presenteras",
+        "Beställning",
+        "Servering",
+        "Nota",
+        "Avsked"
+      ]
+    },
+    {
+      "id": "T8.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.gastens-resa",
+      "prompt": {
+        "sv": "Vad är det viktigaste de första sekunderna efter att gästen har kommit in?",
+        "en": "Vad är det viktigaste de första sekunderna efter att gästen har kommit in?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Att gästen blir sedd och hälsad, även om ingen kan ta hand om hen direkt.", "en": "Att gästen blir sedd och hälsad, även om ingen kan ta hand om hen direkt." } },
+        { "id": "b", "label": { "sv": "Att menyn ligger på bordet.", "en": "Att menyn ligger på bordet." } },
+        { "id": "c", "label": { "sv": "Att notan är förberedd.", "en": "Att notan är förberedd." } },
+        { "id": "d", "label": { "sv": "Att musiken är rätt.", "en": "Att musiken är rätt." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T8.3",
+      "form": "F10",
+      "subcategoryId": "gastteater.gastens-resa",
+      "prompt": {
+        "sv": "En gäst har väntat tio minuter på att få beställa och ser irriterad ut.",
+        "en": "En gäst har väntat tio minuter på att få beställa och ser irriterad ut."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "reviewNote": "Följder markerade som förslag.",
+      "options": [
+        {
+          "id": "a",
+          "label": { "sv": "Du ber om ursäkt, tar beställningen direkt och bjuder på något litet.", "en": "Du ber om ursäkt, tar beställningen direkt och bjuder på något litet." },
+          "consequence": {
+            "sv": "Kostar lite, men gästen känner sig sedd och ryktet håller.",
+            "en": "Kostar lite, men gästen känner sig sedd och ryktet håller."
+          }
+        },
+        {
+          "id": "b",
+          "label": { "sv": "Du tar beställningen utan att kommentera väntan.", "en": "Du tar beställningen utan att kommentera väntan." },
+          "consequence": {
+            "sv": "Snabbt, men irritationen finns kvar.",
+            "en": "Snabbt, men irritationen finns kvar."
+          }
+        },
+        {
+          "id": "c",
+          "label": { "sv": "Du förklarar att det är mycket i kväll.", "en": "Du förklarar att det är mycket i kväll." },
+          "consequence": {
+            "sv": "Ärligt, men gästen hör en ursäkt utan handling.",
+            "en": "Ärligt, men gästen hör en ursäkt utan handling."
+          }
+        },
+        {
+          "id": "d",
+          "label": { "sv": "Du ber en kollega ta bordet.", "en": "Du ber en kollega ta bordet." },
+          "consequence": {
+            "sv": "Beror på kollegan. Gästen kan uppleva att hen skickas vidare.",
+            "en": "Beror på kollegan. Gästen kan uppleva att hen skickas vidare."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T8.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.gastens-resa",
+      "prompt": {
+        "sv": "När lämnar man notan?",
+        "en": "När lämnar man notan?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "När gästen ber om den, eller när det är tydligt att sällskapet är klart.", "en": "När gästen ber om den, eller när det är tydligt att sällskapet är klart." } },
+        { "id": "b", "label": { "sv": "Direkt efter varmrätten.", "en": "Direkt efter varmrätten." } },
+        { "id": "c", "label": { "sv": "När kassan stänger.", "en": "När kassan stänger." } },
+        { "id": "d", "label": { "sv": "Tillsammans med desserten.", "en": "Tillsammans med desserten." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T8.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.gastens-resa",
+      "prompt": {
+        "sv": "Vad gör man när gästen går?",
+        "en": "Vad gör man när gästen går?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Tackar, säger adjö och hjälper gärna till med ytterkläder.", "en": "Tackar, säger adjö och hjälper gärna till med ytterkläder." } },
+        { "id": "b", "label": { "sv": "Börjar duka av medan gästen tar på sig.", "en": "Börjar duka av medan gästen tar på sig." } },
+        { "id": "c", "label": { "sv": "Ingenting, gästen har redan betalat.", "en": "Ingenting, gästen har redan betalat." } },
+        { "id": "d", "label": { "sv": "Lämnar ett kort med erbjudanden.", "en": "Lämnar ett kort med erbjudanden." } }
+      ],
+      "correctOptionId": "a"
+    }
+  ]
+}

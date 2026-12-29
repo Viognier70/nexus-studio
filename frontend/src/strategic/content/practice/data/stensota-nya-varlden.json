@@ -1,0 +1,119 @@
+{
+  "subcategoryId": "stensota.nya-varlden-norden",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Stensöta S6 Nya världen och Norden.",
+  "tasks": [
+    {
+      "id": "S6.1",
+      "form": "F1",
+      "subcategoryId": "stensota.nya-varlden-norden",
+      "prompt": {
+        "sv": "Para ihop landet med druvan det är mest känt för.",
+        "en": "Para ihop landet med druvan det är mest känt för."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG], [OC]",
+      "pairs": [
+        { "left": "Argentina", "right": "Malbec" },
+        { "left": "Nya Zeeland", "right": "Sauvignon Blanc" },
+        { "left": "Sydafrika", "right": "Pinotage" },
+        { "left": "Chile", "right": "Carmenère" }
+      ]
+    },
+    {
+      "id": "S6.2",
+      "form": "FV",
+      "subcategoryId": "stensota.nya-varlden-norden",
+      "prompt": {
+        "sv": "I vilken delstat ligger Napa Valley?",
+        "en": "I vilken delstat ligger Napa Valley?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Napa",
+      "options": [
+        { "id": "a", "label": { "sv": "Kalifornien", "en": "Kalifornien" } },
+        { "id": "b", "label": { "sv": "Oregon", "en": "Oregon" } },
+        { "id": "c", "label": { "sv": "Washington", "en": "Washington" } },
+        { "id": "d", "label": { "sv": "New York", "en": "New York" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S6.3",
+      "form": "FV",
+      "subcategoryId": "stensota.nya-varlden-norden",
+      "prompt": {
+        "sv": "Vilken druva är Barossa Valley i Australien mest känt för?",
+        "en": "Vilken druva är Barossa Valley i Australien mest känt för?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] Barossa Valley",
+      "options": [
+        { "id": "a", "label": { "sv": "Shiraz", "en": "Shiraz" } },
+        { "id": "b", "label": { "sv": "Pinot Noir", "en": "Pinot Noir" } },
+        { "id": "c", "label": { "sv": "Sauvignon Blanc", "en": "Sauvignon Blanc" } },
+        { "id": "d", "label": { "sv": "Nebbiolo", "en": "Nebbiolo" } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "S6.4",
+      "form": "F2",
+      "subcategoryId": "stensota.nya-varlden-norden",
+      "prompt": {
+        "sv": "Sortera: gamla världens länder först, sedan nya världens.",
+        "en": "Sortera: gamla världens länder först, sedan nya världens."
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[OC] New World",
+      "reviewNote": "S6.4 är en sortera-till-grupper-uppgift (Gamla: Frankrike, Italien, Spanien · Nya: Chile, Australien, USA). Representerad som F2 Sortera med gamla världen först.",
+      "items": [
+        "Frankrike",
+        "Italien",
+        "Spanien",
+        "Chile",
+        "Australien",
+        "USA"
+      ],
+      "correctOrder": [
+        "Frankrike",
+        "Italien",
+        "Spanien",
+        "Chile",
+        "Australien",
+        "USA"
+      ]
+    },
+    {
+      "id": "S6.5",
+      "form": "FV",
+      "subcategoryId": "stensota.nya-varlden-norden",
+      "prompt": {
+        "sv": "Vad är en PIWI-druva, som Solaris, som är vanlig i nordiska vingårdar?",
+        "en": "Vad är en PIWI-druva, som Solaris, som är vanlig i nordiska vingårdar?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[WG] Solaris, [OC]",
+      "options": [
+        { "id": "a", "label": { "sv": "En korsning som tål svampsjukdomar, så att det behövs mindre besprutning.", "en": "En korsning som tål svampsjukdomar, så att det behövs mindre besprutning." } },
+        { "id": "b", "label": { "sv": "En druva som bara får odlas norr om 55:e breddgraden.", "en": "En druva som bara får odlas norr om 55:e breddgraden." } },
+        { "id": "c", "label": { "sv": "En vild nordisk vinranka.", "en": "En vild nordisk vinranka." } },
+        { "id": "d", "label": { "sv": "En druva för alkoholfritt vin.", "en": "En druva för alkoholfritt vin." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "PIWI kommer från tyskans pilzwiderstandsfähig, svampresistent.",
+        "en": "PIWI kommer från tyskans pilzwiderstandsfähig, svampresistent."
+      }
+    }
+  ]
+}

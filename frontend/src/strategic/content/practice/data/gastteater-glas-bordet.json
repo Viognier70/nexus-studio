@@ -1,0 +1,114 @@
+{
+  "subcategoryId": "gastteater.glas-bordet",
+  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T2 Glas på bordet.",
+  "tasks": [
+    {
+      "id": "T2.1",
+      "form": "FV",
+      "subcategoryId": "gastteater.glas-bordet",
+      "prompt": {
+        "sv": "Var placeras glasen i kuvertet?",
+        "en": "Var placeras glasen i kuvertet?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Ovanför kniven, till höger.", "en": "Ovanför kniven, till höger." } },
+        { "id": "b", "label": { "sv": "Ovanför gaffeln, till vänster.", "en": "Ovanför gaffeln, till vänster." } },
+        { "id": "c", "label": { "sv": "Mitt framför tallriken.", "en": "Mitt framför tallriken." } },
+        { "id": "d", "label": { "sv": "Var som helst på bordet.", "en": "Var som helst på bordet." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T2.2",
+      "form": "FV",
+      "subcategoryId": "gastteater.glas-bordet",
+      "prompt": {
+        "sv": "Hur håller man ett vinglas när man dukar eller serverar?",
+        "en": "Hur håller man ett vinglas när man dukar eller serverar?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "I foten eller skaftet, aldrig i kupan eller kanten.", "en": "I foten eller skaftet, aldrig i kupan eller kanten." } },
+        { "id": "b", "label": { "sv": "I kupan, så att det står stadigt.", "en": "I kupan, så att det står stadigt." } },
+        { "id": "c", "label": { "sv": "I kanten med två fingrar.", "en": "I kanten med två fingrar." } },
+        { "id": "d", "label": { "sv": "Det spelar ingen roll.", "en": "Det spelar ingen roll." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Så slipper glaset fingeravtryck, och vinet värms inte av handen.",
+        "en": "Så slipper glaset fingeravtryck, och vinet värms inte av handen."
+      }
+    },
+    {
+      "id": "T2.3",
+      "form": "FV",
+      "subcategoryId": "gastteater.glas-bordet",
+      "prompt": {
+        "sv": "Varför har glas för fylliga rödviner ofta en stor kupa?",
+        "en": "Varför har glas för fylliga rödviner ofta en stor kupa?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Vinet får luft, och doften samlas.", "en": "Vinet får luft, och doften samlas." } },
+        { "id": "b", "label": { "sv": "För att man ska kunna hälla upp mer.", "en": "För att man ska kunna hälla upp mer." } },
+        { "id": "c", "label": { "sv": "För att vinet ska hålla sig kallt.", "en": "För att vinet ska hålla sig kallt." } },
+        { "id": "d", "label": { "sv": "Det är bara en stilfråga.", "en": "Det är bara en stilfråga." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T2.4",
+      "form": "FV",
+      "subcategoryId": "gastteater.glas-bordet",
+      "prompt": {
+        "sv": "Hur mycket fyller man vanligen ett rödvinsglas?",
+        "en": "Hur mycket fyller man vanligen ett rödvinsglas?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Ungefär en tredjedel, så att det finns plats att snurra vinet.", "en": "Ungefär en tredjedel, så att det finns plats att snurra vinet." } },
+        { "id": "b", "label": { "sv": "Nästan helt fullt.", "en": "Nästan helt fullt." } },
+        { "id": "c", "label": { "sv": "Till hälften eller mer.", "en": "Till hälften eller mer." } },
+        { "id": "d", "label": { "sv": "En skvätt i botten.", "en": "En skvätt i botten." } }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "T2.5",
+      "form": "FV",
+      "subcategoryId": "gastteater.glas-bordet",
+      "prompt": {
+        "sv": "Vilket glas passar bäst för mousserande vin?",
+        "en": "Vilket glas passar bäst för mousserande vin?"
+      },
+      "approved": true,
+      "flagged": false,
+      "enPending": true,
+      "source": "[SKOLA]",
+      "options": [
+        { "id": "a", "label": { "sv": "Ett smalt och högt glas eller ett tulpanformat glas.", "en": "Ett smalt och högt glas eller ett tulpanformat glas." } },
+        { "id": "b", "label": { "sv": "En bred och grund skål.", "en": "En bred och grund skål." } },
+        { "id": "c", "label": { "sv": "Ett stort rödvinsglas.", "en": "Ett stort rödvinsglas." } },
+        { "id": "d", "label": { "sv": "Ett tumlarglas.", "en": "Ett tumlarglas." } }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "sv": "Den smala formen bevarar mousseringen. Tulpanformen samlar doften.",
+        "en": "Den smala formen bevarar mousseringen. Tulpanformen samlar doften."
+      }
+    }
+  ]
+}
