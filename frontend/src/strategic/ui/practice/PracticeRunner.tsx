@@ -14,6 +14,8 @@ import { RaknaForm } from './forms/RaknaForm';
 import { VadArFelForm } from './forms/VadArFelForm';
 import { RusningenForm } from './forms/RusningenForm';
 import { DilemmaForm } from './forms/DilemmaForm';
+import { FlervalForm } from './forms/FlervalForm';
+import { KartanForm } from './forms/KartanForm';
 import type { AnyTask, FormResult } from './forms/types';
 import type { Subcategory } from '../../content/practice/types';
 import { PracticeRoundResult } from './PracticeRoundResult';
@@ -129,12 +131,14 @@ export function PracticeRunner({
     case 'F1': return <ParaIhopForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F2': return <SorteraForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F3': return <OrdningForm task={t} lang={lang} onSubmit={onFormSubmit} />;
+    case 'F4': return <KartanForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F5': return <LaggPaPlatsForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F6': return <BlindaGlasetForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F7': return <RaknaForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F8': return <VadArFelForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F9': return <RusningenForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     case 'F10': return <DilemmaForm task={t} lang={lang} onSubmit={onFormSubmit} />;
+    case 'FV': return <FlervalForm task={t} lang={lang} onSubmit={onFormSubmit} />;
     default: return null;
   }
 }
