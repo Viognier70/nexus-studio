@@ -127,18 +127,42 @@ export function PracticeRunner({
       </div>
     );
   }
+  // ORDER 414 Del 3 (Anders 2026-12-28) — wrappa formen i nx-screen så att den
+  // ligger över PracticeRoom (z-index 60). Tidigare renderades formen utan
+  // skärmskikt och försvann visuellt bakom övningsrummet.
+  const headerTitle = subcategory
+    ? (lang === 'sv' ? subcategory.nameSv : subcategory.nameEn)
+    : pavilionId
+    ? (lang === 'sv' ? `Prov · ${pavilionId}` : `Test · ${pavilionId}`)
+    : '';
+  const progress = `${idx + 1} / ${list.length}`;
+  let formEl: JSX.Element | null = null;
+  // ORDER 414 Del 3 (Anders 2026-12-28) — key={t.id} tvingar React att
+  // re-mounta formen när frågan byts, så useState (picked, answered, …)
+  // nollställs mellan frågor av samma form.
   switch (t.form) {
-    case 'F1': return <ParaIhopForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F2': return <SorteraForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F3': return <OrdningForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F4': return <KartanForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F5': return <LaggPaPlatsForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F6': return <BlindaGlasetForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F7': return <RaknaForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F8': return <VadArFelForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F9': return <RusningenForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'F10': return <DilemmaForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    case 'FV': return <FlervalForm task={t} lang={lang} onSubmit={onFormSubmit} />;
-    default: return null;
+    case 'F1': formEl = <ParaIhopForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F2': formEl = <SorteraForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F3': formEl = <OrdningForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F4': formEl = <KartanForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F5': formEl = <LaggPaPlatsForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F6': formEl = <BlindaGlasetForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F7': formEl = <RaknaForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F8': formEl = <VadArFelForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F9': formEl = <RusningenForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'F10': formEl = <DilemmaForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    case 'FV': formEl = <FlervalForm key={t.id} task={t} lang={lang} onSubmit={onFormSubmit} />; break;
+    default: formEl = null;
   }
+  return (
+    <div className="nx nx-screen nx-safe-area" role="dialog" aria-modal="true" data-testid="practice-runner" data-kind={kind}>
+      <div className="nx-practice-kick" style={{ marginBottom: 8 }}>
+        {kind === 'exam'
+          ? (lang === 'sv' ? `Prov · fråga ${progress}` : `Test · question ${progress}`)
+          : (lang === 'sv' ? `Övning · fråga ${progress}` : `Practice · question ${progress}`)}
+      </div>
+      {headerTitle && <h1 className="nx-heading" style={{ marginTop: 0 }}>{headerTitle}</h1>}
+      {formEl}
+    </div>
+  );
 }
