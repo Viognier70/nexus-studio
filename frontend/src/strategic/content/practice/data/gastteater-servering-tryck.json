@@ -1,6 +1,6 @@
 {
   "subcategoryId": "gastteater.servering-under-tryck",
-  "note": "ORDER 414 (Anders 2026-12-28) — fem godkända frågor för Gastronomiska teatern T9 Servering under tryck. T9.1–T9.3 är F9 Rusningen (ordning med tidspress); timeMs är null tills Anders fastställer tiden i balance.ts (ORDER 414 Del 2).",
+  "note": "ORDER 414 + 414b (Anders 2026-12-29) — fem godkända frågor för Gastronomiska teatern T9 Servering under tryck. T9.1–T9.3 är F9 Rusningen (ordning med tidspress); tiden läses från PRACTICE.rusningenTimeMs i balance.ts (20 s per Anders beslut).",
   "tasks": [
     {
       "id": "T9.1",
@@ -14,8 +14,6 @@
       "flagged": false,
       "enPending": true,
       "source": "[SKOLA]",
-      "timeMs": null,
-      "reviewNote": "timeMs saknas i balance.ts — flagga enligt ORDER 414 Del 2. F9-formen använder en fallback-tid och visar \"Tid saknas\".",
       "steps": [
         "En gäst säger att hen har fått nötter fast hen är allergisk.",
         "Bord 4 vill beställa.",
@@ -43,8 +41,7 @@
       "flagged": false,
       "enPending": true,
       "source": "[SKOLA]",
-      "timeMs": null,
-      "reviewNote": "timeMs saknas i balance.ts — flagga. Ordningen mellan 1 och 2 kan diskuteras; ett kort ögonkast och en hälsning kan göras i förbifarten.",
+      "reviewNote": "Ordningen mellan 1 och 2 kan diskuteras; ett kort ögonkast och en hälsning kan göras i förbifarten.",
       "steps": [
         "Bär ut maten till bord 3 (varm mat kallnar).",
         "Hälsa på gästen i dörren och säg att du kommer strax.",
@@ -68,8 +65,6 @@
       "flagged": false,
       "enPending": true,
       "source": "[SKOLA]",
-      "timeMs": null,
-      "reviewNote": "timeMs saknas i balance.ts — flagga.",
       "steps": [
         "Bord 2",
         "Bord 6"

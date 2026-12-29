@@ -156,7 +156,9 @@ export const PRACTICE = {
   sakerLookback: 2,             // antalet senaste rundor för "säker"
   svagMaxRatt: 3,               // senaste < 3 rätt = "svag"
   examPassThreshold: 6,         // ≥ 6 av 8 på provet = godkänt
-  examSize: 8                   // 8 frågor i provet
+  examSize: 8,                  // 8 frågor i provet
+  // Beslut Anders 2026-12-29: 20 s per uppgift i F9 Rusningen.
+  rusningenTimeMs: 20000
 } as const;
 
 export const EXAM = {

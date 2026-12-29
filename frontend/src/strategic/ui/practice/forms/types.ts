@@ -88,16 +88,14 @@ export interface VadArFelTask extends BaseTask {
   errors: { id: string; label: { sv: string; en: string }; x: number; y: number }[];
 }
 
-/** F9 Rusningen — ORDER 414 Del 2 (Anders 2026-12-28): tidspressad variant
- * av F3 Lägg i ordning. Spelaren sorterar händelser i prioritetsordning
- * inom en synlig klocka. `timeMs` kan vara null om tiden ännu inte är
- * beslutad — då visas "Tid saknas" med flagga. */
+/** F9 Rusningen — ORDER 414b Punkt 3 (Anders 2026-12-29): tidspressad
+ * variant av F3 Lägg i ordning. Tiden läses från `PRACTICE.rusningenTimeMs`
+ * i balance.ts (20 000 ms per Anders beslut 2026-12-29). Spelaren sorterar
+ * händelser i prioritetsordning inom en synlig klocka. */
 export interface RusningenTask extends BaseTask {
   form: 'F9';
   steps: string[];
   correctOrder: string[];
-  /** Tid i ms. `null` → tiden saknas i balance.ts, visas med flagga. */
-  timeMs: number | null;
   /** Visas efter varje uppgift under "Det här hände". */
   explanation?: { sv: string; en: string };
 }

@@ -1,11 +1,11 @@
-// ORDER 414 Del 2 (Anders 2026-12-28) — F9 Rusningen. Ordningsuppgift med
-// synlig klocka: spelaren sorterar händelserna i prioritetsordning innan
-// tiden rinner ut. Baserat på F3 Lägg i ordning (OrdningForm). Om task.timeMs
-// är null visas "Tid saknas"-flagga och en fallback-tid används (20 s).
+// ORDER 414b Punkt 3 (Anders 2026-12-29) — F9 Rusningen. Ordningsuppgift
+// med synlig klocka: spelaren sorterar händelserna i prioritetsordning innan
+// tiden rinner ut. Tiden läses från PRACTICE.rusningenTimeMs i balance.ts
+// (20 s per Anders beslut 2026-12-29).
+
 import { useEffect, useRef, useState } from 'react';
 import type { FormResult, RusningenTask } from './types';
-
-const FALLBACK_TIME_MS = 20000;
+import { PRACTICE } from '../../../../sim/balance';
 
 export interface RusningenFormProps {
   task: RusningenTask;
@@ -14,8 +14,7 @@ export interface RusningenFormProps {
 }
 
 export function RusningenForm({ task, lang, onSubmit }: RusningenFormProps) {
-  const timeMs = task.timeMs ?? FALLBACK_TIME_MS;
-  const timeFlag = task.timeMs == null;
+  const timeMs = PRACTICE.rusningenTimeMs;
   const [order, setOrder] = useState<string[]>([...task.steps]);
   const [submitted, setSubmitted] = useState(false);
   const [t0] = useState(() => Date.now());
@@ -64,14 +63,9 @@ export function RusningenForm({ task, lang, onSubmit }: RusningenFormProps) {
       <div
         className="nx-label"
         data-testid="form-rusningen-time"
-        data-time-flag={String(timeFlag)}
         style={{ marginBottom: 12 }}
       >
-        {timeFlag
-          ? lang === 'sv'
-            ? `Tid saknas (fallback ${Math.ceil(timeLeft / 1000)} s)`
-            : `Time missing (fallback ${Math.ceil(timeLeft / 1000)} s)`
-          : lang === 'sv'
+        {lang === 'sv'
           ? `Tid kvar: ${Math.ceil(timeLeft / 1000)} s`
           : `Time left: ${Math.ceil(timeLeft / 1000)} s`}
       </div>
