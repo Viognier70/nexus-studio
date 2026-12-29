@@ -27,30 +27,17 @@
       "form": "F2",
       "subcategoryId": "stensota.starkvin-sprit-ol-alkoholfritt",
       "prompt": {
-        "sv": "Sortera: överjästa öl först, sedan underjästa.",
-        "en": "Sortera: överjästa öl först, sedan underjästa."
+        "sv": "Överjäst eller underjäst öl?",
+        "en": "Överjäst eller underjäst öl?"
       },
       "approved": true,
       "flagged": false,
       "enPending": true,
       "source": "[SKOLA]",
-      "reviewNote": "S10.2 är en sortera-till-grupper-uppgift (Överjäst: ale, porter, veteöl · Underjäst: lager, pilsner, bock). Representerad som F2 Sortera med överjäst först.",
-      "items": [
-        "ale",
-        "porter",
-        "veteöl",
-        "lager",
-        "pilsner",
-        "bock"
-      ],
-      "correctOrder": [
-        "ale",
-        "porter",
-        "veteöl",
-        "lager",
-        "pilsner",
-        "bock"
-      ]
+      "groups": {
+        "Överjäst": ["ale", "porter", "veteöl"],
+        "Underjäst": ["lager", "pilsner", "bock"]
+      }
     },
     {
       "id": "S10.3",

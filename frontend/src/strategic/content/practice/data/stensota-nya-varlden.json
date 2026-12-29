@@ -66,30 +66,17 @@
       "form": "F2",
       "subcategoryId": "stensota.nya-varlden-norden",
       "prompt": {
-        "sv": "Sortera: gamla världens länder först, sedan nya världens.",
-        "en": "Sortera: gamla världens länder först, sedan nya världens."
+        "sv": "Gamla eller nya världen?",
+        "en": "Gamla eller nya världen?"
       },
       "approved": true,
       "flagged": false,
       "enPending": true,
       "source": "[OC] New World",
-      "reviewNote": "S6.4 är en sortera-till-grupper-uppgift (Gamla: Frankrike, Italien, Spanien · Nya: Chile, Australien, USA). Representerad som F2 Sortera med gamla världen först.",
-      "items": [
-        "Frankrike",
-        "Italien",
-        "Spanien",
-        "Chile",
-        "Australien",
-        "USA"
-      ],
-      "correctOrder": [
-        "Frankrike",
-        "Italien",
-        "Spanien",
-        "Chile",
-        "Australien",
-        "USA"
-      ]
+      "groups": {
+        "Gamla världen": ["Frankrike", "Italien", "Spanien"],
+        "Nya världen": ["Chile", "Australien", "USA"]
+      }
     },
     {
       "id": "S6.5",

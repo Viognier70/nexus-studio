@@ -31,12 +31,20 @@ export interface ParaIhopTask extends BaseTask {
   pairs: { left: string; right: string }[];
 }
 
-/** F2 Sortera — en lista, spelaren sorterar i rätt ordning (chronologisk,
- * alfabetisk, stigande/fallande) baserat på prompt. */
+/** F2 Sortera — ORDER 414b (Anders 2026-12-29): gruppsortering. Spelaren
+ * drar varje kort till rätt grupp. Ordningen inom gruppen spelar ingen roll.
+ * `groups` är nyckel → kort-labels (t.ex. `{ "Gröna": ["Chardonnay", …],
+ * "Blå": ["Pinot Noir", …] }`). Två eller flera grupper tillåtna.
+ * Bakåtkompatibelt: `items`/`correctOrder` tillåts för eventuella äldre
+ * uppgifter som fortfarande är linjär sortering, men nya skrivs med
+ * `groups`. */
 export interface SorteraTask extends BaseTask {
   form: 'F2';
-  items: string[];
-  correctOrder: string[];
+  /** Modern form: gruppsortering. */
+  groups?: Record<string, string[]>;
+  /** Äldre linjär sortering (behålls för bakåtkompatibilitet). */
+  items?: string[];
+  correctOrder?: string[];
 }
 
 /** F3 Lägg i ordning — likt F2 men sekventiellt (steg i en process). */

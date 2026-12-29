@@ -47,30 +47,18 @@
       "form": "F2",
       "subcategoryId": "gastteater.specialkost-allergener",
       "prompt": {
-        "sv": "Sortera: innehåller gluten först, sedan glutenfritt.",
-        "en": "Sortera: innehåller gluten först, sedan glutenfritt."
+        "sv": "Innehåller gluten eller inte?",
+        "en": "Innehåller gluten eller inte?"
       },
       "approved": true,
       "flagged": false,
       "enPending": true,
       "source": "[EU1169] bilaga II",
-      "reviewNote": "T7.3 är en sortera-till-grupper-uppgift (Innehåller gluten: vete, råg, korn · Glutenfritt: ris, majs, potatis). Representerad som F2 Sortera med glutenhaltiga först. Notering: havre står bland de glutenhaltiga sädesslagen i EU:s lista; utelämnad här eftersom ren havre kan märkas glutenfri.",
-      "items": [
-        "vete",
-        "råg",
-        "korn",
-        "ris",
-        "majs",
-        "potatis"
-      ],
-      "correctOrder": [
-        "vete",
-        "råg",
-        "korn",
-        "ris",
-        "majs",
-        "potatis"
-      ]
+      "reviewNote": "Notering: havre står bland de glutenhaltiga sädesslagen i EU:s lista; utelämnad här eftersom ren havre kan märkas glutenfri.",
+      "groups": {
+        "Innehåller gluten": ["vete", "råg", "korn"],
+        "Glutenfritt": ["ris", "majs", "potatis"]
+      }
     },
     {
       "id": "T7.4",

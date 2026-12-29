@@ -45,30 +45,17 @@
       "form": "F2",
       "subcategoryId": "stensota.druvsorter",
       "prompt": {
-        "sv": "Sortera: gröna (vita) först, sedan blå (röda) druvor.",
-        "en": "Sortera: gröna (vita) först, sedan blå (röda) druvor."
+        "sv": "Gröna (vita) eller blå (röda) druvor?",
+        "en": "Gröna (vita) eller blå (röda) druvor?"
       },
       "approved": true,
       "flagged": false,
       "enPending": true,
       "source": "[WG]",
-      "reviewNote": "S2.3 är en sortera-till-grupper-uppgift (Gröna: Chardonnay, Riesling, Chenin Blanc · Blå: Pinot Noir, Merlot, Syrah). Representerad som F2 Sortera med gröna först.",
-      "items": [
-        "Chardonnay",
-        "Riesling",
-        "Chenin Blanc",
-        "Pinot Noir",
-        "Merlot",
-        "Syrah"
-      ],
-      "correctOrder": [
-        "Chardonnay",
-        "Riesling",
-        "Chenin Blanc",
-        "Pinot Noir",
-        "Merlot",
-        "Syrah"
-      ]
+      "groups": {
+        "Gröna": ["Chardonnay", "Riesling", "Chenin Blanc"],
+        "Blå": ["Pinot Noir", "Merlot", "Syrah"]
+      }
     },
     {
       "id": "S2.4",
